@@ -1,0 +1,2 @@
+lane lids=6 bodies=18: states+forces 0.16 ms, pair+bounds loop 0.54 ms, tolist 0.02 ms, total 0.72 ms per lane (x2 lanes per frame)
+lane lids=30 bodies=60: states+forces 0.77 ms, pair+bounds loop 6.30 ms, tolist 0.32 ms, total 7.38 ms per lane (x2 lanes per frame)

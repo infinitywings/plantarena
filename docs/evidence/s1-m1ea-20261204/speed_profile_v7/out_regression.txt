@@ -1,0 +1,30 @@
+intervals 34826 mean wall ms/interval 1032.864037239455 R2 0.191
+  const              724.931
+  dry_exchange_ms      1.804
+  wet_step           112.655
+  capture            154.167
+  ros2_ack_ms          0.994
+  robot_moving        -9.377
+  enabled_bodies       3.846
+  sim_ks              71.518
+totals over the run (s): dry exchange 1269.0950520000001  wet steps 17418.0  captures 871.0  ack 48.858064999920316  wall 35999.35252571106
+mean wall ms/frame robot moving vs idle 163.18481388546172 172.23495983554642
+  bodies  18: intervals   1344 ms/frame  153.3 (minus dry  147.0)
+  bodies  20: intervals    600 ms/frame  155.4 (minus dry  148.9)
+  bodies  22: intervals   1394 ms/frame  158.0 (minus dry  151.7)
+  bodies  24: intervals   1374 ms/frame  160.8 (minus dry  154.6)
+  bodies  26: intervals   1380 ms/frame  162.5 (minus dry  156.4)
+  bodies  28: intervals   1376 ms/frame  163.9 (minus dry  157.8)
+  bodies  30: intervals   1358 ms/frame  167.1 (minus dry  161.1)
+  bodies  31: intervals    971 ms/frame  167.9 (minus dry  161.9)
+  bodies  32: intervals    555 ms/frame  169.3 (minus dry  163.3)
+  bodies  33: intervals  21087 ms/frame  176.6 (minus dry  170.6)
+  bodies  34: intervals   3241 ms/frame  176.5 (minus dry  170.4)
+  outlier frame 163956 ms 2040 dry 81 wet 1.0 rec 0.0 ack 0
+  outlier frame 113784 ms 2061 dry 25 wet 1.0 rec 0.0 ack 0
+  outlier frame 133968 ms 2091 dry 29 wet 1.0 rec 0.0 ack 0
+  outlier frame 188610 ms 2126 dry 133 wet 0.0 rec 0.0 ack 0
+  outlier frame 128976 ms 2289 dry 33 wet 1.0 rec 0.0 ack 0
+  outlier frame 148578 ms 2428 dry 116 wet 0.0 rec 0.0 ack 0
+  outlier frame 152712 ms 3128 dry 68 wet 1.0 rec 0.0 ack 0
+  outlier frame 1026 ms 8600 dry 47 wet 0.0 rec 0.0 ack 0

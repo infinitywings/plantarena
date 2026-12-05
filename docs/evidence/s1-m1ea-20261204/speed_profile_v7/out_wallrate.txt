@@ -1,0 +1,21 @@
+Counter({'plc_command': 34837, 'job_reply': 34837, 'request': 190, 'ack': 190, 'result': 189, 'started': 1, 'catalogue': 1, 'calibration': 1})
+frames 6 209022 wall 35999.35252571106 ms/frame 172.23252059991128
+sim     0-  100s  ms/frame   154.6  rtf 0.0539
+sim   100-  200s  ms/frame   158.9  rtf 0.0525
+sim   200-  300s  ms/frame   162.1  rtf 0.0514
+sim   300-  400s  ms/frame   164.4  rtf 0.0507
+sim   400-  500s  ms/frame   168.0  rtf 0.0496
+sim   500-  600s  ms/frame   168.7  rtf 0.0494
+sim   600-  700s  ms/frame   168.7  rtf 0.0494
+sim   700-  800s  ms/frame   169.8  rtf 0.0491
+sim   800-  900s  ms/frame   172.5  rtf 0.0483
+sim   900- 1000s  ms/frame   172.5  rtf 0.0483
+sim  1000- 1100s  ms/frame   180.9  rtf 0.0461
+sim  1100- 1200s  ms/frame   177.0  rtf 0.0471
+sim  1200- 1300s  ms/frame   181.9  rtf 0.0458
+sim  1300- 1400s  ms/frame   181.7  rtf 0.0459
+sim  1400- 1500s  ms/frame   182.9  rtf 0.0456
+sim  1500- 1600s  ms/frame   181.7  rtf 0.0459
+sim  1600- 1700s  ms/frame   178.9  rtf 0.0466
+sim  1700- 1800s  ms/frame   178.8  rtf 0.0466
+gap ms/frame pctl {0.01: 133.3, 0.1: 143.2, 0.25: 149.8, 0.5: 161.7, 0.75: 195.3, 0.9: 214.9, 0.99: 236.8, 0.999: 271.8}

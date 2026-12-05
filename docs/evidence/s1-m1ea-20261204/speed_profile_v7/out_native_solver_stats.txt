@@ -1,0 +1,22 @@
+LOG_STATS         | info    | ### STATISTICS ###
+|                 | |       | | timer
+|                 | |       | | |     0.595767s          reading init.xml
+|                 | |       | | |     0.111855s          reading info.xml
+|                 | |       | | |    0.0208657s [  0.0%] pre-initialization
+|                 | |       | | |     0.047803s [  0.0%] initialization
+|                 | |       | | |  0.000954749s [  0.0%] steps
+|                 | |       | | |      12.4845s [  0.0%] solver (excl. callbacks)
+|                 | |       | | |       22.008s [  0.1%] creating output-file
+|                 | |       | | |      35.8922s [  0.1%] event-handling
+|                 | |       | | |      22.7768s [  0.1%] overhead
+|                 | |       | | |      36384.8s [ 99.7%] simulation
+|                 | |       | | |      36478.1s [100.0%] total
+|                 | |       | | events
+|                 | |       | | |     4 state events
+|                 | |       | | |     0 time events
+|                 | |       | | solver: dassl
+|                 | |       | | | 56528 steps taken
+|                 | |       | | | 89726 calls of functionODE
+|                 | |       | | |  6890 evaluations of jacobian
+|                 | |       | | |  1695 error test failures
+|                 | |       | | |   648 convergence test failures

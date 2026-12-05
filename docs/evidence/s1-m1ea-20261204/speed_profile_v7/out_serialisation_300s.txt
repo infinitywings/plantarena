@@ -1,0 +1,7 @@
+trace.jsonl.gz                           rows/frame  0.08 KB/frame    24.5 dumps   0.47 ms/frame gzip(level 9)   0.79 ms/frame [  2.8 KB] gzip(1)  0.15 ms/frame [  3.3 KB]
+capper_physics_witnesses.jsonl.gz        rows/frame  2.00 KB/frame    22.3 dumps   0.55 ms/frame gzip(level 9)   0.97 ms/frame [  3.5 KB] gzip(1)  0.19 ms/frame [  4.9 KB]
+handling_physics_witnesses.jsonl.gz      rows/frame  1.00 KB/frame    13.2 dumps   0.24 ms/frame gzip(level 9)   0.30 ms/frame [  1.2 KB] gzip(1)  0.09 ms/frame [  1.9 KB]
+q502_physics_witnesses.jsonl.gz          rows/frame  1.00 KB/frame    68.0 dumps   1.41 ms/frame gzip(level 9)   2.05 ms/frame [  6.9 KB] gzip(1)  0.40 ms/frame [  8.1 KB]
+outbound_physics_witnesses.jsonl.gz      rows/frame  1.00 KB/frame    14.7 dumps   0.11 ms/frame gzip(level 1)   0.07 ms/frame [  1.2 KB] gzip(1)  0.08 ms/frame [  1.2 KB]
+ros2_control_trace.jsonl.gz              rows/frame  1.00 KB/frame     0.3 dumps   0.01 ms/frame gzip(level 1)   0.00 ms/frame [  0.1 KB] gzip(1)  0.00 ms/frame [  0.1 KB]
+{'dumps': 2.79, 'gz_as_run': 4.19, 'gz1': 0.92, 'bytes': 143.1} (ms/frame; bytes in KB/frame)

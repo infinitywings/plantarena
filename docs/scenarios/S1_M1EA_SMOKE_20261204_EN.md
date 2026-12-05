@@ -948,3 +948,104 @@ criteria, and `ff_on_v2` passed it on one body.
 
 **Attempt policy.** One attempt, under the runtime lock. If it stops before the wall limit on a new fault, the fault
 is recorded and diagnosed from the data, and there is no second run in this item.
+
+## Wall-speed profile of smoke_v7 (read-only, written while smoke_v8 ran)
+
+**Scope.** Where smoke_v7's wall time went, from its stored data only. No new run, no lock, no behaviour change; the
+offline benchmarks replay stored records or synthetic arrays of the declared shapes and touch no Isaac process. The
+scripts and their outputs are in `docs/evidence/s1-m1ea-20261204/speed_profile_v7/`.
+
+**Rate.** 209,022 physics frames (dt 1/120 s) in 35,999 s of wall time: 172.2 ms per frame, 0.048 of real time. The
+rate falls during the run, from 154.6 ms per frame over the first 100 simulated seconds to 182 ms per frame after
+1,200 s. Before the first frame, startup took about 512 s more: the native line's pre-join (29,318 native steps,
+449 s) and the ros2_control bring-up.
+
+**The step change came with M1e-a.** The same driver ran every earlier coupled run at 63 to 74 ms per frame (gate C
+gc_v3 71.4; S0-1N acceptance_v5 68.8; S0-2N acceptance_v1 74.1; D3 ff_on_v2 63.0, with the grip-load instruments and
+the grip hold lock). smoke_v5 to smoke_v7 ran at 162 to 172 ms per frame, and smoke_v7 already ran at 153 ms per frame
+while only the 18 initial bodies were enabled. What M1e-a adds is the S1 boundary supply. Its pool parts are parked,
+invisible and simulation-disabled, but they stay registered in every per-frame view and loop: 60 bodies and 60 lids
+(30 per lane), against 18 bodies and 6 lids in gate C. The capper's lid-by-body pair loop, for example, grows from 108
+to 3,600 pairs per frame.
+
+**Attribution per frame (smoke_v7 average, 172 ms).**
+
+| Part | ms per frame | Share | Source |
+|---|---|---|---|
+| Isaac physics (PhysX CPU step) | about 5 to 10 | 3 to 6% | ros2_control settle stage: 360 bare steps at 10.2 ms each (pool parts still simulated) against 5.0 ms in gc_v3 |
+| Dry PLC exchange (Modbus to OpenPLC in WSL) | 6.1 | 3.5% | 87,092 exchanges, mean 14.6 ms (p50 13.9, p99 20.7) |
+| Dry PLC scan work around the exchange | about 4.8 | 2.8% | regression: 1.8 ms of wall per exchange-millisecond |
+| Wet native line (OpenModelica owner, wet PLC inside) | 0.9 | 0.5% | 17,422 coupled steps, mean 10.6 ms; DASSL solver 12.5 s for the whole run |
+| Driver's 0.1 s control scan (controller, observers, contents, trace, wet bridge) | 9.4 | 5.5% | regression: 112.7 ms per scan; the native step is about 11 ms of it |
+| ROS 2 job server | under 0.3 | under 0.2% | 190 job-carrying scans, 48.9 s in all; plain scans are not timed and sit in the constant |
+| Native recorder | 0.6 | 0.4% | regression: 154 ms per capture, one capture per 240 frames |
+| Witness JSON and gzip (six streams) | 7 at 300 s, 12.6 at 1,500 s | 4 to 7% | stored records re-serialised; level-9 gzip alone is 4.2 then 8.8 ms |
+| Per-frame Python over every registered part | about 27 | 15% | offline replicas: `snapshot()` 11.0 ms (3.2 at 18 bodies), capper `read()` 14.6 ms for two lanes (1.4 in gate C), lid and jaw contact loops 0.9 ms |
+| Not attributed | about 95 to 100 | 55 to 60% | `app.update()` (Kit loop, viewport render, OmniGraph `/clock`, controller-manager update); the per-frame handling and outbound observers and outbound instruments with zone visibility; the Q502 scene read; garbage collection |
+
+**Within the run.** A least-squares fit over 34,826 six-frame scan intervals (R² 0.19, with the activity terms above)
+gives two trends:
+
+- 0.64 ms per frame for each enabled body. Going from 18 to 34 bodies adds about 10 ms per frame.
+- A drift of 12 ms per frame per 1,000 simulated seconds that does not depend on the body count. The handling
+  witness grows from 13 to 78 KB per frame between 300 s and 1,500 s, and in-memory event logs grow (the reservation
+  log is 87 MB). Garbage collection over that growing heap is a likely part of the drift.
+
+ROS 2 and the native wet line are not the bottleneck. Physics is a small share. The PLC exchange is about 6%.
+
+**Proposed speed-ups.** Each is to be declared before use. The first three leave every recorded value and decision
+unchanged.
+
+1. **Vectorise the per-frame loops and reuse unchanged rows (identity-safe).**
+   - `snapshot()`: one vectorised nonzero mask per contact matrix replaces the per-pair `np.linalg.norm` calls. A
+     row whose raw inputs (pose, velocity, contact and friction rows) are bitwise unchanged since the last frame is
+     reused, which covers every parked pool part.
+   - Capper `read()`: a conservative vectorised distance prefilter. Only pairs certainly beyond 0.2 m by a margin are
+     skipped; the rest keep today's exact test. The lid bounds are computed in one batched product.
+   - `forces()` and the lid, jaw and Q502 loops visit only nonzero contact counts.
+
+   Measured on replicas: about 25 ms per frame (snapshot 11.0 to 0.3 ms; cappers about 14.6 to 2 ms).
+2. **Witness gzip level 9 to level 1 (identity-safe).** Applies to the trace, capper, handling and Q502 streams (the
+   outbound stream already uses level 1). The decompressed bytes are identical; the files are about 25% larger.
+   Measured gain: 3.3 ms per frame at 300 s and 6.9 ms at 1,500 s. A writer thread for the compression (zlib releases
+   the GIL) would add about 2 ms more.
+3. **`gc.freeze()` after setup, plus a higher generation-2 threshold (identity-safe; memory only).** This targets
+   the drift, up to 12 ms per frame late in the run. It must be measured.
+4. **A declared profiling smoke first.** About 120 to 300 simulated seconds of D1 with the same arguments, plus
+   section timers (`perf_counter` around the physics step, `app.update()`, the state reads, cappers, observers,
+   witness writes and the dry, wet and job scans), written to a separate profile file. This resolves the 95 to 100 ms
+   that is not attributed. A sampling profiler attached from outside would need no code change, but none is
+   installed.
+5. **Render only for captures (declared; the evidence images change).** The viewport renders on every
+   `app.update()`, but only every 240th frame is captured. Disabling viewport updates between captures leaves
+   physics and the manual-clock contract alone. Because the renderer carries temporal history, the PNG bytes would
+   change, so this is declared as an evidence-image change; the images are not judged. The gain is unknown until
+   item 4 measures `app.update()`.
+6. **Not identity-safe; listed for completeness.** Dropping parked pool parts from the per-frame witness and observer
+   sets would remove most of the step change, but it changes the evidence content and its readers. The dry exchange
+   is 3.5 times the wet one (p50 13.9 against 4.2 ms). It waits on the OpenPLC scan across the Windows-to-WSL
+   boundary, and shortening that wait would change PLC timing, so it is not proposed.
+
+**Expected effect.**
+
+| Change | ms per frame | Speed-up | Note |
+|---|---|---|---|
+| Items 1 and 2 | about 140 | about 1.2 times | 172 ms before, measured parts only |
+| With item 3 | lower again late in the run | | if the drift is GC |
+| With items 4 and 5 | possibly 80 to 100 | | depends on what item 4 finds in `app.update()` and the observers |
+| Floor | about 65 to 75 | | the earlier runs' rate with 18 bodies |
+
+**What this means for the wall limit.** A full 3,500 s simulated run is 420,000 frames:
+
+| Rate | Wall time |
+|---|---|
+| Today | about 20 h |
+| Items 1 and 2 | about 16 h |
+| 90 ms per frame | about 10.5 h |
+
+So boundary and robot-cycle completion also need a raised `--maximum-wall-s` or the C3 segmented restart. Both are to
+be declared.
+
+**Verification of identity.** The D3 runs showed that a rerun is byte-identical: `ff_on_v2` reproduced `ff_on_v1` byte
+for byte. So items 1 to 3 can be checked by rerunning a short D1 segment before and after the change and comparing
+every output byte for byte, with the gzip streams compared after decompression.

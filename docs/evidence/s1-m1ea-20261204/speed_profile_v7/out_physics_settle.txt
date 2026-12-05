@@ -1,0 +1,4 @@
+plant_gc_20261118/gc_v3/attempt_1 settle: 360 physics steps (plus one app update) ms/step 4.97
+plant_gc_20261118/path_preflight_r13/attempt_1 settle: 360 physics steps (plus one app update) ms/step 5.32
+s1_m1ea_20261204/smoke_v6/attempt_1 settle: 360 physics steps (plus one app update) ms/step 9.63
+s1_m1ea_20261204/smoke_v7/attempt_1 settle: 360 physics steps (plus one app update) ms/step 10.21
