@@ -1,0 +1,137 @@
+{
+  "declaration": "docs/scenarios/S1_F1_RELEASE_HOLD_20261204_EN.md#decision",
+  "release_hold_gate_passed": true,
+  "filling_gate_passed": true,
+  "inputs_unchanged": true,
+  "release_hold": {
+    "declaration": "docs/scenarios/S1_W3B_PER_BATCH_JOIN_20261204_EN.md#design",
+    "hold_point": "cool_to_release",
+    "drained_receiver_kg": 1.99775,
+    "planning_heel_kg": 1.75,
+    "changeover": "heel_compensated_blend"
+  },
+  "campaign_plan": "robot_packaging_native_line_hfix_s1_v2",
+  "checks": {
+    "filling_gate_passed": true,
+    "inputs_unchanged": true,
+    "plan_matches_campaign": true,
+    "pinned_sources_current": true,
+    "hold_log_evidence": true,
+    "no_reactor_to_buffer_while_held": true
+  },
+  "problems": {
+    "plan": [],
+    "stale_pinned_sources": [],
+    "log": []
+  },
+  "lines": {
+    "1": [
+      {
+        "step": 2,
+        "recipe": "R2",
+        "held_events": 1,
+        "released_events": 1,
+        "held_s": 5678.7,
+        "released_s": 5847.0,
+        "held_duration_s": 168.3,
+        "receiver_at_release_kg": 1.2359280917474644,
+        "buffer_at_release_kg": 0.49526902938392325,
+        "cool_to_release_s": [
+          5847.0
+        ],
+        "planned_batch_share": 0.6332355340004325,
+        "measured_downstream_heel_kg": 17.74274973704687,
+        "reactor_to_buffer_while_held_kg": 0.0
+      }
+    ],
+    "2": [
+      {
+        "step": 2,
+        "recipe": "R1",
+        "held_events": 1,
+        "released_events": 1,
+        "held_s": 5762.1,
+        "released_s": 5884.5,
+        "held_duration_s": 122.4,
+        "receiver_at_release_kg": 1.2691544889601138,
+        "buffer_at_release_kg": 0.49056641489573455,
+        "cool_to_release_s": [
+          5884.5
+        ],
+        "planned_batch_share": 0.2704969555637632,
+        "measured_downstream_heel_kg": 15.768741007411995,
+        "reactor_to_buffer_while_held_kg": 0.0
+      }
+    ]
+  },
+  "report_only": {
+    "first_package_after_changeover": [
+      {
+        "line": 1,
+        "lane": "A",
+        "recipe": "R2",
+        "package": "L1A009",
+        "start_s": 6288.0,
+        "stock_share": 0.5839603417981808,
+        "recipe_share": 0.6,
+        "deviation": -0.016039658201819185,
+        "passed": true
+      },
+      {
+        "line": 1,
+        "lane": "B",
+        "recipe": "R2",
+        "package": "L1B009",
+        "start_s": 6288.0,
+        "stock_share": 0.5839603417981807,
+        "recipe_share": 0.6,
+        "deviation": -0.016039658201819296,
+        "passed": true
+      },
+      {
+        "line": 2,
+        "lane": "A",
+        "recipe": "R1",
+        "package": "L2A008",
+        "start_s": 6402.9,
+        "stock_share": 0.31172253298266805,
+        "recipe_share": 0.3,
+        "deviation": 0.011722532982668066,
+        "passed": true
+      },
+      {
+        "line": 2,
+        "lane": "B",
+        "recipe": "R1",
+        "package": "L2B008",
+        "start_s": 6402.9,
+        "stock_share": 0.31172253298262664,
+        "recipe_share": 0.3,
+        "deviation": 0.011722532982626654,
+        "passed": true
+      }
+    ],
+    "release_hold_summary": {
+      "1": {
+        "held_episodes": 1,
+        "release_heel_kg": 1.7311971211313877
+      },
+      "2": {
+        "held_episodes": 1,
+        "release_heel_kg": 1.7597209038558483
+      }
+    },
+    "filling_pace": {
+      "period_s": 450.0,
+      "hold_dwell_s": 30.0
+    }
+  },
+  "scope": "F1-RH: the release-hold controller mode on the native plant under the F1 reader; not a coupled run, no PLC, no robot cell, no Isaac, no whole-testbed gate",
+  "whole_testbed_qualified": false,
+  "input_sha256": {
+    "outputs/s1_f1rh_20261204/f1rh_scaled_v2/readback.json": "1d5dbbdd9b25a2890a4538037851091db40d97d073335dd6c63465692a4c66a2",
+    "outputs/s1_f1rh_20261204/f1rh_v2/plan.json": "1a1e4533c11723d4b26029af35e8ff0ffe73d5c4e5d42f93e962d1ed58d9276a",
+    "outputs/s1_f1rh_20261204/f1rh_v2/result.json": "8c3368a95f23fb9ce94e0e5d171662095791586f803db79a061d271f80b272f1",
+    "outputs/s1_f1rh_20261204/f1rh_v2/line_res.csv": "235b858cb01079944b02a5342e58e5c074159e7851b08052c6d765ed5b1e9e9b"
+  }
+}

@@ -260,6 +260,30 @@ cannot turn v1 into a pass.
 - Evidence: `docs/evidence/s1-f1rh-20261204/v2_reader_rehearsal_on_v1_reportonly.json`.
 - The v2 gate is the fresh run's own gate file.
 
+## F1-RH v2 result (5 December): passed
+
+The launcher ran at `e5c8873`. It took the runtime lock after waiting 566 min behind smoke_v8 and ran
+18:35-18:56. Every step exited 0: unit tests, the fresh native run to 6,826.5 s (68 packages), the replay
+reference, the frozen F1 reader, the scaled-reference reader and the release-hold reader.
+
+- **Frozen F1 reader, unchanged, 5 J limit:** `filling_gate_passed: false` again, with the same 5.144 J
+  energy maximum. Its readback equals v1's in every field except the input paths and hashes. The native
+  run and its replay reproduce exactly, and v1's failure was not chance.
+- **Scaled-reference reader:** `reference_passed: true`, `filling_gate_passed: true`.
+  - The worst ratio is `line[2].reactor.energy`: 3.33 J against 5 J. `hot.storedEnergy` is 5.14 J
+    against 13.8 J.
+  - The rows are complete and the reference hash matches.
+  - Every non-energy maximum is within its frozen limit.
+- **Release-hold reader:** `release_hold_gate_passed: true`. Every check passes, with the same holds
+  (168.3 s and 122.4 s), receiver levels at release and zero reactor -> buffer transfer while held.
+
+`outputs/s1_f1rh_20261204/f1rh_gate_v2/gate.json` is the `--native-line-gate` for S1 v2 release-hold
+plans. Evidence is in `docs/evidence/s1-f1rh-20261204/` (`*_v2*`).
+
+What this qualifies, and only that: the release-hold controller mode on the native plant, under the F1
+reader with the PI-approved scale-aware energy reference limit. The frozen 5 J reader still fails this
+configuration, and that is recorded.
+
 ## Not claimed
 
 F1-RH qualifies the release-hold controller mode on the native plant under the F1 reader. It is not a

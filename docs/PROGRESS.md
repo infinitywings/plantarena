@@ -156,6 +156,15 @@ launcher `setup/launch_f1rh_20261204.ps1` (runtime lock held) is ready and has n
 - **Shared resources.** `setup/runtime_lock.ps1` is one machine-wide exclusive lock for
   the OpenPLC runtime, the wet endpoint and Isaac; every launcher holds it for its run.
 
+**F1-RH v2 passed (5 December).**
+- The fresh run of v1's configuration reproduced v1 exactly. The frozen reader gives the same 5.144 J
+  energy maximum and still fails under 5 J.
+- Under the PI-approved scale-aware limit, max(5 J, 1e-6 of each energy channel), read by the separate
+  `setup/audit_f1_reference_scaled.py`, the reference and the F1 gate pass. The worst ratio is line 2's
+  reactor energy, 3.33 J against 5 J.
+- The release-hold gate passes. `outputs/s1_f1rh_20261204/f1rh_gate_v2/gate.json` now admits S1 v2
+  release-hold plans. The F1-RH item on the M1 list is done.
+
 **Revision 14 confirmed and admitted opt-in (5 December).**
 - The criterion 4' confirmation run ff_on_v2 passes:
   - the velocity target read back before the step matches the command within 5.9e-8 rad/s on 40,800
