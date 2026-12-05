@@ -9,7 +9,8 @@
 #   audit    every declared reader on the final attempt
 #   restore  restore the committed plc/plant_gc files (after the readers)
 # -Series selects the attempt series (smoke_v1, smoke_v2, ...); a revision declared in the doc gets a new series.
-# -Build selects the PLC build: v1 (smoke_v1..v3) or v2 (smoke_v4.., from the W3b-merged templates).
+# -Build selects the PLC build: v1 (smoke_v1..v3), v2 (smoke_v4..v7, from the W3b-merged templates) or v3 (smoke_v8..,
+# from the W5-merged templates; W5 is opt-in by a plan key the dev1 plan does not carry).
 # Revision 8: the run step holds the machine-wide runtime lock (setup/runtime_lock.ps1) for its whole duration, after
 # waiting (Windows side only) for any launch_merge_v1 launcher that predates the lock to finish.
 # Revision 13c: -Readers names the audit step's output folder (default <series>_readers), so a re-read under a reader
@@ -19,7 +20,7 @@
 # valid) and adds the D3 diagnostic reader to the audit step. Without it the arguments are the earlier ones. A series run
 # with it is a new M1e-a revision, declared in the M1e-a smoke doc before it runs.
 param([Parameter(Mandatory)][ValidateSet('probe','build','run','audit','restore')][string]$Step,[string]$Series='smoke_v1',
-  [ValidateSet('v1','v2')][string]$Build='v2',[string]$Readers='',[switch]$Feedforward)
+  [ValidateSet('v1','v2','v3')][string]$Build='v2',[string]$Readers='',[switch]$Feedforward)
 $Root=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $Root
 $env:PYTHONPATH=$Root

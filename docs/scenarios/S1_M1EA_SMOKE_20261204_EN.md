@@ -882,3 +882,69 @@ After revision 13 every remaining failure comes from one of three sources:
 - the D3 unload-carry slip, which shows in both the filled-grip and the motion-continuity checks.
 
 No reader defect is left open.
+
+## Fourth continuation (5 December, after fast-forward to 4bd679b): smoke_v8 with revision 14 (declared before the run)
+
+**Revision 14 on D1.** Revision 14 is the ROS 2 arm velocity feedforward. Its diagnosis, criteria, its passing
+confirmation `ff_on_v2` and its admission are in `S1_M1EA_D3_FEEDFORWARD_20261205_EN.md`, sections 8 to 9.1.
+smoke_v8 is the first coupled D1 run with it.
+
+**What is the same as smoke_v7:**
+
+- the launcher and every argument: the dev1 plan `robot_packaging_native_line_hfix_s1_dev1.json`, profiles, boundary
+  supply, grip hold lock, grip-load instruments, `--development-unadmitted`, 3,500 s simulated and the 36,000 s wall
+  limit;
+- the Isaac ROS 2 stack and one attempt.
+
+**What is different, and only that:**
+
+1. **`-Feedforward`.** The launcher appends `--ros2-arm-velocity-feedforward`, and its audit step also runs
+   `setup/diag_d3_feedforward.py`.
+2. **Cell PLC build v3.** The build v2 receipt no longer matches the checkout. Since smoke_v7's base, W5 has changed
+   these sources (commits 4bc67f0, 9b808d0 and c2e6667):
+   - `DryLineProgram.st.in`;
+   - `dry_io.py`;
+   - `gen_dry_plc.py`, `gen_plant_plc.py`, `gen_plant_gc_plc.py` and `gen_plant_c2_plc.py`.
+
+   As the coordinator required after the 56ec70b merge, the cell PLC is rebuilt from the merged templates:
+   - a new probe `manifest_probe_v3`, run with `-Feedforward`;
+   - a new build `plc_build_v3`;
+   - smoke_v7's `plc_build_v2` stays as its record.
+
+   W5 appends registers and is opt-in through the plan key `planned_stop`, which the dev1 plan does not have. By W5's
+   own declaration, programs generated without the key behave identically. So build v3 adds no behaviour on D1.
+
+   The launcher's `-Build` set gains `v3`, and nothing else in it changes. The regenerated `plc/plant_gc` stays in the
+   working tree for the run and is restored afterwards, as before.
+
+**Readers.** The revision-13 reader set (dry PLC with 13a, gate C with 13b, no standalone filling or packaging
+readers under 13c) and `diag_d3_feedforward`, into `smoke_v8_readers/`.
+
+**Criteria for smoke_v8, fixed now.** All four must hold:
+
+1. **D3 in-tool motion.** On every judged carry, load and unload, the body moves at most 1 mm in the tool. This is
+   `audit_filled_grip` `body_in_tool_motion_bound` (`body_in_tool_motion_max_m` 0.001), read per carry. smoke_v7's
+   unload carries reached 9.6 to 14.8 mm.
+2. **Motion continuity.** The robot-cycle reader's `maximum_body_motion_residual_m` is under 2 mm, so
+   `continuous_original_body_motion` holds. smoke_v7 had 2.30 mm.
+3. **No new fault before the wall limit.** No `failure.json` and no native, driver or identity fault. The run ends
+   only at the wall or simulated limit.
+4. **Joint velocity (criterion 4').** From `diag_d3_feedforward` on the coupled attempt:
+   - 4'a: the pre-step velocity-target readback is within 1e-6 rad/s of the command on every recorded frame, every
+     motion has a nonzero command, and the position target equals the controller reference within 1e-6 rad;
+   - 4'b: the RMS of PhysX minus encoder joint velocity is at most 0.03 rad/s on every moving joint in each motion
+     group (approach, load and unload).
+
+**Expected, not a criterion.** At about 2.8 simulated seconds per wall minute, the 36,000 s wall limit again ends the
+run near 1,700 s simulated. So these will fail on the wall limit, as on smoke_v7, and that is expected:
+
+- the boundary reader's completion and its export-to-shipment check;
+- the robot-cycle completion checks (the finite order set, exports, the four hand-offs and stages, and the receiver
+  binding of the body in the robot at the end);
+- `admitted_not_development_run`, by design.
+
+The ledge-share check (`ledge_block_impulse_share_and_mean`) is reported, not judged here. It belongs to D3's own
+criteria, and `ff_on_v2` passed it on one body.
+
+**Attempt policy.** One attempt, under the runtime lock. If it stops before the wall limit on a new fault, the fault
+is recorded and diagnosed from the data, and there is no second run in this item.
