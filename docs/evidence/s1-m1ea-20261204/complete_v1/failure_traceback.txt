@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<root>\sim\materialflow\native_robot_cycle.py", line 932, in main
+    d=dry_loop.scan_c(frames,tick,hi,proof_image,entry_images,outbound_images,robot.pick_candidates(items));lap('dry_scan_c')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<root>\sim\materialflow\dry_plc_loop.py", line 268, in scan_c
+    o, d = self._exchange(frame, 'C', values, lambda: self.twin.scan_c(tick, *dry_plc.view_c(values, self.layout),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<root>\sim\materialflow\dry_plc_loop.py", line 200, in _exchange
+    raise DryPLCDivergence(self.divergence)
+sim.materialflow.dry_plc_loop.DryPLCDivergence: {"frame": 396306, "block": "C", "identity_fault": "unknown_code", "value": 2010, "plc_id_fault": [1, 2010], "safe_latched": 1}

@@ -1625,3 +1625,104 @@ judged).
 
 Every failure is preserved as recorded. A reader fault (not a run fault) gets a declared reader revision in this
 document before the stored run is re-read into a fresh folder. No limit or bound above is changed after the run starts.
+
+### complete_v1 results (6 December): fail, a W4 identity fault 0.05 s after the twentieth shipment
+
+**Run.** One attempt as declared (`--max-attempts 1`, wrapper classification `final`, exit code 1). Free space on C:
+was 323.1 GB at the start (precondition: at least 150 GB) and 301 GB after; the run wrote 22 GB. The attempt started
+04:36:00 UTC and finished 15:52:54 UTC on 6 December: 40,614.7 s of wall time, of which 544.7 s was startup and
+shutdown. It ended on a fault, not at a limit. Neither the simulated limit (3,500 s) nor the wall limit (64,800 s) was
+reached.
+
+**The fault.** `failure.json`:
+`DryPLCDivergence({"frame": 396306, "block": "C", "identity_fault": "unknown_code", "value": 2010, "plc_id_fault": [1, 2010], "safe_latched": 1})`.
+This is fault 1 (`unknown_code`) at 3,302.55 s simulated. The value 2010 is body B009 (lane 2, index 9).
+
+What came before it:
+- All 20 orders were exported. 20 boundary removals are recorded. The last is B009, removed at tick 1,981,470
+  (3,302.45 s) and shipped at tick 1,981,500 (3,302.5 s).
+- The handling state was `ORDERS_COMPLETE`. There were no falls, no overlaps, and no lids on the floor.
+- The fault came on the next block-C transaction, 0.05 s after the shipment. The driver's endpoint needs the complete
+  state held for `endpoint_stability_s` (1 s), so the fault preempted it and no `result.json` was written.
+
+**Traced cause.** The cause is a W4 identity rule that cannot handle the last body of a finite order set. It is not a
+twin divergence and not a physics fault.
+- **The token.** The motion-token item word `CTokItem` (block C input word 5) carries the item of the last robot motion
+  token. It named B009 (2010) in every block-C record from tick 1,793,880 (2,989.8 s, B009's unload) to the end: 6,255
+  records.
+- **The freed slot.** The PLC frees a body's identity slot when the body is exchanged out (S1 W4, `IdExit`). After
+  B009's shipment, the code word 2010 had no slot.
+- **The gate.** The next block-C gate refused it as an unknown code:
+  - in the PLC, `plc/plant_gc/PlantControl.st` line 3987, generated from `plc/dry_line/DryLineProgram.st.in` line 198:
+    `IF IdF = 0 AND NOT Ids.Known(C := VCTokItem[1]) ...`;
+  - in the twin, `DryTwin._gate` over `C_CODE_WORDS`.
+
+  The PLC (`plc_id_fault [1, 2010]`, safe latched) and the twin both raised the same fault, so the divergence report
+  carries a fault both sides agree on.
+- **Why only the last body.** For the other 19 bodies, the next robot motion replaced the token 163.45 to 163.75 s
+  before the body left. B009 is the only body whose token outlived its removal
+  (`diagnosis_ctokitem.json`). Any finite order set exposes this at its last shipment, so no rerun at revision 15 can
+  reach the endpoint.
+- **Not tested before.** W4's slot tests (`tests/test_s1_w4_slots.py`) have no case of a token naming a shipped body.
+- **Not seen before.** No earlier M1e-a run shipped a last body: smoke_v8 stopped at the wall limit at 1,771.4 s.
+
+**Verdict per declared criterion.**
+
+| Criterion | Result | Numbers |
+|---|---|---|
+| 1. D3 in-tool motion ≤ 1 mm; filled-grip reader passes and is complete | **fail** (reader not complete) | `body_in_tool_motion_bound` true: 40 carries, 13,020 judged blocks, 0 failing, maximum 0.051 mm (B006). The reader reports `passed` false and `complete` false, and its `run_complete`, `no_native_failure`, `hold_lock_profile_snapshot` and `lid_contact_instrument_recorded` checks are false; the last two read fields of `result.json`. The bound itself held on every carry. |
+| 2. Motion residual < 2 mm and `continuous_original_body_motion` | **not judged** (counts as fail) | The cycle reader refused: `FileNotFoundError`, because there is no `result.json`. |
+| 3. No fault | **fail** | `DryPLCDivergence`, W4 identity fault 1 (`unknown_code` 2010) at 3,302.55 s. No fall, overlap or lid floor contact; maximum tool-lid contact 0 N. |
+| 4. Joint velocity (4') | **pass** | 4'a: pre-step readback minus command at most 5.95e-8 rad/s on all 396,306 frames (bound 1e-6); 361 motions, none with a zero command; position target minus reference at most 1.20e-7 rad (bound 1e-6). 4'b: largest RMS of PhysX minus encoder velocity 0.0080 rad/s (load, joint 2), against a bound of 0.03. Per-group maxima: approach 0.0072, load 0.0080, unload 0.0077. |
+| 5. Completion (driver endpoint) | **fail** | No `result.json`. The run ended on the fault 0.05 s after the twentieth shipment and before the 1 s endpoint hold. |
+| 6. Completion (readers) | **fail** | See the reader table below. |
+
+**Overall: fail.** Criterion 4 passes. Criterion 1's motion bound held on every carry, but the filled-grip reader is
+not complete. Criteria 2, 3, 5 and 6 fail, and all of these failures follow from the single identity fault.
+
+**Readers.** The launcher's audit step ran every declared reader (audit exit 0) into `complete_v1_readers/`.
+
+| Reader | Outcome |
+|---|---|
+| `audit_robot_job_trace` | pass (361 of 361 jobs; 66,050 PLC scans forwarded once) |
+| `audit_ros2_robot_trace` | pass |
+| `audit_plant_wet_trace` | pass (62,342 transactions) |
+| `diag_d3_feedforward` | values as in criterion 4 |
+| `diag_filler_head` | reported (16 fills per lane) |
+| `audit_robot_cycle` (cycle) | refused: `FileNotFoundError` (no `result.json`) |
+| `audit_native_recording` (recording) | refused: `FileNotFoundError` (no `result.json`) |
+| `audit_boundary_sink` | refused: `FileNotFoundError` (no `result.json`) |
+| `audit_dry_plc_trace` (13a) | fail: "incomplete run: no result.json", with the failure quoted |
+| `audit_gate_c` (13b) | fail: "incomplete run: no result.json", with the failure quoted |
+| `audit_dose_coupling` | fail: D4 and D5 false, D1-D3, D6 and D7 true |
+| `audit_filled_grip` | fail: not complete (see criterion 1) |
+
+The dose reader falls back to `failure.json` when there is no `result.json`. `failure.json` has no `fillers` or
+`contents`, so the dose list is empty and D4/D5 are false. Each refusal or failure here is the
+reader's designed response to a run with no `result.json`, so it is recorded as such. No reader fault was found and no
+reader revision is declared.
+
+**Wall rate (reported, not judged).** Over frames 6 to 396,300 the run took 101.11 ms per frame.
+- **By phase:** 0-85 s, 87.96 ms per frame; 85-150 s, 90.32; 150-3,302.5 s, 101.69.
+- **In 250 s windows:** 90.36, 95.76, 97.46, 97.85, 99.14, 99.87, 101.12, 102.65, 103.61, 104.46, 105.26, 106.88,
+  108.62 and 107.8 (the last window is 52.5 s).
+- **Drift:** the frame cost rose steadily by about 18 ms per frame (20 %) over 3,300 s, and did not level off. The
+  revision-15 segments (240 s) could not show this. The cause is not yet attributed; growth of the per-frame event and
+  witness state is the first candidate.
+- **Against the projection:** the total stays inside the declared range of 37,400 to 46,000 s. A full completion
+  (about 3,305 s) would need about 40,700 s, well inside the 64,800 s limit.
+
+**Other observations.**
+- The run's source snapshot (`attempt_1/source/`) does not contain `sim/materialflow/s1_campaign.py`, the module whose
+  admission cap this run changed. The wall cap the run used is recorded in `series.json` (`--maximum-wall-s 64800`) and
+  in the commit at the declaration (4c408d9), but not in the snapshot.
+- The capper fast path remains withheld, because the capper reference pin forbids changing it.
+
+**Recommended next step.** Declare a W4 identity revision before any rerun. Two candidate shapes:
+- the block-C identity gate does not demand a slot for the motion-token item once that body has been exchanged out;
+- or the handling image clears the token item (to 0) when its body is shipped.
+
+Whichever is chosen must be identical in the PLC source and in the twin. Its tests must include the token-after-shipment
+case, in both the PLC and the twin.
+
+Then declare `complete_v2` with the same arguments and the 64,800 s wall limit, and run it.

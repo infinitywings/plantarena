@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "D1_dose_coupling_twin_clean": true,
+    "D2_staged_heads_are_plc": true,
+    "D3_head_equals_request": true,
+    "D4_doses_equal_fills_at_least_two": false,
+    "D5_doses_match_filler_completions": false,
+    "D6_wet_equals_contents_1e-6": true,
+    "D7_wet_vs_dry_1e-4": true
+  },
+  "passed": false,
+  "wet_transactions": 62342
+}

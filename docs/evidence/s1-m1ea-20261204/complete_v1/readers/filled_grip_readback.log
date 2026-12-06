@@ -1,0 +1,19 @@
+{
+  "passed": false,
+  "checks": {
+    "source_snapshots": true,
+    "run_complete": false,
+    "no_native_failure": false,
+    "instrument_profile_snapshot": true,
+    "contiguous_frames": true,
+    "hold_lock_profile_snapshot": false,
+    "no_forced_release": true,
+    "contact_points_recorded": true,
+    "contact_points_sum_to_jaw_forces": true,
+    "ledge_block_impulse_share_and_mean": true,
+    "judged_blocks_for_every_lifted_body": true,
+    "body_in_tool_motion_bound": true,
+    "tool_lid_contact_bound": true,
+    "lid_contact_instrument_recorded": false
+  }
+}

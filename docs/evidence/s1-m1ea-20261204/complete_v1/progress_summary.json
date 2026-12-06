@@ -1,0 +1,143 @@
+{
+ "source": "attempt_1/progress.json (keys under 4 kB kept)",
+ "kept": {
+  "sim_s": 3302.0,
+  "samples": 33020,
+  "first_cap_s": {
+   "A": 85.11666666666666,
+   "B": 85.81666666666666
+  },
+  "filler_states": {
+   "A": "DONE",
+   "B": "DONE"
+  },
+  "completed_fills": {
+   "A": 16,
+   "B": 16
+  },
+  "contents_kg": {
+   "A000": 1.0065223812910662,
+   "A001": 1.0044995495246596,
+   "A002": 1.0051103210566832,
+   "A003": 1.0053562640762799,
+   "A004": 1.0052338383623258,
+   "A005": 1.004738968297108,
+   "A006": 1.0038674406924777,
+   "A007": 1.0026148203853555,
+   "A008": 1.0035953855572775,
+   "B000": 1.005679717755298,
+   "B001": 1.0030581948388468,
+   "B002": 1.005748692610291,
+   "B003": 1.005258355200962,
+   "B004": 1.0043916622880644,
+   "B005": 1.0031444796228142,
+   "B006": 1.0041307505591845,
+   "B007": 1.0046295901509756,
+   "B008": 1.0046347973192358,
+   "A009": 1.004088005764963,
+   "A010": 1.0040869828723125,
+   "A011": 1.0035863894183734,
+   "A012": 1.0025793847630666,
+   "A013": 1.0035077753885506,
+   "A014": 1.0014003436585224,
+   "A015": 1.0035191668942147,
+   "B009": 1.004140028941361,
+   "B010": 1.0031394849513031,
+   "B011": 1.0040750836865548,
+   "B012": 1.0019736394971268,
+   "B013": 1.0017236382297146,
+   "B014": 1.0031745681440096,
+   "B015": 1.0015611544328635
+  },
+  "tray_kg": 9.203748874142548e-13,
+  "capper_states": {
+   "A": "DONE",
+   "B": "DONE"
+  },
+  "closed_claim_counts": {
+   "A": 15,
+   "B": 15
+  },
+  "weigh_counts": {
+   "A": 14,
+   "B": 14
+  },
+  "first_pick_s": {
+   "A": 150.08333333333334,
+   "B": 150.85
+  },
+  "pick_proofs": {},
+  "q502_proof": {
+   "state": "READY_UNLOAD",
+   "item_id": "B009",
+   "lid_id": "LB009",
+   "verdict": "PASS",
+   "reason": "measured_contact_proof",
+   "hold_samples": 21,
+   "qualified_since_tick": 1835160,
+   "measured_force_range_N": [
+    1.853448510169983,
+    2.00276517868042
+   ],
+   "maximum_relative_displacement_m": 4.184259614703478e-05,
+   "scrap_reserved": false,
+   "recovery_qualified": false,
+   "reject_recovery_declared": true,
+   "scrap_count_before": null
+  },
+  "proof_image": {
+   "body_tag": null,
+   "lid_tag": null,
+   "robot_clear": true,
+   "body_position_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "body_speed_m_s": 0.0,
+   "deck_load_kg": 0.0,
+   "lid_relative_z_m": 0.0,
+   "lid_gap_m": 0.0,
+   "clamp_contact_N": [
+    0.0,
+    0.0
+   ],
+   "clamp_strokes_m": [
+    7.414817809747731e-07,
+    7.295608520641039e-07
+   ],
+   "gantry_y_m": 1.4305114748314196e-07,
+   "coarse_z_m": -0.0009274959564209428,
+   "fine_z_m": 0.0,
+   "fine_velocity_m_s": 0.0,
+   "hook_strokes_m": [
+    1.9550323482331322e-07,
+    3.743171691494851e-07
+   ],
+   "lid_pull_N": -0.0,
+   "scrap_count": 0,
+   "lid_position_m": null
+  },
+  "robot_motion_token": "U_OUT_SAFE:unload:B009",
+  "robot_motion_done": true,
+  "maximum_balance_kg_kg_J": [
+   6.834000032540644e-11,
+   4.851611598360658e-15,
+   0.0009272899478673935
+  ],
+  "numerical_roundoff_kg_kg_J": [
+   -4.4941828036826337e-13,
+   5.495126245312273e-20,
+   -5.0029484555125237e-08
+  ],
+  "wet_solver_events": 0,
+  "active_transfers": 0,
+  "falls": [],
+  "overlaps": []
+ },
+ "dropped_keys": [
+  "handling",
+  "outbound",
+  "supported_exports"
+ ]
+}

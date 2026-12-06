@@ -1,0 +1,18 @@
+python.exe : Traceback (most recent call last):
+At <scratchpad>\admission_
+probe.ps1:15 char:1
++ & $Pixi sim/materialflow/native_robot_cycle.py --output "$O/$Out" --r ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<root>\sim\materialflow\native
+_robot_cycle.py", line 102, in <module>
+    s1_caps=s1_campaign.check_horizon(args.maximum_sim_s,args.maximum_wall_s,args.order_count,plan,development_unadmitt
+ed=args.development_unadmitted)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<root>\sim\materialflow\s1_cam
+paign.py", line 102, in check_horizon
+    raise ValueError('Predeclare bounded finite commissioning horizon/orders')
+ValueError: Predeclare bounded finite commissioning horizon/orders
