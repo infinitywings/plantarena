@@ -1888,3 +1888,153 @@ So the recorded outputs do not change under revision 16.
 M1e-a probe and `-Build v4` follow below, with the complete_v2 declaration.
 
 **Revision 16 is adopted.**
+
+## complete_v1 wall-rate drift (read-only investigation, 6 December, written while revision 16 was accepted)
+
+**Scope.** Why complete_v1's frame cost rose from 90.4 to 108.6 ms per frame over 3,300 s simulated. The investigation
+used complete_v1's stored outputs only: no new run, no lock and no driver change. The scripts and their outputs are in
+`docs/evidence/s1-m1ea-20261204/drift_complete_v1/`. The only section-level timing available is `rev15_profile` (240 s);
+complete_v1 ran without `--profile-sections`. So the attribution below combines stored row sizes, offline re-timing
+and that profile's in-loop/offline ratio. It is an estimate, not a measurement in the loop.
+
+**What does not drift (measured, rejected).**
+- Dry PLC exchange (`dry_plc_trace`, `exchange_ms`): block C 14.2 to 13.1 ms, K 16.0 to 15.8 ms, S 16.8 to 14.3 ms
+  across the run. It falls slightly.
+- The robot job client: a constant 5,000 commands and replies per 250 s window.
+- The Q502 witness: flat at 68 to 70 KB per frame.
+
+**What grows (measured from the stored streams, decompressed bytes per row, first to last 250 s window).**
+
+| Stream | Rows per frame | First window | Last window | What grows |
+|---|---|---|---|---|
+| handling witness | 1 | 12.0 KB | 247.9 KB | `control.order_history` (`CellControl.summary()` puts the whole order history in every frame's row): 0 to 201 KB |
+| outbound witness | 1 | 13.1 KB | 94.7 KB | `control.transport` (4.2 to 48.5 KB) and `physical_items` |
+| capper witness | 2 | 8.3 KB | 26.0 KB | `pairs`, 1.0 to 15.0 per lane, and `retainers`: every capped pair is kept, also after shipment |
+| driver trace | 1/12 | 288.6 KB | 658.7 KB | `handling.order_history` (to 201 KB) and `capper` |
+| Q502 witness | 1 | 69.5 KB | 71.3 KB | (flat) |
+
+Over the run the rows written per frame grow from about 135 to about 520 KB. In-memory event logs also grow linearly:
+`reservation_events` by about 80,000 events per 250 s (about 1.06 million at the end, 158 MB of JSON), and
+`liquid_transfer_events` by 5,000 per 250 s. Neither is read per frame.
+
+**Offline cost of the growth.**
+- **JSON serialisation plus level-1 gzip.** The rows sampled in each window were re-serialised and compressed the way
+  the driver writes them (`time_rows.json`). The cost rises from 2.87 to 7.85 ms per frame: handling 0.21 to 2.43,
+  outbound 0.11 to 1.09, capper 0.35 to 1.49 (two rows), trace 0.52 to 0.96, Q502 flat at about 1.8.
+- **In-loop ratio.** In `rev15_profile` the corresponding sections (capper, handling, outbound and Q502 witness, and the
+  trace write) took 4.84 ms per frame in the loop, against 2.87 ms offline for complete_v1's first window: a ratio of
+  about 1.7.
+- **In-loop estimate.** About 8.4 ms per frame of growth.
+- **Capper pairs.** `CapperScene.read()` runs `seat_geometry`, the force dot and the relative speed for every lid-body
+  pair within 0.2 m. A capped pair stays within 0.2 m for the rest of the run: the boundary park moves a shipped body
+  and its lid together. Offline, a near pair costs 0.041 ms and a far pair 0.004 ms (`time_pairs.json`, numpy rotation
+  in place of pxr). The 28 added pairs cost about 1 ms offline. In `rev15_profile`, `capper_read` rose 0.76 ms while
+  about 6 pairs were added, about 0.13 ms per pair in the loop. So the estimate is about 1.6 to 3.6 ms per frame.
+
+**Accounting, by 250 s window.**
+- **Measured rise.** From the first window: +5.4 ms in the second window, +18.3 ms in the window at 3,000 s.
+- **Predicted rise.** Witness and trace serialisation (×1.7) plus capper pairs (0.13 ms each): +1.6 ms and +11.7 ms.
+- **The early step.** The second window's step (about +3.8 ms not predicted) happens while the boundary supply first
+  enables bodies. smoke_v7's regression found 0.64 ms per frame per enabled body; the enabled count is bounded after
+  that, because a shipped body is simulation-disabled.
+- **After 250 s.** The prediction explains about 10.1 of the measured 12.9 ms (about 78 %). About 2.8 ms over 2,750 s
+  is not attributed.
+
+**Ranked hypotheses.**
+1. **Growing per-frame witness and trace rows** (strong: measured sizes, offline timing). The handling witness alone
+   goes from 0.2 to 2.4 ms per frame offline, because the full order history is re-serialised 120 times per simulated
+   second. About 8 ms of the 18 ms, roughly 45 %.
+2. **Capper pairs that are never retired** (medium-strong: measured pair counts, offline timing and the rev15 trend).
+   Capped and shipped pairs stay in `geometries`, `pairs` and `retainers`. About 1.6 to 3.6 ms.
+3. **Early enabling of boundary bodies** (medium: timing coincides; smoke_v7 regression). About 3 to 4 ms, in the first
+   250 s only, then flat. It is a step, not a drift.
+4. **The heap growing with retained event logs** (low to medium, untested). About 1 million retained event dicts. Under
+   `gc.freeze` and CPython's 25 % rule for full collections, generation 2 should stay roughly constant per frame:
+   `rev15_profile` measured 0.02 to 0.06 ms. But generation 1 rose from 1.32 to 1.56 ms within 240 s, and cache effects
+   are not excluded. A candidate for the unattributed 2.8 ms.
+5. **Kit, PhysX or the host** (low, untested): `app.update()`, the physics step, Defender real-time scanning of about
+   17 GB of growing gzip files (real-time protection is on; exclusions are not readable without admin). Nothing in the
+   stored data separates these. OneDrive is not running, and no account is configured.
+
+**Proposal (not declared or implemented here).** A future revision, declared before use and verified like revision 15
+(byte identity of every output after decompression):
+- **(a) Identity-safe: cache the JSON of slow-changing sub-objects.** `order_history` changes only when an order
+  completes. `control.transport` and the capper retainers change only on events. The driver could keep each one's
+  serialised fragment with a version counter, and splice it into the row string with the same `json.dumps` settings.
+  The bytes written stay identical. A unit test can prove it against complete_v1's stored rows (splice versus full
+  dumps, equal strings). Expected saving: most of hypothesis 1's growth, about 5 to 7 ms per frame late in the run.
+- **(b) Not identity-safe, needs a capper re-qualification under its reference pin.** Retire a capper pair whose body
+  has been collected at the boundary: skip it in `read()` and drop it from the witness. This changes the capper witness
+  content and the pinned capper, so it waits for the capper fast path decision.
+- **(c) Measurement first.** A `-Profile` segment late in a run (for example a C3 restart from a late checkpoint) would
+  measure hypotheses 2, 4 and 5 directly.
+
+None of these changes complete_v2, which runs at revision 15 plus revision 16 exactly as declared.
+
+## Eighth continuation (6 December, at 4bb9bea): the D1 completion run `complete_v2` (declared before the run)
+
+**Goal.** As complete_v1: run the coupled single-batch D1 smoke to the completion of its 20 declared orders. This is a
+gate run (Tier A), with one series, judged on fixed criteria by the existing readers. Nothing is admitted or qualified
+(`--development-unadmitted` stays). The only difference from complete_v1 is revision 16, through the plant gate-C build
+v4.
+
+**Series.** `complete_v2`, one attempt, under the runtime lock.
+
+**Arguments.** These are complete_v1's (its `series.json` `cycle_args`), except `--cell-plc-build plc_build_v4`
+instead of `plc_build_v3`:
+
+```
+setup/launch_m1ea_20261204.ps1 -Step stage -Build v4
+setup/launch_m1ea_20261204.ps1 -Step run   -Series complete_v2 -Build v4 -Feedforward -MaxWallS 64800 -MinFreeGB 150
+setup/launch_m1ea_20261204.ps1 -Step audit -Series complete_v2 -Build v4 -Feedforward
+setup/launch_m1ea_20261204.ps1 -Step restore
+```
+
+**Build v4 (done before this declaration).**
+- **Probe.** The M1e-a probe ran with the isaacsim stub: exit 97, manifest `manifest_probe_v4`.
+- **Manifest difference.** Against complete_v1's run manifest it differs in exactly seven source hashes, all from
+  revision 16: the dry program and its constants, the plant C1 program and its constants, the plant C2 program and its
+  constants, and `sim/materialflow/dry_plc.py`. The plan, the arguments and every other source hash are equal.
+- **The first probe is kept.** It is kept as `manifest_probe_v4_lf`. It also differed in
+  `plc/robot_cell/RobotCellControl.st`, because the acceptance's regeneration had rewritten that file with LF line
+  endings: the same content, other bytes. The file was restored byte-equal to the main checkout, as in complete_v1, and
+  the probe was repeated.
+- **Gate-C program.** `-Step build -Build v4` generated, compiled and built it (all exit 0). Against `plc_build_v3`, it
+  differs only in the revision-16 lines (`TokLeft`: the declaration, the exit branch, the clear, the `VCTokItem` gate
+  line and the shipment loop). Its constants differ only in the program hashes and the source manifest path.
+- **Staged and checked.** After `-Step stage -Build v4`, all 24 files of the build receipt hash-match the checkout.
+
+**Run environment.**
+- The worktree's tracked files are byte-equal to the main checkout, except the files committed since (revision 16 and
+  this document).
+- `external/` and the input output folders are junctions to the main checkout's, as in complete_v1.
+
+**Preconditions, checked before start.**
+- No other Isaac, robot or native-line run is active, and the runtime lock is free (the launcher waits for it).
+- Ports 7472, 15205 and 15206 are free.
+- At least 150 GB is free on C: (`-MinFreeGB 150`; 300.2 GB at declaration). complete_v1 wrote 22 GB.
+
+**Expected, not criteria.**
+- **Course to 3,302.5 s.** complete_v1's course is reproduced to its fault point, 3,302.5 s simulated. Revision 16
+  leaves the PLC's outputs identical wherever the token never names a departed body, and in complete_v1 that first
+  happens at its last shipment.
+- **Endpoint.** The driver then holds the component endpoint for `endpoint_stability_s` (1 s) and stops near 3,304 s.
+  The simulated limit is 3,500 s.
+- **Wall time.** About 40,700 s at complete_v1's rate, inside 64,800 s.
+
+**Pass criteria.** Criteria 1 to 6 of complete_v1 ("Sixth continuation"), unchanged and judged on the same readers,
+with the same single exception (`admitted_not_development_run`):
+1. D3 in-tool motion.
+2. Motion continuity.
+3. No fault.
+4. Joint velocity: 4'a and 4'b.
+5. Completion at the driver's own endpoint.
+6. Every check of every declared reader.
+
+No bound changes.
+
+**Readers.** As complete_v1, into `complete_v2_readers/`. The wall rate is read with `setup/frame_wall_rate.py` and
+reported, not judged.
+
+**What counts as failure, and what happens after one.** As complete_v1. Every failure is preserved. A reader-only fault
+gets a declared reader revision and a re-read of the stored run into a fresh folder, not a new run.
