@@ -147,7 +147,7 @@ class DryPLCLoop:
         self.ready = json.loads(line[6:])
         relay = None if native else WslRelaySocket(dry_plc.PORT, _wsl_path(ROOT))
         self.client = dry_plc.DryPLCClient(dry_plc.PORT, relay=relay)
-        self.log = gzip.open(self.output / 'dry_plc_trace.jsonl.gz', 'wt', encoding='utf-8')
+        self.log = gzip.open(self.output / 'dry_plc_trace.jsonl.gz', 'wt', encoding='utf-8', compresslevel=1)  # M1e-a revision 15b
         self.journal = (self.output / 'dry_plc_journal.jsonl').open('x', buffering=1) if self.journaled else None
         if self.replay_cfg:
             F = self.replay_cfg['until_frame']

@@ -1,0 +1,50 @@
+{
+ "rev15_before": {
+  "final_sim_s": 240.0,
+  "failure_reason": null,
+  "error": null,
+  "first_cap_s": {
+   "A": 85.11666666666666,
+   "B": 85.81666666666666
+  },
+  "first_pick_s": {
+   "A": 150.08333333333334,
+   "B": 150.85
+  },
+  "falls": [],
+  "overlaps": [],
+  "profile_sections_file_present": false
+ },
+ "rev15_after": {
+  "final_sim_s": 240.0,
+  "failure_reason": null,
+  "error": null,
+  "first_cap_s": {
+   "A": 85.11666666666666,
+   "B": 85.81666666666666
+  },
+  "first_pick_s": {
+   "A": 150.08333333333334,
+   "B": 150.85
+  },
+  "falls": [],
+  "overlaps": [],
+  "profile_sections_file_present": false
+ },
+ "rev15_profile": {
+  "final_sim_s": 240.0,
+  "failure_reason": null,
+  "error": null,
+  "first_cap_s": {
+   "A": 85.11666666666666,
+   "B": 85.81666666666666
+  },
+  "first_pick_s": {
+   "A": 150.08333333333334,
+   "B": 150.85
+  },
+  "falls": [],
+  "overlaps": [],
+  "profile_sections_file_present": true
+ }
+}

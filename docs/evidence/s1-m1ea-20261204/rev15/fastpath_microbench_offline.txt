@@ -1,0 +1,9 @@
+snapshot frame robot_contact: old 15.87 ms, new (all reused) 1.43 ms
+  capper A: lids 30 bodies 60: old 8.72 ms, new 0.56 ms
+  capper B: lids 30 bodies 60: old 8.77 ms, new 0.53 ms
+snapshot frame capper_pair: old 14.87 ms, new (all reused) 1.48 ms
+  capper A: lids 30 bodies 60: old 9.21 ms, new 0.55 ms
+  capper B: lids 30 bodies 60: old 9.10 ms, new 0.64 ms
+snapshot frame first_caps: old 13.60 ms, new (all reused) 1.29 ms
+  capper A: lids 30 bodies 60: old 8.59 ms, new 0.36 ms
+  capper B: lids 30 bodies 60: old 8.70 ms, new 0.38 ms
