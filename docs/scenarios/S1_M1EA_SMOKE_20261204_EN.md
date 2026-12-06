@@ -1726,3 +1726,109 @@ Whichever is chosen must be identical in the PLC source and in the twin. Its tes
 case, in both the PLC and the twin.
 
 Then declare `complete_v2` with the same arguments and the 64,800 s wall limit, and run it.
+
+## Seventh continuation (6 December, at ba22562): revision 16, the motion-token item after its body leaves (declared before any change)
+
+**Why.** complete_v1 shows that no finite order set can reach the driver's endpoint at revision 15: the block-C identity
+gate refuses the motion-token item word `CTokItem` as soon as the body it names has left the testbed. This happens
+whenever the robot makes no further motion before that body ships or is exchanged out, which is always true of the last
+body. Revision 16 changes that one gate rule, in the PLC and in its twin identically. Nothing else in the run changes.
+
+**What the word is.** `CTokItem` is the item of the robot's own motion token (kind, state, item), the report of its last
+motion. The cell compares it with its own current item by code equality only (`TokItem = Item` in the R2 cell
+statements; `motion_token == self.token()` in the twin). It is never turned into a slot. Body codes are unique per body
+(lane times 1000 plus its index) and are never reused; only slots are reused.
+
+**Options considered.**
+
+- (b) The handling image clears the token item at shipment. Rejected. The token is the robot's report, not a PLC-side
+  record. Clearing only the item in the driver would forge a sensor word, and would leave a half token: the kind and
+  state of an unload with item 0, which decodes as `<state>:unload:idle`. It would put boundary-shipment knowledge into
+  the handling-image builder in `native_robot_cycle.py`. The twin's gate would not change at all, so the rule would
+  live outside both the PLC and the twin. It would also not cover a body exchanged out by `IdExit`.
+- (a1) Admit any code that was ever bound. Rejected. A slot's `Code` is overwritten when the slot is reused, so the
+  rule would fail again as soon as a new boundary body takes the freed slot while the token still names the departed
+  body (a starved line after a planned stop, S1 W5). Remembering every departed code needs unbounded memory.
+- (a2) Gate the token item only while the cell commands a motion. Rejected. It would stop refusing a genuinely unknown
+  code in the token word whenever the cell is idle.
+- (a3) **Chosen: remember exactly the departed token.** The PLC keeps one word, `TokLeft` (initially 0):
+  1. When a slot is freed, by `IdExit` at the top of the block-C gate or by a shipment after `O.Step`, and the token
+     item word of the same block-C image names that slot's body, `TokLeft` takes that code.
+  2. At each block-C gate, before the code words are checked, `TokLeft` is cleared if the token item word differs from
+     it.
+  3. The token item word is admitted if it is 0, a bound code, or equal to `TokLeft` (which is then non-zero).
+
+**Why (a3) does not weaken detection anywhere else.**
+
+- `TokLeft` can only hold a code that was bound when its slot was freed and that the token named at that moment. A
+  code that was never bound can never equal it, so a genuinely unknown code in the token word is refused exactly as
+  before, at every point.
+- Every other code word (`CQTag`, `CBodyTag`, `CEntryTag[1..2]`, `CPickCand[1..2]`, `ORecItem`, `KBody`, `FItem`,
+  `WBody`), every mask bit and every high-slot word is gated exactly as before. A departed body named in any of them is
+  still fault 1.
+- A departed code that comes back into the token word after the token named anything else is refused (the clearing in
+  step 2). The exemption covers only a token that has named the body continuously since before it left.
+- No register, output word, fault code, controller statement, reader or plan changes. The cell sees the same words.
+  Where the token never names a departed body, which is every recorded trace before complete_v1's last shipment, the
+  PLC's outputs are identical bit for bit.
+
+**Exact changes.**
+
+1. `plc/dry_line/DryLineProgram.st.in`: the variable `TokLeft : INT := 0`; step 1 in the `IdExit` branch and in the
+   shipment loop after `O.Step`; step 2 before the block-C code words; step 3 on the `VCTokItem` line.
+2. `sim/materialflow/dry_plc.py`, `DryTwin`: the same three steps in `admit` and `_gate` (block C) and in the shipment
+   loop of `scan_c`. The twin keeps the token item word of the block-C image it admitted (`tok_word`). Class defaults
+   `tok_left = tok_word = 0` keep earlier pickled twins and bare test twins working.
+3. The committed generated programs are regenerated from their recorded manifests: dry (R4), plant (C1), plant C2 and
+   plant gate C. The R2 cell program does not change. `plc/plant_c3` is not regenerated, as in W1, S0-6P and W4.
+4. `setup/check_s1_w4_slots.py`: four new declared variants (below). The seven W4 variants are unchanged.
+5. `tests/test_s1_w4_slots.py`: twin and PLC-source tests (below).
+6. `setup/launch_m1ea_20261204.ps1`: `-Build v4` (the plant gate-C build from the revision-16 templates). The default
+   and the earlier builds are unchanged.
+7. `docs/scenarios/S1_W4_PLC_IDENTITY_SLOTS_20261204_EN.md`: an amendment pointing here. No earlier result is edited.
+
+**New parity variants** (open loop on the R4-0 trace with W1's parity variant manifest and its `collect` intervention,
+as the W4 variants). They edit only the token item word, plus one binding and one exit; the PLC and the twin see the same
+inputs. The twin cell reaches `ORDERS_COMPLETE` at tick 282,720 and A000 ships at tick 292,230 (a twin-only check at
+ba22562), so from tick 285,000 the overlay does not touch the cell's motions.
+
+| Variant | Inputs | Expected |
+|---|---|---|
+| `token_shipped` | `CTokItem` = A000 (1001) on every block C from tick 285,000 | No fault. A000 ships (tick 292,230) while the token names it, and the token keeps naming it to the end (about 455 block-C transactions). 0 mismatches; `IdFrees` 1. |
+| `token_exited` | B009 bound at tick 216,000 and never shown; `CTokItem` = B009 from tick 285,000; `IdExit` B009 at tick 288,000; B010 bound at tick 291,000 | No fault. B010 reuses B009's slot (19) while the token still names B009. 0 mismatches; `IdBinds` 2, `IdFrees` 2 (B009's exit and A000's shipment). |
+| `token_unknown` | `CTokItem` = A030 (never bound) from tick 285,000 | Fault 1 with 1031 at tick 285,000, in the PLC and the twin. |
+| `token_returns` | `CTokItem` = A000 from tick 285,000; B000 from 600 ticks after A000's shipment; A000 again from 1,200 ticks after it | Fault 1 with 1001 at the first block C at or after the shipment tick plus 1,200, in the PLC and the twin. |
+
+**Pre-change control (twin only).** The variants are added to the checker first, before any gate change. Run on the
+unchanged twin, `token_shipped` must fault (1, 1001) at tick 292,260, the first block C after A000's shipment, as
+complete_v1 did. This shows the variant reproduces the finding. Its output is kept.
+
+**Unit tests** (`tests/test_s1_w4_slots.py`, on a bare twin):
+- a token that names a body exchanged out by `IdExit` in the same image is admitted, then and in later images, also
+  after the slot is rebound to a new body;
+- a token that names a body freed by shipment is admitted in later images;
+- a genuinely unknown code in the token word is refused (fault 1), with and without a departed token on record;
+- a departed code is refused after the token named something else (cleared), and in any other code word (`CQTag`,
+  `CPickCand`) even while the token is exempt;
+- the PLC source: `TokLeft` is declared, set in the exit branch and in the shipment loop, cleared before the code words,
+  and the `VCTokItem` gate line admits only `TokLeft`; the regenerated committed programs contain it.
+
+**Acceptance (declared now; launcher `docs/evidence/s1-m1ea-20261204/rev16/launch_rev16_v1.ps1`, under the runtime
+lock).** All of these must hold:
+
+1. Unit tests: `test_s1_w4_slots`, `test_s1_w1_parity`, `test_s1_w5_planned_stop`, `test_s1_w3b_join`,
+   `test_s1_w3a_runner`, `test_s06p_registers`, `test_frame_fastpath`, every `test_m1ea_*` and every
+   `test_materialflow_*` pass.
+2. On the parity variant build: the four token variants as in the table, with 0 mismatches before any fault and the
+   PLC's `IdFault`/`IdFaultCode` equal to the twin's after it; the seven W4 variants and W1's six variants pass their
+   own checks.
+3. Every program regenerated from its recorded manifest equals the committed one.
+4. On the default dry program, plant C2 and the C2 build: R4-P1 replay, gap and repeat; S0-6P end to end (received,
+   diverted, refused); C2-P1 replay and both denials; C3-P1 with six restarts. Each passes, and each row or chain hash
+   equals the one W5's acceptance recorded in `docs/evidence/s1-w5-20261204/` (`plc_trace_sha256_of_rows`,
+   `legacy_projection_sha256_of_rows`, `w1_projection_sha256_of_rows`, `rows_sha256`, `w1_projection_rows_sha256`,
+   `chain_sha256`). The programs changed, so this is the identity that matters: no recorded output changes.
+5. The default plant gate-C program compiles and builds; the M1e-a probe and `-Build v4` build succeed.
+
+Any failure is preserved. A fix is a further declared revision, recorded here before it is applied. `complete_v2` is
+declared separately, after this acceptance, and before it runs.
