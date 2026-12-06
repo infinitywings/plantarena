@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "W1_wet_plc_mode": true,
+    "W2_one_transaction_per_tick": true,
+    "W3_every_coupled_scan_at_its_tick": true,
+    "W4_images_acknowledged_no_latch": true,
+    "W5_twin_clean": true,
+    "W6_rows_and_hash": true
+  },
+  "passed": true,
+  "transactions": 47031,
+  "join_tick": 29318,
+  "coupled_steps": 17714
+}

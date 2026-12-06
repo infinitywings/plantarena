@@ -1,0 +1,8 @@
+{
+ "checks": {
+  "G1_one_causal_trace": true,
+  "G2_signal_and_layer_maps": true,
+  "G3_command_to_physical_response": true
+ },
+ "passed": true
+}

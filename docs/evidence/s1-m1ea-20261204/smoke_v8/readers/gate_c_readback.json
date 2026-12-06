@@ -1,0 +1,144 @@
+{
+  "case": "outputs\\s1_m1ea_20261204\\smoke_v8\\attempt_1",
+  "checks": {
+    "G1_one_causal_trace": true,
+    "G2_signal_and_layer_maps": true,
+    "G3_command_to_physical_response": true
+  },
+  "passed": true,
+  "causal_trace": {
+    "records": 236046,
+    "counts": {
+      "plant": 47033,
+      "wet": 47031,
+      "native": 75,
+      "dry:K": 35428,
+      "dry:C": 35428,
+      "job": 35428,
+      "goal": 195,
+      "physics": 17714,
+      "dry:S": 17714
+    },
+    "raw_counts": {
+      "dry:K": 35428,
+      "dry:C": 35428,
+      "dry:S": 17714,
+      "wet": 47031,
+      "native": 75,
+      "plant": 47033,
+      "job": 35428,
+      "goal": 195,
+      "physics": 17714
+    },
+    "order_ok": true,
+    "parents_ok": true,
+    "missing_links": {
+      "wet_without_plant": 0,
+      "coupled_wet_without_request": 0,
+      "native_without_wet": 0,
+      "job_without_C": 0
+    },
+    "chain_equal": true
+  },
+  "signal_map": {
+    "signals": 615,
+    "required": 611,
+    "missing": [],
+    "complete_fields": true,
+    "active_heads": [
+      "line1_fill_a",
+      "line2_fill_b"
+    ],
+    "expected_heads": [
+      "line1_fill_a",
+      "line2_fill_b"
+    ]
+  },
+  "witnesses": {
+    "pairs": {
+      "belt_speed": 1975,
+      "filler_mechanism": 135,
+      "dosing_head": 45,
+      "wet_valve": 83,
+      "robot_goal": 195
+    },
+    "recount": {
+      "belt_speed": 1975,
+      "filler_mechanism": 135,
+      "dosing_head": 45,
+      "wet_valve": 83,
+      "robot_goal": 195
+    },
+    "judged": {
+      "belt_speed": 1973,
+      "filler_mechanism": 135,
+      "dosing_head": 45,
+      "wet_valve": 65,
+      "robot_goal": 194
+    },
+    "all_within_bound": {
+      "belt_speed": true,
+      "filler_mechanism": true,
+      "dosing_head": true,
+      "wet_valve": true,
+      "robot_goal": true
+    },
+    "receipts_within_one_tick": true,
+    "robot_targets_leave_hold": true,
+    "summary": {
+      "belt_speed": {
+        "pairs": 1975,
+        "judged": 1973,
+        "receipt_only": 2,
+        "with_response": 1973,
+        "max_latency_s": 0.1,
+        "bound_s": 0.2,
+        "within_bound": 1973,
+        "end_of_record": 2
+      },
+      "filler_mechanism": {
+        "pairs": 135,
+        "judged": 135,
+        "receipt_only": 0,
+        "with_response": 135,
+        "max_latency_s": 0.1,
+        "bound_s": 0.3,
+        "within_bound": 135,
+        "end_of_record": 0
+      },
+      "dosing_head": {
+        "pairs": 45,
+        "judged": 45,
+        "receipt_only": 0,
+        "with_response": 45,
+        "max_latency_s": 0.0,
+        "bound_s": 0.3,
+        "within_bound": 45,
+        "end_of_record": 0
+      },
+      "wet_valve": {
+        "pairs": 83,
+        "judged": 65,
+        "receipt_only": 18,
+        "with_response": 65,
+        "max_latency_s": 0.1,
+        "bound_s": 1.0,
+        "within_bound": 65,
+        "end_of_record": 0,
+        "receipts_within_one_tick": 83
+      },
+      "robot_goal": {
+        "pairs": 195,
+        "judged": 194,
+        "receipt_only": 1,
+        "with_response": 194,
+        "max_latency_s": 0.25,
+        "bound_s": 0.5,
+        "within_bound": 194,
+        "end_of_record": 0,
+        "target_leaves_hold": 195
+      }
+    }
+  },
+  "reader_sha256": "68b19e74a762b17ee51e55d529808456cca8c3cbb580e407b94619a6417ab1f0"
+}

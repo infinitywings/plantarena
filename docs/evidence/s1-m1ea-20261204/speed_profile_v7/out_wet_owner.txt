@@ -1,0 +1,6 @@
+req 46740 pub 46740
+pre-join wall span 448.67654995700286 native s 2931.4
+post-join wall span 36016.180565945004
+pre wall_duration: n=29318 sum=259.0s mean=8.84ms p50=7.50 p90=9.83 p99=37.77 max=1294.4
+post wall_duration: n=17422 sum=184.7s mean=10.60ms p50=8.11 p90=10.74 p99=53.47 max=441.5
+post idle (publish -> next request): n=17421 sum=35831.5s mean=2056.80ms p50=2062.38 p90=2272.22 p99=2441.82 max=17357.4

@@ -1,0 +1,486 @@
+[
+  {
+    "event": "original_body_robot_receipt",
+    "tick": 110995,
+    "item_id": "A000",
+    "metrics": {
+      "body_weight_N": 10.973301215171814,
+      "ledge_normal_N": 10.8474702835083,
+      "total_grip_vertical_N": 11.086515627801418,
+      "q502_support_N": 0,
+      "source_support_N": 0,
+      "lift_above_source_m": 0.12186301158918122,
+      "body_relative_to_tool_m": [
+        0.0004641882404170338,
+        0.0006231797185172595,
+        -0.005007378333098057
+      ],
+      "toe_floor_errors_m": [
+        8.816302143888066e-08,
+        1.0364000680995744e-06
+      ]
+    }
+  },
+  {
+    "event": "original_body_supported_q502_receipt",
+    "tick": 121080,
+    "item_id": "A000",
+    "metrics": {
+      "body_weight_N": 10.973301215171814,
+      "ledge_normal_N": 0,
+      "total_grip_vertical_N": 0,
+      "q502_support_N": 11.110649108886719,
+      "source_support_N": 0,
+      "lift_above_source_m": 4.493597605126354e-09,
+      "body_relative_to_tool_m": [
+        0.0004635739945374091,
+        0.0006226264945893474,
+        0.0018377840081951057
+      ],
+      "toe_floor_errors_m": [
+        0.0068390989610553,
+        0.006838992326262547
+      ]
+    }
+  },
+  {
+    "event": "original_body_robot_receipt",
+    "tick": 200245,
+    "item_id": "B000",
+    "metrics": {
+      "body_weight_N": 10.965034421682358,
+      "ledge_normal_N": 11.232768058776855,
+      "total_grip_vertical_N": 11.027309119701385,
+      "q502_support_N": 0,
+      "source_support_N": 0,
+      "lift_above_source_m": 0.12186618765271573,
+      "body_relative_to_tool_m": [
+        -1.322056548032614e-05,
+        5.1211741510722224e-05,
+        -0.004988968445205763
+      ],
+      "toe_floor_errors_m": [
+        2.93777426031705e-07,
+        8.047159860691266e-08
+      ]
+    }
+  },
+  {
+    "event": "original_body_supported_q502_receipt",
+    "tick": 210330,
+    "item_id": "B000",
+    "metrics": {
+      "body_weight_N": 10.965034421682358,
+      "ledge_normal_N": 0,
+      "total_grip_vertical_N": 0,
+      "q502_support_N": 11.102688789367676,
+      "source_support_N": 0,
+      "lift_above_source_m": -9.033598313834545e-10,
+      "body_relative_to_tool_m": [
+        -4.023377399663777e-06,
+        5.295530088990335e-05,
+        0.001837313339311447
+      ],
+      "toe_floor_errors_m": [
+        0.006838687376063954,
+        0.006838442222647935
+      ]
+    }
+  },
+  {
+    "event": "original_body_robot_receipt",
+    "tick": 289525,
+    "item_id": "A001",
+    "metrics": {
+      "body_weight_N": 10.953456934690475,
+      "ledge_normal_N": 11.289619445800781,
+      "total_grip_vertical_N": 11.058518871665001,
+      "q502_support_N": 0,
+      "source_support_N": 0,
+      "lift_above_source_m": 0.12186391572785849,
+      "body_relative_to_tool_m": [
+        0.0005033470630040576,
+        0.000629737470619307,
+        -0.005006961091789898
+      ],
+      "toe_floor_errors_m": [
+        7.703033107209212e-09,
+        8.322557620982218e-07
+      ]
+    }
+  },
+  {
+    "event": "original_body_supported_q502_receipt",
+    "tick": 299610,
+    "item_id": "A001",
+    "metrics": {
+      "body_weight_N": 10.953456934690475,
+      "ledge_normal_N": 0,
+      "total_grip_vertical_N": 0,
+      "q502_support_N": 11.090770721435547,
+      "source_support_N": 0,
+      "lift_above_source_m": -5.5267225573807366e-08,
+      "body_relative_to_tool_m": [
+        0.0005024365595954604,
+        0.0006285286121938006,
+        0.001837365657191685
+      ],
+      "toe_floor_errors_m": [
+        0.006838563405630653,
+        0.006838576497932361
+      ]
+    }
+  },
+  {
+    "event": "original_body_robot_receipt",
+    "tick": 378775,
+    "item_id": "B001",
+    "metrics": {
+      "body_weight_N": 10.939317197799683,
+      "ledge_normal_N": 11.223257064819336,
+      "total_grip_vertical_N": 11.049401640892029,
+      "q502_support_N": 0,
+      "source_support_N": 0,
+      "lift_above_source_m": 0.1218650778032937,
+      "body_relative_to_tool_m": [
+        -1.2263773631516202e-05,
+        0.0001594502058673354,
+        -0.004989266330303888
+      ],
+      "toe_floor_errors_m": [
+        1.3270422704464435e-07,
+        7.08954238301529e-07
+      ]
+    }
+  },
+  {
+    "event": "original_body_supported_q502_receipt",
+    "tick": 388860,
+    "item_id": "B001",
+    "metrics": {
+      "body_weight_N": 10.939317197799683,
+      "ledge_normal_N": 0,
+      "total_grip_vertical_N": 0,
+      "q502_support_N": 11.076287269592285,
+      "source_support_N": 0,
+      "lift_above_source_m": 7.663298429161358e-08,
+      "body_relative_to_tool_m": [
+        -3.3679122069844276e-06,
+        0.0001614658017938537,
+        0.0018373731137898885
+      ],
+      "toe_floor_errors_m": [
+        0.0068387510731840045,
+        0.006838918127415619
+      ]
+    }
+  },
+  {
+    "event": "original_body_robot_receipt",
+    "tick": 468085,
+    "item_id": "A002",
+    "metrics": {
+      "body_weight_N": 10.959449161291124,
+      "ledge_normal_N": 11.920873165130615,
+      "total_grip_vertical_N": 11.074394643306732,
+      "q502_support_N": 0,
+      "source_support_N": 0,
+      "lift_above_source_m": 0.12186411119156348,
+      "body_relative_to_tool_m": [
+        0.0002646299663414591,
+        0.0006648726496968204,
+        -0.005007198575962339
+      ],
+      "toe_floor_errors_m": [
+        7.110696189915888e-07,
+        3.6922019415464025e-07
+      ]
+    }
+  },
+  {
+    "event": "original_body_supported_q502_receipt",
+    "tick": 478170,
+    "item_id": "A002",
+    "metrics": {
+      "body_weight_N": 10.959449161291124,
+      "ledge_normal_N": 0,
+      "total_grip_vertical_N": 0,
+      "q502_support_N": 11.096872329711914,
+      "source_support_N": 0,
+      "lift_above_source_m": 6.410573005766196e-08,
+      "body_relative_to_tool_m": [
+        0.0002636013007819203,
+        0.0006654228602023558,
+        0.0018373697681860904
+      ],
+      "toe_floor_errors_m": [
+        0.006838739642659672,
+        0.006838755157765129
+      ]
+    }
+  },
+  {
+    "event": "original_body_robot_receipt",
+    "tick": 557335,
+    "item_id": "B002",
+    "metrics": {
+      "body_weight_N": 10.965711529254914,
+      "ledge_normal_N": 11.337699890136719,
+      "total_grip_vertical_N": 11.043491497635841,
+      "q502_support_N": 0,
+      "source_support_N": 0,
+      "lift_above_source_m": 0.12186676095332072,
+      "body_relative_to_tool_m": [
+        -1.2327906666781958e-05,
+        0.00022621127111034303,
+        -0.004988550784955383
+      ],
+      "toe_floor_errors_m": [
+        2.648270217356363e-07,
+        1.4151943254075983e-07
+      ]
+    }
+  },
+  {
+    "event": "original_body_supported_q502_receipt",
+    "tick": 567420,
+    "item_id": "B002",
+    "metrics": {
+      "body_weight_N": 10.965711529254914,
+      "ledge_normal_N": 0,
+      "total_grip_vertical_N": 0,
+      "q502_support_N": 11.102688789367676,
+      "source_support_N": 0,
+      "lift_above_source_m": -5.568413985468368e-08,
+      "body_relative_to_tool_m": [
+        -3.844064773434452e-06,
+        0.00022911625057165936,
+        0.0018371349241368435
+      ],
+      "toe_floor_errors_m": [
+        0.006838748982999972,
+        0.006838630282559183
+      ]
+    }
+  },
+  {
+    "event": "original_body_robot_receipt",
+    "tick": 646645,
+    "item_id": "A003",
+    "metrics": {
+      "body_weight_N": 10.96186172246933,
+      "ledge_normal_N": 11.240134716033936,
+      "total_grip_vertical_N": 11.064289178699255,
+      "q502_support_N": 0,
+      "source_support_N": 0,
+      "lift_above_source_m": 0.12186472261210313,
+      "body_relative_to_tool_m": [
+        -7.885367605805173e-07,
+        0.00038375120245875646,
+        -0.00500690353591919
+      ],
+      "toe_floor_errors_m": [
+        2.3873939977714365e-08,
+        3.032632659299983e-07
+      ]
+    }
+  },
+  {
+    "event": "original_body_supported_q502_receipt",
+    "tick": 656730,
+    "item_id": "A003",
+    "metrics": {
+      "body_weight_N": 10.96186172246933,
+      "ledge_normal_N": 0,
+      "total_grip_vertical_N": 0,
+      "q502_support_N": 11.099262237548828,
+      "source_support_N": 0,
+      "lift_above_source_m": 2.204701088359684e-09,
+      "body_relative_to_tool_m": [
+        -2.0563654594162405e-06,
+        0.00038438690256299284,
+        0.0018374331401490767
+      ],
+      "toe_floor_errors_m": [
+        0.006838685705005128,
+        0.006838634104021538
+      ]
+    }
+  },
+  {
+    "event": "original_body_robot_receipt",
+    "tick": 735865,
+    "item_id": "B003",
+    "metrics": {
+      "body_weight_N": 10.960900440216065,
+      "ledge_normal_N": 11.621917247772217,
+      "total_grip_vertical_N": 11.09518837928772,
+      "q502_support_N": 0,
+      "source_support_N": 0,
+      "lift_above_source_m": 0.12186543988800702,
+      "body_relative_to_tool_m": [
+        -1.2925302167163651e-05,
+        0.0001713756006742148,
+        -0.0049898025946992705
+      ],
+      "toe_floor_errors_m": [
+        3.9240670132029143e-07,
+        9.170036959563199e-07
+      ]
+    }
+  },
+  {
+    "event": "original_body_supported_q502_receipt",
+    "tick": 745950,
+    "item_id": "B003",
+    "metrics": {
+      "body_weight_N": 10.960900440216065,
+      "ledge_normal_N": 0,
+      "total_grip_vertical_N": 0,
+      "q502_support_N": 11.098126411437988,
+      "source_support_N": 0,
+      "lift_above_source_m": -1.1562257384856167e-07,
+      "body_relative_to_tool_m": [
+        -4.5001751572459785e-06,
+        0.0001735057175309599,
+        0.0018371943605167559
+      ],
+      "toe_floor_errors_m": [
+        0.006838385839944436,
+        0.00683869511862676
+      ]
+    }
+  },
+  {
+    "event": "original_body_robot_receipt",
+    "tick": 825175,
+    "item_id": "A004",
+    "metrics": {
+      "body_weight_N": 10.960660704374314,
+      "ledge_normal_N": 10.866835594177246,
+      "total_grip_vertical_N": 11.069041714072227,
+      "q502_support_N": 0,
+      "source_support_N": 0,
+      "lift_above_source_m": 0.12186432638281441,
+      "body_relative_to_tool_m": [
+        -1.0835766333958366e-06,
+        0.0003093610266175315,
+        -0.005006964492259177
+      ],
+      "toe_floor_errors_m": [
+        4.6743239960622684e-07,
+        1.5988260074900618e-07
+      ]
+    }
+  },
+  {
+    "event": "original_body_supported_q502_receipt",
+    "tick": 835260,
+    "item_id": "A004",
+    "metrics": {
+      "body_weight_N": 10.960660704374314,
+      "ledge_normal_N": 0,
+      "total_grip_vertical_N": 0,
+      "q502_support_N": 11.098015785217285,
+      "source_support_N": 0,
+      "lift_above_source_m": 6.759168125203274e-08,
+      "body_relative_to_tool_m": [
+        -2.1157740939303146e-06,
+        0.00031047749942249823,
+        0.0018372541284039335
+      ],
+      "toe_floor_errors_m": [
+        0.006838676237796555,
+        0.006838579933085523
+      ]
+    }
+  },
+  {
+    "event": "original_body_robot_receipt",
+    "tick": 914395,
+    "item_id": "B004",
+    "metrics": {
+      "body_weight_N": 10.95239858865738,
+      "ledge_normal_N": 12.44142198562622,
+      "total_grip_vertical_N": 11.057041943073273,
+      "q502_support_N": 0,
+      "source_support_N": 0,
+      "lift_above_source_m": 0.12186493788928476,
+      "body_relative_to_tool_m": [
+        -1.2984042272142243e-05,
+        9.57349251597576e-05,
+        -0.004989862433746808
+      ],
+      "toe_floor_errors_m": [
+        3.831384096097956e-08,
+        1.3685887805814367e-06
+      ]
+    }
+  },
+  {
+    "event": "original_body_supported_q502_receipt",
+    "tick": 924480,
+    "item_id": "B004",
+    "metrics": {
+      "body_weight_N": 10.95239858865738,
+      "ledge_normal_N": 0,
+      "total_grip_vertical_N": 0,
+      "q502_support_N": 11.089343070983887,
+      "source_support_N": 0,
+      "lift_above_source_m": 1.6759857390802324e-08,
+      "body_relative_to_tool_m": [
+        -4.380599513902376e-06,
+        9.733180770865236e-05,
+        0.0018373133838494415
+      ],
+      "toe_floor_errors_m": [
+        0.006838569343451346,
+        0.006838437838284646
+      ]
+    }
+  },
+  {
+    "event": "original_body_robot_receipt",
+    "tick": 1003675,
+    "item_id": "A005",
+    "metrics": {
+      "body_weight_N": 10.955805176496506,
+      "ledge_normal_N": 11.300987720489502,
+      "total_grip_vertical_N": 11.059223994612694,
+      "q502_support_N": 0,
+      "source_support_N": 0,
+      "lift_above_source_m": 0.12186519788471006,
+      "body_relative_to_tool_m": [
+        -7.299451496470977e-07,
+        0.0005614025535342042,
+        -0.005007318101698984
+      ],
+      "toe_floor_errors_m": [
+        9.820436102439545e-07,
+        9.858441153698383e-08
+      ]
+    }
+  },
+  {
+    "event": "original_body_supported_q502_receipt",
+    "tick": 1013760,
+    "item_id": "A005",
+    "metrics": {
+      "body_weight_N": 10.955805176496506,
+      "ledge_normal_N": 0,
+      "total_grip_vertical_N": 0,
+      "q502_support_N": 11.092323303222656,
+      "source_support_N": 0,
+      "lift_above_source_m": -1.6638807021074342e-07,
+      "body_relative_to_tool_m": [
+        -2.2963803739695745e-06,
+        0.0005628428780432694,
+        0.0018373739740278026
+      ],
+      "toe_floor_errors_m": [
+        0.006838514807945208,
+        0.006838986818163001
+      ]
+    }
+  }
+]

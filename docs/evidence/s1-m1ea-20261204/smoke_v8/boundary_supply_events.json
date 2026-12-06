@@ -1,0 +1,865 @@
+[
+  {
+    "event": "pools_parked",
+    "tick": 0,
+    "body_pool": [
+      "A009",
+      "A010",
+      "A011",
+      "A012",
+      "A013",
+      "A014",
+      "A015",
+      "A016",
+      "A017",
+      "A018",
+      "A019",
+      "A020",
+      "A021",
+      "A022",
+      "A023",
+      "A024",
+      "A025",
+      "A026",
+      "A027",
+      "A028",
+      "A029",
+      "B009",
+      "B010",
+      "B011",
+      "B012",
+      "B013",
+      "B014",
+      "B015",
+      "B016",
+      "B017",
+      "B018",
+      "B019",
+      "B020",
+      "B021",
+      "B022",
+      "B023",
+      "B024",
+      "B025",
+      "B026",
+      "B027",
+      "B028",
+      "B029"
+    ],
+    "lid_pool": {
+      "A": [
+        "LA006",
+        "LA007",
+        "LA008",
+        "LA009",
+        "LA010",
+        "LA011",
+        "LA012",
+        "LA013",
+        "LA014",
+        "LA015",
+        "LA016",
+        "LA017",
+        "LA018",
+        "LA019",
+        "LA020",
+        "LA021",
+        "LA022",
+        "LA023",
+        "LA024",
+        "LA025",
+        "LA026",
+        "LA027",
+        "LA028",
+        "LA029"
+      ],
+      "B": [
+        "LB006",
+        "LB007",
+        "LB008",
+        "LB009",
+        "LB010",
+        "LB011",
+        "LB012",
+        "LB013",
+        "LB014",
+        "LB015",
+        "LB016",
+        "LB017",
+        "LB018",
+        "LB019",
+        "LB020",
+        "LB021",
+        "LB022",
+        "LB023",
+        "LB024",
+        "LB025",
+        "LB026",
+        "LB027",
+        "LB028",
+        "LB029"
+      ]
+    },
+    "simulation_disabled": true
+  },
+  {
+    "event": "body_supplied",
+    "tick": 40380,
+    "lane": "A",
+    "item_id": "A009",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_A",
+    "supplied_count": 1,
+    "stock_remaining": 20,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_supplied",
+    "tick": 40380,
+    "lane": "B",
+    "item_id": "B009",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_B",
+    "supplied_count": 1,
+    "stock_remaining": 20,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 40440,
+    "item_id": "A009",
+    "zone": "STAGE08_A",
+    "support_N": 1.0993163585662842,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.3500000536441803,
+      0.15999973535537715
+    ]
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 40440,
+    "item_id": "B009",
+    "zone": "STAGE08_B",
+    "support_N": 1.0993164777755737,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.7500000596046448,
+      0.15999979496002192
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 58380,
+    "lane": "A",
+    "item_id": "A010",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_A",
+    "supplied_count": 2,
+    "stock_remaining": 19,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_supplied",
+    "tick": 58380,
+    "lane": "B",
+    "item_id": "B010",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_B",
+    "supplied_count": 2,
+    "stock_remaining": 19,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 58440,
+    "item_id": "A010",
+    "zone": "STAGE08_A",
+    "support_N": 1.0993162393569946,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.3500000536441803,
+      0.15999973535537715
+    ]
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 58440,
+    "item_id": "B010",
+    "zone": "STAGE08_B",
+    "support_N": 1.0993164777755737,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.7500000596046448,
+      0.15999979496002192
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 100200,
+    "lane": "A",
+    "item_id": "A011",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_A",
+    "supplied_count": 3,
+    "stock_remaining": 18,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 100260,
+    "item_id": "A011",
+    "zone": "STAGE08_A",
+    "support_N": 1.0993163585662842,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.3500000536441803,
+      0.15999973535537715
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 100620,
+    "lane": "B",
+    "item_id": "B011",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_B",
+    "supplied_count": 3,
+    "stock_remaining": 18,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 100680,
+    "item_id": "B011",
+    "zone": "STAGE08_B",
+    "support_N": 1.0993164777755737,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.7500000596046448,
+      0.15999979496002192
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 141840,
+    "lane": "A",
+    "item_id": "A012",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_A",
+    "supplied_count": 4,
+    "stock_remaining": 17,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 141900,
+    "item_id": "A012",
+    "zone": "STAGE08_A",
+    "support_N": 1.0993163585662842,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.3500000536441803,
+      0.15999973535537715
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 142680,
+    "lane": "B",
+    "item_id": "B012",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_B",
+    "supplied_count": 4,
+    "stock_remaining": 17,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 142740,
+    "item_id": "B012",
+    "zone": "STAGE08_B",
+    "support_N": 1.0993164777755737,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.7500000596046448,
+      0.15999979496002192
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 184080,
+    "lane": "A",
+    "item_id": "A013",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_A",
+    "supplied_count": 5,
+    "stock_remaining": 16,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 184140,
+    "item_id": "A013",
+    "zone": "STAGE08_A",
+    "support_N": 1.0993163585662842,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.3500000536441803,
+      0.15999973535537715
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 185400,
+    "lane": "B",
+    "item_id": "B013",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_B",
+    "supplied_count": 5,
+    "stock_remaining": 16,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 185460,
+    "item_id": "B013",
+    "zone": "STAGE08_B",
+    "support_N": 1.0993164777755737,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.7500000596046448,
+      0.15999979496002192
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 226680,
+    "lane": "A",
+    "item_id": "A014",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_A",
+    "supplied_count": 6,
+    "stock_remaining": 15,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 226740,
+    "item_id": "A014",
+    "zone": "STAGE08_A",
+    "support_N": 1.0993163585662842,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.3500000536441803,
+      0.15999973535537715
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 228480,
+    "lane": "B",
+    "item_id": "B014",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_B",
+    "supplied_count": 6,
+    "stock_remaining": 15,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 228540,
+    "item_id": "B014",
+    "zone": "STAGE08_B",
+    "support_N": 1.0993164777755737,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.7500000596046448,
+      0.15999979496002192
+    ]
+  },
+  {
+    "event": "lid_refill",
+    "tick": 232680,
+    "lane": "A",
+    "sender": "EXTERNAL_SUPPLY",
+    "lids": [
+      {
+        "lid_id": "LA006",
+        "slot": 0
+      },
+      {
+        "lid_id": "LA007",
+        "slot": 2
+      },
+      {
+        "lid_id": "LA008",
+        "slot": 3
+      },
+      {
+        "lid_id": "LA009",
+        "slot": 4
+      },
+      {
+        "lid_id": "LA010",
+        "slot": 5
+      }
+    ],
+    "magazine_count_before": 1,
+    "magazine_count_after": 6,
+    "capper_idle": true,
+    "free_slots": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "supplied_count": 5,
+    "pool_remaining": 19
+  },
+  {
+    "event": "lid_refill",
+    "tick": 234960,
+    "lane": "B",
+    "sender": "EXTERNAL_SUPPLY",
+    "lids": [
+      {
+        "lid_id": "LB006",
+        "slot": 0
+      },
+      {
+        "lid_id": "LB007",
+        "slot": 2
+      },
+      {
+        "lid_id": "LB008",
+        "slot": 3
+      },
+      {
+        "lid_id": "LB009",
+        "slot": 4
+      },
+      {
+        "lid_id": "LB010",
+        "slot": 5
+      }
+    ],
+    "magazine_count_before": 1,
+    "magazine_count_after": 6,
+    "capper_idle": true,
+    "free_slots": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "supplied_count": 5,
+    "pool_remaining": 19
+  },
+  {
+    "event": "body_supplied",
+    "tick": 269220,
+    "lane": "A",
+    "item_id": "A015",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_A",
+    "supplied_count": 7,
+    "stock_remaining": 14,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 269280,
+    "item_id": "A015",
+    "zone": "STAGE08_A",
+    "support_N": 1.0993162393569946,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.3500000536441803,
+      0.15999973535537715
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 271500,
+    "lane": "B",
+    "item_id": "B015",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_B",
+    "supplied_count": 7,
+    "stock_remaining": 14,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 271560,
+    "item_id": "B015",
+    "zone": "STAGE08_B",
+    "support_N": 1.0993164777755737,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.7500000596046448,
+      0.15999979496002192
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 312180,
+    "lane": "A",
+    "item_id": "A016",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_A",
+    "supplied_count": 8,
+    "stock_remaining": 13,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 312240,
+    "item_id": "A016",
+    "zone": "STAGE08_A",
+    "support_N": 1.0993163585662842,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.3500000536441803,
+      0.15999973535537715
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 315000,
+    "lane": "B",
+    "item_id": "B016",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_B",
+    "supplied_count": 8,
+    "stock_remaining": 13,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 315060,
+    "item_id": "B016",
+    "zone": "STAGE08_B",
+    "support_N": 1.0993164777755737,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.7500000596046448,
+      0.15999979496002192
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 362400,
+    "lane": "A",
+    "item_id": "A017",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_A",
+    "supplied_count": 9,
+    "stock_remaining": 12,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 362460,
+    "item_id": "A017",
+    "zone": "STAGE08_A",
+    "support_N": 1.0993163585662842,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.3500000536441803,
+      0.15999973535537715
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 451560,
+    "lane": "B",
+    "item_id": "B017",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_B",
+    "supplied_count": 9,
+    "stock_remaining": 12,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 451620,
+    "item_id": "B017",
+    "zone": "STAGE08_B",
+    "support_N": 1.0993164777755737,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.7500000596046448,
+      0.15999979496002192
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 540900,
+    "lane": "A",
+    "item_id": "A018",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_A",
+    "supplied_count": 10,
+    "stock_remaining": 11,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 540960,
+    "item_id": "A018",
+    "zone": "STAGE08_A",
+    "support_N": 1.0993163585662842,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.3500000536441803,
+      0.15999973535537715
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 630180,
+    "lane": "B",
+    "item_id": "B018",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_B",
+    "supplied_count": 10,
+    "stock_remaining": 11,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 630240,
+    "item_id": "B018",
+    "zone": "STAGE08_B",
+    "support_N": 1.0993163585662842,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.7500000596046448,
+      0.15999979496002192
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 719460,
+    "lane": "A",
+    "item_id": "A019",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_A",
+    "supplied_count": 11,
+    "stock_remaining": 10,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 719520,
+    "item_id": "A019",
+    "zone": "STAGE08_A",
+    "support_N": 1.0993163585662842,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.3500000536441803,
+      0.15999973535537715
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 808680,
+    "lane": "B",
+    "item_id": "B019",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_B",
+    "supplied_count": 11,
+    "stock_remaining": 10,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 808740,
+    "item_id": "B019",
+    "zone": "STAGE08_B",
+    "support_N": 1.0993164777755737,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.7500000596046448,
+      0.15999979496002192
+    ]
+  },
+  {
+    "event": "body_supplied",
+    "tick": 898020,
+    "lane": "A",
+    "item_id": "A020",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_A",
+    "supplied_count": 12,
+    "stock_remaining": 9,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 898080,
+    "item_id": "A020",
+    "zone": "STAGE08_A",
+    "support_N": 1.0993163585662842,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.3500000536441803,
+      0.15999973535537715
+    ]
+  },
+  {
+    "event": "lid_refill",
+    "tick": 950640,
+    "lane": "B",
+    "sender": "EXTERNAL_SUPPLY",
+    "lids": [
+      {
+        "lid_id": "LB011",
+        "slot": 0
+      },
+      {
+        "lid_id": "LB012",
+        "slot": 2
+      },
+      {
+        "lid_id": "LB013",
+        "slot": 3
+      },
+      {
+        "lid_id": "LB014",
+        "slot": 4
+      },
+      {
+        "lid_id": "LB015",
+        "slot": 5
+      }
+    ],
+    "magazine_count_before": 1,
+    "magazine_count_after": 6,
+    "capper_idle": true,
+    "free_slots": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "supplied_count": 10,
+    "pool_remaining": 14
+  },
+  {
+    "event": "body_supplied",
+    "tick": 987180,
+    "lane": "B",
+    "item_id": "B020",
+    "sender": "EXTERNAL_SUPPLY",
+    "zone": "STAGE08_B",
+    "supplied_count": 12,
+    "stock_remaining": 9,
+    "infeed_free": true,
+    "blocking": [],
+    "belt_speed_m_s": 0.0
+  },
+  {
+    "event": "body_entry_confirmed",
+    "tick": 987240,
+    "item_id": "B020",
+    "zone": "STAGE08_B",
+    "support_N": 1.0993164777755737,
+    "position_cell_m": [
+      7.6999993324279785,
+      -0.7500000596046448,
+      0.15999979496002192
+    ]
+  },
+  {
+    "event": "lid_refill",
+    "tick": 1019400,
+    "lane": "A",
+    "sender": "EXTERNAL_SUPPLY",
+    "lids": [
+      {
+        "lid_id": "LA011",
+        "slot": 1
+      },
+      {
+        "lid_id": "LA012",
+        "slot": 2
+      },
+      {
+        "lid_id": "LA013",
+        "slot": 3
+      },
+      {
+        "lid_id": "LA014",
+        "slot": 4
+      },
+      {
+        "lid_id": "LA015",
+        "slot": 5
+      }
+    ],
+    "magazine_count_before": 1,
+    "magazine_count_after": 6,
+    "capper_idle": true,
+    "free_slots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "supplied_count": 10,
+    "pool_remaining": 14
+  }
+]

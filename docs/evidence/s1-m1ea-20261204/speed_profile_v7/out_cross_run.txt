@@ -1,0 +1,11 @@
+11-17 plant_plc_c2_20261117/c2_v1/attempt_2                      sim    509 ms/fr  70.5 bodies=18 plan=robot_packaging_native_line_v3.json
+11-18 plant_gc_20261118/path_preflight_r13/attempt_1             sim    284 ms/fr  54.9 bodies=18 plan=None
+11-19 plant_gc_20261118/gc_v3/attempt_1                          sim    817 ms/fr  71.4 bodies=18 plan=robot_packaging_native_line_dual_v1.json
+12-02 s01n_20261201/acceptance_v5                                sim   2196 ms/fr  68.8 bodies=18 plan=None
+12-03 s02n_20261203/acceptance_v1                                sim   1164 ms/fr  74.1 bodies=18 plan=None
+12-04 s1_m1ea_20261204/smoke_v5/attempt_1                        sim    475 ms/fr 164.4 bodies=18 plan=robot_packaging_native_line_hfix_s1_dev1.json
+12-04 s1_m1ea_20261204/smoke_v6/attempt_1                        sim    475 ms/fr 162.0 bodies=18 plan=robot_packaging_native_line_hfix_s1_dev1.json
+12-04 s1_m1ea_20261204/smoke_v7/attempt_1                        sim   1741 ms/fr 172.2 bodies=18 plan=robot_packaging_native_line_hfix_s1_dev1.json
+12-05 d3ff_20261205/ff_on_v1/attempt_1                           sim    488 ms/fr  67.3 bodies=18 plan=robot_packaging_commissioning_v3.json
+12-05 d3ff_20261205/ff_off_v1/attempt_1                          sim    340 ms/fr  62.2 bodies=18 plan=robot_packaging_commissioning_v3.json
+12-05 d3ff_20261205/ff_on_v2/attempt_1                           sim    340 ms/fr  63.0 bodies=18 plan=robot_packaging_commissioning_v3.json

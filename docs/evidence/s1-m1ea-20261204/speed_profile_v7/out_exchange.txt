@@ -1,0 +1,6 @@
+dry_plc_trace.jsonl.gz rows 87092 keys ['frame', 'block', 'tick', 'seq', 'written', 'qw', 'ql', 'exchange_ms', 'mismatch', 'rebuilt_ok', 'decoded']
+ tick range 30 1045110
+  exchange_ms: n=87092 sum=1269126.0 mean=14.572 p50=13.910 p90=18.530 p99=20.690 max=239.075
+wet_plc_trace.jsonl rows 46735 keys ['tick', 'seq', 'qw', 'ql', 'exchange_ms', 'diff', 'plc_phase', 'twin_phase', 'req', 'dose', 'plc_phases', 'twin_phases']
+ tick range 1 46735
+  exchange_ms: n=46735 sum=251637.2 mean=5.384 p50=4.201 p90=10.773 p99=11.262 max=14.717
