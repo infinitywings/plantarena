@@ -256,6 +256,89 @@ class GateTests(unittest.TestCase):
         self.assertEqual(self.twin().admit(self.c_block(IdExit=[code('A002')], OPres=[1 << 2, 0])), (5, 3))
 
 
+class TokenAfterDepartureTests(unittest.TestCase):
+    """M1e-a revision 16 (S1_M1EA_SMOKE "Seventh continuation"): the motion-token item word CTokItem may keep naming the
+    body of the robot's last motion after that body left (TokLeft in DryLineProgram.st.in, tok_left in DryTwin)."""
+    twin, c_block, s_block = GateTests.twin, GateTests.c_block, GateTests.s_block
+
+    def ship(self, tw, *items):
+        """The twin's shipment step (DryTwin._free_shipped) for bodies the outbound side reports shipped."""
+        tw.outbound = type('O', (), {'shipped': [{'item_id': i} for i in items]})()
+        tw.n_shipped = 0
+        tw._free_shipped()
+
+    def test_token_after_exit_is_admitted_also_after_slot_reuse(self):
+        tw = self.twin()
+        tw.ids.bind(B, code('B009'))
+        slot = tw.ids.slot_of(code('B009'))
+        self.assertIsNone(tw.admit(self.c_block(CTokItem=[code('B009')])))
+        self.assertIsNone(tw.admit(self.c_block(IdExit=[code('B009')], CTokItem=[code('B009')])))
+        self.assertEqual((tw.ids.slot_of(code('B009')), tw.tok_left), (0, code('B009')))
+        self.assertIsNone(tw.admit(self.c_block(CTokItem=[code('B009')])))
+        self.assertIsNone(tw.admit(self.s_block(IdBind=[0, code('B010')])))
+        self.assertEqual(tw.ids.slot_of(code('B010')), slot)  # the freed slot is reused by a new body
+        self.assertIsNone(tw.admit(self.c_block(CTokItem=[code('B009')])))
+        self.assertFalse(tw.halted)
+
+    def test_token_after_shipment_is_admitted(self):
+        tw = self.twin()
+        self.assertIsNone(tw.admit(self.c_block(CTokItem=[code('B004')])))  # B004 still bound
+        self.ship(tw, 'A003', 'B004')
+        self.assertEqual((tw.ids.slot_of(code('B004')), tw.ids.frees, tw.tok_left), (0, 2, code('B004')))
+        for _ in range(3):
+            self.assertIsNone(tw.admit(self.c_block(CTokItem=[code('B004')])))
+        self.assertFalse(tw.halted)
+
+    def test_shipment_of_another_body_does_not_exempt(self):
+        tw = self.twin()
+        self.assertIsNone(tw.admit(self.c_block(CTokItem=[code('B004')])))
+        self.ship(tw, 'A003')
+        self.assertEqual(tw.tok_left, 0)
+        self.assertEqual(tw.admit(self.c_block(CTokItem=[code('A003')])), (1, code('A003')))
+
+    def test_genuinely_unknown_token_is_refused(self):
+        self.assertEqual(self.twin().admit(self.c_block(CTokItem=[code('A030')])), (1, code('A030')))
+        tw = self.twin()  # with a departed token on record
+        tw.admit(self.c_block(IdExit=[code('A002')], CTokItem=[code('A002')]))
+        self.assertEqual(tw.tok_left, code('A002'))
+        self.assertEqual(tw.admit(self.c_block(CTokItem=[code('A030')])), (1, code('A030')))
+
+    def test_departed_code_refused_after_the_token_moved_on(self):
+        tw = self.twin()
+        self.assertIsNone(tw.admit(self.c_block(CTokItem=[code('B004')])))
+        self.ship(tw, 'B004')
+        self.assertIsNone(tw.admit(self.c_block(CTokItem=[code('B004')])))
+        self.assertIsNone(tw.admit(self.c_block(CTokItem=[code('B001')])))  # the next motion: cleared
+        self.assertEqual(tw.tok_left, 0)
+        self.assertEqual(tw.admit(self.c_block(CTokItem=[code('B004')])), (1, code('B004')))
+
+    def test_departed_code_in_any_other_word_is_refused(self):
+        for word, value in (('CQTag', [code('B004')]), ('CPickCand', [0, code('B004')]), ('ORecItem', [code('B004')])):
+            tw = self.twin()
+            tw.admit(self.c_block(CTokItem=[code('B004')]))
+            self.ship(tw, 'B004')
+            self.assertEqual(tw.admit(self.c_block(CTokItem=[code('B004')], **{word: value})), (1, code('B004')), word)
+
+    def test_plc_source(self):
+        program = (ROOT / 'plc/dry_line/DryLineProgram.st.in').read_text(encoding='utf-8')
+        lines = [ln.strip() for ln in program.splitlines()]
+        self.assertIn('TokLeft : INT := 0;', lines)
+        self.assertIn('IF VIdExit[1] = VCTokItem[1] THEN TokLeft := VIdExit[1]; END_IF;', lines)
+        clear = lines.index('IF VCTokItem[1] <> TokLeft THEN TokLeft := 0; END_IF;')
+        gate = lines.index('IF IdF = 0 AND NOT Ids.Known(C := VCTokItem[1]) AND (TokLeft = 0 OR VCTokItem[1] <> TokLeft) '
+                           'THEN IdF := 1; IdV := VCTokItem[1]; END_IF;')
+        self.assertEqual(gate, clear + 1)
+        self.assertIn('IF IdF = 0 AND NOT Ids.Known(C := VCQTag[1]) THEN IdF := 1; IdV := VCQTag[1]; END_IF;', lines)
+        ship = lines.index('FOR M := 1 TO O.ShipN DO')
+        self.assertEqual(lines[ship + 1:ship + 5], [
+            'IF VCTokItem[1] <> 0 AND Ids.IsBound(Slot := O.ShipSlot[M]) AND Ids.CodeOf(Slot := O.ShipSlot[M]) = VCTokItem[1] THEN',
+            'TokLeft := VCTokItem[1];', 'END_IF;', 'Ids.Free(Slot := O.ShipSlot[M]);'])
+        for path in ('plc/dry_line/DryLineControl.st', 'plc/plant/PlantControl.st', 'plc/plant_c2/PlantControl.st',
+                     'plc/plant_gc/PlantControl.st'):
+            text = (ROOT / path).read_text(encoding='utf-8')
+            self.assertIn('IF VCTokItem[1] <> TokLeft THEN TokLeft := 0; END_IF;', text, path)
+
+
 class OrderCountTests(unittest.TestCase):
     def test_zero_is_unbounded_and_negative_refused(self):
         for bad in (-1, 1.0, None):

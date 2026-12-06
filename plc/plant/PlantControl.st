@@ -3393,6 +3393,8 @@ VAR
   HW : WORD;
   HB, HM : LWORD;
   IdMsgOk : BOOL;
+  (* M1e-a revision 16: the code of a body that left (exit or shipment) while the motion-token item word named it *)
+  TokLeft : INT := 0;
   (* S1 W5 planned stop (docs/scenarios/S1_W5_PLANNED_STOP_20261204_EN.md): 0 run, 1 stopping, 2 stopped, 3 resuming *)
   PsState, PsAck, PsRefused, PsMask, PsHeld : INT := 0;
   PStopWetHeld : BOOL := FALSE;  (* written by the wet statements of a plant program; constants in the dry program *)
@@ -3944,9 +3946,15 @@ IF Req_1 <> AckVal THEN
         M := Ids.SlotOf(C := VIdExit[1]);
         IF M = 0 THEN IdF := 6; IdV := VIdExit[1];
         ELSIF TI.Holds(Item := M) OR O.Holds(Item := M) THEN IdF := 6; IdV := VIdExit[1];
-        ELSE Ids.Free(Slot := M); END_IF;
+        ELSE
+          Ids.Free(Slot := M);
+          IF VIdExit[1] = VCTokItem[1] THEN TokLeft := VIdExit[1]; END_IF;
+        END_IF;
       END_IF;
-      IF IdF = 0 AND NOT Ids.Known(C := VCTokItem[1]) THEN IdF := 1; IdV := VCTokItem[1]; END_IF;
+      (* M1e-a revision 16: the motion-token item word may keep naming the body of the robot's last motion after that body
+         left (TokLeft); any other token clears it, and every other code word is gated as before *)
+      IF VCTokItem[1] <> TokLeft THEN TokLeft := 0; END_IF;
+      IF IdF = 0 AND NOT Ids.Known(C := VCTokItem[1]) AND (TokLeft = 0 OR VCTokItem[1] <> TokLeft) THEN IdF := 1; IdV := VCTokItem[1]; END_IF;
       IF IdF = 0 AND NOT Ids.Known(C := VCQTag[1]) THEN IdF := 1; IdV := VCQTag[1]; END_IF;
       IF IdF = 0 AND NOT Ids.Known(C := VCBodyTag[1]) THEN IdF := 1; IdV := VCBodyTag[1]; END_IF;
       IF IdF = 0 AND NOT Ids.Known(C := VCEntryTag[1]) THEN IdF := 1; IdV := VCEntryTag[1]; END_IF;
@@ -4036,8 +4044,13 @@ IF Req_1 <> AckVal THEN
       O.Step(Tick := Tick, Present := OPresArr, Fully := OFullyArr, Approach := OApprArr, Seated := OSeatArr, Stopped := OStopArr,
              Encoder := OEncArr, Belt := OBeltArr, Available := OAvailArr, ETag := ETagArr, ELoad := ELoadArr,
              ERobotClear := EClearArr, EReleased := ERelArr, EStopped := EStopArr);
-      (* S1 W4: a body shipped at the boundary frees its slot *)
-      FOR M := 1 TO O.ShipN DO Ids.Free(Slot := O.ShipSlot[M]); END_FOR;
+      (* S1 W4: a body shipped at the boundary frees its slot (M1e-a revision 16: TokLeft if the token names it) *)
+      FOR M := 1 TO O.ShipN DO
+        IF VCTokItem[1] <> 0 AND Ids.IsBound(Slot := O.ShipSlot[M]) AND Ids.CodeOf(Slot := O.ShipSlot[M]) = VCTokItem[1] THEN
+          TokLeft := VCTokItem[1];
+        END_IF;
+        Ids.Free(Slot := O.ShipSlot[M]);
+      END_FOR;
     END_IF;
     (* the R2 image, now from this program's own controllers *)
     NReady := 0;

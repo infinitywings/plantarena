@@ -26,8 +26,10 @@
 # the series wrapper's --wall-timeout-s is MaxWallS + 3000 (39000 at the default, the earlier value). The driver admits more
 # than 36,000 s only for a --development-unadmitted run of a plan that is not an S1 plan, up to 64,800 s. -MinFreeGB
 # (default 0, no check) makes the run step refuse to start, after taking the lock, when drive C: has less free space.
+# Revision 16 (M1e-a smoke doc, "Seventh continuation"): -Build v4 is the plant gate-C build from the revision-16 templates
+# (the block-C gate's TokLeft); v1..v3 and the default are unchanged.
 param([Parameter(Mandatory)][ValidateSet('probe','build','stage','run','audit','restore')][string]$Step,[string]$Series='smoke_v1',
-  [ValidateSet('v1','v2','v3')][string]$Build='v2',[string]$Readers='',[switch]$Feedforward,[double]$MaxSimS=3500,[switch]$Profile,
+  [ValidateSet('v1','v2','v3','v4')][string]$Build='v2',[string]$Readers='',[switch]$Feedforward,[double]$MaxSimS=3500,[switch]$Profile,
   [double]$MaxWallS=36000,[double]$MinFreeGB=0)
 $Root=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $Root

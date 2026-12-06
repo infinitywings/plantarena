@@ -548,3 +548,16 @@ What this shows:
   checked in the generated program text and in `CellControl` only.
 - **`plc_iec` and the standalone R2 program are unchanged.**
 - **No whole-testbed gate.**
+
+## Amendment (6 December): M1e-a revision 16, the motion-token item after its body leaves
+
+The M1e-a completion run complete_v1 found a gap in the block-C identity gate described here. The gate refuses the
+motion-token item word `CTokItem` as soon as the body it names has left the testbed, by shipment or by `IdExit`. This
+happens when the robot makes no further motion before that body leaves, which is always true of the last body.
+Revision 16 changes that one gate rule, in the PLC (`plc/dry_line/DryLineProgram.st.in`, one word `TokLeft`) and in
+`DryTwin` identically: the token item word is also admitted when it equals the code of the body that left while the
+token named it, until the token names anything else. Every other code word, mask bit, high-slot word and fault is
+unchanged. A genuinely unknown code in the token word is still fault 1. Four declared parity variants are added to
+`setup/check_s1_w4_slots.py` (`token_shipped`, `token_exited`, `token_unknown`, `token_returns`); the seven variants
+above are unchanged. The declaration, the options considered, the acceptance and its results are in
+`docs/scenarios/S1_M1EA_SMOKE_20261204_EN.md`, "Seventh continuation" and after. No result above is edited.

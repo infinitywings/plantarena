@@ -354,6 +354,11 @@ def view_s(v, layout):
 class DryTwin:
     pstop = pstop_key = None  # S1 W5 class defaults: twins pickled before W5 (C3 checkpoints) restore without them
     pstop_wet = 3
+    # M1e-a revision 16 (S1_M1EA_SMOKE "Seventh continuation"; DryLineProgram.st.in TokLeft): tok_word is the CTokItem
+    # word of the block-C image last admitted; tok_left the code of a body that left (exit or shipment) while that word
+    # named it, admitted in the token word for as long as the word keeps naming it. Class defaults: earlier pickled twins
+    # and bare test twins start without a departed token.
+    tok_word = tok_left = 0
 
     def __init__(self, m, layout):
         from sim.materialflow.capping import CapControl
@@ -417,11 +422,11 @@ class DryTwin:
         return (any(r['item_id'] == item for r in o.collect_requests.values())
                 or any(v[0] == item for v in o.rest_start.values()))
 
-    def _gate(self, v, prefix, n_zones, code_words):
+    def _gate(self, v, prefix, n_zones, code_words, tok_left=0):
         ids = self.ids
         for name in code_words:
             for code in v.get(name, ()):
-                if code and not ids.slot_of(code):
+                if code and not ids.slot_of(code) and not (name == 'CTokItem' and tok_left and code == tok_left):
                     raise IdentityFault(1, code)
         his = v.get(prefix + 'Hi') or [0] * n_zones
         for z, h in enumerate(his, 1):
@@ -448,12 +453,17 @@ class DryTwin:
         try:
             if block == 1:
                 code = values.get('IdExit', [0])[0]
+                tok = self.tok_word = values.get('CTokItem', [0])[0]
                 if code:
                     s = ids.slot_of(code)
                     if not s or self._exit_blocked(cell_plc.item_name(code)):
                         raise IdentityFault(6, code)
                     ids.free(s)
-                self._gate(values, 'O', len(self.layout.outbound), C_CODE_WORDS)
+                    if code == tok:  # revision 16, step 1: the token names the body that just left
+                        self.tok_left = code
+                if tok != self.tok_left:  # revision 16, step 2: the token moved on
+                    self.tok_left = 0
+                self._gate(values, 'O', len(self.layout.outbound), C_CODE_WORDS, self.tok_left)
             elif block == 2:
                 for code in values.get('KBody', ()):
                     if code and not ids.slot_of(code):
@@ -466,6 +476,18 @@ class DryTwin:
         except IdentityFault as f:
             ids.fault = (f.code, f.value)
         return ids.fault
+
+    def _free_shipped(self):
+        """S1 W4: a body shipped at the boundary frees its slot (after the outbound step, as the PLC after O.Step).
+        Revision 16, step 1: if the admitted block-C image's token word names the shipped body, tok_left takes its code."""
+        for row in self.outbound.shipped[self.n_shipped:]:
+            code = cell_plc.item_code(row['item_id'])
+            s = self.ids.slot_of(code)
+            if s:
+                if self.tok_word and code == self.tok_word:
+                    self.tok_left = code
+                self.ids.free(s)
+        self.n_shipped = len(self.outbound.shipped)
 
     def reconcile(self, tick, item_id, witness):
         """S0-6P: decide the held delivery of item_id on a native witness (OutboundControl.reconcile_held) and return the
@@ -481,11 +503,7 @@ class DryTwin:
         if self.outbound.collection is not None:  # S1 W1: as the PLC reads OColPause before its outbound step
             self.outbound.set_collection(not paused)
         self.out_cmd = self.outbound.step(tick, out_images, entries)
-        for row in self.outbound.shipped[self.n_shipped:]:  # S1 W4: a body shipped at the boundary frees its slot
-            s = self.ids.slot_of(cell_plc.item_code(row['item_id']))
-            if s:
-                self.ids.free(s)
-        self.n_shipped = len(self.outbound.shipped)
+        self._free_shipped()
         claimed = {row['item_id'] for row in self.outbound.pending.values() if row['reported_received_tick'] is not None}
         ready = tuple(ReadyBody(c, L, float(self.weighs[L].claims[c]['reported_gross_kg']))
                       for L, c in cands.items() if c and c in self.weighs[L].claims)
