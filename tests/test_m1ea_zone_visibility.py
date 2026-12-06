@@ -59,7 +59,8 @@ class ZoneVisibilityTest(unittest.TestCase):
     def test_block_c_outbound_images_from_the_sensed_items(self):
         # Revision 12b (finding 10): the refused block-C image came from OutboundScene.instruments, not instrument_image.
         src = (ROOT / 'sim/materialflow/native_robot_cycle.py').read_text(encoding='utf-8')
-        call = src[:src.index('d=dry_loop.scan_c(')].rsplit('\n', 2)[-2]
+        # The nearest outbound_scene.instruments call before block C (revision 15d put a timer lap between them).
+        call = next(l for l in reversed(src[:src.index('d=dry_loop.scan_c(')].split('\n')) if 'outbound_scene.instruments(' in l)
         self.assertIn('outbound_scene.instruments(zone_visibility.sensed(items,None,removed=boundary_removals),', call)
 
 

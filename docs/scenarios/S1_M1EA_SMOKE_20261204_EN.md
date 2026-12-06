@@ -1452,3 +1452,32 @@ Either way, the 36,000 s wall limit would stop the run between about 2,700 and 3
   - It adds the restore path and its history (the OPC UA idle timeout) as a new failure risk, in the run meant to
     show completion.
 - **When C3 is right.** C3 is the tool for recovering a crashed run, not for fitting a run under a wall limit.
+
+### Exemption 6 and the re-read (declared 5 December, after the merge, before any re-read)
+
+The identity gate's comparison reader missed fields that are not simulation values. This is a reader-only fault,
+so under the tiered-acceptance rule it gets a declared reader revision and a re-read of the three stored segments.
+Nothing is rerun. The simulation streams are not touched: every per-frame stream, trace, witness, event and result
+field keeps its earlier comparison. Exemption 6 (`setup/compare_run_identity.py --exemption-6`, applied together with
+`--precheck-exemptions`) covers exactly these fields:
+
+1. `dry_plc_summary.json`: `ready.pid` (the WSL process id).
+2. `native_line/owner/io_events.jsonl`: `pid` and `group` on `process_started` events.
+3. `loaded_modules.json`: `modules` is compared as a multiset of lower-cased paths, so load order and path letter case
+   are ignored. Every other key is still compared.
+4. `native_line/owner/runtime/*_prof.realdata` (OpenModelica profiler wall timings): listed, not judged, only if the
+   two files have the same size and the matching `_prof.intdata` count file is byte-equal. Otherwise it is a finding.
+5. `native_line/result.json`: `wet_plc.trace_sha256_chain` is removed only if, for each run, the SHA-256 chain
+   recomputed from that run's own `native_line/wet_plc_trace.jsonl` (each line without its newline, in order, the
+   worker's rule) equals the recorded value. Otherwise it is a finding. The trace itself stays compared under
+   exemption 1.
+6. `native_recording.json`: the per-frame `sha256` values of the rendered PNGs (pre-check item 1).
+7. `packaging.png`: listed with its pixel comparison, like the native frame PNGs (the renderer is not reproducible).
+8. `robot.urdf`: the process id in the temporary mesh folder name (`ros2_control_urdf_<pid>_`) is normalised.
+9. `robot_hardware.json`: `asset_layers` is compared as a multiset, with anonymous layer memory addresses
+   (`anon:<hex>:`) normalised. Every other key is still compared.
+
+**Re-read rule.** Both pairs (`rev15_before` against `rev15_after`, and `rev15_after` against `rev15_profile`) must
+give an empty difference with exemptions 1 to 6. Then revision 15 is adopted. If any file still differs, revision 15
+is not adopted and the difference is investigated. The reports go to `docs/evidence/s1-m1ea-20261204/rev15/` as
+`identity_*_ex6.json`, next to the earlier reports, which stay as recorded.
