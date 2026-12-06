@@ -1,0 +1,20 @@
+git : warning: in the working copy of 'plc/native_factory/CellControl.st', LF will be replaced by CRLF the next time 
+Git touches it
+At <worktree>\docs\evidence\s1-m1ea-202612
+04\rev16\launch_rev16_v1.ps1:102 char:3
++   git diff --ignore-cr-at-eol --stat -- plc *> "$O/regenerated_diff_s ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'plc/native_factory/modbus_io.c', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'plc/plant/modbus_io.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'plc/plant_c3/PlantControl.st', LF will be replaced by CRLF the next time Git touches 
+it
+warning: in the working copy of 'plc/robot_cell/RobotCellControl.st', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'plc/robot_cell/modbus_io.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'plc/wet_line/WetLineControl.st', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'plc/wet_line/modbus_io.c', LF will be replaced by CRLF the next time Git touches it

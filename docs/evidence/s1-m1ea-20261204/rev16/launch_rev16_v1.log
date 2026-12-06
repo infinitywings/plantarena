@@ -1,0 +1,46 @@
+﻿== M1e-a revision 16 acceptance 2026-12-06T11:57:09.3424035-05:00 at 35c4363d430edf29015e6f585b15dd10ab68ad63
+unit tests exit 1
+m1ea unit tests exit 0
+materialflow unit tests exit 0
+runtime lock acquired by rev16 after 0 min
+variant manifest exit 0
+gen dry variant exit 0
+compile dry variant exit 0
+build_dry_variant exit 0
+slots_token_shipped exit 0
+slots_token_exited exit 0
+slots_token_unknown exit 0
+slots_token_returns exit 0
+slots_stream exit 0
+slots_unknown exit 0
+slots_exhaust exit 0
+slots_double_bind exit 0
+slots_zone_overflow exit 0
+slots_unbound_bit exit 0
+slots_exit_located exit 0
+w1_parity_collect exit 0
+w1_parity_pause exit 0
+w1_parity_dock_full exit 0
+w1_parity_dock_full_timeout exit 0
+w1_parity_loose_lid exit 0
+w1_parity_loose_lid_far exit 0
+regenerated programs equal the committed ones: True
+compile dry exit 0
+build_dry exit 0
+r4p1_replay exit 0
+r4p1_gap exit 0
+r4p1_repeat exit 0
+e2e_received exit 0
+e2e_diverted exit 0
+e2e_refused exit 0
+compile plant C2 exit 0
+build_plant_c2 exit 0
+c2p1_replay exit 0
+c2p1d_deny exit 0
+c2p1d2_deny exit 0
+c3p1_replay exit 0
+compile plant gate C exit 0
+build_plant_gc exit 0
+runtime lock released
+compare with W5 exit 0
+== done 2026-12-06T14:39:14.4288938-05:00

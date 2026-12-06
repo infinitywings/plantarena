@@ -1841,3 +1841,50 @@ the same module passed under `uv run --offline --with pytest python -m pytest`. 
 more, with no change to code or test, as `uv run --offline --with pytest python -m pytest -q -p no:cacheprovider
 tests/test_frame_fastpath.py`. Its log is written next to the others (`unit_tests_frame_fastpath_pytest.log`). Item 1
 holds if that run passes and the 142 tests already passed. The launcher log and `unit_tests.log` are kept as they are.
+
+### Revision 16 acceptance results (6 December): pass
+
+**Run.** `launch_rev16_v1.ps1` was run at 35c4363 (implementation b599fe5) under the runtime lock. It started at
+11:57 and ended at 14:39 local time. Every step exited 0 except item 1's first command (amendment A1). The evidence
+is in `docs/evidence/s1-m1ea-20261204/rev16/`; local paths in the logs are replaced by placeholders.
+
+**Item 1 (unit tests): holds.**
+- `unittest`, main `.venv`: 142 tests pass. `test_frame_fastpath` fails to import because the `.venv` has no
+  `pytest` (`unit_tests.log`).
+- Under amendment A1 with uv pytest: 14 passed (`unit_tests_frame_fastpath_pytest.log`).
+- Every `test_m1ea_*` and every `test_materialflow_*` passes.
+- Before the implementation commit, the same suites passed under uv pytest: 155 (W1 to W5, S0-6P, fast path) and 101
+  (M1e-a and materialflow subset).
+
+**Item 2 (parity variant build): holds.** The variant program was generated from W1's declared variant manifest, then
+compiled and built. Every check below has 0 mismatches before any fault.
+
+| Variant | Result |
+|---|---|
+| `token_shipped` | No fault. 697 overlaid block-C images, 455 after A000's shipment (tick 292,230). `IdFrees` 1. |
+| `token_exited` | No fault. B009 exits at tick 288,000; B010 binds at tick 291,000 into slot 19. 596 overlays after the exit. `IdBinds` 2, `IdFrees` 2. |
+| `token_unknown` | Fault (1, 1031) at tick 285,000, frame 57,000, in the PLC and the twin. |
+| `token_returns` | Fault (1, 1001) at tick 293,430, frame 58,686 (A000's shipment plus 1,200 ticks), in the PLC and the twin. 20 B000 overlays before it. |
+| W4 `stream`, `unknown`, `exhaust`, `double_bind`, `zone_overflow`, `unbound_bit`, `exit_located` | All pass their own checks. |
+| W1 `collect`, `pause`, `dock_full`, `dock_full_timeout`, `loose_lid`, `loose_lid_far` | All pass their own checks. |
+
+The pre-change control, the unchanged twin on `token_shipped`, faulted (1, 1001) at tick 292,260
+(`control_token_shipped_twin_summary.json`). It reproduces complete_v1.
+
+**Item 3 (regeneration): holds.** The cell, dry, plant C1, plant C2 and plant gate C programs were regenerated from
+their recorded manifests. Each equals the committed program (`git diff --ignore-cr-at-eol` empty). The default dry
+program compiles and builds.
+
+**Item 4 (recorded identities): holds.** Every check passes, and every row or chain hash equals W5's recorded one
+(`compare_w5_hashes.json`):
+- R4-P1 replay, gap and repeat;
+- S0-6P end to end: received, diverted and refused;
+- C2-P1 replay and both denials;
+- C3-P1 with six restarts.
+
+So the recorded outputs do not change under revision 16.
+
+**Item 5 (builds): the gate-C build holds; the rest follows.** The default plant gate-C program compiles and builds. The
+M1e-a probe and `-Build v4` follow below, with the complete_v2 declaration.
+
+**Revision 16 is adopted.**
