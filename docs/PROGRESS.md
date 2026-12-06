@@ -156,6 +156,21 @@ launcher `setup/launch_f1rh_20261204.ps1` (runtime lock held) is ready and has n
 - **Shared resources.** `setup/runtime_lock.ps1` is one machine-wide exclusive lock for
   the OpenPLC runtime, the wet endpoint and Isaac; every launcher holds it for its run.
 
+**M1e-a smoke_v8 merged: revision 14 removes the D3 slip in the coupled run (6 December).**
+- D1 with `-Feedforward` and cell PLC build v3 ran to the wall limit at 1,771.4 s simulated.
+- All four declared criteria pass:
+  - in-tool motion at most 0.050 mm over 22 carries, and `audit_filled_grip` complete with 0 failing
+    blocks;
+  - motion residual 0.41 mm (smoke_v7: 2.30 mm);
+  - no new fault;
+  - criterion 4': readback 5.95e-8 rad/s and joint-velocity RMS at most 0.0079 rad/s.
+- The receiver-binding precedence check now passes too. Only completion checks fail, as declared.
+- Wall-speed profile of smoke_v7: 172 ms per frame (0.048 of real time), up from 63-74 ms before
+  M1e-a. The boundary pool's 60 parked bodies and 60 lids sit in every per-frame loop. About 55-60% of
+  the frame time is not yet attributed; ROS 2 and the wet line are not the bottleneck.
+- Identity-safe speed-ups proposed: vectorised loops, lighter gzip and GC freezing (about 1.2x), plus
+  a profiling smoke. A full 3,500 s run also needs a declared longer wall limit or segmented restart.
+
 **F1-RH v2 passed (5 December).**
 - The fresh run of v1's configuration reproduced v1 exactly. The frozen reader gives the same 5.144 J
   energy maximum and still fails under 5 J.
