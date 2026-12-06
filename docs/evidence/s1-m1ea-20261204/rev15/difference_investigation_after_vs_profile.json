@@ -1,0 +1,117 @@
+{
+ "dry_plc_summary_equal_without_ready_pid": false,
+ "loaded_modules": {
+  "count": [
+   1073,
+   1073
+  ],
+  "same_set": false,
+  "same_order": false,
+  "rest_equal": {
+   "stack": true,
+   "environment": true
+  }
+ },
+ "io_events": {
+  "lines": 95336,
+  "differing_event_keys": [
+   [
+    "canonical_read_bindings",
+    "owner_wall_s"
+   ],
+   [
+    "commit_write",
+    "owner_wall_s"
+   ],
+   [
+    "epoch_delivered",
+    "owner_wall_s"
+   ],
+   [
+    "initialized",
+    "owner_wall_s"
+   ],
+   [
+    "input_bridge_selected",
+    "owner_wall_s"
+   ],
+   [
+    "model_receipt_observed",
+    "owner_wall_s"
+   ],
+   [
+    "native_namespace_ready",
+    "owner_wall_s"
+   ],
+   [
+    "native_step_published",
+    "owner_wall_s"
+   ],
+   [
+    "native_step_published",
+    "wall_duration_s"
+   ],
+   [
+    "native_step_requested",
+    "owner_wall_s"
+   ],
+   [
+    "prepare_write",
+    "owner_wall_s"
+   ],
+   [
+    "prepared",
+    "owner_wall_s"
+   ],
+   [
+    "process_closed",
+    "owner_wall_s"
+   ],
+   [
+    "process_started",
+    "command"
+   ],
+   [
+    "process_started",
+    "owner_wall_s"
+   ]
+  ]
+ },
+ "wet_chain": {
+  "recomputed_equals_recorded": [
+   true,
+   true
+  ]
+ },
+ "native_line_result_equal_without_chain": false,
+ "native_recording_equal_without_png_sha256": true,
+ "packaging_png": {
+  "max_abs_diff": 61,
+  "changed_pixel_fraction": 0.5468836805555556
+ },
+ "robot_urdf_equal_after_pid_folder": true,
+ "robot_hardware": {
+  "layers": [
+   7,
+   7
+  ],
+  "same_layer_multiset": true,
+  "same_identifiers": true,
+  "rest_equal": {
+   "asset": true,
+   "robot_path": true,
+   "contacts": true,
+   "actual_ROS2_control": true,
+   "controller": true,
+   "payload_constraints_to_tool": true,
+   "solver_settings": true
+  }
+ },
+ "om_prof_realdata": {
+  "size": [
+   231189936,
+   231189936
+  ]
+ },
+ "om_prof_intdata_equal": true
+}

@@ -1296,3 +1296,159 @@ the first 240 s of smoke_v8 (`setup/compare_run_identity.py --prefix`):
 - a recommendation between raising `--maximum-wall-s` and the C3 segmented restart for the completion run.
 
 The completion run itself is not part of revision 15.
+
+### Revision 15 results (rev15_before, rev15_after, rev15_profile; 5 December)
+
+All three segments ran with the D1 arguments of smoke_v8 (`-Feedforward`, build v3, `-MaxSimS 240`), one attempt
+each, each under the runtime lock. Evidence, with every local path replaced: `docs/evidence/s1-m1ea-20261204/rev15/`.
+
+**Outcome.** All three ended cleanly at 240.0 s with the same physical outcome: first caps 85.117 s (A) and
+85.817 s (B), first picks 150.083 s (A) and 150.850 s (B), no fall, overlap or fault (`result_extracts.json`).
+
+**Wall rate** (`setup/frame_wall_rate.py`, from the motion-client trace's wall stamp per frame; frames 6 to 28,800):
+
+| Series | Code | ms per frame | 0-85 s | 85-150 s | 150-240 s | Attempt wall | Startup and shutdown |
+|---|---|---|---|---|---|---|---|
+| smoke_v8, first 240 s | 9ad5d21 equivalent | 156.7 | 153.9 | 157.7 | 158.6 | | |
+| `rev15_before` | 9ad5d21 | 160.1 | 155.4 | 157.8 | 166.3 | 5,127 s | 516 s |
+| `rev15_after` | revision 15, timers off | **92.6** | 94.2 | 91.9 | 91.5 | 3,362 s | 696 s |
+| `rev15_profile` | revision 15, timers on | 89.6 | 88.0 | 89.1 | 91.4 | 3,142 s | 563 s |
+
+Revision 15 is 1.73 times faster on this segment (67.5 ms per frame less). The timers cost nothing measurable: the
+profile run is 3% faster than `rev15_after`, which is within the run-to-run spread of the two unchanged-code runs
+(156.7 against 160.1).
+
+**Identity gate** (`setup/compare_run_identity.py --precheck-exemptions`, exemptions 1 to 5 and the changed
+sources; `identity_before_vs_after.json`, `identity_after_vs_profile.json`):
+
+| Verdict | before / after | after / profile |
+|---|---|---|
+| byte-equal (decompressed where gzip) | 375 | 381 |
+| equal after declared exemptions | 11 | 11 |
+| native PNGs, listed (renderer not reproducible, pre-check item 1) | 120 | 120 |
+| exempt (changed sources, profile file) | 4 | 1 |
+| text logs, listed not judged | 5 | 5 |
+| **different** | **9** | **7** |
+
+Equal, byte for byte or after the declared exemptions: the trace; the capper, handling, Q502, outbound and
+feed-forward witnesses; the ROS 2 control trace; the native-line owner's native frames; the dry and wet PLC traces;
+the wet transactions; the motion-client trace; `result.json`, `progress.json` and `manifest.json`; and every event and
+checkpoint file.
+
+The gate's rule is "adopted only on an empty difference", and the difference is not empty. Each remaining file was
+therefore investigated (`difference_investigation_*.json`). None of the differences comes from revision 15:
+
+| File | Before / after | After / profile | Shown cause |
+|---|---|---|---|
+| `dry_plc_summary.json` | differs | equal after exemptions | `ready.pid` (the WSL process id, 12 against 13); everything else equal |
+| `native_line/owner/io_events.jsonl` | differs | equal after exemptions | `pid` and `group` of `process_started`; every other key is an exemption-5 wall stamp or the series path |
+| `loaded_modules.json` | differs | differs | DLL load order, and the case of one system DLL path (`SspiCli.dll` against `SSPICLI.DLL`); the lower-cased sets are equal. Also differs between smoke_v8 and `rev15_before` |
+| `native_line/owner/runtime/..._prof.realdata` | differs | differs | OpenModelica profiler wall timings; same size, and the count file `_prof.intdata` is equal |
+| `native_line/result.json` | differs | differs | `wet_plc` wall statistics (`exchange_wall_s`, `mean_exchange_ms`, `max_exchange_ms`) and `trace_sha256_chain`. The chain hashes trace lines that include `exchange_ms` (exemption 1); recomputed from each stored trace, it equals the recorded value in every run |
+| `native_recording.json` | differs | differs | only the per-frame PNG sha256 values (pre-check item 1) |
+| `packaging.png` | differs | differs | renderer: 54% of pixels, maximum difference 52 (61 in the second pair) |
+| `robot.urdf` | differs | differs | the temporary mesh folder is named with the process id (`ros2_control_urdf_<pid>_`); equal after normalising it. Also differs between smoke_v8 and `rev15_before` |
+| `robot_hardware.json` | differs | differs | the order of `stage.GetUsedLayers()` and the anonymous layer's memory address; the layer multiset and every other field are equal. Also differs between smoke_v8 and `rev15_before` |
+
+Every cause is a process id, a wall measurement, a load or layer order, or the renderer. Seven of the nine classes
+also differ between `rev15_after` and `rev15_profile`, which run the same code, and three differ between smoke_v8 and
+`rev15_before`, which run the same code. These fields escaped exemptions 1 to 5 because the pre-check compared the
+per-frame streams only. **Verdict: no difference attributable to revision 15; every recorded simulation value is
+identical. Revision 15 (15a items 1-3 and 7, 15b, 15c, 15d off) is recommended for adoption.** Because the literal
+empty-difference rule is not met, adoption is left to the coordinator. The next comparison should add these fields to
+the declared exemptions before it runs.
+
+**Compressed sizes (15b).** At level 1 against level 9, the decompressed bytes are equal and the files are larger:
+trace +21%, capper +50%, handling +59%, Q502 +19%, dry PLC trace +148%. That is about +93 MB per 240 s segment, and
+probably 1.5 to 3 GB more for a 3,500 s run, because the handling witness grows during a run.
+
+**Profiling breakdown** (`rev15_profile`, `profile_sections_rev15_profile.json`; 28,800 frames; 90.45 ms per frame by
+its own timer since the loop start):
+
+| Section | ms per frame | Laps | ms per lap |
+|---|---|---|---|
+| capper read (two lanes) | 34.10 | 57,600 | 17.05 |
+| `app.update()` | 9.56 | 28,800 | 9.56 |
+| physics step | 7.12 | 28,800 | 7.12 |
+| Q502 read | 6.68 | 28,800 | 6.68 |
+| `snapshot()` | 4.65 | 28,800 | 4.65 |
+| robot read | 4.25 | 28,800 | 4.25 |
+| pre-physics (commands, feed-forward) | 3.24 | 28,800 | 3.24 |
+| dry PLC blocks K, C, S | 2.82 + 2.70 + 1.75 | 28,800 / 4,800 / 2,400 | 2.8 / 16.2 / 21.0 |
+| Q502 witness | 2.36 | 28,800 | 2.36 |
+| handling observer | 2.34 | 28,800 | 2.34 |
+| wet step | 1.77 | 2,400 | 21.2 |
+| trace write | 0.98 | 2,400 | 11.8 |
+| outbound observer, capper, outbound and handling witnesses | 0.76 + 0.65 + 0.58 + 0.44 | | |
+| recorder, job scan, lid sensors, overlap check | 0.52 + 0.49 + 0.42 + 0.35 | | |
+| all others | under 0.3 each, 1.1 in all | | |
+| **sum of sections** | **89.57** | | |
+
+Garbage collection after the freeze (606,622 objects frozen): generation 0 0.66 ms per frame, generation 1 1.48 ms
+per frame (19,389 collections), generation 2 0.045 ms per frame (192 collections, 1.3 s in all). The snapshot reused
+1,115,730 body AABBs and computed 612,270.
+
+**The 95 to 100 ms that the smoke_v7 profile could not attribute.** The timers measure the new code, so the old split
+is reconstructed:
+
+- `app.update()` is 9.6 ms per frame.
+- The observers and reads that the replicas did not cover cost 14.8 ms: the Q502 read 6.7, the robot read 4.3, the
+  handling and outbound observers 3.1, and the outbound instruments 0.1.
+- The capper read is 34.1 ms in the loop, not the 14.6 ms of the offline replica (17.05 against about 7.3 ms per lane
+  read). That is about 19.5 ms the replica missed. Revision 15 did not change the capper.
+- Garbage collection is the rest, by subtraction. The measured saving is 67.5 ms per frame. Of that, `snapshot()` is
+  about 9.5 (about 14 ms in the replica, 4.65 now), gzip about 2.6 (offline, `gzip_level_cost_offline.json`) and the
+  lid sensors about 0.5. That leaves about 55 ms, which only 15c can explain: generation-2 collections over the whole
+  unfrozen heap, with the generation-2 threshold at 10. This is an inference, not a direct measurement, because the
+  old code was not run with the timers.
+
+Together, 9.6 + 14.8 + 19.5 + about 55 is about 99 ms, which matches the unattributed 95 to 100 ms.
+
+**Render share and proposal 5.**
+
+- **The benchmark.** After the run, with the timeline paused, 600 `app.update()` calls took 18.2 ms each with
+  viewport updates enabled, 0.72 ms with them disabled, and 16.5 ms enabled again.
+- **In the loop.** All of `app.update()` (Kit loop, OmniGraph `/clock`, controller-manager update and render) is
+  9.6 ms per frame. That is less than the paused benchmark, so the renderer probably runs partly asynchronously.
+- **Gain from proposal 5.** On present evidence it saves at most about 9 ms per frame (about 10%). Some render cost
+  could fall in other sections through synchronisation, but nothing measured shows it.
+- **Cost of proposal 5.** It changes the evidence images, so it needs its own declaration and verification run.
+- **Decision.** It is not "clearly worth it", so it is **not declared or implemented**.
+- **The larger lever.** The capper read, at 34 ms per frame, is bigger. The withheld capper fast path (items 4 to 6)
+  cut the replica's lid loop from about 8.6 to 0.5 ms per lane, so it is worth about 16 ms per frame or more. It
+  needs a capper re-qualification under the reference pin, or a declared successor hash. That is the recommended next
+  speed step.
+
+**Projected wall time of a 3,500 s D1** (420,000 frames, plus about 700 s of startup and shutdown):
+
+| Assumption | Mean ms per frame | Wall time |
+|---|---|---|
+| Flat at the `rev15_after` rate | 92.6 | about 39,600 s (11.0 h) |
+| smoke_v8's drift, proportional (+14% over 1,920 s, linear) | about 105 | about 44,800 s (12.4 h) |
+| smoke_v8's drift, absolute (+0.013 ms per frame per simulated second) | about 114 | about 48,500 s (13.5 h) |
+| Old code, with smoke_v8's drift | about 178 | about 75,300 s (21 h) |
+
+Whether 15c removes the drift cannot be told from 240 s:
+
+- `rev15_after` did not drift within the segment (94.2, 91.9 and 91.5 ms per frame), while `rev15_before` did (155.4
+  to 166.3).
+- `rev15_profile` rose slightly (88.0 to 91.4 ms per frame).
+- Part of the drift comes from the body count (0.64 ms per frame per enabled body) and from the growing witness rows.
+  15c does not remove either.
+
+Either way, the 36,000 s wall limit would stop the run between about 2,700 and 3,200 s simulated.
+
+**Recommendation for the completion run: raise `--maximum-wall-s`, not C3.**
+
+- **Raise the limit to 64,800 s (18 h).** That is 1.34 times the high estimate. The limit is hard-coded in the
+  launcher's `$Common`. Change it in the completion run's own declaration, together with a free-disk check for the
+  larger level-1 streams.
+- **Why not C3.**
+  - C3 has no PhysX snapshot. Its resume re-executes Isaac from frame 0 to the checkpoint frame F
+    (`PLANT_RESTART_GATE_C3_20261117_EN.md`). So a split run costs the whole timeline plus a replay of F frames,
+    about (420,000 + F) frames of wall time instead of 420,000.
+  - The second segment still runs the whole timeline in one process, so C3 gives no relief from the per-process wall
+    limit.
+  - It adds the restore path and its history (the OPC UA idle timeout) as a new failure risk, in the run meant to
+    show completion.
+- **When C3 is right.** C3 is the tool for recovering a crashed run, not for fitting a run under a wall limit.

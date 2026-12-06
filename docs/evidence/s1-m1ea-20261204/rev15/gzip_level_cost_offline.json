@@ -1,0 +1,38 @@
+{
+ "trace": {
+  "decompressed_MB": 691.862196,
+  "level9_ms_per_frame": 0.6222229687500658,
+  "level9_MB": 65.975476,
+  "level1_ms_per_frame": 0.09484577430561734,
+  "level1_MB": 79.65418
+ },
+ "capper_physics_witnesses": {
+  "decompressed_MB": 470.878208,
+  "level9_ms_per_frame": 0.42398201041679484,
+  "level9_MB": 49.716725,
+  "level1_ms_per_frame": 0.08233395138934914,
+  "level1_MB": 74.384346
+ },
+ "handling_physics_witnesses": {
+  "decompressed_MB": 344.528373,
+  "level9_ms_per_frame": 0.253342590277599,
+  "level9_MB": 28.508342,
+  "level1_ms_per_frame": 0.05267292361067019,
+  "level1_MB": 45.278436
+ },
+ "q502_physics_witnesses": {
+  "decompressed_MB": 2001.409577,
+  "level9_ms_per_frame": 1.7727628298618785,
+  "level9_MB": 193.276489,
+  "level1_ms_per_frame": 0.27601892013889384,
+  "level1_MB": 229.759303
+ },
+ "dry_plc_trace": {
+  "decompressed_MB": 55.78371,
+  "level9_ms_per_frame": 0.03650593750030061,
+  "level9_MB": 0.985552,
+  "level1_ms_per_frame": 0.00448299652816786,
+  "level1_MB": 2.440152
+ },
+ "total_saving_ms_per_frame": 2.59846177083394
+}
