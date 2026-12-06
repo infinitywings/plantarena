@@ -156,6 +156,28 @@ launcher `setup/launch_f1rh_20261204.ps1` (runtime lock held) is ready and has n
 - **Shared resources.** `setup/runtime_lock.ps1` is one machine-wide exclusive lock for
   the OpenPLC runtime, the wet endpoint and Isaac; every launcher holds it for its run.
 
+**M1e-a completion run complete_v1 failed: a W4 identity fault after the twentieth shipment (6 December).**
+- **Run.** D1 with smoke_v8's arguments at revision 15, and one declared change: the wall limit raised to 64,800 s.
+  It ran 40,614.7 s and reached 3,302.55 s simulated.
+- **What completed.** All 20 orders were exported and all 20 shipped, with no falls, overlaps or lid floor contact.
+- **The fault.** One block-C transaction (0.05 s) after the last shipment, the dry PLC and its twin both raised
+  `unknown_code` 2010. The motion-token item word `CTokItem` still named the shipped body B009. W4 had freed B009's
+  slot when it shipped, and the block-C identity gate then refused the code.
+- **Why only the last body.** For the other 19 bodies, the next robot motion replaced the token about 163 s before
+  the body left. Any finite order set therefore hits this fault at its last shipment.
+- **Consequence.** The 1 s endpoint hold was preempted and no `result.json` was written.
+- **Verdict by criterion.**
+  - Criterion 4' passes: readback 5.95e-8 rad/s, joint-velocity RMS at most 0.0080 rad/s.
+  - The in-tool motion bound held on all 40 carries (at most 0.051 mm), but the filled-grip reader is incomplete.
+  - The no-fault and both completion criteria fail.
+  - The cycle, recording and boundary readers refused, because there is no `result.json`.
+- **Wall rate.** 101.1 ms per frame overall, drifting from 90.4 to 108.6 ms per frame over the run.
+- **Next.** Declare a W4 identity revision before any rerun. Either the gate does not demand a slot for the token
+  item of a body already exchanged out, or the image clears the token item at shipment. It needs PLC and twin tests
+  for a token after shipment. Then run `complete_v2`.
+- Details: [S1_M1EA_SMOKE](scenarios/S1_M1EA_SMOKE_20261204_EN.md); evidence:
+  `docs/evidence/s1-m1ea-20261204/complete_v1/`.
+
 **M1e-a speed revision 15 adopted and merged: 1.73 times faster, identical simulation values (5 December).**
 - What changed:
   - vectorised snapshot, friction and lid-sensor loops, reusing rows that did not change;

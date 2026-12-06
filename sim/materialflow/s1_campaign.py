@@ -4,7 +4,8 @@ docs/scenarios/S1_W3A_RUNNER_CAMPAIGN_20261204_EN.md. Pure functions, no Isaac; 
 writes its manifest, and tests/test_s1_w3a_runner.py exercises them directly.
 
 - Horizon caps (D5). Every plan keeps the historical caps (simulation <= 3,600 s, wall <= 36,000 s). An S1 plan raises
-  them to 10,800 s and 129,600 s. A plan is an S1 plan only when all of these hold:
+  them to 10,800 s and 129,600 s. A --development-unadmitted run of any other plan may raise the wall cap to 64,800 s
+  (M1e-a completion run). A plan is an S1 plan only when all of these hold:
     * it carries an 's1_campaign' section whose 'declaration' names the D5 declaration and whose caps equal the
       declared S1 caps (no other values are admitted);
     * its 'native_line' is the dual H-fix plant ('steady_local' 'SLT-HFIX' with two lines);
@@ -31,6 +32,10 @@ from pathlib import Path
 
 DEFAULT_MAXIMUM_SIM_S = 3600.
 DEFAULT_MAXIMUM_WALL_S = 36000.
+# M1e-a completion run (docs/scenarios/S1_M1EA_SMOKE_20261204_EN.md, "Sixth continuation"): a --development-unadmitted run
+# of a plan that is not an S1 plan may raise only the wall cap, to 64,800 s; the simulation cap stays 3,600 s. Such a run
+# carries no qualification credit. Without the flag every plan keeps the historical caps.
+DEVELOPMENT_MAXIMUM_WALL_S = 64800.
 S1_MAXIMUM_SIM_S = 10800.
 S1_MAXIMUM_WALL_S = 129600.
 S1_DECLARATION = 'docs/scenarios/S1_PREREQUISITES_DECLARATION_20261203_EN.md#D5'
@@ -83,16 +88,16 @@ def check_s1_plan(plan):
     return s1
 
 
-def horizon_caps(plan):
-    """(maximum simulation s, maximum wall s) admitted for this plan."""
+def horizon_caps(plan, development_unadmitted=False):
+    """(maximum simulation s, maximum wall s) admitted for this plan (and run mode, for a plan that is not an S1 plan)."""
     if is_s1_plan(plan):
         check_s1_plan(plan)
         return S1_MAXIMUM_SIM_S, S1_MAXIMUM_WALL_S
-    return DEFAULT_MAXIMUM_SIM_S, DEFAULT_MAXIMUM_WALL_S
+    return DEFAULT_MAXIMUM_SIM_S, DEVELOPMENT_MAXIMUM_WALL_S if development_unadmitted else DEFAULT_MAXIMUM_WALL_S
 
 
-def check_horizon(maximum_sim_s, maximum_wall_s, order_count, plan):
-    sim_cap, wall_cap = horizon_caps(plan)
+def check_horizon(maximum_sim_s, maximum_wall_s, order_count, plan, development_unadmitted=False):
+    sim_cap, wall_cap = horizon_caps(plan, development_unadmitted)
     if order_count < 1 or not 0 < maximum_sim_s <= sim_cap or not 0 < maximum_wall_s <= wall_cap:
         raise ValueError('Predeclare bounded finite commissioning horizon/orders')
     return sim_cap, wall_cap

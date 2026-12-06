@@ -42,6 +42,19 @@ class Caps(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Predeclare bounded'):
                     s1.check_horizon(sim_s, wall_s, 4, plan)
 
+    def test_a_development_run_may_raise_only_the_wall_cap(self):
+        # M1e-a completion run: --development-unadmitted on a plan that is not an S1 plan admits wall up to 64,800 s.
+        for name in (*EARLIER_PLANS, 'robot_packaging_native_line_hfix_s1_dev1'):
+            plan = load(f'configs/design/{name}.json')
+            self.assertEqual(s1.horizon_caps(plan, development_unadmitted=True), (3600., 64800.), name)
+            s1.check_horizon(3600, 64800, 20, plan, development_unadmitted=True)
+            for sim_s, wall_s in ((3600.5, 36000), (3600, 64801), (10800, 129600)):
+                with self.assertRaisesRegex(ValueError, 'Predeclare bounded'):
+                    s1.check_horizon(sim_s, wall_s, 20, plan, development_unadmitted=True)
+            with self.assertRaisesRegex(ValueError, 'Predeclare bounded'):
+                s1.check_horizon(3600, 64800, 20, plan)
+        self.assertEqual(s1.horizon_caps(load(S1_PLAN), development_unadmitted=True), (10800., 129600.))
+
     def test_s1_plan_raises_the_caps_to_the_declared_values_only(self):
         plan = load(S1_PLAN)
         self.assertEqual(s1.horizon_caps(plan), (10800., 129600.))
@@ -270,7 +283,8 @@ class BatchCoupling(unittest.TestCase):
     def test_driver_order(self):
         s = source('sim/materialflow/native_robot_cycle.py')
         self.assertNotIn('maximum_sim_s<=3600', s)
-        self.assertIn('s1_caps=s1_campaign.check_horizon(args.maximum_sim_s,args.maximum_wall_s,args.order_count,plan)', s)
+        self.assertIn('s1_caps=s1_campaign.check_horizon(args.maximum_sim_s,args.maximum_wall_s,args.order_count,plan,'
+                      'development_unadmitted=args.development_unadmitted)', s)
         self.assertIn("endswith(s1_campaign.admitted_build(plan,ROOT,f1_plan['build']))", s)
         # W4 (merged after W3a) lifted the container-ingress refusal and binds a PLC slot on entry instead;
         # the batch refusal comes after the manifest, before Isaac.

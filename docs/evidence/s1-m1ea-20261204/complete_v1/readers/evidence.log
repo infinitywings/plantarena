@@ -1,0 +1,6 @@
+{
+ "case": "outputs\\s1_m1ea_20261204\\complete_v1\\attempt_1",
+ "complete": false,
+ "reason": "incomplete run: no result.json; failure.json error 'DryPLCDivergence(\\'{\"frame\": 396306, \"block\": \"C\", \"identity_fault\": \"unknown_code\", \"value\": 2010, \"plc_id_fault\": [1, 2010], \"safe_latched\": 1}\\')'",
+ "tool_sha256": "d84d5fbf47effa62120ef3a712f3faf85cc35aae3e042ec9e3a8798bf69cd9c3"
+}

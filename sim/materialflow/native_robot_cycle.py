@@ -98,7 +98,8 @@ if args.case!='nominal' and not proof_plan.get('reject_recovery'):raise ValueErr
 if args.drop_recovery and (args.cell_control!='python' or args.robot_jobs!='adapter'):raise ValueError('S0-2N drop recovery is declared for Python cell control only')
 if args.drop_recovery and args.grip_load_instruments:raise ValueError('The drop recovery profile carries its own grip-load instruments')
 # Goal 2 M1 W3a (D5): caps 3,600 s / 36,000 s for every plan; 10,800 s / 129,600 s only for a declared S1 campaign plan.
-s1_caps=s1_campaign.check_horizon(args.maximum_sim_s,args.maximum_wall_s,args.order_count,plan)
+# M1e-a completion run: a --development-unadmitted run of a plan that is not an S1 plan may raise the wall cap to 64,800 s.
+s1_caps=s1_campaign.check_horizon(args.maximum_sim_s,args.maximum_wall_s,args.order_count,plan,development_unadmitted=args.development_unadmitted)
 s1_plan=s1_campaign.check_profiles(plan,args,ROOT)
 # Goal 2 M1e-a revision 14 (docs/scenarios/S1_M1EA_D3_FEEDFORWARD_20261205_EN.md): opt-in, ROS 2 path only. Under an S1
 # plan only when the plan pins s1_campaign.flags.ros2_arm_velocity_feedforward true (section 9; check_profiles pins it).
