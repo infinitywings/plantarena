@@ -22,8 +22,13 @@
 # Revision 15 (M1e-a smoke doc, "Fifth continuation"): -MaxSimS (default 3500, the earlier value) sets --maximum-sim-s
 # for the short identity segments; -Profile appends the opt-in --profile-sections; step 'stage' copies the build's
 # snapshot of plc/plant_gc (plc_build_<Build>/plant_gc_source) back into the checkout before a run (restore undoes it).
+# Completion run (M1e-a smoke doc, "Sixth continuation"): -MaxWallS (default 36000, the earlier value) sets --maximum-wall-s;
+# the series wrapper's --wall-timeout-s is MaxWallS + 3000 (39000 at the default, the earlier value). The driver admits more
+# than 36,000 s only for a --development-unadmitted run of a plan that is not an S1 plan, up to 64,800 s. -MinFreeGB
+# (default 0, no check) makes the run step refuse to start, after taking the lock, when drive C: has less free space.
 param([Parameter(Mandatory)][ValidateSet('probe','build','stage','run','audit','restore')][string]$Step,[string]$Series='smoke_v1',
-  [ValidateSet('v1','v2','v3')][string]$Build='v2',[string]$Readers='',[switch]$Feedforward,[double]$MaxSimS=3500,[switch]$Profile)
+  [ValidateSet('v1','v2','v3')][string]$Build='v2',[string]$Readers='',[switch]$Feedforward,[double]$MaxSimS=3500,[switch]$Profile,
+  [double]$MaxWallS=36000,[double]$MinFreeGB=0)
 $Root=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $Root
 $env:PYTHONPATH=$Root
@@ -41,7 +46,7 @@ $Common=@('--case','nominal','--plan','configs/design/robot_packaging_native_lin
   '--order-count','20','--cell-control','plc_plant','--dose-coupling','--robot-jobs','plc_bridge',
   '--boundary-supply','configs/design/boundary_supply_s1_v1.json','--grip-hold-lock','configs/design/grip_hold_lock_v2.json',
   '--surface-rest-off','--scrap-tray-exchange','--grip-load-instruments','configs/design/grip_load_instruments_v1.json',
-  '--development-unadmitted','--maximum-sim-s',[string]$MaxSimS,'--maximum-wall-s','36000','--record-period-s','2.0',
+  '--development-unadmitted','--maximum-sim-s',[string]$MaxSimS,'--maximum-wall-s',[string]$MaxWallS,'--record-period-s','2.0',
   '--cell-plc-build',$B)
 if ($Feedforward) { $Common += '--ros2-arm-velocity-feedforward' }
 if ($Profile) { $Common += '--profile-sections' }
@@ -75,7 +80,9 @@ switch ($Step) {
       Write-Host "waiting for launch_merge_v1 (predates the runtime lock)"; Start-Sleep -Seconds 60 }
     $lock = Enter-RuntimeLock 'm1ea'
     try {
-      & $Py setup/run_ros2_robot_cycle.py --series "$O/$Series" @Stack --max-attempts 1 --wall-timeout-s 39000 -- @Common *> "$O/$Series.log"
+      $FreeGB=(Get-PSDrive C).Free/1GB; "free on C: {0:N1} GB" -f $FreeGB
+      if ($MinFreeGB -gt 0 -and $FreeGB -lt $MinFreeGB) { throw ("free space on C: {0:N1} GB is under {1} GB; the run is not started" -f $FreeGB,$MinFreeGB) }
+      & $Py setup/run_ros2_robot_cycle.py --series "$O/$Series" @Stack --max-attempts 1 --wall-timeout-s ([string]($MaxWallS+3000)) -- @Common *> "$O/$Series.log"
       "run exit $LASTEXITCODE"
     } finally { Exit-RuntimeLock $lock }
   }

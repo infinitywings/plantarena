@@ -88,13 +88,22 @@ class Driver(unittest.TestCase):
 class CoupledLauncher(unittest.TestCase):
     def test_feedforward_switch_is_opt_in(self):
         s = source('setup/launch_m1ea_20261204.ps1')
-        self.assertIn("[string]$Readers='',[switch]$Feedforward)", s)
+        # Revision 15 and the completion run appended opt-in parameters after -Feedforward.
+        self.assertIn("[string]$Readers='',[switch]$Feedforward,", s)
         self.assertIn("if ($Feedforward) { $Common += '--ros2-arm-velocity-feedforward' }", s)
         common = s.split('$Common=@(')[1].split("'--cell-plc-build',$B)")[0]
         self.assertNotIn('feedforward', common)  # the default argument list is the earlier one
         self.assertIn("'--plan','configs/design/robot_packaging_native_line_hfix_s1_dev1.json'", common)
         self.assertNotIn('s1_campaign', load('configs/design/robot_packaging_native_line_hfix_s1_dev1.json'))
         self.assertIn('setup/diag_d3_feedforward.py $C --readback "$R/filled_grip_readback.json"', s)
+
+    def test_wall_limit_defaults_to_the_earlier_values(self):
+        # M1e-a completion run: -MaxWallS defaults to 36000 (wrapper timeout 39000), -MinFreeGB to no check.
+        s = source('setup/launch_m1ea_20261204.ps1')
+        self.assertIn('[double]$MaxWallS=36000,[double]$MinFreeGB=0)', s)
+        self.assertIn("'--maximum-wall-s',[string]$MaxWallS,", s)
+        self.assertIn('--wall-timeout-s ([string]($MaxWallS+3000))', s)
+        self.assertNotIn("'--maximum-wall-s','36000'", s)
 
 
 if __name__ == '__main__':

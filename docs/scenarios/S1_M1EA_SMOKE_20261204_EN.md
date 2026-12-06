@@ -1499,3 +1499,129 @@ exemptions 1 to 6 and the same four changed sources (`identity_before_vs_after_e
 The wet trace chain recomputed from each run's own `wet_plc_trace.jsonl` equals the recorded value in all three runs.
 Revision 15 (15a items 1 to 3 and 7, 15b, 15c, 15d off by default) is adopted. The capper fast path (items 4 to 6)
 stays withheld under the capper reference pin.
+
+## Sixth continuation (5 December, at 7f50a9e): the D1 completion run `complete_v1` (declared before the run)
+
+**Goal.** Run the coupled single-batch D1 smoke with revision 15 to the completion of its declared order set (20
+orders), instead of stopping at the wall limit. This is a gate run (Tier A): one series, judged on criteria fixed here,
+with the existing readers. Nothing in it is admitted or qualified (`--development-unadmitted` stays).
+
+**Series.** `complete_v1`, one attempt, under the runtime lock.
+
+**Arguments.** Exactly smoke_v8's, at revision 15 (adopted above), with one change:
+
+```
+setup/launch_m1ea_20261204.ps1 -Step stage -Build v3
+setup/launch_m1ea_20261204.ps1 -Step run   -Series complete_v1 -Build v3 -Feedforward -MaxWallS 64800 -MinFreeGB 150
+setup/launch_m1ea_20261204.ps1 -Step audit -Series complete_v1 -Build v3 -Feedforward
+setup/launch_m1ea_20261204.ps1 -Step restore
+```
+
+So the driver receives smoke_v8's argument list (dev1 plan, `nominal`, 20 orders, the q502 v9, unloading v3, boundary
+supply s1 v1, grip hold lock v2 and grip-load instruments v1 profiles, `--surface-rest-off`, `--scrap-tray-exchange`,
+`--development-unadmitted`, `--maximum-sim-s 3500`, `--record-period-s 2.0`, `--cell-plc-build plc_build_v3`,
+`--ros2-arm-velocity-feedforward`), except `--maximum-wall-s 64800` instead of 36000. No `-Profile`.
+
+**The single change: the wall limit, 64,800 s, for this series only.** It needs three pieces, all of which only carry
+the limit:
+
+1. **Launcher.** `-MaxWallS` (default 36000) sets `--maximum-wall-s`. The series wrapper's `--wall-timeout-s` becomes
+   `MaxWallS + 3000`, which is 39000 at the default, the earlier value. `-MinFreeGB` (default 0, no check) is the
+   free-disk precondition below. With the defaults the arguments of every earlier series are unchanged.
+2. **Driver admission (a finding).** The revision-15 recommendation said the limit is "hard-coded in the launcher's
+   `$Common`". It is also capped in the driver: `s1_campaign.check_horizon` admits at most 36,000 s of wall for any
+   plan that is not an S1 plan, and the dev1 plan is not one. So `--maximum-wall-s 64800` alone is refused before the
+   manifest ("Predeclare bounded finite commissioning horizon/orders"). The change: a `--development-unadmitted` run of
+   a plan that is not an S1 plan may raise the wall cap, and only the wall cap, to 64,800 s
+   (`s1_campaign.DEVELOPMENT_MAXIMUM_WALL_S`). The simulation cap stays 3,600 s. Without the flag every plan keeps
+   3,600 / 36,000 s, and an S1 plan keeps 10,800 / 129,600 s. The driver passes its flag to `check_horizon`; nothing
+   else in the driver changes.
+3. **Tests.** `tests/test_s1_w3a_runner.py` gains a test of the development cap (64,800 admitted, 64,801 refused,
+   36,001 still refused without the flag, S1 caps unchanged). `tests/test_m1ea_ros2_feedforward_admission.py` gains a
+   test that the launcher defaults are the earlier values. Its existing parameter-line assertion was already failing at
+   7f50a9e, because revision 15 appended `-MaxSimS` and `-Profile` after `-Feedforward`; it now checks the prefix.
+
+The wall limit is a run limit, not a physics, plan, PLC, controller or reader value. The PLC generator and the dry PLC
+loop strip `maximum_wall_s` before comparing plans, so the PLC build v3 stays valid.
+
+**Admission probe (before this declaration was committed).** With the isaacsim stub, the driver with these arguments
+reached the stub (exit 97) and wrote its manifest (`admission_probe_complete_v1`). Against `manifest_probe_v3` the
+manifest differs only in `plan.maximum_wall_s` (36,000 to 64,800) and in the source hashes of the revision-15 files
+(`dry_plc_loop.py`, `native_robot_cycle.py`, and the added `frame_fastpath.py` and `section_profile.py`). With
+`--maximum-wall-s 64801` it is refused (`admission_probe_complete_v1_refuse`). Note: `s1_campaign.py` is not in the
+driver's source snapshot list, so its hash is not in the manifest; the admitted wall limit is recorded as
+`plan.maximum_wall_s`.
+
+**Run environment.** This run uses a fresh worktree at 7f50a9e:
+
+- **Line endings.** The checkout was made byte-equal to the main checkout for every tracked file (810 files differed only
+  in line endings and were copied; no content differs), as in the pre-run notes above.
+- **Build v3.** `plc_build_v3` and `manifest_probe_v3` were copied from the revision-15 worktree's outputs, not rebuilt.
+  All 24 files of the build receipt hash-match this checkout, with `plc/plant_gc` staged from the build's snapshot.
+- **Untracked inputs.** `external/` and the input output folders (`rq_hfix_20261130` and others) are junctions to the
+  main checkout's folders, as in the revision-15 worktree.
+
+**Preconditions, checked before start.**
+
+- No other Isaac, robot or native-line run is active, and the runtime lock is free (the launcher waits for it).
+- Ports 7472, 15205 and 15206 are free. The wrapper refuses to start if 7472 is taken.
+- **Free disk.** At least 150 GB free on C:, checked by the launcher after it takes the lock (`-MinFreeGB 150`).
+  Otherwise the run is not started. smoke_v8 wrote 8.6 GB in 1,771 s at compression level 9. Revision 15's level 1
+  and the full horizon are expected to need roughly 20 to 30 GB.
+
+**Expected, not criteria.**
+
+- **Simulated end.** At smoke_v8's cadence (one export every 148.8 s simulated, A000 exported at 349.3 s, shipment
+  about 126 s after export), the twentieth shipment falls near 3,300 s. The driver then stops at its component endpoint
+  after `endpoint_stability_s` (1 s). The simulated limit is 3,500 s, so the margin is about 200 s.
+- **Wall time.** From the revision-15 projection, 396,000 frames at 92.6 to 114 ms per frame, plus about 700 s of
+  startup and shutdown, give roughly 37,400 to 46,000 s, inside the 64,800 s limit.
+
+**Pass criteria.** The run passes only if all of these hold.
+
+1. **D3 in-tool motion.** On every judged carry (load and unload), the body moves at most 1 mm in the tool
+   (`audit_filled_grip` `body_in_tool_motion_bound`, `body_in_tool_motion_max_m` 0.001). The filled-grip reader passes
+   with `complete` true.
+2. **Motion continuity.** The cycle reader's `maximum_body_motion_residual_m` is under 2 mm, and
+   `continuous_original_body_motion` holds.
+3. **No fault.** No `failure.json`; no `failure_reason` in `result.json`; no fall, overlap or lid floor contact; no
+   native, driver or identity fault.
+4. **Joint velocity (4').** From `diag_d3_feedforward`:
+   - 4'a: the pre-step velocity-target readback is within 1e-6 rad/s of the command on every recorded frame, no motion
+     has a zero command, and the position target equals the controller reference within 1e-6 rad;
+   - 4'b: the RMS of PhysX minus encoder joint velocity is at most 0.03 rad/s on every moving joint in each motion
+     group (approach, load and unload).
+5. **Completion (the driver's own endpoint).** `result.json` has `component_expectation_met` and `component_endpoint`
+   true. By the driver's endpoint rule, that is: all 20 orders delivered and exported, every delivered body among the
+   actual exports, every export a seated, unbroken assembly on its route, both lanes' first fills done, and every export
+   shipped through the boundary, held for `endpoint_stability_s`. The run must end there, not at the simulated limit
+   (3,500 s) or at the wall limit (64,800 s; wrapper timeout 67,800 s).
+6. **Completion (the readers).** Every check of every declared reader is true, with one exception fixed in advance:
+   the cycle reader's `admitted_not_development_run`, which is false by design on a `--development-unadmitted` run. In
+   particular, the completion checks that failed on smoke_v8 at the wall limit must now hold:
+   - boundary reader: `run_completed_without_fault` and `every_export_shipped_and_every_shipment_exported`;
+   - cycle reader: `conservative_fill_closure_and_global_custody`, `original_both_lane_order_set`,
+     `reported_orders_and_actual_exports_agree`, `supported_original_body_export`,
+     `all_four_robot_handoffs_per_original` and `all_supported_outbound_stages_before_export`.
+   The dose, dry PLC (revision 13a), gate C (13b), job, ROS 2, wet and recording readers pass all their checks.
+
+No bound is new or looser than smoke_v8's. The ledge-share check stays inside `audit_filled_grip`, whose checks are all
+judged under criterion 6.
+
+**Readers.** The revision-13 set with `diag_d3_feedforward`, run by the launcher's audit step into
+`complete_v1_readers/`: `audit_robot_cycle` and `audit_native_recording` (through `run_frozen_audit.py`),
+`audit_ros2_robot_trace`, `audit_dry_plc_trace`, `audit_robot_job_trace`, `audit_plant_wet_trace`,
+`audit_dose_coupling`, `gate_c_evidence` then `audit_gate_c`, `audit_boundary_sink --scope s02n`, `diag_filler_head`,
+`audit_filled_grip` and `diag_d3_feedforward`. The wall rate is read with `setup/frame_wall_rate.py` (reported, not
+judged).
+
+**What counts as failure.** Any criterion above not met. That includes:
+
+- a stop at the simulated limit or at the wall limit before the endpoint (completion failure; a capacity observation
+  is recorded with it);
+- a native, PLC, ROS 2, bridge or driver fault;
+- a startup failure. This is a single attempt (`--max-attempts 1`), so a startup failure also ends the item. It is
+  recorded and diagnosed, not retried here.
+
+Every failure is preserved as recorded. A reader fault (not a run fault) gets a declared reader revision in this
+document before the stored run is re-read into a fresh folder. No limit or bound above is changed after the run starts.
