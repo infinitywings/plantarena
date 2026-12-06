@@ -1251,6 +1251,32 @@ Without them, the arguments are the earlier ones.
   had copied its sources and imported its modules, and the driver starts no later process that imports a changed file.
   The check is that `rev15_before`'s `source/` copies of the changed files equal commit 9ad5d21.
 
+**Repeatability pre-check result and exemption 5 (declared before any before/after comparison).** `rev15_before`
+ended cleanly at 240.0 s (first caps 85.1/85.8 s, first picks 150.1/150.9 s, no fall, overlap or fault). Compared with
+the first 240 s of smoke_v8 (`setup/compare_run_identity.py --prefix`):
+
+- **Reproducible, byte-equal over the prefix** (decompressed where gzip):
+  - the trace (2,400 records);
+  - the capper (57,600), handling, Q502, outbound and feed-forward witnesses (28,800 each);
+  - the ROS 2 control trace (28,800);
+  - the native-line owner's native frames (31,722);
+  - the dry PLC trace (12,000) and the wet PLC trace (31,717), equal after exemption 1 (`exchange_ms`);
+  - the wet transactions and the owner's I/O events, up to the end of the shorter run. The first difference is the
+    shorter run's `close` against the longer run's next `step`.
+- **Not reproducible. These cannot carry the gate and are reported:**
+  1. **Native frame PNGs.** All 120 differ: about 17% of pixels by small amounts, at most 0.9% by more than 8 levels
+     (maximum 154). The renderer is not reproducible run to run (denoiser and temporal history). They are listed with
+     their pixel statistics.
+  2. **The motion client's `clock_s` on `result` events.** This is the client's last-received `/clock` value when its
+     asynchronous result callback runs. It was 216.275 in smoke_v8 and 216.2833 here, for the same goal. The receipt
+     `frame` and `sim_s` of the same results in `ros2_requests.json` come from the same asynchrony. Both are
+     record-only: no controller reads them (`ros2_arm._on_result` only stores them). The ROS 2 control trace is
+     byte-equal.
+  3. **`owner_wall_s` and `wall_duration_s` in `native_line/owner/io_events.jsonl`.** Both are `time.monotonic()`
+     wall stamps of the native-line owner. They were missed in exemption 1.
+- **Exemption 5** (`compare_run_identity.py --precheck-exemptions`) removes items 2 and 3 and lists item 1. It is
+  applied to both before/after comparisons. Nothing else is added.
+
 **Tests (offline, before any run of the changed code).** A new file, `tests/test_frame_fastpath.py`:
 
 - **Recorded rows.** The new `snapshot` row builder and the capper pair loop equal verbatim copies of today's code.

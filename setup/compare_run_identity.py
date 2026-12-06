@@ -18,6 +18,12 @@ declared exemptions are removed:
 Text logs and stderr files are listed, not judged. Any other difference is a finding: the report names the file, the
 first differing record and the differing key paths.
 
+--precheck-exemptions applies exemption 5, declared from the repeatability pre-check (rev15_before against the first
+240 s of smoke_v8) before any before/after comparison: the motion client's clock_s on its asynchronous `result` events
+and the matching receipt frame and sim_s of ros2_requests.json results (record-only, never read by control); the
+native-line owner's owner_wall_s and wall_duration_s (time.monotonic); native frame PNGs are listed with their pixel comparison and do not
+carry the gate (the renderer is not reproducible run to run).
+
 --prefix compares B's per-frame streams with the first records of A's (A a longer run of the same code; the repeat-
 ability pre-check): JSON-lines files on their first len(B) lines, native frame PNGs present in B, the other files
 are listed only.
@@ -35,6 +41,30 @@ FILE_KEYS = {'ros2_control_startup.json': {'wall_s', 'app_updates_until_ready'},
              'dry_plc_runtime/ready.json': {'pid', 'started_utc', 'output'},
              'MOTION_CLIENT_TRACE': {'wall_s', 'wall'}}
 TEXT_ONLY = ('.log', '.txt')
+PRECHECK = {'on': False}
+
+
+def precheck(rel, o):
+    """Exemption 5 (pre-check): remove the asynchronous observation stamps named in the module docstring."""
+    if not PRECHECK['on'] or not isinstance(o, dict):
+        return o
+    if rel == 'MOTION_CLIENT_TRACE' and o.get('event') == 'result':
+        return {k: v for k, v in o.items() if k != 'clock_s'}
+    if rel == 'native_line/owner/io_events.jsonl':
+        return {k: v for k, v in o.items() if k not in ('owner_wall_s', 'wall_duration_s')}
+    if rel == 'ros2_requests.json' and isinstance(o.get('results'), dict):
+        return {**o, 'results': {t: {k: v for k, v in r.items() if k not in ('frame', 'sim_s')} for t, r in o['results'].items()}}
+    return o
+
+
+def png_pixels(pa, pb):
+    import numpy as np
+    from PIL import Image
+    x = np.asarray(Image.open(pa).convert('RGBA'), np.int16); y = np.asarray(Image.open(pb).convert('RGBA'), np.int16)
+    if x.shape != y.shape:
+        return {'shape_differs': True}
+    d = np.abs(x - y).max(axis=2)
+    return {'max_abs_diff': int(d.max()), 'changed_pixel_fraction': float((d > 0).mean()), 'changed_over_8_fraction': float((d > 8).mean())}
 
 
 def strip(o, keys, series):
@@ -92,13 +122,18 @@ def compare_file(rel, pa, pb, keys, series, changed, prefix):
         if jsonl:
             return judge_lines(rec, pa, pb, keys, series, prefix=True)
         if rel.startswith('native_frames/') and rel.endswith('.png'):
-            rec['verdict'] = 'equal' if pa.read_bytes() == pb.read_bytes() else 'DIFFERENT'; return rec
+            rec['verdict'] = 'equal' if pa.read_bytes() == pb.read_bytes() else 'DIFFERENT'
+            if rec['verdict'] == 'DIFFERENT':
+                rec['pixels'] = png_pixels(pa, pb)
+            return rec
         rec['verdict'] = 'listed_whole_file_not_comparable_in_prefix_mode'
         rec['equal_bytes'] = stream_sha(pa) == stream_sha(pb)
         return rec
     rec['sha256'] = [stream_sha(pa), stream_sha(pb)]
     if rec['sha256'][0] == rec['sha256'][1]:
         rec['verdict'] = 'equal'; return rec
+    if PRECHECK['on'] and rel.startswith('native_frames/') and rel.endswith('.png'):
+        rec['verdict'] = 'listed_not_reproducible_renderer'; rec['pixels'] = png_pixels(pa, pb); return rec
     if jsonl:
         return judge_lines(rec, pa, pb, keys, series)
     if rel.endswith('.json'):
@@ -111,7 +146,7 @@ def compare_file(rel, pa, pb, keys, series, changed, prefix):
             for m in (a, b):
                 for c in changed:
                     m.get('source_sha256', {}).pop(c, None)
-        a, b = strip(a, keys, series), strip(b, keys, series)
+        a, b = strip(precheck(rel, a), keys, series), strip(precheck(rel, b), keys, series)
         if a == b:
             rec['verdict'] = 'equal_after_declared_exemptions'
         else:
@@ -122,6 +157,7 @@ def compare_file(rel, pa, pb, keys, series, changed, prefix):
 
 
 def judge_lines(rec, pa, pb, keys, series, prefix=False):
+    rel = rec['file']
     """Line by line; in prefix mode A (the longer run) is read only as far as B goes."""
     n = 0; stripped = 0
     with open_binary(pa) as fa, open_binary(pb) as fb:
@@ -135,7 +171,7 @@ def judge_lines(rec, pa, pb, keys, series, prefix=False):
                 rec['verdict'] = 'DIFFERENT'; rec['extra_lines_in'] = 'B'; rec['lines'] = n; return rec
             if x != y:
                 try:
-                    a, b = strip(json.loads(x), keys, series), strip(json.loads(y), keys, series)
+                    a, b = strip(precheck(rel, json.loads(x)), keys, series), strip(precheck(rel, json.loads(y)), keys, series)
                 except ValueError:
                     rec['verdict'] = 'DIFFERENT'; rec['first_differing_line'] = n; return rec
                 if a != b:
@@ -153,7 +189,9 @@ def main():
     ap.add_argument('a'); ap.add_argument('b'); ap.add_argument('--output', required=True)
     ap.add_argument('--changed-source', action='append', default=[])
     ap.add_argument('--prefix', action='store_true')
+    ap.add_argument('--precheck-exemptions', action='store_true')
     args = ap.parse_args()
+    PRECHECK['on'] = args.precheck_exemptions
     A, B = Path(args.a), Path(args.b)
     series = sorted({A.name, B.name}, key=len, reverse=True)
     roots = {'attempt': (A / 'attempt_1', B / 'attempt_1')}
@@ -165,7 +203,8 @@ def main():
     trace = 'attempt_1_motion_client_trace.jsonl'
     files['MOTION_CLIENT_TRACE'] = [A / trace if (A / trace).exists() else None, B / trace if (B / trace).exists() else None]
     changed = [c.replace('\\', '/') for c in args.changed_source]
-    report = {'a': A.name, 'b': B.name, 'mode': 'prefix' if args.prefix else 'whole', 'changed_sources': changed, 'files': []}
+    report = {'a': A.name, 'b': B.name, 'mode': 'prefix' if args.prefix else 'whole', 'changed_sources': changed,
+              'precheck_exemptions': args.precheck_exemptions, 'files': []}
     for rel in sorted(files):
         pa, pb = files[rel]
         if rel.startswith('source/') and rel[len('source/'):] in changed or rel.startswith('profile_sections.'):
