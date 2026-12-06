@@ -1097,3 +1097,148 @@ be declared.
 **Verification of identity.** The D3 runs showed that a rerun is byte-identical: `ff_on_v2` reproduced `ff_on_v1` byte
 for byte. So items 1 to 3 can be checked by rerunning a short D1 segment before and after the change and comparing
 every output byte for byte, with the gzip streams compared after decompression.
+
+## Fifth continuation (5 December, after merge 5b52e7e): speed revision 15 (declared before any change)
+
+**Goal.** Make D1, and later the S1 campaigns, fast enough to reach completion. smoke_v7 and smoke_v8 ran at 172 and
+169 ms per frame, so the 36,000 s wall limit ends them near 1,750 s simulated. Revision 15 adopts proposals 1 to 3 of
+the wall-speed profile, which must leave every recorded value unchanged, and runs proposal 4, the profiling smoke.
+Proposal 5 is declared later, as a separate evidence-format change, only if the profile shows that it is clearly
+worth it. The base is 5b52e7e. No plan, PLC, controller, physics or reader change is part of revision 15.
+
+**15a. Vectorised per-frame loops with reuse of unchanged rows.** Every item keeps the old arithmetic on the values
+it keeps, so the results are equal bit for bit. The pure parts move into a new module,
+`sim/materialflow/frame_fastpath.py`, so they can be tested without Isaac.
+
+1. **Friction sums.** These are in `native_robot_cycle.snapshot()`, `CapperScene.forces()` and the lid-sensor loop.
+   - Only `(i, j)` cells with a nonzero patch count are visited, in the same row-major order.
+   - Each sum is the same slice sum as before.
+   - Cells with a zero count stay zero, as before.
+2. **Contact dictionaries in `snapshot()`.** These are `support_forces_N`, `mechanism_contact_forces_N`,
+   `handling_contact_forces_N` and `friction_forces_N`.
+   - A row whose three components are all zero has norm 0 and never passed the `> 1e-8` test. A vectorised "any
+     component nonzero" mask skips it.
+   - Every other row keeps the exact per-row `np.linalg.norm(...) > 1e-8` test, so keys, order and values are the
+     same.
+3. **Body AABB reuse in `snapshot()`.**
+   - Per body, the rotation and the world AABB are reused when the float32 position and quaternion rows are bitwise
+     equal to those of the previous frame.
+   - Otherwise they are computed by today's code.
+   - This covers every parked pool body.
+4. **`CapperScene.states()`.** The pose and velocity arrays are converted to Python floats once per array
+   (`astype(float).tolist()`) and then indexed. The values are the same as the per-row conversion.
+5. **`CapperScene.read()` pair loop.**
+   - A batched lid-to-body distance skips a pair only when it exceeds 0.2 m + 1e-6 m. The margin is many orders of
+     magnitude above the rounding difference between the batched and the per-pair norm.
+   - Every other pair keeps today's exact `np.linalg.norm(...) > .2` test, in the same lid-then-body order.
+   - So `seat_geometry`, `law.observe` and the fastener callback are called in the same order with the same
+     arguments.
+6. **`CapperScene.read()` lid bounds and support sums.**
+   - The eight corner points of a lid are reused when its `p` and `q` lists equal those of the previous frame.
+     Otherwise they are computed by today's code.
+   - `contact + friction` is formed once per read instead of once per lid. It is the same elementwise sum.
+7. **Lid-sensor loop in the frame loop (grip-load instruments).** A cell with a zero patch count and an all-zero
+   normal row has a total of exactly zero, so norm 0, and is skipped. Every other cell keeps today's exact code.
+
+**15b. Witness compression level 1.**
+
+| Stream | Before | After |
+|---|---|---|
+| `trace.jsonl.gz` | default level 9 | `compresslevel=1` |
+| `capper_physics_witnesses.jsonl.gz` | default level 9 | `compresslevel=1` |
+| `handling_physics_witnesses.jsonl.gz` | default level 9 | `compresslevel=1` |
+| `q502_physics_witnesses.jsonl.gz` | default level 9 | `compresslevel=1` |
+| `dry_plc_trace.jsonl.gz` | default level 9 | `compresslevel=1` |
+| `outbound_physics_witnesses.jsonl.gz` and `ros2_velocity_feedforward.jsonl.gz` | already level 1 | unchanged |
+
+The decompressed bytes are unchanged, and the files grow by about 25%. Every reader opens them with `gzip`.
+
+**15c. Garbage collection.** At the start of the frame loop, after setup and before the first frame, the driver calls
+`gc.collect()`, `gc.freeze()` and `gc.set_threshold(700, 10, 100)`. The generation-2 threshold rises from 10 to 100.
+This changes memory management only, not any value.
+
+**15d. Section timers (proposal 4), opt-in.** A new flag, `--profile-sections`, is off by default. With the flag off,
+nothing is timed and nothing is written. With the flag on:
+
+- **Section laps.** `time.perf_counter()` laps time each part of the frame loop:
+  - the physics step and `app.update()`;
+  - `snapshot()`, `robot.read`, the lid sensors and the Q502 read;
+  - the capper read, witness and scan;
+  - the dry PLC blocks K, C and S;
+  - the handling and outbound observers, the outbound instruments, the boundary step and the job scan;
+  - each witness write, the wet step, the macro images, the overlap check, the recorder and the progress write.
+- **Garbage collection.** A `gc.callbacks` hook times each collection per generation.
+- **Output.** Totals and per-frame means go to a separate file, `profile_sections.json`, rewritten every 1,200 frames
+  and at the end.
+- **Render benchmark.** After every other output is written and closed, the driver times 600 `app.update()` calls
+  with the active viewport's updates enabled and 600 with them disabled. The timeline is paused and physics is not
+  stepped. This separates the render share of `app.update()`.
+
+**Launcher.** `setup/launch_m1ea_20261204.ps1` gains three options:
+
+- `-MaxSimS`, default 3500 (today's value);
+- `-Profile`, which appends `--profile-sections`;
+- a step `stage`, which copies the build-v3 snapshot of `plc/plant_gc` (`plc_build_v3/plant_gc_source`) back into
+  the checkout, so the build receipt matches. The restore step undoes it, as before.
+
+Without them, the arguments are the earlier ones.
+
+**Identity check of 15a to 15c (the gate).**
+
+- **Segment.** The D1 arguments of smoke_v8 (`-Feedforward`, build v3) with `-MaxSimS 240`.
+  - It covers the first caps (85 s) and the first picks and loads (150 s).
+  - At about 160 ms per frame plus 9 minutes of startup, it takes about 85 minutes.
+- **Series.** One attempt each, each under the runtime lock:
+  1. `rev15_before`: the code at this declaration, run before any change is applied;
+  2. `rev15_after`: 15a to 15c applied, without `--profile-sections`;
+  3. `rev15_profile`: 15a to 15c with `--profile-sections`.
+- **Compared.** Every file in the attempt folder, and the series' motion-client trace. Two pairs: `rev15_before`
+  against `rev15_after`, and `rev15_after` against `rev15_profile`.
+  - A gzip file is compared on its decompressed bytes. That covers the trace, the capper, handling, Q502, outbound
+    and feedforward witnesses, the dry PLC trace and the ROS 2 control trace.
+  - Every other file is compared on its bytes. That includes every native frame PNG, the wet transactions and the
+    native-line owner files.
+- **Declared exemptions, and nothing else.**
+  1. Wall-clock measurement fields, removed wherever they occur before comparing:
+     - `exchange_ms`, `exchange_wall_s`, `mean_exchange_ms` and `max_exchange_ms` (dry and wet PLC traces and
+       summaries);
+     - `ack_wall_ms` and `ros2_ack_wall_ms`;
+     - `wall_s` and `app_updates_until_ready` in `ros2_control_startup.json` (the startup wait before frame 0; the
+       physics clock is manual);
+     - `pid`, `started_utc` and `output` in `runtime_identity.json` and the PLC ready files.
+  2. The files revision 15 changes: their entries in `manifest.json` `source_sha256`, their copies under `source/`
+     and their hashes in `loaded_modules.json`. For the profile run, also the flag in the recorded arguments and
+     `profile_sections.json`.
+  3. Text logs and stderr (`*.log`, `*stderr*`). They carry process ids and timings. Their differences are listed, not
+     judged.
+- **Verdict.**
+  - Any other difference rejects the change, or is investigated until its cause is shown and reported. A difference is
+    never waved through.
+  - The change is adopted only on an empty difference.
+- **Repeatability pre-check, with unchanged code.** Before the change is judged, `rev15_before` is compared with the
+  first 240 s of smoke_v8. That is the same code and arguments except the simulated limit, which only ends the loop.
+  - **What is compared.** Each per-frame stream, up to the segment's last frame. This shows whether a D1 rerun is
+    reproducible at all.
+  - **If a stream is not reproducible.** If one differs here (for example, the native frame PNGs through the
+    renderer's temporal history), that stream cannot carry the before/after gate. It is reported as a finding. Every
+    reproducible stream must still be byte-equal.
+
+**Tests (offline, before any run of the changed code).** A new file, `tests/test_frame_fastpath.py`:
+
+- **Recorded rows.** The new `snapshot` row builder and the capper pair loop equal verbatim copies of today's code.
+  - The rows are a small fixture: three smoke_v8 trace frames (60 bodies) and the capper lid states, rebuilt into the
+    float32 arrays the views return.
+  - Outputs are compared as canonical JSON, including key order.
+- **Synthetic arrays.** The same equality, with sparse contacts, parked repeats and borderline distances at 0.2 m.
+- **Friction and lid sensors.** The friction sums and the lid-sensor loop equal today's code.
+- **Compression.** Level-1 streams decompress to the same bytes.
+
+**Report.**
+
+- ms per frame before and after;
+- the identity result;
+- the profiling breakdown, with the render share of `app.update()`;
+- the projected wall time of a 3,500 s D1;
+- a recommendation between raising `--maximum-wall-s` and the C3 segmented restart for the completion run.
+
+The completion run itself is not part of revision 15.

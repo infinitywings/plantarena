@@ -19,8 +19,11 @@
 # --ros2-arm-velocity-feedforward (the dev1 plan is not an S1 plan; no plan key or PLC constant changes, PLC build v2 stays
 # valid) and adds the D3 diagnostic reader to the audit step. Without it the arguments are the earlier ones. A series run
 # with it is a new M1e-a revision, declared in the M1e-a smoke doc before it runs.
-param([Parameter(Mandatory)][ValidateSet('probe','build','run','audit','restore')][string]$Step,[string]$Series='smoke_v1',
-  [ValidateSet('v1','v2','v3')][string]$Build='v2',[string]$Readers='',[switch]$Feedforward)
+# Revision 15 (M1e-a smoke doc, "Fifth continuation"): -MaxSimS (default 3500, the earlier value) sets --maximum-sim-s
+# for the short identity segments; -Profile appends the opt-in --profile-sections; step 'stage' copies the build's
+# snapshot of plc/plant_gc (plc_build_<Build>/plant_gc_source) back into the checkout before a run (restore undoes it).
+param([Parameter(Mandatory)][ValidateSet('probe','build','stage','run','audit','restore')][string]$Step,[string]$Series='smoke_v1',
+  [ValidateSet('v1','v2','v3')][string]$Build='v2',[string]$Readers='',[switch]$Feedforward,[double]$MaxSimS=3500,[switch]$Profile)
 $Root=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $Root
 $env:PYTHONPATH=$Root
@@ -38,9 +41,10 @@ $Common=@('--case','nominal','--plan','configs/design/robot_packaging_native_lin
   '--order-count','20','--cell-control','plc_plant','--dose-coupling','--robot-jobs','plc_bridge',
   '--boundary-supply','configs/design/boundary_supply_s1_v1.json','--grip-hold-lock','configs/design/grip_hold_lock_v2.json',
   '--surface-rest-off','--scrap-tray-exchange','--grip-load-instruments','configs/design/grip_load_instruments_v1.json',
-  '--development-unadmitted','--maximum-sim-s','3500','--maximum-wall-s','36000','--record-period-s','2.0',
+  '--development-unadmitted','--maximum-sim-s',[string]$MaxSimS,'--maximum-wall-s','36000','--record-period-s','2.0',
   '--cell-plc-build',$B)
 if ($Feedforward) { $Common += '--ros2-arm-velocity-feedforward' }
+if ($Profile) { $Common += '--profile-sections' }
 function Final($S){ $A=(Get-Content "$S/series.json" -Raw | ConvertFrom-Json).final_attempt; if(-not $A){throw "no final attempt in $S"}; $A }
 New-Item -ItemType Directory -Force $O | Out-Null
 switch ($Step) {
@@ -60,6 +64,10 @@ switch ($Step) {
     "compile exit $LASTEXITCODE"
     & wsl.exe -d CPS-OpenModelica-1.27.1 --cd $Wsl -- /opt/cps-modelica/python/cpython-3.13.13-linux-x86_64-gnu/bin/python3 setup/build_plant_plc.py --output $B --source-dir plc/plant_gc *> "$O/plc_build_${Build}_build.log"
     "build exit $LASTEXITCODE"
+  }
+  'stage' {
+    Copy-Item "$B/plant_gc_source/PlantControl.st","$B/plant_gc_source/plan_constants.json" plc/plant_gc/
+    "stage done"
   }
   'run' {
     . (Join-Path $PSScriptRoot 'runtime_lock.ps1')
