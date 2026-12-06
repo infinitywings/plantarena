@@ -1229,6 +1229,28 @@ Without them, the arguments are the earlier ones.
     renderer's temporal history), that stream cannot carry the before/after gate. It is reported as a finding. Every
     reproducible stream must still be byte-equal.
 
+**Amendment (declared before `rev15_after` runs, after the code was written and tested).**
+
+- **The capper items are withheld.** `native_robot_cycle.py` admits the capper only if
+  `sim/materialflow/native_capping.py` has the bytes of the qualified capper reference
+  (`capper_validation`, `matched_readback_v6.json`; "Capper reference source/profile changed"). Items 4, 5 and 6 and
+  the `CapperScene.forces()` part of item 1 would change that file, so the D1 driver would refuse to start. Revision 15
+  does not touch the file and does not bypass the check (no subclass or patch of `CapperScene` from the driver).
+  - The fast paths stay in `frame_fastpath.py` (`state_rows`, `candidate_bodies`, `capper_lid_loop`,
+    `LidBoundsCache`) with their tests against verbatim copies of today's code. They are not wired in.
+  - Adopting them needs a capper re-qualification under the same pin, or a declared successor hash. That is a later
+    decision; the profile below measures what the capper read costs.
+- **What `rev15_after` changes, then.** 15a items 1 (in `snapshot()` and the lid-sensor loop), 2, 3 and 7; 15b;
+  15c; and 15d, off.
+- **Source snapshot.** `frame_fastpath.py` and `section_profile.py` are added to the driver's source list, so they
+  appear in `manifest.json` `source_sha256` and under `source/`. These are changed-source entries in the sense of
+  exemption 2.
+- **Profile file.** `profile_sections.json` is written through a temporary `profile_sections.tmp`, which is covered by
+  the same exemption.
+- **Timing of the edits.** The code was edited in the working tree while `rev15_before` ran. This was after that run
+  had copied its sources and imported its modules, and the driver starts no later process that imports a changed file.
+  The check is that `rev15_before`'s `source/` copies of the changed files equal commit 9ad5d21.
+
 **Tests (offline, before any run of the changed code).** A new file, `tests/test_frame_fastpath.py`:
 
 - **Recorded rows.** The new `snapshot` row builder and the capper pair loop equal verbatim copies of today's code.

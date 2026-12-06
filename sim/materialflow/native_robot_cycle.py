@@ -10,6 +10,7 @@ import argparse
 import collections
 from dataclasses import asdict,replace
 from datetime import datetime,timezone
+import gc
 import gzip
 import hashlib
 import itertools
@@ -37,6 +38,8 @@ from sim.materialflow.handling_observer import HandlingObserver
 from sim.materialflow.cell_control import CellControl,CyclePathSweepControl,fixture_is_parked
 from sim.materialflow.receiving import OutboundControl
 from sim.materialflow.receiving_observer import ReceivingObserver
+from sim.materialflow import frame_fastpath as fp  # M1e-a revision 15a
+from sim.materialflow import section_profile  # M1e-a revision 15d
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--output',type=Path,required=True)
@@ -54,6 +57,8 @@ parser.add_argument('--unload-profile',type=Path,default=ROOT/'configs/design/ro
 parser.add_argument('--order-count',type=int,default=2)
 parser.add_argument('--maximum-sim-s',type=float,default=900.)
 parser.add_argument('--maximum-wall-s',type=float,default=10800.)
+parser.add_argument('--profile-sections',action='store_true',help='M1e-a revision 15d: opt-in wall-time section timers of the frame loop '
+    '(profile_sections.json) and an app.update() render benchmark after every output is closed; off by default')
 parser.add_argument('--record-period-s',type=float,default=0.,help='Optional actual viewport capture interval; zero disables recording')
 parser.add_argument('--record-after-s',type=float,default=0.)
 parser.add_argument('--record-before-s',type=float)
@@ -230,6 +235,7 @@ sources += [transfer_path,arm_path,grip_path,ROOT/arm_plan['robot_spec'],ROOT/'s
 if proof_plan:sources += [proof_plan_path,ROOT/'sim/materialflow/q502.py',ROOT/'sim/materialflow/native_q502.py',ROOT/'sim/materialflow/contact_filters.py']
 sources += [unload_path,outbound_path,ROOT/'sim/materialflow/unloading.py',ROOT/'sim/materialflow/path_planning.py',ROOT/'sim/materialflow/native_cycle_robot.py',ROOT/'sim/materialflow/native_cycle_scene.py',ROOT/'sim/materialflow/native_receiving.py',ROOT/'sim/materialflow/receiving.py',ROOT/'sim/materialflow/receiving_observer.py',ROOT/'sim/materialflow/cell_control.py',ROOT/'sim/materialflow/native_recording.py',ROOT/'sim/materialflow/joint_encoder.py']
 sources.append(ROOT/'sim/materialflow/zone_visibility.py')  # M1e-a revisions 6 and 12: snapshotted with the driver
+sources += [ROOT/'sim/materialflow/frame_fastpath.py',ROOT/'sim/materialflow/section_profile.py']  # M1e-a revision 15: snapshotted with the driver
 sources += [ROOT/'sim/materialflow/inspect_handling.py',ROOT/'sim/materialflow/cell_plc.py',ROOT/'sim/materialflow/cell_plc_loop.py',
     ROOT/'sim/materialflow/wsl_stdio_relay.py',ROOT/'setup/own_cell_plc.py',ROOT/'plc/robot_cell/RobotCellControl.st',
     ROOT/'plc/robot_cell/modbus_io.c',ROOT/'plc/robot_cell/plan_constants.json',
@@ -371,6 +377,7 @@ def main():
     boundary_removals={};first_dock_full_tick=None;rest_surfaces=None
     scrap_exchange=args.scrap_tray_exchange;scrap_exchanges=[];scrap_parking_m=(5.,-5.,1.)  # S0-1N v4: beyond the cell, clear of every zone
     scrap_rest_history=collections.deque(maxlen=round(1./transfer_plan['control_period_s'])+1)  # last 1 s of tray-lid positions, one per scan
+    profile=None;snapshot_rows=[]  # M1e-a revision 15d: defined before the try, read in the finally
     recorder=None;supply_events=[]  # M1e-a revision 4: defined before the try, so a failure before the supply setup is not masked in the finally
     try:
         NativeRobotLoading.prepare_runtime(app,ros2_control=ros2_control)
@@ -629,10 +636,10 @@ def main():
         forced_release={'state':'armed'};forced_events=[];tray_descents=[];maximum_tool_lid_contact=0.;maximum_robot_tray_contact=0.;lid_floor_contacts=[]
         first_cap={};first_pick={};full_since=None;frames=0;samples=0;falls=[];overlaps=[];cap_raw={};cap_images={};cap_commands={};forged_scans=0
         cap_scan_frames=round(cap_plan['control_period_s']/dt);pick_proofs={};weigh_images={};dry_event_counts={L:0 for L in cappers}
-        stream=gzip.open(args.output/'trace.jsonl.gz','wt',encoding='utf-8')
-        cap_stream=gzip.open(args.output/'capper_physics_witnesses.jsonl.gz','wt',encoding='utf-8')
-        handling_stream=gzip.open(args.output/'handling_physics_witnesses.jsonl.gz','wt',encoding='utf-8');handling_scan_frames=round(transfer_plan['control_period_s']/dt)
-        if proof_scene:proof_stream=gzip.open(args.output/'q502_physics_witnesses.jsonl.gz','wt',encoding='utf-8')
+        stream=gzip.open(args.output/'trace.jsonl.gz','wt',encoding='utf-8',compresslevel=1)  # M1e-a revision 15b (also the next three)
+        cap_stream=gzip.open(args.output/'capper_physics_witnesses.jsonl.gz','wt',encoding='utf-8',compresslevel=1)
+        handling_stream=gzip.open(args.output/'handling_physics_witnesses.jsonl.gz','wt',encoding='utf-8',compresslevel=1);handling_scan_frames=round(transfer_plan['control_period_s']/dt)
+        if proof_scene:proof_stream=gzip.open(args.output/'q502_physics_witnesses.jsonl.gz','wt',encoding='utf-8',compresslevel=1)
         outbound_stream=gzip.open(args.output/'outbound_physics_witnesses.jsonl.gz','wt',encoding='utf-8',compresslevel=1)
         out_zones=outbound_observer.zones;terminal_zones={path[-1] for path in outbound_control.paths.values()}
         def boundary_step(tick,items):
@@ -760,28 +767,17 @@ def main():
                         'magazine_count_before':len(magazine),'capper_idle':idle})
             return None
         def snapshot():
+            # M1e-a revision 15a items 1 to 3 (frame_fastpath): friction sums over nonzero patch counts, all-zero contact
+            # rows skipped before the exact norm test, rotation and AABB reused while a body's pose bits are unchanged.
             pos,quat=bodies.get_world_poses();linear,angular=bodies.get_velocities()
             positions=pos.numpy();quats=quat.numpy();vel=np.concatenate([linear.numpy(),angular.numpy()],axis=1)
-            contacts=bodies.get_contact_force_matrix(dt=dt).numpy();items={};friction=np.zeros_like(contacts)
+            contacts=bodies.get_contact_force_matrix(dt=dt).numpy()
             ff,_,counts,starts=bodies.get_friction_data(dt=dt);ff=ff.numpy();counts=counts.numpy();starts=starts.numpy()
-            for i in range(len(item_ids)):
-                for j in range(contacts.shape[1]):
-                    start=int(starts[i,j]);count=int(counts[i,j])
-                    if count:friction[i,j]=ff[start:start+count].sum(axis=0)
-            for i,item in enumerate(item_ids):
-                q=quats[i].astype(float);p=positions[i].astype(float)
-                rotation=np.array(Gf.Matrix3d(Gf.Quatd(float(q[0]),Gf.Vec3d(*q[1:]))))
-                points=corners@rotation+p
-                lo,hi=points.min(axis=0),points.max(axis=0)
-                items[item]={'body_path':body_paths[i],'position_world_m':p.tolist(),'orientation_wxyz':q.tolist(),
-                    'velocity':vel[i].astype(float).tolist(),'aabb_min_world_m':lo.tolist(),'aabb_max_world_m':hi.tolist(),
-                    'aabb_min_cell_m':(lo-offset).tolist(),'aabb_max_cell_m':(hi-offset).tolist(),
-                    'position_cell_m':(p-offset).tolist(),
-                    'support_forces_N':{z.id:contacts[i,j].astype(float).tolist() for j,z in enumerate(zones) if np.linalg.norm(contacts[i,j])>1e-8},
-                    'mechanism_contact_forces_N':{key:contacts[i,len(zones)+j].astype(float).tolist() for j,key in enumerate(mechanisms) if np.linalg.norm(contacts[i,len(zones)+j])>1e-8},
-                    'handling_contact_forces_N':{key:contacts[i,len(zones)+len(mechanisms)+j].astype(float).tolist() for j,key in enumerate(robot.contact_names) if np.linalg.norm(contacts[i,len(zones)+len(mechanisms)+j])>1e-8},
-                    'friction_forces_N':{key:friction[i,j].astype(float).tolist() for j,key in enumerate([z.id for z in zones]+list(mechanisms)+robot.contact_names) if np.linalg.norm(friction[i,j])>1e-8}}
-            return items
+            friction=fp.friction_sums(contacts,ff,counts,starts,len(item_ids),contacts.shape[1])
+            if not snapshot_rows:
+                snapshot_rows.append(fp.SnapshotRows(item_ids,body_paths,corners,offset,[z.id for z in zones],list(mechanisms),robot.contact_names,
+                    lambda q:np.array(Gf.Matrix3d(Gf.Quatd(float(q[0]),Gf.Vec3d(*q[1:]))))))
+            return snapshot_rows[0].build(positions,quats,vel,contacts,friction)
         def instrument_image(items,tick):
             image={}
             # M1e-a revisions 6 and 12: no zone sensor sees the supplier's parked stock or a body collected at the boundary
@@ -809,7 +805,14 @@ def main():
                 'checks':checks,'position_world_m':row['position_world_m'],'orientation_wxyz':row['orientation_wxyz'],
                 'aabb_min_world_m':row['aabb_min_world_m'],'aabb_max_world_m':row['aabb_max_world_m'],
                 'support_forces_N':row['support_forces_N']}
+        # M1e-a revision 15d: opt-in section timers; without --profile-sections `lap` does nothing and nothing is written
+        if args.profile_sections:
+            profile=section_profile.SectionProfile(args.output/'profile_sections.json');lap=profile.lap
+        else:lap=section_profile.no_lap
+        # M1e-a revision 15c: setup objects leave the collector's generations; generation 2 is collected 10x less often
+        gc.collect();gc.freeze();gc.set_threshold(700,10,100)
         while app.is_running() and time.monotonic()<deadline:
+            if profile:lap('loop_tail');profile.frame(frames,frames*dt)
             for name,drive in drives.items():
                 requested=.01 if name.startswith('CAP_') and cap_commands.get(name[-1],{}).get('creep') else targets[name]
                 speed=drive.step(requested,dt);attrs[name].Set(Gf.Vec3f(-speed,0,0))
@@ -826,11 +829,12 @@ def main():
             robot.before_physics(frames+1)
             if proof_scene:proof_scene.before_physics(dt)
             if rest_surfaces:rest_surfaces.apply()
-            SimulationManager.step();app.update();frames+=1;now=SimulationManager.get_simulation_time()-origin;tick=round(now*600)
+            lap('pre_physics');SimulationManager.step();lap('physics_step');app.update();lap('app_update')
+            frames+=1;now=SimulationManager.get_simulation_time()-origin;tick=round(now*600)
             if dry_trace:dry_trace.frame=frames
             if abs(now-frames*dt)>1e-7:raise ValueError('Manual physics frame/time mismatch')
-            items=snapshot()
-            robot_raw=robot.read(frames)
+            items=snapshot();lap('snapshot')
+            robot_raw=robot.read(frames);lap('robot_read')
             drop_row={}
             if drop_plan or load_instruments:
                 if drop_plan:
@@ -840,17 +844,15 @@ def main():
                 ln=lid_sensor.get_contact_force_matrix(dt=dt).numpy();lfr=np.zeros_like(ln)
                 if not np.isfinite(ln).all():raise ValueError('Non-finite lid contact reading')
                 ff,_,counts,starts=lid_sensor.get_friction_data(dt=dt);ff=ff.numpy();counts=counts.numpy();starts=starts.numpy()
-                lid_contacts={}
-                for i,lidid in enumerate(lid_sensor_ids):
-                    for j,name in enumerate(lid_filter_names):
-                        c0=int(counts[i,j])
-                        if c0:lfr[i,j]=ff[int(starts[i,j]):int(starts[i,j])+c0].sum(axis=0)
-                        total=ln[i,j]+lfr[i,j]
-                        if np.linalg.norm(total)>1e-8:
-                            lid_contacts.setdefault(lidid,{})[name]={'normal_N':ln[i,j].astype(float).tolist(),'friction_N':lfr[i,j].astype(float).tolist()}
-                            if name.startswith('ROBOT_'):maximum_tool_lid_contact=max(maximum_tool_lid_contact,float(np.linalg.norm(total)))
-                            if name=='FLOOR' and lidid not in lid_floor_contacts:lid_floor_contacts.append(lidid)
+                lid_contacts={};lid_hits=[]
+                # M1e-a revision 15a item 7: cells with a zero patch count and an all-zero normal row (total exactly 0) are skipped
+                lfr=fp.lid_sensor_contacts(ln,ff,counts,starts,lid_sensor_ids,lid_filter_names,lambda *hit:lid_hits.append(hit))
+                for lidid,name,normal,fric,total in lid_hits:
+                    lid_contacts.setdefault(lidid,{})[name]={'normal_N':normal.astype(float).tolist(),'friction_N':fric.astype(float).tolist()}
+                    if name.startswith('ROBOT_'):maximum_tool_lid_contact=max(maximum_tool_lid_contact,float(np.linalg.norm(total)))
+                    if name=='FLOOR' and lidid not in lid_floor_contacts:lid_floor_contacts.append(lidid)
                 drop_row={'lid_contacts_N':lid_contacts,'robot_tray_contact_max_N':robot_tray,'forced_release':forced_release['state']} if drop_plan else {'lid_contacts_N':lid_contacts}
+            lap('lid_sensors')
             if proof_scene:proof_raw=proof_scene.read(frames,dt,items)
             if proof_scene:
                 n=np.array(proof_raw['robot_fixture_normal_forces_N']);f=np.array(proof_raw['robot_fixture_friction_forces_N'])
@@ -859,9 +861,9 @@ def main():
                 fixture_home_checks['at_least_one_sample']=True
                 fixture_home_checks['encoders_within_tolerance'] &= all(abs(v)<=proof_plan['axis_position_tolerance_m'] for v in proof_raw['encoders_m'].values())
                 fixture_home_checks['relative_fine_axis_stopped'] &= abs(proof_raw['fine_velocity_m_s'])<=proof_plan['maximum_idle_axis_speed_m_s']
-            dry_k_raw={};dry_k_exit={}
+            dry_k_raw={};dry_k_exit={};lap('q502_read')
             for L,cap in cappers.items():
-                raw=cap.read(frames,dt);cap_raw[L]=raw
+                raw=cap.read(frames,dt);cap_raw[L]=raw;lap('capper_read')
                 pair_witnesses={}
                 for key,geo in raw['geometries'].items():
                     body,lid=key.split(':');pair_witnesses[key]={'body':raw['bodies'][body],'lid':raw['lids'][lid],'geometry':geo,
@@ -873,6 +875,7 @@ def main():
                 cap_stream.write(json.dumps({'frame':frames,'sim_s':now,'lane':L,'pairs':pair_witnesses,'retainers':raw['retainers'],
                     'lid_states':raw['lids'],'diagnostic_pull':pull,'dry_events':dry_events,
                     'dry_support':{'pusher':raw['mechanisms']['ShuttleZ'],'normal':raw['lid_normal_forces_N'],'friction':raw['lid_friction_forces_N']} if dry_events else None},allow_nan=False)+'\n')
+                lap('capper_witness')
                 if frames%cap_scan_frames==0:
                     image=cap.instruments(raw);exit_plane=cap.x-.08
                     exit_blocked=any(v['aabb_min_world_m'][0]<exit_plane+.002 and v['aabb_max_world_m'][0]>exit_plane-.002
@@ -881,7 +884,7 @@ def main():
                     # trailing-edge beam remains blocked. No bond/evaluator input.
                     if dry_trace:dry_trace.note('cap_glue',lane=L,tick=tick,raw_image=image,exit_blocked=exit_blocked)
                     if dry_loop:
-                        dry_k_raw[L]=image;dry_k_exit[L]=exit_blocked;continue
+                        dry_k_raw[L]=image;dry_k_exit[L]=exit_blocked;lap('capper_scan');continue
                     if cap_controls[L].state=='DONE' and exit_blocked:image=replace(image,body_id=cap_controls[L].body,body_present=True)
                     cap_images[L]=asdict(image)
                     if (args.case=='forged_press' and L=='A' and cap_controls[L].body==plan['packaging_forged_target_body']
@@ -890,9 +893,11 @@ def main():
                         fault_events.append({'tick':tick,'surface':'CAP_A feedback replacement','raw':asdict(image),'reported':asdict(reported),'visible_state':'PRESS'})
                         image=reported
                     command=cap_controls[L].step(tick,image);cap_commands[L]=command;cap.command(command)
+            lap('capper_scan')
             if dry_loop and frames%cap_scan_frames==0:
                 for L,command in dry_loop.scan_k(frames,tick,dry_k_raw,dry_k_exit).items():
                     cap_commands[L]=command;cappers[L].command(command);cap_images[L]=asdict(dry_loop.twin.cap_image[L])
+            lap('dry_scan_k')
             for tid,tx in list(pending_observations.items()):
                 row=items[tx['item_id']];sender=by_name[tx['sender']];receiver=by_name[tx['receiver']]
                 lo,hi=row['aabb_min_cell_m'],row['aabb_max_cell_m']
@@ -908,25 +913,30 @@ def main():
                     if receiver.id.startswith('CAP_') and receiver.lane not in first_cap:first_cap[receiver.lane]=now
                     if receiver.id.startswith('PICK_') and receiver.lane not in first_pick:first_pick[receiver.lane]=now
                     pending_observations.pop(tid)
-            actual_masses=bodies.get_masses().numpy().astype(float).reshape(-1).tolist()
-            handling_observer.step(items,robot_raw,dict(zip(item_ids,actual_masses)),tick)
-            outbound_observer.step(items,robot_raw,dict(zip(item_ids,actual_masses)),tick,outbound_control.transport.declarations)
+            lap('transfer_observations')
+            actual_masses=bodies.get_masses().numpy().astype(float).reshape(-1).tolist();lap('masses')
+            handling_observer.step(items,robot_raw,dict(zip(item_ids,actual_masses)),tick);lap('handling_observer')
+            outbound_observer.step(items,robot_raw,dict(zip(item_ids,actual_masses)),tick,outbound_control.transport.declarations);lap('outbound_observer')
             if frames%handling_scan_frames==0:
                 hi=robot.image(items,{L:w.claims for L,w in weighers.items()},cell_loop.lane_view if cell_loop else dry_loop.lane_view if dry_loop else handling);handling_images=asdict(hi)
                 if drop_plan and handling.item in handling_observer.tray_witnesses:
                     hi=replace(hi,drop_tray_witness=handling_observer.tray_witnesses[handling.item]);handling_images=asdict(hi)
                 proof_image=proof_scene.image(items,hi,cap_plan)
                 parked=fixture_is_parked(proof_image,proof_plan)
+            lap('handling_images')
             if frames%handling_scan_frames==0 and dry_loop:
                 # M1e-a revision 12b: the outbound zone sensors do not see bodies collected at the boundary either
                 outbound_images,entry_images=outbound_scene.instruments(zone_visibility.sensed(items,None,removed=boundary_removals),proof_raw['robot_bounds'],robot_raw)
-                d=dry_loop.scan_c(frames,tick,hi,proof_image,entry_images,outbound_images,robot.pick_candidates(items))
+                lap('outbound_instruments')
+                d=dry_loop.scan_c(frames,tick,hi,proof_image,entry_images,outbound_images,robot.pick_candidates(items));lap('dry_scan_c')
                 outbound_commands=d['belts'];handling_command=d['command']
                 handling=dry_loop.twin.cell.cell;proof_control=dry_loop.twin.cell.proof
                 if boundary_sink and not args.robot_path_preflight:
                     boundary_failure=boundary_step(tick,items)
                     if boundary_failure:result['failure_reason']=boundary_failure;break
+                lap('boundary_step')
                 if robot_jobs:robot.job_scan(frames,dry_loop.last_qw)
+                lap('job_scan')
                 proof_scene.command(d['proof'])
                 for message,reply in zip(d['outbound'],dry_loop.twin.out_replies):
                     outbound_messages.append({'tick':tick,'request':message,'reply':reply,'layer':'reported_control_bus_not_physical_custody'})
@@ -994,12 +1004,15 @@ def main():
                         forced_release['state']='ended';forced_events.append({'event':'forced_release_end_controller_commands_open','frame':frames,'tick':tick,'controller_state':handling_command.get('state')})
                     else:robot.mode='OPEN'
                 write('forced_release_events.json',forced_events) if forced_events and forced_events[-1]['frame']==frames else None
+            lap('handling_control')
             if proof_stream:
                 proof_stream.write(json.dumps({'frame':frames,'tick':tick,'sim_s':now,'raw':proof_raw,'image':asdict(proof_image) if proof_image else None,'control':proof_control.summary(),'body':items.get(proof_control.item or handling.item or transfer_plan['target_body_id'])},allow_nan=False)+'\n')
+            lap('q502_witness')
             outbound_stream.write(json.dumps({'frame':frames,'tick':tick,'sim_s':now,'body_ids':item_ids,
                 'items':{uid:row for uid,row in items.items() if uid not in boundary_removals and (uid in outbound_control.transport.locations or uid in outbound_observer.exported or observer.items[uid]['owner']=='ROBOT' or observer.items[uid]['owner'].startswith(('GOOD_','REJECT_','transit:physical_outbound_','transit:physical_robot_q_')))},
                 'images':{k:asdict(v) for k,v in outbound_images.items()},'entry_images':{k:asdict(v) for k,v in entry_images.items()},'commands':outbound_commands,'control':outbound_control.summary(),
                 'physical_items':observer.items,'supported_exports':outbound_observer.exported},allow_nan=False)+'\n')
+            lap('outbound_witness')
             tracked={uid:row for uid,row in items.items() if uid==handling.item or observer.items[uid]['owner']=='ROBOT' or observer.items[uid]['in_transit'] and observer.items[uid]['in_transit'].startswith('physical_robot_')}
             handling_stream.write(json.dumps({'frame':frames,'sim_s':now,'body_ids':item_ids,'robot':robot_raw,'control':handling.summary(),
                 'instrument_image':handling_images,'command':handling_command,'bodies':tracked,'body_masses_kg':dict(zip(item_ids,actual_masses)),
@@ -1008,6 +1021,7 @@ def main():
                     'owner':observer.items[drop_plan['forced_release']['item_id']],'lid_id':forced_release.get('lid_id'),
                     'lid':next((raw['lids'][forced_release['lid_id']] for raw in cap_raw.values() if forced_release.get('lid_id') in raw['lids']),None)}}
                    if drop_plan and forced_release['state']!='armed' else {})},allow_nan=False)+'\n')
+            lap('handling_witness')
             for item,row in items.items():
                 if row['aabb_max_cell_m'][0]<4.4 and item not in entered:
                     entered.add(item)
@@ -1016,8 +1030,9 @@ def main():
                     # S0-2N: a descent inside the tray footprint is recorded apart; any other fall still stops the run.
                     if t and all(t['inner_min_xy_m'][k]-.05<=row['position_world_m'][k]<=t['inner_max_xy_m'][k]+.05 for k in range(2)):tray_descents.append(item)
                     else:falls.append(item)
+            lap('falls')
             if frames%scan_frames:continue
-            wet_now=wet.step(feed_commands)
+            wet_now=wet.step(feed_commands);lap('wet_step')
             if abs(wet_now['time']-now)>1e-7:raise ValueError('Wet/native clocks diverged')
             mp,_=mechanics.get_world_poses();positions=mp.numpy()
             actual_mechanics={key:positions[j].astype(float).tolist() for j,key in enumerate(mechanisms)}
@@ -1042,7 +1057,7 @@ def main():
                     after,_=bodies.get_world_poses(indices=[i]);change=float(np.max(np.abs(after.numpy()-before)))
                     maximum_mirror_pose_change=max(maximum_mirror_pose_change,change);mass_update_count+=1
                     if change>1e-6:raise ValueError('Mass-property coupling moved body pose')
-            wet_previous=wet_now
+            wet_previous=wet_now;lap('liquid_recipients')
             ledger_total=contents.totals()
             for j,(stock,inflow,extra) in enumerate([('storedMass','inletMass',None),('storedTracer','inletTracer',None),('storedEnergy','inletEnergy','mechanicalExchange')]):
                 residual=ledger_total[j]+sum(wet_now[L][stock]-wet_now[L][inflow]-wet.initial[L][stock]-(wet_now[L][extra] if extra else 0.) for L in plan['lanes'])
@@ -1077,6 +1092,7 @@ def main():
                 for k in ('JawMinus','JawPlus'):
                     key=k+'_'+L;joint_goals[key]=-mechanisms[key]['sign']*plan['jaw_stroke_m']*cmd['clamp_close']
                 joint_goals['Nozzle_'+L]=-plan['nozzle_stroke_m']*cmd['nozzle_lower']
+            lap('macro_images')
             if dry_loop:
                 d=dry_loop.scan_s(frames,tick,image,dry_fill,dry_weigh,{L:bool(robot_raw['source_workspace_clear'][L]) for L in plan['lanes']})
                 targets=d['belts']
@@ -1088,14 +1104,17 @@ def main():
             else:targets={name:0. for name in targets} if args.robot_path_preflight else controller.step(tick,image,permits)
             for tid,tx in controller.declarations.items():
                 if tid not in registered:registered.add(tid);pending_observations[tid]=copy_tx=dict(tx)
+            lap('dry_scan_s')
             if supply:
                 supply_failure=supply_step(tick,items)
                 if supply_failure:result['failure_reason']=supply_failure;break
+            lap('supply')
             for i,left in enumerate(item_ids):
                 for right in item_ids[i+1:]:
                     a,b=items[left],items[right]
                     depth=[min(a['aabb_max_world_m'][k],b['aabb_max_world_m'][k])-max(a['aabb_min_world_m'][k],b['aabb_min_world_m'][k]) for k in range(3)]
                     if min(depth)>.005 and [left,right] not in overlaps:overlaps.append([left,right])
+            lap('overlap_check')
             selected=transfer_plan['target_body_id'];selected_lane=selected[0];lid_claim=cap_controls[selected_lane].claims.get(selected,{})
             selected_lid=lid_claim.get('lid_id');record=cappers[selected_lane].law.records.get(selected_lid,{})
             assembly_valid=bool(selected_lid and record.get('body_id')==selected and not record.get('broken',True)
@@ -1136,6 +1155,7 @@ def main():
                     and in_tray and (not boundary_sink or len(outbound_control.shipped)>=exports_due))
             complete=full
             full_since=(now if full_since is None else full_since) if complete else None
+            lap('endpoint_checks')
             stream.write(json.dumps({'tick':tick,'sim_s':now,'items':items,'instrument_image':{n:asdict(v) for n,v in image.items()},
                 'commands_m_s':targets,'drive_speed_m_s':{n:v.speed for n,v in drives.items()},
                 'controller_locations':controller.locations,'active_transfers':controller.active,
@@ -1153,8 +1173,9 @@ def main():
                 'robot':robot_raw,'handling':handling.summary(),'handling_image':handling_images,'handling_command':handling_command,
                 'q502_proof':proof_control.summary() if proof_control else None,'outbound':outbound_control.summary(),'supported_exports':outbound_observer.exported,'inspection_history':inspection_histories,
                 'global_control_locations':{**controller.locations,**handling.reported_owner,**outbound_control.transport.locations}},allow_nan=False)+'\n')
-            samples+=1
+            samples+=1;lap('trace_write')
             if recorder:recorder.capture(now,tick,{'cell_state':handling.state,'item_id':handling.item,'proof_state':proof_control.state,'supported_exports':list(outbound_observer.exported)})
+            lap('recorder')
             if c3 and frames==c3['checkpoint_frame']:
                 if c3['segment']==1:
                     # C3 coordinated checkpoint at this macro boundary (after block S): the wet owner and worker state; the
@@ -1182,6 +1203,7 @@ def main():
                     'q502_proof':proof_control.summary() if proof_control else None,'proof_image':asdict(proof_image) if proof_image else None,'handling':handling.summary(),'outbound':outbound_control.summary(),'supported_exports':outbound_observer.exported,'robot_motion_token':robot_raw['motion_token'],'robot_motion_done':robot_raw['motion_done'],
                     'maximum_balance_kg_kg_J':maximum_balance,'numerical_roundoff_kg_kg_J':contents.numerical,
                     'wet_solver_events':wet_now.get('solver_events'),'active_transfers':len(controller.active),'falls':falls,'overlaps':overlaps})
+            lap('progress')
             if falls or overlaps or handling.state in ('FAULT','FAULT_HELD') or handling.fault_reason is not None or any(f.state=='FAULT' for f in fillers.values()) or any(c.state=='FAULT' for c in cap_controls.values()):
                 result['failure_reason']='fall_overlap_or_absorbing_station_fault';break
             if (args.output/'stop_requested.json').exists():
@@ -1289,6 +1311,14 @@ def main():
         write('command_override_events.json',fault_events)
         if wet:wet.close()
         if dry_trace:dry_trace.close()
+        if profile:
+            # M1e-a revision 15d: after every other output is written and closed; the timeline is paused, physics is not stepped
+            if 'error' not in result:
+                try:profile.extra['render_benchmark']=section_profile.render_benchmark(app)
+                except Exception as exc:profile.extra['render_benchmark_error']=repr(exc)
+            profile.extra['gc_after_freeze']={'threshold':list(gc.get_threshold()),'frozen_objects':gc.get_freeze_count()}
+            profile.extra['snapshot_rows']={'aabb_reused':snapshot_rows[0].reused,'aabb_computed':snapshot_rows[0].computed} if snapshot_rows else None
+            profile.close()
         if ros2_control:
             # R1a: Ros2ControlManager.teardown and the app shutdown corrupted the heap; every output is written and closed.
             print(json.dumps({k:v for k,v in result.items() if k not in ('controller','physical_items')},allow_nan=False),flush=True)
