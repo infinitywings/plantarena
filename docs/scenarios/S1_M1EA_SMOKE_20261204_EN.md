@@ -1832,3 +1832,12 @@ lock).** All of these must hold:
 
 Any failure is preserved. A fix is a further declared revision, recorded here before it is applied. `complete_v2` is
 declared separately, after this acceptance, and before it runs.
+
+**Acceptance amendment A1 (6 December, during launch_rev16_v1; declared before it is applied).** In item 1 the launcher
+ran `tests.test_frame_fastpath` with the main checkout's `.venv` Python and `unittest`. That module imports `pytest`,
+which the `.venv` does not have, so the module did not load: `unit tests exit 1`, with one `ImportError` and 142 other
+tests passed (`unit_tests.log`). This is a fault of the harness, not of the code. Before the implementation commit,
+the same module passed under `uv run --offline --with pytest python -m pytest`. The amendment: the module is run once
+more, with no change to code or test, as `uv run --offline --with pytest python -m pytest -q -p no:cacheprovider
+tests/test_frame_fastpath.py`. Its log is written next to the others (`unit_tests_frame_fastpath_pytest.log`). Item 1
+holds if that run passes and the 142 tests already passed. The launcher log and `unit_tests.log` are kept as they are.
