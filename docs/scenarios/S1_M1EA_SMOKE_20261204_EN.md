@@ -949,6 +949,54 @@ criteria, and `ff_on_v2` passed it on one body.
 **Attempt policy.** One attempt, under the runtime lock. If it stops before the wall limit on a new fault, the fault
 is recorded and diagnosed from the data, and there is no second run in this item.
 
+### smoke_v8 (5 December; 13:27 to 23:35 UTC; wall limit; revisions 1 to 14, build v3)
+
+**How it ran.** One attempt under the runtime lock: probe `manifest_probe_v3`, build `plc_build_v3`, the run, the
+revision-13 readers plus `diag_d3_feedforward`, then the restore of `plc/plant_gc`. The attempt reached the wall
+limit at 1,771.4 s simulated (17,714 samples, 212,568 frames, 169.4 ms per frame). It is classified `final`, with
+`activated` true, no startup exception and `result.json` written. Exit code 1 means only that the component endpoint
+was not reached, the same as smoke_v7. The startup line "Windows fatal exception 0xc0000139" is also in smoke_v7's log,
+and the run continued past it.
+
+**The four declared criteria: all pass.**
+
+| # | Criterion | smoke_v8 | Bound | smoke_v7 |
+| --- | --- | --- | --- | --- |
+| 1 | D3 in-tool motion, per judged carry | max 0.050 mm over 22 carries; `audit_filled_grip` passed and complete, 7,026 judged blocks, 0 failing | at most 1 mm | unload 9.6 to 14.8 mm |
+| 2 | Motion continuity | `maximum_body_motion_residual_m` 0.41 mm; `continuous_original_body_motion` true | under 2 mm | 2.30 mm, false |
+| 3 | No new fault before the wall limit | no `failure.json`, no fall, no overlap, `no_native_failure` true; ended at the wall limit | none | none |
+| 4'a | Pre-step readback, nonzero command, position target | readback max 5.95e-8 rad/s; 195 motions, none with a zero command; position target max 1.2e-7 rad | 1e-6 | not run |
+| 4'b | RMS of PhysX minus encoder velocity, per group | approach 0.0076, load 0.0079, unload 0.0074 rad/s | at most 0.03 rad/s | not run |
+
+The ledge-share check is reported only. It holds inside `audit_filled_grip`, which passed with every check true.
+Maximum tool-lid contact is 0 N.
+
+**Effect on the cycle reader.** `sequenced_receiver_binding_precedes_physical_Q_departure` now holds; it failed on
+smoke_v7. It shares the D3 cause: the unload slip moved the body before the receiver binding.
+
+**Other readers.**
+
+| Reader | Result | Failed checks |
+| --- | --- | --- |
+| dose, dry PLC (13a), gate C (13b), job, ROS 2, wet, recording (886 frames) | pass | none |
+| filled grip (`audit_filled_grip`) | pass, complete | none |
+| boundary | fail, expected | `run_completed_without_fault` and `every_export_shipped_and_every_shipment_exported` (9 of 10 exports shipped at the wall limit) |
+| robot cycle | fail, expected | `conservative_fill_closure_and_global_custody`, `original_both_lane_order_set`, `reported_orders_and_actual_exports_agree`, `supported_original_body_export`, `all_four_robot_handoffs_per_original`, `all_supported_outbound_stages_before_export`, `admitted_not_development_run` |
+
+All of the expected failures are completion checks on the finite order set, and the run ended at the wall limit as the
+declaration predicted. The handling state at the end is A005 in `U_Q_HOVER`, with no fault. A005 has neither its
+physical export nor its outbound place hand-off. The conservative fill closure fails on the packaging reader's
+`reported_endpoint`, the same as on smoke_v7. Revision 13c keeps that reader inside the cycle audit.
+
+**Finding.** Revision 14 removes the D3 unload slip in the coupled D1 run. The maximum in-tool motion drops by more
+than two orders of magnitude. The motion-continuity and receiver-binding checks, which failed on smoke_v7 because of
+the slip, now hold. No new fault appeared in 1,771 s simulated. What remains on D1 is completion: boundary and
+robot-cycle completion are still out of reach of the 36,000 s wall limit at this wall speed (see the next section).
+
+**Evidence.** `docs/evidence/s1-m1ea-20261204/smoke_v8/` holds the sanitised run files, the reader outputs under
+`readers/`, and `result_extract.json`, which carries the SHA-256 of the full `result.json`. The full `result.json` and
+`witnesses.json` stay under `outputs/` because of their size.
+
 ## Wall-speed profile of smoke_v7 (read-only, written while smoke_v8 ran)
 
 **Scope.** Where smoke_v7's wall time went, from its stored data only. No new run, no lock, no behaviour change; the
