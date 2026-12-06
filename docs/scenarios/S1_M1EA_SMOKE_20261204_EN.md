@@ -1211,6 +1211,12 @@ Without them, the arguments are the earlier ones.
      `profile_sections.json`.
   3. Text logs and stderr (`*.log`, `*stderr*`). They carry process ids and timings. Their differences are listed, not
      judged.
+  4. Added while `rev15_before` ran, before any comparison and before any change was applied, after a key scan of
+     smoke_v8's outputs:
+     - the `wall_s` and `wall` stamps of every motion-client trace event;
+     - the series' own output folder, normalised to one placeholder wherever a path names it. It appears in the dry
+       PLC ready and summary files, the wet transactions, the native-line owner's I/O events, the runtime identity and
+       the motion-client trace.
 - **Verdict.**
   - Any other difference rejects the change, or is investigated until its cause is shown and reported. A difference is
     never waved through.
