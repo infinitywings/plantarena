@@ -24,6 +24,14 @@ and the matching receipt frame and sim_s of ros2_requests.json results (record-o
 native-line owner's owner_wall_s and wall_duration_s (time.monotonic); native frame PNGs are listed with their pixel comparison and do not
 carry the gate (the renderer is not reproducible run to run).
 
+--exemption-6 (declared in the same doc, "Exemption 6 and the re-read", after the revision 15 results and before the
+re-read of the stored segments) adds: dry_plc_summary.json ready.pid; process_started pid and group in the owner's
+io_events.jsonl; loaded_modules.json modules as a multiset of lower-cased paths; *_prof.realdata listed when the sizes
+match and the _prof.intdata count file is byte-equal; native_line/result.json wet_plc.trace_sha256_chain when it
+equals the chain recomputed from that run's own wet_plc_trace.jsonl; native_recording.json per-frame PNG sha256;
+packaging.png listed with its pixel comparison; the process id in robot.urdf's mesh folder name; robot_hardware.json
+asset_layers as a multiset with anonymous layer addresses normalised.
+
 --prefix compares B's per-frame streams with the first records of A's (A a longer run of the same code; the repeat-
 ability pre-check): JSON-lines files on their first len(B) lines, native frame PNGs present in B, the other files
 are listed only.
@@ -32,6 +40,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import re
 from pathlib import Path
 
 GLOBAL_KEYS = {'exchange_ms', 'exchange_wall_s', 'mean_exchange_ms', 'max_exchange_ms', 'ack_wall_ms', 'ros2_ack_wall_ms'}
@@ -42,6 +51,7 @@ FILE_KEYS = {'ros2_control_startup.json': {'wall_s', 'app_updates_until_ready'},
              'MOTION_CLIENT_TRACE': {'wall_s', 'wall'}}
 TEXT_ONLY = ('.log', '.txt')
 PRECHECK = {'on': False}
+EX6 = {'on': False}
 
 
 def precheck(rel, o):
@@ -51,9 +61,40 @@ def precheck(rel, o):
     if rel == 'MOTION_CLIENT_TRACE' and o.get('event') == 'result':
         return {k: v for k, v in o.items() if k != 'clock_s'}
     if rel == 'native_line/owner/io_events.jsonl':
-        return {k: v for k, v in o.items() if k not in ('owner_wall_s', 'wall_duration_s')}
+        drop = ('owner_wall_s', 'wall_duration_s') + (('pid', 'group') if EX6['on'] and o.get('event') == 'process_started' else ())
+        return {k: v for k, v in o.items() if k not in drop}
     if rel == 'ros2_requests.json' and isinstance(o.get('results'), dict):
         return {**o, 'results': {t: {k: v for k, v in r.items() if k not in ('frame', 'sim_s')} for t, r in o['results'].items()}}
+    return o
+
+
+def wet_chain(trace):
+    h = hashlib.sha256()
+    with open(trace, 'rb') as f:
+        for line in f:
+            h.update(line[:-1] if line.endswith(b'\n') else line)
+    return h.hexdigest()
+
+
+def exemption6(rel, o, path, notes):
+    """Exemption 6 on one parsed JSON document (see the module docstring)."""
+    if not EX6['on'] or not isinstance(o, dict):
+        return o
+    o = json.loads(json.dumps(o))
+    if rel == 'dry_plc_summary.json' and isinstance(o.get('ready'), dict):
+        o['ready'].pop('pid', None)
+    elif rel == 'loaded_modules.json' and isinstance(o.get('modules'), list):
+        o['modules'] = sorted(str(m).lower() for m in o['modules'])
+    elif rel == 'native_line/result.json' and isinstance(o.get('wet_plc'), dict):
+        recorded = o['wet_plc'].get('trace_sha256_chain'); recomputed = wet_chain(path.parent / 'wet_plc_trace.jsonl')
+        notes.append({'run': path.parent.parent.parent.name, 'chain_recorded': recorded, 'chain_recomputed_matches': recorded == recomputed})
+        if recorded == recomputed:
+            o['wet_plc'].pop('trace_sha256_chain')
+    elif rel == 'native_recording.json' and isinstance(o.get('frames'), list):
+        o['frames'] = [{k: v for k, v in f.items() if k != 'sha256'} if isinstance(f, dict) else f for f in o['frames']]
+    elif rel == 'robot_hardware.json' and isinstance(o.get('asset_layers'), list):
+        o['asset_layers'] = sorted((json.loads(re.sub(r'anon:[0-9A-Fa-f]+:', 'anon:<ADDR>:', json.dumps(x))) for x in o['asset_layers']),
+                                   key=lambda x: json.dumps(x, sort_keys=True))
     return o
 
 
@@ -132,6 +173,15 @@ def compare_file(rel, pa, pb, keys, series, changed, prefix):
     rec['sha256'] = [stream_sha(pa), stream_sha(pb)]
     if rec['sha256'][0] == rec['sha256'][1]:
         rec['verdict'] = 'equal'; return rec
+    if EX6['on'] and rel == 'packaging.png':
+        rec['verdict'] = 'listed_not_reproducible_renderer'; rec['pixels'] = png_pixels(pa, pb); return rec
+    if EX6['on'] and rel.endswith('_prof.realdata'):
+        ia, ib = pa.with_name(pa.name[:-len('realdata')] + 'intdata'), pb.with_name(pb.name[:-len('realdata')] + 'intdata')
+        same = pa.stat().st_size == pb.stat().st_size and ia.exists() and ib.exists() and stream_sha(ia) == stream_sha(ib)
+        rec['verdict'] = 'listed_profiler_wall_timings' if same else 'DIFFERENT'; rec['sizes_and_intdata_equal'] = same; return rec
+    if EX6['on'] and rel == 'robot.urdf':
+        ta, tb = (re.sub(rb'ros2_control_urdf_\d+_', b'ros2_control_urdf_<PID>_', p.read_bytes()) for p in (pa, pb))
+        rec['verdict'] = 'equal_after_declared_exemptions' if ta == tb else 'DIFFERENT'; return rec
     if PRECHECK['on'] and rel.startswith('native_frames/') and rel.endswith('.png'):
         rec['verdict'] = 'listed_not_reproducible_renderer'; rec['pixels'] = png_pixels(pa, pb); return rec
     if jsonl:
@@ -146,7 +196,10 @@ def compare_file(rel, pa, pb, keys, series, changed, prefix):
             for m in (a, b):
                 for c in changed:
                     m.get('source_sha256', {}).pop(c, None)
-        a, b = strip(precheck(rel, a), keys, series), strip(precheck(rel, b), keys, series)
+        notes = []
+        a, b = strip(exemption6(rel, precheck(rel, a), pa, notes), keys, series), strip(exemption6(rel, precheck(rel, b), pb, notes), keys, series)
+        if notes:
+            rec['exemption_6'] = notes
         if a == b:
             rec['verdict'] = 'equal_after_declared_exemptions'
         else:
@@ -190,8 +243,9 @@ def main():
     ap.add_argument('--changed-source', action='append', default=[])
     ap.add_argument('--prefix', action='store_true')
     ap.add_argument('--precheck-exemptions', action='store_true')
+    ap.add_argument('--exemption-6', action='store_true')
     args = ap.parse_args()
-    PRECHECK['on'] = args.precheck_exemptions
+    PRECHECK['on'] = args.precheck_exemptions; EX6['on'] = args.exemption_6
     A, B = Path(args.a), Path(args.b)
     series = sorted({A.name, B.name}, key=len, reverse=True)
     roots = {'attempt': (A / 'attempt_1', B / 'attempt_1')}
@@ -204,7 +258,7 @@ def main():
     files['MOTION_CLIENT_TRACE'] = [A / trace if (A / trace).exists() else None, B / trace if (B / trace).exists() else None]
     changed = [c.replace('\\', '/') for c in args.changed_source]
     report = {'a': A.name, 'b': B.name, 'mode': 'prefix' if args.prefix else 'whole', 'changed_sources': changed,
-              'precheck_exemptions': args.precheck_exemptions, 'files': []}
+              'precheck_exemptions': args.precheck_exemptions, 'exemption_6': args.exemption_6, 'files': []}
     for rel in sorted(files):
         pa, pb = files[rel]
         if rel.startswith('source/') and rel[len('source/'):] in changed or rel.startswith('profile_sections.'):

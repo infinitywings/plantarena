@@ -156,7 +156,7 @@ launcher `setup/launch_f1rh_20261204.ps1` (runtime lock held) is ready and has n
 - **Shared resources.** `setup/runtime_lock.ps1` is one machine-wide exclusive lock for
   the OpenPLC runtime, the wet endpoint and Isaac; every launcher holds it for its run.
 
-**M1e-a speed revision 15: 1.73 times faster, identical simulation values (5 December, branch, not merged).**
+**M1e-a speed revision 15 adopted and merged: 1.73 times faster, identical simulation values (5 December).**
 - What changed:
   - vectorised snapshot, friction and lid-sensor loops, reusing rows that did not change;
   - witness gzip at level 1;
@@ -179,6 +179,9 @@ launcher `setup/launch_f1rh_20261204.ps1` (runtime lock held) is ready and has n
   - most of the saving comes from garbage collection, inferred by subtraction.
 - A 3,500 s D1 is projected at 11 to 13.5 h. The recommendation is to raise `--maximum-wall-s` to 64,800 s rather
   than use C3. Details: [S1_M1EA_SMOKE](scenarios/S1_M1EA_SMOKE_20261204_EN.md).
+- Those nine differences were a reader gap, so exemption 6 was declared after the merge and the stored segments
+  were re-read, not rerun. Both pairs now give an empty difference; the wet trace chain recomputed from each run's own
+  trace matches the recorded value. Revision 15 is adopted.
 
 **M1e-a smoke_v8 merged: revision 14 removes the D3 slip in the coupled run (6 December).**
 - D1 with `-Feedforward` and cell PLC build v3 ran to the wall limit at 1,771.4 s simulated.

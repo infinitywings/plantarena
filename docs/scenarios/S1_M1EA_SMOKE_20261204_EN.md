@@ -1481,3 +1481,21 @@ field keeps its earlier comparison. Exemption 6 (`setup/compare_run_identity.py 
 give an empty difference with exemptions 1 to 6. Then revision 15 is adopted. If any file still differs, revision 15
 is not adopted and the difference is investigated. The reports go to `docs/evidence/s1-m1ea-20261204/rev15/` as
 `identity_*_ex6.json`, next to the earlier reports, which stay as recorded.
+
+**Re-read result (5 December): empty difference; revision 15 adopted.** The stored segments were re-read with
+exemptions 1 to 6 and the same four changed sources (`identity_before_vs_after_ex6.json`,
+`identity_after_vs_profile_ex6.json`):
+
+| Verdict | before / after | after / profile |
+|---|---|---|
+| byte-equal (decompressed where gzip) | 375 | 381 |
+| equal after declared exemptions | 18 | 16 |
+| PNGs listed (native frames and `packaging.png`) | 121 | 121 |
+| profiler wall timings listed (sizes and `_prof.intdata` equal) | 1 | 1 |
+| exempt (changed sources, profile file) | 4 | 1 |
+| text logs, listed not judged | 5 | 5 |
+| **different** | **0** | **0** |
+
+The wet trace chain recomputed from each run's own `wet_plc_trace.jsonl` equals the recorded value in all three runs.
+Revision 15 (15a items 1 to 3 and 7, 15b, 15c, 15d off by default) is adopted. The capper fast path (items 4 to 6)
+stays withheld under the capper reference pin.
