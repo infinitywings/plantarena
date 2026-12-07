@@ -1,0 +1,73 @@
+{
+  "passed": false,
+  "checks": {
+    "manifest_declares_dry_plc": true,
+    "build_receipt_matches_recorded_sources": true,
+    "one_transaction_per_block_scan_in_order": true,
+    "every_transaction_acknowledged": true,
+    "no_safe_latch": true,
+    "twin_witness_clean": true,
+    "applied_handling_command_is_plc_command": true,
+    "handling_command_changes_only_at_a_transaction": true,
+    "applied_station_and_belt_commands_are_plc_commands": true,
+    "applied_outbound_belts_are_plc_commands": true,
+    "outbound_requests_are_plc_messages": true,
+    "inbound_messages_are_plc_messages": true
+  },
+  "transactions": {
+    "K": 66051,
+    "C": 66050,
+    "S": 33025
+  },
+  "outbound_messages": 40,
+  "inbound_messages": 40,
+  "exchange_ms": {
+    "mean": 14.708742330099438,
+    "max": 93.086
+  },
+  "auditor_sha256": "13e8ff8e26b547c30cfe41524b91e87424d8b651696b843111e64fb017778875",
+  "scope": "Dry-line PLC transactions and the commands applied; plant physics are judged by the cycle reader.",
+  "complete": false,
+  "fault": {
+    "error": "DryPLCDivergence('{\"frame\": 396306, \"block\": \"C\", \"identity_fault\": \"unknown_code\", \"value\": 2010, \"plc_id_fault\": [1, 2010], \"safe_latched\": 1}')",
+    "type": "DryPLCDivergence",
+    "frame": 396306,
+    "tick": 1981530,
+    "sim_s": 3302.5499999999997,
+    "failure_file": "failure.json",
+    "traceback_file": "failure_traceback.txt"
+  },
+  "judged_span_s": [
+    0.0,
+    3302.5499999999997
+  ],
+  "endpoint_checks": {
+    "no_divergence_to_end": false
+  },
+  "not_judged": [],
+  "span_checks_passed": true,
+  "overall": "FAIL",
+  "unavailable_fields": [
+    "actual_robot_handling_observed",
+    "boundary_first_dock_full_tick",
+    "boundary_supply_bodies",
+    "boundary_supply_entries",
+    "boundary_supply_lids",
+    "boundary_supply_lids_parked",
+    "boundary_supply_pending",
+    "factory_ingress_ids",
+    "fillers.completed.reported_load_kg",
+    "full_stability_s",
+    "grip_hold_lock_events",
+    "lid_floor_contacts",
+    "mass_updates",
+    "maximum_mass_mirror_pose_change_m",
+    "maximum_robot_fixture_contact_N",
+    "maximum_tool_lid_contact_N",
+    "original_assembly_seated_and_retained",
+    "physical_items",
+    "robot",
+    "surface_rest_switches"
+  ],
+  "reconstructed_partial": true
+}

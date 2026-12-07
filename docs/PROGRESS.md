@@ -156,6 +156,41 @@ launcher `setup/launch_f1rh_20261204.ps1` (runtime lock held) is ready and has n
 - **Shared resources.** `setup/runtime_lock.ps1` is one machine-wide exclusive lock for
   the OpenPLC runtime, the wet endpoint and Isaac; every launcher holds it for its run.
 
+**M1e-a process changes A and B: a short check before long runs and a partial result on a fault (7 December).**
+- **Adopted by the PI on 6 December.** (A) Before every long Isaac run, a short closed-loop check with 2 orders must pass
+  through the last shipment, the 1 s endpoint hold, `result.json` and every reader. (B) On a fault the driver writes
+  `result_partial.json`, marked `complete: false`; readers judge each criterion over the span before the fault and the
+  overall verdict stays FAIL. Full declare-before-apply is unchanged. Declaration:
+  [S1_M1EA_PROCESS](scenarios/S1_M1EA_PROCESS_20261207_EN.md), with amendment 1 for four fixes found during the re-read.
+- **(B) in code.**
+  - The driver (`native_robot_cycle.py`) shares one field table between `result.json` and the fault path, writes the side
+    files on both paths, and never writes `result.json` on a fault (`sim/materialflow/partial_result.py`).
+  - The readers load results through `setup/run_result.py`. With neither file they refuse and report no criteria. On a
+    partial result, endpoint criteria are reported apart, criteria that need an unavailable field are "not judged", and
+    `passed` is false.
+- **(A) in code.** `setup/short_check_m1ea.ps1` (`prepare`, then `run`) and `setup/short_check_verdict.py`, which prints
+  one PASS/FAIL line per reader. The launcher gained `-OrderCount` (default 20, unchanged); other counts get their own
+  probe and PLC build. The check uses 2 orders, `--maximum-sim-s 900` and a 14,400 s wall limit. The run step is
+  expected to take about 7,600 to 8,100 s of wall time.
+- **complete_v1 re-read.** `setup/reconstruct_partial_result.py` rebuilt complete_v1's partial result offline from the
+  stored files (fault at frame 396,306, 3,302.55 s). Twenty fields held only in driver memory are unavailable.
+  `component_endpoint` first became true at the last trace sample, 3,302.5 s, 0.05 s before the fault, so the 1 s hold
+  could not have been met. Over 0 to 3,302.55 s, every judged span criterion passes except one: the cycle reader's
+  `admitted_not_development_run`, which fails by design on a development run.
+  - All judged span criteria pass in these readers: dry PLC (12), dose D1 to D6, boundary (7), recording (11), wet (6),
+    ROS 2 (7), robot job (7), filled grip (10 of 12) and gate C G1 to G3. The cycle reader passes 25 of 29 criteria and
+    reaches the order count.
+  - Not judged, because their inputs were held only in driver memory: dose D7 (dry reported load at completion); the
+    cycle reader's fill closure and custody replay, its Q502 proof (fixture-contact maximum) and its continuous body
+    motion (mass-mirror pose change); and the filled-grip lid criteria (the result's tool-lid maximum). The filled-grip
+    witnesses themselves record 0.0 N tool-lid contact and no lid on the floor.
+  - Endpoint criteria fail as expected: `no_divergence_to_end`, `run_completed_without_fault`, `run_complete`,
+    `component_expectation_met`. All 20 exports had shipped and nothing was in flight at the fault.
+  - The D3 feedforward diagnostic is identical to the original read.
+  - Gate C evidence and the gate C reader peaked at 90.6 GB and 87.6 GB of working set. They must run alone.
+- **Verdict.** complete_v1 stays FAIL. The re-read changes no criterion and no earlier evidence.
+- Evidence: `docs/evidence/s1-m1ea-20261207-process/`.
+
 **M1e-a completion run complete_v1 failed: a W4 identity fault after the twentieth shipment (6 December).**
 - **Run.** D1 with smoke_v8's arguments at revision 15, and one declared change: the wall limit raised to 64,800 s.
   It ran 40,614.7 s and reached 3,302.55 s simulated.

@@ -1,0 +1,69 @@
+{
+  "passed": false,
+  "checks": {
+    "actual_capture_requested": true,
+    "nonempty_complete_requested_window": true,
+    "all_native_frame_bytes_match": true,
+    "all_PNG_files_complete": true,
+    "one_camera_resolution": true,
+    "canonical_frame_times": true,
+    "physics_step_deltas_match_simulation": true,
+    "declared_render_only": true,
+    "explicit_recording_scope": true,
+    "manifest_capture_window_matches": true,
+    "no_unindexed_native_frames": true
+  },
+  "frame_count": 1652,
+  "resolution_px": [
+    1280,
+    720
+  ],
+  "first_sim_s": 0.10000000000000009,
+  "last_sim_s": 3302.1,
+  "simulation_seconds_per_video_frame": 2.0,
+  "physics_step_offset": 382,
+  "scope": "Native recording byte/clock consistency only; no production, physics or whole-testbed qualification.",
+  "whole_testbed_qualified": false,
+  "auditor_sha256": "d077825ad9ac8004293b59a9a3eb558dd5e6218476a850ffad047484c5bc0f23",
+  "complete": false,
+  "fault": {
+    "error": "DryPLCDivergence('{\"frame\": 396306, \"block\": \"C\", \"identity_fault\": \"unknown_code\", \"value\": 2010, \"plc_id_fault\": [1, 2010], \"safe_latched\": 1}')",
+    "type": "DryPLCDivergence",
+    "frame": 396306,
+    "tick": 1981530,
+    "sim_s": 3302.5499999999997,
+    "failure_file": "failure.json",
+    "traceback_file": "failure_traceback.txt"
+  },
+  "judged_span_s": [
+    0.0,
+    3302.5499999999997
+  ],
+  "endpoint_checks": {},
+  "not_judged": [],
+  "span_checks_passed": true,
+  "overall": "FAIL",
+  "unavailable_fields": [
+    "actual_robot_handling_observed",
+    "boundary_first_dock_full_tick",
+    "boundary_supply_bodies",
+    "boundary_supply_entries",
+    "boundary_supply_lids",
+    "boundary_supply_lids_parked",
+    "boundary_supply_pending",
+    "factory_ingress_ids",
+    "fillers.completed.reported_load_kg",
+    "full_stability_s",
+    "grip_hold_lock_events",
+    "lid_floor_contacts",
+    "mass_updates",
+    "maximum_mass_mirror_pose_change_m",
+    "maximum_robot_fixture_contact_N",
+    "maximum_tool_lid_contact_N",
+    "original_assembly_seated_and_retained",
+    "physical_items",
+    "robot",
+    "surface_rest_switches"
+  ],
+  "reconstructed_partial": true
+}
