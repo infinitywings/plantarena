@@ -15,6 +15,7 @@ import struct
 import numpy as np
 from pathlib import Path
 from setup.audit_capping import load, local, world
+from setup.run_result import load_run_result,both,stream_end_ok,finish  # M1e-a process change B
 
 SCRAP_SEQUENCE = ['PROOF', 'SCRAP_LIFT', 'SCRAP_TRAVEL', 'SCRAP_LOWER', 'SCRAP_RELEASE', 'SCRAP_RAISE', 'UNCLAMP', 'READY_UNLOAD']
 
@@ -81,7 +82,7 @@ def reject_row(job, tick, raw, body, body_row, lid, sensed, plan, package, r, ui
 
 
 def audit(folder, original_ids):
-    folder=Path(folder);m=load(folder/'manifest.json');r=load(folder/'result.json')
+    folder=Path(folder);m=load(folder/'manifest.json');r,partial=load_run_result(folder)
     plan=m['q502_proof_plan'];package=m['package'];hardware=load(folder/'q502_hardware.json')
     history_path=folder/'inspection_history.json'
     if m.get('continuous_same_body_cycle_requested') and not history_path.exists():raise ValueError('Cycle inspection histories missing')
@@ -100,7 +101,10 @@ def audit(folder, original_ids):
     # S0-1N v4 reader revision: with the scrap-tray exchange, every scrapped lid stays inside the tray volume from its reported
     # scrap until its exchange; an exchange happens only on a full tray, Q502 idle and robot-clear, and takes exactly the
     # counted lids; afterwards each exchanged lid stays at its parking pose with no contact. Without the flag: unchanged.
-    exchanges=load(folder/'scrap_tray_exchanges.json') if m.get('scrap_tray_exchange') else None
+    # M1e-a process change B: the driver writes scrap_tray_exchanges.json with result.json (and with result_partial.json from
+    # the change on). A partial result without the file (the complete_v1 reconstruction) carries the list as its result field.
+    exchanges=(load(folder/'scrap_tray_exchanges.json') if partial is None or (folder/'scrap_tray_exchanges.json').exists()
+        else r['scrap_tray_exchanges']) if m.get('scrap_tray_exchange') else None
     exchanged={l['lid_id']:{'tick':e['tick'],'after':l['position_after_m']} for e in (exchanges or []) for l in e['lids']}
     exchange_at={e['tick']:e for e in (exchanges or [])}
     scrap_ticks={e['lid_id']:e['tick'] for h in histories.values() for e in h['events'] if e.get('event')=='reported_lid_scrapped'}
@@ -216,10 +220,10 @@ def audit(folder, original_ids):
                 hook=raw['axis_states']['Hook'+suffix];inward=-sign*(plan['hook_stem_size_m'][1]+plan['hook_foot_size_m'][1])/2
                 point=local(world([0,inward,plan['hook_foot_center_z_m']+plan['hook_foot_size_m'][2]/2],hook),lid)
                 jc['under_skirt_geometry'] &= package['lid_size_m'][1]/2-package['lid_skirt_width_m']-.0003<=abs(point[1])<=package['lid_size_m'][1]/2+.0003 and abs(point[2]+package['lid_size_m'][2]/2)<=.0005
-    checks['canonical_complete_physics'] &= frame==round(r['final_sim_s']/dt)
+    checks['canonical_complete_physics'] &= stream_end_ok(frame,r,dt,partial)  # partial: the fault frame F or F-1
     checks['all_lid_contact_action_reaction'] &= reaction_error<.001;checks['public_force_reconstructed'] &= force_error<1e-7
     checks['encoder_velocity_reconstructed'] &= encoder_error<1e-9;checks['actual_internal_effort_reaction'] &= effort_frames>0
-    checks['no_unintended_robot_fixture_contact'] &= maximum_contact<=plan['maximum_unintended_robot_fixture_contact_N'] and abs(maximum_contact-r['maximum_robot_fixture_contact_N'])<1e-7
+    checks['no_unintended_robot_fixture_contact']=both(checks['no_unintended_robot_fixture_contact'],lambda:maximum_contact<=plan['maximum_unintended_robot_fixture_contact_N'] and abs(maximum_contact-r['maximum_robot_fixture_contact_N'])<1e-7)
     for job in jobs.values():
         if job.get('expected_verdict')=='REJECT':
             jc=job['checks']
@@ -236,9 +240,9 @@ def audit(folder, original_ids):
         job.pop('baseline');job['force_range_N']=[job.pop('force_min_N'),job.pop('force_max_N')] if job['samples'] else None
         if not job['samples']:job.pop('force_min_N',None);job.pop('force_max_N',None)
         job['checks']={k:bool(v) for k,v in job['checks'].items()};job['passed']=all(job['checks'].values());checks['all_jobs_have_independent_proof'] &= job['passed']
-    checks={k:bool(v) for k,v in checks.items()}
-    return {'passed':all(checks.values()),'checks':checks,'jobs':jobs,'physics_frames':frame,
+    checks={k:None if partial is not None and v is None else bool(v) for k,v in checks.items()}
+    return finish({'passed':all(checks.values()),'checks':checks,'jobs':jobs,'physics_frames':frame,
             'maximum_force_reconstruction_error_N':force_error,'maximum_contact_reaction_error_N':reaction_error,
             'maximum_encoder_velocity_reconstruction_error_m_s':encoder_error,'actual_fine_effort_frames':effort_frames,
             'maximum_robot_fixture_contact_N':maximum_contact,'scrap_tray_exchanges':exchanges,
-            'whole_testbed_qualified':False}
+            'whole_testbed_qualified':False},partial)

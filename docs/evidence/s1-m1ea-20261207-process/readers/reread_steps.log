@@ -1,0 +1,23 @@
+2026-12-06T18:46:44 dry_plc exit 1 1,403 s
+2026-12-06T18:46:46 dose exit 1 2 s
+2026-12-06T18:55:38 boundary exit 1 532 s
+done
+2026-12-06T18:55:56 wet exit 0 6 s
+2026-12-06T18:56:04 ros2 exit 0 8 s
+2026-12-06T19:06:58 job exit 0 655 s
+2026-12-06T19:06:59 filler exit 0 1 s
+2026-12-06T19:16:59 grip exit 1 600 s
+2026-12-06T19:35:42 d3 exit 0 1,123 s
+2026-12-06T19:35:59 recording exit 1 17 s
+2026-12-06T19:44:57 cycle exit 1 538 s
+done
+cycle rerun after the audit_native_filling physical_items guard
+2026-12-06T20:09:00 cycle exit 1 1,388 s
+done
+cycle rerun after the audit_cycle_q502 scrap_tray_exchanges fallback
+2026-12-06T22:47:54 cycle exit 1 4,803 s
+done
+2026-12-06T23:11:37 evidence exit 1 1,422 s
+done
+2026-12-06T23:27:35 gate_c exit 1 951 s
+done

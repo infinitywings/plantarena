@@ -1,0 +1,424 @@
+{
+  "case": "outputs\\s1_m1ea_20261207_process\\complete_v1_partial",
+  "checks": {
+    "D1_dose_coupling_twin_clean": true,
+    "D2_staged_heads_are_plc": true,
+    "D3_head_equals_request": true,
+    "D4_doses_equal_fills_at_least_two": true,
+    "D5_doses_match_filler_completions": true,
+    "D6_wet_equals_contents_1e-6": true,
+    "D7_wet_vs_dry_1e-4": null
+  },
+  "passed": false,
+  "wet_transactions": 62342,
+  "join_tick": 29318,
+  "head_mismatches": 0,
+  "request_mismatches": 0,
+  "doses": {
+    "A": [
+      {
+        "item": "A000",
+        "open_tick": 29686,
+        "open_s": 36.9,
+        "completion_s": 75.5,
+        "wet_kg": 1.0065223189822063,
+        "contents_kg": 1.0065223812910662,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -6.230885984948031e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A001",
+        "open_tick": 30382,
+        "open_s": 106.5,
+        "completion_s": 145.4,
+        "wet_kg": 1.0044994878671787,
+        "contents_kg": 1.0044995495246596,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -6.165748089870249e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A002",
+        "open_tick": 31081,
+        "open_s": 176.4,
+        "completion_s": 215.7,
+        "wet_kg": 1.0051102600536979,
+        "contents_kg": 1.0051103210566832,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -6.100298532984993e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A003",
+        "open_tick": 31785,
+        "open_s": 246.8,
+        "completion_s": 286.5,
+        "wet_kg": 1.0053562038210657,
+        "contents_kg": 1.0053562640762799,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -6.02552141515389e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A004",
+        "open_tick": 32492,
+        "open_s": 317.5,
+        "completion_s": 357.6,
+        "wet_kg": 1.0052337786637509,
+        "contents_kg": 1.0052338383623258,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.969857497234443e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A005",
+        "open_tick": 33203,
+        "open_s": 388.6,
+        "completion_s": 429.1,
+        "wet_kg": 1.0047389093069796,
+        "contents_kg": 1.004738968297108,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.8990128337654824e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A006",
+        "open_tick": 33918,
+        "open_s": 460.1,
+        "completion_s": 501.0,
+        "wet_kg": 1.0038673823801219,
+        "contents_kg": 1.0038674406924777,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.831235583286798e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A007",
+        "open_tick": 34755,
+        "open_s": 543.8,
+        "completion_s": 585.1,
+        "wet_kg": 1.0026147628495892,
+        "contents_kg": 1.0026148203853555,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.753576637346214e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A008",
+        "open_tick": 37730,
+        "open_s": 841.3,
+        "completion_s": 883.1,
+        "wet_kg": 1.00359532859693,
+        "contents_kg": 1.0035953855572775,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.6960347549761536e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A009",
+        "open_tick": 40706,
+        "open_s": 1138.9,
+        "completion_s": 1181.2,
+        "wet_kg": 1.0040879496118578,
+        "contents_kg": 1.004088005764963,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.6153105276735005e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A010",
+        "open_tick": 43682,
+        "open_s": 1436.5,
+        "completion_s": 1479.3,
+        "wet_kg": 1.0040869274107536,
+        "contents_kg": 1.0040869828723125,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.546155890101545e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A011",
+        "open_tick": 46657,
+        "open_s": 1734.0,
+        "completion_s": 1777.3,
+        "wet_kg": 1.0035863347238774,
+        "contents_kg": 1.0035863894183734,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.4694496043339313e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A012",
+        "open_tick": 49631,
+        "open_s": 2031.4,
+        "completion_s": 2075.2,
+        "wet_kg": 1.002579330761364,
+        "contents_kg": 1.0025793847630666,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.40017026651185e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A013",
+        "open_tick": 52606,
+        "open_s": 2328.9,
+        "completion_s": 2373.3,
+        "wet_kg": 1.0035077221100437,
+        "contents_kg": 1.0035077753885506,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.327850693959135e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A014",
+        "open_tick": 55582,
+        "open_s": 2626.5,
+        "completion_s": 2671.4,
+        "wet_kg": 1.0014002912184878,
+        "contents_kg": 1.0014003436585224,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.2440034536971325e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "A015",
+        "open_tick": 58557,
+        "open_s": 2924.0,
+        "completion_s": 2969.6,
+        "wet_kg": 1.0035191151491745,
+        "contents_kg": 1.0035191668942147,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.1745040252626495e-08,
+        "wet_minus_dry": null
+      }
+    ],
+    "B": [
+      {
+        "item": "B000",
+        "open_tick": 29686,
+        "open_s": 36.9,
+        "completion_s": 76.2,
+        "wet_kg": 1.005679656735083,
+        "contents_kg": 1.005679717755298,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -6.10202151030137e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B001",
+        "open_tick": 30389,
+        "open_s": 107.2,
+        "completion_s": 146.8,
+        "wet_kg": 1.0030581344462917,
+        "contents_kg": 1.0030581948388468,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -6.039255517897857e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B002",
+        "open_tick": 31095,
+        "open_s": 177.8,
+        "completion_s": 217.9,
+        "wet_kg": 1.005748632886025,
+        "contents_kg": 1.005748692610291,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.972426597722347e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B003",
+        "open_tick": 31807,
+        "open_s": 249.0,
+        "completion_s": 289.5,
+        "wet_kg": 1.005258296179818,
+        "contents_kg": 1.005258355200962,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.902114397215996e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B004",
+        "open_tick": 32522,
+        "open_s": 320.5,
+        "completion_s": 361.4,
+        "wet_kg": 1.004391603946715,
+        "contents_kg": 1.0043916622880644,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.834134952920067e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B005",
+        "open_tick": 33241,
+        "open_s": 392.4,
+        "completion_s": 433.7,
+        "wet_kg": 1.0031444219848709,
+        "contents_kg": 1.0031444796228142,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.763794330704286e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B006",
+        "open_tick": 33965,
+        "open_s": 464.8,
+        "completion_s": 506.6,
+        "wet_kg": 1.0041306936063847,
+        "contents_kg": 1.0041307505591845,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.6952799809550925e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B007",
+        "open_tick": 36241,
+        "open_s": 692.4,
+        "completion_s": 734.7,
+        "wet_kg": 1.0046295339388962,
+        "contents_kg": 1.0046295901509756,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.6212079435624673e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B008",
+        "open_tick": 39218,
+        "open_s": 990.1,
+        "completion_s": 1032.9,
+        "wet_kg": 1.0046347418692676,
+        "contents_kg": 1.0046347973192358,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.5449968172638364e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B009",
+        "open_tick": 42193,
+        "open_s": 1287.6,
+        "completion_s": 1330.9,
+        "wet_kg": 1.0041399741448913,
+        "contents_kg": 1.004140028941361,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.4796469584061924e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B010",
+        "open_tick": 45168,
+        "open_s": 1585.1,
+        "completion_s": 1628.9,
+        "wet_kg": 1.0031394309498864,
+        "contents_kg": 1.0031394849513031,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.400141667166736e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B011",
+        "open_tick": 48143,
+        "open_s": 1882.6,
+        "completion_s": 1927.0,
+        "wet_kg": 1.004075030416061,
+        "contents_kg": 1.0040750836865548,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.327049379388882e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B012",
+        "open_tick": 51119,
+        "open_s": 2180.2,
+        "completion_s": 2225.1,
+        "wet_kg": 1.001973586978238,
+        "contents_kg": 1.0019736394971268,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.251888879342914e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B013",
+        "open_tick": 54093,
+        "open_s": 2477.6,
+        "completion_s": 2523.1,
+        "wet_kg": 1.001723586492517,
+        "contents_kg": 1.0017236382297146,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.173719763718054e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B014",
+        "open_tick": 57068,
+        "open_s": 2775.1,
+        "completion_s": 2821.3,
+        "wet_kg": 1.0031745171972943,
+        "contents_kg": 1.0031745681440096,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.094671529093375e-08,
+        "wet_minus_dry": null
+      },
+      {
+        "item": "B015",
+        "open_tick": 60044,
+        "open_s": 3072.7,
+        "completion_s": 3119.5,
+        "wet_kg": 1.0015611042163073,
+        "contents_kg": 1.0015611544328635,
+        "dry_reported_kg": null,
+        "wet_minus_contents": -5.0216556246596156e-08,
+        "wet_minus_dry": null
+      }
+    ]
+  },
+  "first_bad": [],
+  "straddling_fault": {
+    "A": [],
+    "B": []
+  },
+  "reader_sha256": "725699eafeb9635aeba651620908a50db1f01997ed775524b7b831690381050b",
+  "complete": false,
+  "fault": {
+    "error": "DryPLCDivergence('{\"frame\": 396306, \"block\": \"C\", \"identity_fault\": \"unknown_code\", \"value\": 2010, \"plc_id_fault\": [1, 2010], \"safe_latched\": 1}')",
+    "type": "DryPLCDivergence",
+    "frame": 396306,
+    "tick": 1981530,
+    "sim_s": 3302.5499999999997,
+    "failure_file": "failure.json",
+    "traceback_file": "failure_traceback.txt"
+  },
+  "judged_span_s": [
+    0.0,
+    3302.5499999999997
+  ],
+  "endpoint_checks": {},
+  "not_judged": [
+    "D7_wet_vs_dry_1e-4"
+  ],
+  "span_checks_passed": true,
+  "overall": "FAIL",
+  "unavailable_fields": [
+    "actual_robot_handling_observed",
+    "boundary_first_dock_full_tick",
+    "boundary_supply_bodies",
+    "boundary_supply_entries",
+    "boundary_supply_lids",
+    "boundary_supply_lids_parked",
+    "boundary_supply_pending",
+    "factory_ingress_ids",
+    "fillers.completed.reported_load_kg",
+    "full_stability_s",
+    "grip_hold_lock_events",
+    "lid_floor_contacts",
+    "mass_updates",
+    "maximum_mass_mirror_pose_change_m",
+    "maximum_robot_fixture_contact_N",
+    "maximum_tool_lid_contact_N",
+    "original_assembly_seated_and_retained",
+    "physical_items",
+    "robot",
+    "surface_rest_switches"
+  ],
+  "reconstructed_partial": true
+}

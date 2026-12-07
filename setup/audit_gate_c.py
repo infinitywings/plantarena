@@ -52,7 +52,9 @@ def main():
     lines = nl.get('lines') or [{'program': nl['program'], 'start_s': nl['start_s']}]
     lane_heads = {L: (int(v[0]), v[1]) for L, v in nl['lane_heads'].items()} if nl.get('lane_heads') else {'A': (1, 'A'), 'B': (1, 'B')}
     meta = json.loads((ev / 'evidence.json').read_text())
-    if meta.get('complete') is False:  # M1e-a revision 7: an incomplete run's evidence is reported, not read further
+    # M1e-a revision 7: an incomplete run's evidence is reported, not read further. M1e-a process change B: partial evidence
+    # (partial_result true, from a run's result_partial.json) is judged over its span and never passes.
+    if meta.get('complete') is False and not meta.get('partial_result'):
         out = {'case': str(c), 'passed': False, 'complete': False, 'reason': meta.get('reason')}
         a.output.write_text(json.dumps(out, indent=2, default=str) + chr(10))
         print(json.dumps(out, indent=1))
@@ -140,6 +142,9 @@ def main():
     g3 = got == recount and all(bounded.values()) and all(v > 0 for v in judged.values()) and receipts and holds
     checks = {'G1_one_causal_trace': g1, 'G2_signal_and_layer_maps': g2, 'G3_command_to_physical_response': g3}
     out = {'case': str(c), 'checks': checks, 'passed': all(checks.values()),
+           **({'complete': False, 'partial_result': True, 'fault': meta.get('fault'), 'judged_span_s': meta.get('judged_span_s'),
+               'endpoint_checks': {}, 'not_judged': [], 'span_checks_passed': all(checks.values()), 'overall': 'FAIL'}
+              if meta.get('partial_result') else {}),
            'causal_trace': {'records': len(recs), 'counts': counts, 'raw_counts': raw, 'order_ok': order_ok, 'parents_ok': parents_ok,
                             'missing_links': missing_links, 'chain_equal': chain.hexdigest() == meta['causal_trace']['sha256_chain']},
            'signal_map': {'signals': len(names), 'required': len(want), 'missing': sorted(want - names)[:20], 'complete_fields': complete,
@@ -147,6 +152,8 @@ def main():
            'witnesses': {'pairs': got, 'recount': recount, 'judged': judged, 'all_within_bound': bounded,
                          'receipts_within_one_tick': receipts, 'robot_targets_leave_hold': holds, 'summary': w['summary']},
            'reader_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    if meta.get('partial_result'):
+        out['passed'] = False
     a.output.write_text(json.dumps(out, indent=2, default=str) + '\n')
     print(json.dumps({k: out[k] for k in ('checks', 'passed')}, indent=1))
     raise SystemExit(0 if out['passed'] else 1)

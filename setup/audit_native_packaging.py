@@ -11,11 +11,12 @@ import math
 from pathlib import Path
 from setup.audit_native_filling import audit as filling_audit
 from setup.audit_capping import load,sha,matrix,world,local,seated
+from setup.run_result import load_run_result,judge,finish  # M1e-a process change B
 
 
 def audit(folder,*,robot_loading=False,robot_cycle=False):
     wet=filling_audit(folder,packaging=True,robot_loading=robot_loading,robot_cycle=robot_cycle,minimum_fills_per_lane=1 if robot_loading else 2)
-    m=load(folder/'manifest.json');r=load(folder/'result.json');p=m['plan'];s=m['capper_plan'];pkg=m['package'];dt=p['physics_dt_s']
+    m=load(folder/'manifest.json');r,partial=load_run_result(folder);p=m['plan'];s=m['capper_plan'];pkg=m['package'];dt=p['physics_dt_s']
     lanes=p['lanes'];lids={L:set(r['lid_ids'][L]) for L in lanes}
     # Declared reader revision Goal 2 M1 W2 (D4, docs/scenarios/S1_W2_BOUNDARY_SUPPLY_20261203_EN.md): with a
     # boundary-supply profile each lane also holds the refill's pool lids (parked beyond the boundary until handed onto
@@ -25,7 +26,8 @@ def audit(folder,*,robot_loading=False,robot_cycle=False):
     lid_census={L:s['lids_per_lane']+(len(supply['lid_pool_ids'][L]) if supply else 0) for L in lanes}
     lid_handed={e['lid_id']:e['frame'] for v in (load(folder/'lid_events.json').values() if supply else []) for e in v if e['event']=='lid_boundary_supply'}
     lid_supply_ok=True
-    checks=dict(wet['checks']);checks.update(
+    checks=dict(wet['checks']);checks.update(wet.get('endpoint_checks',{}))  # partial: the filling endpoint criteria stay endpoint criteria
+    checks.update(
         manual_clock=all(abs(c['manual_dt_s']-dt)<1e-8 and c['manual_steps']==1 and c['render_extra_steps']==0 for c in load(folder/'clock_driver_checks.json')),
         finite_lid_census_and_mass=True,initial_lid_ingress_is_external=True,measured_scale_reconstruction=True,
         release_uses_visible_station_permit=True,physical_pair_geometry=True,strict_physics_clock=True,
@@ -171,11 +173,12 @@ def audit(folder,*,robot_loading=False,robot_cycle=False):
         del checks['proof_claims_reconstructed'];del checks['normal_reference_or_latent_failure_observed'];del checks['downstream_proof_is_at_supported_PICK']
         checks['no_prescribed_payload_pull']=no_prescribed_pull and not r['pick_proofs'] and m['prescribed_payload_force_boundaries']==[]
         checks['declared_connected_claims_per_lane']=checks.pop('two_connected_claims_per_lane')
-    if supply:checks['lid_boundary_supply_onto_magazine']=lid_supply_ok and sorted(lid_handed)==sorted(l for v in r.get('boundary_supply_lids',{}).values() for l in v['supplied'])
+    if supply:checks['lid_boundary_supply_onto_magazine']=judge(lambda:lid_supply_ok and sorted(lid_handed)==sorted(l for v in r.get('boundary_supply_lids',{}).values() for l in v['supplied']))
     if forged:checks['loose_lid_passes_precheck_but_separates']=r['weigh_claims']['A'][target]['precheck_ok'] and proofs[target]['max_displacement_m']>p['downstream_proof_min_failure_m']
-    return {'passed':all(checks.values()),'case':m['case'],'checks':checks,'filling':wet,'formed':formed,'physical_lid_receipts':receipts,
+    return finish({'passed':all(checks.values()),'case':m['case'],'checks':checks,'filling':wet,'formed':formed,'physical_lid_receipts':receipts,
         'proof_readback':proofs,'maximum_lid_step_m':max_lid_step,'maximum_lid_mass_error_kg':mass_error,'scale_reconstruction_error_kg':scale_error,
-        'physics_frames_per_lane':frame_count,'source_sha256':m['source_sha256'],'whole_testbed_qualified':False}
+        'physics_frames_per_lane':frame_count,'source_sha256':m['source_sha256'],'whole_testbed_qualified':False},
+        partial,endpoint=('reported_endpoint','no_native_failure'))
 
 
 def main():

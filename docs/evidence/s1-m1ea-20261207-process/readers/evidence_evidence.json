@@ -1,0 +1,100 @@
+{
+ "case": "outputs\\s1_m1ea_20261207_process\\complete_v1_partial",
+ "causal_trace": {
+  "records": 389344,
+  "by_kind": {
+   "plant": 62344,
+   "wet": 62342,
+   "native": 96,
+   "dry:K": 66051,
+   "dry:C": 66050,
+   "job": 66050,
+   "goal": 361,
+   "physics": 33025,
+   "dry:S": 33025
+  },
+  "sha256_chain": "bb0820b059842809b30bd6fca5a26c46d8cf09dcf21f5b9dfbe105ec8acae5b2",
+  "join_tick": 29318,
+  "parents_not_earlier": 0,
+  "parents_not_earlier_first": [],
+  "first_frame": -351816,
+  "last_frame": 396306
+ },
+ "signal_maps": {
+  "signals": 615,
+  "active_wet_heads": [
+   "wet.out.line1_fill_a",
+   "wet.out.line2_fill_b"
+  ]
+ },
+ "witnesses": {
+  "belt_speed": {
+   "pairs": 2804,
+   "judged": 2804,
+   "receipt_only": 0,
+   "with_response": 2804,
+   "max_latency_s": 0.1,
+   "bound_s": 0.2,
+   "within_bound": 2804,
+   "end_of_record": 0
+  },
+  "filler_mechanism": {
+   "pairs": 192,
+   "judged": 192,
+   "receipt_only": 0,
+   "with_response": 192,
+   "max_latency_s": 0.1,
+   "bound_s": 0.3,
+   "within_bound": 192,
+   "end_of_record": 0
+  },
+  "dosing_head": {
+   "pairs": 64,
+   "judged": 64,
+   "receipt_only": 0,
+   "with_response": 64,
+   "max_latency_s": 0.0,
+   "bound_s": 0.3,
+   "within_bound": 64,
+   "end_of_record": 0
+  },
+  "wet_valve": {
+   "pairs": 104,
+   "judged": 84,
+   "receipt_only": 20,
+   "with_response": 84,
+   "max_latency_s": 0.1,
+   "bound_s": 1.0,
+   "within_bound": 84,
+   "end_of_record": 0,
+   "receipts_within_one_tick": 104
+  },
+  "robot_goal": {
+   "pairs": 361,
+   "judged": 360,
+   "receipt_only": 1,
+   "with_response": 360,
+   "max_latency_s": 0.25,
+   "bound_s": 0.5,
+   "within_bound": 360,
+   "end_of_record": 0,
+   "target_leaves_hold": 361
+  }
+ },
+ "tool_sha256": "61d2073f1db16066c7cfa3a3f1c559ffba6d00a65e133fa663f87cf2c0b46246",
+ "complete": false,
+ "partial_result": true,
+ "fault": {
+  "error": "DryPLCDivergence('{\"frame\": 396306, \"block\": \"C\", \"identity_fault\": \"unknown_code\", \"value\": 2010, \"plc_id_fault\": [1, 2010], \"safe_latched\": 1}')",
+  "type": "DryPLCDivergence",
+  "frame": 396306,
+  "tick": 1981530,
+  "sim_s": 3302.5499999999997,
+  "failure_file": "failure.json",
+  "traceback_file": "failure_traceback.txt"
+ },
+ "judged_span_s": [
+  0.0,
+  3302.5499999999997
+ ]
+}

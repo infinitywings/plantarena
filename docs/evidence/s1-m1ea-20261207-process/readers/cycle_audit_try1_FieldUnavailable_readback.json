@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "error": "FieldUnavailable('physical_items')",
+  "whole_testbed_qualified": false
+}

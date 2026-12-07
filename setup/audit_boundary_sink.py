@@ -16,6 +16,7 @@ import math
 from pathlib import Path
 
 from sim.materialflow.receiving import topology
+from setup.run_result import RunRefused, refused, load_run_result, finish, PARTIAL_NAME  # M1e-a process change B
 
 MIN_PER_ROUTE = 6
 SUPPORT_FRACTION = .8
@@ -46,7 +47,7 @@ def inside(row, z):
 def audit(folder, scope='s01n'):
     if scope not in ('s01n', 's02n'):
         raise ValueError('Unknown reader scope')
-    result, manifest = load(folder / 'result.json'), load(folder / 'manifest.json')
+    (result, partial), manifest = load_run_result(folder), load(folder / 'manifest.json')
     plan = manifest['outbound_plan']
     collection = plan.get('boundary_collection')
     if collection is None:
@@ -70,6 +71,10 @@ def audit(folder, scope='s01n'):
     checks['run_completed_without_fault'] = bool(result.get('component_expectation_met')) and not result.get('failure_reason')
     checks['six_per_route'] = all(len(v) >= MIN_PER_ROUTE for v in per_route.values())
     checks['every_export_shipped_and_every_shipment_exported'] = set(exported) == {s['item_id'] for s in shipped}
+    if partial is not None:  # M1e-a process change B: over the span every shipment was exported; the equality is an endpoint criterion
+        checks['every_export_shipped_by_end'] = checks['every_export_shipped_and_every_shipment_exported']
+        checks['every_export_shipped_and_every_shipment_exported'] = {s['item_id'] for s in shipped} <= set(exported)
+        report['exported_not_shipped_at_fault'] = sorted(set(exported) - {s['item_id'] for s in shipped})
     report['shipped_per_route'] = per_route
 
     # 2. Support on every zone transit from the export receiver to the last zone.
@@ -159,11 +164,12 @@ def audit(folder, scope='s01n'):
     if scope == 's02n':
         report['not_applicable_in_scope'] = {k: checks.pop(k) for k in S0_1N_ONLY}
         report['scope'] = 's02n'
-    return {'passed': all(checks.values()), 'checks': checks, **report,
+    return finish({'passed': all(checks.values()), 'checks': checks, **report,
             'removals': len(removals), 'shipped': len(shipped), 'final_sim_s': result.get('final_sim_s'),
             'inputs_sha256': {n: hashlib.sha256((folder / n).read_bytes()).hexdigest() for n in
-                              ('result.json', 'manifest.json', 'physical_transfers.json', 'boundary_removals.json')},
-            'reader_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'whole_testbed_qualified': False}
+                              ('result.json' if partial is None else PARTIAL_NAME, 'manifest.json', 'physical_transfers.json', 'boundary_removals.json')},
+            'reader_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'whole_testbed_qualified': False},
+        partial, endpoint=('run_completed_without_fault', 'every_export_shipped_by_end'))
 
 
 def main():
@@ -174,6 +180,8 @@ def main():
     a = p.parse_args()
     try:
         out = audit(a.folder, a.scope)
+    except RunRefused as exc:
+        out = refused(exc)
     except Exception as exc:
         out = {'passed': False, 'error': repr(exc), 'whole_testbed_qualified': False}
     a.output.write_text(json.dumps(out, indent=2, allow_nan=False) + '\n')

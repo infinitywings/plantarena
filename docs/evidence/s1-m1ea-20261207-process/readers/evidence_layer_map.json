@@ -1,0 +1,82 @@
+{
+ "layers": {
+  "L0_physics": "Isaac PhysX bodies, belts, mechanisms, UR10; OpenModelica wet plant",
+  "L1_instruments_actuators": "Isaac instrument images (zones, stations, robot encoders), drives and joint targets; the plant's measured channels and latched commands",
+  "L2_io_transport": "Modbus/TCP 15205 (dry) and 15206 (wet) through the WSL stdio relay; OPC UA (native owner); ROS2 over Zenoh 7472; the JSON-lines native-line bridge",
+  "L3_control": "IEC 61131-3 PlantControl on OpenPLC v4: dry blocks K/C/S, the robot cell, the wet line(s), DoseGrant",
+  "L4_supervision": "Robot job server (goal catalogue), ros2_control ControllerManager / JointTrajectoryController",
+  "L5_orchestration": "Cycle driver (tick-locked clock, 1/120 s frames, 0.1 s macro), wrapper, owners"
+ },
+ "components": {
+  "Isaac Sim (PhysX, cycle driver)": [
+   "L0_physics",
+   "L1_instruments_actuators",
+   "L5_orchestration"
+  ],
+  "OpenModelica wet plant (native owner)": [
+   "L0_physics",
+   "L1_instruments_actuators"
+  ],
+  "Native line worker (WSL)": [
+   "L2_io_transport",
+   "L5_orchestration"
+  ],
+  "OpenPLC v4 PlantControl (WSL)": [
+   "L3_control"
+  ],
+  "Robot job server (ROS2)": [
+   "L4_supervision"
+  ],
+  "ros2_control in Isaac": [
+   "L4_supervision",
+   "L1_instruments_actuators"
+  ]
+ },
+ "edges": [
+  {
+   "from": "L0_physics",
+   "to": "L1_instruments_actuators",
+   "transport": "OPC UA read per tick"
+  },
+  {
+   "from": "L1_instruments_actuators",
+   "to": "L0_physics",
+   "transport": "JSON-lines bridge (wsl.exe)"
+  },
+  {
+   "from": "L1_instruments_actuators",
+   "to": "L3_control",
+   "transport": "Modbus/TCP 15205 via wsl stdio relay (L2)"
+  },
+  {
+   "from": "L1_instruments_actuators",
+   "to": "L3_control",
+   "transport": "OPC UA (owner) then Modbus/TCP 15206, 2^-40 fixed point"
+  },
+  {
+   "from": "L2_io_transport",
+   "to": "L0_physics",
+   "transport": "OPC UA write + commit bit, epoch receipt"
+  },
+  {
+   "from": "L3_control",
+   "to": "L1_instruments_actuators",
+   "transport": "Modbus/TCP 15205 via wsl stdio relay (L2)"
+  },
+  {
+   "from": "L3_control",
+   "to": "L1_instruments_actuators",
+   "transport": "Modbus/TCP 15206 then OPC UA transaction"
+  },
+  {
+   "from": "L4_supervision",
+   "to": "L1_instruments_actuators",
+   "transport": "ROS2 Jazzy, rmw_zenoh 127.0.0.1:7472"
+  },
+  {
+   "from": "L5_orchestration",
+   "to": "L3_control",
+   "transport": "Modbus/TCP 15206"
+  }
+ ]
+}

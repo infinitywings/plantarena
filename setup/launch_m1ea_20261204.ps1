@@ -26,15 +26,17 @@
 # the series wrapper's --wall-timeout-s is MaxWallS + 3000 (39000 at the default, the earlier value). The driver admits more
 # than 36,000 s only for a --development-unadmitted run of a plan that is not an S1 plan, up to 64,800 s. -MinFreeGB
 # (default 0, no check) makes the run step refuse to start, after taking the lock, when drive C: has less free space.
-param([Parameter(Mandatory)][ValidateSet('probe','build','stage','run','audit','restore')][string]$Step,[string]$Series='smoke_v1',
+param([Parameter(Mandatory)][ValidateSet('probe','build','stage','run','audit','restore')][string]$Step,[string]$Series='smoke_v1',[int]$OrderCount=20,
   [ValidateSet('v1','v2','v3')][string]$Build='v2',[string]$Readers='',[switch]$Feedforward,[double]$MaxSimS=3500,[switch]$Profile,
   [double]$MaxWallS=36000,[double]$MinFreeGB=0)
 $Root=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $Root
 $env:PYTHONPATH=$Root
 $O='outputs/s1_m1ea_20261204'
-$B="$O/plc_build_$Build"
-$Probe="$O/manifest_probe_$Build"
+# Short check (docs/scenarios/S1_M1EA_PROCESS_20261207_EN.md section 4): -OrderCount other than 20 gets its own probe and build
+$Sfx=if($OrderCount -ne 20){"_o$OrderCount"}else{''}
+$B="$O/plc_build_$Build$Sfx"
+$Probe="$O/manifest_probe_$Build$Sfx"
 $Stack=@('--ros2-stack','isaac')
 $Pixi='C:\cps-envs\robot-platform\.pixi\envs\default\python.exe'
 $Py=$Pixi  # the worktree has no .venv; the generator and the series wrapper need only the standard library
@@ -43,7 +45,7 @@ $Wsl='/mnt/'+$Root.Substring(0,1).ToLower()+($Root.Substring(2) -replace '\\','/
 $Common=@('--case','nominal','--plan','configs/design/robot_packaging_native_line_hfix_s1_dev1.json',
   '--inspection-profile','configs/design/q502_retention_v9.json','--unload-profile','configs/design/robot_unloading_v3.json',
   '--native-line-gate','outputs/rq_hfix_20261130/dc1_audit_v1/readback.json',
-  '--order-count','20','--cell-control','plc_plant','--dose-coupling','--robot-jobs','plc_bridge',
+  '--order-count',[string]$OrderCount,'--cell-control','plc_plant','--dose-coupling','--robot-jobs','plc_bridge',
   '--boundary-supply','configs/design/boundary_supply_s1_v1.json','--grip-hold-lock','configs/design/grip_hold_lock_v2.json',
   '--surface-rest-off','--scrap-tray-exchange','--grip-load-instruments','configs/design/grip_load_instruments_v1.json',
   '--development-unadmitted','--maximum-sim-s',[string]$MaxSimS,'--maximum-wall-s',[string]$MaxWallS,'--record-period-s','2.0',
@@ -57,17 +59,17 @@ switch ($Step) {
     # The stub package (outside the repository) stands in for isaacsim; the driver writes manifest.json before that import.
     $Stub=$env:M1EA_ISAACSIM_STUB; if(-not $Stub){throw 'set M1EA_ISAACSIM_STUB to a folder holding isaacsim/__init__.py that exits'}
     $env:PYTHONPATH="$Stub;$Root"
-    & $Pixi sim/materialflow/native_robot_cycle.py --output $Probe --robot-control ros2_control @Common *> "$O/manifest_probe_$Build.log"
+    & $Pixi sim/materialflow/native_robot_cycle.py --output $Probe --robot-control ros2_control @Common *> "$Probe.log"
     "probe exit $LASTEXITCODE (97 = stub reached, manifest written)"
   }
   'build' {
-    & $Py setup/gen_plant_gc_plc.py --manifest "$Probe/manifest.json" *> "$O/plc_build_${Build}_gen.log"
+    & $Py setup/gen_plant_gc_plc.py --manifest "$Probe/manifest.json" *> "${B}_gen.log"
     "gen exit $LASTEXITCODE"
     New-Item -ItemType Directory -Force "$B/plant_gc_source" | Out-Null
     Copy-Item plc/plant_gc/PlantControl.st,plc/plant_gc/plan_constants.json "$B/plant_gc_source/"
-    & node setup/compile_plant_plc.mjs "$B/generated" plc/plant_gc *> "$O/plc_build_${Build}_compile.log"
+    & node setup/compile_plant_plc.mjs "$B/generated" plc/plant_gc *> "${B}_compile.log"
     "compile exit $LASTEXITCODE"
-    & wsl.exe -d CPS-OpenModelica-1.27.1 --cd $Wsl -- /opt/cps-modelica/python/cpython-3.13.13-linux-x86_64-gnu/bin/python3 setup/build_plant_plc.py --output $B --source-dir plc/plant_gc *> "$O/plc_build_${Build}_build.log"
+    & wsl.exe -d CPS-OpenModelica-1.27.1 --cd $Wsl -- /opt/cps-modelica/python/cpython-3.13.13-linux-x86_64-gnu/bin/python3 setup/build_plant_plc.py --output $B --source-dir plc/plant_gc *> "${B}_build.log"
     "build exit $LASTEXITCODE"
   }
   'stage' {

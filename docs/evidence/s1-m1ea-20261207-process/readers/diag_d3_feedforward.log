@@ -1,0 +1,51 @@
+﻿{
+ "PICK_CLEAR": {
+  "carries": 20,
+  "rms_x_mean_mm_s": 5.505000000000001,
+  "rms_x_max_mm_s": 9.4,
+  "friction_ratio_median_of_medians": 0.10563962327904226,
+  "friction_ratio_max": 0.23914650566655554
+ },
+ "Q_HOVER": {
+  "carries": 20,
+  "rms_x_mean_mm_s": 3.5,
+  "rms_x_max_mm_s": 5.4,
+  "friction_ratio_median_of_medians": 0.09176370506145745,
+  "friction_ratio_max": 0.44345052201063573
+ },
+ "Q_LOW": {
+  "carries": 20,
+  "rms_x_mean_mm_s": 0.99,
+  "rms_x_max_mm_s": 1.0,
+  "friction_ratio_median_of_medians": 0.08261775699536647,
+  "friction_ratio_max": 0.20494053703938894
+ },
+ "U_Q_CLEAR": {
+  "carries": 20,
+  "rms_x_mean_mm_s": 0.99,
+  "rms_x_max_mm_s": 1.0,
+  "friction_ratio_median_of_medians": 0.06770730224025932,
+  "friction_ratio_max": 0.18041642243932915
+ },
+ "U_DEPART": {
+  "carries": 20,
+  "rms_x_mean_mm_s": 1.0,
+  "rms_x_max_mm_s": 1.0,
+  "friction_ratio_median_of_medians": 0.0779603108628884,
+  "friction_ratio_max": 0.2533008988339308
+ },
+ "U_OUT_HOVER": {
+  "carries": 20,
+  "rms_x_mean_mm_s": 2.0,
+  "rms_x_max_mm_s": 2.0,
+  "friction_ratio_median_of_medians": 0.07240217948619093,
+  "friction_ratio_max": 0.4408744290807421
+ },
+ "U_OUT_LOW": {
+  "carries": 20,
+  "rms_x_mean_mm_s": 2.8699999999999997,
+  "rms_x_max_mm_s": 2.9,
+  "friction_ratio_median_of_medians": 0.06689462581937058,
+  "friction_ratio_max": 0.22174763660437205
+ }
+}
