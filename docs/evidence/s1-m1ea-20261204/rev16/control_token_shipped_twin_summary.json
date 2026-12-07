@@ -1,0 +1,159 @@
+{
+  "case": "outputs\\dry_plc_r4_20261116\\trace_v1\\attempt_1",
+  "variant": "token_shipped",
+  "manifest": "outputs\\s1_m1ea_20261204\\rev16\\control_variant_manifest.json",
+  "twin_only": true,
+  "interventions": "synthetic_declared",
+  "program_sha256": "f581561ed56547528addfb07a628b87d9172fe0516c9bbfb1e35d63633b47aaf",
+  "plan_constants_source_manifest": "outputs\\dry_plc_r4_20261116\\trace_v1\\attempt_1\\manifest.json",
+  "final": {
+    "IdFault": [
+      1
+    ],
+    "IdFaultCode": [
+      1001
+    ],
+    "IdBinds": [
+      0
+    ],
+    "IdFrees": [
+      1
+    ],
+    "IdBindSlot": [
+      0,
+      0
+    ],
+    "IdOverflow": [
+      0
+    ],
+    "SafeLatched": 1,
+    "IdSlotHi": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "transactions": {
+    "K": 9862,
+    "C": 9862,
+    "S": 4930
+  },
+  "mismatched_transactions": 0,
+  "first_mismatches": [],
+  "timeline": {
+    "binds": [],
+    "exits": [],
+    "retire": {},
+    "hidden": {
+      "tick": 292200,
+      "item": "A000"
+    },
+    "shipped_tick": 292230
+  },
+  "fault_at": {
+    "frame": 58452,
+    "block": "C",
+    "tick": 292260,
+    "fault": [
+      1,
+      1001
+    ],
+    "name": "unknown_code"
+  },
+  "plc_fault": [
+    1,
+    1001
+  ],
+  "high_word_transactions": {
+    "OHi": 0,
+    "SHi": 0
+  },
+  "twin_bound_slots": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "twin_completed": [
+    "A000",
+    "B000"
+  ],
+  "twin_shipped": [
+    "A000"
+  ],
+  "rows_sha256": null,
+  "token": {
+    "overlaid": 243,
+    "after_departure": 1,
+    "items": {
+      "A000": 243
+    },
+    "departed": {
+      "A000": 292230
+    }
+  },
+  "checks": {
+    "zero_mismatches": true,
+    "no_fault": false,
+    "a000_shipped_by_collect": true,
+    "frees": true,
+    "token_named_a000_after_its_shipment": false
+  },
+  "passed": false
+}

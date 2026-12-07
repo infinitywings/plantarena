@@ -1,0 +1,26 @@
+python.exe : ..........................................................................................................
+...................................E
+At <worktree>\docs\evidence\s1-m1ea-202612
+04\rev16\launch_rev16_v1.ps1:64 char:1
++ & $Py -m unittest tests.test_s1_w4_slots tests.test_s1_w1_parity test ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (................................E:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+======================================================================
+ERROR: test_frame_fastpath (unittest.loader._FailedTest.test_frame_fastpath)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_frame_fastpath
+Traceback (most recent call last):
+  File "<python>\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "<worktree>\tests\test_frame_fastpa
+th.py", line 14, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+----------------------------------------------------------------------
+Ran 142 tests in 0.229s
+
+FAILED (errors=1)

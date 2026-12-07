@@ -1,6 +1,6 @@
 {
-  "program_sha256": "259de6346c8c8f8c174ce05b3860b91072613c65fd026853c2d3dc7aaf63221a",
-  "base_program_sha256": "4c8d4cf85f18267220d0031da4c18d59cca892e98accdbbe6aa5dae572405247",
+  "program_sha256": "df9b674cffc087cf90eb437c420f2d5a687caa0c82c56536e0d5219eab249243",
+  "base_program_sha256": "26b673c442b7200215b1d394828cdd3d03e78e2ef57d7f2aa51bb0d20ea3cc54",
   "plan_sha256": {
     "robot_transfer_plan": "c9bd10aba76c9e5badb1e10d44cd9f9c39a2826b42cc1f867d6c0a4ab40b4318",
     "unload_plan": "ceab822b43b53f9ce3886194005d8f346695b011e88b62e60e42021fbf793d20",

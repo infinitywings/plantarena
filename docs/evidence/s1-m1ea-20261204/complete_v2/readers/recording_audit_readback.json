@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "checks": {
+    "actual_capture_requested": true,
+    "nonempty_complete_requested_window": true,
+    "all_native_frame_bytes_match": true,
+    "all_PNG_files_complete": true,
+    "one_camera_resolution": true,
+    "canonical_frame_times": true,
+    "physics_step_deltas_match_simulation": true,
+    "declared_render_only": true,
+    "explicit_recording_scope": true,
+    "manifest_capture_window_matches": true,
+    "no_unindexed_native_frames": true
+  },
+  "frame_count": 1652,
+  "resolution_px": [
+    1280,
+    720
+  ],
+  "first_sim_s": 0.10000000000000009,
+  "last_sim_s": 3302.1,
+  "simulation_seconds_per_video_frame": 2.0,
+  "physics_step_offset": 382,
+  "scope": "Native recording byte/clock consistency only; no production, physics or whole-testbed qualification.",
+  "whole_testbed_qualified": false,
+  "auditor_sha256": "9e575ee45a80abbd13153238fe0da9f1e2ab6c3e7d169c32579cdd7e29307a4e"
+}

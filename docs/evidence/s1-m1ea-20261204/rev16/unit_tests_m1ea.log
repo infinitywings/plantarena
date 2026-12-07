@@ -1,0 +1,12 @@
+python.exe : ............................................
+At <worktree>\docs\evidence\s1-m1ea-202612
+04\rev16\launch_rev16_v1.ps1:67 char:1
++ & $Py -m unittest @m1ea *> "$O/unit_tests_m1ea.log"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (.................................:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 44 tests in 0.206s
+
+OK

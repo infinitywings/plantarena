@@ -23,6 +23,16 @@ after both recorded picks; no PICK zone, no zone of a recorded body and no outbo
 - unbound_bit: the Present bit of slot 20 (never bound) in CAP_A -> fault 5 (20).
 - exit_located: IdExit of A008, which the inbound transport locates on STAGE03_A -> fault 6 (1009).
 
+M1e-a revision 16 (docs/scenarios/S1_M1EA_SMOKE_20261204_EN.md, "Seventh continuation"): the motion-token item word
+CTokItem after the body it names has left. The cell reaches ORDERS_COMPLETE at tick 282720, so from TOKEN_TICK the overlay
+of CTokItem (only the item; kind and state stay as recorded) does not touch the cell's motions.
+- token_shipped: CTokItem = A000 from TOKEN_TICK; A000 ships (collect) while the token names it -> no fault.
+- token_exited: B009 bound at START, never shown; CTokItem = B009 from TOKEN_TICK; IdExit B009 at TOKEN_EXIT_TICK; B010
+  bound at TOKEN_REBIND_TICK (B009's slot 19) -> no fault.
+- token_unknown: CTokItem = A030 (never bound) from TOKEN_TICK -> fault 1 (1031) at TOKEN_TICK.
+- token_returns: CTokItem = A000 from TOKEN_TICK, B000 from A000's shipment + RETURN_OTHER, A000 again from the shipment
+  + RETURN_AGAIN -> fault 1 (1001) there.
+
 Every transaction before a fault is compared in full (0 mismatches required). From the fault on the PLC must be latched
 and its IdFault / IdFaultCode must equal the twin's; a fault variant ends FAULT_TAIL transactions after the fault.
 `--twin-only` (development) runs the twin alone.
@@ -43,7 +53,14 @@ from sim.materialflow import cell_plc, dry_plc  # noqa: E402
 from check_dry_plc_replay import transactions, r2_named  # noqa: E402
 from check_s1_w1_parity import TwinOnly, variant_manifest  # noqa: E402
 
-VARIANTS = ('stream', 'unknown', 'exhaust', 'double_bind', 'zone_overflow', 'unbound_bit', 'exit_located')
+VARIANTS = ('stream', 'unknown', 'exhaust', 'double_bind', 'zone_overflow', 'unbound_bit', 'exit_located',
+            'token_shipped', 'token_exited', 'token_unknown', 'token_returns')
+TOKEN_VARIANTS = VARIANTS[7:]
+TOKEN_TICK = 285000
+TOKEN_EXIT_TICK = 288000
+TOKEN_REBIND_TICK = 291000
+RETURN_OTHER = 600
+RETURN_AGAIN = 1200
 START = 216000
 BIND_PERIOD = 600
 SHOW_TICKS = 1500
@@ -55,7 +72,17 @@ ID_WORDS = ('IdFault', 'IdFaultCode', 'IdBinds', 'IdFrees', 'IdBindSlot', 'IdOve
 RESIDENT_ZONES = ('STAGE04_{}', 'STAGE05_{}', 'STAGE06_{}', 'STAGE07_{}', 'STAGE08_{}')
 ROTATING_ZONES = ('CAP_{}', 'WEIGH_{}', 'ACC1_{}')
 EXPECTED_FAULT = {'unknown': (1, 1031), 'exhaust': (2, 1033), 'double_bind': (3, 1010), 'zone_overflow': (4, 'CAP_A'),
-                  'unbound_bit': (5, 20), 'exit_located': (6, 1009)}
+                  'unbound_bit': (5, 20), 'exit_located': (6, 1009), 'token_unknown': (1, 1031), 'token_returns': (1, 1001)}
+
+
+def token_item(variant, tick, shipped_tick):
+    """The declared CTokItem overlay of a revision-16 variant at a block-C tick (None: the recorded word)."""
+    if tick < TOKEN_TICK:
+        return None
+    if variant == 'token_returns' and shipped_tick is not None and \
+            shipped_tick + RETURN_OTHER <= tick < shipped_tick + RETURN_AGAIN:
+        return 'B000'
+    return {'token_shipped': 'A000', 'token_exited': 'B009', 'token_unknown': 'A030', 'token_returns': 'A000'}[variant]
 
 
 def body(lane, n):
@@ -135,7 +162,12 @@ def main():
         shows = {'A016': ('CAP_A', START + 8 * 60, None), 'B016': ('CAP_A', START + 8 * 60, None)}
     elif a.variant == 'exit_located':
         exits = [(START, 'A008')]
+    elif a.variant == 'token_exited':
+        binds = [(START, 'B', 'B009'), (TOKEN_REBIND_TICK, 'B', 'B010')]
+        exits = [(TOKEN_EXIT_TICK, 'B009')]
     timeline = {'binds': [], 'exits': [], 'retire': {}}
+    token = {'overlaid': 0, 'after_departure': 0, 'items': {}}
+    departed = {}  # item -> tick of its exit (block C) or shipment
     try:
         twin = dry_plc.DryTwin(m, layout)
         if not a.twin_only:
@@ -169,6 +201,14 @@ def main():
                     exit_item = exit_q.pop(0)[1]
                     timeline['exits'].append({'tick': tick, 'item': exit_item})
                 values = dry_plc.block_c(tick, hi, proof, entries, images, cands, layout, exit_item=exit_item)
+                if exit_item is not None:
+                    departed[exit_item] = tick
+                tok = token_item(a.variant, tick, shipped_tick) if a.variant in TOKEN_VARIANTS else None
+                if tok is not None and fault_at is None:
+                    values['CTokItem'] = [cell_plc.item_code(tok)]
+                    token['overlaid'] += 1
+                    token['items'][tok] = token['items'].get(tok, 0) + 1
+                    token['after_departure'] += tok in departed and departed[tok] < tick
             else:
                 tick = d['tick']
                 if shipped_tick is not None and b023_tick is None and a.variant == 'stream':
@@ -251,6 +291,8 @@ def main():
                 if o['OShipped'][0] and shipped_tick is None:
                     shipped_tick = tick
                     timeline['shipped_tick'] = tick
+                    if hidden is not None:
+                        departed.setdefault(hidden, tick)
             if fault_at is not None:
                 tail += 1
                 if tail > FAULT_TAIL:
@@ -264,7 +306,21 @@ def main():
                       twin_completed=list(twin.cell.cell.completed), twin_shipped=[r['item_id'] for r in twin.outbound.shipped],
                       rows_sha256=None if a.twin_only else digest.hexdigest())
         checks = {'zero_mismatches': mismatched == 0}
-        if a.variant == 'stream':
+        result['token'] = {**token, 'departed': departed}
+        if a.variant in ('token_shipped', 'token_exited'):
+            fin = result['final']
+            checks.update(no_fault=fault_at is None and fin['IdFault'] == [0] and fin['SafeLatched'] == 0,
+                          a000_shipped_by_collect=result['twin_shipped'] == ['A000']
+                          and timeline.get('shipped_tick') == timeline.get('hidden', {}).get('tick', -1) + 30)
+            if a.variant == 'token_shipped':
+                checks.update(frees=fin['IdFrees'] == [1], token_named_a000_after_its_shipment=token['after_departure'] >= 400)
+            else:
+                b010 = [b['slot'] for b in timeline['binds'] if b['item'] == 'B010']
+                checks.update(binds_and_frees=fin['IdBinds'] == [2] and fin['IdFrees'] == [2],
+                              exit_then_reuse=[e['item'] for e in timeline['exits']] == ['B009']
+                              and [b['slot'] for b in timeline['binds'] if b['item'] == 'B009'] == [19] and b010 == [19],
+                              token_named_b009_after_its_exit=token['after_departure'] >= 400)
+        elif a.variant == 'stream':
             fin = result['final']
             zi = {z: k + 1 for k, z in enumerate(layout.inbound)}
             resident = {s: zi[RESIDENT_ZONES[(s - 33) // 2].format('AB'[(s - 33) % 2])] for s in range(33, 43)}
@@ -288,6 +344,12 @@ def main():
             checks.update(twin_fault_as_declared=bool(fault_at) and fault_at['fault'] == [exp[0], value],
                           plc_fault_equal=plc_fault == [exp[0], value] if not a.twin_only else True,
                           tail_compared=tail > FAULT_TAIL)
+            if a.variant == 'token_unknown':
+                checks['fault_at_token_tick'] = bool(fault_at) and fault_at['block'] == 'C' and fault_at['tick'] == TOKEN_TICK
+            elif a.variant == 'token_returns':
+                due = None if timeline.get('shipped_tick') is None else timeline['shipped_tick'] + RETURN_AGAIN
+                checks['fault_when_a000_returns'] = bool(fault_at) and due is not None and fault_at['block'] == 'C' \
+                    and due <= fault_at['tick'] < due + 30 and token['items'].get('B000', 0) == RETURN_AGAIN // 30 - RETURN_OTHER // 30
         result.update(checks=checks, passed=all(checks.values()))
     finally:
         if client:

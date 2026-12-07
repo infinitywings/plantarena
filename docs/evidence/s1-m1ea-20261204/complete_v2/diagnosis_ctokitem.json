@@ -1,0 +1,227 @@
+{
+ "series": "complete_v2",
+ "source": "dry_plc_trace.jsonl.gz block C records, boundary_removals.json",
+ "ctokitem_word": 5,
+ "final_token_interval": {
+  "value": 2010,
+  "first_tick": 1793880,
+  "first_s": 2989.8,
+  "last_tick": 1982100,
+  "last_s": 3303.5,
+  "records": 6275
+ },
+ "last_block_c_record": {
+  "frame": 396420,
+  "tick": 1982100,
+  "s": 3303.5,
+  "IdExit": 0,
+  "decoded": {
+   "command": {
+    "state": "ORDERS_COMPLETE",
+    "item_id": "B009",
+    "lane": "B",
+    "motion": null,
+    "motion_token": "CELL_HOLD",
+    "grip_mode": "OPEN",
+    "fault": null
+   },
+   "proof": {
+    "clamp_close": false,
+    "gantry_dock": false,
+    "coarse_lower": false,
+    "gantry_y_target_m": -0.3509175091985526,
+    "hooks_close": false,
+    "fine_mode": "HOME",
+    "pull_target_N": 0.0,
+    "hold_all": false,
+    "state": "READY_UNLOAD",
+    "coarse_z_target_m": null
+   },
+   "inbound": [],
+   "outbound": [],
+   "belts": {
+    "GOOD_00": 0.0,
+    "GOOD_01": 0.0,
+    "GOOD_02": 0.0,
+    "GOOD_03": 0.0,
+    "GOOD_04": 0.0,
+    "GOOD_05": 0.0,
+    "GOOD_06": 0.0,
+    "GOOD_07": 0.0,
+    "REJECT_00": 0.0,
+    "REJECT_01": 0.0,
+    "REJECT_02": 0.0,
+    "REJECT_03": 0.0,
+    "REJECT_04": 0.0,
+    "REJECT_05": 0.0,
+    "REJECT_06": 0.0,
+    "REJECT_07": 0.0
+   }
+  }
+ },
+ "bodies_whose_token_outlived_their_removal": [
+  "B009"
+ ],
+ "bodies": [
+  {
+   "item": "A000",
+   "code": 1001,
+   "removal_tick": 285300,
+   "removal_s": 475.5,
+   "token_last_names_body_tick": 187170,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "B000",
+   "code": 2001,
+   "removal_tick": 374700,
+   "removal_s": 624.5,
+   "token_last_names_body_tick": 276450,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "A001",
+   "code": 1002,
+   "removal_tick": 463860,
+   "removal_s": 773.1,
+   "token_last_names_body_tick": 365700,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "B001",
+   "code": 2002,
+   "removal_tick": 553170,
+   "removal_s": 921.95,
+   "token_last_names_body_tick": 455010,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "A002",
+   "code": 1003,
+   "removal_tick": 642510,
+   "removal_s": 1070.85,
+   "token_last_names_body_tick": 544260,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "B002",
+   "code": 2003,
+   "removal_tick": 731670,
+   "removal_s": 1219.45,
+   "token_last_names_body_tick": 633570,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "A003",
+   "code": 1004,
+   "removal_tick": 820860,
+   "removal_s": 1368.1,
+   "token_last_names_body_tick": 722790,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "B003",
+   "code": 2004,
+   "removal_tick": 910200,
+   "removal_s": 1517.0,
+   "token_last_names_body_tick": 812100,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "A004",
+   "code": 1005,
+   "removal_tick": 999480,
+   "removal_s": 1665.8,
+   "token_last_names_body_tick": 901320,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "B004",
+   "code": 2005,
+   "removal_tick": 1088850,
+   "removal_s": 1814.75,
+   "token_last_names_body_tick": 990600,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "A005",
+   "code": 1006,
+   "removal_tick": 1178040,
+   "removal_s": 1963.4,
+   "token_last_names_body_tick": 1079820,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "B005",
+   "code": 2006,
+   "removal_tick": 1267290,
+   "removal_s": 2112.15,
+   "token_last_names_body_tick": 1169100,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "A006",
+   "code": 1007,
+   "removal_tick": 1356570,
+   "removal_s": 2260.95,
+   "token_last_names_body_tick": 1258320,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "B006",
+   "code": 2007,
+   "removal_tick": 1445670,
+   "removal_s": 2409.45,
+   "token_last_names_body_tick": 1347600,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "A007",
+   "code": 1008,
+   "removal_tick": 1535070,
+   "removal_s": 2558.45,
+   "token_last_names_body_tick": 1436820,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "B007",
+   "code": 2008,
+   "removal_tick": 1624290,
+   "removal_s": 2707.15,
+   "token_last_names_body_tick": 1526100,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "A008",
+   "code": 1009,
+   "removal_tick": 1713570,
+   "removal_s": 2855.95,
+   "token_last_names_body_tick": 1615320,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "B008",
+   "code": 2009,
+   "removal_tick": 1802880,
+   "removal_s": 3004.8,
+   "token_last_names_body_tick": 1704630,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "A009",
+   "code": 1010,
+   "removal_tick": 1892040,
+   "removal_s": 3153.4,
+   "token_last_names_body_tick": 1793850,
+   "token_still_names_body_at_removal": false
+  },
+  {
+   "item": "B009",
+   "code": 2010,
+   "removal_tick": 1981470,
+   "removal_s": 3302.45,
+   "token_last_names_body_tick": 1982100,
+   "token_still_names_body_at_removal": true
+  }
+ ]
+}

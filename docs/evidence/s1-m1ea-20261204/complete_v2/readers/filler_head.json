@@ -1,0 +1,297 @@
+{
+ "run": "outputs/s1_m1ea_20261204/complete_v2/attempt_1",
+ "lanes": {
+  "A": [
+   {
+    "item": "A000",
+    "fill_start_s": 36.8,
+    "fill_s": 34.9,
+    "buffer_kg_start": 19.725,
+    "buffer_kg_end": 18.783,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02882
+   },
+   {
+    "item": "A001",
+    "fill_start_s": 106.4,
+    "fill_s": 35.2,
+    "buffer_kg_start": 18.719,
+    "buffer_kg_end": 17.778,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02852
+   },
+   {
+    "item": "A002",
+    "fill_start_s": 176.3,
+    "fill_s": 35.6,
+    "buffer_kg_start": 17.715,
+    "buffer_kg_end": 16.77,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02821
+   },
+   {
+    "item": "A003",
+    "fill_start_s": 246.7,
+    "fill_s": 36.0,
+    "buffer_kg_start": 16.711,
+    "buffer_kg_end": 15.768,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02791
+   },
+   {
+    "item": "A004",
+    "fill_start_s": 317.4,
+    "fill_s": 36.4,
+    "buffer_kg_start": 15.706,
+    "buffer_kg_end": 14.762,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.0276
+   },
+   {
+    "item": "A005",
+    "fill_start_s": 388.5,
+    "fill_s": 36.8,
+    "buffer_kg_start": 14.701,
+    "buffer_kg_end": 13.757,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02728
+   },
+   {
+    "item": "A006",
+    "fill_start_s": 460.0,
+    "fill_s": 37.2,
+    "buffer_kg_start": 13.697,
+    "buffer_kg_end": 12.753,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02697
+   },
+   {
+    "item": "A007",
+    "fill_start_s": 543.7,
+    "fill_s": 37.6,
+    "buffer_kg_start": 12.694,
+    "buffer_kg_end": 11.751,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02665
+   },
+   {
+    "item": "A008",
+    "fill_start_s": 841.2,
+    "fill_s": 38.1,
+    "buffer_kg_start": 11.692,
+    "buffer_kg_end": 10.747,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02632
+   },
+   {
+    "item": "A009",
+    "fill_start_s": 1138.8,
+    "fill_s": 38.6,
+    "buffer_kg_start": 10.689,
+    "buffer_kg_end": 9.743,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02599
+   },
+   {
+    "item": "A010",
+    "fill_start_s": 1436.4,
+    "fill_s": 39.1,
+    "buffer_kg_start": 9.685,
+    "buffer_kg_end": 8.738,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02566
+   },
+   {
+    "item": "A011",
+    "fill_start_s": 1733.9,
+    "fill_s": 39.6,
+    "buffer_kg_start": 8.682,
+    "buffer_kg_end": 7.735,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02533
+   },
+   {
+    "item": "A012",
+    "fill_start_s": 2031.3,
+    "fill_s": 40.1,
+    "buffer_kg_start": 7.679,
+    "buffer_kg_end": 6.729,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02498
+   },
+   {
+    "item": "A013",
+    "fill_start_s": 2328.8,
+    "fill_s": 40.7,
+    "buffer_kg_start": 6.677,
+    "buffer_kg_end": 5.728,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02464
+   },
+   {
+    "item": "A014",
+    "fill_start_s": 2626.4,
+    "fill_s": 41.2,
+    "buffer_kg_start": 5.674,
+    "buffer_kg_end": 4.727,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02429
+   },
+   {
+    "item": "A015",
+    "fill_start_s": 2923.9,
+    "fill_s": 41.9,
+    "buffer_kg_start": 4.673,
+    "buffer_kg_end": 3.721,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02393
+   }
+  ],
+  "B": [
+   {
+    "item": "B000",
+    "fill_start_s": 36.8,
+    "fill_s": 35.6,
+    "buffer_kg_start": 17.755,
+    "buffer_kg_end": 16.812,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02823
+   },
+   {
+    "item": "B001",
+    "fill_start_s": 107.1,
+    "fill_s": 35.9,
+    "buffer_kg_start": 16.75,
+    "buffer_kg_end": 15.809,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02792
+   },
+   {
+    "item": "B002",
+    "fill_start_s": 177.7,
+    "fill_s": 36.4,
+    "buffer_kg_start": 15.747,
+    "buffer_kg_end": 14.803,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02761
+   },
+   {
+    "item": "B003",
+    "fill_start_s": 248.9,
+    "fill_s": 36.8,
+    "buffer_kg_start": 14.742,
+    "buffer_kg_end": 13.797,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.0273
+   },
+   {
+    "item": "B004",
+    "fill_start_s": 320.4,
+    "fill_s": 37.2,
+    "buffer_kg_start": 13.737,
+    "buffer_kg_end": 12.79,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02698
+   },
+   {
+    "item": "B005",
+    "fill_start_s": 392.3,
+    "fill_s": 37.6,
+    "buffer_kg_start": 12.733,
+    "buffer_kg_end": 11.79,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02666
+   },
+   {
+    "item": "B006",
+    "fill_start_s": 464.7,
+    "fill_s": 38.1,
+    "buffer_kg_start": 11.731,
+    "buffer_kg_end": 10.785,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02634
+   },
+   {
+    "item": "B007",
+    "fill_start_s": 692.3,
+    "fill_s": 38.6,
+    "buffer_kg_start": 10.727,
+    "buffer_kg_end": 9.781,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02601
+   },
+   {
+    "item": "B008",
+    "fill_start_s": 990.0,
+    "fill_s": 39.1,
+    "buffer_kg_start": 9.723,
+    "buffer_kg_end": 8.776,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02568
+   },
+   {
+    "item": "B009",
+    "fill_start_s": 1287.5,
+    "fill_s": 39.6,
+    "buffer_kg_start": 8.719,
+    "buffer_kg_end": 7.772,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02534
+   },
+   {
+    "item": "B010",
+    "fill_start_s": 1585.0,
+    "fill_s": 40.1,
+    "buffer_kg_start": 7.716,
+    "buffer_kg_end": 6.768,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.025
+   },
+   {
+    "item": "B011",
+    "fill_start_s": 1882.5,
+    "fill_s": 40.7,
+    "buffer_kg_start": 6.713,
+    "buffer_kg_end": 5.764,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02465
+   },
+   {
+    "item": "B012",
+    "fill_start_s": 2180.1,
+    "fill_s": 41.2,
+    "buffer_kg_start": 5.71,
+    "buffer_kg_end": 4.76,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.0243
+   },
+   {
+    "item": "B013",
+    "fill_start_s": 2477.5,
+    "fill_s": 41.8,
+    "buffer_kg_start": 4.708,
+    "buffer_kg_end": 3.758,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02395
+   },
+   {
+    "item": "B014",
+    "fill_start_s": 2775.0,
+    "fill_s": 42.5,
+    "buffer_kg_start": 3.707,
+    "buffer_kg_end": 2.757,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02359
+   },
+   {
+    "item": "B015",
+    "fill_start_s": 3072.6,
+    "fill_s": 43.1,
+    "buffer_kg_start": 2.705,
+    "buffer_kg_end": 1.755,
+    "inlet_mass_kg_end": 0.0,
+    "mean_nozzle_flow_kg_s": 0.02322
+   }
+  ]
+ }
+}

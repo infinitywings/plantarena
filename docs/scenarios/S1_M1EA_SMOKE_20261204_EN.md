@@ -1726,3 +1726,388 @@ Whichever is chosen must be identical in the PLC source and in the twin. Its tes
 case, in both the PLC and the twin.
 
 Then declare `complete_v2` with the same arguments and the 64,800 s wall limit, and run it.
+
+## Seventh continuation (6 December, at ba22562): revision 16, the motion-token item after its body leaves (declared before any change)
+
+**Why.** complete_v1 shows that no finite order set can reach the driver's endpoint at revision 15: the block-C identity
+gate refuses the motion-token item word `CTokItem` as soon as the body it names has left the testbed. This happens
+whenever the robot makes no further motion before that body ships or is exchanged out, which is always true of the last
+body. Revision 16 changes that one gate rule, in the PLC and in its twin identically. Nothing else in the run changes.
+
+**What the word is.** `CTokItem` is the item of the robot's own motion token (kind, state, item), the report of its last
+motion. The cell compares it with its own current item by code equality only (`TokItem = Item` in the R2 cell
+statements; `motion_token == self.token()` in the twin). It is never turned into a slot. Body codes are unique per body
+(lane times 1000 plus its index) and are never reused; only slots are reused.
+
+**Options considered.**
+
+- (b) The handling image clears the token item at shipment. Rejected. The token is the robot's report, not a PLC-side
+  record. Clearing only the item in the driver would forge a sensor word, and would leave a half token: the kind and
+  state of an unload with item 0, which decodes as `<state>:unload:idle`. It would put boundary-shipment knowledge into
+  the handling-image builder in `native_robot_cycle.py`. The twin's gate would not change at all, so the rule would
+  live outside both the PLC and the twin. It would also not cover a body exchanged out by `IdExit`.
+- (a1) Admit any code that was ever bound. Rejected. A slot's `Code` is overwritten when the slot is reused, so the
+  rule would fail again as soon as a new boundary body takes the freed slot while the token still names the departed
+  body (a starved line after a planned stop, S1 W5). Remembering every departed code needs unbounded memory.
+- (a2) Gate the token item only while the cell commands a motion. Rejected. It would stop refusing a genuinely unknown
+  code in the token word whenever the cell is idle.
+- (a3) **Chosen: remember exactly the departed token.** The PLC keeps one word, `TokLeft` (initially 0):
+  1. When a slot is freed, by `IdExit` at the top of the block-C gate or by a shipment after `O.Step`, and the token
+     item word of the same block-C image names that slot's body, `TokLeft` takes that code.
+  2. At each block-C gate, before the code words are checked, `TokLeft` is cleared if the token item word differs from
+     it.
+  3. The token item word is admitted if it is 0, a bound code, or equal to `TokLeft` (which is then non-zero).
+
+**Why (a3) does not weaken detection anywhere else.**
+
+- `TokLeft` can only hold a code that was bound when its slot was freed and that the token named at that moment. A
+  code that was never bound can never equal it, so a genuinely unknown code in the token word is refused exactly as
+  before, at every point.
+- Every other code word (`CQTag`, `CBodyTag`, `CEntryTag[1..2]`, `CPickCand[1..2]`, `ORecItem`, `KBody`, `FItem`,
+  `WBody`), every mask bit and every high-slot word is gated exactly as before. A departed body named in any of them is
+  still fault 1.
+- A departed code that comes back into the token word after the token named anything else is refused (the clearing in
+  step 2). The exemption covers only a token that has named the body continuously since before it left.
+- No register, output word, fault code, controller statement, reader or plan changes. The cell sees the same words.
+  Where the token never names a departed body, which is every recorded trace before complete_v1's last shipment, the
+  PLC's outputs are identical bit for bit.
+
+**Exact changes.**
+
+1. `plc/dry_line/DryLineProgram.st.in`: the variable `TokLeft : INT := 0`; step 1 in the `IdExit` branch and in the
+   shipment loop after `O.Step`; step 2 before the block-C code words; step 3 on the `VCTokItem` line.
+2. `sim/materialflow/dry_plc.py`, `DryTwin`: the same three steps in `admit` and `_gate` (block C) and in the shipment
+   loop of `scan_c`. The twin keeps the token item word of the block-C image it admitted (`tok_word`). Class defaults
+   `tok_left = tok_word = 0` keep earlier pickled twins and bare test twins working.
+3. The committed generated programs are regenerated from their recorded manifests: dry (R4), plant (C1), plant C2 and
+   plant gate C. The R2 cell program does not change. `plc/plant_c3` is not regenerated, as in W1, S0-6P and W4.
+4. `setup/check_s1_w4_slots.py`: four new declared variants (below). The seven W4 variants are unchanged.
+5. `tests/test_s1_w4_slots.py`: twin and PLC-source tests (below).
+6. `setup/launch_m1ea_20261204.ps1`: `-Build v4` (the plant gate-C build from the revision-16 templates). The default
+   and the earlier builds are unchanged.
+7. `docs/scenarios/S1_W4_PLC_IDENTITY_SLOTS_20261204_EN.md`: an amendment pointing here. No earlier result is edited.
+
+**New parity variants** (open loop on the R4-0 trace with W1's parity variant manifest and its `collect` intervention,
+as the W4 variants). They edit only the token item word, plus one binding and one exit; the PLC and the twin see the same
+inputs. The twin cell reaches `ORDERS_COMPLETE` at tick 282,720 and A000 ships at tick 292,230 (a twin-only check at
+ba22562), so from tick 285,000 the overlay does not touch the cell's motions.
+
+| Variant | Inputs | Expected |
+|---|---|---|
+| `token_shipped` | `CTokItem` = A000 (1001) on every block C from tick 285,000 | No fault. A000 ships (tick 292,230) while the token names it, and the token keeps naming it to the end (about 455 block-C transactions). 0 mismatches; `IdFrees` 1. |
+| `token_exited` | B009 bound at tick 216,000 and never shown; `CTokItem` = B009 from tick 285,000; `IdExit` B009 at tick 288,000; B010 bound at tick 291,000 | No fault. B010 reuses B009's slot (19) while the token still names B009. 0 mismatches; `IdBinds` 2, `IdFrees` 2 (B009's exit and A000's shipment). |
+| `token_unknown` | `CTokItem` = A030 (never bound) from tick 285,000 | Fault 1 with 1031 at tick 285,000, in the PLC and the twin. |
+| `token_returns` | `CTokItem` = A000 from tick 285,000; B000 from 600 ticks after A000's shipment; A000 again from 1,200 ticks after it | Fault 1 with 1001 at the first block C at or after the shipment tick plus 1,200, in the PLC and the twin. |
+
+**Pre-change control (twin only).** The variants are added to the checker first, before any gate change. Run on the
+unchanged twin, `token_shipped` must fault (1, 1001) at tick 292,260, the first block C after A000's shipment, as
+complete_v1 did. This shows the variant reproduces the finding. Its output is kept.
+
+**Unit tests** (`tests/test_s1_w4_slots.py`, on a bare twin):
+- a token that names a body exchanged out by `IdExit` in the same image is admitted, then and in later images, also
+  after the slot is rebound to a new body;
+- a token that names a body freed by shipment is admitted in later images;
+- a genuinely unknown code in the token word is refused (fault 1), with and without a departed token on record;
+- a departed code is refused after the token named something else (cleared), and in any other code word (`CQTag`,
+  `CPickCand`) even while the token is exempt;
+- the PLC source: `TokLeft` is declared, set in the exit branch and in the shipment loop, cleared before the code words,
+  and the `VCTokItem` gate line admits only `TokLeft`; the regenerated committed programs contain it.
+
+**Acceptance (declared now; launcher `docs/evidence/s1-m1ea-20261204/rev16/launch_rev16_v1.ps1`, under the runtime
+lock).** All of these must hold:
+
+1. Unit tests: `test_s1_w4_slots`, `test_s1_w1_parity`, `test_s1_w5_planned_stop`, `test_s1_w3b_join`,
+   `test_s1_w3a_runner`, `test_s06p_registers`, `test_frame_fastpath`, every `test_m1ea_*` and every
+   `test_materialflow_*` pass.
+2. On the parity variant build: the four token variants as in the table, with 0 mismatches before any fault and the
+   PLC's `IdFault`/`IdFaultCode` equal to the twin's after it; the seven W4 variants and W1's six variants pass their
+   own checks.
+3. Every program regenerated from its recorded manifest equals the committed one.
+4. On the default dry program, plant C2 and the C2 build: R4-P1 replay, gap and repeat; S0-6P end to end (received,
+   diverted, refused); C2-P1 replay and both denials; C3-P1 with six restarts. Each passes, and each row or chain hash
+   equals the one W5's acceptance recorded in `docs/evidence/s1-w5-20261204/` (`plc_trace_sha256_of_rows`,
+   `legacy_projection_sha256_of_rows`, `w1_projection_sha256_of_rows`, `rows_sha256`, `w1_projection_rows_sha256`,
+   `chain_sha256`). The programs changed, so this is the identity that matters: no recorded output changes.
+5. The default plant gate-C program compiles and builds; the M1e-a probe and `-Build v4` build succeed.
+
+Any failure is preserved. A fix is a further declared revision, recorded here before it is applied. `complete_v2` is
+declared separately, after this acceptance, and before it runs.
+
+**Acceptance amendment A1 (6 December, during launch_rev16_v1; declared before it is applied).** In item 1 the launcher
+ran `tests.test_frame_fastpath` with the main checkout's `.venv` Python and `unittest`. That module imports `pytest`,
+which the `.venv` does not have, so the module did not load: `unit tests exit 1`, with one `ImportError` and 142 other
+tests passed (`unit_tests.log`). This is a fault of the harness, not of the code. Before the implementation commit,
+the same module passed under `uv run --offline --with pytest python -m pytest`. The amendment: the module is run once
+more, with no change to code or test, as `uv run --offline --with pytest python -m pytest -q -p no:cacheprovider
+tests/test_frame_fastpath.py`. Its log is written next to the others (`unit_tests_frame_fastpath_pytest.log`). Item 1
+holds if that run passes and the 142 tests already passed. The launcher log and `unit_tests.log` are kept as they are.
+
+### Revision 16 acceptance results (6 December): pass
+
+**Run.** `launch_rev16_v1.ps1` was run at 35c4363 (implementation b599fe5) under the runtime lock. It started at
+11:57 and ended at 14:39 local time. Every step exited 0 except item 1's first command (amendment A1). The evidence
+is in `docs/evidence/s1-m1ea-20261204/rev16/`; local paths in the logs are replaced by placeholders.
+
+**Item 1 (unit tests): holds.**
+- `unittest`, main `.venv`: 142 tests pass. `test_frame_fastpath` fails to import because the `.venv` has no
+  `pytest` (`unit_tests.log`).
+- Under amendment A1 with uv pytest: 14 passed (`unit_tests_frame_fastpath_pytest.log`).
+- Every `test_m1ea_*` and every `test_materialflow_*` passes.
+- Before the implementation commit, the same suites passed under uv pytest: 155 (W1 to W5, S0-6P, fast path) and 101
+  (M1e-a and materialflow subset).
+
+**Item 2 (parity variant build): holds.** The variant program was generated from W1's declared variant manifest, then
+compiled and built. Every check below has 0 mismatches before any fault.
+
+| Variant | Result |
+|---|---|
+| `token_shipped` | No fault. 697 overlaid block-C images, 455 after A000's shipment (tick 292,230). `IdFrees` 1. |
+| `token_exited` | No fault. B009 exits at tick 288,000; B010 binds at tick 291,000 into slot 19. 596 overlays after the exit. `IdBinds` 2, `IdFrees` 2. |
+| `token_unknown` | Fault (1, 1031) at tick 285,000, frame 57,000, in the PLC and the twin. |
+| `token_returns` | Fault (1, 1001) at tick 293,430, frame 58,686 (A000's shipment plus 1,200 ticks), in the PLC and the twin. 20 B000 overlays before it. |
+| W4 `stream`, `unknown`, `exhaust`, `double_bind`, `zone_overflow`, `unbound_bit`, `exit_located` | All pass their own checks. |
+| W1 `collect`, `pause`, `dock_full`, `dock_full_timeout`, `loose_lid`, `loose_lid_far` | All pass their own checks. |
+
+The pre-change control, the unchanged twin on `token_shipped`, faulted (1, 1001) at tick 292,260
+(`control_token_shipped_twin_summary.json`). It reproduces complete_v1.
+
+**Item 3 (regeneration): holds.** The cell, dry, plant C1, plant C2 and plant gate C programs were regenerated from
+their recorded manifests. Each equals the committed program (`git diff --ignore-cr-at-eol` empty). The default dry
+program compiles and builds.
+
+**Item 4 (recorded identities): holds.** Every check passes, and every row or chain hash equals W5's recorded one
+(`compare_w5_hashes.json`):
+- R4-P1 replay, gap and repeat;
+- S0-6P end to end: received, diverted and refused;
+- C2-P1 replay and both denials;
+- C3-P1 with six restarts.
+
+So the recorded outputs do not change under revision 16.
+
+**Item 5 (builds): the gate-C build holds; the rest follows.** The default plant gate-C program compiles and builds. The
+M1e-a probe and `-Build v4` follow below, with the complete_v2 declaration.
+
+**Revision 16 is adopted.**
+
+## complete_v1 wall-rate drift (read-only investigation, 6 December, written while revision 16 was accepted)
+
+**Scope.** Why complete_v1's frame cost rose from 90.4 to 108.6 ms per frame over 3,300 s simulated. The investigation
+used complete_v1's stored outputs only: no new run, no lock and no driver change. The scripts and their outputs are in
+`docs/evidence/s1-m1ea-20261204/drift_complete_v1/`. The only section-level timing available is `rev15_profile` (240 s);
+complete_v1 ran without `--profile-sections`. So the attribution below combines stored row sizes, offline re-timing
+and that profile's in-loop/offline ratio. It is an estimate, not a measurement in the loop.
+
+**What does not drift (measured, rejected).**
+- Dry PLC exchange (`dry_plc_trace`, `exchange_ms`): block C 14.2 to 13.1 ms, K 16.0 to 15.8 ms, S 16.8 to 14.3 ms
+  across the run. It falls slightly.
+- The robot job client: a constant 5,000 commands and replies per 250 s window.
+- The Q502 witness: flat at 68 to 70 KB per frame.
+
+**What grows (measured from the stored streams, decompressed bytes per row, first to last 250 s window).**
+
+| Stream | Rows per frame | First window | Last window | What grows |
+|---|---|---|---|---|
+| handling witness | 1 | 12.0 KB | 247.9 KB | `control.order_history` (`CellControl.summary()` puts the whole order history in every frame's row): 0 to 201 KB |
+| outbound witness | 1 | 13.1 KB | 94.7 KB | `control.transport` (4.2 to 48.5 KB) and `physical_items` |
+| capper witness | 2 | 8.3 KB | 26.0 KB | `pairs`, 1.0 to 15.0 per lane, and `retainers`: every capped pair is kept, also after shipment |
+| driver trace | 1/12 | 288.6 KB | 658.7 KB | `handling.order_history` (to 201 KB) and `capper` |
+| Q502 witness | 1 | 69.5 KB | 71.3 KB | (flat) |
+
+Over the run the rows written per frame grow from about 135 to about 520 KB. In-memory event logs also grow linearly:
+`reservation_events` by about 80,000 events per 250 s (about 1.06 million at the end, 158 MB of JSON), and
+`liquid_transfer_events` by 5,000 per 250 s. Neither is read per frame.
+
+**Offline cost of the growth.**
+- **JSON serialisation plus level-1 gzip.** The rows sampled in each window were re-serialised and compressed the way
+  the driver writes them (`time_rows.json`). The cost rises from 2.87 to 7.85 ms per frame: handling 0.21 to 2.43,
+  outbound 0.11 to 1.09, capper 0.35 to 1.49 (two rows), trace 0.52 to 0.96, Q502 flat at about 1.8.
+- **In-loop ratio.** In `rev15_profile` the corresponding sections (capper, handling, outbound and Q502 witness, and the
+  trace write) took 4.84 ms per frame in the loop, against 2.87 ms offline for complete_v1's first window: a ratio of
+  about 1.7.
+- **In-loop estimate.** About 8.4 ms per frame of growth.
+- **Capper pairs.** `CapperScene.read()` runs `seat_geometry`, the force dot and the relative speed for every lid-body
+  pair within 0.2 m. A capped pair stays within 0.2 m for the rest of the run: the boundary park moves a shipped body
+  and its lid together. Offline, a near pair costs 0.041 ms and a far pair 0.004 ms (`time_pairs.json`, numpy rotation
+  in place of pxr). The 28 added pairs cost about 1 ms offline. In `rev15_profile`, `capper_read` rose 0.76 ms while
+  about 6 pairs were added, about 0.13 ms per pair in the loop. So the estimate is about 1.6 to 3.6 ms per frame.
+
+**Accounting, by 250 s window.**
+- **Measured rise.** From the first window: +5.4 ms in the second window, +18.3 ms in the window at 3,000 s.
+- **Predicted rise.** Witness and trace serialisation (×1.7) plus capper pairs (0.13 ms each): +1.6 ms and +11.7 ms.
+- **The early step.** The second window's step (about +3.8 ms not predicted) happens while the boundary supply first
+  enables bodies. smoke_v7's regression found 0.64 ms per frame per enabled body; the enabled count is bounded after
+  that, because a shipped body is simulation-disabled.
+- **After 250 s.** The prediction explains about 10.1 of the measured 12.9 ms (about 78 %). About 2.8 ms over 2,750 s
+  is not attributed.
+
+**Ranked hypotheses.**
+1. **Growing per-frame witness and trace rows** (strong: measured sizes, offline timing). The handling witness alone
+   goes from 0.2 to 2.4 ms per frame offline, because the full order history is re-serialised 120 times per simulated
+   second. About 8 ms of the 18 ms, roughly 45 %.
+2. **Capper pairs that are never retired** (medium-strong: measured pair counts, offline timing and the rev15 trend).
+   Capped and shipped pairs stay in `geometries`, `pairs` and `retainers`. About 1.6 to 3.6 ms.
+3. **Early enabling of boundary bodies** (medium: timing coincides; smoke_v7 regression). About 3 to 4 ms, in the first
+   250 s only, then flat. It is a step, not a drift.
+4. **The heap growing with retained event logs** (low to medium, untested). About 1 million retained event dicts. Under
+   `gc.freeze` and CPython's 25 % rule for full collections, generation 2 should stay roughly constant per frame:
+   `rev15_profile` measured 0.02 to 0.06 ms. But generation 1 rose from 1.32 to 1.56 ms within 240 s, and cache effects
+   are not excluded. A candidate for the unattributed 2.8 ms.
+5. **Kit, PhysX or the host** (low, untested): `app.update()`, the physics step, Defender real-time scanning of about
+   17 GB of growing gzip files (real-time protection is on; exclusions are not readable without admin). Nothing in the
+   stored data separates these. OneDrive is not running, and no account is configured.
+
+**Proposal (not declared or implemented here).** A future revision, declared before use and verified like revision 15
+(byte identity of every output after decompression):
+- **(a) Identity-safe: cache the JSON of slow-changing sub-objects.** `order_history` changes only when an order
+  completes. `control.transport` and the capper retainers change only on events. The driver could keep each one's
+  serialised fragment with a version counter, and splice it into the row string with the same `json.dumps` settings.
+  The bytes written stay identical. A unit test can prove it against complete_v1's stored rows (splice versus full
+  dumps, equal strings). Expected saving: most of hypothesis 1's growth, about 5 to 7 ms per frame late in the run.
+- **(b) Not identity-safe, needs a capper re-qualification under its reference pin.** Retire a capper pair whose body
+  has been collected at the boundary: skip it in `read()` and drop it from the witness. This changes the capper witness
+  content and the pinned capper, so it waits for the capper fast path decision.
+- **(c) Measurement first.** A `-Profile` segment late in a run (for example a C3 restart from a late checkpoint) would
+  measure hypotheses 2, 4 and 5 directly.
+
+None of these changes complete_v2, which runs at revision 15 plus revision 16 exactly as declared.
+
+## Eighth continuation (6 December, at 4bb9bea): the D1 completion run `complete_v2` (declared before the run)
+
+**Goal.** As complete_v1: run the coupled single-batch D1 smoke to the completion of its 20 declared orders. This is a
+gate run (Tier A), with one series, judged on fixed criteria by the existing readers. Nothing is admitted or qualified
+(`--development-unadmitted` stays). The only difference from complete_v1 is revision 16, through the plant gate-C build
+v4.
+
+**Series.** `complete_v2`, one attempt, under the runtime lock.
+
+**Arguments.** These are complete_v1's (its `series.json` `cycle_args`), except `--cell-plc-build plc_build_v4`
+instead of `plc_build_v3`:
+
+```
+setup/launch_m1ea_20261204.ps1 -Step stage -Build v4
+setup/launch_m1ea_20261204.ps1 -Step run   -Series complete_v2 -Build v4 -Feedforward -MaxWallS 64800 -MinFreeGB 150
+setup/launch_m1ea_20261204.ps1 -Step audit -Series complete_v2 -Build v4 -Feedforward
+setup/launch_m1ea_20261204.ps1 -Step restore
+```
+
+**Build v4 (done before this declaration).**
+- **Probe.** The M1e-a probe ran with the isaacsim stub: exit 97, manifest `manifest_probe_v4`.
+- **Manifest difference.** Against complete_v1's run manifest it differs in exactly seven source hashes, all from
+  revision 16: the dry program and its constants, the plant C1 program and its constants, the plant C2 program and its
+  constants, and `sim/materialflow/dry_plc.py`. The plan, the arguments and every other source hash are equal.
+- **The first probe is kept.** It is kept as `manifest_probe_v4_lf`. It also differed in
+  `plc/robot_cell/RobotCellControl.st`, because the acceptance's regeneration had rewritten that file with LF line
+  endings: the same content, other bytes. The file was restored byte-equal to the main checkout, as in complete_v1, and
+  the probe was repeated.
+- **Gate-C program.** `-Step build -Build v4` generated, compiled and built it (all exit 0). Against `plc_build_v3`, it
+  differs only in the revision-16 lines (`TokLeft`: the declaration, the exit branch, the clear, the `VCTokItem` gate
+  line and the shipment loop). Its constants differ only in the program hashes and the source manifest path.
+- **Staged and checked.** After `-Step stage -Build v4`, all 24 files of the build receipt hash-match the checkout.
+
+**Run environment.**
+- The worktree's tracked files are byte-equal to the main checkout, except the files committed since (revision 16 and
+  this document).
+- `external/` and the input output folders are junctions to the main checkout's, as in complete_v1.
+
+**Preconditions, checked before start.**
+- No other Isaac, robot or native-line run is active, and the runtime lock is free (the launcher waits for it).
+- Ports 7472, 15205 and 15206 are free.
+- At least 150 GB is free on C: (`-MinFreeGB 150`; 300.2 GB at declaration). complete_v1 wrote 22 GB.
+
+**Expected, not criteria.**
+- **Course to 3,302.5 s.** complete_v1's course is reproduced to its fault point, 3,302.5 s simulated. Revision 16
+  leaves the PLC's outputs identical wherever the token never names a departed body, and in complete_v1 that first
+  happens at its last shipment.
+- **Endpoint.** The driver then holds the component endpoint for `endpoint_stability_s` (1 s) and stops near 3,304 s.
+  The simulated limit is 3,500 s.
+- **Wall time.** About 40,700 s at complete_v1's rate, inside 64,800 s.
+
+**Pass criteria.** Criteria 1 to 6 of complete_v1 ("Sixth continuation"), unchanged and judged on the same readers,
+with the same single exception (`admitted_not_development_run`):
+1. D3 in-tool motion.
+2. Motion continuity.
+3. No fault.
+4. Joint velocity: 4'a and 4'b.
+5. Completion at the driver's own endpoint.
+6. Every check of every declared reader.
+
+No bound changes.
+
+**Readers.** As complete_v1, into `complete_v2_readers/`. The wall rate is read with `setup/frame_wall_rate.py` and
+reported, not judged.
+
+**What counts as failure, and what happens after one.** As complete_v1. Every failure is preserved. A reader-only fault
+gets a declared reader revision and a re-read of the stored run into a fresh folder, not a new run.
+
+### complete_v2 results (7 December): pass, all 20 orders to the driver's own endpoint
+
+**Run.** One attempt as declared (`--max-attempts 1`, wrapper classification `final`, exit code 0, `outputs_written`
+`result.json`). Free space on C: was 300.2 GB at the start (precondition: at least 150 GB) and 277.9 GB after. The
+attempt started 19:42:15 UTC on 6 December and finished 07:14:05 UTC on 7 December: 41,509.8 s of wall time, of which
+526.0 s was startup and shutdown. It ended at the component endpoint, at 3,303.5 s simulated (33,035 samples). Neither
+the simulated limit (3,500 s) nor the wall limit (64,800 s) was reached.
+
+**Course to complete_v1's fault point.** As expected, complete_v2 repeats complete_v1 exactly up to the fault:
+- All 165,126 dry PLC trace records of complete_v1 (frame, tick, block, the written input words, the PLC outputs `qw`
+  and `ql`, the decoded images, mismatch and rebuild flags) are equal in complete_v2. complete_v2 adds 49 records
+  after them (`trace_prefix_vs_complete_v1.json`).
+- The 20 boundary removal ticks, the 40 carries' in-tool motion maxima, and the cell order, loading, handling,
+  outbound, lid and filler event records are equal.
+
+**Revision 16 at the old fault point.** The motion-token item word `CTokItem` again named B009 (2010) from tick 1,793,880
+(2,989.8 s) to the last record at tick 1,982,100 (3,303.5 s): 6,275 block-C records, including 21 after B009's removal at
+tick 1,981,470 (3,302.45 s). B009 is again the only body whose token outlived its removal (`diagnosis_ctokitem.json`).
+The PLC admitted the code through `TokLeft` and the twin agreed: `dry_plc_summary.json` reports 0 mismatches, 0 echo
+errors, 0 safe latches and no divergence; the dry PLC runtime exited 0.
+
+**Verdict per declared criterion.**
+
+| Criterion | Result | Numbers |
+|---|---|---|
+| 1. D3 in-tool motion ≤ 1 mm; filled-grip reader passes and is complete | **pass** | `body_in_tool_motion_bound` true: 40 carries, 13,020 judged blocks (651 per body), 0 failing, maximum 0.0505 mm (bound 1 mm). The reader reports `passed` and `complete` true, all 14 of its checks true. Maximum ledge-point offset 0.027 mm; maximum tool-lid contact 0 N. |
+| 2. Motion residual < 2 mm and `continuous_original_body_motion` | **pass** | `maximum_body_motion_residual_m` 0.000414 (0.41 mm, bound 2 mm); `continuous_original_body_motion` true. |
+| 3. No fault | **pass** | No `failure.json`; no `failure_reason` in `result.json`; `falls` [], `overlaps` [], `lid_floor_contacts` []; maximum tool-lid contact 0 N; maximum robot-fixture contact 0 N. Dry PLC: 0 mismatches, 0 safe latches, no divergence. ROS 2: 361 of 361 results with status 4. Wet: 0 command differences, 0 protocol errors. |
+| 4. Joint velocity (4') | **pass** | 4'a: pre-step readback minus command at most 5.95e-8 rad/s on all 396,420 frames, no frame without a command or without a pre-step readback (bound 1e-6); 361 motions, none with a zero command (smallest peak command 3.9e-6 rad/s); position target minus reference at most 1.20e-7 rad (bound 1e-6). 4'b: largest RMS of PhysX minus encoder velocity 0.0080 rad/s (load, joint 2), against a bound of 0.03. Per-group maxima: approach 0.0072 (62,898 frames), load 0.0080 (161,328), unload 0.0077 (120,720). |
+| 5. Completion (driver endpoint) | **pass** | `component_expectation_met` true, `component_endpoint` true, `full_stability_s` 1.0, `final_sim_s` 3,303.5: the twentieth shipment at 3,302.5 s plus the 1 s hold. 20 boundary removals, 20 supported exports. |
+| 6. Completion (readers) | **pass** | Every check of every declared reader is true, except the declared `admitted_not_development_run` (false by design). See the table below. |
+
+**Overall: pass.** All six criteria hold. This is the first M1e-a run to complete its declared order set.
+
+**Readers.** The launcher's audit step ran every declared reader (audit exit 0) into `complete_v2_readers/`.
+
+| Reader | Outcome |
+|---|---|
+| `audit_robot_cycle` (cycle) | 734 checks true; the only false check is `admitted_not_development_run`, the declared exception (so its top-level `passed` is false by design). The six completion checks named in criterion 6 are true. |
+| `audit_native_recording` (recording) | pass, 12 checks (1,652 video frames, 0.1 to 3,302.1 s) |
+| `audit_boundary_sink --scope s02n` | pass, 9 checks (20 removals, 20 shipped, 0 back-pressure refusals); `run_completed_without_fault` and `every_export_shipped_and_every_shipment_exported` true |
+| `audit_dry_plc_trace` (13a) | pass, 13 checks (66,070 K and C, 33,035 S transactions; exchange mean 14.7 ms, maximum 111.1 ms) |
+| `gate_c_evidence`, `audit_gate_c` (13b) | pass, 4 checks (389,443 causal-trace records; 615 signals mapped, 611 required) |
+| `audit_robot_job_trace` | pass, 8 checks (361 of 361 jobs; 66,070 PLC scans forwarded once) |
+| `audit_ros2_robot_trace` | pass, 8 checks |
+| `audit_plant_wet_trace` | pass, 7 checks (62,352 transactions) |
+| `audit_dose_coupling` | pass, 8 checks (D1 to D7 true; 0 head and request mismatches) |
+| `audit_filled_grip` | pass and complete, 16 checks (criterion 1) |
+| `diag_d3_feedforward` | values as in criterion 4 |
+| `diag_filler_head` | reported |
+
+**Wall rate (reported, not judged).** `setup/frame_wall_rate.py`: 103.39 ms per frame overall (frames 6 to 396,420);
+88.22 ms in 0 to 85 s, 90.20 ms in 85 to 150 s and 104.07 ms in 150 to 3,303.5 s. complete_v1 had 101.11 overall and
+101.69 in the last phase. In 250 s windows (`rate_windows_250s.json`) the drift is the same as complete_v1's: 90.35 ms in
+the first window, rising to 107.17 ms at 2,000 to 2,250 s and 107.91 ms in the last window (complete_v1: 90.36 to
+108.62). One window, 2,250 to 2,500 s, is 113.33 ms against complete_v1's 104.46. The simulation in that window is
+identical, so this is host-side. Its cause was not measured. The drift findings and the undeclared proposal above
+therefore stand unchanged.
+
+**Evidence.** `docs/evidence/s1-m1ea-20261204/complete_v2/` holds sanitised small evidence:
+- the series file, the run and launcher logs, the wall-rate files and the small event files;
+- `progress_summary.json` and `result_summary.json`: the keys under 4 kB of `progress.json` and `result.json`, with
+  the dropped key names listed;
+- every reader's JSON and log, except the gate-C evidence intermediates (witnesses, signal map, layer map);
+- the diagnosis outputs, with their scripts in `tools/`.
+
+Raw outputs stay in `outputs/s1_m1ea_20261204/complete_v2/` (about 22 GB).
+
+**Next.**
+- W3b, as planned.
+- In parallel, declare the identity-safe drift revision (a), the cached JSON splice, with its byte-identity test
+  against complete_v1's stored rows, before any further long run.
