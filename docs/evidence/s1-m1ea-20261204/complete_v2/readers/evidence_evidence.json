@@ -1,0 +1,85 @@
+{
+ "case": "outputs\\s1_m1ea_20261204\\complete_v2\\attempt_1",
+ "causal_trace": {
+  "records": 389443,
+  "by_kind": {
+   "plant": 62354,
+   "wet": 62352,
+   "native": 96,
+   "dry:K": 66070,
+   "dry:C": 66070,
+   "job": 66070,
+   "goal": 361,
+   "physics": 33035,
+   "dry:S": 33035
+  },
+  "sha256_chain": "b76ec9673a1aa19f9c527488111a8b6d68884156ae2990c3bb667d452e93900b",
+  "join_tick": 29318,
+  "parents_not_earlier": 0,
+  "parents_not_earlier_first": [],
+  "first_frame": -351816,
+  "last_frame": 396420
+ },
+ "signal_maps": {
+  "signals": 615,
+  "active_wet_heads": [
+   "wet.out.line1_fill_a",
+   "wet.out.line2_fill_b"
+  ]
+ },
+ "witnesses": {
+  "belt_speed": {
+   "pairs": 2804,
+   "judged": 2804,
+   "receipt_only": 0,
+   "with_response": 2804,
+   "max_latency_s": 0.1,
+   "bound_s": 0.2,
+   "within_bound": 2804,
+   "end_of_record": 0
+  },
+  "filler_mechanism": {
+   "pairs": 192,
+   "judged": 192,
+   "receipt_only": 0,
+   "with_response": 192,
+   "max_latency_s": 0.1,
+   "bound_s": 0.3,
+   "within_bound": 192,
+   "end_of_record": 0
+  },
+  "dosing_head": {
+   "pairs": 64,
+   "judged": 64,
+   "receipt_only": 0,
+   "with_response": 64,
+   "max_latency_s": 0.0,
+   "bound_s": 0.3,
+   "within_bound": 64,
+   "end_of_record": 0
+  },
+  "wet_valve": {
+   "pairs": 104,
+   "judged": 84,
+   "receipt_only": 20,
+   "with_response": 84,
+   "max_latency_s": 0.1,
+   "bound_s": 1.0,
+   "within_bound": 84,
+   "end_of_record": 0,
+   "receipts_within_one_tick": 104
+  },
+  "robot_goal": {
+   "pairs": 361,
+   "judged": 360,
+   "receipt_only": 1,
+   "with_response": 360,
+   "max_latency_s": 0.25,
+   "bound_s": 0.5,
+   "within_bound": 360,
+   "end_of_record": 0,
+   "target_leaves_hold": 361
+  }
+ },
+ "tool_sha256": "d84d5fbf47effa62120ef3a712f3faf85cc35aae3e042ec9e3a8798bf69cd9c3"
+}

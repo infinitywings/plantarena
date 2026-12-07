@@ -1,0 +1,1784 @@
+{
+  "A": [
+    {
+      "tick": 21300,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A000"
+    },
+    {
+      "tick": 21780,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A000"
+    },
+    {
+      "tick": 22080,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A000"
+    },
+    {
+      "tick": 43020,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A000"
+    },
+    {
+      "tick": 44640,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A000"
+    },
+    {
+      "tick": 44940,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A000"
+    },
+    {
+      "tick": 45300,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A000"
+    },
+    {
+      "tick": 51120,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 63060,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A001"
+    },
+    {
+      "tick": 63540,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A001"
+    },
+    {
+      "tick": 63840,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A001"
+    },
+    {
+      "tick": 84960,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A001"
+    },
+    {
+      "tick": 86580,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A001"
+    },
+    {
+      "tick": 86880,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A001"
+    },
+    {
+      "tick": 87240,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A001"
+    },
+    {
+      "tick": 93000,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 105000,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A002"
+    },
+    {
+      "tick": 105480,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A002"
+    },
+    {
+      "tick": 105780,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A002"
+    },
+    {
+      "tick": 127140,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A002"
+    },
+    {
+      "tick": 128760,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A002"
+    },
+    {
+      "tick": 129060,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A002"
+    },
+    {
+      "tick": 129420,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A002"
+    },
+    {
+      "tick": 135240,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 147240,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A003"
+    },
+    {
+      "tick": 147720,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A003"
+    },
+    {
+      "tick": 148020,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A003"
+    },
+    {
+      "tick": 169620,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A003"
+    },
+    {
+      "tick": 171240,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A003"
+    },
+    {
+      "tick": 171540,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A003"
+    },
+    {
+      "tick": 171900,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A003"
+    },
+    {
+      "tick": 177720,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 189660,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A004"
+    },
+    {
+      "tick": 190140,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A004"
+    },
+    {
+      "tick": 190440,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A004"
+    },
+    {
+      "tick": 212280,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A004"
+    },
+    {
+      "tick": 213900,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A004"
+    },
+    {
+      "tick": 214200,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A004"
+    },
+    {
+      "tick": 214560,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A004"
+    },
+    {
+      "tick": 220320,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 232320,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A005"
+    },
+    {
+      "tick": 232800,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A005"
+    },
+    {
+      "tick": 233100,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A005"
+    },
+    {
+      "tick": 255180,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A005"
+    },
+    {
+      "tick": 256800,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A005"
+    },
+    {
+      "tick": 257100,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A005"
+    },
+    {
+      "tick": 257460,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A005"
+    },
+    {
+      "tick": 263280,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 275220,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A006"
+    },
+    {
+      "tick": 275700,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A006"
+    },
+    {
+      "tick": 276000,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A006"
+    },
+    {
+      "tick": 298320,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A006"
+    },
+    {
+      "tick": 299940,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A006"
+    },
+    {
+      "tick": 300240,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A006"
+    },
+    {
+      "tick": 300600,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A006"
+    },
+    {
+      "tick": 313440,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 325440,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A007"
+    },
+    {
+      "tick": 325920,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A007"
+    },
+    {
+      "tick": 326220,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A007"
+    },
+    {
+      "tick": 348780,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A007"
+    },
+    {
+      "tick": 350400,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A007"
+    },
+    {
+      "tick": 350700,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A007"
+    },
+    {
+      "tick": 351060,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A007"
+    },
+    {
+      "tick": 492000,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 503940,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A008"
+    },
+    {
+      "tick": 504420,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A008"
+    },
+    {
+      "tick": 504720,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A008"
+    },
+    {
+      "tick": 527580,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A008"
+    },
+    {
+      "tick": 529200,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A008"
+    },
+    {
+      "tick": 529500,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A008"
+    },
+    {
+      "tick": 529860,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A008"
+    },
+    {
+      "tick": 670500,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 682500,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A009"
+    },
+    {
+      "tick": 682980,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A009"
+    },
+    {
+      "tick": 683280,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A009"
+    },
+    {
+      "tick": 706440,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A009"
+    },
+    {
+      "tick": 708060,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A009"
+    },
+    {
+      "tick": 708360,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A009"
+    },
+    {
+      "tick": 708720,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A009"
+    },
+    {
+      "tick": 849060,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 861060,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A010"
+    },
+    {
+      "tick": 861540,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A010"
+    },
+    {
+      "tick": 861840,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A010"
+    },
+    {
+      "tick": 885300,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A010"
+    },
+    {
+      "tick": 886920,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A010"
+    },
+    {
+      "tick": 887220,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A010"
+    },
+    {
+      "tick": 887580,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A010"
+    },
+    {
+      "tick": 1027560,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 1039560,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A011"
+    },
+    {
+      "tick": 1040040,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A011"
+    },
+    {
+      "tick": 1040340,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A011"
+    },
+    {
+      "tick": 1064100,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A011"
+    },
+    {
+      "tick": 1065720,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A011"
+    },
+    {
+      "tick": 1066020,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A011"
+    },
+    {
+      "tick": 1066380,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A011"
+    },
+    {
+      "tick": 1206000,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 1218000,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A012"
+    },
+    {
+      "tick": 1218480,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A012"
+    },
+    {
+      "tick": 1218780,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A012"
+    },
+    {
+      "tick": 1242840,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A012"
+    },
+    {
+      "tick": 1244460,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A012"
+    },
+    {
+      "tick": 1244760,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A012"
+    },
+    {
+      "tick": 1245120,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A012"
+    },
+    {
+      "tick": 1384500,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 1396500,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A013"
+    },
+    {
+      "tick": 1396980,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A013"
+    },
+    {
+      "tick": 1397280,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A013"
+    },
+    {
+      "tick": 1421700,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A013"
+    },
+    {
+      "tick": 1423320,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A013"
+    },
+    {
+      "tick": 1423620,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A013"
+    },
+    {
+      "tick": 1423980,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A013"
+    },
+    {
+      "tick": 1563060,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 1575060,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A014"
+    },
+    {
+      "tick": 1575540,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A014"
+    },
+    {
+      "tick": 1575840,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A014"
+    },
+    {
+      "tick": 1600560,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A014"
+    },
+    {
+      "tick": 1602180,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A014"
+    },
+    {
+      "tick": 1602480,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A014"
+    },
+    {
+      "tick": 1602840,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A014"
+    },
+    {
+      "tick": 1741560,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 1753560,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "A015"
+    },
+    {
+      "tick": 1754040,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "A015"
+    },
+    {
+      "tick": 1754340,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "A015"
+    },
+    {
+      "tick": 1779480,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "A015"
+    },
+    {
+      "tick": 1781100,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "A015"
+    },
+    {
+      "tick": 1781400,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "A015"
+    },
+    {
+      "tick": 1781760,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "A015"
+    }
+  ],
+  "B": [
+    {
+      "tick": 21300,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B000"
+    },
+    {
+      "tick": 21780,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B000"
+    },
+    {
+      "tick": 22080,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B000"
+    },
+    {
+      "tick": 43440,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B000"
+    },
+    {
+      "tick": 45060,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B000"
+    },
+    {
+      "tick": 45360,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B000"
+    },
+    {
+      "tick": 45720,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B000"
+    },
+    {
+      "tick": 51540,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 63480,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B001"
+    },
+    {
+      "tick": 63960,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B001"
+    },
+    {
+      "tick": 64260,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B001"
+    },
+    {
+      "tick": 85800,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B001"
+    },
+    {
+      "tick": 87420,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B001"
+    },
+    {
+      "tick": 87720,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B001"
+    },
+    {
+      "tick": 88080,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B001"
+    },
+    {
+      "tick": 93840,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 105840,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B002"
+    },
+    {
+      "tick": 106320,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B002"
+    },
+    {
+      "tick": 106620,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B002"
+    },
+    {
+      "tick": 128460,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B002"
+    },
+    {
+      "tick": 130080,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B002"
+    },
+    {
+      "tick": 130380,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B002"
+    },
+    {
+      "tick": 130740,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B002"
+    },
+    {
+      "tick": 136560,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 148560,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B003"
+    },
+    {
+      "tick": 149040,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B003"
+    },
+    {
+      "tick": 149340,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B003"
+    },
+    {
+      "tick": 171420,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B003"
+    },
+    {
+      "tick": 173040,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B003"
+    },
+    {
+      "tick": 173340,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B003"
+    },
+    {
+      "tick": 173700,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B003"
+    },
+    {
+      "tick": 179520,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 191460,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B004"
+    },
+    {
+      "tick": 191940,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B004"
+    },
+    {
+      "tick": 192240,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B004"
+    },
+    {
+      "tick": 214560,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B004"
+    },
+    {
+      "tick": 216180,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B004"
+    },
+    {
+      "tick": 216480,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B004"
+    },
+    {
+      "tick": 216840,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B004"
+    },
+    {
+      "tick": 222600,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 234600,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B005"
+    },
+    {
+      "tick": 235080,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B005"
+    },
+    {
+      "tick": 235380,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B005"
+    },
+    {
+      "tick": 257940,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B005"
+    },
+    {
+      "tick": 259560,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B005"
+    },
+    {
+      "tick": 259860,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B005"
+    },
+    {
+      "tick": 260220,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B005"
+    },
+    {
+      "tick": 266040,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 278040,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B006"
+    },
+    {
+      "tick": 278520,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B006"
+    },
+    {
+      "tick": 278820,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B006"
+    },
+    {
+      "tick": 301680,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B006"
+    },
+    {
+      "tick": 303300,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B006"
+    },
+    {
+      "tick": 303600,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B006"
+    },
+    {
+      "tick": 303960,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B006"
+    },
+    {
+      "tick": 402600,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 414600,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B007"
+    },
+    {
+      "tick": 415080,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B007"
+    },
+    {
+      "tick": 415380,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B007"
+    },
+    {
+      "tick": 438540,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B007"
+    },
+    {
+      "tick": 440160,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B007"
+    },
+    {
+      "tick": 440460,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B007"
+    },
+    {
+      "tick": 440820,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B007"
+    },
+    {
+      "tick": 581220,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 593220,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B008"
+    },
+    {
+      "tick": 593700,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B008"
+    },
+    {
+      "tick": 594000,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B008"
+    },
+    {
+      "tick": 617460,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B008"
+    },
+    {
+      "tick": 619080,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B008"
+    },
+    {
+      "tick": 619380,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B008"
+    },
+    {
+      "tick": 619740,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B008"
+    },
+    {
+      "tick": 759720,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 771720,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B009"
+    },
+    {
+      "tick": 772200,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B009"
+    },
+    {
+      "tick": 772500,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B009"
+    },
+    {
+      "tick": 796260,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B009"
+    },
+    {
+      "tick": 797880,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B009"
+    },
+    {
+      "tick": 798180,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B009"
+    },
+    {
+      "tick": 798540,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B009"
+    },
+    {
+      "tick": 938220,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 950220,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B010"
+    },
+    {
+      "tick": 950700,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B010"
+    },
+    {
+      "tick": 951000,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B010"
+    },
+    {
+      "tick": 975060,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B010"
+    },
+    {
+      "tick": 976680,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B010"
+    },
+    {
+      "tick": 976980,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B010"
+    },
+    {
+      "tick": 977340,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B010"
+    },
+    {
+      "tick": 1116720,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 1128720,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B011"
+    },
+    {
+      "tick": 1129200,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B011"
+    },
+    {
+      "tick": 1129500,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B011"
+    },
+    {
+      "tick": 1153920,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B011"
+    },
+    {
+      "tick": 1155540,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B011"
+    },
+    {
+      "tick": 1155840,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B011"
+    },
+    {
+      "tick": 1156200,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B011"
+    },
+    {
+      "tick": 1295280,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 1307280,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B012"
+    },
+    {
+      "tick": 1307760,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B012"
+    },
+    {
+      "tick": 1308060,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B012"
+    },
+    {
+      "tick": 1332780,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B012"
+    },
+    {
+      "tick": 1334400,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B012"
+    },
+    {
+      "tick": 1334700,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B012"
+    },
+    {
+      "tick": 1335060,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B012"
+    },
+    {
+      "tick": 1473720,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 1485720,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B013"
+    },
+    {
+      "tick": 1486200,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B013"
+    },
+    {
+      "tick": 1486500,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B013"
+    },
+    {
+      "tick": 1511580,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B013"
+    },
+    {
+      "tick": 1513200,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B013"
+    },
+    {
+      "tick": 1513500,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B013"
+    },
+    {
+      "tick": 1513860,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B013"
+    },
+    {
+      "tick": 1652220,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 1664220,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B014"
+    },
+    {
+      "tick": 1664700,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B014"
+    },
+    {
+      "tick": 1665000,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B014"
+    },
+    {
+      "tick": 1690500,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B014"
+    },
+    {
+      "tick": 1692120,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B014"
+    },
+    {
+      "tick": 1692420,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B014"
+    },
+    {
+      "tick": 1692780,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B014"
+    },
+    {
+      "tick": 1830780,
+      "event": "state",
+      "from": "DONE",
+      "to": "IDLE",
+      "item_id": null
+    },
+    {
+      "tick": 1842780,
+      "event": "state",
+      "from": "IDLE",
+      "to": "CLAMP",
+      "item_id": "B015"
+    },
+    {
+      "tick": 1843260,
+      "event": "state",
+      "from": "CLAMP",
+      "to": "LOWER",
+      "item_id": "B015"
+    },
+    {
+      "tick": 1843560,
+      "event": "state",
+      "from": "LOWER",
+      "to": "FILL",
+      "item_id": "B015"
+    },
+    {
+      "tick": 1869420,
+      "event": "state",
+      "from": "FILL",
+      "to": "TAIL",
+      "item_id": "B015"
+    },
+    {
+      "tick": 1871040,
+      "event": "state",
+      "from": "TAIL",
+      "to": "RAISE",
+      "item_id": "B015"
+    },
+    {
+      "tick": 1871340,
+      "event": "state",
+      "from": "RAISE",
+      "to": "UNCLAMP",
+      "item_id": "B015"
+    },
+    {
+      "tick": 1871700,
+      "event": "state",
+      "from": "UNCLAMP",
+      "to": "DONE",
+      "item_id": "B015"
+    }
+  ]
+}

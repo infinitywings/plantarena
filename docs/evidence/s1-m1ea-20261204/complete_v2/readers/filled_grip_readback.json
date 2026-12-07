@@ -1,0 +1,347 @@
+{
+  "folder": "outputs\\s1_m1ea_20261204\\complete_v2\\attempt_1",
+  "passed": true,
+  "complete": true,
+  "checks": {
+    "source_snapshots": true,
+    "run_complete": true,
+    "no_native_failure": true,
+    "instrument_profile_snapshot": true,
+    "contiguous_frames": true,
+    "hold_lock_profile_snapshot": true,
+    "no_forced_release": true,
+    "contact_points_recorded": true,
+    "contact_points_sum_to_jaw_forces": true,
+    "ledge_block_impulse_share_and_mean": true,
+    "judged_blocks_for_every_lifted_body": true,
+    "body_in_tool_motion_bound": true,
+    "tool_lid_contact_bound": true,
+    "lid_contact_instrument_recorded": true
+  },
+  "scope": "grip_load_instruments: S0-2N verdict items 1 and 2 only",
+  "judged_blocks": 13020,
+  "failing_blocks": [],
+  "failing_block_count": 0,
+  "judged_blocks_per_body": {
+    "A000": 651,
+    "A001": 651,
+    "A002": 651,
+    "A003": 651,
+    "A004": 651,
+    "A005": 651,
+    "A006": 651,
+    "A007": 651,
+    "A008": 651,
+    "A009": 651,
+    "B000": 651,
+    "B001": 651,
+    "B002": 651,
+    "B003": 651,
+    "B004": 651,
+    "B005": 651,
+    "B006": 651,
+    "B007": 651,
+    "B008": 651,
+    "B009": 651
+  },
+  "maximum_ledge_point_offset_from_start_of_step_poses_m": 2.7362714873637242e-05,
+  "per_frame_ledge_share_min_max": [
+    0.9324019754247407,
+    1.1400893069472868
+  ],
+  "per_frame_side_friction_weight_fraction_min_max": [
+    -0.14182305663221254,
+    0.0846666882856983
+  ],
+  "carries": [
+    {
+      "uid": "A000",
+      "start_frame": 22199,
+      "end_frame": 23820,
+      "frames": 1622,
+      "maximum_motion_m": 1.4607714674850625e-05
+    },
+    {
+      "uid": "A000",
+      "start_frame": 32561,
+      "end_frame": 34848,
+      "frames": 2288,
+      "maximum_motion_m": 4.984645489575707e-05
+    },
+    {
+      "uid": "B000",
+      "start_frame": 40049,
+      "end_frame": 41670,
+      "frames": 1622,
+      "maximum_motion_m": 4.581281425141809e-05
+    },
+    {
+      "uid": "B000",
+      "start_frame": 50417,
+      "end_frame": 52704,
+      "frames": 2288,
+      "maximum_motion_m": 5.011240089914817e-05
+    },
+    {
+      "uid": "A001",
+      "start_frame": 57905,
+      "end_frame": 59526,
+      "frames": 1622,
+      "maximum_motion_m": 1.4431820697901304e-05
+    },
+    {
+      "uid": "A001",
+      "start_frame": 68267,
+      "end_frame": 70554,
+      "frames": 2288,
+      "maximum_motion_m": 5.012298009009772e-05
+    },
+    {
+      "uid": "B001",
+      "start_frame": 75755,
+      "end_frame": 77376,
+      "frames": 1622,
+      "maximum_motion_m": 4.570595165777879e-05
+    },
+    {
+      "uid": "B001",
+      "start_frame": 86129,
+      "end_frame": 88416,
+      "frames": 2288,
+      "maximum_motion_m": 4.9854566044308574e-05
+    },
+    {
+      "uid": "A002",
+      "start_frame": 93617,
+      "end_frame": 95238,
+      "frames": 1622,
+      "maximum_motion_m": 1.4074664396990355e-05
+    },
+    {
+      "uid": "A002",
+      "start_frame": 103979,
+      "end_frame": 106266,
+      "frames": 2288,
+      "maximum_motion_m": 4.9488463686283256e-05
+    },
+    {
+      "uid": "B002",
+      "start_frame": 111467,
+      "end_frame": 113088,
+      "frames": 1622,
+      "maximum_motion_m": 4.542841597297588e-05
+    },
+    {
+      "uid": "B002",
+      "start_frame": 121841,
+      "end_frame": 124128,
+      "frames": 2288,
+      "maximum_motion_m": 4.966272740939983e-05
+    },
+    {
+      "uid": "A003",
+      "start_frame": 129329,
+      "end_frame": 130950,
+      "frames": 1622,
+      "maximum_motion_m": 1.4195293811093182e-05
+    },
+    {
+      "uid": "A003",
+      "start_frame": 139685,
+      "end_frame": 141972,
+      "frames": 2288,
+      "maximum_motion_m": 5.0141680488345265e-05
+    },
+    {
+      "uid": "B003",
+      "start_frame": 147173,
+      "end_frame": 148794,
+      "frames": 1622,
+      "maximum_motion_m": 4.538622534254432e-05
+    },
+    {
+      "uid": "B003",
+      "start_frame": 157547,
+      "end_frame": 159834,
+      "frames": 2288,
+      "maximum_motion_m": 4.976633184942365e-05
+    },
+    {
+      "uid": "A004",
+      "start_frame": 165035,
+      "end_frame": 166656,
+      "frames": 1622,
+      "maximum_motion_m": 1.3730140784618828e-05
+    },
+    {
+      "uid": "A004",
+      "start_frame": 175391,
+      "end_frame": 177678,
+      "frames": 2288,
+      "maximum_motion_m": 4.921565154342636e-05
+    },
+    {
+      "uid": "B004",
+      "start_frame": 182879,
+      "end_frame": 184500,
+      "frames": 1622,
+      "maximum_motion_m": 4.53903569946083e-05
+    },
+    {
+      "uid": "B004",
+      "start_frame": 193247,
+      "end_frame": 195534,
+      "frames": 2288,
+      "maximum_motion_m": 5.046354751092286e-05
+    },
+    {
+      "uid": "A005",
+      "start_frame": 200735,
+      "end_frame": 202356,
+      "frames": 1622,
+      "maximum_motion_m": 1.4344157042553663e-05
+    },
+    {
+      "uid": "A005",
+      "start_frame": 211091,
+      "end_frame": 213378,
+      "frames": 2288,
+      "maximum_motion_m": 5.031440185411215e-05
+    },
+    {
+      "uid": "B005",
+      "start_frame": 218579,
+      "end_frame": 220200,
+      "frames": 1622,
+      "maximum_motion_m": 4.556346415806723e-05
+    },
+    {
+      "uid": "B005",
+      "start_frame": 228947,
+      "end_frame": 231234,
+      "frames": 2288,
+      "maximum_motion_m": 5.0280567833337825e-05
+    },
+    {
+      "uid": "A006",
+      "start_frame": 236435,
+      "end_frame": 238056,
+      "frames": 1622,
+      "maximum_motion_m": 1.4419560468621336e-05
+    },
+    {
+      "uid": "A006",
+      "start_frame": 246791,
+      "end_frame": 249078,
+      "frames": 2288,
+      "maximum_motion_m": 5.049304927279555e-05
+    },
+    {
+      "uid": "B006",
+      "start_frame": 254279,
+      "end_frame": 255900,
+      "frames": 1622,
+      "maximum_motion_m": 4.5493912133307496e-05
+    },
+    {
+      "uid": "B006",
+      "start_frame": 264647,
+      "end_frame": 266934,
+      "frames": 2288,
+      "maximum_motion_m": 5.0542400386573077e-05
+    },
+    {
+      "uid": "A007",
+      "start_frame": 272135,
+      "end_frame": 273756,
+      "frames": 1622,
+      "maximum_motion_m": 1.3910958986468756e-05
+    },
+    {
+      "uid": "A007",
+      "start_frame": 282491,
+      "end_frame": 284778,
+      "frames": 2288,
+      "maximum_motion_m": 5.0410602396328505e-05
+    },
+    {
+      "uid": "B007",
+      "start_frame": 289979,
+      "end_frame": 291600,
+      "frames": 1622,
+      "maximum_motion_m": 4.5281813285485366e-05
+    },
+    {
+      "uid": "B007",
+      "start_frame": 300347,
+      "end_frame": 302634,
+      "frames": 2288,
+      "maximum_motion_m": 5.047815323671511e-05
+    },
+    {
+      "uid": "A008",
+      "start_frame": 307835,
+      "end_frame": 309456,
+      "frames": 1622,
+      "maximum_motion_m": 1.4440915637049367e-05
+    },
+    {
+      "uid": "A008",
+      "start_frame": 318191,
+      "end_frame": 320478,
+      "frames": 2288,
+      "maximum_motion_m": 4.962717843588496e-05
+    },
+    {
+      "uid": "B008",
+      "start_frame": 325679,
+      "end_frame": 327300,
+      "frames": 1622,
+      "maximum_motion_m": 4.533463188945525e-05
+    },
+    {
+      "uid": "B008",
+      "start_frame": 336053,
+      "end_frame": 338340,
+      "frames": 2288,
+      "maximum_motion_m": 4.998905496890551e-05
+    },
+    {
+      "uid": "A009",
+      "start_frame": 343541,
+      "end_frame": 345162,
+      "frames": 1622,
+      "maximum_motion_m": 1.4037162113542947e-05
+    },
+    {
+      "uid": "A009",
+      "start_frame": 353897,
+      "end_frame": 356184,
+      "frames": 2288,
+      "maximum_motion_m": 5.0323430631881864e-05
+    },
+    {
+      "uid": "B009",
+      "start_frame": 361385,
+      "end_frame": 363006,
+      "frames": 1622,
+      "maximum_motion_m": 4.603388992303294e-05
+    },
+    {
+      "uid": "B009",
+      "start_frame": 371759,
+      "end_frame": 374046,
+      "frames": 2288,
+      "maximum_motion_m": 4.95018506448306e-05
+    }
+  ],
+  "maximum_contact_point_sum_error_N": 1.8509312527115185e-06,
+  "missing_point_pairs": 0,
+  "contact_point_frames": 396420,
+  "maximum_tool_lid_contact_N": 0.0,
+  "maximum_tool_lid_contact_all_frames_N": 0.0,
+  "lids_touching_floor": [],
+  "hold_lock_events": 40,
+  "robot_or_production_performed": true,
+  "whole_testbed_qualified": false
+}

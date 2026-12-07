@@ -1,0 +1,19 @@
+{
+ "records_equal": 165126,
+ "last_equal_tick": 1981530,
+ "last_equal_s": 3302.55,
+ "keys_compared": [
+  "block",
+  "decoded",
+  "frame",
+  "mismatch",
+  "ql",
+  "qw",
+  "rebuilt_ok",
+  "seq",
+  "tick",
+  "written"
+ ],
+ "first_difference": null,
+ "complete_v2_records_after_prefix": 49
+}

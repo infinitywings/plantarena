@@ -1,0 +1,1 @@
+{"join_native_time_s": 2931.8, "join_tick": 29318, "receiver_kg": 19.777263651066402, "phase": "done", "rule": 6.0, "lines": [{"line": 1, "receiver_kg": 19.777263651066402, "phase": "done"}, {"line": 2, "receiver_kg": 17.802492072879776, "phase": "done"}], "lane_heads": {"A": [1, "A"], "B": [2, "B"]}}

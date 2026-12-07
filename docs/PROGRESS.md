@@ -1,6 +1,6 @@
 # Progress log
 
-Last updated 2026-12-04. Current branch: `codex/native-factory-loop` (also `main`); public
+Last updated 2026-12-07. Current branch: `codex/native-factory-loop` (also `main`); public
 GitHub remote: `infinitywings/plantarena` (renamed from `cps-testbed` on 30 November). The whole-factory goal remains active and
 incomplete. **The current status, the testbed boundary and the G0–G7 table of PlantArena (the project's name since 30 November) are in the
 [README](../README.md#project-status); the step-by-step plan is
@@ -155,6 +155,33 @@ launcher `setup/launch_f1rh_20261204.ps1` (runtime lock held) is ready and has n
   smoke_v4 is next, with a budget of two series.
 - **Shared resources.** `setup/runtime_lock.ps1` is one machine-wide exclusive lock for
   the OpenPLC runtime, the wet endpoint and Isaac; every launcher holds it for its run.
+
+**M1e-a completion run complete_v2 passed: all 20 orders to the driver's own endpoint (7 December).**
+- **Revision 16 (W4 identity, `TokLeft`).** When a slot is freed (`IdExit`, or a shipment after the step) while the
+  same block-C image's `CTokItem` names that body, the PLC remembers the code in `TokLeft`. The token gate admits 0, a
+  bound code or `TokLeft`; `TokLeft` clears when the token changes. It is identical in the PLC template and DryTwin,
+  with four token tests: a token after shipment and after exit are admitted; an unknown code and a returning token
+  still fault. An unknown code anywhere else is still refused.
+- **Acceptance.** Passed: the W4 and W1 variants; the regenerated programs equal the committed ones; R4-P1, C2-P1 and
+  C3-P1 hashes equal W5's. One amendment was declared: a test module needed pytest.
+- **Run.** complete_v1's arguments, with the gate-C build v4. It ran 41,509.8 s and ended at the component endpoint,
+  3,303.5 s simulated. It repeats complete_v1 exactly up to that run's fault: all 165,126 dry PLC trace records are
+  equal. It then passes the old fault point without a fault.
+- **Verdict.** All six criteria pass:
+  - in-tool motion at most 0.0505 mm, and the filled-grip reader is complete;
+  - motion residual 0.41 mm;
+  - no fault, fall, overlap or lid floor contact;
+  - 4'a: readback 5.95e-8 rad/s. 4'b: joint-velocity RMS at most 0.0080 rad/s;
+  - `component_endpoint` true;
+  - every reader check true, except the declared `admitted_not_development_run`.
+- **Wall rate.** 103.39 ms per frame overall, with the same drift as complete_v1: 90.4 to about 108 ms per frame.
+- **Drift investigation (read-only).** About 78 % of the rise after 250 s is explained by:
+  - per-frame witness rows that keep growing; the handling witness reaches 248 KB per frame;
+  - capper pairs that are never retired.
+  A declared, identity-safe JSON-splice revision is proposed; it has not been declared.
+- **Next.** W3b; declare the drift revision (a) before the next long run.
+- Details: [S1_M1EA_SMOKE](scenarios/S1_M1EA_SMOKE_20261204_EN.md); evidence:
+  `docs/evidence/s1-m1ea-20261204/{rev16,drift_complete_v1,complete_v2}/`.
 
 **M1e-a completion run complete_v1 failed: a W4 identity fault after the twentieth shipment (6 December).**
 - **Run.** D1 with smoke_v8's arguments at revision 15, and one declared change: the wall limit raised to 64,800 s.

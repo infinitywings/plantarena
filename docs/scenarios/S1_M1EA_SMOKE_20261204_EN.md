@@ -2038,3 +2038,76 @@ reported, not judged.
 
 **What counts as failure, and what happens after one.** As complete_v1. Every failure is preserved. A reader-only fault
 gets a declared reader revision and a re-read of the stored run into a fresh folder, not a new run.
+
+### complete_v2 results (7 December): pass, all 20 orders to the driver's own endpoint
+
+**Run.** One attempt as declared (`--max-attempts 1`, wrapper classification `final`, exit code 0, `outputs_written`
+`result.json`). Free space on C: was 300.2 GB at the start (precondition: at least 150 GB) and 277.9 GB after. The
+attempt started 19:42:15 UTC on 6 December and finished 07:14:05 UTC on 7 December: 41,509.8 s of wall time, of which
+526.0 s was startup and shutdown. It ended at the component endpoint, at 3,303.5 s simulated (33,035 samples). Neither
+the simulated limit (3,500 s) nor the wall limit (64,800 s) was reached.
+
+**Course to complete_v1's fault point.** As expected, complete_v2 repeats complete_v1 exactly up to the fault:
+- All 165,126 dry PLC trace records of complete_v1 (frame, tick, block, the written input words, the PLC outputs `qw`
+  and `ql`, the decoded images, mismatch and rebuild flags) are equal in complete_v2. complete_v2 adds 49 records
+  after them (`trace_prefix_vs_complete_v1.json`).
+- The 20 boundary removal ticks, the 40 carries' in-tool motion maxima, and the cell order, loading, handling,
+  outbound, lid and filler event records are equal.
+
+**Revision 16 at the old fault point.** The motion-token item word `CTokItem` again named B009 (2010) from tick 1,793,880
+(2,989.8 s) to the last record at tick 1,982,100 (3,303.5 s): 6,275 block-C records, including 21 after B009's removal at
+tick 1,981,470 (3,302.45 s). B009 is again the only body whose token outlived its removal (`diagnosis_ctokitem.json`).
+The PLC admitted the code through `TokLeft` and the twin agreed: `dry_plc_summary.json` reports 0 mismatches, 0 echo
+errors, 0 safe latches and no divergence; the dry PLC runtime exited 0.
+
+**Verdict per declared criterion.**
+
+| Criterion | Result | Numbers |
+|---|---|---|
+| 1. D3 in-tool motion ≤ 1 mm; filled-grip reader passes and is complete | **pass** | `body_in_tool_motion_bound` true: 40 carries, 13,020 judged blocks (651 per body), 0 failing, maximum 0.0505 mm (bound 1 mm). The reader reports `passed` and `complete` true, all 14 of its checks true. Maximum ledge-point offset 0.027 mm; maximum tool-lid contact 0 N. |
+| 2. Motion residual < 2 mm and `continuous_original_body_motion` | **pass** | `maximum_body_motion_residual_m` 0.000414 (0.41 mm, bound 2 mm); `continuous_original_body_motion` true. |
+| 3. No fault | **pass** | No `failure.json`; no `failure_reason` in `result.json`; `falls` [], `overlaps` [], `lid_floor_contacts` []; maximum tool-lid contact 0 N; maximum robot-fixture contact 0 N. Dry PLC: 0 mismatches, 0 safe latches, no divergence. ROS 2: 361 of 361 results with status 4. Wet: 0 command differences, 0 protocol errors. |
+| 4. Joint velocity (4') | **pass** | 4'a: pre-step readback minus command at most 5.95e-8 rad/s on all 396,420 frames, no frame without a command or without a pre-step readback (bound 1e-6); 361 motions, none with a zero command (smallest peak command 3.9e-6 rad/s); position target minus reference at most 1.20e-7 rad (bound 1e-6). 4'b: largest RMS of PhysX minus encoder velocity 0.0080 rad/s (load, joint 2), against a bound of 0.03. Per-group maxima: approach 0.0072 (62,898 frames), load 0.0080 (161,328), unload 0.0077 (120,720). |
+| 5. Completion (driver endpoint) | **pass** | `component_expectation_met` true, `component_endpoint` true, `full_stability_s` 1.0, `final_sim_s` 3,303.5: the twentieth shipment at 3,302.5 s plus the 1 s hold. 20 boundary removals, 20 supported exports. |
+| 6. Completion (readers) | **pass** | Every check of every declared reader is true, except the declared `admitted_not_development_run` (false by design). See the table below. |
+
+**Overall: pass.** All six criteria hold. This is the first M1e-a run to complete its declared order set.
+
+**Readers.** The launcher's audit step ran every declared reader (audit exit 0) into `complete_v2_readers/`.
+
+| Reader | Outcome |
+|---|---|
+| `audit_robot_cycle` (cycle) | 734 checks true; the only false check is `admitted_not_development_run`, the declared exception (so its top-level `passed` is false by design). The six completion checks named in criterion 6 are true. |
+| `audit_native_recording` (recording) | pass, 12 checks (1,652 video frames, 0.1 to 3,302.1 s) |
+| `audit_boundary_sink --scope s02n` | pass, 9 checks (20 removals, 20 shipped, 0 back-pressure refusals); `run_completed_without_fault` and `every_export_shipped_and_every_shipment_exported` true |
+| `audit_dry_plc_trace` (13a) | pass, 13 checks (66,070 K and C, 33,035 S transactions; exchange mean 14.7 ms, maximum 111.1 ms) |
+| `gate_c_evidence`, `audit_gate_c` (13b) | pass, 4 checks (389,443 causal-trace records; 615 signals mapped, 611 required) |
+| `audit_robot_job_trace` | pass, 8 checks (361 of 361 jobs; 66,070 PLC scans forwarded once) |
+| `audit_ros2_robot_trace` | pass, 8 checks |
+| `audit_plant_wet_trace` | pass, 7 checks (62,352 transactions) |
+| `audit_dose_coupling` | pass, 8 checks (D1 to D7 true; 0 head and request mismatches) |
+| `audit_filled_grip` | pass and complete, 16 checks (criterion 1) |
+| `diag_d3_feedforward` | values as in criterion 4 |
+| `diag_filler_head` | reported |
+
+**Wall rate (reported, not judged).** `setup/frame_wall_rate.py`: 103.39 ms per frame overall (frames 6 to 396,420);
+88.22 ms in 0 to 85 s, 90.20 ms in 85 to 150 s and 104.07 ms in 150 to 3,303.5 s. complete_v1 had 101.11 overall and
+101.69 in the last phase. In 250 s windows (`rate_windows_250s.json`) the drift is the same as complete_v1's: 90.35 ms in
+the first window, rising to 107.17 ms at 2,000 to 2,250 s and 107.91 ms in the last window (complete_v1: 90.36 to
+108.62). One window, 2,250 to 2,500 s, is 113.33 ms against complete_v1's 104.46. The simulation in that window is
+identical, so this is host-side. Its cause was not measured. The drift findings and the undeclared proposal above
+therefore stand unchanged.
+
+**Evidence.** `docs/evidence/s1-m1ea-20261204/complete_v2/` holds sanitised small evidence:
+- the series file, the run and launcher logs, the wall-rate files and the small event files;
+- `progress_summary.json` and `result_summary.json`: the keys under 4 kB of `progress.json` and `result.json`, with
+  the dropped key names listed;
+- every reader's JSON and log, except the gate-C evidence intermediates (witnesses, signal map, layer map);
+- the diagnosis outputs, with their scripts in `tools/`.
+
+Raw outputs stay in `outputs/s1_m1ea_20261204/complete_v2/` (about 22 GB).
+
+**Next.**
+- W3b, as planned.
+- In parallel, declare the identity-safe drift revision (a), the cached JSON splice, with its byte-identity test
+  against complete_v1's stored rows, before any further long run.
