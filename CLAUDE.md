@@ -1,5 +1,10 @@
 # CPS workspace
 
+**Latest handover — 7 December 2026:** read `docs/CLAUDE_CODE_HANDOVER_20261207_EN.md`
+first. The project now lives in `D:\CPS`; its first action (a compatibility junction at
+the old checkout path) is described there. Its live state supersedes the notes below;
+the 1 November note still holds the tool setup and security rules.
+
 **Claude Code takeover — 1 November 2026:** read
 `docs/CLAUDE_CODE_HANDOVER_20261101_EN.md` first. It contains the current research
 and demo scopes, unfinished source changes, verified MCP/runtime paths, the RKA
