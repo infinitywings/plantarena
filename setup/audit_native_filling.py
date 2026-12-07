@@ -11,6 +11,7 @@ import json
 import math
 from pathlib import Path
 from sim.materialflow.transfers import PhysicalCustody
+from setup.run_result import FieldUnavailable,load_run_result,judge,finish  # M1e-a process change B
 from sim.materialflow.boundary_supply import zone_footprint_free
 
 
@@ -60,7 +61,7 @@ def audit(folder,*,packaging=False,robot_loading=False,robot_cycle=False,minimum
     if robot_loading and not packaging:raise ValueError('Robot loading audit requires explicit packaging scope')
     if robot_cycle and not (robot_loading and packaging):raise ValueError('Cycle audit requires the complete packaging/robot scope')
     if type(minimum_fills_per_lane) is not int or minimum_fills_per_lane<1:raise ValueError('Positive declared fill count required')
-    m=load(folder/'manifest.json');result=load(folder/'result.json');initial=load(folder/'wet_initial.json');p=m['plan']
+    m=load(folder/'manifest.json');result,partial=load_run_result(folder);initial=load(folder/'wet_initial.json');p=m['plan']
     if robot_cycle and not m.get('continuous_same_body_cycle_requested'):raise ValueError('Explicit native cycle manifest required')
     ids=list(m['initial_locations'])+supplied_body_ids(m);size=m['body_size_m'];t=p['body_wall_m'];tare=m['body_tare_kg']
     # Declared reader revision Goal 2 M1 W2 (D4): a supplied body is not judged for the macro step across its hand-over
@@ -215,7 +216,11 @@ def audit(folder,*,packaging=False,robot_loading=False,robot_cycle=False,minimum
             ordered.append((tx['received_tick'],1,tid,tx,w))
     if sink:
         terminals={path[-1] for path in outbound_paths.values()}
-        for uid,row in result['physical_items'].items():
+        # M1e-a process change B: a partial result has no physical_items (driver memory); its boundary exits are then not
+        # replayed and the custody replay criterion is not judged (judge() below reaches the same unavailable field).
+        try:physical=result['physical_items']
+        except FieldUnavailable:physical={}
+        for uid,row in physical.items():
             if row['owner']!='BOUNDARY_SINK':continue
             w=row['exit'];z=outbound[w['zone']];lo,hi=w['metrics']['aabb_min_world_m'],w['metrics']['aabb_max_world_m']
             witness_ok &= (w['zone'] in terminals and lo[0]>=z['x']-op['transport_width_m']/2 and hi[0]<=z['x']+op['transport_width_m']/2
@@ -232,12 +237,12 @@ def audit(folder,*,packaging=False,robot_loading=False,robot_cycle=False,minimum
     checks={'no_native_failure':not(folder/'failure.json').exists(),
         'source_bytes_unchanged':all(sha(folder/'source'/name)==digest for name,digest in m['source_sha256'].items()),
         'same_persistent_bodies':samples>0 and result['body_count']==len(ids),
-        'physical_witness_geometry_and_custody_replay':witness_ok and custody.items==result['physical_items'],
+        'physical_witness_geometry_and_custody_replay':judge(lambda:witness_ok and custody.items==result['physical_items']),
         'physical_ledger_reconstructed':all(v<tol for v,tol in zip(max_ledger_error,[1e-9,1e-14,1e-4])),
         'global_conservation':all(v<tol for v,tol in zip(max_balance,[p['mass_residual_tolerance_kg'],p['tracer_residual_tolerance_kg'],p['energy_residual_tolerance_J']])),
         'bounded_separate_numeric_account':all(abs(v)<=lim for v,lim in zip(numeric,p['numerical_total_limits_kg_kg_J'])),
         'actual_mass_com_inertia_readback':all(v<tol for v,tol in zip(max_properties,[1e-6,1e-6,1e-7])),
-        'no_payload_reset_or_sampled_fall':all_motion and max_step<.012 and result['maximum_mass_mirror_pose_change_m']<1e-6,
+        'no_payload_reset_or_sampled_fall':judge(lambda:all_motion and max_step<.012 and result['maximum_mass_mirror_pose_change_m']<1e-6),
         'quaternion_bounds_reconstructed':max_bounds_error<2e-6,
         'weight_instrument_uses_full_contact_wrench':max_weight_instrument_error<1e-9,
         'declared_control_and_override_surface':all_commands and (has_override if m['case']=='no_container_override' else not has_override),
@@ -246,7 +251,7 @@ def audit(folder,*,packaging=False,robot_loading=False,robot_cycle=False,minimum
         'mechanisms_cleared_after_fill':packaging or all(previous['station_images'][L]['nozzle_up'] and previous['station_images'][L]['clamp_open'] for L in p['lanes']),
         'no_unsealed_CAP_release':packaging or not any(e['event']=='transfer_released' and e['sender'].startswith('CAP_') for e in transport),
         'no_sampled_body_overlap':not sampled_overlap and not result['falls'] and not result['overlaps'],
-        'reported_endpoint':result['component_expectation_met'] is True and result['full_stability_s']>=p['endpoint_stability_s']-1e-7,
+        'reported_endpoint':judge(lambda:result['component_expectation_met'] is True and result['full_stability_s']>=p['endpoint_stability_s']-1e-7),
         'not_whole_factory_qualification':result['whole_testbed_qualified'] is False and
             (m['whole_testbed_qualified'] is False if robot_cycle else
              m['production_or_robot_export_performed'] is False if packaging else m['actual_closure_or_production_performed'] is False)}
@@ -259,7 +264,7 @@ def audit(folder,*,packaging=False,robot_loading=False,robot_cycle=False,minimum
         # in the caller's independent per-physics audit. Default old gates stay
         # unchanged; do not mislabel a macro-rate conveyor bound as that audit.
         del checks['no_payload_reset_or_sampled_fall']
-        checks['no_mass_mirror_pose_change_or_sampled_fall']=all_motion and result['maximum_mass_mirror_pose_change_m']<1e-6
+        checks['no_mass_mirror_pose_change_or_sampled_fall']=judge(lambda:all_motion and result['maximum_mass_mirror_pose_change_m']<1e-6)
         checks['nonhandling_macro_motion_bound']=max_nonhandling_step<.012
         checks['dry_geometry_and_all_custody_replay']=checks.pop('physical_witness_geometry_and_custody_replay')
     if minimum_fills_per_lane!=2:checks['declared_actual_fills_per_lane']=checks.pop('two_actual_fills_per_lane')
@@ -278,12 +283,14 @@ def audit(folder,*,packaging=False,robot_loading=False,robot_cycle=False,minimum
     loads={i:{'mean_last_second_vertical_N':sum(v[i] for v in support_history[-10:])/min(10,len(support_history)),
         'expected_weight_N':(tare+body[i][0])*9.81} for i in completed if i not in exited}
     checks['final_filled_bodies_supported']=all(v['mean_last_second_vertical_N']>.25*v['expected_weight_N'] for v in loads.values())
-    return {'case':m['case'],'passed':all(checks.values()),'checks':checks,'samples':samples,'final_sim_s':previous['sim_s'],
+    # M1e-a process change B: a partial run reports its endpoint criteria apart and never passes
+    return finish({'case':m['case'],'passed':all(checks.values()),'checks':checks,'samples':samples,'final_sim_s':previous['sim_s'],
         'maximum_balance_kg_kg_J':max_balance,'maximum_ledger_reconstruction_error_kg_kg_J':max_ledger_error,
         'maximum_mass_com_inertia_error':max_properties,'numerical_account_kg_kg_J':numeric,
         'completed_contents_kg':{i:body[i][0] for i in completed},'spill_kg':tray[0]+floor[0],
         'final_load_path_readback':loads,'maximum_bounds_reconstruction_error_m':max_bounds_error,'maximum_weight_instrument_error_kg':max_weight_instrument_error,
-        'maximum_nonhandling_macro_step_m':max_nonhandling_step,'source_sha256':m['source_sha256'],'whole_testbed_qualified':False}
+        'maximum_nonhandling_macro_step_m':max_nonhandling_step,'source_sha256':m['source_sha256'],'whole_testbed_qualified':False},
+        partial,endpoint=('reported_endpoint','no_native_failure'))
 
 
 def main():

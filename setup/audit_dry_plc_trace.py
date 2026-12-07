@@ -22,6 +22,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from sim.materialflow import cell_plc, dry_io, dry_plc  # noqa: E402
+from setup.run_result import RunRefused, load_run_result, finish  # noqa: E402  M1e-a process change B
 
 
 def records(path):
@@ -35,18 +36,34 @@ def records(path):
 SEQUENCE_WRAP = 65535
 
 
+def divergence_is_fault(divergence, fault, final):
+    """M1e-a process change B: the summary's divergence is the run's fault: the same record (parsed from the error's
+    argument), at the fault frame."""
+    if divergence is None:
+        return False
+    error = fault.get('error') or ''
+    try:
+        logged = json.loads(divergence) if isinstance(divergence, str) else divergence
+        raised = json.loads(error[error.index('{'):error.rindex('}') + 1])
+    except ValueError:
+        return False
+    return logged == raised and logged.get('frame') == final == fault.get('frame')
+
+
 def expected_sequence(i):
     return i % SEQUENCE_WRAP + 1
 
 
 def audit(folder):
     m = json.loads((folder / 'manifest.json').read_text())
-    r = json.loads((folder / ('result.json' if (folder / 'result.json').exists() else 'failure.json')).read_text())
-    # M1e-a revision 7: a failed or incomplete run is reported (passed false, with the reason), not raised on
+    # M1e-a revision 7: a failed or incomplete run is reported (passed false, with the reason), not raised on.
+    # M1e-a process change B: a run that wrote result_partial.json is judged over the span before its fault.
+    try:
+        r, partial = load_run_result(folder)
+    except RunRefused as exc:
+        return {'passed': False, 'complete': False, 'reason': str(exc)}
     if 'final_sim_s' not in r:
-        return {'passed': False, 'complete': False,
-                'reason': 'incomplete run: ' + ('result.json without final_sim_s' if (folder / 'result.json').exists()
-                                                else 'no result.json; failure.json error ' + repr(r.get('error')))}
+        return {'passed': False, 'complete': False, 'reason': 'incomplete run: result.json without final_sim_s'}
     summary = json.loads((folder / 'dry_plc_summary.json').read_text())
     constants = json.loads((ROOT / 'plc/dry_line/plan_constants.json').read_text())
     layout = dry_plc.Layout(constants)
@@ -83,6 +100,10 @@ def audit(folder):
     checks['no_safe_latch'] = all(o['SafeLatched'][0] == 0 and o['ClockFault'][0] == 0 for o in out)
     checks['twin_witness_clean'] = (all(not row['mismatch'] and row['rebuilt_ok'] for row in rows) and summary['divergence'] is None
                                     and summary['mismatched'] == 0)
+    if partial is not None:  # the logged rows are clean and the divergence is the fault itself; no divergence to the end is an endpoint criterion
+        checks['no_divergence_to_end'] = summary['divergence'] is None
+        checks['twin_witness_clean'] = (all(not row['mismatch'] and row['rebuilt_ok'] for row in rows) and summary['mismatched'] == 0
+                                        and divergence_is_fault(summary['divergence'], partial['fault'], final))
     handling, caps, fills, s_belts, o_belts = {}, {}, {}, {}, {}
     out_msgs, in_msgs = [], []
     for o, row in zip(out, rows):
@@ -138,11 +159,12 @@ def audit(folder):
     checks['outbound_requests_are_plc_messages'] = recorded_out == out_msgs
     checks['inbound_messages_are_plc_messages'] = recorded_in == in_msgs
     exchange = [row['exchange_ms'] for row in rows]
-    return {'passed': all(checks.values()), 'checks': checks, 'transactions': {b: sum(1 for row in rows if row['block'] == b) for b in 'KCS'},
+    return finish({'passed': all(checks.values()), 'checks': checks, 'transactions': {b: sum(1 for row in rows if row['block'] == b) for b in 'KCS'},
             'outbound_messages': len(out_msgs), 'inbound_messages': len(in_msgs),
             'exchange_ms': {'mean': sum(exchange) / len(exchange), 'max': max(exchange)},
             'auditor_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-            'scope': 'Dry-line PLC transactions and the commands applied; plant physics are judged by the cycle reader.'}
+            'scope': 'Dry-line PLC transactions and the commands applied; plant physics are judged by the cycle reader.'},
+        partial, endpoint=('no_divergence_to_end',))
 
 
 def main():

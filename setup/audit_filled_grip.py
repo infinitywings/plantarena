@@ -22,6 +22,7 @@ import json
 import math
 from pathlib import Path
 from setup.audit_capping import load,sha,local,world
+from setup.run_result import FieldUnavailable,RunRefused,refused,load_run_result,judge,finish  # M1e-a process change B
 
 JAWS=('ROBOT_JAW_MINUS','ROBOT_JAW_PLUS')
 TOOL=('ROBOT_JAW_MINUS','ROBOT_JAW_PLUS','ROBOT_CARRIER')
@@ -71,7 +72,10 @@ def lid_inside(lid,size,tray):
 def audit(folder):
     folder=Path(folder);m=load(folder/'manifest.json')
     # M1e-a revision 11: an incomplete run (no result.json) is judged, never passed; the load path is still computed.
-    complete=(folder/'result.json').exists();r=load(folder/'result.json') if complete else {}
+    # M1e-a process change B: that judging now reads result_partial.json; with neither result file the reader refuses.
+    try:r,partial=load_run_result(folder)
+    except RunRefused as exc:return refused(exc,folder=str(folder),checks={})
+    complete=partial is None
     # Goal 2 M1e-a reader revision (docs/scenarios/S1_M1EA_SMOKE_20261204_EN.md): a run made with --grip-load-instruments
     # and no drop recovery is judged on verdict items 1 (load path) and 2 (lids) only; a drop-recovery run is unchanged.
     instruments_only='drop_recovery' not in m
@@ -171,12 +175,13 @@ def audit(folder):
     checks['ledge_block_impulse_share_and_mean']=bool(judged) and not bad
     checks['judged_blocks_for_every_lifted_body']=bool(lifted) and all(coverage.values())
     checks['body_in_tool_motion_bound']=all(c['maximum_motion_m']<=lp['body_in_tool_motion_max_m'] for c in carries)
-    checks['tool_lid_contact_bound']=maximum_lid<lp['tool_lid_contact_max_N'] and abs(maximum_lid_all-r.get('maximum_tool_lid_contact_N',maximum_lid_all))<1e-5
+    checks['tool_lid_contact_bound']=judge(lambda:maximum_lid<lp['tool_lid_contact_max_N'] and abs(maximum_lid_all-r.get('maximum_tool_lid_contact_N',maximum_lid_all))<1e-5)
+    try:hold_lock_events=sum(1 for e in r.get('grip_hold_lock_events',[]) if e['event']=='lock')
+    except FieldUnavailable:hold_lock_events=None
     if instruments_only:
         # M1e-a: lid contacts must have been recorded as declared (the producer's maximum is present to cross-check).
-        checks['lid_contact_instrument_recorded']='maximum_tool_lid_contact_N' in r and bool(r.get('grip_load_instruments'))
-        return {'folder':str(folder),'passed':all(checks.values()),'complete':complete,
-            **({} if complete else {'reason':'incomplete run: no result.json'+('; failure.json error '+repr(load(folder/'failure.json').get('error')) if (folder/'failure.json').exists() else '')}),
+        checks['lid_contact_instrument_recorded']=judge(lambda:(r.get('maximum_tool_lid_contact_N') is not None or 'maximum_tool_lid_contact_N' in r) and bool(r.get('grip_load_instruments')))
+        return finish({'folder':str(folder),'passed':all(checks.values()),'complete':complete,
             'checks':checks,'scope':'grip_load_instruments: S0-2N verdict items 1 and 2 only',
             'judged_blocks':len(judged),'failing_blocks':bad[:20],'failing_block_count':len(bad),'judged_blocks_per_body':coverage,
             'maximum_ledge_point_offset_from_start_of_step_poses_m':ledge_pairing_offset,
@@ -185,7 +190,8 @@ def audit(folder):
             'carries':[{k:c[k] for k in ('uid','start_frame','end_frame','frames','maximum_motion_m')} for c in carries],
             'maximum_contact_point_sum_error_N':point_error,'missing_point_pairs':missing_points,'contact_point_frames':points_frames,
             'maximum_tool_lid_contact_N':maximum_lid,'maximum_tool_lid_contact_all_frames_N':maximum_lid_all,'lids_touching_floor':sorted(lid_floor),
-            'hold_lock_events':sum(1 for e in r.get('grip_hold_lock_events',[]) if e['event']=='lock'),'robot_or_production_performed':True,'whole_testbed_qualified':False}
+            'hold_lock_events':hold_lock_events,'robot_or_production_performed':True,'whole_testbed_qualified':False},
+            partial,endpoint=('run_complete','no_native_failure'))
     # --- drop and recovery -----------------------------------------------------------------------------------------
     mass=last['body_masses_kg'][uid_drop];weight=mass*g
     checks['exactly_one_forced_release_as_declared']=bool(release and release['item_id']==uid_drop and release['controller_state']==fr['controller_state']
@@ -231,7 +237,7 @@ def audit(folder):
         t=transfers.get(o.split(':',1)[1]);return bool(t and 'ROBOT' not in (t['sender'],t['receiver']) and t['received_tick'] is None)
     checks['every_original_body_accounted']=bool(owners) and all(accounted(v) for v in owners.values()) and owners.get(uid_drop,{}).get('owner')==tray['zone']
     picks=[t['departed_tick'] for k,t in transfers.items() if k.startswith('physical_robot_pick_') and release and t['departed_tick']>release['tick']]
-    return {'folder':str(folder),'passed':all(checks.values()),'checks':checks,
+    return finish({'folder':str(folder),'passed':all(checks.values()),'checks':checks,
         'judged_blocks':len(judged),'failing_blocks':bad[:20],'failing_block_count':len(bad),'judged_blocks_per_body':coverage,
         'maximum_ledge_point_offset_from_start_of_step_poses_m':ledge_pairing_offset,
         'per_frame_ledge_share_min_max':[min((x for x in frame_share if x==x),default=None),max((x for x in frame_share if x==x),default=None)],
@@ -242,7 +248,8 @@ def audit(folder):
         'tray_rest_from_frame':rest_from,'peak_drop_speed_m_s':peak_speed,'peak_tray_support_N':peak_tray,
         'dropped_body_final':final and final['body']['position_world_m'],'lid_id':lid_id,'lid_final':final and final.get('lid'),
         'detection':detected,'reconciliation':rec,'recovery_to_next_pick_s':(min(picks)-release['tick'])/600 if picks and release else None,
-        'hold_lock_events':sum(1 for e in r.get('grip_hold_lock_events',[]) if e['event']=='lock'),'robot_or_production_performed':True,'whole_testbed_qualified':False}
+        'hold_lock_events':hold_lock_events,'robot_or_production_performed':True,'whole_testbed_qualified':False},
+        partial,endpoint=('run_complete','no_native_failure'))
 
 
 def audit_preflight(folder):

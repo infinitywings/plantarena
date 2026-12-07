@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from sim.materialflow import dry_io, wet_plc  # noqa: E402
 from sim.materialflow.line_channels import thermal_line_spec  # noqa: E402
+from setup.run_result import RunRefused, load_run_result  # noqa: E402  M1e-a process change B
 
 FRAME_HZ = 120
 MACRO = 12
@@ -414,23 +415,30 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=False)
-    # M1e-a revision 7: a failed or incomplete run gets an evidence file that says so (complete false, with the reason)
+    # M1e-a revision 7: a failed or incomplete run gets an evidence file that says so (complete false, with the reason).
+    # M1e-a process change B: a run with result_partial.json gets evidence over its stored streams, marked partial.
     reason = None
-    if not (a.case / 'result.json').exists():
-        failure = a.case / 'failure.json'
-        reason = 'no result.json' + ('; failure.json error ' + repr(json.loads(failure.read_text()).get('error')) if failure.exists() else '')
-    elif not jl(a.case / 'trace.jsonl.gz'):
-        reason = 'no macro samples in trace.jsonl.gz'
+    partial = None
+    try:
+        partial = load_run_result(a.case)[1]
+    except RunRefused as exc:
+        reason = str(exc)
+    if reason is None and not jl(a.case / 'trace.jsonl.gz'):
+        reason = 'incomplete run: no macro samples in trace.jsonl.gz'
     if reason:
-        out = {'case': str(a.case), 'complete': False, 'reason': 'incomplete run: ' + reason,
+        out = {'case': str(a.case), 'complete': False, 'reason': reason,
                'tool_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
         (a.output / 'evidence.json').write_text(json.dumps(out, indent=1, default=str))
         print(json.dumps(out, indent=1, default=str))
         raise SystemExit(1)
     out = {'case': str(a.case), 'causal_trace': causal_trace(a.case, a.client_trace, a.output), 'signal_maps': signal_maps(a.case, a.output),
            'witnesses': witnesses(a.case, a.client_trace, a.output), 'tool_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    if partial is not None:
+        out.update(complete=False, partial_result=True, fault=partial['fault'], judged_span_s=[0., partial['last_sim_s']])
     (a.output / 'evidence.json').write_text(json.dumps(out, indent=1, default=str))
     print(json.dumps(out, indent=1, default=str)[:4000])
+    if partial is not None:  # partial evidence is written in full and the run still never passes
+        raise SystemExit(1)
 
 
 if __name__ == '__main__':

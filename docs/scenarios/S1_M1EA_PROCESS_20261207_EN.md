@@ -319,3 +319,26 @@ Declared unavailable, because the driver held them only in memory:
 macro trace and run alone, with memory watched. The outputs go to
 `outputs/s1_m1ea_20261207_process/complete_v1_partial_readers/`. Small sanitised copies go to
 `docs/evidence/s1-m1ea-20261207-process/`. complete_v1's verdict stays FAIL.
+
+## Amendment 1 (7 December 2026, during the complete_v1 re-read)
+
+The re-read found four places where the declared rules were not yet carried out in code. Each was fixed before that
+output was used, and the first outputs are kept beside the final ones (`cycle_audit_try1_FieldUnavailable/`,
+`cycle_audit_try2_FileNotFound/`). No criterion, bound or tolerance changed.
+
+- **`audit_native_filling` (nested in the cycle reader).** The boundary-sink exit witnesses were read from
+  `physical_items`, which a partial result does not have. The reader raised `FieldUnavailable` instead of leaving
+  `physical_witness_geometry_and_custody_replay` not judged. The exits are now skipped when `physical_items` is
+  unavailable, and that criterion stays not judged (section 3, unavailable inputs).
+- **`audit_cycle_q502` (nested in the cycle reader).** With the scrap-tray exchange enabled, the reader opened
+  `scrap_tray_exchanges.json`. The driver wrote that file only with `result.json`. A partial result without the file now
+  takes the list from its `scrap_tray_exchanges` field. A complete run is read exactly as before.
+- **Reconstruction tool.** The tool refused the attempt because of `native_line/result.json`, the line gate's own
+  result. Only a top-level `result.json` or `result_partial.json` is now refused.
+- **Short-check verdict.** `setup/short_check_verdict.py` looked for `cycle_audit_readback.json`. The audit step writes
+  `cycle_audit/readback.json` and `cycle_audit/receipt.json` (`setup/run_frozen_audit.py`); the same applies to the
+  recording reader. The verdict now reads those paths, and a test pins them to the launcher's audit step.
+
+Two further fields are unavailable in the reconstruction although the table in section 5 does not list them:
+`actual_robot_handling_observed` (its source, `physical_transfers.json`, is not a declared source) and
+`boundary_first_dock_full_tick` (driver memory only).

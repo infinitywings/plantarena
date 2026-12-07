@@ -18,6 +18,7 @@ from setup.audit_native_filling import supplied_body_ids
 from setup.audit_native_filling import world_bounds
 from setup.audit_native_packaging import audit as packaging_audit
 from setup.audit_cycle_q502 import audit as proof_audit, expected_verdict
+from setup.run_result import RunRefused,refused,load_run_result,both,stream_end_ok,nested_verdict,finish  # M1e-a process change B
 from setup.robot_motion_readback import RobotMotionReadback
 
 # S0-2N reader revision v2: the forced release is applied at the scan of its start event, so the actuator-open force
@@ -127,7 +128,7 @@ def flagged_loose_lids(manifest,result):
 
 
 def audit(folder):
-    folder=Path(folder);m=load(folder/'manifest.json');r=load(folder/'result.json');p=m['robot_transfer_plan'];op=m['outbound_plan'];dt=m['plan']['physics_dt_s']
+    folder=Path(folder);m=load(folder/'manifest.json');r,partial=load_run_result(folder);p=m['robot_transfer_plan'];op=m['outbound_plan'];dt=m['plan']['physics_dt_s']
     if (not m.get('continuous_same_body_cycle_requested') or r['unloaded_robot_path_preflight']
             or m['case'] not in ('nominal','weak_closure') or m['case']=='weak_closure' and not m['q502_proof_plan'].get('reject_recovery')):
         raise ValueError('Full fresh nominal or declared reject-recovery cycle required; unloaded/reference scopes cannot substitute')
@@ -142,11 +143,14 @@ def audit(folder):
     # drop-recovery profile nothing changes.
     drop_plan=(m.get('drop_recovery') or {}).get('plan');dropped=set(r.get('dropped_orders') or []) if drop_plan else set()
     handled=set(uids);uids=uids-dropped
+    # M1e-a process change B: in a partial run a handled body neither exported nor dropped by the fault is in flight; it is
+    # excluded from the per-order expectations, and its existing robot handoffs follow the declared route (below).
+    inflight=uids-set(exports) if partial is not None else set();uids=uids-inflight
     core=packaging_audit(folder,robot_loading=True,robot_cycle=True)
     proof=proof_audit(folder,uids)
-    checks={'conservative_fill_closure_and_global_custody':core['passed'],'independent_every_body_Q502_proof':proof['passed'],
-            'original_both_lane_order_set':len(completed)==m['order_count']-len(dropped) and len(uids)==len(completed) and handled<=set(ids) and {u[0] for u in handled}=={'A','B'} and dropped<=handled,
-            'reported_orders_and_actual_exports_agree':uids==set(exports) and r['component_expectation_met'] and r['actual_supported_export_observed'],
+    checks={'conservative_fill_closure_and_global_custody':nested_verdict(core),'independent_every_body_Q502_proof':nested_verdict(proof),
+            'original_both_lane_order_set':(partial is not None or len(completed)==m['order_count']-len(dropped)) and len(uids)==len(completed) and handled<=set(ids) and {u[0] for u in handled}=={'A','B'} and dropped<=handled,
+            'reported_orders_and_actual_exports_agree':uids==set(exports) and (partial is not None or r['component_expectation_met']) and r['actual_supported_export_observed'],
             'explicit_limited_scope':r['whole_testbed_qualified'] is False and r['actual_ROS2_control'] is (m['robot_transfer_plan'].get('robot_control')=='ros2_control') and m['post_start_payload_pose_velocity_assignments']==0 and m['prescribed_payload_force_boundaries']==[],
             'canonical_complete_primary_streams':True,'primary_body_census_and_geometry':True,'all_required_body_rows_present':True,
             'independent_robot_FK_and_mount':True,'actual_jaw_force_commands':True,'grip_load_instrument_reconstructed':True,
@@ -157,6 +161,8 @@ def audit(folder):
             'entry_load_tag_release_and_actual_clearance_reconstructed':True,'actual_entry_belt_stopped_under_interlock':True}
     # A development episode that skipped the source-matched Q502 preflight gates can be read but never passes.
     checks['admitted_not_development_run']=m.get('development_unadmitted') is not True
+    if partial is not None:  # the endpoint conjuncts, reported apart by finish()
+        checks['order_count_reached']=len(completed)==m['order_count']-len(dropped);checks['component_expectation_met']=r['component_expectation_met'] is True
     arm=load(folder/'source'/p['arm_profile']);grip=load(folder/'source'/p['gripper_plan']);spec=load(folder/'source'/arm['robot_spec'])
     c=load(folder/'robot_frame_calibration.json');urdf=urdf_records((folder/'robot.urdf').read_text());mount=np.eye(4)
     mount[:3,:3]=turn([0,1,0],grip['robot_mount_candidate']['grasp_rotation_about_flange_Y_rad']);mount[:3,3]=grip['robot_mount_candidate']['flange_local_translation_m']
@@ -200,7 +206,17 @@ def audit(folder):
             # reconstructs the separation and the lid's custody into the scrap tray.
             lid_until[uid]=txs['physical_robot_place_'+uid]['received_tick']
             checks['same_original_lid_through_export'] &= record['body_id']==uid and record['broken'] is True
-    checks['all_four_robot_handoffs_per_original']=all(tid in selected and (selected[tid]['sender'],selected[tid]['receiver'])==route and selected[tid]['received_tick'] is not None for tid,route in expected.items())
+    open_handoffs=set();route_order_ok=True
+    for uid in sorted(inflight):  # partial only: the handoffs that exist before the fault, in the declared order
+        body_lids[uid]=r['capper_claims'][uid[0]][uid]['lid_id']
+        route=[('physical_robot_pick_'+uid,('PICK_'+uid[0],'ROBOT')),('physical_robot_place_'+uid,('ROBOT','Q502')),
+               ('physical_robot_q_pick_'+uid,('Q502','ROBOT')),('physical_robot_outbound_place_'+uid,('ROBOT',route_of[uid]+'_00'))]
+        present=[tid for tid,_ in route if tid in txs];route_order_ok &= present==[tid for tid,_ in route][:len(present)]
+        expected.update({tid:rt for tid,rt in route if tid in txs})
+        if present and txs[present[-1]]['received_tick'] is None:open_handoffs.add(present[-1])
+        carry_start[uid]=txs['physical_robot_pick_'+uid]['departed_tick'];export_ticks[uid]=None
+        lid_until[uid]=None if route_of[uid]=='GOOD' else (txs.get('physical_robot_place_'+uid) or {}).get('received_tick')
+    checks['all_four_robot_handoffs_per_original']=route_order_ok and all(tid in selected and (selected[tid]['sender'],selected[tid]['receiver'])==route and (selected[tid]['received_tick'] is not None or tid in open_handoffs) for tid,route in expected.items())
     checks['no_unrequested_robot_handoff']={tid for tid,tx in selected.items() if tx['sender']=='ROBOT' or tx['receiver']=='ROBOT'}<=set(expected)
     checks['all_supported_outbound_stages_before_export']=True
     for uid in uids:
@@ -295,12 +311,15 @@ def audit(folder):
                     measured=entry_measurement(rows,qrow['raw']['robot_bounds'],raw,{**zones[entry],'name':entry},op)
                     checks['entry_load_tag_release_and_actual_clearance_reconstructed'] &= all(image[k]==measured[k] for k in ('tag','robot_clear','gripper_released','stopped')) and abs(image['load_kg']-measured['load_kg'])<1e-9
                     if not measured['robot_clear'] or reserved:checks['actual_entry_belt_stopped_under_interlock'] &= abs(b['images'][entry]['belt_speed_m_s'])<1e-7
-    if next(cap,None) is not None:checks['canonical_complete_primary_streams']=False
-    checks['canonical_complete_primary_streams'] &= frame==round(r['final_sim_s']/dt)
+    if partial is None:
+        if next(cap,None) is not None:checks['canonical_complete_primary_streams']=False
+    else:  # partial: capper rows past the common end only at the fault frame, at most one per lane
+        rest=list(cap);checks['canonical_complete_primary_streams'] &= all(row['frame']==frame+1 for row in rest) and len({row['lane'] for row in rest})==len(rest)
+    checks['canonical_complete_primary_streams'] &= stream_end_ok(frame,r,dt,partial)
     motion_report=motion_readback.summary();checks['selected_motion_instrument_and_dwell_reconstructed']=motion_report['passed']
     checks['primary_body_census_and_geometry'] &= max_bounds<2e-6
     checks['independent_robot_FK_and_mount'] &= max_fk[0]<arm['fk_position_tolerance_m'] and max_fk[1]<arm['fk_rotation_tolerance_rad'] and max_mount[0]<arm['mount_position_tolerance_m'] and max_mount[1]<arm['mount_rotation_tolerance_rad']
-    checks['continuous_original_body_motion'] &= max_motion<.002 and r['maximum_mass_mirror_pose_change_m']<1e-6
+    checks['continuous_original_body_motion']=both(checks['continuous_original_body_motion'],lambda:max_motion<.002 and r['maximum_mass_mirror_pose_change_m']<1e-6)
     checks['body_jaw_action_reaction'] &= max_reaction<.001;checks['grip_load_instrument_reconstructed'] &= max_load<1e-9
     checks['every_handoff_physically_qualified'] &= bool(checked) and len(checked)==sum(1+(tx['received_tick'] is not None) for tx in selected.values()) and all(checked.values())
     checks['supported_original_body_export'] &= seen_export==uids
@@ -339,8 +358,8 @@ def audit(folder):
         for name,end,start in (('Q502_occupied_s','Q502_departure_s','Q502_supported_receipt_s'),('actual_PICK_to_export_s','actual_supported_export_s','PICK_departure_s')):
             stamps[name]=stamps[end]-stamps[start] if stamps[end] is not None and stamps[start] is not None else None
         timing[uid]=stamps
-    checks={k:bool(v) for k,v in checks.items()}
-    return {'passed':all(checks.values()),'scope':'Finite original-body dual-line fill/closure/Q502/unload/supported-export commissioning only; upstream/shared utilities/CIP/actual PLC/ROS2/sustained campaigns/recovery not qualified.',
+    checks={k:None if partial is not None and v is None else bool(v) for k,v in checks.items()}
+    return finish({'passed':all(checks.values()),'scope':'Finite original-body dual-line fill/closure/Q502/unload/supported-export commissioning only; upstream/shared utilities/CIP/actual PLC/ROS2/sustained campaigns/recovery not qualified.',
             'checks':checks,'packaging':core,'proof':proof,'handoff_checks':checked,'original_ids':sorted(uids),'lid_on_body_rule_ids':sorted(on_body_rule),'physics_frames':frame,
             'maximum_body_motion_residual_m':max_motion,'maximum_bounds_reconstruction_error_m':max_bounds,'maximum_FK_error_m_rad':max_fk,'maximum_mount_error_m_rad':max_mount,
             'jaw_load_error_kg':max_load,**({'dock_full_refusals':{u:len(v) for u,v in dock_refusals.items() if v}} if sink else {}),'body_jaw_reaction_error_N':max_reaction,'inflight_after_TTL_rows':expired_rows,
@@ -350,12 +369,15 @@ def audit(folder):
             'missing_physical_exports':sorted(uids-set(exports)),
             'missing_required_robot_handoffs':sorted(set(expected)-set(selected)),
             'source_sha256':m['source_sha256'],'whole_testbed_qualified':False,
-            'auditor_sha256':{name:hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest() for name in ('audit_robot_cycle.py','audit_cycle_q502.py','audit_native_packaging.py','audit_native_filling.py')}}
+            **({'in_flight_at_fault':sorted(inflight)} if partial is not None else {}),
+            'auditor_sha256':{name:hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest() for name in ('audit_robot_cycle.py','audit_cycle_q502.py','audit_native_packaging.py','audit_native_filling.py')}},
+        partial,endpoint=('order_count_reached','component_expectation_met'))
 
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('folder',type=Path);parser.add_argument('--output',type=Path,required=True);a=parser.parse_args()
     try:result=audit(a.folder)
+    except RunRefused as exc:result=refused(exc)  # M1e-a process change B: neither result file, no criteria
     except Exception as exc:result={'passed':False,'error':repr(exc),'whole_testbed_qualified':False}
     a.output.write_text(json.dumps(result,indent=2,allow_nan=False),encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k not in ('packaging','proof','source_sha256')},indent=2));raise SystemExit(0 if result['passed'] else 1)

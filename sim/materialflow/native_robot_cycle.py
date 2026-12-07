@@ -30,6 +30,7 @@ from sim.materialflow.filling import Contents,FillerControl,FillerReading,body_p
 from sim.materialflow.wet_bridge import WetBridge
 from sim.materialflow.native_line_bridge import NativeLineBridge
 from sim.materialflow import s1_campaign
+from sim.materialflow import partial_result  # M1e-a process change B
 from sim.materialflow import zone_visibility  # M1e-a revisions 6 and 12
 from sim.materialflow.capping import CapControl
 from sim.materialflow.weighing import WeighControl,WeighReading
@@ -380,6 +381,61 @@ def main():
     scrap_rest_history=collections.deque(maxlen=round(1./transfer_plan['control_period_s'])+1)  # last 1 s of tray-lid positions, one per scan
     profile=None;snapshot_rows=[]  # M1e-a revision 15d: defined before the try, read in the finally
     recorder=None;supply_events=[]  # M1e-a revision 4: defined before the try, so a failure before the supply setup is not masked in the finally
+    def result_fields():
+        # M1e-a process change B (docs/scenarios/S1_M1EA_PROCESS_20261207_EN.md section 2): the result.json field table, in
+        # result.json's order, shared with the fault path's result_partial.json. Each value is computed when it is called.
+        F={'final_sim_s':lambda:now,'samples':lambda:samples,'first_cap_s':lambda:first_cap,'body_count':lambda:len(item_ids),
+            'factory_ingress_ids':lambda:sorted(entered),'falls':lambda:falls,'overlaps':lambda:overlaps,
+            'actual_body_masses_kg':lambda:bodies.get_masses().numpy().astype(float).reshape(-1).tolist(),
+            'component_endpoint':lambda:full,'full_stability_s':lambda:now-full_since if full_since is not None else 0.,
+            'first_pick_s':lambda:first_pick,'capper_claims':lambda:{L:c.claims for L,c in cap_controls.items()},'capper_states':lambda:{L:c.state for L,c in cap_controls.items()},
+            'physical_retainers':lambda:{L:cap.law.records for L,cap in cappers.items()},'weigh_claims':lambda:{L:w.claims for L,w in weighers.items()},'pick_proofs':lambda:pick_proofs,
+            'lid_ids':lambda:{L:cap.lid_ids for L,cap in cappers.items()},'actual_lid_masses_kg':lambda:{L:cap.lids.get_masses().numpy().astype(float).reshape(-1).tolist() for L,cap in cappers.items()},
+            'controller':lambda:controller.summary(),'physical_items':lambda:observer.items,'scope':lambda:plan['scope'],'wet':lambda:wet_previous,
+            'handling':lambda:handling.summary(),'robot':lambda:robot.current,'actual_robot_handling_observed':lambda:any(tx['receiver']=='ROBOT' and tx['received_tick'] is not None for tx in observer.transfers.values()),
+            'original_assembly_seated_and_retained':lambda:assembly_valid,
+            'actual_ROS2_control':lambda:ros2_control,'actual_PLC_cell_control':lambda:cell_plc_mode or dry_mode,'actual_PLC_dry_control':lambda:dry_mode,'actual_PLC_wet_control':lambda:plant_mode,'actual_PLC_dose_coupling':lambda:args.dose_coupling,
+            'Q502_inspection_performed':lambda:bool(proof_control and proof_control.proof_since is not None or any(v['summary']['verdict'] is not None for v in inspection_histories.values())),'q502_proof':lambda:proof_control.summary() if proof_control else None,
+            'maximum_robot_fixture_contact_N':lambda:maximum_robot_fixture_contact,'unloaded_robot_path_preflight':lambda:args.robot_path_preflight,
+            'outbound':lambda:outbound_control.summary(),'supported_exports':lambda:outbound_observer.exported,'inspection_history':lambda:inspection_histories,
+            'inspection_records':lambda:{**{uid:v['summary'] for uid,v in inspection_histories.items()},**({proof_control.item:proof_control.summary()} if proof_control.item else {})},
+            'actual_supported_export_observed':lambda:bool(outbound_observer.exported),'whole_testbed_qualified':lambda:False,
+            'boundary_sink':lambda:boundary_sink,'boundary_removals':lambda:boundary_removals,'boundary_backpressure_hold_s':lambda:args.boundary_backpressure_hold_s,
+            'boundary_first_dock_full_tick':lambda:first_dock_full_tick,
+            'contents':lambda:contents.snapshot(),'fillers':lambda:{L:{'state':f.state,'completed':f.completed} for L,f in fillers.items()},
+            'maximum_balance_kg_kg_J':lambda:maximum_balance,'maximum_mass_mirror_pose_change_m':lambda:maximum_mirror_pose_change,'mass_updates':lambda:mass_update_count}
+        groups=(('surface_rest',lambda:rest_surfaces,{'surface_rest_off':lambda:True,'surface_rest_switches':lambda:rest_surfaces.switches}),
+            ('boundary_supply',lambda:supply,{'boundary_supply':lambda:True,'boundary_supply_entries':lambda:supply_entries,'boundary_supply_pending':lambda:sorted(supply_pending),
+                'boundary_supply_bodies':lambda:{L:s.summary() for L,s in supply_bodies.items()},'boundary_supply_lids':lambda:{L:s.summary() for L,s in supply_lids.items()},
+                'boundary_supply_lids_parked':lambda:{L:sorted(v) for L,v in lid_pooled.items()}}),
+            ('scrap_tray_exchange',lambda:scrap_exchange,{'scrap_tray_exchange':lambda:True,'scrap_tray_exchanges':lambda:scrap_exchanges}),
+            ('drop_recovery',lambda:drop_plan,{'drop_recovery':lambda:True,'forced_release_events':lambda:forced_events,'tray_descents':lambda:tray_descents,'dropped_orders':lambda:list(getattr(handling,'dropped',[])),
+                'maximum_tool_lid_contact_N':lambda:maximum_tool_lid_contact,'maximum_robot_tray_contact_N':lambda:maximum_robot_tray_contact,'lid_floor_contacts':lambda:lid_floor_contacts,
+                'drop_tray_custody':lambda:{uid:row['owner'] for uid,row in observer.items.items() if row['owner']==drop_plan['drop_tray']['zone']},
+                'drop_tray_paths':lambda:tray_paths}),
+            ('grip_load_instruments',lambda:load_instruments,{'grip_load_instruments':lambda:True,'maximum_tool_lid_contact_N':lambda:maximum_tool_lid_contact,'lid_floor_contacts':lambda:lid_floor_contacts}),
+            ('arm_velocity_feedforward',lambda:args.arm_velocity_feedforward,{'arm_velocity_feedforward':lambda:True}),
+            ('ros2_arm_velocity_feedforward',lambda:args.ros2_arm_velocity_feedforward,{'ros2_arm_velocity_feedforward':lambda:True}),
+            ('grip_hold_lock',lambda:hold_lock,{'grip_hold_lock':lambda:True,'grip_hold_lock_events':lambda:robot.tool.lock_events}))
+        for name,switch,group in groups:
+            try:on=switch()
+            except Exception as exc:
+                def unknown(exc=exc):raise exc
+                F['group:'+name]=unknown;continue
+            if on:F.update(group)
+        return F
+
+    def write_side_files():
+        # the side files the success path writes with the result fields (the same in-memory lists the run writes as it goes)
+        if scrap_exchange:write('scrap_tray_exchanges.json',scrap_exchanges)
+        if drop_plan:write('forced_release_events.json',forced_events)
+        # S0-1N v3: the removals file exists even when nothing was removed (v2's boundary reader found no file).
+        if boundary_sink:write('boundary_removals.json',boundary_removals)
+
+    def at_fault(read):
+        try:return read()
+        except Exception:return None
+
     try:
         NativeRobotLoading.prepare_runtime(app,ros2_control=ros2_control)
         stage=stage_utils.create_new_stage();stage_utils.set_stage_units(meters_per_unit=1)
@@ -1214,43 +1270,9 @@ def main():
             if full_since is not None and now-full_since>=plan['endpoint_stability_s']:
                 result['component_expectation_met']=True;break
             if now>=plan['maximum_simulation_s']:break
-        result.update(final_sim_s=now,samples=samples,first_cap_s=first_cap,body_count=len(item_ids),
-            factory_ingress_ids=sorted(entered),falls=falls,overlaps=overlaps,
-            actual_body_masses_kg=bodies.get_masses().numpy().astype(float).reshape(-1).tolist(),
-            component_endpoint=full,full_stability_s=now-full_since if full_since is not None else 0.,
-            first_pick_s=first_pick,capper_claims={L:c.claims for L,c in cap_controls.items()},capper_states={L:c.state for L,c in cap_controls.items()},
-            physical_retainers={L:cap.law.records for L,cap in cappers.items()},weigh_claims={L:w.claims for L,w in weighers.items()},pick_proofs=pick_proofs,
-            lid_ids={L:cap.lid_ids for L,cap in cappers.items()},actual_lid_masses_kg={L:cap.lids.get_masses().numpy().astype(float).reshape(-1).tolist() for L,cap in cappers.items()},
-            controller=controller.summary(),physical_items=observer.items,scope=plan['scope'],wet=wet_previous,
-            handling=handling.summary(),robot=robot.current,actual_robot_handling_observed=any(tx['receiver']=='ROBOT' and tx['received_tick'] is not None for tx in observer.transfers.values()),
-            original_assembly_seated_and_retained=assembly_valid,
-            actual_ROS2_control=ros2_control,actual_PLC_cell_control=cell_plc_mode or dry_mode,actual_PLC_dry_control=dry_mode,actual_PLC_wet_control=plant_mode,actual_PLC_dose_coupling=args.dose_coupling,Q502_inspection_performed=bool(proof_control and proof_control.proof_since is not None or any(v['summary']['verdict'] is not None for v in inspection_histories.values())),q502_proof=proof_control.summary() if proof_control else None,
-            maximum_robot_fixture_contact_N=maximum_robot_fixture_contact,unloaded_robot_path_preflight=args.robot_path_preflight,
-            outbound=outbound_control.summary(),supported_exports=outbound_observer.exported,inspection_history=inspection_histories,
-            inspection_records={**{uid:v['summary'] for uid,v in inspection_histories.items()},**({proof_control.item:proof_control.summary()} if proof_control.item else {})},
-            actual_supported_export_observed=bool(outbound_observer.exported),whole_testbed_qualified=False,
-            boundary_sink=boundary_sink,boundary_removals=boundary_removals,boundary_backpressure_hold_s=args.boundary_backpressure_hold_s,
-            boundary_first_dock_full_tick=first_dock_full_tick,
-            contents=contents.snapshot(),fillers={L:{'state':f.state,'completed':f.completed} for L,f in fillers.items()},
-            maximum_balance_kg_kg_J=maximum_balance,maximum_mass_mirror_pose_change_m=maximum_mirror_pose_change,mass_updates=mass_update_count)
-        if rest_surfaces:result.update(surface_rest_off=True,surface_rest_switches=rest_surfaces.switches)
-        if supply:
-            result.update(boundary_supply=True,boundary_supply_entries=supply_entries,boundary_supply_pending=sorted(supply_pending),
-                boundary_supply_bodies={L:s.summary() for L,s in supply_bodies.items()},boundary_supply_lids={L:s.summary() for L,s in supply_lids.items()},
-                boundary_supply_lids_parked={L:sorted(v) for L,v in lid_pooled.items()})
-        if scrap_exchange:result.update(scrap_tray_exchange=True,scrap_tray_exchanges=scrap_exchanges);write('scrap_tray_exchanges.json',scrap_exchanges)
-        if drop_plan:
-            write('forced_release_events.json',forced_events)
-            result.update(drop_recovery=True,forced_release_events=forced_events,tray_descents=tray_descents,dropped_orders=list(getattr(handling,'dropped',[])),
-                maximum_tool_lid_contact_N=maximum_tool_lid_contact,maximum_robot_tray_contact_N=maximum_robot_tray_contact,lid_floor_contacts=lid_floor_contacts,
-                drop_tray_custody={uid:row['owner'] for uid,row in observer.items.items() if row['owner']==drop_plan['drop_tray']['zone']},
-                drop_tray_paths=tray_paths)
-        if load_instruments:result.update(grip_load_instruments=True,maximum_tool_lid_contact_N=maximum_tool_lid_contact,lid_floor_contacts=lid_floor_contacts)
-        if args.arm_velocity_feedforward:result.update(arm_velocity_feedforward=True)
-        if args.ros2_arm_velocity_feedforward:result.update(ros2_arm_velocity_feedforward=True)
-        if hold_lock:result.update(grip_hold_lock=True,grip_hold_lock_events=robot.tool.lock_events)
-        # S0-1N v3: the removals file exists even when nothing was removed (v2's boundary reader found no file).
-        if boundary_sink:write('boundary_removals.json',boundary_removals)
+        # M1e-a process change B (docs/scenarios/S1_M1EA_PROCESS_20261207_EN.md): one field table for result.json and the
+        # fault path's result_partial.json; on this path every field is evaluated in order and an exception goes to the fault path
+        result.update(partial_result.evaluate_fields(result_fields(),strict=True)[0]);write_side_files()
         timeline.pause();stage.GetRootLayer().Export(str(args.output/'packaging.usda'))
         try:
             from isaacsim.core.rendering_manager import ViewportManager
@@ -1264,6 +1286,14 @@ def main():
     except Exception as exc:
         result['error']=repr(exc);write('failure.json',result)
         (args.output/'failure_traceback.txt').write_text(traceback.format_exc(),encoding='utf-8')
+        # M1e-a process change B: after failure.json, the partial result (never result.json); each field on its own
+        try:
+            values,unavailable=partial_result.evaluate_fields(result_fields(),strict=False)
+            try:write_side_files()
+            except Exception as side:unavailable['side_files']=repr(side)
+            partial_result.write_partial(args.output,partial_result.build_partial(result,values,unavailable,error=exc,
+                frame=at_fault(lambda:frames),tick=at_fault(lambda:tick),sim_s=at_fault(lambda:now)))
+        except Exception as part:(args.output/'partial_result_error.txt').write_text(repr(part)+chr(10)+traceback.format_exc(),encoding='utf-8')
     finally:
         if dry_loop:
             try:result['dry_plc']=dry_loop.close()
