@@ -2217,3 +2217,54 @@ change to what is written, for example writing the order history once per change
 changes the handling witness and trace schemas. No reader under `setup/` reads `order_history` from those streams
 (only this revision's verifier), but the change ends byte comparability with earlier runs, so it is a separate,
 declared output revision, not part of revision 17.
+
+## Tenth continuation (7 December, at 14d48be): the short check `short_v1` with build v4 and revision 17 (declared before the run)
+
+**Goal.** Process change A (`docs/scenarios/S1_M1EA_PROCESS_20261207_EN.md`, section 4): a 2-order closed-loop run that
+must pass through the last shipment, the 1 s endpoint hold, `result.json` and every reader before any further long
+run. It is also the first run of revision 17, so it measures that revision in the loop. Development run (Tier B),
+nothing admitted or qualified (`--development-unadmitted`).
+
+**Build declared: v4.** `setup/short_check_m1ea.ps1` defaults to `-Build v3`, which predates revision 16 (`TokLeft`).
+This check passes `-Build v4` explicitly in both steps; the probe and PLC build are `manifest_probe_v4_o2` and
+`plc_build_v4_o2`.
+
+**Commands** (in the main checkout, `D:\CPS`, at the commit of this declaration):
+
+```
+setup/short_check_m1ea.ps1 -Step prepare -Build v4
+setup/short_check_m1ea.ps1 -Step run -Series short_v1 -Build v4
+```
+
+**Arguments.** Exactly section 4 of the process note: complete_v1's (and complete_v2's) arguments with `--order-count 2`,
+`--cell-plc-build outputs/s1_m1ea_20261204/plc_build_v4_o2`, `--maximum-sim-s 900`, `--maximum-wall-s 14400`, and
+`--ros2-arm-velocity-feedforward` (the wrapper's default). No other change.
+
+**Source.** Revision 16 and revision 17 (this document's "Ninth continuation"). Against complete_v2's run manifest, the
+probe manifest is expected to differ in the driver, the new `json_splice.py`, and the order-count-dependent plant
+constants; any other difference is recorded before the run step.
+
+**Location.** This is the first M1e-a run in the moved checkout: outputs go to `D:\CPS\outputs\s1_m1ea_20261204\`.
+Earlier M1e-a outputs stay in their agent worktrees. The old C: checkout path is a junction to `D:\CPS`, so the WSL
+paths in the launcher and the pinned configs resolve.
+
+**Preconditions (checked before the declaration).** The runtime lock is free; no Isaac, robot-cycle or native-line
+process is running; ports 7472, 15205 and 15206 are free; D: has about 1.1 TB free. The run step takes the lock.
+
+**Pass criteria.** Section 4 of the process note, unchanged:
+1. `result.json` exists, `failure.json` does not, `component_expectation_met` and `component_endpoint` are true;
+2. every reader of the audit step passes with every check true and none refused, the only exception being the cycle
+   reader's `admitted_not_development_run`; `diag_filler_head` exits 0 and writes its output;
+3. `diag_d3_feedforward` writes its output.
+
+**Expected, not criteria.** No W4 identity fault after the second shipment (revision 16). Endpoint near 625.6 s
+simulated (about 75,070 frames); wall time about 7,600 to 8,100 s.
+
+**Reported, not judged.** The wall rate in 250 s windows (`setup/frame_wall_rate.py`) against complete_v2's first
+windows (90.35 ms in 0 to 250 s); revision 17's stdout counters (`history_splice_rows`, `history_splice_fallbacks`,
+expected 0 fallbacks). Revision 17's history is short here (at most 2 entries), so a saving is not expected to be
+visible; the in-loop saving needs a long run.
+
+**Failure.** As the process note: a fault writes `result_partial.json`, the check fails, every output is kept, and a
+reader-only fault gets a declared reader revision and a re-read, not a new run. No long run starts until a short check
+passes.
