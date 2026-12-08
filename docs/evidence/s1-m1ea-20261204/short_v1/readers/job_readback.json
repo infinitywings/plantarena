@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": {
+    "manifest_declares_job_bridge": true,
+    "every_plc_scan_forwarded_once": true,
+    "jobs_exactly_where_plc_words_call_for_them": true,
+    "jobs_recomputed_bitwise_from_logged_inputs": true,
+    "decided_at_plc_frame_started_after_lead": true,
+    "jtc_received_the_job_points": true,
+    "instrument_reports_job_token": true
+  },
+  "plc_scans": 12508,
+  "forwarded": 12508,
+  "jobs": 37,
+  "expected_jobs": 37,
+  "max_job_vs_jtc_reference_rad": 0.0,
+  "interpreter": "C:\\cps-envs\\robot-platform\\.pixi\\envs\\default\\python.exe",
+  "numpy": "2.3.1",
+  "auditor_sha256": "94001dd3cd1114d9bcd936c706bbef64a9c57ecffa2de967755a75f43d86062a"
+}

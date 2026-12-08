@@ -1,0 +1,24 @@
+stage done
+runtime lock acquired by m1ea after 0 min
+free on C: 1,012.3 GB
+run exit 0
+runtime lock released
+audit done
+restore exit 0
+PASS run              result.json: last shipment and endpoint hold met at 625.400 s
+PASS cycle            all checks true (declared development exception: admitted_not_development_run)
+PASS recording        all checks true
+PASS ros2             all checks true
+PASS dry_plc_13a      all checks true
+PASS job              all checks true
+PASS wet              all checks true
+PASS dose             all checks true
+PASS gate_c_evidence  evidence complete
+PASS gate_c_13b       all checks true
+PASS boundary         all checks true
+PASS filler_head      output written
+PASS filled_grip      all checks true
+PASS d3_feedforward   output written
+SHORT CHECK PASS
+short check exit 0 (0 = PASS)
+wrapper exit 0

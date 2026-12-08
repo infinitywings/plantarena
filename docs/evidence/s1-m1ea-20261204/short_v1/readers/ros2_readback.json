@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "checks": {
+    "startup_activated_and_log_closed": true,
+    "every_started_motion_sent_once": true,
+    "every_request_acknowledged_accepted": true,
+    "start_stamp_after_acknowledgement": true,
+    "every_due_request_answered": true,
+    "client_trace_matches": true,
+    "frame_targets_match_reference": true
+  },
+  "frames": 75048,
+  "end_frame": 75048,
+  "end_sim_s": 628.5833333333334,
+  "requests": 37,
+  "started_motions": 37,
+  "unsent_started_motions": [],
+  "due_requests": 37,
+  "results": 37,
+  "result_status_counts": {
+    "4": 37
+  },
+  "max_abs_target_minus_reference_rad": 1.192001262140252e-07,
+  "worst_frame": {
+    "frame": 43140,
+    "sim_s": 362.68333333333334,
+    "token": "Q_SAFE:B000"
+  },
+  "ack_wall_ms": {
+    "median": 228.08580001583323,
+    "max": 286.5790000068955
+  },
+  "frame_dt_s": 0.008333333333333304,
+  "target_tolerance_rad": 1e-06,
+  "result_margin_s": 1.0,
+  "auditor_sha256": "e568e0f3a80872ece1ee79bd444b558d5f0bc09672ebd8f21c6ada991b893915"
+}

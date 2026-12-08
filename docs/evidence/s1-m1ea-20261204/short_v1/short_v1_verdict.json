@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "lines": [
+    {
+      "name": "run",
+      "passed": true,
+      "detail": "result.json: last shipment and endpoint hold met at 625.400 s"
+    },
+    {
+      "name": "cycle",
+      "passed": true,
+      "detail": "all checks true (declared development exception: admitted_not_development_run)"
+    },
+    {
+      "name": "recording",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "ros2",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "dry_plc_13a",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "job",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "wet",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "dose",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "gate_c_evidence",
+      "passed": true,
+      "detail": "evidence complete"
+    },
+    {
+      "name": "gate_c_13b",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "boundary",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "filler_head",
+      "passed": true,
+      "detail": "output written"
+    },
+    {
+      "name": "filled_grip",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "d3_feedforward",
+      "passed": true,
+      "detail": "output written"
+    }
+  ],
+  "attempt": "outputs\\s1_m1ea_20261204\\short_v1\\attempt_1",
+  "readers": "outputs\\s1_m1ea_20261204\\short_v1_readers",
+  "whole_testbed_qualified": false
+}

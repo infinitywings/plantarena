@@ -1,0 +1,37 @@
+[
+ {
+  "series": "short_v1",
+  "events": 25017,
+  "first_frame": 6,
+  "last_frame": 75048,
+  "ms_per_frame": 91.38559195816204,
+  "windows": [
+   {
+    "sim_s": [
+     0.0,
+     85.0
+    ],
+    "frames": 10194,
+    "ms_per_frame": 86.63251216630971
+   },
+   {
+    "sim_s": [
+     85.0,
+     150.0
+    ],
+    "frames": 7800,
+    "ms_per_frame": 88.35038799505968
+   },
+   {
+    "sim_s": [
+     150.0,
+     625.4
+    ],
+    "frames": 57048,
+    "ms_per_frame": 92.64992175605751
+   }
+  ],
+  "attempt_wall_s": 7342.039063,
+  "startup_and_shutdown_wall_s": 484.2814712756044
+ }
+]

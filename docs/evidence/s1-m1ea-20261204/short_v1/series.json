@@ -1,0 +1,62 @@
+{
+  "policy": "docs/PLAN_NEXT_STEPS_20261109_EN.md: Retry and censoring policy",
+  "cycle_args": [
+    "--case",
+    "nominal",
+    "--plan",
+    "configs/design/robot_packaging_native_line_hfix_s1_dev1.json",
+    "--inspection-profile",
+    "configs/design/q502_retention_v9.json",
+    "--unload-profile",
+    "configs/design/robot_unloading_v3.json",
+    "--native-line-gate",
+    "outputs/rq_hfix_20261130/dc1_audit_v1/readback.json",
+    "--order-count",
+    "2",
+    "--cell-control",
+    "plc_plant",
+    "--dose-coupling",
+    "--robot-jobs",
+    "plc_bridge",
+    "--boundary-supply",
+    "configs/design/boundary_supply_s1_v1.json",
+    "--grip-hold-lock",
+    "configs/design/grip_hold_lock_v2.json",
+    "--surface-rest-off",
+    "--scrap-tray-exchange",
+    "--grip-load-instruments",
+    "configs/design/grip_load_instruments_v1.json",
+    "--development-unadmitted",
+    "--maximum-sim-s",
+    "900",
+    "--maximum-wall-s",
+    "14400",
+    "--record-period-s",
+    "2.0",
+    "--cell-plc-build",
+    "outputs/s1_m1ea_20261204/plc_build_v4_o2",
+    "--ros2-arm-velocity-feedforward"
+  ],
+  "ros2_stack": "isaac",
+  "max_attempts": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "output": "outputs\\s1_m1ea_20261204\\short_v1\\attempt_1",
+      "started_utc": "2026-12-08T00:44:17.738047+00:00",
+      "finished_utc": "2026-12-08T02:46:39.777110+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "outputs_written": [
+        "result.json"
+      ],
+      "last_startup_stage": "closed",
+      "activated": true,
+      "startup_exception": false,
+      "c3_declared_crash": false,
+      "classification": "final"
+    }
+  ],
+  "final_attempt": 1,
+  "blocked_by_platform": false
+}

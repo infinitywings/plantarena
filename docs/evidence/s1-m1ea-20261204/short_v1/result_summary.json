@@ -1,0 +1,1386 @@
+{
+ "component_expectation_met": true,
+ "case": "nominal",
+ "whole_testbed_qualified": false,
+ "development_unadmitted": true,
+ "final_sim_s": 625.4000000000001,
+ "samples": 6254,
+ "first_cap_s": {
+  "A": 85.11666666666666,
+  "B": 85.81666666666666
+ },
+ "body_count": 60,
+ "factory_ingress_ids": [
+  "A000",
+  "A001",
+  "A002",
+  "A003",
+  "A004",
+  "A005",
+  "A006",
+  "A007",
+  "B000",
+  "B001",
+  "B002",
+  "B003",
+  "B004",
+  "B005",
+  "B006",
+  "B007"
+ ],
+ "falls": [],
+ "overlaps": [],
+ "actual_body_masses_kg": [
+  1.1185832023620605,
+  1.1165603399276733,
+  1.1171711683273315,
+  1.1174170970916748,
+  1.1172946691513062,
+  1.1167997121810913,
+  1.115928292274475,
+  0.1120608001947403,
+  0.1120608001947403,
+  1.117740511894226,
+  1.1151189804077148,
+  1.117809534072876,
+  1.117319107055664,
+  1.1164524555206299,
+  1.1152052879333496,
+  1.1161915063858032,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403,
+  0.1120608001947403
+ ],
+ "component_endpoint": true,
+ "full_stability_s": 1.0,
+ "first_pick_s": {
+  "A": 150.08333333333334,
+  "B": 150.85
+ },
+ "capper_claims": {
+  "A": {
+   "A000": {
+    "lid_id": "LA000",
+    "tick": 67620,
+    "kind": "reported_closed_not_physical_proof"
+   },
+   "A001": {
+    "lid_id": "LA001",
+    "tick": 109560,
+    "kind": "reported_closed_not_physical_proof"
+   },
+   "A002": {
+    "lid_id": "LA002",
+    "tick": 151710,
+    "kind": "reported_closed_not_physical_proof"
+   },
+   "A003": {
+    "lid_id": "LA003",
+    "tick": 194190,
+    "kind": "reported_closed_not_physical_proof"
+   },
+   "A004": {
+    "lid_id": "LA004",
+    "tick": 236790,
+    "kind": "reported_closed_not_physical_proof"
+   },
+   "A005": {
+    "lid_id": "LA006",
+    "tick": 279780,
+    "kind": "reported_closed_not_physical_proof"
+   }
+  },
+  "B": {
+   "B000": {
+    "lid_id": "LB000",
+    "tick": 68040,
+    "kind": "reported_closed_not_physical_proof"
+   },
+   "B001": {
+    "lid_id": "LB001",
+    "tick": 110370,
+    "kind": "reported_closed_not_physical_proof"
+   },
+   "B002": {
+    "lid_id": "LB002",
+    "tick": 153030,
+    "kind": "reported_closed_not_physical_proof"
+   },
+   "B003": {
+    "lid_id": "LB003",
+    "tick": 195990,
+    "kind": "reported_closed_not_physical_proof"
+   },
+   "B004": {
+    "lid_id": "LB004",
+    "tick": 239070,
+    "kind": "reported_closed_not_physical_proof"
+   },
+   "B005": {
+    "lid_id": "LB006",
+    "tick": 282510,
+    "kind": "reported_closed_not_physical_proof"
+   }
+  }
+ },
+ "capper_states": {
+  "A": "DONE",
+  "B": "DONE"
+ },
+ "physical_retainers": {
+  "A": {
+   "LA000": {
+    "body_id": "A000",
+    "joint_path": "/World/Capper_A/Fasteners/A000__LA000",
+    "formed_frame": 13078,
+    "broken": false
+   },
+   "LA001": {
+    "body_id": "A001",
+    "joint_path": "/World/Capper_A/Fasteners/A001__LA001",
+    "formed_frame": 21465,
+    "broken": false
+   },
+   "LA002": {
+    "body_id": "A002",
+    "joint_path": "/World/Capper_A/Fasteners/A002__LA002",
+    "formed_frame": 29895,
+    "broken": false
+   },
+   "LA003": {
+    "body_id": "A003",
+    "joint_path": "/World/Capper_A/Fasteners/A003__LA003",
+    "formed_frame": 38391,
+    "broken": false
+   },
+   "LA004": {
+    "body_id": "A004",
+    "joint_path": "/World/Capper_A/Fasteners/A004__LA004",
+    "formed_frame": 46912,
+    "broken": false
+   },
+   "LA006": {
+    "body_id": "A005",
+    "joint_path": "/World/Capper_A/Fasteners/A005__LA006",
+    "formed_frame": 55510,
+    "broken": false
+   }
+  },
+  "B": {
+   "LB000": {
+    "body_id": "B000",
+    "joint_path": "/World/Capper_B/Fasteners/B000__LB000",
+    "formed_frame": 13162,
+    "broken": false
+   },
+   "LB001": {
+    "body_id": "B001",
+    "joint_path": "/World/Capper_B/Fasteners/B001__LB001",
+    "formed_frame": 21628,
+    "broken": false
+   },
+   "LB002": {
+    "body_id": "B002",
+    "joint_path": "/World/Capper_B/Fasteners/B002__LB002",
+    "formed_frame": 30159,
+    "broken": false
+   },
+   "LB003": {
+    "body_id": "B003",
+    "joint_path": "/World/Capper_B/Fasteners/B003__LB003",
+    "formed_frame": 38751,
+    "broken": false
+   },
+   "LB004": {
+    "body_id": "B004",
+    "joint_path": "/World/Capper_B/Fasteners/B004__LB004",
+    "formed_frame": 47368,
+    "broken": false
+   },
+   "LB006": {
+    "body_id": "B005",
+    "joint_path": "/World/Capper_B/Fasteners/B005__LB006",
+    "formed_frame": 56056,
+    "broken": false
+   }
+  }
+ },
+ "weigh_claims": {
+  "A": {
+   "A000": {
+    "tick": 74820,
+    "reported_gross_kg": 1.1325329856081225,
+    "reported_lid_present": true,
+    "precheck_ok": true
+   },
+   "A001": {
+    "tick": 116820,
+    "reported_gross_kg": 1.13045377792893,
+    "reported_lid_present": true,
+    "precheck_ok": true
+   },
+   "A002": {
+    "tick": 158940,
+    "reported_gross_kg": 1.131043464927643,
+    "reported_lid_present": true,
+    "precheck_ok": true
+   },
+   "A003": {
+    "tick": 201420,
+    "reported_gross_kg": 1.1314095099525427,
+    "reported_lid_present": true,
+    "precheck_ok": true
+   },
+   "A004": {
+    "tick": 244020,
+    "reported_gross_kg": 1.1312581307620349,
+    "reported_lid_present": true,
+    "precheck_ok": true
+   }
+  },
+  "B": {
+   "B000": {
+    "tick": 75300,
+    "reported_gross_kg": 1.1317033083958752,
+    "reported_lid_present": true,
+    "precheck_ok": true
+   },
+   "B001": {
+    "tick": 117600,
+    "reported_gross_kg": 1.1292267364180286,
+    "reported_lid_present": true,
+    "precheck_ok": true
+   },
+   "B002": {
+    "tick": 160260,
+    "reported_gross_kg": 1.131780529119472,
+    "reported_lid_present": true,
+    "precheck_ok": true
+   },
+   "B003": {
+    "tick": 203280,
+    "reported_gross_kg": 1.1312748840621982,
+    "reported_lid_present": true,
+    "precheck_ok": true
+   },
+   "B004": {
+    "tick": 246360,
+    "reported_gross_kg": 1.1304186834915224,
+    "reported_lid_present": true,
+    "precheck_ok": true
+   }
+  }
+ },
+ "pick_proofs": {},
+ "lid_ids": {
+  "A": [
+   "LA000",
+   "LA001",
+   "LA002",
+   "LA003",
+   "LA004",
+   "LA005",
+   "LA006",
+   "LA007",
+   "LA008",
+   "LA009",
+   "LA010",
+   "LA011",
+   "LA012",
+   "LA013",
+   "LA014",
+   "LA015",
+   "LA016",
+   "LA017",
+   "LA018",
+   "LA019",
+   "LA020",
+   "LA021",
+   "LA022",
+   "LA023",
+   "LA024",
+   "LA025",
+   "LA026",
+   "LA027",
+   "LA028",
+   "LA029"
+  ],
+  "B": [
+   "LB000",
+   "LB001",
+   "LB002",
+   "LB003",
+   "LB004",
+   "LB005",
+   "LB006",
+   "LB007",
+   "LB008",
+   "LB009",
+   "LB010",
+   "LB011",
+   "LB012",
+   "LB013",
+   "LB014",
+   "LB015",
+   "LB016",
+   "LB017",
+   "LB018",
+   "LB019",
+   "LB020",
+   "LB021",
+   "LB022",
+   "LB023",
+   "LB024",
+   "LB025",
+   "LB026",
+   "LB027",
+   "LB028",
+   "LB029"
+  ]
+ },
+ "actual_lid_masses_kg": {
+  "A": [
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526
+  ],
+  "B": [
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526,
+   0.013958459720015526
+  ]
+ },
+ "scope": "Fresh original empty-body -> conservative fill/finite closure/checkweigh -> actual UR10/Q502 proof -> actual same-body re-pick/yaw90/supported receiving/conveyor/export; finite commissioning orders only; fullwet/CIP/actualPLC/ROS2/recovery/capacity NOTqualified.",
+ "wet": {
+  "time": 625.4,
+  "native_time_s": 3557.2,
+  "dt": 0.1,
+  "solver_events": 0,
+  "root_counts": [],
+  "A": {
+   "bufferMass": 12.742022391959003,
+   "hoseMass": 0.03499441403767029,
+   "cupMass": 0.0,
+   "storedMass": 248.05718489863426,
+   "storedTracer": 0.00018904672177402765,
+   "storedEnergy": 43477368.31264275,
+   "valvePosition": 0.0,
+   "nozzleFlow": 1.0231815394945443e-19,
+   "nozzleFraction": 5.883807790981743e-07,
+   "nozzleEnthalpy": 0.0,
+   "nozzleDensity": 994.5613666926286,
+   "outletMass": 7.035328763300557,
+   "outletTracer": 4.118810701437309e-06,
+   "outletEnergy": 1022120.1424585909,
+   "inletMass": 0.0,
+   "inletTracer": 0.0,
+   "inletEnergy": 0.0,
+   "mechanicalExchange": -299.37681238236837
+  },
+  "B": {
+   "bufferMass": 10.774414778368508,
+   "hoseMass": 0.03499664578684457,
+   "cupMass": 0.0,
+   "storedMass": 0.0,
+   "storedTracer": 0.0,
+   "storedEnergy": 0.0,
+   "valvePosition": 3.155377287034057e-23,
+   "nozzleFlow": 0.0,
+   "nozzleFraction": 1.1786071785201153e-06,
+   "nozzleEnthalpy": 0.0,
+   "nozzleDensity": 994.6247953450422,
+   "outletMass": 7.031411852876417,
+   "outletTracer": 8.245924701870012e-06,
+   "outletEnergy": 1014311.6878962116,
+   "inletMass": 0.0,
+   "inletTracer": 0.0,
+   "inletEnergy": 0.0,
+   "mechanicalExchange": 0.0
+  }
+ },
+ "actual_robot_handling_observed": true,
+ "original_assembly_seated_and_retained": true,
+ "actual_ROS2_control": true,
+ "actual_PLC_cell_control": true,
+ "actual_PLC_dry_control": true,
+ "actual_PLC_wet_control": true,
+ "actual_PLC_dose_coupling": true,
+ "Q502_inspection_performed": true,
+ "q502_proof": {
+  "state": "READY_UNLOAD",
+  "item_id": "B000",
+  "lid_id": "LB000",
+  "verdict": "PASS",
+  "reason": "measured_contact_proof",
+  "hold_samples": 21,
+  "qualified_since_tick": 228480,
+  "measured_force_range_N": [
+   1.8554637432098389,
+   2.007831037044525
+  ],
+  "maximum_relative_displacement_m": 4.14248770539416e-05,
+  "scrap_reserved": false,
+  "recovery_qualified": false,
+  "reject_recovery_declared": true,
+  "scrap_count_before": null
+ },
+ "maximum_robot_fixture_contact_N": 0.0,
+ "unloaded_robot_path_preflight": false,
+ "supported_exports": {
+  "A000": {
+   "event": "supported_external_body_export",
+   "tick": 209560,
+   "item_id": "A000",
+   "body_path": "/World/Bodies/A000",
+   "receiver": "GOOD_03",
+   "route": "GOOD",
+   "body_trailing_edge_y_m": 2.55056355584217,
+   "export_plane_y_m": 2.55,
+   "receiving_support_N": 11.108866691589355,
+   "actor_retired": false
+  },
+  "B000": {
+   "event": "supported_external_body_export",
+   "tick": 298905,
+   "item_id": "B000",
+   "body_path": "/World/Bodies/B000",
+   "receiver": "GOOD_03",
+   "route": "GOOD",
+   "body_trailing_edge_y_m": 2.550571900099307,
+   "export_plane_y_m": 2.55,
+   "receiving_support_N": 11.100807189941406,
+   "actor_retired": false
+  }
+ },
+ "inspection_history": {
+  "A000": {
+   "summary": {
+    "state": "READY_UNLOAD",
+    "item_id": "A000",
+    "lid_id": "LA000",
+    "verdict": "PASS",
+    "reason": "measured_contact_proof",
+    "hold_samples": 21,
+    "qualified_since_tick": 139230,
+    "measured_force_range_N": [
+     1.8538344502449036,
+     2.0016785264015198
+    ],
+    "maximum_relative_displacement_m": 4.124662427784642e-05,
+    "scrap_reserved": false,
+    "recovery_qualified": false,
+    "reject_recovery_declared": true,
+    "scrap_count_before": null
+   },
+   "events": [
+    {
+     "tick": 128070,
+     "from": "IDLE",
+     "to": "CLAMP",
+     "item_id": "A000"
+    },
+    {
+     "tick": 129030,
+     "from": "CLAMP",
+     "to": "DOCK",
+     "item_id": "A000"
+    },
+    {
+     "tick": 131130,
+     "from": "DOCK",
+     "to": "LOWER",
+     "item_id": "A000"
+    },
+    {
+     "tick": 135780,
+     "from": "LOWER",
+     "to": "HOOK",
+     "item_id": "A000"
+    },
+    {
+     "tick": 136200,
+     "from": "HOOK",
+     "to": "SEEK",
+     "item_id": "A000"
+    },
+    {
+     "tick": 138090,
+     "from": "SEEK",
+     "to": "PROOF",
+     "item_id": "A000"
+    },
+    {
+     "tick": 139830,
+     "event": "proof_verdict",
+     "verdict": "PASS",
+     "reason": "measured_contact_proof",
+     "item_id": "A000",
+     "lid_id": "LA000"
+    },
+    {
+     "tick": 139830,
+     "from": "PROOF",
+     "to": "FINE_HOME",
+     "item_id": "A000"
+    },
+    {
+     "tick": 141000,
+     "from": "FINE_HOME",
+     "to": "UNHOOK",
+     "item_id": "A000"
+    },
+    {
+     "tick": 141420,
+     "from": "UNHOOK",
+     "to": "RAISE",
+     "item_id": "A000"
+    },
+    {
+     "tick": 146100,
+     "from": "RAISE",
+     "to": "PARK",
+     "item_id": "A000"
+    },
+    {
+     "tick": 148200,
+     "from": "PARK",
+     "to": "UNCLAMP",
+     "item_id": "A000"
+    },
+    {
+     "tick": 149070,
+     "from": "UNCLAMP",
+     "to": "READY_UNLOAD",
+     "item_id": "A000"
+    }
+   ],
+   "reset_tick": 187170
+  }
+ },
+ "inspection_records": {
+  "A000": {
+   "state": "READY_UNLOAD",
+   "item_id": "A000",
+   "lid_id": "LA000",
+   "verdict": "PASS",
+   "reason": "measured_contact_proof",
+   "hold_samples": 21,
+   "qualified_since_tick": 139230,
+   "measured_force_range_N": [
+    1.8538344502449036,
+    2.0016785264015198
+   ],
+   "maximum_relative_displacement_m": 4.124662427784642e-05,
+   "scrap_reserved": false,
+   "recovery_qualified": false,
+   "reject_recovery_declared": true,
+   "scrap_count_before": null
+  },
+  "B000": {
+   "state": "READY_UNLOAD",
+   "item_id": "B000",
+   "lid_id": "LB000",
+   "verdict": "PASS",
+   "reason": "measured_contact_proof",
+   "hold_samples": 21,
+   "qualified_since_tick": 228480,
+   "measured_force_range_N": [
+    1.8554637432098389,
+    2.007831037044525
+   ],
+   "maximum_relative_displacement_m": 4.14248770539416e-05,
+   "scrap_reserved": false,
+   "recovery_qualified": false,
+   "reject_recovery_declared": true,
+   "scrap_count_before": null
+  }
+ },
+ "actual_supported_export_observed": true,
+ "boundary_sink": true,
+ "boundary_removals": {
+  "A000": {
+   "tick": 285300,
+   "item_id": "A000",
+   "route": "GOOD",
+   "zone": "GOOD_07",
+   "request": {
+    "item_id": "A000",
+    "route": "GOOD",
+    "zone": "GOOD_07",
+    "rest_start_tick": 249300,
+    "requested_tick": 285300
+   },
+   "custody_owner_before": "GOOD_07",
+   "fully_inside": true,
+   "receiving_support_N": 11.10887336730957,
+   "actual_body_weight_N": 10.973301215171814,
+   "position_before_m": [
+    -0.45185908675193787,
+    5.246819496154785,
+    0.8400000333786011
+   ],
+   "position_after_m": [
+    -0.45185908675193787,
+    6.549999999999999,
+    0.8400000333786011
+   ],
+   "dock_end_y_m": 5.549999999999999,
+   "lid": {
+    "lid_id": "LA000",
+    "position_before_m": [
+     -0.4529198110103607,
+     5.246774673461914,
+     0.87909996509552
+    ],
+    "position_after_m": [
+     -0.4529198110103607,
+     6.549955177307128,
+     0.87909996509552
+    ]
+   },
+   "simulation_disabled": true
+  },
+  "B000": {
+   "tick": 374610,
+   "item_id": "B000",
+   "route": "GOOD",
+   "zone": "GOOD_07",
+   "request": {
+    "item_id": "B000",
+    "route": "GOOD",
+    "zone": "GOOD_07",
+    "rest_start_tick": 338610,
+    "requested_tick": 374610
+   },
+   "custody_owner_before": "GOOD_07",
+   "fully_inside": true,
+   "receiving_support_N": 11.103034973144531,
+   "actual_body_weight_N": 10.965034421682358,
+   "position_before_m": [
+    -0.4514960050582886,
+    5.247328281402588,
+    0.8399999737739563
+   ],
+   "position_after_m": [
+    -0.4514960050582886,
+    7.549999999999999,
+    0.8399999737739563
+   ],
+   "dock_end_y_m": 5.549999999999999,
+   "lid": {
+    "lid_id": "LB000",
+    "position_before_m": [
+     -0.45037391781806946,
+     5.247345924377441,
+     0.87909996509552
+    ],
+    "position_after_m": [
+     -0.45037391781806946,
+     7.5500176429748524,
+     0.87909996509552
+    ]
+   },
+   "simulation_disabled": true
+  }
+ },
+ "boundary_backpressure_hold_s": null,
+ "boundary_first_dock_full_tick": null,
+ "contents": {
+  "items": {
+   "A000": [
+    1.0065223812910662,
+    5.715769055362388e-07,
+    145012.2384853439
+   ],
+   "A001": [
+    1.0044995495246596,
+    5.910282275016191e-07,
+    146140.81600303887
+   ],
+   "A002": [
+    1.0051103210566832,
+    5.913875937393627e-07,
+    146229.66297527996
+   ],
+   "A003": [
+    1.0053562640762799,
+    5.915323018933885e-07,
+    146265.431917861
+   ],
+   "A004": [
+    1.0052338383623258,
+    5.914602689655346e-07,
+    146247.60773250984
+   ],
+   "A005": [
+    1.004738968297108,
+    5.911690969410198e-07,
+    146175.5974146939
+   ],
+   "A006": [
+    1.0038674406924777,
+    5.906563068599898e-07,
+    146048.78792985738
+   ],
+   "A007": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A008": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B000": [
+    1.005679717755298,
+    1.1439535520385754e-06,
+    143885.43783652433
+   ],
+   "B001": [
+    1.0030581948388468,
+    1.1822115887768118e-06,
+    144893.32946573637
+   ],
+   "B002": [
+    1.005748692610291,
+    1.1853826287845975e-06,
+    145281.96318176074
+   ],
+   "B003": [
+    1.005258355200962,
+    1.1848047136134506e-06,
+    145211.11961875617
+   ],
+   "B004": [
+    1.0043916622880644,
+    1.1837832231461786e-06,
+    145085.91021396883
+   ],
+   "B005": [
+    1.0031444796228142,
+    1.1823132847341904e-06,
+    144905.73767800804
+   ],
+   "B006": [
+    1.0041307505591845,
+    1.1834757107663454e-06,
+    145048.18990102294
+   ],
+   "B007": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B008": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A009": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A010": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A011": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A012": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A013": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A014": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A015": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A016": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A017": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A018": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A019": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A020": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A021": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A022": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A023": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A024": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A025": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A026": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A027": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A028": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "A029": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B009": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B010": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B011": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B012": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B013": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B014": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B015": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B016": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B017": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B018": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B019": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B020": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B021": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B022": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B023": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B024": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B025": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B026": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B027": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B028": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "B029": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "tray": [
+   9.203748874142548e-13,
+   6.603998252386559e-18,
+   3.1178933568298817e-07
+  ],
+  "floor": [
+   0.0,
+   3.419683766302424e-18,
+   1.259904820472002e-07
+  ],
+  "numerical_roundoff": [
+   -7.993605777301127e-15,
+   -6.03510974918689e-21,
+   2.473825588822365e-09
+  ]
+ },
+ "fillers": {
+  "A": {
+   "state": "DONE",
+   "completed": {
+    "A000": {
+     "tick": 45300,
+     "reported_load_kg": 1.0065260274412033
+    },
+    "A001": {
+     "tick": 87240,
+     "reported_load_kg": 1.0045017252959847
+    },
+    "A002": {
+     "tick": 129420,
+     "reported_load_kg": 1.0051070642109643
+    },
+    "A003": {
+     "tick": 171900,
+     "reported_load_kg": 1.0053770638808353
+    },
+    "A004": {
+     "tick": 214560,
+     "reported_load_kg": 1.0052081517840006
+    },
+    "A005": {
+     "tick": 257460,
+     "reported_load_kg": 1.0047049633823866
+    },
+    "A006": {
+     "tick": 300600,
+     "reported_load_kg": 1.003865967334278
+    }
+   }
+  },
+  "B": {
+   "state": "DONE",
+   "completed": {
+    "B000": {
+     "tick": 45720,
+     "reported_load_kg": 1.0056723315083285
+    },
+    "B001": {
+     "tick": 88080,
+     "reported_load_kg": 1.0030679303995755
+    },
+    "B002": {
+     "tick": 130740,
+     "reported_load_kg": 1.0057099875125493
+    },
+    "B003": {
+     "tick": 173700,
+     "reported_load_kg": 1.005295520461329
+    },
+    "B004": {
+     "tick": 216840,
+     "reported_load_kg": 1.0043455070133227
+    },
+    "B005": {
+     "tick": 260220,
+     "reported_load_kg": 1.0031838692790234
+    },
+    "B006": {
+     "tick": 303960,
+     "reported_load_kg": 1.0041149902967543
+    }
+   }
+  }
+ },
+ "maximum_balance_kg_kg_J": [
+  1.3496759265763103e-11,
+  5.107134333492969e-16,
+  8.122855797410011e-05
+ ],
+ "maximum_mass_mirror_pose_change_m": 5.960464477539063e-08,
+ "mass_updates": 5577,
+ "surface_rest_off": true,
+ "surface_rest_switches": 744,
+ "boundary_supply": true,
+ "boundary_supply_pending": [],
+ "boundary_supply_bodies": {
+  "A": {
+   "lane": "A",
+   "zone": "STAGE08_A",
+   "stock_declared": 21,
+   "stock_remaining": 13,
+   "supplied": [
+    "A009",
+    "A010",
+    "A011",
+    "A012",
+    "A013",
+    "A014",
+    "A015",
+    "A016"
+   ],
+   "minimum_interval_ticks": 18000,
+   "last_tick": 312180
+  },
+  "B": {
+   "lane": "B",
+   "zone": "STAGE08_B",
+   "stock_declared": 21,
+   "stock_remaining": 13,
+   "supplied": [
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016"
+   ],
+   "minimum_interval_ticks": 18000,
+   "last_tick": 315000
+  }
+ },
+ "boundary_supply_lids": {
+  "A": {
+   "lane": "A",
+   "pool_declared": 24,
+   "pool_remaining": 19,
+   "supplied": [
+    "LA006",
+    "LA007",
+    "LA008",
+    "LA009",
+    "LA010"
+   ],
+   "capacity": 6,
+   "low_count": 1,
+   "minimum_interval_ticks": 36000,
+   "last_tick": 232680
+  },
+  "B": {
+   "lane": "B",
+   "pool_declared": 24,
+   "pool_remaining": 19,
+   "supplied": [
+    "LB006",
+    "LB007",
+    "LB008",
+    "LB009",
+    "LB010"
+   ],
+   "capacity": 6,
+   "low_count": 1,
+   "minimum_interval_ticks": 36000,
+   "last_tick": 234960
+  }
+ },
+ "boundary_supply_lids_parked": {
+  "A": [
+   "LA011",
+   "LA012",
+   "LA013",
+   "LA014",
+   "LA015",
+   "LA016",
+   "LA017",
+   "LA018",
+   "LA019",
+   "LA020",
+   "LA021",
+   "LA022",
+   "LA023",
+   "LA024",
+   "LA025",
+   "LA026",
+   "LA027",
+   "LA028",
+   "LA029"
+  ],
+  "B": [
+   "LB011",
+   "LB012",
+   "LB013",
+   "LB014",
+   "LB015",
+   "LB016",
+   "LB017",
+   "LB018",
+   "LB019",
+   "LB020",
+   "LB021",
+   "LB022",
+   "LB023",
+   "LB024",
+   "LB025",
+   "LB026",
+   "LB027",
+   "LB028",
+   "LB029"
+  ]
+ },
+ "scrap_tray_exchange": true,
+ "scrap_tray_exchanges": [],
+ "grip_load_instruments": true,
+ "maximum_tool_lid_contact_N": 0.0,
+ "lid_floor_contacts": [],
+ "ros2_arm_velocity_feedforward": true,
+ "grip_hold_lock": true,
+ "grip_hold_lock_events": [
+  {
+   "event": "lock",
+   "jaw_positions_m": [
+    0.026579495629447822,
+    -0.025328006769053835
+   ],
+   "jaw_targets_m": [
+    0.02667949562944782,
+    -0.025428006769053834
+   ]
+  },
+  {
+   "event": "unlock",
+   "jaw_targets_m": [
+    0.02667949562944782,
+    -0.025428006769053834
+   ]
+  },
+  {
+   "event": "lock",
+   "jaw_positions_m": [
+    0.026584055420125596,
+    -0.025328423980807938
+   ],
+   "jaw_targets_m": [
+    0.026684055420125596,
+    -0.025428423980807937
+   ]
+  },
+  {
+   "event": "unlock",
+   "jaw_targets_m": [
+    0.026684055420125596,
+    -0.025428423980807937
+   ]
+  },
+  {
+   "event": "lock",
+   "jaw_positions_m": [
+    0.026054408554168226,
+    -0.025945451252525828
+   ],
+   "jaw_targets_m": [
+    0.026154408554168226,
+    -0.026045451252525827
+   ]
+  },
+  {
+   "event": "unlock",
+   "jaw_targets_m": [
+    0.026154408554168226,
+    -0.026045451252525827
+   ]
+  },
+  {
+   "event": "lock",
+   "jaw_positions_m": [
+    0.026055541030690202,
+    -0.025944318776738876
+   ],
+   "jaw_targets_m": [
+    0.0261555410306902,
+    -0.026044318776738875
+   ]
+  },
+  {
+   "event": "unlock",
+   "jaw_targets_m": [
+    0.0261555410306902,
+    -0.026044318776738875
+   ]
+  }
+ ],
+ "_dropped_keys_over_4kB": [
+  "controller",
+  "physical_items",
+  "handling",
+  "robot",
+  "outbound",
+  "boundary_supply_entries"
+ ]
+}

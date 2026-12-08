@@ -156,6 +156,22 @@ launcher `setup/launch_f1rh_20261204.ps1` (runtime lock held) is ready and has n
 - **Shared resources.** `setup/runtime_lock.ps1` is one machine-wide exclusive lock for
   the OpenPLC runtime, the wet endpoint and Isaac; every launcher holds it for its run.
 
+**M1e-a short check short_v1 passed: 2 orders through the endpoint and every reader, build v4 with revision 17 (8 December).**
+- **Declared** before the run, with build `v4` passed explicitly (the wrapper defaults to `v3`). First M1e-a run in the
+  moved checkout.
+- **Pre-run finding.** Three PLC sources in the main checkout had CRLF working copies over LF blobs (Git resolves
+  `core.autocrlf` to true there; 366 tracked files are affected). They were restored to the committed bytes, as in
+  complete_v2, and the probe repeated; the manifest then differed from complete_v2's in exactly the declared five
+  leaves. The first probe and build are kept as `*_crlf`.
+- **Run.** 7,342 s wall, endpoint at 625.4 s simulated, exit 0, `result.json`, no fall, overlap or lid floor contact.
+- **Verdict.** SHORT CHECK PASS: all 14 lines, the cycle reader with only its declared development exception.
+- **Reported.** Revision 17: 81,302 spliced rows, 0 fallbacks. Wall rate 91.39 ms per frame against complete_v2's 93.56
+  over the same frames; the gap is present before any order closes, so it is host-side, not revision 17.
+- **Next.** Re-establish the remaining M1 items (capper fast path or successor pin, plant PLC for the S1 plan, stop
+  schedule wiring, `dock_full` variant), then M2.
+- Details: [S1_M1EA_SMOKE](scenarios/S1_M1EA_SMOKE_20261204_EN.md) "Tenth continuation"; evidence:
+  `docs/evidence/s1-m1ea-20261204/short_v1/`.
+
 **M1e-a revision 17 accepted: the cached order-history splice, byte-identical, a smaller saving than predicted (7 December).**
 - **Housekeeping.** The old checkout path on C: is now a directory junction to `D:\CPS`, verified from Windows and from
   the OpenModelica WSL distribution (the pinned FMU path resolves). The handover's open-item list was stale: W3b merged

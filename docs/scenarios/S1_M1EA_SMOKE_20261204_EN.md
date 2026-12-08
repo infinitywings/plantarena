@@ -2285,3 +2285,41 @@ passes.
 - **2-order program.** Against `plc_build_v4`, the generated plant program differs in one line, the order-count literal
   of the completion test (`IF 2 > 0 AND NCompleted >= 2`); the process note's "the program text is the same" holds
   except for that literal. Its constants differ in the order count (twice), the two program hashes and the probe path.
+
+### short_v1 results (8 December): pass
+
+**Run.** One attempt as declared (`--max-attempts 1`, classification `final`, exit 0, `outputs_written`
+`result.json`), started 00:44:17 UTC and finished 02:46:40 UTC on 8 December: 7,342.0 s of wall time, of which 484.3 s
+startup and shutdown, under the expected 7,600 to 8,100 s. It ended at the component endpoint at 625.4 s simulated (the
+second shipment plus the 1 s hold), well inside the 900 s and 14,400 s limits. `falls`, `overlaps` and
+`lid_floor_contacts` are empty. No W4 identity fault after the second shipment (revision 16).
+
+**Verdict** (`setup/short_check_verdict.py`, `short_v1_verdict.json`): **SHORT CHECK PASS.**
+
+| Line | Result |
+|---|---|
+| run | pass: `result.json`, last shipment and endpoint hold met at 625.4 s |
+| cycle | pass: all checks true except the declared `admitted_not_development_run` |
+| recording, ros2, dry_plc_13a, job, wet, dose, gate_c_13b, boundary, filled_grip | pass: all checks true |
+| gate_c_evidence | pass: evidence complete |
+| filler_head, d3_feedforward | output written |
+
+All three pass criteria of section 4 hold. Under process change A, a long run may now be declared.
+
+**Reported, not judged.**
+- **Revision 17 counters** (stdout): `history_splice_rows` 81,302, `history_splice_fallbacks` 0.
+- **Wall rate** (`setup/frame_wall_rate.py`, frames 6 to 75,048): 91.39 ms per frame. complete_v2 over the same frames:
+  93.56. By window, short_v1 against complete_v2: 0 to 85 s 86.63 against 88.22; 85 to 150 s 88.35 against 90.20; 150 to
+  625.4 s 92.65 against 94.97. The difference (1.6 to 2.3 ms) is already present before the first order closes, while
+  the history is empty and revision 17 has nothing to save, so it is host-side (for example the outputs now on D:), not
+  revision 17. As declared, revision 17's in-loop saving is not visible at 2 orders.
+
+**Evidence.** `docs/evidence/s1-m1ea-20261204/short_v1/`: the verdict, wrapper log, series file, wall-rate files
+(short_v1 and complete_v2 over the same frames), the probe manifest, `result_summary.json` (keys under 4 kB of
+`result.json`, dropped key names listed) and every reader's JSON and log except the gate-C evidence intermediates; local
+paths are replaced by `<checkout>`. Raw outputs: `outputs/s1_m1ea_20261204/short_v1/` (3.7 GB) and `short_v1_readers/`.
+
+**Next.** The handover's next items: re-establish the remaining M1 items (the capper fast path or its successor pin,
+the plant PLC regenerated for the S1 plan, the stop schedule in the native and robot-cycle drivers, a declared
+`dock_full` variant), then M2. A further long M1e-a run needs its own declaration and, if the drift matters, a declared
+output revision for the history (see revision 17's results).
