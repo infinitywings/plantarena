@@ -97,3 +97,17 @@ them.
 If all pass, the junction may be removed by the PI's decision (removing it with `rmdir` without `/s` deletes only the
 link). Stored outputs of older runs that record absolute old paths are not rewritten; a reader that opens one uses
 `relocate`, which this change adds where such reads exist today.
+
+## 6. Amendment before any code change (8 December 2026)
+
+Reading the files to change showed two further pins, so the declared change is narrowed and its consequence widened:
+
+* `setup/run_q1_faults.py` and `setup/run_q2_comparison.py` refuse to resume a frozen design when their own bytes differ
+  from the design's `suite_sha256`. They are **not changed** (item 3 now covers `plant_native.py` and
+  `probe_wsl_stdio_relay.py` only); like the dated launchers they are records of the completed Q1/Q2 studies, and a
+  future run of either suite is a new suite version.
+* `sim/runner/engine.source_manifest()` hashes every `.py` under `sim/runner/` and `sim/processnet/`, and runner-based
+  study designs pin it. Changing `plant_native.py` and `sim/processnet/worker.py` therefore also changes the runner source
+  manifest: a frozen runner design (the completed Q1/Q2 and factory studies) would refuse to resume under the new
+  sources, and a new study pins the new manifest. `sim/repo_paths.py` sits outside the hashed folders. No runner study
+  is open.
