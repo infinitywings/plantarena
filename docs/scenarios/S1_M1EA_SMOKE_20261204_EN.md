@@ -2111,3 +2111,62 @@ Raw outputs stay in `outputs/s1_m1ea_20261204/complete_v2/` (about 22 GB).
 - W3b, as planned.
 - In parallel, declare the identity-safe drift revision (a), the cached JSON splice, with its byte-identity test
   against complete_v1's stored rows, before any further long run.
+
+## Ninth continuation (7 December, at 5195784): revision 17, the cached order-history splice (declared before any change)
+
+**Goal.** Remove the largest identity-safe part of the wall-rate drift (hypothesis 1 of the drift investigation above):
+the full order history is re-serialised into every frame's handling witness row and into every trace row. This is
+proposal (a), restricted to the order history. No run is part of this declaration.
+
+**Scope.**
+- In: `CellControl.summary()['order_history']` as written by `sim/materialflow/native_robot_cycle.py` in two places:
+  the handling witness row (`control.order_history`) and the trace row (`handling.order_history`). It reaches 201 KB
+  per row late in complete_v1.
+- Out: `control.transport` and `physical_items` in the outbound witness (mutable dicts with no append-only
+  invariant), and the capper `pairs` and `retainers` (they come from `native_capping.py`, which the capper reference
+  gate pins; that is proposal (b)). `native_robot_packaging.py` and `native_packaging.py` are not M1e-a drivers and
+  are not changed.
+
+**Why it is identity-safe.**
+- `CellControl.history` is append-only. Its only writers are the two `append` calls in `cell_control.py`, and every
+  entry is a `copy.deepcopy` made at the moment the order closes. Nothing writes into an entry afterwards.
+- With the driver's settings (`allow_nan=False`, default separators, `ensure_ascii`, no indent, no key sorting),
+  `json.dumps` of a list is `'['` + `', '.join(json.dumps(item))` + `']'`. So a list fragment assembled from cached
+  per-entry fragments equals the full serialisation of the list.
+- The row is serialised with the list replaced by a sentinel string, and the sentinel's JSON form is then replaced by
+  the fragment. The replacement happens only if the sentinel's JSON form occurs exactly once in the row string;
+  otherwise the row is serialised in full, as now.
+- The cache is invalidated (rebuilt from the list) if the list object changes (the driver reassigns `handling` when
+  the PLC twin takes over), if the list gets shorter, or if any cached entry is no longer the same object at its index.
+
+**Code (revision 17).**
+- New module `sim/materialflow/json_splice.py`: `CachedListJSON` (per-entry fragment cache with the invalidation
+  rules above) and `dumps_with_list(row, path, cache)` (sentinel serialisation and splice, full fallback).
+- `native_robot_cycle.py`: the two writes use one shared cache for `handling.history`. No other output changes.
+- A counter of spliced and fallback rows is added to the stdout summary only, not to any output file.
+
+**Acceptance (all must hold before any run uses revision 17).**
+1. Unit tests (`tests/test_json_splice.py`, synthetic): equality with `json.dumps` for empty, one-entry and growing
+   lists, non-ASCII strings, nested floats; fallback on a sentinel collision; rebuild on list replacement, on shrink
+   and on an entry replaced by another object; `allow_nan=False` still raises on NaN.
+2. Byte identity against complete_v1's stored rows (`outputs/s1_m1ea_20261204/complete_v1/attempt_1`, read-only), by
+   a new script `setup/verify_history_splice.py`:
+   - streams: `handling_physics_witnesses.jsonl.gz` and `trace.jsonl.gz`;
+   - rows: every 500th handling row and every 25th trace row, plus the first row after every change of the history
+     length, in both streams;
+   - the history is fed into one persistent list in stream order (appending only the new entries, after checking that
+     the stored prefix is unchanged), so the incremental path of the cache is exercised as in the driver;
+   - per checked row: `json.dumps(row)` equals the stored line, and the spliced string equals the stored line;
+   - coverage: every history length from 0 to 20 occurs among the checked rows of each stream; zero fallbacks.
+3. The existing test suite passes (`uv run --offline --with pytest python -m pytest tests`).
+
+**Reported, not judged.** Offline time per row of full versus spliced serialisation (with level-1 gzip) for the
+checked rows of complete_v1's last 250 s window. The drift investigation predicts most of about 2.2 ms per frame offline
+for the handling witness and about 0.4 ms per trace row, roughly 4 to 6 ms per frame in the loop.
+
+**What this does not establish.** The in-loop saving. It is measured at the next run that uses revision 17 (the
+2-order short check required by process change A), from its wall rate against complete_v2's first windows; a full
+drift answer needs a long run.
+
+**Failure.** Any differing byte or any fallback in acceptance 2 rejects revision 17 as declared; the driver stays at
+revision 16 and the failure is recorded here.
