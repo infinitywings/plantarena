@@ -1,7 +1,8 @@
 Take over this existing CPS research project in:
-C:/Users/missi/OneDrive/Desktop/workspace/CPS
+D:/CPS
 
-First read CLAUDE.md and docs/CLAUDE_CODE_HANDOVER_20261101_EN.md in full.
+First read CLAUDE.md, docs/CLAUDE_CODE_HANDOVER_20261207_EN.md and
+docs/CLAUDE_CODE_HANDOVER_20261101_EN.md in full.
 Use the handover's MCP/tool section to discover your actual capabilities;
 do not assume Codex-only tools are available. The RKA MCP example is in
 docs/claude-code.mcp.example.json. Preserve the existing Blender entry when

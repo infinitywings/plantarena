@@ -24,6 +24,8 @@ import subprocess
 
 import numpy as np
 
+from sim.repo_paths import wsl_path  # checkout relocation 2026-12-08
+
 from ..action_space import BoundedActionSpace
 from ..config import fields, integer
 from ..contracts import ActionPlan, TraceBatch, digest
@@ -145,8 +147,9 @@ class PlantNativeAdapter:
         planfile = folder.parent / (key[:24] + '.plan.json')
         planfile.write_text(json.dumps(plan.to_dict()))
         rel = lambda p: Path(p).resolve().relative_to(ROOT).as_posix()
-        cmd = ['wsl.exe', '-d', 'CPS-OpenModelica-1.27.1', '--cd', '/mnt/c/Users/missi/OneDrive/Desktop/workspace/CPS', '--',
-               'env', 'PYTHONPATH=/mnt/c/Users/missi/OneDrive/Desktop/workspace/CPS', '/opt/cps-modelica/opcua-client-2.1.0/bin/python',
+        repo = wsl_path(ROOT)
+        cmd = ['wsl.exe', '-d', 'CPS-OpenModelica-1.27.1', '--cd', repo, '--',
+               'env', 'PYTHONPATH=' + repo, '/opt/cps-modelica/opcua-client-2.1.0/bin/python',
                self.script, '--output', rel(folder), '--seed', str(int(seed)), '--plan', rel(planfile),
                '--horizon', str(self.spec['episode_seconds'])]
         with (folder.parent / (key[:24] + '.log')).open('w') as log:

@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import traceback
 from .factory import save_factory
+from sim.repo_paths import relocate  # checkout relocation 2026-12-08
 from .factory_run import create,freeze,actions_at
 
 
@@ -17,7 +18,7 @@ def snapshot(plant):
 
 def prepare(config,output):
     process=config.get('process',{}).copy();process['seed']=config['plant_seed']
-    fmu=Path(config['fmu_linux'])
+    fmu=Path(relocate(config['fmu_linux']))
     freeze(output,config,fmu)
     plant=create(process,fmu)
     try:

@@ -35,6 +35,7 @@ from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from sim.materialflow.line_channels import thermal_line_spec  # noqa: E402
 from sim.materialflow import recipe_plc as plc  # noqa: E402
+from sim.repo_paths import relocate  # noqa: E402  checkout relocation 2026-12-08
 
 A3=(420,297);INK='#1a1a1a';PROC='#1f4e9a';HOT='#c0392b';COLD='#2471a3';SIG='#555555'
 STATUS={'passed':('#d5f0d5','#2e7d32','Native model, preregistered gate passed'),
@@ -557,7 +558,7 @@ def revmark(ax,x,y,rev):
 def load_sources_b(g):
     """Model build identity, init-XML parameters and asserted source snippets for rev B."""
     import xml.etree.ElementTree as ET
-    build=Path(g['source_build']);xml=build/'runtime'/g['source_xml']
+    build=Path(relocate(g['source_build']));xml=build/'runtime'/g['source_xml']
     if sha(xml)!=g['source_xml_sha256']:raise ValueError('init XML differs from the one the geometry was extracted from')
     man=json.loads((build/'manifest.json').read_text())
     if man['model']!=MODEL_B or not man.get('passed'):raise ValueError(f"build model {man['model']} is not {MODEL_B}")

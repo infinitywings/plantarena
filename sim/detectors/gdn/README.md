@@ -43,7 +43,7 @@ Importing torch_geometric 2.8.1 prints a harmless `FutureWarning: torch.jit.scri
 
 ```powershell
 $py = 'C:\cps-envs\gdn\Scripts\python.exe'
-$gdn = 'C:\Users\missi\OneDrive\Desktop\workspace\CPS\sim\detectors\gdn'
+$gdn = 'D:\CPS\sim\detectors\gdn'   # <checkout>\sim\detectors\gdn
 & $py $gdn\run.py 0   msl --data-dir C:\cps-envs\src\GDN\data\msl      # GPU 0 (sets CUDA_VISIBLE_DEVICES)
 & $py $gdn\run.py cpu msl --data-dir C:\cps-envs\src\GDN\data\msl      # CPU
 & $py $gdn\run.py 0   msl --data-dir C:\cps-envs\src\GDN\data\msl -deterministic   # bitwise-repeatable

@@ -18,12 +18,12 @@ Isaac Lab's venv (`C:\isaac\IsaacLab\.venv`), started from `C:\isaac\IsaacLab` s
 ```powershell
 cd C:\isaac\IsaacLab
 $env:PYTHONDONTWRITEBYTECODE = '1'
-$run = 'C:\Users\missi\OneDrive\Desktop\workspace\CPS\sim\isaac\conveyor_demo\run.py'
+$run = 'D:\CPS\sim\isaac\conveyor_demo\run.py'   # <checkout>\sim\isaac\conveyor_demo\run.py
 .\.venv\Scripts\python.exe $run sanity --num_envs 4             # 40 s nominal run vs the PLC-Lab numbers
 .\.venv\Scripts\python.exe $run scenarios --num_envs 8          # scripted attacks -> damage channels
 .\.venv\Scripts\python.exe $run bench --num_envs 4096           # env-steps/s, episodes/min, VRAM
 .\.venv\Scripts\python.exe $run determinism --num_envs 64 --det run_to_run --cone elliptic --njmax 96 --nconmax 48
-powershell -ExecutionPolicy Bypass -File C:\Users\missi\OneDrive\Desktop\workspace\CPS\sim\isaac\conveyor_demo\sweep.ps1
+powershell -ExecutionPolicy Bypass -File D:\CPS\sim\isaac\conveyor_demo\sweep.ps1
 ```
 
 The first run of a new solver configuration compiles Warp kernels (minutes; `run_to_run` about 10 min).

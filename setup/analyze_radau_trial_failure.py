@@ -5,14 +5,24 @@ import hashlib
 import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
+import sys
 import zipfile
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from sim.repo_paths import relocate  # noqa: E402  checkout relocation 2026-12-08
+
+
+def fmu_path(stored):
+    """A stored FMU path on this host: relocated from the old checkout root, else the earlier /mnt/c -> C: mapping."""
+    moved=relocate(stored,form='windows')
+    return moved if moved!=stored else stored.replace('/mnt/c/','C:/')
 
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('case',type=Path);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     raw=(a.case/'radau_trial_diagnostic.json').read_bytes();data=json.loads(raw)
     plan=json.loads((a.case/'plan.json').read_text());path=Path(plan['fmu'])
-    if not path.is_file():path=Path(plan['fmu'].replace('/mnt/c/','C:/'))
+    if not path.is_file():path=Path(fmu_path(plan['fmu']))
     if hashlib.sha256(path.read_bytes()).hexdigest()!=plan['fmu_sha256']:raise ValueError('Frozen FMU differs')
     failed=data['failed_trial'];same=[r for r in data['recent_rhs_trials'] if r['time_s']==failed['time_s'] and r['status']=='ok']
     if len(same)<72:raise ValueError('Insufficient same-point Jacobian probes for the componentwise mode')

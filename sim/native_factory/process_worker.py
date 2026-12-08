@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import traceback
 from sim.processnet.factory import FactoryPlant, save_factory
+from sim.repo_paths import relocate  # checkout relocation 2026-12-08
 from sim.processnet.factory_run import actions_at, freeze, validate
 
 def item_view(plant, identity):
@@ -40,7 +41,7 @@ def snapshot(plant):
                        'fill_permit': plant.native_permits[line.name]} for line in plant.lines]}
 
 def prepare(config, output):
-    fmu = Path(config['fmu_linux'])
+    fmu = Path(relocate(config['fmu_linux']))
     if hashlib.sha256(fmu.read_bytes()).hexdigest() != config['fmu_sha256']:
         raise ValueError('Native process FMU pin mismatch')
     process = config['process']; validate(process)

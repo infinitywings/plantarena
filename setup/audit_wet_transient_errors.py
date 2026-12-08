@@ -9,6 +9,8 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
+import sys;sys.path.insert(0,str(ROOT))
+from sim.repo_paths import relocate  # noqa: E402  checkout relocation 2026-12-08
 
 
 def sha(path):
@@ -17,7 +19,9 @@ def sha(path):
 
 def fmu_path(path):
     original=Path(path)
-    return original if original.is_file() else Path(path.replace('/mnt/c/','C:/'))
+    if original.is_file():return original
+    moved=relocate(path,form='windows')  # checkout relocation 2026-12-08
+    return Path(moved if moved!=path else path.replace('/mnt/c/','C:/'))
 
 
 def main():

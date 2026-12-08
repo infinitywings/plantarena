@@ -19,8 +19,9 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from sim.materialflow.wsl_stdio_relay import DEFAULT_DISTRO, WSL_PYTHON, WslRelaySocket  # noqa: E402
+from sim.repo_paths import wsl_path  # noqa: E402  checkout relocation 2026-12-08
 
-REPO_WSL = '/mnt/c/Users/missi/OneDrive/Desktop/workspace/CPS'
+REPO_WSL = wsl_path(ROOT)
 ECHO = r'''
 import socket,sys
 s=socket.socket();s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);s.bind(("127.0.0.1",int(sys.argv[1])));s.listen(1)
