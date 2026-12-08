@@ -2170,3 +2170,50 @@ drift answer needs a long run.
 
 **Failure.** Any differing byte or any fallback in acceptance 2 rejects revision 17 as declared; the driver stays at
 revision 16 and the failure is recorded here.
+
+### Revision 17 results (7 December): byte identity holds; the offline saving is smaller than predicted
+
+**Amendment 1 (made during implementation, before acceptance 2 ran).** `sim/materialflow/json_splice.py` is added
+to the driver's snapshotted source list (`sources`), as revision 15 did for `frame_fastpath.py`. A run manifest of
+revision 17 therefore differs from complete_v2's in the driver and this one new source.
+
+**Acceptance 1 (unit tests): pass.** `tests/test_json_splice.py`, 8 tests.
+
+**Acceptance 2 (byte identity on complete_v1's stored rows): pass.** `setup/verify_history_splice.py` on
+`complete_v1/attempt_1`, read-only (`docs/evidence/s1-m1ea-20261204/rev17/identity_complete_v1.json`):
+
+| Stream | Rows | Checked | `json.dumps` = stored | Splice = stored | Fallbacks | Cache rebuilds | History lengths |
+|---|---|---|---|---|---|---|---|
+| handling witness | 396,305 | 813 | 813 | 813 | 0 | 1 (the first list) | 0 to 20, none missing |
+| trace | 33,025 | 1,341 | 1,341 | 1,341 | 0 | 1 | 0 to 20, none missing |
+
+The stored prefix of the history never changed between checked rows, so the cache was fed by appends only, as in the
+driver.
+
+**Acceptance 3 (existing suite): no new failure, but the suite is not green at the base.** At 5195784, without
+revision 17, four tests fail (`test_factory_domain_v5_admission::test_failed_full_regression_blocks_study_creation`,
+`test_native_input_receipts::test_cleanup_never_requests_another_step_after_an_uncertain_step`,
+`test_s01n_v3::test_cycle_wires_the_flag_opt_in`, `test_s01n_v4::test_readers_gate_on_the_manifest_flag`) and
+`test_native_attack_path_media` cannot be collected (`imageio_ffmpeg` is not in `.venv`). With revision 17: 754
+passed, 15 skipped, the same three of those failures and the same collection error; the domain-v5 test passed on that
+run. Revision 17 adds no failure. The criterion as written ("passes") is not met by the repository itself; this is
+recorded, not waived silently.
+
+**Reported, not judged: offline saving.** Last 250 s window of complete_v1, serialisation plus level-1 zlib of the
+row string:
+- handling witness (every frame): 2.48 to 1.50 ms per row, 0.97 ms saved;
+- trace (one row per 12 frames): 11.70 to 10.69 ms per row, 1.01 ms saved, 0.08 ms per frame.
+
+About 1.05 ms per frame offline, about 1.8 ms per frame in the loop with the investigation's ratio of 1.7. The
+declaration expected roughly 4 to 6 ms. The difference: only the JSON encoding of the history is removed; the
+compression of its bytes, which are still written every frame, remains, and the drift investigation's per-stream
+figures included that compression. So revision 17 removes about 10 % of the 18 ms drift, not most of hypothesis 1.
+
+**Verdict.** Revision 17 is accepted as declared (identity-safe, acceptances 1 and 2 pass, acceptance 3 recorded as
+above). It is used by the next run, the 2-order short check, whose wall rate is reported against complete_v2's.
+
+**Consequence for the drift.** The remaining identity-safe margin in hypothesis 1 is small. A larger saving needs a
+change to what is written, for example writing the order history once per change instead of in every row. That
+changes the handling witness and trace schemas. No reader under `setup/` reads `order_history` from those streams
+(only this revision's verifier), but the change ends byte comparability with earlier runs, so it is a separate,
+declared output revision, not part of revision 17.

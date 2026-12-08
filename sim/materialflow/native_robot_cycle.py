@@ -41,6 +41,7 @@ from sim.materialflow.receiving import OutboundControl
 from sim.materialflow.receiving_observer import ReceivingObserver
 from sim.materialflow import frame_fastpath as fp  # M1e-a revision 15a
 from sim.materialflow import section_profile  # M1e-a revision 15d
+from sim.materialflow import json_splice  # M1e-a revision 17
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--output',type=Path,required=True)
@@ -238,6 +239,7 @@ if proof_plan:sources += [proof_plan_path,ROOT/'sim/materialflow/q502.py',ROOT/'
 sources += [unload_path,outbound_path,ROOT/'sim/materialflow/unloading.py',ROOT/'sim/materialflow/path_planning.py',ROOT/'sim/materialflow/native_cycle_robot.py',ROOT/'sim/materialflow/native_cycle_scene.py',ROOT/'sim/materialflow/native_receiving.py',ROOT/'sim/materialflow/receiving.py',ROOT/'sim/materialflow/receiving_observer.py',ROOT/'sim/materialflow/cell_control.py',ROOT/'sim/materialflow/native_recording.py',ROOT/'sim/materialflow/joint_encoder.py']
 sources.append(ROOT/'sim/materialflow/zone_visibility.py')  # M1e-a revisions 6 and 12: snapshotted with the driver
 sources += [ROOT/'sim/materialflow/frame_fastpath.py',ROOT/'sim/materialflow/section_profile.py']  # M1e-a revision 15: snapshotted with the driver
+sources.append(ROOT/'sim/materialflow/json_splice.py')  # M1e-a revision 17: snapshotted with the driver
 sources += [ROOT/'sim/materialflow/inspect_handling.py',ROOT/'sim/materialflow/cell_plc.py',ROOT/'sim/materialflow/cell_plc_loop.py',
     ROOT/'sim/materialflow/wsl_stdio_relay.py',ROOT/'setup/own_cell_plc.py',ROOT/'plc/robot_cell/RobotCellControl.st',
     ROOT/'plc/robot_cell/modbus_io.c',ROOT/'plc/robot_cell/plan_constants.json',
@@ -377,6 +379,7 @@ def main():
     outbound_images={};entry_images={};outbound_commands={};receiver_replies=[];inspection_histories={};outbound_messages=[]
     cell_loop=None;inbound_replies=[];dry_trace=None;dry_loop=None
     boundary_removals={};first_dock_full_tick=None;rest_surfaces=None
+    splice_stats=None  # M1e-a revision 17 (stdout only)
     scrap_exchange=args.scrap_tray_exchange;scrap_exchanges=[];scrap_parking_m=(5.,-5.,1.)  # S0-1N v4: beyond the cell, clear of every zone
     scrap_rest_history=collections.deque(maxlen=round(1./transfer_plan['control_period_s'])+1)  # last 1 s of tray-lid positions, one per scan
     profile=None;snapshot_rows=[]  # M1e-a revision 15d: defined before the try, read in the finally
@@ -698,6 +701,9 @@ def main():
         handling_stream=gzip.open(args.output/'handling_physics_witnesses.jsonl.gz','wt',encoding='utf-8',compresslevel=1);handling_scan_frames=round(transfer_plan['control_period_s']/dt)
         if proof_scene:proof_stream=gzip.open(args.output/'q502_physics_witnesses.jsonl.gz','wt',encoding='utf-8',compresslevel=1)
         outbound_stream=gzip.open(args.output/'outbound_physics_witnesses.jsonl.gz','wt',encoding='utf-8',compresslevel=1)
+        # M1e-a revision 17: the append-only order history is serialised once per entry and spliced into the handling
+        # witness and trace rows; the bytes written equal json.dumps(row, allow_nan=False).
+        history_json=json_splice.CachedListJSON();splice_stats=json_splice.SpliceStats()
         out_zones=outbound_observer.zones;terminal_zones={path[-1] for path in outbound_control.paths.values()}
         def boundary_step(tick,items):
             """S0-1N: pause/resume schedule, then remove each collected body (and a GOOD body's seated lid) from the model.
@@ -1071,13 +1077,13 @@ def main():
                 'physical_items':observer.items,'supported_exports':outbound_observer.exported},allow_nan=False)+'\n')
             lap('outbound_witness')
             tracked={uid:row for uid,row in items.items() if uid==handling.item or observer.items[uid]['owner']=='ROBOT' or observer.items[uid]['in_transit'] and observer.items[uid]['in_transit'].startswith('physical_robot_')}
-            handling_stream.write(json.dumps({'frame':frames,'sim_s':now,'body_ids':item_ids,'robot':robot_raw,'control':handling.summary(),
+            handling_stream.write(json_splice.dumps_with_list({'frame':frames,'sim_s':now,'body_ids':item_ids,'robot':robot_raw,'control':handling.summary(),
                 'instrument_image':handling_images,'command':handling_command,'bodies':tracked,'body_masses_kg':dict(zip(item_ids,actual_masses)),
                 'physical_owners':{uid:observer.items[uid] for uid in tracked},**drop_row,
                 **({'drop_item':{'item_id':drop_plan['forced_release']['item_id'],'body':items[drop_plan['forced_release']['item_id']],
                     'owner':observer.items[drop_plan['forced_release']['item_id']],'lid_id':forced_release.get('lid_id'),
                     'lid':next((raw['lids'][forced_release['lid_id']] for raw in cap_raw.values() if forced_release.get('lid_id') in raw['lids']),None)}}
-                   if drop_plan and forced_release['state']!='armed' else {})},allow_nan=False)+'\n')
+                   if drop_plan and forced_release['state']!='armed' else {})},('control','order_history'),history_json,splice_stats)+'\n')
             lap('handling_witness')
             for item,row in items.items():
                 if row['aabb_max_cell_m'][0]<4.4 and item not in entered:
@@ -1213,7 +1219,7 @@ def main():
             complete=full
             full_since=(now if full_since is None else full_since) if complete else None
             lap('endpoint_checks')
-            stream.write(json.dumps({'tick':tick,'sim_s':now,'items':items,'instrument_image':{n:asdict(v) for n,v in image.items()},
+            stream.write(json_splice.dumps_with_list({'tick':tick,'sim_s':now,'items':items,'instrument_image':{n:asdict(v) for n,v in image.items()},
                 'commands_m_s':targets,'drive_speed_m_s':{n:v.speed for n,v in drives.items()},
                 'controller_locations':controller.locations,'active_transfers':controller.active,
                 'reservation_states':{tid:controller.book.records[tid].state for tid in controller.active},
@@ -1229,7 +1235,7 @@ def main():
                 'pick_proofs':pick_proofs,'actual_lid_masses_kg':{L:cap.lids.get_masses().numpy().astype(float).reshape(-1).tolist() for L,cap in cappers.items()},
                 'robot':robot_raw,'handling':handling.summary(),'handling_image':handling_images,'handling_command':handling_command,
                 'q502_proof':proof_control.summary() if proof_control else None,'outbound':outbound_control.summary(),'supported_exports':outbound_observer.exported,'inspection_history':inspection_histories,
-                'global_control_locations':{**controller.locations,**handling.reported_owner,**outbound_control.transport.locations}},allow_nan=False)+'\n')
+                'global_control_locations':{**controller.locations,**handling.reported_owner,**outbound_control.transport.locations}},('handling','order_history'),history_json,splice_stats)+'\n')
             samples+=1;lap('trace_write')
             if recorder:recorder.capture(now,tick,{'cell_state':handling.state,'item_id':handling.item,'proof_state':proof_control.state,'supported_exports':list(outbound_observer.exported)})
             lap('recorder')
@@ -1350,6 +1356,7 @@ def main():
             profile.extra['gc_after_freeze']={'threshold':list(gc.get_threshold()),'frozen_objects':gc.get_freeze_count()}
             profile.extra['snapshot_rows']={'aabb_reused':snapshot_rows[0].reused,'aabb_computed':snapshot_rows[0].computed} if snapshot_rows else None
             profile.close()
+        if splice_stats:print(json.dumps(splice_stats.summary()),flush=True)  # M1e-a revision 17: stdout only, no output file
         if ros2_control:
             # R1a: Ros2ControlManager.teardown and the app shutdown corrupted the heap; every output is written and closed.
             print(json.dumps({k:v for k,v in result.items() if k not in ('controller','physical_items')},allow_nan=False),flush=True)

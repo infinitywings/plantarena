@@ -156,6 +156,28 @@ launcher `setup/launch_f1rh_20261204.ps1` (runtime lock held) is ready and has n
 - **Shared resources.** `setup/runtime_lock.ps1` is one machine-wide exclusive lock for
   the OpenPLC runtime, the wet endpoint and Isaac; every launcher holds it for its run.
 
+**M1e-a revision 17 accepted: the cached order-history splice, byte-identical, a smaller saving than predicted (7 December).**
+- **Housekeeping.** The old checkout path on C: is now a directory junction to `D:\CPS`, verified from Windows and from
+  the OpenModelica WSL distribution (the pinned FMU path resolves). The handover's open-item list was stale: W3b merged
+  on 4 December and F1-RH v2 passed on 5 December, so neither is open.
+- **Declared before any change** (`b11259c`): drift proposal (a), restricted to the append-only order history that the
+  driver re-serialised into every handling witness row and every trace row. Outbound `transport` and the capper
+  (pinned) are out of scope.
+- **Code.** `sim/materialflow/json_splice.py` serialises each history entry once and splices the list into the row;
+  the bytes equal `json.dumps(row, allow_nan=False)`, with a full fallback on any surprise. The driver uses it in the
+  two writes and snapshots the module with its sources (amendment 1).
+- **Acceptance.** Unit tests pass (8). Byte identity on complete_v1's stored rows passes: 813 handling and 1,341 trace
+  rows, every one equal both as `json.dumps` and as splice, all history lengths 0 to 20, no fallback. The existing suite
+  has no new failure, but it is not green at the base either (3 to 4 failing tests and one missing `imageio_ffmpeg`).
+- **Saving (offline, reported).** About 1.05 ms per frame, about 1.8 ms in the loop: roughly 10 % of the 18 ms drift,
+  not the 4 to 6 ms predicted. Only the JSON encoding is removed; the compression of the history bytes, still written
+  every frame, remains.
+- **Next.** The 2-order short check (process change A) with build `v4` declared explicitly, which also measures
+  revision 17 in the loop. A larger drift saving needs a declared output revision (the history written once per
+  change), not an identity-safe one.
+- Details: [S1_M1EA_SMOKE](scenarios/S1_M1EA_SMOKE_20261204_EN.md) "Ninth continuation"; evidence:
+  `docs/evidence/s1-m1ea-20261204/rev17/`.
+
 **M1e-a process changes A and B: a short check before long runs and a partial result on a fault (7 December).**
 - **Adopted by the PI on 6 December.** (A) Before every long Isaac run, a short closed-loop check with 2 orders must pass
   through the last shipment, the 1 s endpoint hold, `result.json` and every reader. (B) On a fault the driver writes
