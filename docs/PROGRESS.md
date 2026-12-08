@@ -1,6 +1,6 @@
 # Progress log
 
-Last updated 2026-12-07. Current branch: `codex/native-factory-loop` (also `main`); public
+Last updated 2026-12-08. Current branch: `codex/native-factory-loop` (also `main`); public
 GitHub remote: `infinitywings/plantarena` (renamed from `cps-testbed` on 30 November). The whole-factory goal remains active and
 incomplete. **The current status, the testbed boundary and the G0–G7 table of PlantArena (the project's name since 30 November) are in the
 [README](../README.md#project-status); the step-by-step plan is
@@ -155,6 +155,22 @@ launcher `setup/launch_f1rh_20261204.ps1` (runtime lock held) is ready and has n
   smoke_v4 is next, with a budget of two series.
 - **Shared resources.** `setup/runtime_lock.ps1` is one machine-wide exclusive lock for
   the OpenPLC runtime, the wet endpoint and Isaac; every launcher holds it for its run.
+
+**Checkout relocation: nothing live needs the old C: checkout path any more (8 December).**
+- **Declared** before any code change ([CHECKOUT_RELOCATION_20261208](scenarios/CHECKOUT_RELOCATION_20261208_EN.md)),
+  with an amendment (the self-hashed Q1/Q2 suites stay unchanged; the plant adapter's backend id and the runner source
+  manifest change, no runner study is open).
+- **Change.** `sim/repo_paths.py` (`relocate`, `wsl_path`) with tests; the FMU workers relocate the pinned `fmu_linux`
+  paths; the plant adapter and the WSL relay probe derive their WSL root from the checkout; three stored-path readers
+  relocate. Git: `core.autocrlf=false`, `core.eol=lf`. The `CPS-s06p` worktree moved from C: to `D:\CPS-s06p`
+  (verified copy, its junctions repointed to `D:\CPS`).
+- **A mistake, found and undone.** Rewriting the main checkout's 364 CRLF files to LF broke a frozen build's CRLF source
+  hash (`CPSWetThermal.mo` in `rq_hfix_20261130/dual_build_v1`), which the M1e-a driver checks: the old checkout was
+  already mixed. The previous CRLF bytes were restored (main checkout and s06p); the W3a runner tests pass again.
+- **Accepted** with the old-path junction removed: same three known suite failures; the M1e-a probe manifest equals
+  `manifest_probe_v4_o2` in all 1,236 leaves; all pinned FMU paths resolve in WSL; a stored-run re-read is byte-equal.
+  The junction was put back; removing it is the PI's call (`rmdir` without `/s`).
+- **Next.** The remaining M1 items. Follow-up: source-hash checks that accept either line ending in both directions.
 
 **M1e-a short check short_v1 passed: 2 orders through the endpoint and every reader, build v4 with revision 17 (8 December).**
 - **Declared** before the run, with build `v4` passed explicitly (the wrapper defaults to `v3`). First M1e-a run in the

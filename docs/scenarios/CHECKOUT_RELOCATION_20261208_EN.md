@@ -111,3 +111,66 @@ Reading the files to change showed two further pins, so the declared change is n
   manifest: a frozen runner design (the completed Q1/Q2 and factory studies) would refuse to resume under the new
   sources, and a new study pins the new manifest. `sim/repo_paths.py` sits outside the hashed folders. No runner study
   is open.
+
+## 7. Correction to 2a, found during acceptance (8 December 2026)
+
+Section 2a was wrong about the cause and its remedy was wrong for the main checkout. The CRLF files were not written by
+checkouts after the move: the old checkout was already mixed, and its CRLF files came to `D:\CPS` byte for byte. Frozen
+builds hashed some of them as CRLF: `outputs/rq_hfix_20261130/dual_build_v1/manifest.json` records
+`models/materialflow/CPSWetThermal.mo` as `5ae93936…`, the hash of its CRLF bytes. `s1_campaign.source_matches` accepts
+a CRLF checkout against an LF build, not the reverse, so after the 2a rewrite to LF `check_build_sources` refused that
+build. The full suite in the main checkout showed it as a fourth failure
+(`test_s1_w3a_runner.py::HorizonOnlyRebuild::test_stored_campaign_build_is_admitted`), and the M1e-a driver calls the same
+check (`native_robot_cycle.py`), so the next M1e-a run would have refused to start.
+
+Remedy: the 364 files in the main checkout and the 448 in `D:\CPS-s06p` were restored to their previous bytes. Git had
+reported each as `w/crlf` (every line ending CRLF) over a blob without CR, so the previous bytes are exactly the blob
+with LF replaced by CRLF; that was written only where the file still equalled its blob. Afterwards
+`CPSWetThermal.mo` hashes to `5ae93936…` again, both checkouts are clean with nothing staged, and
+`tests/test_s1_w3a_runner.py` passes (26). The three PLC sources restored to LF before short_v1 keep their LF bytes, the
+bytes complete_v2 recorded. This session's worktree keeps LF: its CRLF copies were written by its own checkout, and no
+run reads from it.
+
+What the setting does now: `core.autocrlf=false` and `core.eol=lf` make Git write LF whenever it writes a file (checkout,
+merge, restore); a file Git does not touch keeps its bytes, whichever ending it has. Git still sees no change in a
+CRLF working copy of a `text=auto` file. So pins of untouched files hold; a file that Git rewrites gets LF bytes. Under
+the old setting it got CRLF bytes, which broke the LF pins (the three PLC sources); under the new one it would break a
+CRLF pin. A durable remedy is to make the source-hash comparisons accept either ending in both directions; that is a
+reader and driver revision, not part of this change.
+
+The first acceptance round (`run_acceptance.log`) ran while the files were LF: its suite result counts that fourth
+failure, and its probe step aborted at once because the script set `$ErrorActionPreference='Stop'`, under which
+PowerShell 5.1 turns native stderr into a terminating error (its probe folder is empty). Both are kept. A second round
+(`run_acceptance_r2.ps1`, fresh output names, `Continue`) repeats acceptance 3 on the restored bytes.
+
+## 8. Results (8 December 2026): accepted
+
+Evidence: `docs/evidence/checkout-relocation-20261208/` (`acceptance_r2.json`, both rounds' scripts and logs, local
+paths replaced by placeholders); raw outputs in `outputs/checkout_relocation_20261208/`.
+
+1. **Unit tests:** `tests/test_repo_paths.py`, 17 passed.
+2. **Full suite** (this worktree, junction present): 3 failed, 771 passed, 15 skipped, 1 collection error; the same three
+   failures and the same collection error (`imageio_ffmpeg` missing) as before the change.
+3. **Junction removed** (round 2, under the runtime lock; the junction was recreated to `D:\CPS` afterwards, in both rounds):
+   a. full suite in the main checkout: 3 failed, 783 passed, 3 skipped, 1 collection error, the same three failures
+      (the main checkout has the stored outputs, so fewer tests skip);
+   b. the M1e-a probe (build v4, 2 orders, short-check arguments): exit 97; its manifest equals
+      `manifest_probe_v4_o2`'s in all 1,236 leaves (the manifest records no output folder or time);
+   c. in WSL, all four `fmu_linux` values in `configs/robot/` are under the old root and relocate to existing files under
+      `/mnt/d/CPS/outputs/`;
+   d. the plant adapter's WSL root is `/mnt/d/CPS`; the WSL check ran with that `--cd`;
+   e. `audit_dose_coupling.py` re-read of short_v1's attempt 1 is byte-equal to the stored `dose_readback.json`.
+4. **Search** of `sim/`, `setup/` (except the declared dated launchers and the Q1/Q2 suites) and `tests/`: the old root
+   appears only in `sim/repo_paths.py` (its pattern and docstring) and in `tests/test_repo_paths.py` fixtures, which use
+   a placeholder user name.
+
+Round 1 is kept as a failure record (section 7): its suite had the fourth failure caused by the 2a rewrite, and its
+probe step aborted under `$ErrorActionPreference='Stop'`.
+
+**State for the PI's decision.** Nothing in the current work, the repository's live code or the environments needs the
+old path. The junction can be removed with `cmd /c rmdir "<old>"` (no `/s`: it deletes only the link). What still names
+the old path, and is not needed: the dated launchers and the Q1/Q2 suites (records), evidence files, and the Codex app's
+trusted-project entry. The old `workspace` folder on C: also holds unrelated projects; they are untouched.
+
+**Next:** back to the remaining M1 items. Follow-up recorded, not started: make the source-hash comparisons accept
+either line ending in both directions (section 7), as a declared driver and reader revision.

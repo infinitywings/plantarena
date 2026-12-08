@@ -1,0 +1,18 @@
+runtime lock acquired by relocation_check after 0 min
+
+junction removed: True
+
+a tests exit 1
+
+b probe exit 97 (97 expected)
+
+d plant adapter WSL root: <checkout>
+
+c wsl exit 0
+
+e dose exit 0
+
+junction restored: <checkout>
+
+runtime lock released
+

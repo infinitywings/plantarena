@@ -1,0 +1,50 @@
+{
+ "schema": "plantarena.checkout_relocation.acceptance.v1",
+ "round": 2,
+ "junction_removed_during_checks": true,
+ "a_full_suite_tail": "FAILED tests/test_native_input_receipts.py::NativeReceiptTests::test_cleanup_never_requests_another_step_after_an_uncertain_step\nFAILED tests/test_s01n_v3.py::SurfaceRestOff::test_cycle_wires_the_flag_opt_in\nFAILED tests/test_s01n_v4.py::ScrapExchange::test_readers_gate_on_the_manifest_flag\nERROR tests/test_native_attack_path_media.py\n3 failed, 783 passed, 3 skipped, 1 error, 131 subtests passed in 44.55s\n",
+ "b_probe": {
+  "exit": 97,
+  "reference": "outputs/s1_m1ea_20261204/manifest_probe_v4_o2/manifest.json",
+  "leaves": [
+   1236,
+   1236
+  ],
+  "differing_leaves": []
+ },
+ "c_wsl_fmu_resolution": {
+  "cwd": "<checkout>",
+  "repo_root": "<checkout>",
+  "configs": {
+   "configs/robot/modelica_factory_recovery_v1.json": {
+    "stored_under_old_root": true,
+    "relocated": "<checkout>/outputs/processnet_factory_me_dev_v1/ProcessNet.fmu",
+    "exists": true
+   },
+   "configs/robot/modelica_factory_v1.json": {
+    "stored_under_old_root": true,
+    "relocated": "<checkout>/outputs/processnet_factory_me_dev_v1/ProcessNet.fmu",
+    "exists": true
+   },
+   "configs/robot/native_factory_commissioning_v1.json": {
+    "stored_under_old_root": true,
+    "relocated": "<checkout>/outputs/processnet_factory_scalar_curve_cache_v4h_20261022/ProcessNet.fmu",
+    "exists": true
+   },
+   "configs/robot/native_factory_v1.json": {
+    "stored_under_old_root": true,
+    "relocated": "<checkout>/outputs/processnet_factory_scalar_curve_cache_v4h_20261022/ProcessNet.fmu",
+    "exists": true
+   }
+  },
+  "run_q2_episode_present": true,
+  "passed": true
+ },
+ "d_plant_adapter_wsl_root": "<checkout>",
+ "e_dose_readback": {
+  "stored_sha256": "7f1450f4fb13a64ca24c0a3043a120fa3c79a79dea44d1037ceb966bcfaf6675",
+  "reread_sha256": "7f1450f4fb13a64ca24c0a3043a120fa3c79a79dea44d1037ceb966bcfaf6675",
+  "byte_equal": true
+ },
+ "passed": true
+}

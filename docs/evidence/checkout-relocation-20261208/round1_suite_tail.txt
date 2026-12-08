@@ -1,0 +1,7 @@
+=========================== short test summary info ===========================
+FAILED tests/test_native_input_receipts.py::NativeReceiptTests::test_cleanup_never_requests_another_step_after_an_uncertain_step
+FAILED tests/test_s01n_v3.py::SurfaceRestOff::test_cycle_wires_the_flag_opt_in
+FAILED tests/test_s01n_v4.py::ScrapExchange::test_readers_gate_on_the_manifest_flag
+FAILED tests/test_s1_w3a_runner.py::HorizonOnlyRebuild::test_stored_campaign_build_is_admitted
+ERROR tests/test_native_attack_path_media.py
+4 failed, 782 passed, 3 skipped, 1 error, 131 subtests passed in 50.73s

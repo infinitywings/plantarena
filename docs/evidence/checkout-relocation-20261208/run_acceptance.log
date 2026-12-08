@@ -1,0 +1,36 @@
+runtime lock acquired by relocation_check after 0 min
+
+junction removed: True
+
+a tests exit 1
+
+junction restored: <checkout>
+
+runtime lock released
+
+powershell : python.exe : Traceback (most recent call last):
+
+At line:1 char:302
+
++ ... tch {} } }; powershell -NoProfile -ExecutionPolicy Bypass -File D:\CP ...
+
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    + CategoryInfo          : NotSpecified: (python.exe : Tr...ent call last)::String) [], RemoteException
+
+    + FullyQualifiedErrorId : NativeCommandError
+
+ 
+
+At <checkout>\outputs\checkout_relocation_20261208\run_acceptance.ps1:30 char:3
+
++   & $Pixi sim/materialflow/native_robot_cycle.py --output "$Out/manif ...
+
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+
+    + FullyQualifiedErrorId : NativeCommandError
+
+ 
+
