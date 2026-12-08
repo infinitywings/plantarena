@@ -2268,3 +2268,20 @@ visible; the in-loop saving needs a long run.
 **Failure.** As the process note: a fault writes `result_partial.json`, the check fails, every output is kept, and a
 reader-only fault gets a declared reader revision and a re-read, not a new run. No long run starts until a short check
 passes.
+
+**Prepare step and pre-run findings (before the run step).**
+- **First prepare, kept as `*_crlf`.** Probe exit 97; generator, compile and build exit 0. Against complete_v2's run
+  manifest it differed, beyond the declared differences, in the source hashes of `plc/dry_line/DryLineControl.st`,
+  `plc/plant/PlantControl.st` and `plc/plant_c2/PlantControl.st`. Their content is equal; the main checkout held them
+  with CRLF line endings, while complete_v2's worktree held the committed LF bytes. The main checkout's Git resolves
+  `core.autocrlf` to true from the system configuration, so 366 tracked files there have CRLF working copies over LF
+  blobs; 51 other manifest sources are among them, and they hashed the same way in complete_v2's manifest. The folders
+  are kept as `manifest_probe_v4_o2_crlf` and `plc_build_v4_o2_crlf`.
+- **Restored, as in complete_v2.** The three files were rewritten with the committed blob bytes (byte-equal to
+  complete_v2's copies; no content change) and prepare was repeated: probe exit 97, generator, compile and build exit 0.
+- **Manifest now.** Against complete_v2's it differs in exactly five leaves: `order_count` 20 to 2,
+  `plan.maximum_simulation_s` 3500 to 900, `plan.maximum_wall_s` 64800 to 14400, and the source hashes of
+  `native_robot_cycle.py` and the new `json_splice.py`. That is the declared set.
+- **2-order program.** Against `plc_build_v4`, the generated plant program differs in one line, the order-count literal
+  of the completion test (`IF 2 > 0 AND NCompleted >= 2`); the process note's "the program text is the same" holds
+  except for that literal. Its constants differ in the order count (twice), the two program hashes and the probe path.
