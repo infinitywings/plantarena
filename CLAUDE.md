@@ -1,8 +1,10 @@
 # CPS workspace
 
 **Latest handover — 7 December 2026:** read `docs/CLAUDE_CODE_HANDOVER_20261207_EN.md`
-first. The project now lives in `D:\CPS`; its first action (a compatibility junction at
-the old checkout path) is described there. Its live state supersedes the notes below;
+first. The project now lives in `D:\CPS`. Its first action (a compatibility junction at
+the old checkout path) is done and over: the junction was removed on 8 December and nothing
+needs the old C: path (`docs/scenarios/CHECKOUT_RELOCATION_20261208_EN.md`; do not recreate
+it). Its live state supersedes the notes below;
 the 1 November note still holds the tool setup and security rules.
 
 **Claude Code takeover — 1 November 2026:** read

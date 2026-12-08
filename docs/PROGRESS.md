@@ -170,6 +170,10 @@ launcher `setup/launch_f1rh_20261204.ps1` (runtime lock held) is ready and has n
 - **Accepted** with the old-path junction removed: same three known suite failures; the M1e-a probe manifest equals
   `manifest_probe_v4_o2` in all 1,236 leaves; all pinned FMU paths resolve in WSL; a stored-run re-read is byte-equal.
   The junction was put back; removing it is the PI's call (`rmdir` without `/s`).
+- **Junction removed** at the PI's request after a final check (no process, task, environment, venv, WSL
+  configuration or worktree named the old path; all 51 links under `D:\CPS`, `D:\CPS-s06p` and the agent worktrees
+  resolve). After removal the path tests and the WSL FMU check pass. Only records and two app entries (Claude Code's
+  project state, the Codex trusted-project setting) still name it.
 - **Next.** The remaining M1 items. Follow-up: source-hash checks that accept either line ending in both directions.
 
 **M1e-a short check short_v1 passed: 2 orders through the endpoint and every reader, build v4 with revision 17 (8 December).**

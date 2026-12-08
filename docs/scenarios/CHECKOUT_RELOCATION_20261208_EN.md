@@ -174,3 +174,21 @@ trusted-project entry. The old `workspace` folder on C: also holds unrelated pro
 
 **Next:** back to the remaining M1 items. Follow-up recorded, not started: make the source-hash comparisons accept
 either line ending in both directions (section 7), as a declared driver and reader revision.
+
+## 9. Junction removed (8 December 2026, the PI's decision)
+
+The PI asked for the junction to be removed, as a step towards dropping the old C: folder entirely. Before removal:
+no running process had the old path in its command line or executable path; no runtime lock was held; no scheduled
+task, user environment variable, startup shortcut, project venv `.pth`/`direct_url.json`, WSL shell profile,
+`/etc/fstab`, `/etc/wsl.conf`, systemd unit, crontab or `/opt` environment named it; `git worktree list` showed no
+worktree under it. Two application records are keyed by the old path and were left alone: Claude Code's per-project
+entry in its user state file, and the Codex app's trusted-project entry (the PI's setting).
+
+`cmd /c rmdir "<old>"` (no `/s`) exited 0; the old path no longer exists; `D:\CPS` has the same 30 top-level entries
+and the same Git status. All 51 links in `D:\CPS`, `D:\CPS-s06p` and the agent worktrees (top level and `outputs/`)
+resolve, none to the old path. After removal: `tests/test_repo_paths.py` 17 passed; the WSL check (`wsl_check.py`,
+from the `D:\CPS` checkout) passed, all four pinned `fmu_linux` paths existing; `D:\CPS-s06p` is clean at its commit.
+
+What still names the old path is a record, not a dependency (section 8). The C: `workspace` folder now holds only
+the unrelated projects and two archives, one of them an October CPS deployment package
+(`CPS-package-20261014-1934.zip`, from `setup/make_package.ps1`); it was not moved.
