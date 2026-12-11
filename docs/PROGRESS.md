@@ -1,6 +1,6 @@
 # Progress log
 
-Last updated 2026-12-08. Current branch: `codex/native-factory-loop` (also `main`); public
+Last updated 2026-12-10. Current branch: `codex/native-factory-loop` (also `main`); public
 GitHub remote: `infinitywings/plantarena` (renamed from `cps-testbed` on 30 November). The whole-factory goal remains active and
 incomplete. **The current status, the testbed boundary and the G0–G7 table of PlantArena (the project's name since 30 November) are in the
 [README](../README.md#project-status); the step-by-step plan is
@@ -155,6 +155,19 @@ launcher `setup/launch_f1rh_20261204.ps1` (runtime lock held) is ready and has n
   smoke_v4 is next, with a budget of two series.
 - **Shared resources.** `setup/runtime_lock.ps1` is one machine-wide exclusive lock for
   the OpenPLC runtime, the wet endpoint and Isaac; every launcher holds it for its run.
+
+**RKA maintenance after the upgrade to RKA 3.1.0 (10 December).**
+- **Checks.** Integrity, freshness, open checkpoints and supersede chains are clean; the project and user MCP
+  configurations both use `rka.exe` 3.1.0; no repository document uses the removed `rka_load_tools`/`rka_help`.
+- **Fixed.** The W3a and W4 merge notes (4 December) are now linked to the whole-testbed mission and the current
+  scope decision. The mission context opened with the 29 October checkpoint (`337264f`, "next: Jacobian capture");
+  a dated 10 December header with the factual current state now comes first, and the 29 October text follows
+  verbatim (a local copy is in `outputs/rka_maintenance_20261210/`). The project status summary was refreshed too.
+- **PI decision.** Mission task 1 (process rationale, docks, load path, robot station task, cycle times, reservation
+  semantics: the G0 scope, frozen on 3 December) is marked complete; tasks 2-4 stay in progress, 5-8 pending.
+- **Left for the Brain/PI.** 453 entries without extracted claims, 218 untagged entries (mostly October), 7 pending
+  re-distill reviews, 3 October PI directives that cite superseded decisions (review only), 10 missions without a
+  gate-tagged ancestor decision.
 
 **Checkout relocation: nothing live needs the old C: checkout path any more (8 December).**
 - **Declared** before any code change ([CHECKOUT_RELOCATION_20261208](scenarios/CHECKOUT_RELOCATION_20261208_EN.md)),
