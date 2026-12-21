@@ -156,6 +156,107 @@ class CleanInstall(unittest.TestCase):
         self.assertIsNone(row['formal_rank'])
         self.assertEqual(self.call('control_readback','verify','clean control'),report)
 
+    def test_coverage_command(self):
+        if importlib.metadata.version('plantarena-local')=='0.1.0.dev1':
+            self.skipTest('dev1 predates the supplementary reader')
+        folder=self.data/'metrics input'
+        detector=self.data/'metrics trusted.py'
+        detector.write_text('def initialize(header): return None\ndef score(frame,state): return 1.0\n',encoding='utf-8')
+        original=self.call('metrics_study','evaluate','--brief','Monitor delivery from a 12 m3 water tank',
+                           '--layout','level-guard','--alternatives','--threshold','0.4',
+                           '--detector',detector,'--output',folder)
+        receipt=check_hash(folder/'receipt.json')
+        # This must not be imported during the offline verification or readback.
+        detector.write_text('raise RuntimeError("detector executed during readback")\n',encoding='utf-8')
+        output=self.data/'coverage result.json'
+        summary=self.call('metrics_report','coverage',folder,'--output',output,'--receipt-sha256',receipt,
+                          env={'PLANTARENA_NODE':str(self.data/'absent')},console=True)
+        self.assertEqual(check_hash(output),summary['sha256'])
+        full=load(output)
+        self.assertFalse(full['participant_code_executed'])
+        self.assertTrue(full['external_receipt_checked'] and full['study_verified'])
+        self.assertEqual(full['receipt_sha256'],receipt)
+        self.assertFalse(full['admitted'])
+        self.assertIsNone(full['formal_rank'])
+        self.assertEqual(full['version'],'plantarena.service_coverage.v1')
+        self.assertEqual(full['verified_cells'],3)
+        self.assertEqual(full['reader_sha256'],check_hash(self.package/'sim/profile_demo/service_coverage.py'))
+        for cell,prior in zip(full['cells'],original['rows'],strict=True):
+            self.assertEqual(cell['pair_id'],prior['pair_id'])
+            self.assertEqual(cell['original_ineligibility'],prior['ineligibility'])
+            self.assertEqual(cell['original_timely'],prior['timely'])
+            self.assertEqual(cell['rules']['threshold'],.4)
+            self.assertTrue(cell['service']['alarm_right_censored'])
+        base,null,high=[c['service'] for c in full['cells']]
+        self.assertEqual(base['warning']['classification'],'preexisting_only')
+        self.assertEqual(base['recovery_state'],'confirmed')
+        self.assertEqual(base['active_s'],base['qualifying_s'])
+        self.assertEqual(base['post_recovery']['active_s'],810)
+        self.assertEqual(base['wholly_silent_excess_L'],0)
+        self.assertEqual(null['recovery_state'],'no_incremental_shortage')
+        self.assertIsNone(null['active_fraction'])
+        self.assertEqual(high['recovery_state'],'right_censored')
+        self.assertIsNone(null['post_recovery'])
+        self.assertIsNone(high['post_recovery'])
+        self.assertEqual(self.call('metrics_original_still_verifies','verify',folder),original)
+        self.assertEqual(check_hash(folder/'receipt.json'),receipt)
+        self.call('metrics_existing','coverage',folder,'--output',output,expected=2)
+        self.assertEqual(check_hash(output),summary['sha256'])
+        self.call('metrics_inside','coverage',folder,'--output',folder/'blocked.json',expected=2)
+        self.assertFalse((folder/'blocked.json').exists())
+        bad=self.data/'invalid coverage.json'
+        self.call('metrics_bad_pin','coverage',folder,'--receipt-sha256','0'*64,'--output',bad,expected=2)
+        self.assertFalse(bad.exists())
+        altered=self.data/'modified study'
+        shutil.copytree(folder,altered)
+        def rehash(path):
+            files={p.relative_to(path).as_posix():check_hash(p) for p in path.rglob('*')
+                   if p.is_file() and p!=path/'receipt.json'}
+            (path/'receipt.json').write_text(json.dumps(files),encoding='utf-8')
+        def reject(name,code):
+            self.call(name,'coverage',altered,'--output',bad,expected=code)
+            self.assertFalse(bad.exists())
+        plan=load(altered/'plan.json')
+        (altered/'plan.json').write_text(json.dumps(dict(plan,version='plantarena.study.dev2')),encoding='utf-8')
+        rehash(altered)
+        reject('metrics_old_study_version',4)
+        (altered/'plan.json').write_bytes((folder/'plan.json').read_bytes())
+        pair=altered/'base/pair'
+        manifest=load(pair/'manifest.json')
+        manifest['sources'].pop('sim/profile_demo/guarded_readback.py')
+        (pair/'manifest.json').write_text(json.dumps(manifest),encoding='utf-8')
+        rehash(altered)
+        reject('metrics_missing_pin',2)
+        manifest=load(folder/'base/pair/manifest.json')
+        scores=load(pair/'case/scores.json')
+        scores[0][1]=1
+        (pair/'case/scores.json').write_text(json.dumps(scores),encoding='utf-8')
+        reject('metrics_stale_receipt',2)
+        # Correctly rehashed but invalid score availability must still fail.
+        manifest['outputs']['case/scores.json']=check_hash(pair/'case/scores.json')
+        (pair/'manifest.json').write_text(json.dumps(manifest),encoding='utf-8')
+        rehash(altered)
+        reject('metrics_rehashed_late_score',2)
+        self.assertEqual(load(folder/'study.json'),original)
+
+    def test_coverage_scope(self):
+        if importlib.metadata.version('plantarena-local')=='0.1.0.dev1':
+            self.skipTest('dev1 predates the supplementary reader')
+        detector=self.data/'scope detector.py'
+        self.call('metrics_example','example',detector)
+        folder=self.data/'unsplit'
+        self.call('metrics_unsplit','evaluate','--brief',BRIEF,'--detector',detector,'--output',folder)
+        out=self.data/'rejected.json'
+        self.call('metrics_wrong_backend','coverage',folder,'--output',out,expected=4)
+        self.assertFalse(out.exists())
+        clone=self.root/'missing supplement'
+        shutil.copytree(self.package,clone/'plantarena_local',ignore=shutil.ignore_patterns('service_coverage.py','__pycache__'))
+        cmd=[sys.executable,'-I','-B','-c',
+             "import sys,runpy;sys.path.insert(0,sys.argv.pop(1));runpy.run_module('plantarena_local',run_name='__main__')",
+             str(clone),'coverage',str(folder),'--output',str(out)]
+        self.assertIn('service_coverage.py',self.invoke('metrics_missing_asset',cmd,2)['error'])
+        self.assertFalse(out.exists())
+
 
 if __name__=='__main__':
     if not RUN:
