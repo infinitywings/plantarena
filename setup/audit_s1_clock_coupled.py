@@ -31,8 +31,13 @@ def inputs(short,folder):
     x=original.pop('source_sha256')
     y=current.pop('source_sha256')
     verify(original==current and current['order_count']==2,'rehearsal inputs')
+    # Check the exact bytes used at acquisition even after later checkout changes.
+    # This path never executes snapshot code. Current-source checks stay in preflight.
+    frozen=read(ROOT/'docs/evidence/plantarena-v1-20261221/source-pins.json')
     for k,v in y.items():
-        verify(digest(folder/'source'/k)==digest(ROOT/k)==v,'source changed '+k)
+        verify(digest(folder/'source'/k)==v,'acquired source changed '+k)
+        if not k.startswith('outputs/'):
+            verify(digest(ROOT/k)==v or frozen.get(k,{}).get('sha256')==v,'unrecognized source '+k)
     old=(ORIGINAL/'optimized/short/rehearsal.json').relative_to(ROOT).as_posix()
     new=(short/'rehearsal.json').relative_to(ROOT).as_posix()
     verify(x.pop(old)==y.pop(new),'rehearsal differs')

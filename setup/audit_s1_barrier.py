@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from setup.s1_local_cases import ROOT, read, write, verify, digest
-from setup.audit_s1_local import diff, LIMIT, audit
+from setup.audit_s1_local import diff, LIMIT, audit, source_match
 from setup.s1_timing_readback import align
 
 
@@ -20,7 +20,7 @@ def check_guard(folder, cases):
     verify(abs(initial/120-origin['origin_s'])<1e-7,'incorrect origin')
     verify(launch['guard']==digest(ROOT/'sim/materialflow/controller_clock.py'),'changed guard')
     verify(launch['fixture']==digest(cases/'recipe.json'),'different case')
-    verify(all(digest(ROOT/'setup'/name)==value for name,value in launch['sources'].items()),'changed harness')
+    verify(all(source_match(ROOT/'setup',name,value) for name,value in launch['sources'].items()),'changed harness')
     verify(digest(folder/'ros2_controllers.yaml')==read(cases/'recipe.json')['yaml'],'JTC parameters')
     verify(joints==read(ROOT/'configs/robot/ur10_cell.json')['joints'],'joint identity')
     with gzip.open(folder/'samples.jsonl.gz','rb') as f:

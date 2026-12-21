@@ -2,7 +2,7 @@
 param([Parameter(Mandatory)][ValidateSet('prepare','run','audit')][string]$Step,
       [Parameter(Mandatory)][string]$OutputDir,
       [ValidateSet('short','campaign')][string]$Profile='short',[string]$Series='run01',
-      [string]$Readers='readers01',[switch]$Mixed,[switch]$ClockGuard,
+      [string]$Readers='readers01',[switch]$Mixed,[switch]$ClockGuard,[switch]$QualityHold,
       [ValidateSet('baseline','optimized')][string]$SpeedMode)
 $ErrorActionPreference='Stop'
 $Root=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
@@ -48,6 +48,10 @@ if ($ClockGuard) {
     }
     $Common+='--s1-clock-guard'
 }
+if ($QualityHold) {
+    if (-not $ClockGuard) {throw 'The initial quality hold needs the guarded short profile'}
+    $Common+='--s1-quality-hold'
+}
 if ($SpeedMode) {
     if (-not $Mixed) {throw 'Speed pair requires mixed rehearsal'}
     $Common+=@('--profile-sections','--s1-speed-mode',$SpeedMode)
@@ -81,6 +85,7 @@ if ($Step -eq 'run'){
     if ([bool]$Mixed -ne ($manifest.weak_body -eq 'A000')) {throw 'Mixed setting differs from prepared run'}
     if ($SpeedMode -ne [string]$manifest.s1_speed_mode) {throw 'Speed setting differs from prepared run'}
     if ([bool]$ClockGuard -ne [bool]$manifest.s1_clock_guard) {throw 'Clock guard setting differs from preflight'}
+    if ([bool]$QualityHold -ne [bool]$manifest.s1_quality_release) {throw 'Quality setting differs from preflight'}
     Invoke-S1Step $Py @('-B','setup/check_s1_coupled.py','preflight',$O) "$O/check_$Series.log"
     if ($Profile -eq 'campaign') {
         if (-not $Mixed) {throw 'A campaign requires the single declared weak closure'}

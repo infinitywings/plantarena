@@ -21,7 +21,7 @@ class WetReplayDivergence(RuntimeError):
 
 
 class NativeLineBridge(ProcessBridge):
-    def __init__(self,plan,output,wet_plc_port=None,dose_grant=False,resume=None):
+    def __init__(self,plan,output,wet_plc_port=None,dose_grant=False,resume=None,*,report_grants=False):
         root=Path(__file__).resolve().parents[2];output=Path(output);cfg=plan['native_line']
         self.step_timeout=cfg.get('step_wall_timeout_s',120)+30;self.sequence=0;self.snapshot={};self.responses=queue.Queue();self.closed=False
         self.log=(output/'wet_worker.stderr.log').open('w',encoding='utf-8')
@@ -42,6 +42,10 @@ class NativeLineBridge(ProcessBridge):
         else:payload.update(program=cfg['program'],start_s=cfg['start_s'])
         if wet_plc_port:payload['wet_plc_port']=wet_plc_port  # phase C1: wet commands from the plant PLC
         if dose_grant:payload['dose_grant']=True  # phase C2: the plant PLC grants the dry fillers' requests
+        self.last_grant=None
+        if report_grants:
+            if resume or not (wet_plc_port and dose_grant):raise ValueError('Grant receipts need live PLC dosing')
+            payload['report_grants']=True
         # W3b: the per-batch join and release hold, passed only when the plan declares them (earlier payloads unchanged).
         for key in ('join_rule','release_hold'):
             if key in cfg:payload[key]=cfg[key]
@@ -87,7 +91,8 @@ class NativeLineBridge(ProcessBridge):
                 raise WetReplayDivergence(f"Replayed wet step {self.replayed} commands {commands} differ from the journal {entry['request']['payload']['commands']}")
             self.audit.write(json.dumps({**entry,'replayed':True})+'\n')
             self.snapshot=entry['response']['snapshot'];return self.snapshot
-        self.call('step',{'commands':commands},timeout=self.step_timeout);return self.snapshot
+        self.last_grant=self.call('step',{'commands':commands},timeout=self.step_timeout)
+        return self.snapshot
 
     def close(self):
         if self.closed:return

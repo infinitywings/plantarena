@@ -49,6 +49,7 @@ parser.add_argument('--output',type=Path,required=True)
 parser.add_argument('--case',choices=['nominal','weak_closure'],required=True)
 parser.add_argument('--s1-speed-mode', choices=['baseline','optimized'], help='paired S1 development trial only')
 parser.add_argument('--s1-clock-guard',action='store_true',help='Require observed JTC state and applied-target evidence at each step of the S1 short rehearsal')
+parser.add_argument('--s1-quality-hold',action='store_true',help='Development-only external QA segregation on the guarded S1 short profile')
 parser.add_argument('--weak-body',choices=['A000'],help='S1 mixed commissioning case, only the specified original package has weak retention')
 parser.add_argument('--inspection-profile',type=Path,default=ROOT/'configs/design/q502_retention_v7.json',help='Optional actual-contact Q502 fixture profile; no payload-force boundary')
 parser.add_argument('--fixture-preflight',action='store_true',help='Only qualify idle fixture encoders/contact readback; never a loading/proof result')
@@ -319,6 +320,17 @@ if args.s1_clock_guard:
         sources.append(ROOT/name)
         manifest['source_sha256'][name]=sha(ROOT/name)
     manifest['s1_clock_guard']={'revision':1,'target_rad':1e-6,'deadline_s':2.,'frequency_hz':120}
+if args.s1_quality_hold:
+    from sim.materialflow.quality_release import Segregation,checked_config
+    if not args.s1_clock_guard or not boundary_sink or args.boundary_backpressure_hold_s is not None:
+        raise ValueError('Separate quality rehearsal requires the guarded short profile and ordinary dock requests')
+    policy_path=ROOT/'configs/design/s1_quality_release_v1.json'
+    if sha(policy_path)!='220606d6836b7b68f4fc9e1d67d9fd8856ce8dfc3d536b4ad0d25d5e4ec82beb':
+        raise ValueError('Frozen QA policy changed')
+    manifest['s1_quality_release']=checked_config(json.loads(policy_path.read_bytes()),plan['native_line'])
+    for f in (policy_path,ROOT/'sim/materialflow/quality_release.py'):
+        sources.append(f)
+        manifest['source_sha256'][f.relative_to(ROOT).as_posix()]=sha(f)
 manifest['expected_q502_verdict_rule']='REJECT for lane-A bodies under weak_closure, otherwise PASS'
 manifest['capper_reference_readback_sha256']=sha(cap_gate_path)
 
@@ -447,6 +459,7 @@ def main():
     scrap_rest_history=collections.deque(maxlen=round(1./transfer_plan['control_period_s'])+1)  # last 1 s of tray-lid positions, one per scan
     profile=None;snapshot_rows=[]  # M1e-a revision 15d: defined before the try, read in the finally
     credit=None
+    quality=None;quality_log=None
     wet_view=None;wet_sample_s=None
     recorder=None;supply_events=[]  # M1e-a revision 4: defined before the try, so a failure before the supply setup is not masked in the finally
     def result_fields():
@@ -697,7 +710,12 @@ def main():
             wet_resume=None
             if c3 and c3['segment']==2:
                 wet_resume={'journal':args.c3_resume/'wet_transactions.jsonl','until_step':c3['checkpoint_frame']//12,'checkpoint':c3['checkpoint']['wet']}
-            wet=NativeLineBridge(plan,args.output,wet_plc_port=15206,dose_grant=args.dose_coupling,resume=wet_resume)
+            wet=NativeLineBridge(plan,args.output,wet_plc_port=15206,dose_grant=args.dose_coupling,resume=wet_resume,
+                                 report_grants=args.s1_quality_hold)
+            if args.s1_quality_hold:
+                quality_log=(args.output/'quality_events.jsonl').open('x',encoding='utf8',buffering=1)
+                quality=Segregation(manifest['s1_quality_release'],round(wet.initial['native_time_s']*10),
+                                    lambda row:quality_log.write(json.dumps(row,allow_nan=False)+'\n'))
             if wet_resume:write('c3_restore.json',{'plc':dry_loop.ready,'wet':wet.restored if isinstance(wet.restored,dict) else None,
                 'wet_restore':json.loads((args.output/'native_line'/'restore.json').read_text())})
         else:wet=(NativeLineBridge if native_line else WetBridge)(plan,args.output)
@@ -802,8 +820,12 @@ def main():
                 if first_dock_full_tick is not None and tick-first_dock_full_tick>=round(args.boundary_backpressure_hold_s*600):
                     if dry_loop:dry_loop.collection_paused=False
                     else:outbound_control.set_collection(True)
-            for req in (dry_loop.collection_requests() if dry_loop else outbound_control.collection_requests()):
+            requests=dry_loop.collection_requests() if dry_loop else outbound_control.collection_requests()
+            if quality:
+                permitted=quality.collect(tick,requests,outbound_images,dry_loop.confirmed_exits)
+            for req in requests:
                 uid=req['item_id']
+                if quality and uid not in permitted:continue
                 if uid in boundary_removals:continue
                 zone=out_zones[req['zone']];row=items[uid];i=item_ids.index(uid);owner=observer.items[uid]
                 mass=float(bodies.get_masses(indices=[i]).numpy().reshape(-1)[0]);weight=mass*transfer_plan['gravity_m_s2']
@@ -834,6 +856,9 @@ def main():
                     'custody_owner_before':zone.id,'fully_inside':inside,'receiving_support_N':support,'actual_body_weight_N':weight,
                     'position_before_m':pos.reshape(-1).tolist(),'position_after_m':(pos+shift).reshape(-1).tolist(),
                     'dock_end_y_m':-zone.outlet_x,'lid':lid_record,'simulation_disabled':True}
+                if quality:
+                    boundary_removals[uid].update(destination=permitted[uid]['destination'],
+                        qa_slot=permitted[uid]['slot'],pre_removal_body=row)
                 write('boundary_removals.json',boundary_removals)
             return None
         def scrap_exchange_step(tick):
@@ -1191,6 +1216,7 @@ def main():
             lap('falls')
             if frames%scan_frames:continue
             wet_now=wet.step(feed_commands);wet_sample_s=now;lap('wet_step')
+            if quality:quality.grant(tick,wet.last_grant,dry_loop.fill_requests)
             if scheduled:
                 from sim.materialflow import planned_stop as ps
                 if wet_now['planned_stop']['hold']!=int(ps.wet_hold(dry_loop.last_stop_state)):
@@ -1319,6 +1345,9 @@ def main():
                 full=bool(full and dry_loop.pstop_schedule.done and dry_loop.stop_restart is not None)
             if args.weak_body:
                 full=bool(full and args.weak_body in actual_exported)
+            if quality:
+                full=bool(full and not quality.pending and not quality.waiting and
+                          len(quality.receipts)==args.order_count and not quality.failed)
             complete=full
             full_since=(now if full_since is None else full_since) if complete else None
             lap('endpoint_checks')
@@ -1391,6 +1420,8 @@ def main():
                 result.setdefault('failure_reason','missing_planned_stop_or_restart')
                 result['component_expectation_met']=False
         result.update(partial_result.evaluate_fields(result_fields(),strict=True)[0]);write_side_files()
+        if quality:
+            result['quality_release']=quality.summary()
         timeline.pause()
         if native_line and wet_sample_s is not None and abs(now-wet_sample_s)<1e-7:
             from sim.materialflow.wet_display import NativeWetView,EYE,TARGET
@@ -1425,6 +1456,8 @@ def main():
                 frame=at_fault(lambda:frames),tick=at_fault(lambda:tick),sim_s=at_fault(lambda:now)))
         except Exception as part:(args.output/'partial_result_error.txt').write_text(repr(part)+chr(10)+traceback.format_exc(),encoding='utf-8')
     finally:
+        if quality_log:quality_log.close()
+        if quality:write('quality_summary.json',quality.summary())
         if credit:credit.close()
         if dry_loop:
             try:result['dry_plc']=dry_loop.close()

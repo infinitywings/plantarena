@@ -37,8 +37,12 @@ def freeze(out,cases,negative):
            plan['robot_control']=='ros2_control' and plan['control_period_s']==6*DT,'changed handling configuration')
     selected=('capper_plan','package','grip_hold_lock','grip_load_instruments','unload_plan','outbound_plan')
     m={key:original[key] for key in selected}
-    sources={name:h for name,h in original['source_sha256'].items()
-             if name.startswith(('sim/materialflow/','sim/robotcell/','configs/design/','configs/robot/','setup/audit_capping'))}
+    # The prepared pickup uses no production driver, wet owner, bridge or plant PLC.
+    # They remain pinned by the original run manifest and are not imported here.
+    unused={'sim/materialflow/'+k+'.py' for k in
+            ('native_robot_cycle','native_line_bridge','native_line_worker','dry_plc_loop')}
+    sources={name:h for name,h in original['source_sha256'].items() if name not in unused
+             and name.startswith(('sim/materialflow/','sim/robotcell/','configs/design/','configs/robot/','setup/audit_capping'))}
     for f in ('setup/s1_guard_loaded.py','setup/s1_payload_fixture.py','sim/materialflow/controller_clock.py'):
         sources[f]=digest(ROOT/f)
     for name,h in sources.items():

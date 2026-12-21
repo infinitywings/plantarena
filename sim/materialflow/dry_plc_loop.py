@@ -86,6 +86,8 @@ class DryPLCLoop:
         # OColPause word of the next block C); the PLC issues the collection requests (OColReq), read back below.
         self.collection_paused = False
         self.collect_codes = [0, 0]
+        self.confirmed_exits = 0
+        self.fill_requests = {'A': None, 'B': None}
         # S1 W4: identity slots. A body placed at a lane's boundary by the external supplier is bound to a slot by the
         # IdBind word of the next block S; a body exchanged out of the testbed frees its slot by the IdExit word of the
         # next block C. Each is written once.
@@ -304,6 +306,7 @@ class DryPLCLoop:
             ok = cmd == command and proof == quantized and in_rebuilt == inbound and out_rebuilt == outbound_q
             belts = {z: cell_plc.dequantize(o['OCmd'][k]) for k, z in enumerate(self.layout.outbound)}
             self.collect_codes = list(o['OColReq'])
+            self.confirmed_exits = int(o['OShipped'][0])
             self.last_qw = qw
             self.lane_view.lane = cell_plc.name(cell_plc.LANES, qw[cell_plc.QW_FIELDS.index('load_lane')])
             return {'command': cmd, 'proof': proof, 'inbound': in_rebuilt, 'outbound': out_rebuilt, 'belts': belts}, ok
@@ -333,7 +336,9 @@ class DryPLCLoop:
                 out['feed'][L] = float(bool(b & 16))
                 ok &= cmd == fill_cmd[L] and out['feed'][L] == feed[L]
             return out, ok
-        _, d = self._exchange(frame, 'S', values, lambda: self.twin.scan_s(tick, *dry_plc.view_s(values, self.layout)), check)
+        image, d = self._exchange(frame, 'S', values, lambda: self.twin.scan_s(tick, *dry_plc.view_s(values, self.layout)), check)
+        self.fill_requests = {lane: cell_plc.item_name(image['FCItem'][i]) if image['FCmd'][i] & 16 else None
+                              for i, lane in enumerate(dry_plc.LANES)}
         return d
 
     def close(self):

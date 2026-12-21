@@ -1,0 +1,850 @@
+{
+  "short": {
+    "scope": "classification projection only, no changed timing, physical collection or customer release",
+    "grants": [
+      {
+        "event": "grant",
+        "tick": 22140,
+        "item_id": "A000",
+        "lane": "A",
+        "batch": 1,
+        "first": true,
+        "wet_tick": 29686,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 22140,
+        "item_id": "B000",
+        "lane": "B",
+        "batch": 1,
+        "first": true,
+        "wet_tick": 29686,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 63900,
+        "item_id": "A001",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 30382,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 64320,
+        "item_id": "B001",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 30389,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 105840,
+        "item_id": "A002",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 31081,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 106740,
+        "item_id": "B002",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 31096,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 148080,
+        "item_id": "A003",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 31785,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 149460,
+        "item_id": "B003",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 31808,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 190500,
+        "item_id": "A004",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 32492,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 192360,
+        "item_id": "B004",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 32523,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 233160,
+        "item_id": "A005",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 33203,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 235500,
+        "item_id": "B005",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 33242,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 276060,
+        "item_id": "A006",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 33918,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 278880,
+        "item_id": "B006",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 33965,
+        "recipe": "R2"
+      }
+    ],
+    "processed": 2,
+    "first": [
+      {
+        "uid": "A000",
+        "recipe": "R1",
+        "batch": 1,
+        "first": true,
+        "destination": "REJECT",
+        "off_spec_good": false,
+        "conforming_good": false
+      },
+      {
+        "uid": "B000",
+        "recipe": "R2",
+        "batch": 1,
+        "first": true,
+        "destination": "QA",
+        "off_spec_good": true,
+        "conforming_good": false
+      }
+    ],
+    "wip": [
+      "A001",
+      "A002",
+      "A003",
+      "A004",
+      "A005",
+      "A006",
+      "B001",
+      "B002",
+      "B003",
+      "B004",
+      "B005",
+      "B006"
+    ],
+    "projected_counts": {
+      "REJECT": 1,
+      "QA": 1
+    },
+    "unheld_conforming": 0,
+    "conforming_held": [],
+    "off_spec_unheld": []
+  },
+  "long": {
+    "scope": "classification projection only, no changed timing, physical collection or customer release",
+    "grants": [
+      {
+        "event": "grant",
+        "tick": 22140,
+        "item_id": "A000",
+        "lane": "A",
+        "batch": 1,
+        "first": true,
+        "wet_tick": 29686,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 22140,
+        "item_id": "B000",
+        "lane": "B",
+        "batch": 1,
+        "first": true,
+        "wet_tick": 29686,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 63900,
+        "item_id": "A001",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 30382,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 64320,
+        "item_id": "B001",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 30389,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 105840,
+        "item_id": "A002",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 31081,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 106740,
+        "item_id": "B002",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 31096,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 148080,
+        "item_id": "A003",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 31785,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 149460,
+        "item_id": "B003",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 31808,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 190500,
+        "item_id": "A004",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 32492,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 192360,
+        "item_id": "B004",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 32523,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 233160,
+        "item_id": "A005",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 33203,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 235500,
+        "item_id": "B005",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 33242,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 276060,
+        "item_id": "A006",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 33918,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 278880,
+        "item_id": "B006",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 33965,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 332580,
+        "item_id": "A007",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 34860,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 421740,
+        "item_id": "B007",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 36346,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 511080,
+        "item_id": "A008",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 37835,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 600240,
+        "item_id": "B008",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 39321,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 689520,
+        "item_id": "A009",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 40809,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 778680,
+        "item_id": "B009",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 42295,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 867960,
+        "item_id": "A010",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 43783,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 957180,
+        "item_id": "B010",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 45270,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 1046520,
+        "item_id": "A011",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 46759,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 1135740,
+        "item_id": "B011",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 48246,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 1225080,
+        "item_id": "A012",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 49735,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 1314240,
+        "item_id": "B012",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 51221,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 1403520,
+        "item_id": "A013",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 52709,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 1492800,
+        "item_id": "B013",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 54197,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 1582080,
+        "item_id": "A014",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 55685,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 1671300,
+        "item_id": "B014",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 57172,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 1760580,
+        "item_id": "A015",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 58660,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 1849800,
+        "item_id": "B015",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 60147,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 1939080,
+        "item_id": "A016",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 61635,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 2117700,
+        "item_id": "A017",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 64612,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 2196540,
+        "item_id": "B016",
+        "lane": "B",
+        "batch": 2,
+        "first": true,
+        "wet_tick": 65926,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 2238300,
+        "item_id": "B017",
+        "lane": "B",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 66622,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 2385360,
+        "item_id": "B018",
+        "lane": "B",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 69073,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 2413800,
+        "item_id": "A018",
+        "lane": "A",
+        "batch": 2,
+        "first": true,
+        "wet_tick": 69547,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 2474760,
+        "item_id": "A019",
+        "lane": "A",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 70563,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 2563920,
+        "item_id": "B019",
+        "lane": "B",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 72049,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 2653260,
+        "item_id": "A020",
+        "lane": "A",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 73538,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 2742420,
+        "item_id": "B020",
+        "lane": "B",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 75024,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 2831760,
+        "item_id": "A021",
+        "lane": "A",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 76513,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 2920980,
+        "item_id": "B021",
+        "lane": "B",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 78000,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 3010260,
+        "item_id": "A022",
+        "lane": "A",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 79488,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 3099480,
+        "item_id": "B022",
+        "lane": "B",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 80975,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 3188820,
+        "item_id": "A023",
+        "lane": "A",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 82464,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 3277980,
+        "item_id": "B023",
+        "lane": "B",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 83950,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 3547380,
+        "item_id": "A024",
+        "lane": "A",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 88440,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 3636540,
+        "item_id": "B024",
+        "lane": "B",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 89926,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 3725940,
+        "item_id": "A025",
+        "lane": "A",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 91416,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 3815100,
+        "item_id": "B025",
+        "lane": "B",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 92902,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 3904500,
+        "item_id": "A026",
+        "lane": "A",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 94392,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 3993660,
+        "item_id": "B026",
+        "lane": "B",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 95878,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 4082940,
+        "item_id": "A027",
+        "lane": "A",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 97366,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 4172160,
+        "item_id": "B027",
+        "lane": "B",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 98853,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 4261500,
+        "item_id": "A028",
+        "lane": "A",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 100342,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 4350720,
+        "item_id": "B028",
+        "lane": "B",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 101829,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 4440060,
+        "item_id": "A029",
+        "lane": "A",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 103318,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 4529220,
+        "item_id": "B029",
+        "lane": "B",
+        "batch": 2,
+        "first": false,
+        "wet_tick": 104804,
+        "recipe": "R1"
+      }
+    ],
+    "processed": 56,
+    "first": [
+      {
+        "uid": "A000",
+        "recipe": "R1",
+        "batch": 1,
+        "first": true,
+        "destination": "REJECT",
+        "off_spec_good": false,
+        "conforming_good": false
+      },
+      {
+        "uid": "A018",
+        "recipe": "R2",
+        "batch": 2,
+        "first": true,
+        "destination": "QA",
+        "off_spec_good": false,
+        "conforming_good": true
+      },
+      {
+        "uid": "B000",
+        "recipe": "R2",
+        "batch": 1,
+        "first": true,
+        "destination": "QA",
+        "off_spec_good": true,
+        "conforming_good": false
+      },
+      {
+        "uid": "B016",
+        "recipe": "R1",
+        "batch": 2,
+        "first": true,
+        "destination": "QA",
+        "off_spec_good": false,
+        "conforming_good": true
+      }
+    ],
+    "wip": [
+      "A028",
+      "A029",
+      "B028",
+      "B029"
+    ],
+    "projected_counts": {
+      "REJECT": 1,
+      "OUTBOUND": 52,
+      "QA": 3
+    },
+    "unheld_conforming": 52,
+    "conforming_held": [
+      "A018",
+      "B016"
+    ],
+    "off_spec_unheld": []
+  }
+}

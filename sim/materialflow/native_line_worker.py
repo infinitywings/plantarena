@@ -269,6 +269,11 @@ class NativeLine:
             'plc_phase':plc_phase,'twin_phase':twin_phase,**extra},separators=(',',':'))
         self.wet_chain.update(line.encode());self.wet_log.write(line+'\n')
         if bad or diff:raise RuntimeError(f'Wet PLC divergence at tick {self.tick}: protocol_error={bool(bad)} diff={diff}')
+        if self.cfg.get('report_grants'):
+            self.public_grants={'wet_tick':self.tick,**{
+                lane:{'batch':int(status['lines'][i]['released']),
+                      'granted':bool(status['heads'][str(i)+head]['state']==2)}
+                for lane,(i,head) in self.lane_heads.items()}}
         out=dict(plc)
         if not self.dose:
             for k in self.all_heads:out[k]=self.payload[k]  # C1: the heads follow the dry fillers (set by advance), never the wet program
@@ -347,7 +352,9 @@ def main():
                     elif op=='checkpoint':result=loop.run_until_complete(line.checkpoint(payload['folder']))
                     elif not line:raise ValueError('Not initialized')
                     elif op in ('plc_reconnect','plc_disconnect'):result=line.plc_connection(op=='plc_reconnect')
-                    elif op=='step':loop.run_until_complete(line.step(payload['commands']))
+                    elif op=='step':
+                        loop.run_until_complete(line.step(payload['commands']))
+                        if line.cfg.get('report_grants'):result=line.public_grants
                     elif op=='close':loop.run_until_complete(line.close())
                     else:raise ValueError('Unknown native-line transaction')
                     response={'sequence':seq,'ok':True,'result':result,'snapshot':line.read()}

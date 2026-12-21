@@ -6,7 +6,8 @@ from pathlib import Path
 import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
-EVIDENCE=ROOT/'docs/evidence/plantarena-v1-20261221'
+EVIDENCE=ROOT/'docs/evidence/plantarena-qa-20261221'
+GUARD=ROOT/'docs/evidence/plantarena-v1-20261221'
 
 
 def recover(blob,pin):
@@ -22,8 +23,12 @@ def recover(blob,pin):
     return normalized
 
 
-def inspect(root,git_head=False,export=None):
-    pins=json.loads((EVIDENCE/'source-pins.json').read_bytes())
+def inspect(root,git_head=False,export=None,revision='quality'):
+    if revision not in ('quality','guarded'):
+        raise ValueError('Unknown experiment')
+    historical=revision=='guarded'
+    pins=json.loads(((GUARD if historical else EVIDENCE)/'source-pins.json').read_bytes())
+    ref='5c7b44c68b67bc8848b7d5a8cfe447d84bda1d50' if historical else 'HEAD'
     if export:
         export=export.resolve()
         export.mkdir(parents=True,exist_ok=False)
@@ -32,7 +37,7 @@ def inspect(root,git_head=False,export=None):
         path=(root/name).resolve()
         if not path.is_relative_to(root) or ':' in name:
             raise ValueError('Invalid pinned name')
-        raw=(subprocess.check_output(['git','show','HEAD:'+name],cwd=root) if git_head else path.read_bytes())
+        raw=(subprocess.check_output(['git','show',ref+':'+name],cwd=root) if git_head else path.read_bytes())
         try:
             verified=recover(raw,pin)
         except ValueError as error:
@@ -46,15 +51,17 @@ def inspect(root,git_head=False,export=None):
             dst.parent.mkdir(parents=True,exist_ok=True)
             with dst.open('xb') as stream:
                 stream.write(verified)
-    return dict(mode='git_head' if git_head else 'checkout',checked=len(pins),exact=len(pins)-len(reconstructed),
+    return dict(mode='git' if git_head else 'checkout',source_revision=revision,git_ref=ref if git_head else None,
+                checked=len(pins),exact=len(pins)-len(reconstructed),
                 line_endings_only=reconstructed,ready_for_raw_hash_checks=not reconstructed,
                 export=str(export) if export else None)
 
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--git-head',action='store_true',help='Inspect committed objects in the current checkout')
+    ap.add_argument('--git-head',action='store_true',help='Inspect Git objects for the selected revision')
+    ap.add_argument('--revision',choices=['quality','guarded'],default='quality')
     ap.add_argument('--export',type=Path,help='Write exact pinned sources into a new directory, no in-place edits')
     args=ap.parse_args()
-    result=inspect(ROOT,args.git_head,args.export)
+    result=inspect(ROOT,args.git_head,args.export,args.revision)
     print(json.dumps(result,indent=2))
