@@ -1,0 +1,132 @@
+{
+  "version": "S1-diagnostics-v2",
+  "admitted": false,
+  "original_passed": true,
+  "original_failed": {},
+  "source": {
+    "s1_readback_v2.py": "b4ddfdb8dc4b3dda865e8d7dd9b46b4913bbb73f087e9ae62260b3336392a6db",
+    "audit_s1_grants.py": "aeae0377d0e8079c088498f69e139599c3cf9f8da4c0aed2f626fd23d896c3de",
+    "audit_native_filling.py": "02198f5ec4b29907c5ad0d876d9461ea13da28b0b9c368458c61cab84bd36148",
+    "s1_stop_readback.py": "21fb1c39cc48cfe23f8a0d19316cc5bae2ff499c01a5b4417ff3da59043d219a",
+    "s1_product_readback.py": "240e8ea05ee12085da9de9438d6b7417b1369786a9c29a1f9109fc3ef2ee7570",
+    "s1_delta.py": "fc219484d4dfd0bb84474c51777ec744e95c6617ae41c5131acfaef2d58820da"
+  },
+  "original_sha256": "929a5a6df044e51e39e8fd0b173f1626a8c8df1696ee78a490b7ce571ad1a0c1",
+  "production_hold": true,
+  "stop": {
+    "issue": 240000,
+    "start": 400830,
+    "end": 406830,
+    "running": 406890,
+    "ready_at_stop": [],
+    "masks": {
+      "0": 200
+    },
+    "exports": {},
+    "shipments": [],
+    "strict_quiet": true,
+    "journal": {
+      "dry": 33430,
+      "wet": 36003
+    }
+  },
+  "physical_properties": {
+    "scans": 6792,
+    "body_samples": 407520,
+    "mass_updates": 5576,
+    "held_samples": 100,
+    "limits": [
+      1e-06,
+      1e-06,
+      1e-07
+    ],
+    "maximum_mass_com_inertia_error": [
+      8.935356188288779e-08,
+      9.311286741642277e-10,
+      3.4882706575686817e-10
+    ],
+    "packet_count": 13584
+  },
+  "wet": {
+    "held": 100,
+    "transactions": 36109,
+    "balances": {
+      "samples": 36111,
+      "maximum_absolute": [
+        5.386289103626041e-08,
+        1.0929481603604019e-13,
+        0.9281420931220055,
+        0.0
+      ],
+      "limits": [
+        1e-06,
+        1e-11,
+        2,
+        1e-05
+      ],
+      "passed": true
+    }
+  },
+  "request_grant_response": {
+    "passed": true,
+    "whole_testbed_qualified": false,
+    "diagnostic_only": true,
+    "lines": {
+      "A": {
+        "completed": 7,
+        "deferred": [],
+        "response_s_max": 0.0,
+        "responses": 14,
+        "wait_samples": 0
+      },
+      "B": {
+        "completed": 7,
+        "deferred": [],
+        "response_s_max": 0.0,
+        "responses": 14,
+        "wait_samples": 0
+      }
+    },
+    "immediate_request_rule": true
+  },
+  "actual": {
+    "conforming_good": 0,
+    "off_spec_good": [
+      "B000"
+    ],
+    "counts": {
+      "REJECT": 1,
+      "WIP": 12,
+      "GOOD": 1
+    },
+    "startup": {
+      "A": {
+        "initial_hose_mass_kg": 0.03508190278051253,
+        "initial_hose_share": 0.0,
+        "receiver_share": 0.2941903894676079,
+        "simple_displacement_prediction": 0.2839365105165044,
+        "actual_share": 0.28393651051821567,
+        "difference": 1.711242259005985e-12
+      },
+      "B": {
+        "initial_hose_mass_kg": 0.03508190278051253,
+        "initial_hose_share": 0.0,
+        "receiver_share": 0.5892903525270395,
+        "simple_displacement_prediction": 0.568733681688033,
+        "actual_share": 0.5687464562087451,
+        "difference": 1.2774520712133253e-05
+      }
+    },
+    "mixed": {
+      "verified": true,
+      "weak_body": "A000",
+      "joints": 12,
+      "shipped": 2,
+      "routes": {
+        "REJECT": 1,
+        "GOOD": 1
+      }
+    }
+  },
+  "source_file_sha256": "b58df02d824847d59a434846e0984977412d49dabb22ded2eac6d4516f43b77a"
+}

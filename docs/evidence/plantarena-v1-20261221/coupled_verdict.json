@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "lines": [
+    {
+      "name": "run",
+      "passed": true,
+      "detail": "result.json: last shipment and endpoint hold met at 679.200 s"
+    },
+    {
+      "name": "cycle",
+      "passed": true,
+      "detail": "all checks true (declared development exception: admitted_not_development_run)"
+    },
+    {
+      "name": "recording",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "ros2",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "dry_plc_13a",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "job",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "wet",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "dose",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "gate_c_evidence",
+      "passed": true,
+      "detail": "evidence complete"
+    },
+    {
+      "name": "gate_c_13b",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "boundary",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "filler_head",
+      "passed": true,
+      "detail": "output written"
+    },
+    {
+      "name": "filled_grip",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "d3_feedforward",
+      "passed": true,
+      "detail": "output written"
+    },
+    {
+      "name": "joint_stop",
+      "passed": true,
+      "detail": "see stop.json"
+    },
+    {
+      "name": "product_evidence",
+      "passed": true,
+      "detail": "Reconstructed grade is reported separately from mechanical custody"
+    }
+  ],
+  "whole_testbed_qualified": false,
+  "reader_exit_codes": {
+    "cycle_audit": 1,
+    "recording_audit": 0,
+    "ros2_readback": 0,
+    "dry_plc_readback": 0,
+    "job_readback": 0,
+    "wet_readback": 0,
+    "dose_readback": 0,
+    "evidence": 0,
+    "gate_c_readback": 0,
+    "boundary_readback": 0,
+    "filler_head": 0,
+    "filled_grip_readback": 0,
+    "diag_d3_feedforward": 0
+  },
+  "mixed_checked": true,
+  "quality": {
+    "all_good_route_within_spec": false,
+    "conforming_good": 0,
+    "off_spec_good": [
+      "B000"
+    ],
+    "off_spec_good_kg": 1.0056797143251133
+  },
+  "development_readback_only": true,
+  "source_file_sha256": "929a5a6df044e51e39e8fd0b173f1626a8c8df1696ee78a490b7ce571ad1a0c1"
+}
