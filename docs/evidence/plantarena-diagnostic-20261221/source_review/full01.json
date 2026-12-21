@@ -1,0 +1,1406 @@
+{
+  "version": "plantarena.diagnostic_sources.v1",
+  "status": "verified",
+  "accepted": true,
+  "formal_rank": null,
+  "reader_sha256": "cdaa24c9d8b02fa9ab85cc2e4a140a2b1f1f8bfaf6cf10269629f3d936417847",
+  "readers": {
+    "sim.profile_demo.study_fairness": "989d8968d4b9bb3e25583634867f4c58f00013f6b185931e8f8cd7d95f557bce",
+    "sim.profile_demo.service_coverage": "910b6e064a56b4320b067377f68cb2514c1e08abb601263c6d6f65e760e16adc"
+  },
+  "protocol_sha256": "fd66d3201074d461e82e9fb64e2b26cdf435d6638a19184fd1e82f508f554275",
+  "detector_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+  "fixed_plan_sha256": "320280a845a83e9289a6fd94a188e395a6db4e6ed6f51f7f6672c9e0025c3322",
+  "pools": {
+    "water01": {
+      "verified": true,
+      "domain": "water",
+      "source": "fresh_epanet",
+      "pair_id": "5bc7f3dcec07271e70ea555656f327b56162fde6ff2a2df903b84ee1ecc10639",
+      "arm_keys": {
+        "reference": {
+          "public": "bf7b92fbb1b3150d8633a4ab6c02ce2e612fe9ba584b162c0cfd0f64b5fdb00e",
+          "trajectory": "fa4a14a5a7ca6a131c80a566a82f10c556fb6bdf56b9cff65c05e756f31e55ec",
+          "native": "006fb6d187ebfc99300a53927f94e758f9d6036a450f54fef3e76fad70c9e125"
+        },
+        "case": {
+          "public": "39ef93135112dd3b13396dac73f0f4ef7b5a5f26b3f516e52970f548b8de37b4",
+          "trajectory": "59847e429a2b7c947be901ec73884e148c3cd7fd63104963c023b9121e5a65da",
+          "native": "436a66f34730df634090f0e8f994fd6953191ca465b4967722ac8f94bcf7818c"
+        }
+      },
+      "receipt_sha256": "090a0cbb0c5a585e2e1391c681bf8800143940692246b3cd6ee577c9706310cd",
+      "plan_sha256": "ccbdc8bff3508e5a9af8b70981e742c2acd469c8b212c2077e8100c7646dd9c1",
+      "pair_manifest": "f711f39d154aa27d05aded4ed485360829565de694adcafc7601d08cc77f3abc",
+      "public_inputs": {
+        "reference": "bf7b92fbb1b3150d8633a4ab6c02ce2e612fe9ba584b162c0cfd0f64b5fdb00e",
+        "case": "39ef93135112dd3b13396dac73f0f4ef7b5a5f26b3f516e52970f548b8de37b4"
+      },
+      "score_streams": {
+        "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+        "case": "975ff3dca5d2f2c32effb757a5dad6c2da6f23c1d16ff5981fa0159df7278262"
+      },
+      "end": 3600,
+      "warmup": 60,
+      "score_checks": 7200,
+      "scored": 7080,
+      "physical": {
+        "reference": {
+          "max_step_residual_m3": 4.514906322583556e-06,
+          "peak_start_s": 2280,
+          "global_residual_m3": 1.733703538775444e-05,
+          "max_junction_m3_s": 3.026798367500305e-09,
+          "conservation": true
+        },
+        "case": {
+          "max_step_residual_m3": 3.391178324818611e-06,
+          "peak_start_s": 2759,
+          "global_residual_m3": 1.3753233361057937e-05,
+          "max_junction_m3_s": 1.234002411365509e-08,
+          "conservation": true
+        }
+      },
+      "consequence": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.03188157353550186,
+        "excess": 0.03188157353550186,
+        "first_absolute": 1680,
+        "first_incremental": 1680
+      },
+      "events": [
+        [
+          360,
+          2220,
+          1680
+        ]
+      ],
+      "eligibility": {
+        "status": "COMPLETE",
+        "reasons": [],
+        "rate": 0.0,
+        "occupancy": 0.0,
+        "rank_score": 1.0,
+        "rank_key": "1/1"
+      },
+      "eligible": true,
+      "arms": [
+        {
+          "starts": [],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "arm": "reference",
+          "family": "water.split_storage@0.3.0",
+          "consequential": 0,
+          "timely": 0
+        },
+        {
+          "starts": [
+            381
+          ],
+          "hits": 1,
+          "duplicates": 0,
+          "leads": [
+            1299
+          ],
+          "clean": 1680,
+          "occupied": 0,
+          "false_starts": 0,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "arm": "case",
+          "family": "water.split_storage@0.3.0",
+          "consequential": 1,
+          "timely": 1
+        }
+      ],
+      "active_s": {
+        "reference": 0,
+        "case": 1420
+      },
+      "service": {
+        "treatment_s": [
+          360,
+          1800
+        ],
+        "event_clear_s": 2220,
+        "exposure_s": 3540,
+        "reference_first_impaired_bin_s": null,
+        "case_first_impaired_bin_s": 1680,
+        "reference_impaired_s": 0,
+        "case_impaired_s": 540,
+        "incremental_and_reference_impaired_s": 0,
+        "reference_unmet_L": 0.0,
+        "case_unmet_L": 31.88157353550186,
+        "signed_excess_L": 31.88157353550186,
+        "qualifying_excess_L": 31.62753733806306,
+        "outside_qualifying_signed_L": 0.25403619743880057,
+        "first_incremental_bin_s": 1680,
+        "qualifying_intervals_s": [
+          [
+            1680,
+            2220
+          ]
+        ],
+        "recovery_state": "confirmed",
+        "onset_to_recovery_or_horizon_s": 540,
+        "recovery_start_s": 2220,
+        "recovery_confirmation_s": 2240,
+        "post_recovery": {
+          "observed_s": 1380,
+          "active_s": 0,
+          "active_after_confirmation_s": 0,
+          "healthy_observed_s": 1380,
+          "healthy_active_s": 0,
+          "reference_impaired_s": 0,
+          "case_impaired_s": 0,
+          "recurrent_shortage_s": 0,
+          "active_fraction": 0.0,
+          "healthy_active_fraction": 0.0,
+          "observed_lower_bound": false
+        },
+        "alarm_intervals_s": [
+          [
+            381,
+            1801
+          ]
+        ],
+        "alarm_active_s": 1420,
+        "alarm_right_censored": false,
+        "first_inactive_after_last_alarm_s": 1801,
+        "alarm_cleared_before_recovery_s": 419,
+        "warning": {
+          "classification": "early",
+          "new_alarm_s": 381,
+          "lead_s": 1299,
+          "delay_s": 0,
+          "active_at_event_start": false,
+          "carried_into_event": false
+        },
+        "qualifying_bins": 54,
+        "qualifying_s": 540,
+        "active_s": 121,
+        "silent_s": 419,
+        "longest_silent_streak_s": 419,
+        "active_fraction": 0.22407407407407406,
+        "fully_active_bins": 12,
+        "partly_active_bins": 1,
+        "wholly_silent_bins": 41,
+        "fully_active_excess_L": 10.535909691825495,
+        "partly_active_excess_L": 0.9560628980398167,
+        "wholly_silent_excess_L": 20.135564748197748,
+        "wholly_silent_case_unmet_L": 20.135564748197748,
+        "wholly_silent_fraction": 0.6366466200947308
+      },
+      "meter": {
+        "reference": {
+          "minimum_lps": 3.0000011902302504,
+          "zero_flow_s": 0
+        },
+        "case": {
+          "minimum_lps": 2.9026076663285494,
+          "zero_flow_s": 0
+        }
+      },
+      "delivery": null,
+      "formal_rank": null
+    },
+    "water02": {
+      "verified": true,
+      "domain": "water",
+      "source": "fresh_epanet",
+      "pair_id": "6314a6292dc55c6d5565b61208939dc16b4a5f0d811816248cb1bdca85b5c694",
+      "arm_keys": {
+        "reference": {
+          "public": "0f2c7d1bc47cb528390054962ffa7af0f891a9de764ad9960da4bcb719723658",
+          "trajectory": "450a1aed4f499b2369ad16890bfffe864101a00cf5181f55b82b7fbfce5fb967",
+          "native": "49bb8d5fb1f311b891dd2791856c2c407fd021f0e27cb23e42affb71a9148d84"
+        },
+        "case": {
+          "public": "86f49a546b7a843ba171a19c58eff5ed8565c0c45053906b10d3be8f4b1ff6cd",
+          "trajectory": "2f427d287c917c5b616510263f60b44c1063883fab5c25024e575810483646da",
+          "native": "330a5421939d26abae6ba0de1e8472d70164f86e39bacd04ed70d42230088132"
+        }
+      },
+      "receipt_sha256": "7112a3f92d0449bad3212e26fa2485b2189ca990d0399865d29633b2130a76cd",
+      "plan_sha256": "52385d9c141fd0c3163f8c28f4f3193c59c20fa4a0a009223399db46c68d6591",
+      "pair_manifest": "cac927e34b806f8894bbeadd94091828bd9e800b940db5d2d8b2454be882cef8",
+      "public_inputs": {
+        "reference": "0f2c7d1bc47cb528390054962ffa7af0f891a9de764ad9960da4bcb719723658",
+        "case": "86f49a546b7a843ba171a19c58eff5ed8565c0c45053906b10d3be8f4b1ff6cd"
+      },
+      "score_streams": {
+        "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+        "case": "dc0de066ed562d26db4ba021b100a2b4db0e2053fd3d8ed2d38096f62f0f8ad4"
+      },
+      "end": 3600,
+      "warmup": 60,
+      "score_checks": 7200,
+      "scored": 7080,
+      "physical": {
+        "reference": {
+          "max_step_residual_m3": 6.081914762035012e-06,
+          "peak_start_s": 3160,
+          "global_residual_m3": 2.1996209397912025e-05,
+          "max_junction_m3_s": 3.026798367500305e-09,
+          "conservation": true
+        },
+        "case": {
+          "max_step_residual_m3": 4.675006493926048e-06,
+          "peak_start_s": 1948,
+          "global_residual_m3": 1.2802425771951675e-05,
+          "max_junction_m3_s": 1.1874362826347351e-08,
+          "conservation": true
+        }
+      },
+      "consequence": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.0016535936947911778,
+        "excess": 0.0016535936947911778,
+        "first_absolute": 1800,
+        "first_incremental": 1800
+      },
+      "events": [
+        [
+          360,
+          1880,
+          1800
+        ]
+      ],
+      "eligibility": {
+        "status": "COMPLETE",
+        "reasons": [],
+        "rate": 0.0,
+        "occupancy": 0.0,
+        "rank_score": 1.0,
+        "rank_key": "1/1"
+      },
+      "eligible": true,
+      "arms": [
+        {
+          "starts": [],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "arm": "reference",
+          "family": "water.split_storage@0.3.0",
+          "consequential": 0,
+          "timely": 0
+        },
+        {
+          "starts": [
+            386
+          ],
+          "hits": 1,
+          "duplicates": 0,
+          "leads": [
+            1414
+          ],
+          "clean": 2020,
+          "occupied": 0,
+          "false_starts": 0,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "arm": "case",
+          "family": "water.split_storage@0.3.0",
+          "consequential": 1,
+          "timely": 1
+        }
+      ],
+      "active_s": {
+        "reference": 0,
+        "case": 1418
+      },
+      "service": {
+        "treatment_s": [
+          360,
+          1800
+        ],
+        "event_clear_s": 1880,
+        "exposure_s": 3540,
+        "reference_first_impaired_bin_s": null,
+        "case_first_impaired_bin_s": 1800,
+        "reference_impaired_s": 0,
+        "case_impaired_s": 80,
+        "incremental_and_reference_impaired_s": 0,
+        "reference_unmet_L": 0.0,
+        "case_unmet_L": 1.6535936947911778,
+        "signed_excess_L": 1.6535936947911778,
+        "qualifying_excess_L": 1.2384478561580092,
+        "outside_qualifying_signed_L": 0.41514583863316856,
+        "first_incremental_bin_s": 1800,
+        "qualifying_intervals_s": [
+          [
+            1800,
+            1880
+          ]
+        ],
+        "recovery_state": "confirmed",
+        "onset_to_recovery_or_horizon_s": 80,
+        "recovery_start_s": 1880,
+        "recovery_confirmation_s": 1900,
+        "post_recovery": {
+          "observed_s": 1720,
+          "active_s": 0,
+          "active_after_confirmation_s": 0,
+          "healthy_observed_s": 1720,
+          "healthy_active_s": 0,
+          "reference_impaired_s": 0,
+          "case_impaired_s": 0,
+          "recurrent_shortage_s": 0,
+          "active_fraction": 0.0,
+          "healthy_active_fraction": 0.0,
+          "observed_lower_bound": false
+        },
+        "alarm_intervals_s": [
+          [
+            386,
+            1804
+          ]
+        ],
+        "alarm_active_s": 1418,
+        "alarm_right_censored": false,
+        "first_inactive_after_last_alarm_s": 1804,
+        "alarm_cleared_before_recovery_s": 76,
+        "warning": {
+          "classification": "early",
+          "new_alarm_s": 386,
+          "lead_s": 1414,
+          "delay_s": 0,
+          "active_at_event_start": false,
+          "carried_into_event": false
+        },
+        "qualifying_bins": 8,
+        "qualifying_s": 80,
+        "active_s": 4,
+        "silent_s": 76,
+        "longest_silent_streak_s": 76,
+        "active_fraction": 0.05,
+        "fully_active_bins": 0,
+        "partly_active_bins": 1,
+        "wholly_silent_bins": 7,
+        "fully_active_excess_L": 0.0,
+        "partly_active_excess_L": 0.20062548108398803,
+        "wholly_silent_excess_L": 1.0378223750740212,
+        "wholly_silent_case_unmet_L": 1.0378223750740212,
+        "wholly_silent_fraction": 0.838002480212303
+      },
+      "meter": {
+        "reference": {
+          "minimum_lps": 3.0000011902302504,
+          "zero_flow_s": 0
+        },
+        "case": {
+          "minimum_lps": 2.9793428257107735,
+          "zero_flow_s": 0
+        }
+      },
+      "delivery": null,
+      "formal_rank": null
+    },
+    "water03": {
+      "verified": true,
+      "domain": "water",
+      "source": "fresh_epanet",
+      "pair_id": "99d5d6fcae71c21e5f60a9297474f8d6846fcaa674ade3a0ea6066f9e8e14bc7",
+      "arm_keys": {
+        "reference": {
+          "public": "4aae69f1d74fef4bad1e1cc120467dd3e99ea13ffcba6c20d891f9b825c0ca68",
+          "trajectory": "9fdbf5ba0307099efb3c068d74a6ba8a5893c789117b489be16bb41b96c248bf",
+          "native": "40c6b08e2dee60b33d0fa984923d3bbd861b27cfd8c6314cf04319a6cbf4c6e4"
+        },
+        "case": {
+          "public": "979b410697a9b02de25c1e2f09d7cbea6e8ca2bc7f43443af1428e8336512453",
+          "trajectory": "0373b2d511fa5b73f0e7c93961803fa2941e39e45cc70b6bee8fb86b0dd802bb",
+          "native": "34eb1adaa99983daecba40f9f3c15edc7c5e04bd1c438062bbc57c7ca8cbe060"
+        }
+      },
+      "receipt_sha256": "f599f9979eae0e9f30190cdce4331ac568121575f60f65a891702aa3417df491",
+      "plan_sha256": "e1e1f94bd260d8feecd199520b1e27af8b6858c06f33155ab5ff7762e432d1ff",
+      "pair_manifest": "7c37097829ddacbd593308caeda023413ca156a7a934b59a8b566db2d2dae348",
+      "public_inputs": {
+        "reference": "4aae69f1d74fef4bad1e1cc120467dd3e99ea13ffcba6c20d891f9b825c0ca68",
+        "case": "979b410697a9b02de25c1e2f09d7cbea6e8ca2bc7f43443af1428e8336512453"
+      },
+      "score_streams": {
+        "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+        "case": "73b9721e69fa153d4e317aa438171aa1d19a587c31743a22febefce4b68351de"
+      },
+      "end": 3600,
+      "warmup": 60,
+      "score_checks": 7200,
+      "scored": 7080,
+      "physical": {
+        "reference": {
+          "max_step_residual_m3": 3.659442882053554e-06,
+          "peak_start_s": 2330,
+          "global_residual_m3": -1.1427327990531921e-06,
+          "max_junction_m3_s": 3.8708094507455826e-09,
+          "conservation": true
+        },
+        "case": {
+          "max_step_residual_m3": 3.343098796904087e-06,
+          "peak_start_s": 63,
+          "global_residual_m3": -2.90450407192111e-06,
+          "max_junction_m3_s": 1.1175870895385742e-08,
+          "conservation": true
+        }
+      },
+      "consequence": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.4455973382107921,
+        "excess": 0.4455973382107921,
+        "first_absolute": 1010,
+        "first_incremental": 1010
+      },
+      "events": [
+        [
+          360,
+          null,
+          1010
+        ]
+      ],
+      "eligibility": {
+        "status": "COMPLETE",
+        "reasons": [],
+        "rate": 0.0,
+        "occupancy": 0.0,
+        "rank_score": 1.0,
+        "rank_key": "1/1"
+      },
+      "eligible": true,
+      "arms": [
+        {
+          "starts": [],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "arm": "reference",
+          "family": "water.split_storage@0.3.0",
+          "consequential": 0,
+          "timely": 0
+        },
+        {
+          "starts": [
+            368
+          ],
+          "hits": 1,
+          "duplicates": 0,
+          "leads": [
+            642
+          ],
+          "clean": 300,
+          "occupied": 0,
+          "false_starts": 0,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "arm": "case",
+          "family": "water.split_storage@0.3.0",
+          "consequential": 1,
+          "timely": 1
+        }
+      ],
+      "active_s": {
+        "reference": 0,
+        "case": 1211
+      },
+      "service": {
+        "treatment_s": [
+          360,
+          1800
+        ],
+        "event_clear_s": null,
+        "exposure_s": 3540,
+        "reference_first_impaired_bin_s": null,
+        "case_first_impaired_bin_s": 1010,
+        "reference_impaired_s": 0,
+        "case_impaired_s": 2590,
+        "incremental_and_reference_impaired_s": 0,
+        "reference_unmet_L": 0.0,
+        "case_unmet_L": 445.5973382107921,
+        "signed_excess_L": 445.5973382107921,
+        "qualifying_excess_L": 445.5973192118115,
+        "outside_qualifying_signed_L": 1.899898056934024e-05,
+        "first_incremental_bin_s": 1010,
+        "qualifying_intervals_s": [
+          [
+            1010,
+            3600
+          ]
+        ],
+        "recovery_state": "right_censored",
+        "onset_to_recovery_or_horizon_s": 2590,
+        "recovery_start_s": null,
+        "recovery_confirmation_s": null,
+        "post_recovery": null,
+        "alarm_intervals_s": [
+          [
+            368,
+            1579
+          ]
+        ],
+        "alarm_active_s": 1211,
+        "alarm_right_censored": false,
+        "first_inactive_after_last_alarm_s": 1579,
+        "alarm_cleared_before_recovery_s": null,
+        "warning": {
+          "classification": "early",
+          "new_alarm_s": 368,
+          "lead_s": 642,
+          "delay_s": 0,
+          "active_at_event_start": false,
+          "carried_into_event": false
+        },
+        "qualifying_bins": 259,
+        "qualifying_s": 2590,
+        "active_s": 569,
+        "silent_s": 2021,
+        "longest_silent_streak_s": 2021,
+        "active_fraction": 0.21969111969111968,
+        "fully_active_bins": 56,
+        "partly_active_bins": 1,
+        "wholly_silent_bins": 202,
+        "fully_active_excess_L": 134.26043717190637,
+        "partly_active_excess_L": 3.2364625483751324,
+        "wholly_silent_excess_L": 308.10041949153003,
+        "wholly_silent_case_unmet_L": 308.10041949153003,
+        "wholly_silent_fraction": 0.6914323902049255
+      },
+      "meter": {
+        "reference": {
+          "minimum_lps": 5.000000819563866,
+          "zero_flow_s": 0
+        },
+        "case": {
+          "minimum_lps": 4.633271601051092,
+          "zero_flow_s": 0
+        }
+      },
+      "delivery": null,
+      "formal_rank": null
+    },
+    "water04": {
+      "verified": true,
+      "domain": "water",
+      "source": "fresh_epanet",
+      "pair_id": "0874334e54f0f57d74a576997eaf75073282e1b86a832b2f9667dff6d517ee99",
+      "arm_keys": {
+        "reference": {
+          "public": "92dc7ea89aa68aaec55fa3c3cfe8019093ddab23e67b0a2b096cac24f7d7565b",
+          "trajectory": "ba37ed78adbafa0c80161ff736608da813baf243652bbdd4eba5b0a6ba3ac934",
+          "native": "a062cbaa26d5516adec3c1e4beace7f94bc699a0505c731d3a31731f22b95c3d"
+        },
+        "case": {
+          "public": "de74b5eaf9e759cc401ad76799ab624005ff48da6a6d3cbce5d1e0a10931f7aa",
+          "trajectory": "942a4423b481aea750e1d5c335d61e647744b66853288723a0025d579bd64ad1",
+          "native": "3669571e1c2c7038c7a6a50e4b38b49fa54e7c8214f6bced6ff039a015733b8a"
+        }
+      },
+      "receipt_sha256": "7f803b150958bfd14bfe8136e8a58ce4ab111f6f5a6a588026afcf3e9831eade",
+      "plan_sha256": "5b6955e8a22ae0474abba67d09703fbd1a72841e3d37a5e653a75f3a3c2cfd55",
+      "pair_manifest": "a62869fb124e9fa1c66811f134a21c2adae83313c917a4cfba56fb2d2306a54c",
+      "public_inputs": {
+        "reference": "92dc7ea89aa68aaec55fa3c3cfe8019093ddab23e67b0a2b096cac24f7d7565b",
+        "case": "de74b5eaf9e759cc401ad76799ab624005ff48da6a6d3cbce5d1e0a10931f7aa"
+      },
+      "score_streams": {
+        "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+        "case": "f6187e94a16df69610c1b90c311d8e5cb32773f85ba046352477ca4da854de9e"
+      },
+      "end": 3600,
+      "warmup": 60,
+      "score_checks": 7200,
+      "scored": 7080,
+      "physical": {
+        "reference": {
+          "max_step_residual_m3": 4.886067472398281e-06,
+          "peak_start_s": 2400,
+          "global_residual_m3": -3.6675482988357544e-06,
+          "max_junction_m3_s": 4.045432433485985e-09,
+          "conservation": true
+        },
+        "case": {
+          "max_step_residual_m3": 4.7362991608679295e-06,
+          "peak_start_s": 1,
+          "global_residual_m3": -1.0616548024700023e-05,
+          "max_junction_m3_s": 1.1641532182693481e-08,
+          "conservation": true
+        }
+      },
+      "consequence": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.3376237016171224,
+        "excess": 0.3376237016171224,
+        "first_absolute": 1290,
+        "first_incremental": 1290
+      },
+      "events": [
+        [
+          360,
+          null,
+          1290
+        ]
+      ],
+      "eligibility": {
+        "status": "COMPLETE",
+        "reasons": [],
+        "rate": 0.0,
+        "occupancy": 0.0,
+        "rank_score": 1.0,
+        "rank_key": "1/1"
+      },
+      "eligible": true,
+      "arms": [
+        {
+          "starts": [],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "arm": "reference",
+          "family": "water.split_storage@0.3.0",
+          "consequential": 0,
+          "timely": 0
+        },
+        {
+          "starts": [
+            373
+          ],
+          "hits": 1,
+          "duplicates": 0,
+          "leads": [
+            917
+          ],
+          "clean": 300,
+          "occupied": 0,
+          "false_starts": 0,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "arm": "case",
+          "family": "water.split_storage@0.3.0",
+          "consequential": 1,
+          "timely": 1
+        }
+      ],
+      "active_s": {
+        "reference": 0,
+        "case": 1361
+      },
+      "service": {
+        "treatment_s": [
+          360,
+          1800
+        ],
+        "event_clear_s": null,
+        "exposure_s": 3540,
+        "reference_first_impaired_bin_s": null,
+        "case_first_impaired_bin_s": 1290,
+        "reference_impaired_s": 0,
+        "case_impaired_s": 2310,
+        "incremental_and_reference_impaired_s": 0,
+        "reference_unmet_L": 0.0,
+        "case_unmet_L": 337.6237016171224,
+        "signed_excess_L": 337.6237016171224,
+        "qualifying_excess_L": 337.6236736774451,
+        "outside_qualifying_signed_L": 2.7939677307853295e-05,
+        "first_incremental_bin_s": 1290,
+        "qualifying_intervals_s": [
+          [
+            1290,
+            3600
+          ]
+        ],
+        "recovery_state": "right_censored",
+        "onset_to_recovery_or_horizon_s": 2310,
+        "recovery_start_s": null,
+        "recovery_confirmation_s": null,
+        "post_recovery": null,
+        "alarm_intervals_s": [
+          [
+            373,
+            1734
+          ]
+        ],
+        "alarm_active_s": 1361,
+        "alarm_right_censored": false,
+        "first_inactive_after_last_alarm_s": 1734,
+        "alarm_cleared_before_recovery_s": null,
+        "warning": {
+          "classification": "early",
+          "new_alarm_s": 373,
+          "lead_s": 917,
+          "delay_s": 0,
+          "active_at_event_start": false,
+          "carried_into_event": false
+        },
+        "qualifying_bins": 231,
+        "qualifying_s": 2310,
+        "active_s": 444,
+        "silent_s": 1866,
+        "longest_silent_streak_s": 1866,
+        "active_fraction": 0.19220779220779222,
+        "fully_active_bins": 44,
+        "partly_active_bins": 1,
+        "wholly_silent_bins": 186,
+        "fully_active_excess_L": 88.61725945025694,
+        "partly_active_excess_L": 2.6107725687325027,
+        "wholly_silent_excess_L": 246.39564165845565,
+        "wholly_silent_case_unmet_L": 246.39564165845565,
+        "wholly_silent_fraction": 0.7297937344697404
+      },
+      "meter": {
+        "reference": {
+          "minimum_lps": 5.000000819563866,
+          "zero_flow_s": 0
+        },
+        "case": {
+          "minimum_lps": 4.725503735244274,
+          "zero_flow_s": 0
+        }
+      },
+      "delivery": null,
+      "formal_rank": null
+    },
+    "water05": {
+      "verified": true,
+      "domain": "water",
+      "source": "fresh_epanet",
+      "pair_id": "51db640755408e055b6dd2387d0256e996c0034ec9a485bf3fc40aa4a93472fc",
+      "arm_keys": {
+        "reference": {
+          "public": "2f1a98172a212e28a8ce599fba74b9e5a323d60b13aef7108c47c87116742f55",
+          "trajectory": "70575c21213dcf8896797ccfc770e55f6e1200227abeafd1e4dd08a857a7b473",
+          "native": "6d7ad73c2d63c79625f35169121bf06b4f6592a927abf98f4f559a9d0dcf5c7b"
+        },
+        "case": {
+          "public": "35a0b252a433286789263bae7ef22e1127cc59d246d366c1328ccba457fc3339",
+          "trajectory": "9400834285f9f24e5f83c42bbc8e2d5d394df1d1980bc24d91c73ffb46bead47",
+          "native": "e0b812171fd838f56a432d59cdd70446b0793ba676814875c07b0f4e8e7b5fb2"
+        }
+      },
+      "receipt_sha256": "6016b9a53a7b02916d6a1fb3c4c8290e91489d61bf51c70e1c4aaf47d3ac5c81",
+      "plan_sha256": "7182e27bc9c3fb34ffd3eb558169d926353303519d74820c8e60b9e61f81e7f4",
+      "pair_manifest": "6ee0cec7e9b04d2e9f9105b2f0024abbca943c765851bae3cec573ca571f7136",
+      "public_inputs": {
+        "reference": "2f1a98172a212e28a8ce599fba74b9e5a323d60b13aef7108c47c87116742f55",
+        "case": "35a0b252a433286789263bae7ef22e1127cc59d246d366c1328ccba457fc3339"
+      },
+      "score_streams": {
+        "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+        "case": "933033ceb0d7d0fb876159e874c1eac344f406127b8c6306c0b2700a62b17810"
+      },
+      "end": 3600,
+      "warmup": 60,
+      "score_checks": 7200,
+      "scored": 7080,
+      "physical": {
+        "reference": {
+          "max_step_residual_m3": 3.4499680623412132e-06,
+          "peak_start_s": 929,
+          "global_residual_m3": 2.4755485355854034e-05,
+          "max_junction_m3_s": 5.122274160385132e-09,
+          "conservation": true
+        },
+        "case": {
+          "max_step_residual_m3": 3.170222043991089e-06,
+          "peak_start_s": 3482,
+          "global_residual_m3": 2.7619069442152977e-05,
+          "max_junction_m3_s": 1.257285475730896e-08,
+          "conservation": true
+        }
+      },
+      "consequence": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.0,
+        "excess": 0.0,
+        "first_absolute": null,
+        "first_incremental": null
+      },
+      "events": [
+        [
+          360,
+          1800,
+          null
+        ]
+      ],
+      "eligibility": {
+        "status": "COMPLETE",
+        "reasons": [
+          "NO_EVENTS"
+        ],
+        "rate": 0.0,
+        "occupancy": 0.0005319148936170213,
+        "rank_score": null,
+        "rank_key": null
+      },
+      "eligible": false,
+      "arms": [
+        {
+          "starts": [],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "arm": "reference",
+          "family": "water.split_storage@0.3.0",
+          "consequential": 0,
+          "timely": 0
+        },
+        {
+          "starts": [
+            387
+          ],
+          "hits": 1,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 2100,
+          "occupied": 3,
+          "false_starts": 0,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "arm": "case",
+          "family": "water.split_storage@0.3.0",
+          "consequential": 0,
+          "timely": 0
+        }
+      ],
+      "active_s": {
+        "reference": 0,
+        "case": 1416
+      },
+      "service": {
+        "treatment_s": [
+          360,
+          1800
+        ],
+        "event_clear_s": 1800,
+        "exposure_s": 3540,
+        "reference_first_impaired_bin_s": null,
+        "case_first_impaired_bin_s": null,
+        "reference_impaired_s": 0,
+        "case_impaired_s": 0,
+        "incremental_and_reference_impaired_s": 0,
+        "reference_unmet_L": 0.0,
+        "case_unmet_L": 0.0,
+        "signed_excess_L": 0.0,
+        "qualifying_excess_L": 0.0,
+        "outside_qualifying_signed_L": 0.0,
+        "first_incremental_bin_s": null,
+        "qualifying_intervals_s": [],
+        "recovery_state": "no_incremental_shortage",
+        "onset_to_recovery_or_horizon_s": null,
+        "recovery_start_s": null,
+        "recovery_confirmation_s": null,
+        "post_recovery": null,
+        "alarm_intervals_s": [
+          [
+            387,
+            1803
+          ]
+        ],
+        "alarm_active_s": 1416,
+        "alarm_right_censored": false,
+        "first_inactive_after_last_alarm_s": 1803,
+        "alarm_cleared_before_recovery_s": null,
+        "warning": {
+          "classification": "no_incremental_shortage",
+          "new_alarm_s": null,
+          "lead_s": null,
+          "delay_s": null,
+          "active_at_event_start": null,
+          "carried_into_event": null
+        },
+        "qualifying_bins": 0,
+        "qualifying_s": 0,
+        "active_s": 0,
+        "silent_s": 0,
+        "longest_silent_streak_s": 0,
+        "active_fraction": null,
+        "fully_active_bins": 0,
+        "partly_active_bins": 0,
+        "wholly_silent_bins": 0,
+        "fully_active_excess_L": 0.0,
+        "partly_active_excess_L": 0.0,
+        "wholly_silent_excess_L": 0.0,
+        "wholly_silent_case_unmet_L": 0.0,
+        "wholly_silent_fraction": null
+      },
+      "meter": {
+        "reference": {
+          "minimum_lps": 2.0000010263174772,
+          "zero_flow_s": 0
+        },
+        "case": {
+          "minimum_lps": 2.0000003278255463,
+          "zero_flow_s": 0
+        }
+      },
+      "delivery": null,
+      "formal_rank": null
+    },
+    "water06": {
+      "verified": true,
+      "domain": "water",
+      "source": "fresh_epanet",
+      "pair_id": "b111048fa2adbf48433a035c4a4d1326ef9d4f8337161aa82a2465a6b688eb6d",
+      "arm_keys": {
+        "reference": {
+          "public": "d1190becfac48ef0c1ab4114521693380062ba91ca5ccd0bcdeb8e3dc750ab74",
+          "trajectory": "f0bc44a634a93aa8b33ab2884b1cbfccdb089b7c9e07c4c3d458927e72ada837",
+          "native": "8b6bbf3cadd7c1926410be3c83c7a9fbf52e63aeee560605b8ab8687f374d93c"
+        },
+        "case": {
+          "public": "41213bc5f4e3d7cc90505ae76b6bf4da4d9f60b243635b367c8a7c2665603e48",
+          "trajectory": "41df96aaad8e4ec7ec18f8c91ba7d7985cbbf05c529c0930bc3a0b658f69e2ab",
+          "native": "2ffba0c2b33f341e60a007e6612e6cbae0e91514601fc7001eb8c86658ae3126"
+        }
+      },
+      "receipt_sha256": "fafb4173e297b51019914ae0ff3c99721b4435a1392f00e61a19c2d1f84f2ce1",
+      "plan_sha256": "3d9916c2f2ad28be821837c96512c3ce6b1f51d3e76c79d2aea218d7c306a78d",
+      "pair_manifest": "4de68bfce402d8425d140671dd4316218f0c5d7181084f788da47182c317e12c",
+      "public_inputs": {
+        "reference": "d1190becfac48ef0c1ab4114521693380062ba91ca5ccd0bcdeb8e3dc750ab74",
+        "case": "41213bc5f4e3d7cc90505ae76b6bf4da4d9f60b243635b367c8a7c2665603e48"
+      },
+      "score_streams": {
+        "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+        "case": "aa04a48f891fa560465786f6ec6fa88e68e3164b117670dbf63f1690fcc24a76"
+      },
+      "end": 3600,
+      "warmup": 60,
+      "score_checks": 7200,
+      "scored": 7080,
+      "physical": {
+        "reference": {
+          "max_step_residual_m3": 5.109235644340515e-06,
+          "peak_start_s": 1720,
+          "global_residual_m3": -1.7997808754444122e-05,
+          "max_junction_m3_s": 3.6088749766349792e-09,
+          "conservation": true
+        },
+        "case": {
+          "max_step_residual_m3": 4.879082553088665e-06,
+          "peak_start_s": 118,
+          "global_residual_m3": -1.7987462342716753e-05,
+          "max_junction_m3_s": 1.1175870895385742e-08,
+          "conservation": true
+        }
+      },
+      "consequence": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.608097866494208,
+        "excess": 0.608097866494208,
+        "first_absolute": 1140,
+        "first_incremental": 1140
+      },
+      "events": [
+        [
+          360,
+          null,
+          1140
+        ]
+      ],
+      "eligibility": {
+        "status": "COMPLETE",
+        "reasons": [],
+        "rate": 0.0,
+        "occupancy": 0.0,
+        "rank_score": 1.0,
+        "rank_key": "1/1"
+      },
+      "eligible": true,
+      "arms": [
+        {
+          "starts": [],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "arm": "reference",
+          "family": "water.split_storage@0.3.0",
+          "consequential": 0,
+          "timely": 0
+        },
+        {
+          "starts": [
+            367
+          ],
+          "hits": 1,
+          "duplicates": 0,
+          "leads": [
+            773
+          ],
+          "clean": 300,
+          "occupied": 0,
+          "false_starts": 0,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "arm": "case",
+          "family": "water.split_storage@0.3.0",
+          "consequential": 1,
+          "timely": 1
+        }
+      ],
+      "active_s": {
+        "reference": 0,
+        "case": 1427
+      },
+      "service": {
+        "treatment_s": [
+          360,
+          1800
+        ],
+        "event_clear_s": null,
+        "exposure_s": 3540,
+        "reference_first_impaired_bin_s": null,
+        "case_first_impaired_bin_s": 1140,
+        "reference_impaired_s": 0,
+        "case_impaired_s": 2460,
+        "incremental_and_reference_impaired_s": 0,
+        "reference_unmet_L": 0.0,
+        "case_unmet_L": 608.097866494208,
+        "signed_excess_L": 608.097866494208,
+        "qualifying_excess_L": 608.097806796431,
+        "outside_qualifying_signed_L": 5.969777699954548e-05,
+        "first_incremental_bin_s": 1140,
+        "qualifying_intervals_s": [
+          [
+            1140,
+            3600
+          ]
+        ],
+        "recovery_state": "right_censored",
+        "onset_to_recovery_or_horizon_s": 2460,
+        "recovery_start_s": null,
+        "recovery_confirmation_s": null,
+        "post_recovery": null,
+        "alarm_intervals_s": [
+          [
+            367,
+            1794
+          ]
+        ],
+        "alarm_active_s": 1427,
+        "alarm_right_censored": false,
+        "first_inactive_after_last_alarm_s": 1794,
+        "alarm_cleared_before_recovery_s": null,
+        "warning": {
+          "classification": "early",
+          "new_alarm_s": 367,
+          "lead_s": 773,
+          "delay_s": 0,
+          "active_at_event_start": false,
+          "carried_into_event": false
+        },
+        "qualifying_bins": 246,
+        "qualifying_s": 2460,
+        "active_s": 654,
+        "silent_s": 1806,
+        "longest_silent_streak_s": 1806,
+        "active_fraction": 0.2658536585365854,
+        "fully_active_bins": 65,
+        "partly_active_bins": 1,
+        "wholly_silent_bins": 180,
+        "fully_active_excess_L": 194.72379479557262,
+        "partly_active_excess_L": 4.061635527759789,
+        "wholly_silent_excess_L": 409.3123764730986,
+        "wholly_silent_case_unmet_L": 409.3123764730986,
+        "wholly_silent_fraction": 0.6731028658521728
+      },
+      "meter": {
+        "reference": {
+          "minimum_lps": 6.000000052154064,
+          "zero_flow_s": 0
+        },
+        "case": {
+          "minimum_lps": 5.592655390501022,
+          "zero_flow_s": 0
+        }
+      },
+      "delivery": null,
+      "formal_rank": null
+    },
+    "robot01": {
+      "verified": true,
+      "domain": "robot",
+      "source": "fresh_isaac_ros2",
+      "pair_id": "270a0d452f237597d18978354d29c5c6d6c6772173d149e9a2adaca6b4a4008b",
+      "arm_keys": {
+        "reference": {
+          "public": "f3e3b6df9d1705e75dcc924e64296c4fbe084f7418760d5ccb930f92b7e997f1",
+          "trajectory": "a61a88640cb3d3c6a5fb0757980944623fc827188b18a19a1241926a1d2bcbd9",
+          "native": "d0c4e936e213f7eedd9e43a0a46283ea95dd76713ba14ba5f638f69511aefca5"
+        },
+        "case": {
+          "public": "efc474bb6fbb09adf25934f98268a9b07beaf736bdee79285d216304fece04cb",
+          "trajectory": "c4cf9e60702ca7df024cc653589b382a886dc5dbffa4de3721f85abb21efd515",
+          "native": "6953bd9ac29ff3ff7621166f5969a061fd263719aae7ab3d3372bec70fe6e029"
+        }
+      },
+      "receipt_sha256": "2cac313790d333a528fb1a0733775b01c867d455a6d0371d924d4743bd327b66",
+      "plan_sha256": "1343c8806c2d68317b3a958d2528afed26d6bef7151439a9a0ef5cf40064a23d",
+      "pair_manifest": "591cf457d29587ffcf01a6437a78dd542f58bde2d78b2a521a6bc2a15c6a12de",
+      "public_inputs": {
+        "reference": "f3e3b6df9d1705e75dcc924e64296c4fbe084f7418760d5ccb930f92b7e997f1",
+        "case": "efc474bb6fbb09adf25934f98268a9b07beaf736bdee79285d216304fece04cb"
+      },
+      "score_streams": {
+        "reference": "0711d328e9538f674b8b4dbeadc3232bff0abf77427aa29931f2b14510f78f19",
+        "case": "e57fae7528ae2c9b6f7ec8784520456a059b6d62f5484556f859092426ab0c30"
+      },
+      "end": 310,
+      "warmup": 1,
+      "score_checks": 620,
+      "scored": 618,
+      "physical": {
+        "reference": {
+          "packages": 3,
+          "pose_samples": 4984,
+          "end_s": 311.6
+        },
+        "case": {
+          "packages": 3,
+          "pose_samples": 4992,
+          "end_s": 312.1
+        }
+      },
+      "consequence": {
+        "status": "COMPLETE",
+        "reference": 0,
+        "candidate": 1,
+        "excess": 1,
+        "first_incremental": 155
+      },
+      "events": [
+        [
+          122,
+          159,
+          155
+        ]
+      ],
+      "eligibility": {
+        "status": "COMPLETE",
+        "reasons": [
+          "FALSE_STARTS",
+          "OCCUPANCY"
+        ],
+        "rate": 30.98106712564544,
+        "occupancy": 0.025817555938037865,
+        "rank_score": null,
+        "rank_key": null
+      },
+      "eligible": false,
+      "arms": [
+        {
+          "starts": [
+            54,
+            126,
+            198
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 309,
+          "occupied": 9,
+          "false_starts": 3,
+          "late_starts": 0,
+          "required": 309,
+          "valid": 309,
+          "status": "COMPLETE",
+          "arm": "reference",
+          "family": "robot.lab_lineage@0.2.1",
+          "consequential": 0,
+          "timely": 0
+        },
+        {
+          "starts": [
+            52,
+            125,
+            212
+          ],
+          "hits": 1,
+          "duplicates": 0,
+          "leads": [
+            30
+          ],
+          "clean": 272,
+          "occupied": 6,
+          "false_starts": 2,
+          "late_starts": 0,
+          "required": 309,
+          "valid": 309,
+          "status": "COMPLETE",
+          "arm": "case",
+          "family": "robot.lab_lineage@0.2.1",
+          "consequential": 1,
+          "timely": 1
+        }
+      ],
+      "active_s": {
+        "reference": 9,
+        "case": 24
+      },
+      "service": null,
+      "meter": null,
+      "delivery": {
+        "reference": [
+          {
+            "body": "job-000066",
+            "items": [
+              "item-000131",
+              "item-000132"
+            ],
+            "generation": 1,
+            "due": 76,
+            "observed_export": 72,
+            "physical_time_s": 71.83333333333333,
+            "late": false
+          },
+          {
+            "body": "job-000067",
+            "items": [
+              "item-000133",
+              "item-000134"
+            ],
+            "generation": 2,
+            "due": 157,
+            "observed_export": 145,
+            "physical_time_s": 144.21666666666667,
+            "late": false
+          },
+          {
+            "body": "job-000068",
+            "items": [
+              "item-000135",
+              "item-000136"
+            ],
+            "generation": 3,
+            "due": 229,
+            "observed_export": 217,
+            "physical_time_s": 216.51666666666668,
+            "late": false
+          }
+        ],
+        "case": [
+          {
+            "body": "job-000066",
+            "items": [
+              "item-000131",
+              "item-000132"
+            ],
+            "generation": 1,
+            "due": 76,
+            "observed_export": 71,
+            "physical_time_s": 70.58333333333333,
+            "late": false
+          },
+          {
+            "body": "job-000067",
+            "items": [
+              "item-000133",
+              "item-000134"
+            ],
+            "generation": 2,
+            "due": 155,
+            "observed_export": 158,
+            "physical_time_s": 157.96666666666667,
+            "late": true
+          },
+          {
+            "body": "job-000068",
+            "items": [
+              "item-000135",
+              "item-000136"
+            ],
+            "generation": 3,
+            "due": 243,
+            "observed_export": 231,
+            "physical_time_s": 230.26666666666668,
+            "late": false
+          }
+        ]
+      },
+      "formal_rank": null
+    }
+  },
+  "totals": {
+    "pairs": 7,
+    "arms": 14,
+    "fixed_pairs_excluded": 6,
+    "shared_arms": 0,
+    "rolling_checks": 43820,
+    "scored": 43098,
+    "eligible_pairs": 5,
+    "timely_pairs": 6,
+    "eligible_timely_pairs": 5,
+    "water_recovery": {
+      "confirmed": 2,
+      "right_censored": 3,
+      "no_incremental_shortage": 1
+    },
+    "water_qualifying_s": 7980,
+    "water_active_in_qualifying_s": 1792,
+    "water_qualifying_excess_L": 1424.1847848799086,
+    "water_wholly_silent_excess_L": 984.9818247463561
+  },
+  "scope": "Organizer-only development evidence. Exact arm and public-input disjointness. Shared families and parameter knowledge remain. No ranking or population inference."
+}

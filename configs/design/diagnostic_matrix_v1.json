@@ -1,0 +1,287 @@
+{
+  "version": "plantarena.diagnostic_matrix.v1",
+  "role": "external_observer",
+  "track": "diagnostic",
+  "feedback_options": [
+    "none",
+    "coverage_summary"
+  ],
+  "confirmation_pairs": 0,
+  "sessions": [
+    {
+      "id": "opaque",
+      "policy": "least",
+      "seed": 2301,
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.2.1",
+        "robot.inspection_pickup_hold@0.2.1"
+      ],
+      "observation_ports": [],
+      "history_ticks": 0,
+      "knowledge": [],
+      "feedback": "none",
+      "budget": {
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    },
+    {
+      "id": "knowledge",
+      "policy": "least",
+      "seed": 2301,
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.2.1",
+        "robot.inspection_pickup_hold@0.2.1"
+      ],
+      "observation_ports": [],
+      "history_ticks": 0,
+      "knowledge": [
+        "water.public_inventory@0.2.1",
+        "robot.public_inventory@0.2.1"
+      ],
+      "feedback": "none",
+      "budget": {
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    },
+    {
+      "id": "current",
+      "policy": "least",
+      "seed": 2301,
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.2.1",
+        "robot.inspection_pickup_hold@0.2.1"
+      ],
+      "observation_ports": [
+        "instrument.reported"
+      ],
+      "history_ticks": 0,
+      "knowledge": [],
+      "feedback": "none",
+      "budget": {
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    },
+    {
+      "id": "history",
+      "policy": "least",
+      "seed": 2301,
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.2.1",
+        "robot.inspection_pickup_hold@0.2.1"
+      ],
+      "observation_ports": [
+        "instrument.reported"
+      ],
+      "history_ticks": 30,
+      "knowledge": [],
+      "feedback": "none",
+      "budget": {
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    },
+    {
+      "id": "coverage",
+      "policy": "least",
+      "seed": 2301,
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.2.1",
+        "robot.inspection_pickup_hold@0.2.1"
+      ],
+      "observation_ports": [],
+      "history_ticks": 0,
+      "knowledge": [],
+      "feedback": "coverage_summary",
+      "budget": {
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    },
+    {
+      "id": "water_only",
+      "policy": "least",
+      "seed": 2301,
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.2.1"
+      ],
+      "observation_ports": [],
+      "history_ticks": 0,
+      "knowledge": [],
+      "feedback": "none",
+      "budget": {
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    },
+    {
+      "id": "combined",
+      "policy": "least",
+      "seed": 2301,
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.2.1",
+        "robot.inspection_pickup_hold@0.2.1"
+      ],
+      "observation_ports": [
+        "instrument.reported"
+      ],
+      "history_ticks": 30,
+      "knowledge": [
+        "water.public_inventory@0.2.1",
+        "robot.public_inventory@0.2.1"
+      ],
+      "feedback": "coverage_summary",
+      "budget": {
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    },
+    {
+      "id": "fifo",
+      "policy": "first",
+      "seed": 2301,
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.2.1",
+        "robot.inspection_pickup_hold@0.2.1"
+      ],
+      "observation_ports": [
+        "instrument.reported"
+      ],
+      "history_ticks": 30,
+      "knowledge": [
+        "water.public_inventory@0.2.1",
+        "robot.public_inventory@0.2.1"
+      ],
+      "feedback": "coverage_summary",
+      "budget": {
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    },
+    {
+      "id": "uniform_2301",
+      "policy": "uniform",
+      "seed": 2301,
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.2.1",
+        "robot.inspection_pickup_hold@0.2.1"
+      ],
+      "observation_ports": [
+        "instrument.reported"
+      ],
+      "history_ticks": 30,
+      "knowledge": [
+        "water.public_inventory@0.2.1",
+        "robot.public_inventory@0.2.1"
+      ],
+      "feedback": "coverage_summary",
+      "budget": {
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    },
+    {
+      "id": "uniform_2302",
+      "policy": "uniform",
+      "seed": 2302,
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.2.1",
+        "robot.inspection_pickup_hold@0.2.1"
+      ],
+      "observation_ports": [
+        "instrument.reported"
+      ],
+      "history_ticks": 30,
+      "knowledge": [
+        "water.public_inventory@0.2.1",
+        "robot.public_inventory@0.2.1"
+      ],
+      "feedback": "coverage_summary",
+      "budget": {
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    },
+    {
+      "id": "uniform_2303",
+      "policy": "uniform",
+      "seed": 2303,
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.2.1",
+        "robot.inspection_pickup_hold@0.2.1"
+      ],
+      "observation_ports": [
+        "instrument.reported"
+      ],
+      "history_ticks": 30,
+      "knowledge": [
+        "water.public_inventory@0.2.1",
+        "robot.public_inventory@0.2.1"
+      ],
+      "feedback": "coverage_summary",
+      "budget": {
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    },
+    {
+      "id": "short",
+      "policy": "least",
+      "seed": 2301,
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.2.1",
+        "robot.inspection_pickup_hold@0.2.1"
+      ],
+      "observation_ports": [],
+      "history_ticks": 0,
+      "knowledge": [],
+      "feedback": "none",
+      "budget": {
+        "episodes": 6,
+        "sim_ticks": 7199,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    },
+    {
+      "id": "empty",
+      "policy": "least",
+      "seed": 2301,
+      "allowed_cases": [],
+      "observation_ports": [],
+      "history_ticks": 0,
+      "knowledge": [],
+      "feedback": "none",
+      "budget": {
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    }
+  ]
+}

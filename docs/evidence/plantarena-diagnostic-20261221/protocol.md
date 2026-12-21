@@ -1,0 +1,8 @@
+# Separate diagnostic development pool
+
+Freeze before acquisition. Use the local study.dev3, trusted rolling_monitor.py, threshold 0.5, simulator-native two arms, normal reference then reviewed case. One submission per fresh study. No hidden test or ranking. Formal sample size and population inference remain open. Keep all failures. No plant qualification or access to physical equipment.
+
+- Guarded EPANET, one 3,600 s arm per condition, 60 s warm-up. Water studies W1 to W6 in this order, with (capacity m³, demand L/s) equal to (10, 3), (14, 3), (10, 5), (14, 5), (9, 2), (15, 6). Use the scheduled standby only.
+- Isaac Sim and ROS2, three packages, inspection pickup hold 15 s on generation 2, seed 207, 310 s per arm, 1 s warm-up. The normal reference has no hold.
+- The existing fixed trial02 and repeat02 must stay untouched. Exclude repeated physical pairs and shared full arm evidence from the fixed exam. Testers can only request approved paired diagnostics on this independent development pool. They may never alter the simulated process, edit sensors, issue commands, see a case label timeline or receive a judge result. Preserve the original historical readings under their original labels.
+- Freeze the interactive session grants, reviewed choices, separate budgets, deterministic policies and source hashes before running the first interactive selector. Run an information-restricted control and vary each grant. Report actual utilization, denied attempts, distinct findings, sensitivity, and coverage with zero cases, recovery and censoring visible to the organizer only. Bind the admitted studies to the selector inputs and compare to independent offline checks.
