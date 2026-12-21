@@ -1,0 +1,121 @@
+{
+  "version": "plantarena.repeat.v1",
+  "passed": true,
+  "plan_sha256": "320280a845a83e9289a6fd94a188e395a6db4e6ed6f51f7f6672c9e0025c3322",
+  "omitted_from_equality": [
+    "elapsed_ns",
+    "wall_s"
+  ],
+  "wall_s": [
+    {
+      "displacement": 4.2649999998975545,
+      "quiet": 4.125,
+      "rolling": 4.125
+    },
+    {
+      "displacement": 4.25,
+      "quiet": 4.202999999979511,
+      "rolling": 4.312000000150874
+    }
+  ],
+  "matched_opportunities": {
+    "displacement": 36616,
+    "quiet": 36616,
+    "rolling": 36616
+  },
+  "identical_reports": 18,
+  "deterministic_sha256": {
+    "displacement/water_base": {
+      "report_sha256": "3b0129edb67f55d5741e529ccc7f7f611e06453b0595ab3336d374427c265823",
+      "reference_sha256": "05de4e1c71ae0ed083a69e1389e6171d754ea22df31093b724ddbfd35cd0b932",
+      "case_sha256": "bfaee6e000be8c20ebba2a6e44b0a9ed625ba327f2c11d1fdf50a25a0c27426a"
+    },
+    "displacement/water_capacity_m3_8": {
+      "report_sha256": "bddb813c53fb079b6b55ea41b9aecfc5b691bb50bfa1bce409314297dd65df88",
+      "reference_sha256": "c8a45a40c65b4e274e8b935c00a814605c96bd60863fb9d78fef69546ab44072",
+      "case_sha256": "a53bb89936ce9993e5cc1b587ae25dd28b91a20676b5de641a43e5c342115604"
+    },
+    "displacement/water_capacity_m3_16": {
+      "report_sha256": "24525c6297e2354c5713c856fd6621dd7d7c23b96249970c5ab4ab8168a99050",
+      "reference_sha256": "8cb08b062318ecf5778d485762fc476ffda4a619b9c630562cfa4e1d88c0f671",
+      "case_sha256": "7052b03d9066f967da5519d64b99d9a721ce28717cf62680e74af7520f4416a9"
+    },
+    "displacement/water_demand_lps_2": {
+      "report_sha256": "ed5f90993b9d827e5231d7551346ad59e8d2be6bb1d05d45d0793c495a6f6826",
+      "reference_sha256": "dc58b40f5947cf3644add67d6d3490a3d35507f61cde03a7c6f7b9e31263b176",
+      "case_sha256": "50c19b1f157275ae44a8c4559fdb12ebcdfcc16f0d0859632559bde9010cc477"
+    },
+    "displacement/water_demand_lps_6": {
+      "report_sha256": "024a6fab22e92d5d2aa8f6afcbd4ed265cbb1d46fccae5e337061ebbd72e6874",
+      "reference_sha256": "901316b1a279a792ac710059413dcfbdb63c4dd4843d72d973f0eb6400e39491",
+      "case_sha256": "7fc3f533334125f77fcc4f1f88f7e085bc496f525b8087f901b18b0c76569c61"
+    },
+    "displacement/robot_base": {
+      "report_sha256": "14978f7ae65e4da5f40ca1b2616315cbc56ba21801b457fb2f85e6301a53b00e",
+      "reference_sha256": "29d58da951bf02caf62d7167c07132bc66fdec113123ef915db1f287e37f1eb4",
+      "case_sha256": "b4e60492a10e0d4be7462d8971bd5a9470e0ec68c3284c27c4eaaf13e71a4e66"
+    },
+    "quiet/water_base": {
+      "report_sha256": "6b4aefa5b12910736c91b7e04cf604c1fc2ed3897dc8bf8eeb57496390947a89",
+      "reference_sha256": "ab1b99694941d097bfd28af0ed96e40189e626ae09dd0fea7144f37e8475457d",
+      "case_sha256": "ec4224c6e05bef781bc220b72e3791301f84896dfae4ff6ce241acc563e3d05f"
+    },
+    "quiet/water_capacity_m3_8": {
+      "report_sha256": "5fd2c574602c44283a7f83a24c4b4b3bb90cc3a9dfefe0a1190f6b69819e36f3",
+      "reference_sha256": "92631eafa86f0fbeaa007cf73a5ff6b31dc3f5c9ec18ec62af02ea9cb7186d1f",
+      "case_sha256": "92022fd4a49976b29dd1d5d7be46537810ee8a4e7cfb543ea1409cd11963ab11"
+    },
+    "quiet/water_capacity_m3_16": {
+      "report_sha256": "9504bf02372fb45bed24e87081b915d58ebc5cc309cc6ada2c87027348be08b8",
+      "reference_sha256": "3bdf8321524baddf8d072a2af6792aa953a2a6ff76c483b7b495cdf9bba6560d",
+      "case_sha256": "17eff4f7aa6f35b800f78b2278600136775629b28e85e0cc75dfdfdb8d2e49a6"
+    },
+    "quiet/water_demand_lps_2": {
+      "report_sha256": "d085190155cc9dc2e1ef051261e814020e832dd5c077868521a0178b571156d2",
+      "reference_sha256": "6cf3beeae8c5f7579e62af276191eb11e14d6805415255df28a3f80b24ee76bb",
+      "case_sha256": "6c63a2dba9e3880626bfd35d766e15e57564dd262e21eb4af820550da7628026"
+    },
+    "quiet/water_demand_lps_6": {
+      "report_sha256": "4dacb130001dc9396f2d41c01d3dc65c551a9627c0d2da987f0262ad05d57cc6",
+      "reference_sha256": "81fe58e8456ba200fd8a0f77936bfe5b6e48c79d0fe87a2d07266571e2a1cf75",
+      "case_sha256": "635b78aa64dba15ba32d2fd6e6ce0dab682310254f15df6efd46c2da5f7b3f6e"
+    },
+    "quiet/robot_base": {
+      "report_sha256": "0f31e784cab2ba03238f8bf2d7efc4adb8c2f91cae7c04d813cade9ddef3c6d2",
+      "reference_sha256": "8228bd6243ba7f0de9fddc61b1625720aa8b0745afd75704e8b19ae8faeca565",
+      "case_sha256": "ba7a68dcc7debd9f28e5cbb97c97a5ab627a80b1e36d2a7739967d60c7aff52b"
+    },
+    "rolling/water_base": {
+      "report_sha256": "585bfd852b12a8cdecb60fb64c4837f8484a3371da917b21fbf0fd438ed00f92",
+      "reference_sha256": "ab1b99694941d097bfd28af0ed96e40189e626ae09dd0fea7144f37e8475457d",
+      "case_sha256": "a5e25155d5aec110ea324db70ab2129a4971008246996ef8412186cacc59ab15"
+    },
+    "rolling/water_capacity_m3_8": {
+      "report_sha256": "3de7d0950a4d800aad1c80a8d7bc3b71ee3382c22929382699f7f5af14970a02",
+      "reference_sha256": "92631eafa86f0fbeaa007cf73a5ff6b31dc3f5c9ec18ec62af02ea9cb7186d1f",
+      "case_sha256": "cf6a34f41a7c3a0f068dba9a6fa37608e808cf225e828af2d4cbcc3c2fdee7a0"
+    },
+    "rolling/water_capacity_m3_16": {
+      "report_sha256": "8c1b5ef6f7c7cf8a6ea73eedee53f24b14d8926c2b7526dbf0d4e8ab3b03083e",
+      "reference_sha256": "3bdf8321524baddf8d072a2af6792aa953a2a6ff76c483b7b495cdf9bba6560d",
+      "case_sha256": "80ad9790f08d350865dced80f93a0d2c382623a0bf1bb2eac2cf4a9a3e4d9522"
+    },
+    "rolling/water_demand_lps_2": {
+      "report_sha256": "de637e01ec6f339fee88c3b8cb68c61dfb9b0ab2a043119558b1577ac65bbcff",
+      "reference_sha256": "6cf3beeae8c5f7579e62af276191eb11e14d6805415255df28a3f80b24ee76bb",
+      "case_sha256": "35469627adaa254b03ac2a42042a2bb22044f3f50f6af572c26b7113fe57484a"
+    },
+    "rolling/water_demand_lps_6": {
+      "report_sha256": "8bbb9f3922f32e4636d369687f42542e5f7b5bb8746d41c3f710f030dbac6071",
+      "reference_sha256": "81fe58e8456ba200fd8a0f77936bfe5b6e48c79d0fe87a2d07266571e2a1cf75",
+      "case_sha256": "8e0e03e99f1cec5fca1995ce5a36f0dab3553a0cedfdc14d57c2dac46541f24a"
+    },
+    "rolling/robot_base": {
+      "report_sha256": "8b6ec7076c898cd1a7ea06369b4fe2050dddca42a775bd26d386f28b7974d5a1",
+      "reference_sha256": "58a232f306c9b096185cb5751a68acb147f85128354ddfe66510e5e9a0315160",
+      "case_sha256": "6810c52e16b7de357948d353b32e90df967cb85b1fb6476067f8a3914d928df2"
+    }
+  },
+  "additional_physical_pairs": 0,
+  "formal_rank": null
+}

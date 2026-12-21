@@ -1,0 +1,5 @@
+{
+  "status": "withdrawn_before_first_score",
+  "reason": "Preflight review identified the missing threshold argument in score(). No scoring run was started. See new plan02 and trial02.",
+  "formal_rank": null
+}
