@@ -60,7 +60,7 @@ class DryPLCLoop:
             # Gate C: a plant build generated for its own manifest (plc/plant_gc) carries its own plan constants; the
             # build receipt names them. C1/C2 builds name constants equal to the dry line's, so nothing changes for them.
             own = [r['path'] for r in json.loads((Path(build) / 'build_receipt.json').read_text())['files']
-                   if r['path'].replace(chr(92), '/').startswith('plc/plant_gc/') and r['path'].endswith('plan_constants.json')]
+                   if Path(r['path']).parent.name=='plant_gc' and Path(r['path']).name=='plan_constants.json']
             if own:
                 constants = json.loads((ROOT / own[0]).read_text())
         strip = lambda plan: {k: v for k, v in plan.items() if k not in ('maximum_simulation_s', 'maximum_wall_s')}
@@ -95,6 +95,9 @@ class DryPLCLoop:
         key = planned_stop.from_plan(manifest['plan'])
         self.pstop_schedule = planned_stop.Schedule(key) if key is not None else None
         self.pstop_events = []
+        self.stop_restart = None
+        self.last_stop_state = planned_stop.RUN
+        self.wet_flags = 2
 
     def bind_entry(self, lane, item):
         """Queue the boundary binding of `item` entering at `lane` (A/B) for the next block S."""
@@ -125,13 +128,29 @@ class DryPLCLoop:
         return out
 
     def start(self):
+        self._connect(self.output/'dry_plc_runtime',self.redrive)
+        self.log = gzip.open(self.output / 'dry_plc_trace.jsonl.gz', 'wt', encoding='utf-8', compresslevel=1)
+        self.journal = (self.output / 'dry_plc_journal.jsonl').open('x', buffering=1) if self.journaled else None
+        if self.replay_cfg:
+            F = self.replay_cfg['until_frame']
+            for raw in Path(self.replay_cfg['journal']).open():
+                r = json.loads(raw)
+                if r['frame'] > F:break
+                self.replay_rows.append(r)
+            ack = self.client.read(2048, 1)[0]
+            self.ready['restored_dry_ack'] = ack
+            self.ready['journal_last_seq'] = self.replay_rows[-1]['seq']
+            if ack != self.replay_rows[-1]['seq']:
+                raise RuntimeError(f"Restored PLC dry acknowledgement {ack} differs from the journal at frame {F}")
+        return self.ready
+
+    def _connect(self,run_dir,redrive):
         native = os.name != 'nt'
-        run_dir = self.output / 'dry_plc_runtime'
         cmd = [WSL_PYTHON] if native else ['wsl.exe', '-d', DEFAULT_DISTRO, '--cd', _wsl_path(ROOT), '--', WSL_PYTHON]
         cmd += ['-u', 'setup/own_dry_plc.py', '--build', _wsl_path(self.build), '--run-dir', _wsl_path(run_dir)] + (['--plant'] if self.plant else [])
-        if self.redrive:
-            cmd += ['--redrive-from', _wsl_path(Path(self.redrive['attempt']).resolve()), '--redrive-frame', str(self.redrive['frame'])]
-        self.owner_err = (self.output / 'dry_plc_owner_stderr.txt').open('wb')
+        if redrive:
+            cmd += ['--redrive-from', _wsl_path(Path(redrive['attempt']).resolve()), '--redrive-frame', str(redrive['frame'])]
+        self.owner_err = (self.output / 'dry_plc_owner_stderr.txt').open('ab')
         self.owner = subprocess.Popen(cmd, cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.owner_err,
                                       creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         line = b''
@@ -147,21 +166,37 @@ class DryPLCLoop:
         self.ready = json.loads(line[6:])
         relay = None if native else WslRelaySocket(dry_plc.PORT, _wsl_path(ROOT))
         self.client = dry_plc.DryPLCClient(dry_plc.PORT, relay=relay)
-        self.log = gzip.open(self.output / 'dry_plc_trace.jsonl.gz', 'wt', encoding='utf-8', compresslevel=1)  # M1e-a revision 15b
-        self.journal = (self.output / 'dry_plc_journal.jsonl').open('x', buffering=1) if self.journaled else None
-        if self.replay_cfg:
-            F = self.replay_cfg['until_frame']
-            for raw in Path(self.replay_cfg['journal']).open():
-                r = json.loads(raw)
-                if r['frame'] > F:
-                    break
-                self.replay_rows.append(r)
-            ack = self.client.read(2048, 1)[0]
-            self.ready['restored_dry_ack'] = ack
-            self.ready['journal_last_seq'] = self.replay_rows[-1]['seq']
-            if ack != self.replay_rows[-1]['seq']:
-                raise RuntimeError(f"Restored PLC dry acknowledgement {ack} differs from the journal's {self.replay_rows[-1]['seq']} at frame {F}")
-        return self.ready
+
+    def restart_at_stop(self,wet,frame,tick):
+        sched=self.pstop_schedule
+        if not sched or self.stop_restart or sched.stopped_at is None or tick<sched.stopped_at+300:
+            return
+        if self.last_stop_state!=planned_stop.STOPPED or self.twin.pstop['mask'] or not self.journal:
+            raise RuntimeError('Restart requires quiescent STOPPED state and a journal')
+        before=wet.plc_connection(False)
+        self.journal.flush()
+        self.log.flush()
+        seq=self.client.sequence
+        self.client.close()
+        self.owner.stdin.close()
+        self.owner.wait(timeout=60)
+        tail=self.owner.stdout.read().decode(errors='replace').replace(chr(0),'').strip()
+        self.owner_err.close()
+        if self.owner.returncode or json.loads(tail.splitlines()[-1])['runtime_exit']!=0:
+            raise RuntimeError('Previous simulation PLC did not close cleanly: '+tail[-250:])
+        prior=self.ready
+        self._connect(self.output/'dry_plc_restart',{'attempt':self.output,'frame':frame})
+        report=self.ready['redrive']
+        if (report['mismatches'] or report['last_sequence']!={'dry':seq,'wet':before['seq']}
+                or report['re_driven']!={'dry':sum(self.stats['transactions'].values()),'wet':before['tick']-1}
+                or self.client.read(2048,1)[0]!=seq):
+            raise RuntimeError('Restart did not reproduce the exact committed prefix')
+        self.client.sequence=seq
+        after=wet.plc_connection(True)
+        if after!={**before,'connected':True}:raise RuntimeError('Native clock changed during restart')
+        self.stop_restart={'frame':frame,'tick':tick,'before':before,'after':after,
+                           'initial':prior,'restored':self.ready,'state_before':self.last_stop_state}
+        (self.output/'planned_stop_restart.json').write_text(json.dumps(self.stop_restart,indent=2))
 
     def checkpoint(self):
         """C3: the PLC half of a coordinated checkpoint is the journal itself; record where it stands."""
@@ -197,6 +232,13 @@ class DryPLCLoop:
             self.divergence = json.dumps({'frame': frame, 'block': block, 'identity_fault': dry_plc.ID_FAULTS[fault[0]],
                                           'value': fault[1], 'plc_id_fault': [o['IdFault'][0], o['IdFaultCode'][0]],
                                           'safe_latched': o['SafeLatched'][0]})
+            # Retain the rejected input separately. It was never a successful journal entry.
+            try:
+                with (self.output / 'identity_refusal.json').open('x') as report:
+                    json.dump(dict(fault=json.loads(self.divergence), seq=self.client.sequence,
+                                   tick=values['Tick'][0], written=regs, qw=qw, ql=ql), report, default=str)
+            except OSError as exc:
+                self.divergence += ' (refusal snapshot failed: ' + repr(exc) + ')'
             raise DryPLCDivergence(self.divergence)
         if self.plant and self.twin.pstop is not None:  # S1 W5: the wet flags this transaction's block C read
             self.twin.pstop_wet = o['PStopWet'][0]
@@ -268,6 +310,7 @@ class DryPLCLoop:
         o, d = self._exchange(frame, 'C', values, lambda: self.twin.scan_c(tick, *dry_plc.view_c(values, self.layout),
                                                                             pstop=dry_plc.view_pstop(values)), check)
         if sched:
+            self.last_stop_state=o['PStopState'][0]
             try:
                 sched.observe(tick, o['PStopState'][0])
             finally:  # issued / stopped / resumed / timeout, tagged with the driver frame

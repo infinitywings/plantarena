@@ -42,7 +42,9 @@ def main():
     if a.redrive_from:
         from sim.materialflow import dry_plc, wet_plc
         from sim.materialflow.plc_restart import redrive_run
-        dry, wet = dry_plc.DryPLCClient(), wet_plc.WetPLCClient(port=15206)
+        plan=json.loads((a.redrive_from/'manifest.json').read_text())['plan']
+        dry, wet = dry_plc.DryPLCClient(), wet_plc.WetPLCClient(port=15206,
+            release_hold=bool(plan['native_line'].get('release_hold')),planned_stop=bool(plan.get('planned_stop')))
         try:
             ready['redrive'] = redrive_run(a.redrive_from, a.redrive_frame, dry, wet)
         finally:

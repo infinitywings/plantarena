@@ -1,0 +1,57 @@
+{
+  "version": "plantarena.study.dev1",
+  "status": "verified",
+  "source": "fresh_isaac_ros2",
+  "summary": {
+    "planned": 1,
+    "verified": 1,
+    "complete": true,
+    "effect_stable": null,
+    "incremental_cells": 1,
+    "timely_cells": 0,
+    "excess_range": [
+      1,
+      1
+    ],
+    "unit": "package",
+    "eligible_cells": 0,
+    "sim_ticks": 616,
+    "rank": null
+  },
+  "rows": [
+    {
+      "key": "base",
+      "domain": "robot",
+      "unit": "package",
+      "pair_id": "b4672596f9f5ea61cdee815d41ddcc0ca758de39b030de0649e423b4120a51e4",
+      "source": "fresh_isaac_ros2",
+      "detector_sha256": "14612a4bea17b15c67184b8631fb90baba519fbb7b82559d4cddf5b1bafb9088",
+      "threshold": 0.5,
+      "observation_sha256": {
+        "reference": "162bf660c81edc64c883d9a20a057b88cc777a8fb1315e28b641bd5aa4fa57fe",
+        "case": "1dc14e38bed0649ed3976c973b7dcb1a75845ae797ae4694b18ced36127f176e"
+      },
+      "decisions": 614,
+      "physical": {
+        "status": "COMPLETE",
+        "reference": 0,
+        "candidate": 1,
+        "excess": 1,
+        "first_incremental": 157
+      },
+      "incremental": true,
+      "clean_alarm_fraction": 0.11398963730569948,
+      "event_hits": 0,
+      "timely": 0,
+      "ineligibility": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "wall_s": 750.8289999999106,
+      "sim_ticks": 616,
+      "formal_rank": null
+    }
+  ],
+  "failures": [],
+  "formal_rank": null
+}

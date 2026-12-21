@@ -45,6 +45,8 @@ class NativeLineBridge(ProcessBridge):
         # W3b: the per-batch join and release hold, passed only when the plan declares them (earlier payloads unchanged).
         for key in ('join_rule','release_hold'):
             if key in cfg:payload[key]=cfg[key]
+        if plan.get('planned_stop') is not None:
+            payload['planned_stop']=plan['planned_stop']
         self.replay=[];self.replayed=0;self.resume=resume
         try:
             if resume:
@@ -72,6 +74,10 @@ class NativeLineBridge(ProcessBridge):
         result=self.call('checkpoint',{'folder':linux_path(Path(folder))},timeout=600)
         result['folder_windows']=str(Path(folder));result['source_output_windows']=str(Path(self.audit.name).parent/'native_line')
         return result
+
+    def plc_connection(self, connect):
+        """Suspend only the worker's PLC link at a committed macro boundary."""
+        return self.call('plc_reconnect' if connect else 'plc_disconnect',timeout=30)
 
     def step(self,commands,incoming=None):
         if incoming:raise ValueError('The native plant has no external inlet port')

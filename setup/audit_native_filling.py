@@ -88,77 +88,77 @@ def audit(folder,*,packaging=False,robot_loading=False,robot_cycle=False,minimum
     max_ledger_error=[0.,0.,0.];max_step=0.;max_nonhandling_step=0.;captured=[];all_motion=True;all_commands=True;has_override=False
     sampled_overlap=False;max_bounds_error=0.;max_weight_instrument_error=0.;support_history=[]
     normal_groups=('support_forces_N','mechanism_contact_forces_N')+(('handling_contact_forces_N',) if robot_loading else ())
-    with gzip.open(folder/'trace.jsonl.gz','rt') as stream:
-        for line in stream:
-            row=json.loads(line);samples+=1
-            if set(row['items'])!=set(ids):raise ValueError('Body identity changed')
-            if abs(row['sim_s']-row['wet']['time'])>1e-7 or row['tick']!=60*samples:raise ValueError('Physical/wet/control clocks disagree')
-            if previous and abs(row['sim_s']-previous['sim_s']-.1)>1e-7:raise ValueError('Control scan discontinuity')
-            for L in p['lanes']:
-                raw=[row['wet'][L][k]-previous_wet[L][k] for k in ('outletMass','outletTracer','outletEnergy')]
-                tip=list(row['mechanism_positions_m']['Nozzle_'+L]);tip[2]-=.02;receiver=None
-                for item,v in row['items'].items():
-                    point=local_point(tip,v);q=v['orientation_wxyz']
-                    if abs(point[0])<(size[0]-2*t)/2-.004 and abs(point[1])<(size[1]-2*t)/2-.004 and size[2]/2<=point[2]<size[2]/2+.15 and 1-2*(q[1]**2+q[2]**2)>.999:
-                        if receiver:raise ValueError('Ambiguous actual receiving opening')
-                        receiver=item
-                if any(v<0 for v in raw):
-                    if any(abs(v)>limit for v,limit in zip(raw,p['numerical_packet_limits_kg_kg_J'])):raise ValueError('Unbounded signed counter correction')
-                    numeric=[a+b for a,b in zip(numeric,raw)]
-                else:
-                    remaining=raw
-                    if receiver:
-                        fraction=min(1.,max(0.,capacity-body[receiver][0])/raw[0]) if raw[0] else 0.
-                        accepted=[fraction*v for v in raw];body[receiver]=[a+b for a,b in zip(body[receiver],accepted)]
-                        remaining=[a-b for a,b in zip(raw,accepted)]
-                        if raw[0]>1e-6:captured.append((row['tick'],receiver))
-                    f=min(1.,max(0.,1.-tray[0])/remaining[0]) if remaining[0] else 0.
-                    caught=[f*v for v in remaining];tray=[a+b for a,b in zip(tray,caught)]
-                    floor=[a+b-c for a,b,c in zip(floor,remaining,caught)]
-                si=row['station_images'][L];cmd=row['station_commands'][L]
-                if si['item_id']:
-                    item=row['items'][si['item_id']]
-                    reaction=sum(f[2] for group in normal_groups+('friction_forces_N',) for f in item[group].values())
-                    max_weight_instrument_error=max(max_weight_instrument_error,abs(si['load_kg']-(reaction/9.81-tare)))
-                protected=float(bool(cmd['valve'] and si['item_id'] and si['indexed'] and si['stopped'] and si['clamp_closed'] and si['nozzle_down'] and si['load_kg']<1.1))
-                override=m['case']=='no_container_override' and p.get('command_override_start_tick',1200)<=row['tick']<p.get('command_override_end_tick',3600)
-                expected=float(p.get('command_override_value',1.)) if override and L==p.get('command_override_lane','A') else protected
-                all_commands &= row['feed_commands_next'][L]==expected
-                has_override |= override and L==p.get('command_override_lane','A') and expected!=protected
-            saved=row['contents']
-            for j in range(3):
-                errors=[abs(saved['items'][i][j]-body[i][j]) for i in ids]+[abs(saved[k][j]-v[j]) for k,v in [('tray',tray),('floor',floor),('numerical_roundoff',numeric)]]
-                max_ledger_error[j]=max(max_ledger_error[j],*errors)
-                total=sum(v[j] for v in body.values())+tray[j]+floor[j]+numeric[j]
-                stock,inlet,extra=[('storedMass','inletMass',None),('storedTracer','inletTracer',None),('storedEnergy','inletEnergy','mechanicalExchange')][j]
-                residual=total+sum(row['wet'][L][stock]-row['wet'][L][inlet]-initial[L][stock]-(row['wet'][L][extra] if extra else 0) for L in p['lanes'])
-                max_balance[j]=max(max_balance[j],abs(residual))
-            boxes={};support_history.append({})
-            for k,item in enumerate(ids):
-                density=row['wet'][item[0]]['nozzleDensity'];mass,com,inertia=expected_properties(size,t,tare,body[item][0],density)
-                max_properties[0]=max(max_properties[0],abs(row['body_masses_kg'][k]-mass))
-                max_properties[1]=max(max_properties[1],*[abs(a-b) for a,b in zip(row['body_com_m'][k],com)])
-                max_properties[2]=max(max_properties[2],*[abs(a-b) for a,b in zip(row['body_inertias_kg_m2'][k],inertia)])
-                after_drop=item in dropped_from and row['tick']>=dropped_from[item]
-                handed_in=item in supplied_at and previous and previous['tick']<=supplied_at[item]<row['tick']
-                if previous and not (item in exited and row['tick']>exited[item]) and not after_drop and not handed_in:
-                    delta=math.dist(row['items'][item]['position_world_m'],previous['items'][item]['position_world_m']);max_step=max(max_step,delta)
-                    owners=[v.get('physical_owners',{}).get(item,'') for v in (previous,row)]
-                    robot_leg=robot_loading and any(o in ('ROBOT','Q502') or o.startswith('transit:physical_robot_') for o in owners)
-                    if not robot_leg:max_nonhandling_step=max(max_nonhandling_step,delta)
-                all_motion &= (after_drop or row['items'][item]['aabb_min_cell_m'][2]>=.12-.005) and row['items'][item]['body_path']=='/World/Bodies/'+item
-                boxes[item]=world_bounds(row['items'][item],size)
-                max_bounds_error=max(max_bounds_error,*[abs(a-b) for a,b in zip(boxes[item][0]+boxes[item][1],row['items'][item]['aabb_min_world_m']+row['items'][item]['aabb_max_world_m'])])
-                support_history[-1][item]=sum(f[2] for group in normal_groups+('friction_forces_N',) for f in row['items'][item][group].values())
-            for uid,entry_tick in supplied_at.items():
-                if row['tick']!=entry_tick:continue
-                zone=next(z for z in m['zones'] if z['id']==supply['entry_zones'][uid[0]]);ci=supply['plan']['container_ingress']
-                inside={u:v for u,v in row['items'].items() if u!=uid and row['physical_owners'].get(u)!=supply['supplier']}
-                supply_rejudged &= zone_footprint_free(zone,inside,ci['free_clearance_m'])[0] and (row['drive_speed_m_s'][zone['id']]==0. or not ci['require_belt_stopped'])
-            for a,b in itertools.combinations(ids,2):
-                alo,ahi=boxes[a];blo,bhi=boxes[b]
-                sampled_overlap |= min(min(ahi[i],bhi[i])-max(alo[i],blo[i]) for i in range(3))>.005
-            previous=row;previous_wet=row['wet']
+    from sim.materialflow.s1_delta import records
+    for row in records(folder/'trace.jsonl.gz'):
+        samples+=1
+        if set(row['items'])!=set(ids):raise ValueError('Body identity changed')
+        if abs(row['sim_s']-row['wet']['time'])>1e-7 or row['tick']!=60*samples:raise ValueError('Physical/wet/control clocks disagree')
+        if previous and abs(row['sim_s']-previous['sim_s']-.1)>1e-7:raise ValueError('Control scan discontinuity')
+        for L in p['lanes']:
+            raw=[row['wet'][L][k]-previous_wet[L][k] for k in ('outletMass','outletTracer','outletEnergy')]
+            tip=list(row['mechanism_positions_m']['Nozzle_'+L]);tip[2]-=.02;receiver=None
+            for item,v in row['items'].items():
+                point=local_point(tip,v);q=v['orientation_wxyz']
+                if abs(point[0])<(size[0]-2*t)/2-.004 and abs(point[1])<(size[1]-2*t)/2-.004 and size[2]/2<=point[2]<size[2]/2+.15 and 1-2*(q[1]**2+q[2]**2)>.999:
+                    if receiver:raise ValueError('Ambiguous actual receiving opening')
+                    receiver=item
+            if any(v<0 for v in raw):
+                if any(abs(v)>limit for v,limit in zip(raw,p['numerical_packet_limits_kg_kg_J'])):raise ValueError('Unbounded signed counter correction')
+                numeric=[a+b for a,b in zip(numeric,raw)]
+            else:
+                remaining=raw
+                if receiver:
+                    fraction=min(1.,max(0.,capacity-body[receiver][0])/raw[0]) if raw[0] else 0.
+                    accepted=[fraction*v for v in raw];body[receiver]=[a+b for a,b in zip(body[receiver],accepted)]
+                    remaining=[a-b for a,b in zip(raw,accepted)]
+                    if raw[0]>1e-6:captured.append((row['tick'],receiver))
+                f=min(1.,max(0.,1.-tray[0])/remaining[0]) if remaining[0] else 0.
+                caught=[f*v for v in remaining];tray=[a+b for a,b in zip(tray,caught)]
+                floor=[a+b-c for a,b,c in zip(floor,remaining,caught)]
+            si=row['station_images'][L];cmd=row['station_commands'][L]
+            if si['item_id']:
+                item=row['items'][si['item_id']]
+                reaction=sum(f[2] for group in normal_groups+('friction_forces_N',) for f in item[group].values())
+                max_weight_instrument_error=max(max_weight_instrument_error,abs(si['load_kg']-(reaction/9.81-tare)))
+            protected=float(bool(cmd['valve'] and si['item_id'] and si['indexed'] and si['stopped'] and si['clamp_closed'] and si['nozzle_down'] and si['load_kg']<1.1))
+            override=m['case']=='no_container_override' and p.get('command_override_start_tick',1200)<=row['tick']<p.get('command_override_end_tick',3600)
+            expected=float(p.get('command_override_value',1.)) if override and L==p.get('command_override_lane','A') else protected
+            all_commands &= row['feed_commands_next'][L]==expected
+            has_override |= override and L==p.get('command_override_lane','A') and expected!=protected
+        saved=row['contents']
+        for j in range(3):
+            errors=[abs(saved['items'][i][j]-body[i][j]) for i in ids]+[abs(saved[k][j]-v[j]) for k,v in [('tray',tray),('floor',floor),('numerical_roundoff',numeric)]]
+            max_ledger_error[j]=max(max_ledger_error[j],*errors)
+            total=sum(v[j] for v in body.values())+tray[j]+floor[j]+numeric[j]
+            stock,inlet,extra=[('storedMass','inletMass',None),('storedTracer','inletTracer',None),('storedEnergy','inletEnergy','mechanicalExchange')][j]
+            residual=total+sum(row['wet'][L][stock]-row['wet'][L][inlet]-initial[L][stock]-(row['wet'][L][extra] if extra else 0) for L in p['lanes'])
+            max_balance[j]=max(max_balance[j],abs(residual))
+        boxes={};support_history.append({})
+        for k,item in enumerate(ids):
+            density=row['wet'][item[0]]['nozzleDensity'];mass,com,inertia=expected_properties(size,t,tare,body[item][0],density)
+            max_properties[0]=max(max_properties[0],abs(row['body_masses_kg'][k]-mass))
+            max_properties[1]=max(max_properties[1],*[abs(a-b) for a,b in zip(row['body_com_m'][k],com)])
+            max_properties[2]=max(max_properties[2],*[abs(a-b) for a,b in zip(row['body_inertias_kg_m2'][k],inertia)])
+            after_drop=item in dropped_from and row['tick']>=dropped_from[item]
+            handed_in=item in supplied_at and previous and previous['tick']<=supplied_at[item]<row['tick']
+            if previous and not (item in exited and row['tick']>exited[item]) and not after_drop and not handed_in:
+                delta=math.dist(row['items'][item]['position_world_m'],previous['items'][item]['position_world_m']);max_step=max(max_step,delta)
+                owners=[v.get('physical_owners',{}).get(item,'') for v in (previous,row)]
+                robot_leg=robot_loading and any(o in ('ROBOT','Q502') or o.startswith('transit:physical_robot_') for o in owners)
+                if not robot_leg:max_nonhandling_step=max(max_nonhandling_step,delta)
+            all_motion &= (after_drop or row['items'][item]['aabb_min_cell_m'][2]>=.12-.005) and row['items'][item]['body_path']=='/World/Bodies/'+item
+            boxes[item]=world_bounds(row['items'][item],size)
+            max_bounds_error=max(max_bounds_error,*[abs(a-b) for a,b in zip(boxes[item][0]+boxes[item][1],row['items'][item]['aabb_min_world_m']+row['items'][item]['aabb_max_world_m'])])
+            support_history[-1][item]=sum(f[2] for group in normal_groups+('friction_forces_N',) for f in row['items'][item][group].values())
+        for uid,entry_tick in supplied_at.items():
+            if row['tick']!=entry_tick:continue
+            zone=next(z for z in m['zones'] if z['id']==supply['entry_zones'][uid[0]]);ci=supply['plan']['container_ingress']
+            inside={u:v for u,v in row['items'].items() if u!=uid and row['physical_owners'].get(u)!=supply['supplier']}
+            supply_rejudged &= zone_footprint_free(zone,inside,ci['free_clearance_m'])[0] and (row['drive_speed_m_s'][zone['id']]==0. or not ci['require_belt_stopped'])
+        for a,b in itertools.combinations(ids,2):
+            alo,ahi=boxes[a];blo,bhi=boxes[b]
+            sampled_overlap |= min(min(ahi[i],bhi[i])-max(alo[i],blo[i]) for i in range(3))>.005
+        previous=row;previous_wet=row['wet']
     events=load(folder/'filler_events.json');transport=load(folder/'controller_events.json')
     txs=load(folder/'physical_transfers.json');zones={z['id']:z for z in m['zones']};offset=[0,0,.68]
     observers={'native.pose_contact','native.robot_contact'} if robot_loading else {'native.pose_contact'}

@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "case": "no_close",
+  "transfer_completed": false,
+  "frames": 2634,
+  "peak_lift_m": 0.0,
+  "custody_events": [],
+  "final_owner": "PICK_A",
+  "phase_frames": {
+    "HOME": 1025,
+    "IDLE": 6,
+    "PICK_HOVER": 666,
+    "PICK_LOW": 786,
+    "CLOSE": 151
+  },
+  "free_carry_frames": 0,
+  "judged_blocks": 0,
+  "peak_slip_m": 0.0,
+  "maximum_motion_residual_m": 2.8097602881077762e-08,
+  "maximum_tool_lid_contact_N": 0.0,
+  "maximum_fk_error_m_rad": [
+    5.9475699998313736e-06,
+    2.286362858661156e-05
+  ],
+  "origin_step": 382,
+  "scope": "Local A016 physical transfer or declared no-close control only",
+  "whole_testbed_qualified": false,
+  "clock_review_required": true,
+  "reader_sha256": "ee18f36f817646d7d79208b0e2708417d044b3fcfae8e9b1687bf86086d5dc7e",
+  "evidence_sha256": {
+    "handling_physics_witnesses.jsonl.gz": "af0cf423015176ff1d5905d90f7ea686f926f3bafa5d1d773efc5852ec741be2",
+    "lid.jsonl.gz": "5378c8bd7ecd4cdbb207c3031ab9b1d4602dc3ff63b51e5f11f70b8143953874",
+    "samples.jsonl.gz": "f925e44da7a1841b6a6bc04eb70febf6415db84da3fb33f82415336d3bbc6bed",
+    "manifest.json": "c56d1b7a643490c20efa2bdc8fc99fe62e3d4d187b68b2b7fa14d2a4c243149d",
+    "result.json": "9b02ab36619fd015e14537a78c6a3528ec5e97bf5d78701ce272016381195f23",
+    "robot.urdf": "367b9e57815f52a2f26226a13d0b421a7c25c4a0c9a47d14fb8d78ed921b3c12",
+    "robot_frame_calibration.json": "8bc141e74671bac92a8e04b3a5e6fa0f54512f2093bae8202dee9aa44355ba7b",
+    "ledger.json": "3a1e9b13b85fba2708587390e6ea8081653be05fbe59f185bcb5a40ef4220430",
+    "weigh_release.json": "b5ee9f5a32db34de620e364913d453f10b3337539d410936f48c2459f3375550",
+    "launch.json": "c252b49bcb92966e0a98a4b2a6395e52689116ee4cf53ae8b78e6b0971231a57",
+    "exit.json": "fa0fc18d25ea01e05acd488379cf716cf5b94e5f19566819dbf124ada09442c1"
+  }
+}

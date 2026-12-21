@@ -65,7 +65,7 @@ def build(out: Path, source_dir: str = "plc/plant"):
     extra = [ROOT / "setup/gen_plant_c2_plc.py"] if source_dir != "plc/plant" else []
     if source_dir == "plc/plant_c3":  # C3: the C2 program with its variables retained
         extra.append(ROOT / "setup/gen_plant_c3_plc.py")
-    if source_dir == "plc/plant_gc":  # gate C: the dual-line plant program (order count 4, lane B from line 2)
+    if Path(source_dir).name == "plant_gc":  # also the isolated Gate C source in a campaign directory
         extra += [ROOT / "setup/gen_plant_gc_plc.py", ROOT / "configs/design/robot_packaging_native_line_dual_v1.json",
                   ROOT / "sim/materialflow/release_hold.py"]
     files = [*extra, source, ROOT / "plc/plant/modbus_io.c", upstream / "build/plc_main",

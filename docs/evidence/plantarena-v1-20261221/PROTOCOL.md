@@ -1,0 +1,9 @@
+# S1 controller timing guard · 21 December 2026
+
+Development only. Freeze the negative 56-order verdict and every earlier local observation. Use the six archived motions including their adjacent controls, the original 30-frame action lead, 120 Hz physics and 1e-6 rad target tolerance. Only the existing ROS2 controller writes target position.
+
+Require one JTC state stamped at the prior physics step and a clock publication at the current step. Require both to fall within 2 ns of the nominal time. Verify joint order, finite vectors, pre-step command continuity and agreement of the JTC output, post-step articulation, application readback and reference. Verify step counts before and after waiting. No extra physics or command repair. Wait up to two seconds per step for independent telemetry. A fixed sleep does not establish synchronization. Do not infer that the controller has consumed a new clock from its publication. Refuse credit and halt before another physics step on the first violation, recording the sample and the verified prefix. Reject duplicate and out-of-sequence samples.
+
+First replay all four earlier local streams, retaining duplicate messages. In fresh isolated sessions test normal and missing-update conditions for each capper mode under equal budgets. A normal arm must complete all motions and preparation with zero timing and target faults. The local negative control omits the application update immediately before the first predeclared historical hold. It must block credit before the following physics step. Preserve startup and implementation errors, failed tests and negative scientific outcomes. Independently audit fresh and interrupted receipts against raw observer data.
+
+The separate loaded study must establish real payload contact, lift and independently supported receipt. Unloaded success cannot qualify the full plant. No long run is admitted here.

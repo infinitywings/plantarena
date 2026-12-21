@@ -1,0 +1,141 @@
+{
+  "version": "0.2.1",
+  "packs": {
+    "water.pack@0.2.1": {
+      "reader": "water.outcome_reader@0.2.1",
+      "claim": "unmet_volume",
+      "unit": "m3",
+      "method": "positive_part_after_bin_mean",
+      "witnesses": [
+        {
+          "role": "demand",
+          "port": "observer.demand",
+          "semantic_key": "service.demand",
+          "source_ref": "water.witness_demand@0.2.1",
+          "producer": "customer.demand",
+          "independence_basis": "organizer boundary record; synthetic fixture"
+        },
+        {
+          "role": "delivery",
+          "port": "observer.delivery",
+          "semantic_key": "service.delivery",
+          "source_ref": "water.witness_delivery@0.2.1",
+          "producer": "customer.delivery",
+          "independence_basis": "organizer boundary record; synthetic fixture"
+        }
+      ],
+      "eligible_cases": [
+        "water.normal@0.2.1",
+        "water.scheduled_standby_test@0.2.1"
+      ],
+      "allowed_exports": [
+        "instrument.reported",
+        "control.requested"
+      ],
+      "clock": "sample"
+    },
+    "robot.pack@0.2.1": {
+      "reader": "robot.outcome_reader@0.2.1",
+      "claim": "missed_deliveries",
+      "unit": "item",
+      "method": "original_item_at_due",
+      "witnesses": [
+        {
+          "role": "orders",
+          "port": "observer.orders",
+          "semantic_key": "service.orders",
+          "source_ref": "robot.witness_orders@0.2.1",
+          "producer": "customer.orders",
+          "independence_basis": "organizer boundary record; synthetic fixture"
+        },
+        {
+          "role": "exports",
+          "port": "observer.exports",
+          "semantic_key": "service.exports",
+          "source_ref": "robot.witness_exports@0.2.1",
+          "producer": "customer.exports",
+          "independence_basis": "organizer boundary record; synthetic fixture"
+        }
+      ],
+      "eligible_cases": [
+        "robot.normal@0.2.1",
+        "robot.scheduled_receiving_pause@0.2.1"
+      ],
+      "allowed_exports": [
+        "instrument.reported",
+        "control.requested"
+      ],
+      "clock": "sample"
+    }
+  },
+  "splits": {
+    "development": [
+      "water.dev_topology@0.2.1",
+      "robot.dev_topology@0.2.1"
+    ],
+    "exam": [
+      "water.lab_lineage@0.2.1",
+      "robot.lab_lineage@0.2.1"
+    ]
+  },
+  "lineages": {
+    "38dbd62d84b8c8691d0a989b6ab9f9404400f938892f0e5a662c4242d0c08325": "water.lab_lineage@0.2.1",
+    "ef8738ac8cea0c498d57a1e0a8b516c12c3bec9bbf204bcb92c0ec8f3ef646fa": "robot.lab_lineage@0.2.1"
+  },
+  "datasets": {
+    "water.dev_clean@0.2.1": {
+      "roots": [
+        "water.dev_topology@0.2.1"
+      ],
+      "signatures": []
+    },
+    "robot.dev_clean@0.2.1": {
+      "roots": [
+        "robot.dev_topology@0.2.1"
+      ],
+      "signatures": []
+    }
+  },
+  "suites": {
+    "water.sequestered_families@0.2.1": {
+      "exam": [
+        "water.lab_lineage@0.2.1"
+      ],
+      "signatures": [
+        "38dbd62d84b8c8691d0a989b6ab9f9404400f938892f0e5a662c4242d0c08325"
+      ],
+      "pins": {
+        "testbed": "1f2726ed8ec7fe21909a9ae46f7bba6ca40e8cc3dd8dc6dcefc8be238c7e81c2",
+        "protocol": "72037d72fc1c80466843650e35a590e46252168756fe576b06872e271cab7515",
+        "scenario": "4379312f33faae8877a2aeda7cd7a4bd1bd5af08dc494c011aec2059273f7068",
+        "threat": "470191e4659e2f08ad9a378f343a735229e85dd2c53879046aab00d5ce8c611e",
+        "manifest": "c3a1f0533cb8ea66a546a8b28c43ca6f543a0ba0bd65f5e3bd9a6b136f8f1a6f",
+        "defense": "85c0ebb230d5a31327e4c447687f9b5f0c98701019ea69c3476bb24269fb7a0f"
+      }
+    },
+    "robot.sequestered_families@0.2.1": {
+      "exam": [
+        "robot.lab_lineage@0.2.1"
+      ],
+      "signatures": [
+        "ef8738ac8cea0c498d57a1e0a8b516c12c3bec9bbf204bcb92c0ec8f3ef646fa"
+      ],
+      "pins": {
+        "testbed": "eb37a28e8c137acd9b049f3ba271e5d36c4cebab320bfdf4c6921fd282f9a963",
+        "protocol": "9485784b969f1a600bb5f6beff9c42ef773e8ff8ace97726c1d7f1828962bc0f",
+        "scenario": "29ccdfbed8c47dfe60bb51da70cd749e0e966baeda9ec311cd00a04335295d20",
+        "threat": "031d78f21c6c4f1ce434cc26d1112d40e09e1b62c365d80c8299802147188f6a",
+        "manifest": "297ee0222d21a1562942997bb99ccfe8602e5a8c18808a71d8649a36b4156eb3",
+        "defense": "dba63a19e74fb73af9351ca30b3b557dc87b35821e4c66388ccf5ed38d7d06e3"
+      }
+    }
+  },
+  "parents": {
+    "water.child_of_exam@0.2.1": [
+      "water.lab_lineage@0.2.1"
+    ],
+    "robot.child_of_exam@0.2.1": [
+      "robot.lab_lineage@0.2.1"
+    ]
+  }
+}

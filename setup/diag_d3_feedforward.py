@@ -31,9 +31,8 @@ def matrix(q):
 
 
 def rows(path):
-    with gzip.open(path, 'rt', encoding='utf-8') as s:
-        for line in s:
-            yield json.loads(line)
+    from sim.materialflow.s1_delta import records as read_rows
+    yield from read_rows(path)
 
 
 def phase(token):

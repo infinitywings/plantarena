@@ -1,0 +1,20 @@
+{
+  "water": {
+    "family": "af4e3f18894877b686fea1ee6ee297f85f6c117a3b52f1d83d304328157c9fbb",
+    "observation": "9b419e9cc32f9f2518786ae58f9793727fbd97b9d89959aab9a0dd535be3b475",
+    "physical": "705a0f481961b18e4229d42cdb29fa1ddb9fe7c21b79bed6ad0bb745ded64e96",
+    "cohort": "c584504673a13517d096c2e70009d2e10461c99f6a8d04ca2b3bf2645162af95",
+    "defense": "04f50874129a5cd8bcaeac6b9eecff203ed96b0c71ec5371fab99285274bc88f",
+    "pair": "f8d5b9732523686ae31e4300689b459015509b5a9e4794baddfb849a73715cc9",
+    "run": "bf30cc76f6e3c78cdf3ecb2d564fbe78ed7dabd01729b1a662146f1524cf5cca"
+  },
+  "robot": {
+    "family": "ae92f4b56c3ae971cbd69d2dc9b0d3530da9abaed775f6c7d5060c655c2c5158",
+    "observation": "b188c2311d193ec9611ac550c25395e91e368aa7b7d95ed2815d1d95cbf9e84c",
+    "physical": "e000e04043358c783ee74775c05f273f8f5956df6e2b70f02243b4c4e9f926ad",
+    "cohort": "d9abf663ee724843f28e1a8dabfa1fe2e43d2a74dd02fbe0151048af2b8d9f56",
+    "defense": "11cef11dc08d836030dfbcd0c258a1cf47fffaf2d3966a418a867afe160ea82b",
+    "pair": "522b9e67567ef134016ffcf60849d0095eef6f1c54ff2971b9d5ac4668de39b9",
+    "run": "341d25b1c8cfbf913a77c14d95ee5f5cddb68bee7b8f2fd154386c0cedfaa212"
+  }
+}

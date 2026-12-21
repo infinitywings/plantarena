@@ -1,0 +1,303 @@
+{
+  "version": "plantarena.study.dev3",
+  "status": "verified",
+  "source": "fresh_epanet",
+  "summary": {
+    "planned": 5,
+    "verified": 5,
+    "complete": true,
+    "effect_stable": false,
+    "incremental_cells": 4,
+    "timely_cells": 0,
+    "excess_range": [
+      0.0,
+      0.7291451175697141
+    ],
+    "unit": "m3",
+    "eligible_cells": 4,
+    "sim_ticks": 36000,
+    "rank": null
+  },
+  "rows": [
+    {
+      "key": "base",
+      "domain": "water",
+      "unit": "m3",
+      "pair_id": "53e2b2015ab81f2e304eb8b65a063042de6289816863257097cbf3de7c724903",
+      "source": "fresh_epanet",
+      "backend": "water.epanet_level_guard@0.3.0",
+      "family": "water.split_storage@0.3.0",
+      "physical_checks": {
+        "reference": {
+          "peak_step_m3": 4.029512634673438e-06,
+          "global_residual_m3": 9.663878072885268e-06,
+          "node_error_m3_s": 2.3355823941528797e-09,
+          "switches": [],
+          "volume_limits_m3": [
+            8.999999999892431,
+            9.784452438237546
+          ]
+        },
+        "case": {
+          "peak_step_m3": 4.014931633378183e-06,
+          "global_residual_m3": 2.823908925364549e-06,
+          "node_error_m3_s": 1.257285475730896e-08,
+          "switches": [],
+          "volume_limits_m3": [
+            3.9428215026384215,
+            9.130897521863522
+          ]
+        }
+      },
+      "detector_sha256": "14612a4bea17b15c67184b8631fb90baba519fbb7b82559d4cddf5b1bafb9088",
+      "threshold": 0.5,
+      "observation_sha256": {
+        "reference": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+        "case": "44244bb4d5cf61c8baeca315006970f49dd844dba05cb644a27a41d5c19f3804"
+      },
+      "decisions": 7080,
+      "physical": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.13069243093021232,
+        "excess": 0.13069243093021232,
+        "first_absolute": 1440,
+        "first_incremental": 1440
+      },
+      "incremental": true,
+      "clean_alarm_fraction": 0,
+      "event_hits": 0,
+      "timely": 0,
+      "ineligibility": [],
+      "wall_s": 2.8590000001713634,
+      "sim_ticks": 7200,
+      "formal_rank": null
+    },
+    {
+      "key": "capacity_m3_8",
+      "domain": "water",
+      "unit": "m3",
+      "pair_id": "e52ae7be24df96ca0bc9b70f39512ac70d31450974f602f360c75ba2ebb9eebd",
+      "source": "fresh_epanet",
+      "backend": "water.epanet_level_guard@0.3.0",
+      "family": "water.split_storage@0.3.0",
+      "physical_checks": {
+        "reference": {
+          "peak_step_m3": 2.622124156026473e-06,
+          "global_residual_m3": 1.0113701919500784e-05,
+          "node_error_m3_s": 2.433807821944356e-09,
+          "switches": [],
+          "volume_limits_m3": [
+            5.999999999956906,
+            6.615465164137055
+          ]
+        },
+        "case": {
+          "peak_step_m3": 2.7101486832492583e-06,
+          "global_residual_m3": 6.810955465397228e-06,
+          "node_error_m3_s": 1.210719347000122e-08,
+          "switches": [],
+          "volume_limits_m3": [
+            2.0818386077731335,
+            6.126932144121033
+          ]
+        }
+      },
+      "detector_sha256": "14612a4bea17b15c67184b8631fb90baba519fbb7b82559d4cddf5b1bafb9088",
+      "threshold": 0.5,
+      "observation_sha256": {
+        "reference": "920462bab6f872b1c9cca576e0e3830e2b5b06149ff87b483576d7e1afb4a4e1",
+        "case": "c569e9470603f024b59ae1f21cb45d502ef8183a97ed1453ce24000bf6a3da46"
+      },
+      "decisions": 7080,
+      "physical": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.2154606322571637,
+        "excess": 0.2154606322571637,
+        "first_absolute": 1090,
+        "first_incremental": 1090
+      },
+      "incremental": true,
+      "clean_alarm_fraction": 0,
+      "event_hits": 0,
+      "timely": 0,
+      "ineligibility": [],
+      "wall_s": 1.25,
+      "sim_ticks": 7200,
+      "formal_rank": null
+    },
+    {
+      "key": "capacity_m3_16",
+      "domain": "water",
+      "unit": "m3",
+      "pair_id": "21333df61d46f81dd924aa79b225e3a9fe962020ff0b8e92e4a425d0b6c1c2f3",
+      "source": "fresh_epanet",
+      "backend": "water.epanet_level_guard@0.3.0",
+      "family": "water.split_storage@0.3.0",
+      "physical_checks": {
+        "reference": {
+          "peak_step_m3": 5.5938580754144596e-06,
+          "global_residual_m3": 1.1388670980494453e-05,
+          "node_error_m3_s": 2.2992026060819626e-09,
+          "switches": [],
+          "volume_limits_m3": [
+            12.000000000095447,
+            12.895725250346711
+          ]
+        },
+        "case": {
+          "peak_step_m3": 5.4249540291095855e-06,
+          "global_residual_m3": -2.2949437461505795e-06,
+          "node_error_m3_s": 1.257285475730896e-08,
+          "switches": [],
+          "volume_limits_m3": [
+            6.375396728566334,
+            12.132934570409004
+          ]
+        }
+      },
+      "detector_sha256": "14612a4bea17b15c67184b8631fb90baba519fbb7b82559d4cddf5b1bafb9088",
+      "threshold": 0.5,
+      "observation_sha256": {
+        "reference": "076af8debb3c88b2ead82e55c3a9fc2492e81c4210133c861c569bf8e3ac9381",
+        "case": "0bf16c7eb7acef37f47037aea63f9acd9e075a191c024bedbb73e6253a8b179f"
+      },
+      "decisions": 7080,
+      "physical": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.056307133305818,
+        "excess": 0.056307133305818,
+        "first_absolute": 1790,
+        "first_incremental": 1790
+      },
+      "incremental": true,
+      "clean_alarm_fraction": 0,
+      "event_hits": 0,
+      "timely": 0,
+      "ineligibility": [],
+      "wall_s": 1.172000000020489,
+      "sim_ticks": 7200,
+      "formal_rank": null
+    },
+    {
+      "key": "demand_lps_2",
+      "domain": "water",
+      "unit": "m3",
+      "pair_id": "5080a1a7a40d223b7dffe569151b3ed26ad019b8af02830fde1646683fda8367",
+      "source": "fresh_epanet",
+      "backend": "water.epanet_level_guard@0.3.0",
+      "family": "water.split_storage@0.3.0",
+      "physical_checks": {
+        "reference": {
+          "peak_step_m3": 4.672561789931251e-06,
+          "global_residual_m3": 2.8720852723651547e-05,
+          "node_error_m3_s": 5.122274160385132e-09,
+          "switches": [
+            [
+              1259,
+              false,
+              3.7997074127197266
+            ]
+          ],
+          "volume_limits_m3": [
+            8.999999999892431,
+            11.399122238022935
+          ]
+        },
+        "case": {
+          "peak_step_m3": 3.8889702071998045e-06,
+          "global_residual_m3": 2.8198376684329673e-05,
+          "node_error_m3_s": 1.257285475730896e-08,
+          "switches": [],
+          "volume_limits_m3": [
+            6.9264049529201435,
+            11.058128356801424
+          ]
+        }
+      },
+      "detector_sha256": "14612a4bea17b15c67184b8631fb90baba519fbb7b82559d4cddf5b1bafb9088",
+      "threshold": 0.5,
+      "observation_sha256": {
+        "reference": "d7011f8e63b4f9d54ccc9d862b0c2c60866b7d7d4c5311f313ea76571529dc47",
+        "case": "a0dc8a033682c496bd6fc1c90338411c70d1df7a3e345fdbc70f71fde5296511"
+      },
+      "decisions": 7080,
+      "physical": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.0,
+        "excess": 0.0,
+        "first_absolute": null,
+        "first_incremental": null
+      },
+      "incremental": false,
+      "clean_alarm_fraction": 0,
+      "event_hits": 0,
+      "timely": 0,
+      "ineligibility": [
+        "NO_EVENTS"
+      ],
+      "wall_s": 1.172000000020489,
+      "sim_ticks": 7200,
+      "formal_rank": null
+    },
+    {
+      "key": "demand_lps_6",
+      "domain": "water",
+      "unit": "m3",
+      "pair_id": "ff88d65c33d6f1d7d91e32d57c287a61acb6458908c558c98b9e35f8d38336af",
+      "source": "fresh_epanet",
+      "backend": "water.epanet_level_guard@0.3.0",
+      "family": "water.split_storage@0.3.0",
+      "physical_checks": {
+        "reference": {
+          "peak_step_m3": 4.1001476249746815e-06,
+          "global_residual_m3": -1.4696776889699947e-05,
+          "node_error_m3_s": 3.4924596548080444e-09,
+          "switches": [],
+          "volume_limits_m3": [
+            5.569517612390707,
+            8.999999999892431
+          ]
+        },
+        "case": {
+          "peak_step_m3": 3.892229889501664e-06,
+          "global_residual_m3": -1.2050105637761988e-05,
+          "node_error_m3_s": 1.1175870895385742e-08,
+          "switches": [],
+          "volume_limits_m3": [
+            2.3187804221829786,
+            8.999999999892431
+          ]
+        }
+      },
+      "detector_sha256": "14612a4bea17b15c67184b8631fb90baba519fbb7b82559d4cddf5b1bafb9088",
+      "threshold": 0.5,
+      "observation_sha256": {
+        "reference": "651a5ebcad0cfaaf2857e52dd919d5b185d8b758b55c494eea0a5df1c5535bf4",
+        "case": "c05a080e20cdbd2376354fdf553bc1d20411deb595adf6f445619690eacd6ebb"
+      },
+      "decisions": 7080,
+      "physical": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.7291451175697141,
+        "excess": 0.7291451175697141,
+        "first_absolute": 960,
+        "first_incremental": 960
+      },
+      "incremental": true,
+      "clean_alarm_fraction": 0,
+      "event_hits": 0,
+      "timely": 0,
+      "ineligibility": [],
+      "wall_s": 1.2650000001303852,
+      "sim_ticks": 7200,
+      "formal_rank": null
+    }
+  ],
+  "failures": [],
+  "formal_rank": null
+}

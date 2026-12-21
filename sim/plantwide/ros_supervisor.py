@@ -51,6 +51,8 @@ def main():
         target=plan[name]['positions'];measured=[latest[n] for n in spec['joints']]
         start=last_reference or measured
         limit=config['joint_profile_peak_rad_s'] if carrying else config['unloaded_joint_profile_peak_rad_s']
+        if carrying and name in ('machine_hover','output_hover') and config.get('handoff_study'):
+            limit=min(limit,config['handoff_study'].get('loaded_traverse_rad_s',limit))
         span=max(max(abs(a-b) for a,b in zip(start,target)),max(abs(a-b) for a,b in zip(measured,target)))
         duration=max(plan[name]['duration_s'],1.875*span/limit)
         admit_trajectory(spec['joints'],[{'positions':target,'time_from_start_s':duration}],measured,spec)
@@ -110,6 +112,12 @@ def main():
             response=service(machine,Trigger.Request())
             if not response.success:raise RuntimeError('Machine interlock: '+response.message)
             wait(lambda:state.get('process_complete'),30)
+            study=config.get('handoff_study')
+            if study and index+1==study['delay_generation'] and study['hold_s']>0:
+                hold_start=state['time_s']
+                events.append({'event':'handoff_hold_begin','job_id':job_id,'time_s':hold_start})
+                wait(lambda:state['time_s']-hold_start>=study['hold_s'],max(120,4*study['hold_s']))
+                events.append({'event':'handoff_hold_end','job_id':job_id,'time_s':state['time_s']})
             move('machine_pick');grip(True);move('machine_hover');move('output_hover');move('output_place');grip(False);move('output_hover');move('home')
             sequence+=1;request={'sequence':sequence,'job_id':job_id,'operation':'complete_and_next'}
             response=job_request(request)
@@ -120,7 +128,10 @@ def main():
             result['duplicate_ack_checked']=True
             events.append({'event':'physical_job_committed','job_id':job_id,'time_s':state['time_s'],'response':response})
             if index+1<config['jobs']:wait(lambda:state.get('job') and state['job']['id']!=job_id,120)
-        delay(.5);result['task_success']=True
+        delay(.5)
+        if config.get('handoff_study'):
+            wait(lambda:state['time_s']>=config['handoff_study']['end_tick']+1,600)
+        result['task_success']=True
     except Exception as exc:
         result['error']=repr(exc);result['failure_kind']=str(exc) if str(exc) in ('grasp_not_established','payload_lost','input_not_ready') else 'unexpected_failure'
         if result['failure_kind'] in ('grasp_not_established','payload_lost','input_not_ready'):

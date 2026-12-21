@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "case": "normal",
+  "transfer_completed": true,
+  "frames": 7116,
+  "peak_lift_m": 0.14501631944631144,
+  "custody_events": [
+    {
+      "frame": 2995,
+      "tick": 14975,
+      "owner": "transit:physical_robot_pick_A016"
+    },
+    {
+      "frame": 3647,
+      "tick": 18235,
+      "owner": "ROBOT"
+    },
+    {
+      "frame": 5664,
+      "tick": 28320,
+      "owner": "Q502"
+    }
+  ],
+  "final_owner": "Q502",
+  "phase_frames": {
+    "HOME": 1025,
+    "IDLE": 6,
+    "PICK_HOVER": 666,
+    "PICK_LOW": 786,
+    "CLOSE": 144,
+    "PICK_CONTACT": 570,
+    "PICK_CLEAR": 666,
+    "Q_HOVER": 786,
+    "Q_LOW": 786,
+    "SOFT_Q": 66,
+    "OPEN_Q": 102,
+    "Q_RETRACT": 666,
+    "Q_SAFE": 786,
+    "WAIT_PROOF": 61
+  },
+  "free_carry_frames": 1622,
+  "judged_blocks": 270,
+  "peak_slip_m": 1.4095045144057215e-05,
+  "maximum_motion_residual_m": 0.00011233702800098648,
+  "maximum_tool_lid_contact_N": 0.0,
+  "maximum_fk_error_m_rad": [
+    9.338141108781562e-06,
+    2.2910702613427406e-05
+  ],
+  "origin_step": 382,
+  "scope": "Local A016 physical transfer or declared no-close control only",
+  "whole_testbed_qualified": false,
+  "clock_review_required": true,
+  "reader_sha256": "ee18f36f817646d7d79208b0e2708417d044b3fcfae8e9b1687bf86086d5dc7e",
+  "evidence_sha256": {
+    "handling_physics_witnesses.jsonl.gz": "11847a85cb12b9639c96ff5fa03d1eeff76b579f5d7e209f3d94bb280ef58fb6",
+    "lid.jsonl.gz": "2de760634d2d3fa643c29622dc78ac4c9a8d6ffe28ef03bb747a760a5032932e",
+    "samples.jsonl.gz": "ec6c1af32520c8ddad5058104731d7a88ca8ebb3b2890b4f75d36dee0d1aff69",
+    "manifest.json": "f68107cade2296eb19b711133cbb27828fda5a0a9376f565acc6ba5c1030da35",
+    "result.json": "1675ebc97affff03c1d70f8e157369480244e9aff73af7a5a6d127887dda280c",
+    "robot.urdf": "2c3c02137adc371f692f881d4578c9285df78729ec9ab72f0a5bacefb36720ff",
+    "robot_frame_calibration.json": "8bc141e74671bac92a8e04b3a5e6fa0f54512f2093bae8202dee9aa44355ba7b",
+    "ledger.json": "3df07106ec63960951358093a986cca3208934429f0404b85e198d0507d3f29b",
+    "weigh_release.json": "b5ee9f5a32db34de620e364913d453f10b3337539d410936f48c2459f3375550",
+    "launch.json": "37f2196254bb0bcb5219700289dcc67eb620f07591906fc9b632bf694635a61a",
+    "exit.json": "2445455a9dca9c81e517e85352f01b355bc7e09dbd9796a1cfac7a415dcf7111"
+  }
+}

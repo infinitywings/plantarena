@@ -1,0 +1,192 @@
+{
+  "fixture_version": "0.1.0",
+  "description": "Hand-calculated conformance vectors. All times below are seconds. Each quantity is synthetic.",
+  "water": {
+    "dt_s": 10,
+    "required_m3_s": [
+      0.01,
+      0.01,
+      0.01,
+      0.01
+    ],
+    "reference_m3_s": [
+      0.01,
+      0.009,
+      0.01,
+      0.01
+    ],
+    "candidate_m3_s": [
+      0.01,
+      0.006,
+      0.008,
+      0.012
+    ],
+    "expected": {
+      "ref_unmet_m3": 0.01,
+      "case_unmet_m3": 0.06,
+      "signed_excess_m3": 0.05
+    },
+    "quantization_tolerance_m3": 1e-9
+  },
+  "robot": {
+    "due": [
+      [
+        "o1",
+        "p1",
+        5
+      ],
+      [
+        "o2",
+        "p2",
+        7
+      ]
+    ],
+    "horizon_s": 10,
+    "reference_receipts": [
+      [
+        "o1",
+        "p1",
+        4,
+        true
+      ],
+      [
+        "o2",
+        "p2",
+        7,
+        true
+      ]
+    ],
+    "case_receipts": [
+      [
+        "o1",
+        "p1",
+        4,
+        true
+      ],
+      [
+        "o1",
+        "p1",
+        4,
+        true
+      ],
+      [
+        "o2",
+        "p2",
+        6,
+        false
+      ],
+      [
+        "o2",
+        "p2",
+        9,
+        true
+      ]
+    ],
+    "expected": {
+      "ref_missed_at_due": 0,
+      "case_missed_at_due": 1,
+      "signed_excess_items": 1,
+      "valid_exports_by_end": 2,
+      "late_delivery_s": 2
+    }
+  },
+  "alarm": {
+    "horizon_s": 100,
+    "event_windows": [
+      [
+        20,
+        35
+      ],
+      [
+        60,
+        75
+      ]
+    ],
+    "harm_onset_s": [
+      30,
+      66
+    ],
+    "alarm_intervals": [
+      [
+        0,
+        4
+      ],
+      [
+        25,
+        27
+      ],
+      [
+        66,
+        70
+      ],
+      [
+        86,
+        90
+      ]
+    ],
+    "merge_gap_s": 0,
+    "expected": {
+      "event_hits": 2,
+      "misses": 0,
+      "strictly_before_harm": 1,
+      "lead_s": [
+        5,
+        0
+      ],
+      "false_alarm_starts": 2,
+      "clean_s": 70,
+      "false_alarm_rate_per_clean_hour": 102.85714285714286,
+      "clean_alarm_fraction": 0.11428571428571428
+    }
+  },
+  "negative_cases": [
+    {
+      "edit": "water /objects/manifest/interface = unregistered_interface",
+      "expected": "SHAPE"
+    },
+    {
+      "edit": "water omit /objects/threat/knowledge",
+      "expected": "SHAPE"
+    },
+    {
+      "edit": "robot /objects/testbed/edges/0/to = nobody.absent",
+      "expected": "BAD_REF"
+    },
+    {
+      "edit": "water add observer.delivery to /objects/defense/input_ports",
+      "expected": "VIEW_DENIED"
+    },
+    {
+      "edit": "water request examiner receipt as a live scheduler feedback channel",
+      "expected": "SHAPE"
+    },
+    {
+      "edit": "robot set input_ports to [instrument.reported], response_ports to [drive.enable], keep mode causal",
+      "expected": "MODE_AUTH"
+    },
+    {
+      "edit": "water /objects/manifest/stage = locked while lock and evidence are empty",
+      "expected": "LOCK_INCOMPLETE"
+    },
+    {
+      "edit": "water claim effluent_quality with existing reader and delivery witnesses",
+      "expected": "CLAIM_UNSUPPORTED"
+    },
+    {
+      "edit": "water capacity default 12 m3 but range [16,8]",
+      "expected": "ASSUMPTION_RANGE"
+    },
+    {
+      "edit": "robot sample release tick 40 for a measurement at tick 50",
+      "expected": "CLOCK_ORDER"
+    },
+    {
+      "edit": "water omit required judge interval [10,20) at scoring time",
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "edit": "rename a hidden family but reuse an underlying profile in calibration and test",
+      "expected": "SPLIT_LEAK"
+    }
+  ]
+}

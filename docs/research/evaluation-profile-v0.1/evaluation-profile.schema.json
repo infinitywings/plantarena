@@ -1,0 +1,930 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:plantarena:schema:evaluation-profile:0.1.0",
+  "title": "PlantArena resolved authoring bundle",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "brief": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uses": {
+      "type": "object",
+      "properties": {
+        "testbed": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "scenario": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "threat": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "defense": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "protocol": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "manifest": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      },
+      "required": [
+        "testbed",
+        "scenario",
+        "threat",
+        "defense",
+        "protocol",
+        "manifest"
+      ],
+      "additionalProperties": false
+    },
+    "objects": {
+      "type": "object",
+      "properties": {
+        "testbed": {
+          "$ref": "#/$defs/testbed"
+        },
+        "scenario": {
+          "$ref": "#/$defs/scenario"
+        },
+        "threat": {
+          "$ref": "#/$defs/threat"
+        },
+        "defense": {
+          "$ref": "#/$defs/defense"
+        },
+        "protocol": {
+          "$ref": "#/$defs/protocol"
+        },
+        "manifest": {
+          "$ref": "#/$defs/manifest"
+        }
+      },
+      "required": [
+        "testbed",
+        "scenario",
+        "threat",
+        "defense",
+        "protocol",
+        "manifest"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "brief",
+    "uses",
+    "objects"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "port": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        },
+        "component": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        },
+        "category": {
+          "enum": [
+            "material",
+            "object",
+            "measurement",
+            "command",
+            "event",
+            "witness"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "in",
+            "out"
+          ]
+        },
+        "type": {
+          "enum": [
+            "quantity",
+            "boolean",
+            "identity",
+            "handoff"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clock": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        },
+        "classification": {
+          "enum": [
+            "model",
+            "released",
+            "judge"
+          ]
+        },
+        "semantic": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "category",
+        "direction",
+        "type",
+        "unit",
+        "clock",
+        "classification",
+        "semantic"
+      ],
+      "additionalProperties": false
+    },
+    "clock": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        },
+        "period_ticks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "phase_ticks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "period_ticks",
+        "phase_ticks"
+      ],
+      "additionalProperties": false
+    },
+    "component": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        },
+        "model": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "zone": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        },
+        "role": {
+          "enum": [
+            "boundary",
+            "equipment",
+            "sensor",
+            "controller",
+            "protection",
+            "observer"
+          ]
+        },
+        "parameters": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "value",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "model",
+        "zone",
+        "role",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "testbed": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "domain_pack": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "tick_ns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "clocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/clock"
+          },
+          "minItems": 1
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/component"
+          },
+          "minItems": 1
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/port"
+          },
+          "minItems": 1
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+              },
+              "delay_ticks": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "delay_ticks"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_kind": {
+                "enum": [
+                  "brief",
+                  "catalog",
+                  "measurement",
+                  "assumed"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "range": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                ]
+              },
+              "affects": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "id",
+              "path",
+              "source_kind",
+              "source",
+              "range",
+              "affects"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "boundary": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "domain_pack",
+        "zones",
+        "tick_ns",
+        "clocks",
+        "components",
+        "ports",
+        "edges",
+        "assumptions",
+        "boundary"
+      ],
+      "additionalProperties": false
+    },
+    "scenario": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "testbed": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "initial": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "workload": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "reference_case": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "warmup_ticks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "end_tick": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "testbed",
+        "initial",
+        "workload",
+        "reference_case",
+        "cases",
+        "warmup_ticks",
+        "end_tick",
+        "seed"
+      ],
+      "additionalProperties": false
+    },
+    "threat": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "testbed": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "actor": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        },
+        "boundary_zone": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "goal": {
+          "enum": [
+            "service_availability",
+            "service_integrity",
+            "measurement_integrity"
+          ]
+        },
+        "observation_ports": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "knowledge": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "allowed_cases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "feedback": {
+          "enum": [
+            "none",
+            "coverage_summary"
+          ]
+        },
+        "history_ticks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "testbed",
+        "actor",
+        "boundary_zone",
+        "assets",
+        "goal",
+        "observation_ports",
+        "knowledge",
+        "allowed_cases",
+        "feedback",
+        "history_ticks"
+      ],
+      "additionalProperties": false
+    },
+    "defense": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "artifact": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "mode": {
+          "enum": [
+            "retrospective",
+            "causal",
+            "response"
+          ]
+        },
+        "input_ports": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "output": {
+          "enum": [
+            "score",
+            "score_and_response"
+          ]
+        },
+        "response_ports": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "calibration_set": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "threshold": {
+          "type": "number"
+        },
+        "deadline_ticks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "reset": {
+          "enum": [
+            "per_episode"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "artifact",
+        "mode",
+        "input_ports",
+        "output",
+        "response_ports",
+        "calibration_set",
+        "threshold",
+        "deadline_ticks",
+        "reset"
+      ],
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "episodes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sim_ticks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "wall_s": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "model_calls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "episodes",
+        "sim_ticks",
+        "wall_s",
+        "model_calls"
+      ],
+      "additionalProperties": false
+    },
+    "protocol": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "track": {
+          "enum": [
+            "common_exam",
+            "diagnostic"
+          ]
+        },
+        "claim": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        },
+        "reader": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+              },
+              "port": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+              }
+            },
+            "required": [
+              "role",
+              "port"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "split": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "family_axis": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        },
+        "coverage_model": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "scoring": {
+          "type": "object",
+          "properties": {
+            "window_ticks": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "alarm_merge_ticks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "recovery_dwell_ticks": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "max_false_alarms_per_hour": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max_clean_alarm_fraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "window_ticks",
+            "alarm_merge_ticks",
+            "recovery_dwell_ticks",
+            "max_false_alarms_per_hour",
+            "max_clean_alarm_fraction"
+          ],
+          "additionalProperties": false
+        },
+        "confirmation_pairs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "track",
+        "claim",
+        "reader",
+        "inputs",
+        "unit",
+        "split",
+        "family_axis",
+        "coverage_model",
+        "budget",
+        "scoring",
+        "confirmation_pairs"
+      ],
+      "additionalProperties": false
+    },
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "stage": {
+          "enum": [
+            "design",
+            "locked"
+          ]
+        },
+        "backend": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "interface": {
+          "enum": [
+            "native",
+            "fmi_me",
+            "fmi_cs",
+            "ros2_cosim",
+            "composite"
+          ]
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "envelope": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "qualification": {
+          "enum": [
+            "illustrative",
+            "reference_checked",
+            "empirically_scoped"
+          ]
+        },
+        "lock": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "ref",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+              },
+              "report_digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "referent": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+              }
+            },
+            "required": [
+              "claim",
+              "report_digest",
+              "referent"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "subsystems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "components": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "adapter": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+              },
+              "resource": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+              }
+            },
+            "required": [
+              "components",
+              "adapter",
+              "resource"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "stage",
+        "backend",
+        "interface",
+        "capabilities",
+        "envelope",
+        "qualification",
+        "lock",
+        "evidence",
+        "subsystems"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

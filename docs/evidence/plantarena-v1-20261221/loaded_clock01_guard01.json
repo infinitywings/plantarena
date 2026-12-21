@@ -1,0 +1,1 @@
+{"arm": "optimized", "clock_guard_verified": true, "whole_plant_admitted": false, "credited": 3347, "samples": 3348, "peak_errors": [1.191633547392712e-07, 0.0, 1.191633547392712e-07, 1.191633547392712e-07], "median_wait_ms": 0.0742, "max_wait_ms": 0.2484, "complete": false, "negative_control": true, "loaded": true, "reason": "evidence timeout: clock"}

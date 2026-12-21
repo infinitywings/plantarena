@@ -1,0 +1,20 @@
+{
+  "model": [
+    "claude-opus-5-5"
+  ],
+  "duration_ms": 411377,
+  "stop_reason": "end_turn",
+  "review_sha256": "f4f9e74b5531fddf7094832bf90b59d5b66e2072aa3a5dd8f4e366bb5620f2f6",
+  "input_sha256": {
+    "DESIGN.md": "27fda7fc38bb1b96b3f04ba143754c2b99f837673e0ad85c60c9b984cdd011d2",
+    "evaluation-profile.schema.json": "d0294515c7abd7d1631525ac829149a8284403aea0866076794f4580373e8245",
+    "water.example.json": "b3d80047a09db2219491deda1eab83a85fcdff08fb69f05a57b6e760b5cb763e",
+    "robot.example.json": "473c7bf88fda053b357d81f106f2ba4c22f09bec110efa941342e5f5c2e35513",
+    "fixture-catalog.json": "debe38daf1dad019ead693d5ee986df5b764a3e0a545a76f71618dce6f70e771",
+    "identity-vectors.json": "5b99357f4e8541160db6a6e2aea790bddbbec7f95ac2a1dfda92f13d5f170275",
+    "acceptance-vectors.json": "6b2dfaf3cf84a062455830af6f460a8ea0af5ade5ca2ca31c82289db765566a4",
+    "conformance.mjs": "2dbbcfa31d2adc6d351aab43340d28ecd86d67f91302f4b6e75c08191cd8e4df",
+    "run-conformance.mjs": "6d04aacd045da9f4b31976cec99d0d1e92184892f42d784ee61c1672675bb777",
+    "inherited v0.1 DESIGN.md": "9f5af6a199de6186d32f2a33a745f3ff393ff40cd576fd385ff6e3205d39db03"
+  }
+}

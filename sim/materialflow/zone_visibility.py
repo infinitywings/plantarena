@@ -3,7 +3,7 @@
 Bodies beyond the line's boundaries are invisible to every zone sensor:
 - revision 6: the supplier's parked stock (owned by the supplier, not in transit) is beyond the entry boundary;
 - revision 12: a body collected at the boundary (in the driver's boundary_removals) is parked beyond the dock end.
-The general zone x-range test on `stopped` is an open S1 question and is not decided here. No Isaac import."""
+The local stop indication uses the same open overlap test as presence. No Isaac import."""
 
 
 def beyond_boundary(item, custody, *, supplier=None, removed=()):
@@ -19,3 +19,8 @@ def sensed(items, custody, *, supplier=None, removed=()):
     record) is read only when `supplier` is given."""
     return {item: row for item, row in items.items()
             if not beyond_boundary(item, custody[item] if supplier is not None else None, supplier=supplier, removed=removed)}
+
+
+def overlaps_zone(low, high, start, end):
+    """An interval touching only the end face contributes no local occupancy."""
+    return high > start and low < end

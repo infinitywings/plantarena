@@ -1,0 +1,32 @@
+{
+  "version": "plantarena.robustness.v1",
+  "mode": "offline_diagnostic",
+  "limits": {"starts_per_clean_hour": 1, "positive_clean_fraction": 0.02},
+  "conclusions": ["incremental_effect", "timely_warning_given_effect", "clean_budget", "complete_timely_coverage_given_effect"],
+  "robot": {
+    "cohorts": {"primary": 21, "extension": 6},
+    "detector": "4d648fe033280e7cd3445186fd5de265e0d4ac0be127ee023508e9ee8cf41d97",
+    "threshold": 0.5,
+    "first_due_ticks": 4500,
+    "cadence_ticks": [4347, 4380, 4440, 4500],
+    "use_relative_control": true,
+    "meters": ["native", "ceil_1s", "witness_1hz"],
+    "period_phase_ticks": [[60, 0], [60, 30], [120, 0], [120, 60], [30, 0], [30, 15], [12, 0], [12, 6], [6, 0], [6, 3]],
+    "manifest_sha256": {
+      "primary":"7fae71550f3b19b8219aea66f5db79bfb5ca04fd4563d3fdbeb3005c7f18e589",
+      "extension":"3d8fb619e68d92cc8f26a3ef5becc2bc7089b2429591ea9a95736007e4229250"
+    }
+  },
+  "water": {
+    "detector": "6d251f86cf1ca80e4c4985a6b0a93eec686ff381ba55a33fbdb753a94093ebd5",
+    "threshold": 0.5,
+    "pairs": ["water", "wide", "normal"],
+    "budget_basis_points": [50, 25, 100],
+    "bin_seconds": [10, 1, 60],
+    "period_phase_seconds": [[1, 0], [2, 0], [2, 1], [10, 0], [10, 5], [30, 0], [30, 15], [60, 0], [60, 30]],
+    "archives": {
+      "handoff_profile_sweep_20261211/archive_sha256.json":"88f8fb201ac9ea6cacc9ecece26b6060c611b70e2a4c8df08a880a8703ccc212",
+      "novice_claude_20261211/archive_index.json":"faf313a4cb8bc9207c7488014270047275f110ce950d66597bd42f39b3dd6d43"
+    }
+  }
+}

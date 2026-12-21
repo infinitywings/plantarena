@@ -37,58 +37,58 @@ def audit(folder,*,robot_loading=False,robot_cycle=False):
         if e['event']=='transfer_released':release.setdefault(e['tick'],[]).append(e)
     scale_samples={L:{} for L in lanes};scale_derived={L:{} for L in lanes};proof_starts={};initial=None
     mass_error=0.;scale_error=0.;frame_count={L:0 for L in lanes}
-    with gzip.open(folder/'trace.jsonl.gz','rt',encoding='utf-8') as stream:
-        for line in stream:
-            row=json.loads(line);tick=row['tick']
-            if initial is None:
-                initial=row
-                for L in lanes:
-                    cap=row['capper'][L];zone=next(z for z in m['zones'] if z['id']=='CAP_'+L);sign=1 if L=='A' else -1
-                    for lid in cap['lids'].values():
-                        pts=[world(v,lid) for v in itertools.product(*[(-a/2,a/2) for a in pkg['lid_size_m']])]
-                        checks['initial_lid_ingress_is_external'] &= min(sign*(q[1]-zone['y']) for q in pts)>s['source_inner_s_m']
+    from sim.materialflow.s1_delta import records
+    for row in records(folder/'trace.jsonl.gz'):
+        tick=row['tick']
+        if initial is None:
+            initial=row
             for L in lanes:
-                cap=row['capper'][L]
-                checks['finite_lid_census_and_mass'] &= set(cap['lids'])==lids[L] and len(row['actual_lid_masses_kg'][L])==lid_census[L]
-                mass_error=max(mass_error,*[abs(v-pkg['lid_tare_kg']) for v in row['actual_lid_masses_kg'][L]])
-                image=row['weigh_images'][L];uid=image['body_id'];z=row['instrument_image']['WEIGH_'+L]
-                if not uid or not image['indexed'] or not image['stopped']:scale_samples[L]={}
-                if uid:
-                    body=row['items'][uid];kg=body['support_forces_N'].get('WEIGH_'+L,[0,0,0])[2]/9.81
-                    b={'p':body['position_world_m'],'q':body['orientation_wxyz']}
-                    presence=any(seated(b,l,pkg,s) for raw in row['capper'].values() for l in raw['lids'].values())
-                    scale_error=max(scale_error,abs(kg-image['gross_kg']))
-                    checks['measured_scale_reconstruction'] &= presence==image['lid_present'] and image['indexed']==(uid in z['seated']) and image['stopped']==(uid in z['stopped'])
-                    if image['indexed'] and image['stopped']:
-                        window=scale_samples[L].setdefault(uid,[]);window.append((tick,kg,presence))
-                    else:scale_samples[L].pop(uid,None)
-                for uid,claim in row['weigh_claims'][L].items():
-                    if uid in scale_derived[L]:continue
-                    window=scale_samples[L].get(uid,[])
-                    ok=bool(window and tick==claim['tick'] and window[-1][0]-window[0][0]>=round(p['weigh_settle_s']*600)
-                        and all(b[0]-a[0]==round(p['control_period_s']*600) for a,b in zip(window,window[1:])))
-                    mean=sum(v[1] for v in window)/len(window) if window else 0.
-                    presence=all(v[2] for v in window)
-                    ok &= abs(mean-claim['reported_gross_kg'])<1e-9 and presence==claim['reported_lid_present']
-                    ok &= claim['precheck_ok']==(abs(mean-pkg['nominal_sealed_gross_kg'])<=p['weigh_gross_tolerance_kg'] and presence)
-                    checks['measured_scale_reconstruction'] &= ok;scale_derived[L][uid]=claim
-            for e in release.get(tick,[]):
-                L=e['sender'][-1]
-                if e['sender'].startswith('FILL_'):
-                    image=row['station_images'][L]
-                    checks['release_uses_visible_station_permit'] &= row['station_commands'][L]['departure'] and image['nozzle_up'] and image['clamp_open']
-                elif e['sender'].startswith('CAP_'):
-                    checks['release_uses_visible_station_permit'] &= row['capper_commands'][L]['departure'] and e['item_id'] in row['capper_claims'][L]
-                elif e['sender'].startswith('WEIGH_'):
-                    checks['release_uses_visible_station_permit'] &= e['item_id'] in row['weigh_claims'][L]
-            for uid,proof in row['pick_proofs'].items():
-                if uid in proof_starts:continue
-                L=proof['lane'];b=row['capper'][L]['bodies'][uid];l=row['capper'][L]['lids'][proof['lid_id']]
-                reference=local(l['p'],b)[2]
-                checks['downstream_proof_is_at_supported_PICK'] &= (round(row['sim_s']/dt)==proof['start_frame']
-                    and abs(reference-proof['reference_z'])<1e-8 and row['physical_owners'][uid]=='PICK_'+L
-                    and uid in row['instrument_image']['PICK_'+L]['seated'] and uid in row['instrument_image']['PICK_'+L]['stopped'])
-                proof_starts[uid]={'reference':reference,'frame':proof['start_frame'],'lane':L,'lid_id':proof['lid_id']}
+                cap=row['capper'][L];zone=next(z for z in m['zones'] if z['id']=='CAP_'+L);sign=1 if L=='A' else -1
+                for lid in cap['lids'].values():
+                    pts=[world(v,lid) for v in itertools.product(*[(-a/2,a/2) for a in pkg['lid_size_m']])]
+                    checks['initial_lid_ingress_is_external'] &= min(sign*(q[1]-zone['y']) for q in pts)>s['source_inner_s_m']
+        for L in lanes:
+            cap=row['capper'][L]
+            checks['finite_lid_census_and_mass'] &= set(cap['lids'])==lids[L] and len(row['actual_lid_masses_kg'][L])==lid_census[L]
+            mass_error=max(mass_error,*[abs(v-pkg['lid_tare_kg']) for v in row['actual_lid_masses_kg'][L]])
+            image=row['weigh_images'][L];uid=image['body_id'];z=row['instrument_image']['WEIGH_'+L]
+            if not uid or not image['indexed'] or not image['stopped']:scale_samples[L]={}
+            if uid:
+                body=row['items'][uid];kg=body['support_forces_N'].get('WEIGH_'+L,[0,0,0])[2]/9.81
+                b={'p':body['position_world_m'],'q':body['orientation_wxyz']}
+                presence=any(seated(b,l,pkg,s) for raw in row['capper'].values() for l in raw['lids'].values())
+                scale_error=max(scale_error,abs(kg-image['gross_kg']))
+                checks['measured_scale_reconstruction'] &= presence==image['lid_present'] and image['indexed']==(uid in z['seated']) and image['stopped']==(uid in z['stopped'])
+                if image['indexed'] and image['stopped']:
+                    window=scale_samples[L].setdefault(uid,[]);window.append((tick,kg,presence))
+                else:scale_samples[L].pop(uid,None)
+            for uid,claim in row['weigh_claims'][L].items():
+                if uid in scale_derived[L]:continue
+                window=scale_samples[L].get(uid,[])
+                ok=bool(window and tick==claim['tick'] and window[-1][0]-window[0][0]>=round(p['weigh_settle_s']*600)
+                    and all(b[0]-a[0]==round(p['control_period_s']*600) for a,b in zip(window,window[1:])))
+                mean=sum(v[1] for v in window)/len(window) if window else 0.
+                presence=all(v[2] for v in window)
+                ok &= abs(mean-claim['reported_gross_kg'])<1e-9 and presence==claim['reported_lid_present']
+                ok &= claim['precheck_ok']==(abs(mean-pkg['nominal_sealed_gross_kg'])<=p['weigh_gross_tolerance_kg'] and presence)
+                checks['measured_scale_reconstruction'] &= ok;scale_derived[L][uid]=claim
+        for e in release.get(tick,[]):
+            L=e['sender'][-1]
+            if e['sender'].startswith('FILL_'):
+                image=row['station_images'][L]
+                checks['release_uses_visible_station_permit'] &= row['station_commands'][L]['departure'] and image['nozzle_up'] and image['clamp_open']
+            elif e['sender'].startswith('CAP_'):
+                checks['release_uses_visible_station_permit'] &= row['capper_commands'][L]['departure'] and e['item_id'] in row['capper_claims'][L]
+            elif e['sender'].startswith('WEIGH_'):
+                checks['release_uses_visible_station_permit'] &= e['item_id'] in row['weigh_claims'][L]
+        for uid,proof in row['pick_proofs'].items():
+            if uid in proof_starts:continue
+            L=proof['lane'];b=row['capper'][L]['bodies'][uid];l=row['capper'][L]['lids'][proof['lid_id']]
+            reference=local(l['p'],b)[2]
+            checks['downstream_proof_is_at_supported_PICK'] &= (round(row['sim_s']/dt)==proof['start_frame']
+                and abs(reference-proof['reference_z'])<1e-8 and row['physical_owners'][uid]=='PICK_'+L
+                and uid in row['instrument_image']['PICK_'+L]['seated'] and uid in row['instrument_image']['PICK_'+L]['stopped'])
+            proof_starts[uid]={'reference':reference,'frame':proof['start_frame'],'lane':L,'lid_id':proof['lid_id']}
     sequences={};formed={L:{} for L in lanes};used={L:set() for L in lanes};receipts={L:[] for L in lanes}
     proofs={uid:{'samples':0,'all_good':True,'max_displacement_m':0.,'cut':False,'last_pf':0} for uid in proof_starts}
     previous_lids={};max_lid_step=0.;max_time_error=0.;no_prescribed_pull=True

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==80.10.2", "wheel==0.48.0", "packaging==26.4"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plantarena-local"
+version = "0.1.0.dev1"
+description = "Local water-delivery detector studies on WNTR and EPANET"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dynamic = ["dependencies"]
+
+[project.scripts]
+plantarena-local = "plantarena_local.entry:main"
+
+[tool.setuptools]
+packages = ["plantarena_local", "plantarena_local.sim", "plantarena_local.sim.profile_demo"]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements-pilot.txt"]}
+
+[tool.setuptools.package-data]
+plantarena_local = ["sources.json", "docs/research/evaluation-profile-v0.2/*.mjs", "docs/research/evaluation-profile-v0.2/*.json"]
+"plantarena_local.sim.profile_demo" = ["pilot_judge.mjs"]

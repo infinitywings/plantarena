@@ -1,0 +1,8 @@
+# PlantArena development receipts · 21 December 2026
+
+These small records accompany the [acceptance matrix](../../research/PLANTARENA_V1_ACCEPTANCE_EN.md). They preserve unsuccessful and null results. The S1 factory remains unqualified. Raw native trajectories, installation environments, user directories and binaries stay outside Git. Links from the research reports into the ignored outputs tree refer to the original workstation.
+
+- [Full campaign verdict](campaign_verdict.json) omits local absolute paths and records the source hash. It retains the five failed lines and B000 product defect.
+- [Water 1](water01.json), [water 2](water02.json), [water 3](water03.json), [fresh robot pair](robot01.json) and [robot replay](robot02.json) are development study summaries. [Independent audit](fairness.json) separates attempts, physically valid results and unique physical pairs. [Installation receipt](water_install.json) covers two clean environments on one Windows host.
+- The [guard protocol](PROTOCOL.md) and [loaded protocol](LOADED_PROTOCOL.md) cover the seven local UR10 experiments. Each guard receipt distinguishes an accepted run from a correctly rejected prefix. The [loaded transfer](loaded01_load01.json), [no-close control](no_close01_load01.json) and [loaded refusal](loaded_clock01_load01.json) also have independent physical checks. The [coupled protocol](COUPLED_PROTOCOL.md) predeclares a separate two-order factory trial.
+- The checksum index covers only the included files. Its digests protect against accidental corruption. The summary records alone cannot reproduce a physics audit without the underlying traces.

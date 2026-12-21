@@ -21,6 +21,10 @@ SCRAP_SEQUENCE = ['PROOF', 'SCRAP_LIFT', 'SCRAP_TRAVEL', 'SCRAP_LOWER', 'SCRAP_R
 
 
 def expected_verdict(manifest, uid):
+    if 'weak_body' in manifest:
+        if manifest['case']!='weak_closure' or manifest['weak_body']!='A000' or not manifest.get('development_unadmitted'):
+            raise ValueError('Undeclared mixed-route variant')
+        return 'REJECT' if uid==manifest['weak_body'] else 'PASS'
     return 'REJECT' if manifest['case'] == 'weak_closure' and uid.startswith('A') else 'PASS'
 
 
