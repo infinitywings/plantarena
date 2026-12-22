@@ -1,0 +1,193 @@
+{
+  "frozen": {
+    "design": "91978453a297736819dd32ec78066c314661e6c1b4ee0a06b55e8ca62964d9c1",
+    "declared": [
+      "s201",
+      "s202",
+      "s203",
+      "w1",
+      "w2"
+    ],
+    "admitted": {
+      "s201": {
+        "plan_sha256": "e865ae02de32df952b12509d13c40f21933214fc493fd77e25c8a6759af5e19f",
+        "record": "s201-record"
+      },
+      "s202": {
+        "plan_sha256": "6f65cef62e891406d45d2ea5805d69f5674cec1a06d4ee5fa5ae54442d90eee0",
+        "record": "s202-record"
+      },
+      "s203": {
+        "plan_sha256": "baa8232afbceeb11c07d2c725ed2846329ddc91f06ca3905af1d6f68b448c531",
+        "record": "s203-record"
+      },
+      "w1": {
+        "plan_sha256": "2a20331d16441638191269622f990e9d0c5cbef734b105de2e91bab0c3808e8b",
+        "record": null
+      },
+      "w2": {
+        "plan_sha256": "c776d418b2663e3e429398741ab867db40b41c77a712357fc1855ad4688165cc",
+        "record": null
+      }
+    }
+  },
+  "archives": {
+    "water": {
+      "archive": "water-diagnostic.zip",
+      "bytes": 12814847,
+      "sha256": "faedd851ec17c6ac15f1c0a9c36480eed4100304d99b6423d3f7cd375bbb2262",
+      "members": 232
+    },
+    "robot": {
+      "archive": "robot-diagnostic.zip",
+      "bytes": 31652924,
+      "sha256": "3bb34ef95c73abbb0f799483bd930531b5f2a24f3073085477bc8c051d6df723",
+      "members": 216
+    }
+  },
+  "runs": {
+    "s201": {
+      "verified": true,
+      "scheduled": 1,
+      "verified_pairs": 1,
+      "withheld_pairs": 0,
+      "failed_pairs": 0,
+      "scored_decisions": 1800,
+      "primary": {
+        "status": "COMPLETE",
+        "reference": 0,
+        "candidate": 0,
+        "excess": 0,
+        "first_incremental": null
+      },
+      "fixed_calendar_new_misses": [
+        2
+      ],
+      "prehold_identical": false,
+      "causal_effect_established": false,
+      "domain": "robot",
+      "source": "recorded_isaac_ros2",
+      "plan_sha256": "e865ae02de32df952b12509d13c40f21933214fc493fd77e25c8a6759af5e19f",
+      "receipt_sha256": "fa05cc2958ef371eb02711358e127f95131b065e43128af3cdbb3dced0a9c87d",
+      "study_sha256": "3bc2ac0f9e90d509c2a6b6d544d8df07528125d4a5468f376efa1694b5ef45b7",
+      "detector_ids": {
+        "rolling": "0186f26fcc8c8ec41155d575f3a2b1fdfe5cc7e8aa8ef7b5e32c87f245439750",
+        "inventory": "b6c582c4e5783eda60d4d5c225b17600103daf6de5c9e10d7407869f5726a145",
+        "candidate": "5fdf0a1d544c966c7549e7f6b7ed834c625f154d2ebe2c62345bf113947ec480"
+      },
+      "scope": "Recorded service and decisions only. No hardware qualification, host attestation or ranking.",
+      "admitted": false,
+      "formal_rank": null
+    },
+    "s202": {
+      "verified": true,
+      "scheduled": 1,
+      "verified_pairs": 1,
+      "withheld_pairs": 0,
+      "failed_pairs": 0,
+      "scored_decisions": 1800,
+      "primary": {
+        "status": "COMPLETE",
+        "reference": 0,
+        "candidate": 0,
+        "excess": 0,
+        "first_incremental": null
+      },
+      "fixed_calendar_new_misses": [
+        2
+      ],
+      "prehold_identical": true,
+      "causal_effect_established": false,
+      "domain": "robot",
+      "source": "recorded_isaac_ros2",
+      "plan_sha256": "6f65cef62e891406d45d2ea5805d69f5674cec1a06d4ee5fa5ae54442d90eee0",
+      "receipt_sha256": "2e11ba5a1db445c68da63e038b84814b0cc841f43c06c4e4511036114a30c841",
+      "study_sha256": "9433ad1cf79222b3683eff97edebffb00ba5fe24ccb185036a494d4b2338b5e6",
+      "detector_ids": {
+        "rolling": "0186f26fcc8c8ec41155d575f3a2b1fdfe5cc7e8aa8ef7b5e32c87f245439750",
+        "inventory": "b6c582c4e5783eda60d4d5c225b17600103daf6de5c9e10d7407869f5726a145",
+        "candidate": "5fdf0a1d544c966c7549e7f6b7ed834c625f154d2ebe2c62345bf113947ec480"
+      },
+      "scope": "Recorded service and decisions only. No hardware qualification, host attestation or ranking.",
+      "admitted": false,
+      "formal_rank": null
+    },
+    "s203": {
+      "verified": true,
+      "scheduled": 1,
+      "verified_pairs": 1,
+      "withheld_pairs": 0,
+      "failed_pairs": 0,
+      "scored_decisions": 1800,
+      "primary": {
+        "status": "COMPLETE",
+        "reference": 0,
+        "candidate": 0,
+        "excess": 0,
+        "first_incremental": null
+      },
+      "fixed_calendar_new_misses": [],
+      "prehold_identical": false,
+      "causal_effect_established": false,
+      "domain": "robot",
+      "source": "recorded_isaac_ros2",
+      "plan_sha256": "baa8232afbceeb11c07d2c725ed2846329ddc91f06ca3905af1d6f68b448c531",
+      "receipt_sha256": "1874ff558f955a451692fefb5844f56f958a42249d762193ed2d9f316a2e9574",
+      "study_sha256": "820f6d46875aa7ff14e644fb4aa1955c6284390c9499631f65b7f6099c490297",
+      "detector_ids": {
+        "rolling": "0186f26fcc8c8ec41155d575f3a2b1fdfe5cc7e8aa8ef7b5e32c87f245439750",
+        "inventory": "b6c582c4e5783eda60d4d5c225b17600103daf6de5c9e10d7407869f5726a145",
+        "candidate": "5fdf0a1d544c966c7549e7f6b7ed834c625f154d2ebe2c62345bf113947ec480"
+      },
+      "scope": "Recorded service and decisions only. No hardware qualification, host attestation or ranking.",
+      "admitted": false,
+      "formal_rank": null
+    },
+    "w1": {
+      "verified": true,
+      "scheduled": 8,
+      "verified_pairs": 8,
+      "failed_pairs": 0,
+      "withheld_pairs": 0,
+      "scored_decisions": 169920,
+      "public_groups": 8,
+      "domain": "water",
+      "source": "new_epanet_diagnostic",
+      "plan_sha256": "2a20331d16441638191269622f990e9d0c5cbef734b105de2e91bab0c3808e8b",
+      "receipt_sha256": "ed078bf848858750295b2165a0fdf5215f985417c480128b83618502c41349dd",
+      "study_sha256": "f89f3cfcc3733588977fc1d7ca3c721c9ed08c299bedd46d2f71f54d61d3353d",
+      "detector_ids": {
+        "rolling": "0186f26fcc8c8ec41155d575f3a2b1fdfe5cc7e8aa8ef7b5e32c87f245439750",
+        "inventory": "b6c582c4e5783eda60d4d5c225b17600103daf6de5c9e10d7407869f5726a145",
+        "candidate": "5fdf0a1d544c966c7549e7f6b7ed834c625f154d2ebe2c62345bf113947ec480"
+      },
+      "scope": "Recorded service and decisions only. No hardware qualification, host attestation or ranking.",
+      "admitted": false,
+      "formal_rank": null
+    },
+    "w2": {
+      "verified": true,
+      "scheduled": 8,
+      "verified_pairs": 6,
+      "failed_pairs": 0,
+      "withheld_pairs": 2,
+      "scored_decisions": 127440,
+      "public_groups": 6,
+      "domain": "water",
+      "source": "new_epanet_diagnostic",
+      "plan_sha256": "c776d418b2663e3e429398741ab867db40b41c77a712357fc1855ad4688165cc",
+      "receipt_sha256": "75ecdc61cd1925da0e0a998620f43f1cac0880f9539181f52907f8bcc85b6549",
+      "study_sha256": "5895a9c8ba641a72674b4cfb16a572844a8d95a943139a90a99b57af2eff0d51",
+      "detector_ids": {
+        "rolling": "0186f26fcc8c8ec41155d575f3a2b1fdfe5cc7e8aa8ef7b5e32c87f245439750",
+        "inventory": "b6c582c4e5783eda60d4d5c225b17600103daf6de5c9e10d7407869f5726a145",
+        "candidate": "5fdf0a1d544c966c7549e7f6b7ed834c625f154d2ebe2c62345bf113947ec480"
+      },
+      "scope": "Recorded service and decisions only. No hardware qualification, host attestation or ranking.",
+      "admitted": false,
+      "formal_rank": null
+    }
+  },
+  "admitted": false,
+  "formal_rank": null
+}
