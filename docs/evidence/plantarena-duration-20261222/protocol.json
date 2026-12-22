@@ -1,0 +1,19 @@
+{
+  "raw_sha256": "e344e3bf48c0bfd5c18db6e1b386b4117225bd4f5289ea010df359187f8da31a",
+  "design_sha256": "2e22bd0dacef6e11905eec7b1acec23e775aa628a4fd76f817166d5d17f7b8f2",
+  "sources": {
+    "sim/profile_demo/gravity_duration.py": "1a21613704f4c6bb9fc168e5c22c351cf68d9166e8a00484ef4fc8124d9ee4ae",
+    "sim/profile_demo/gravity_duration_physics.py": "ac07d62bca63005a4422e80f3fa5ff765026daed39739237db3efd8f703a067c",
+    "sim/profile_demo/gravity_duration_witness.py": "824a52f5e0c77dcefb294861419389285d0c56262d5b9feadeb8676ab17af604",
+    "sim/profile_demo/service_recovery.py": "7d7c738aeb0f89c7f47d17e0fe8bef94b90cc445da22be987fbc25fab731f666",
+    "sim/profile_demo/passive_readback.py": "368c03ebc417eb1e6c5b3e1a039f871cd3e404695b780941490cfe4fc697149b",
+    "sim/profile_demo/boundary_worker.py": "7f504195adafa8e39b2116d411724fe6b092b797afae78b6ce0ecc5b4b3d20e5",
+    "sim/profile_demo/gravity_review.py": "4faa4b853a1faddcba0c5c02e847b5994579bbce9e3b6ffbbfbbe249122f1ad2",
+    "sim/profile_demo/checked_hydraulic_review.py": "45335333322a15d861b34cadfae453922f8e7b65a5c752bd44741410889a7e77",
+    "sim/profile_demo/study_fairness.py": "989d8968d4b9bb3e25583634867f4c58f00013f6b185931e8f8cd7d95f557bce",
+    "setup/observe_duration.py": "54ae373cf9a4078ab2dff6c838322b426724400219639467e0fef828648e029d"
+  },
+  "admitted": false,
+  "formal_rank": null,
+  "field_calibrated": false
+}

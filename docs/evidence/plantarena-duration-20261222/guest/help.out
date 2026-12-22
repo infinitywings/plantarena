@@ -1,0 +1,33 @@
+usage: evaluate_service.py [-h]
+                           (--brief BRIEF | --plan PLAN | --verify VERIFY)
+                           [--receipt-sha256 RECEIPT_SHA256] [--rebuild-plan]
+                           [--plan-sha256 PLAN_SHA256] [--candidate CANDIDATE]
+                           [--layout {direct,trunk,both}] [--outlets {1,2}]
+                           [--capacity-m3 CAPACITY_M3]
+                           [--demand-lps DEMAND_LPS] [--alternatives]
+                           [--output OUTPUT]
+                           {recovery}
+
+Run an elevated-service profile and check it again after the original hour.
+All unextended service commands still use the existing water and robot entry.
+The recovery command runs a fresh local model. Only JSON rule trees are
+accepted.
+
+positional arguments:
+  {recovery}            Run a new extended water study or check a receipt
+
+options:
+  -h, --help            show this help message and exit
+  --brief BRIEF
+  --plan PLAN
+  --verify VERIFY
+  --receipt-sha256 RECEIPT_SHA256
+  --rebuild-plan
+  --plan-sha256 PLAN_SHA256
+  --candidate CANDIDATE
+  --layout {direct,trunk,both}
+  --outlets {1,2}
+  --capacity-m3 CAPACITY_M3
+  --demand-lps DEMAND_LPS
+  --alternatives
+  --output OUTPUT

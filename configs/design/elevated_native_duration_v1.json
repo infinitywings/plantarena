@@ -1,0 +1,44 @@
+{
+  "version": "plantarena.gravity.native_duration.v1",
+  "purpose": "Development follow-up after inspection of the one-hour study and the four-hour independent projections. Not a hidden test or field calibration. Preserve all original decisions.",
+  "primary_zip": "fad4f019661e4e3a9b1cdf5bb0b705f58e4b654a371af4be714bff2702b1551f",
+  "plan": "6f6ed33c223ce075b331f09582196fc6ee837e55e1cf22aec741a0aa70748356",
+  "receipt": "13c47fbc98d49dd926b16c8be18087867d4946dda8fd5fd51871210ea2c59aa9",
+  "extended_model": "c8a6b04f39a5eea6f1a871ff0ce69793322e54feae2e8e02613f274927210829",
+  "guest_rule": "446ce3a405939f2869ce074821e9c7bcf24df164ecf00170ddacbfbad80e3343",
+  "guest_summary": "d8656041742cf80a3cf55487159940bc106125126c58be671a34cc1c2cea8e0b",
+  "engine": "2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343",
+  "cases": 24,
+  "roles": [
+    "reference",
+    "case"
+  ],
+  "seconds": 14400,
+  "observations": "Replay every primary input with only its duration extended. Require exact agreement over 3601 native periods and the corresponding ordered direct CSV rows. Keep all failures and withhold invalid pairs. Apply the original per-step and integrated physical bounds, scaling energy duration and duty only. Count failed pairs in the original 24 slots.",
+  "service": "Integrate binary32 m3/s per outlet in 10 s bins from t=60. Sum positive per-outlet deficits. Threshold 0.1 L inclusive. Record reference, case and excess against reference. After pump restart require two consecutive clear bins. Compare incremental and absolute clearance, reference impairment and relapses. Test 300 s jointly clear after incremental clearance, otherwise return unavailable. Preserve tail censoring.",
+  "comparison": "Compare all native against four-hour continuous-law projections. Flag mismatched onset, clearance, reference impairment, relapse, follow-up class, and absolute discrepancy in additional loss above 0.5 L. Independently read both binary and CSV. Preserve per-bin disagreements and do not grant follow-up comparability when any target threshold decision differs.",
+  "roster": [
+    "rolling",
+    "inventory",
+    "candidate",
+    "always",
+    "quiet",
+    "guest"
+  ],
+  "public": "One stored volume per second before the flow interval. No private information. Original five passive rules plus the guest's two-tap rule for all cases. Same reference and case streams for every rule. Record wire and decisions. Reconstruct independently from original signals.",
+  "per_rule_pair": {
+    "wall_s": 300,
+    "arms": 2,
+    "model_calls": 0,
+    "feedback": "none",
+    "scored_per_arm": 14340
+  },
+  "windows_s": [
+    3600,
+    7200,
+    14400
+  ],
+  "burden": "Preserve each window's eligibility and first-hour outcomes. Separately count alarm seconds for exactly 300 jointly healthy seconds after incremental clearance, with no substitutions for unavailable observations. Compare same paired opportunities across all rules. Count more than six active seconds as exceeding the descriptive 2% rate. No recalculation of the primary award from an extension.",
+  "admitted": false,
+  "formal_rank": null
+}
