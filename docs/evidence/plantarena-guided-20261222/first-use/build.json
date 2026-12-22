@@ -1,0 +1,21 @@
+{
+  "admitted": false,
+  "bundle": "PlantArena-guided-source.zip",
+  "bundle_sha256": "53739a09a2356c516bfa8782570792ef64fbfaa39a040150cded8481f442a168",
+  "bytes": 1328372,
+  "formal_rank": null,
+  "inherited_count": 70,
+  "lock_sha256": "b01e1ebe1960edadeacebe98ba96c8ba0489e357aec6bb9880a3ee189a47c66d",
+  "members": 76,
+  "native_robot": false,
+  "overlay_count": 5,
+  "parent_bundle_sha256": "ed341597acf94503c7a4c1099c43bbe0adca9b9315c10f5f7d66fa718df6e735",
+  "parent_sources_sha256": "399279e00724d8d414566b2ff0ff7c2a2c68f2fd7a89cca6a74bcb663d006b2b",
+  "separate_engine_sha256": "2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343",
+  "solver_binaries_included": 0,
+  "sources_sha256": "83948353a45fa44053d28a60d8e4154acd72bdc5e21ef261c4f2db71328c0217",
+  "studies_included": 0,
+  "third_party_notices": 54,
+  "version": "plantarena.guided.source.v1",
+  "wheels_included": 0
+}
