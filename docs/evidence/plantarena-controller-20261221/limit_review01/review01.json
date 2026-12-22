@@ -1,0 +1,1190 @@
+{
+  "verified": true,
+  "variant": "local_23_demand_1e-5_cfs",
+  "identity": {
+    "commit": "8a15ba7c7eb216aaa33dcf19b6276149bbc196eb",
+    "local_source": "5dd94bfc3e755629f2511adc53011285316691adf5daf0d3c9fcaec8a4273950",
+    "original_source": "b4eeb37f3cb38680d71a345e1340919f6fc4b4460833d7313b8929e3e540dff3",
+    "line": 734,
+    "files": 144,
+    "diagnostic": "local_23_demand_1e-5_cfs",
+    "driver_selector": "original_23",
+    "diagnostic_dll": "2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343",
+    "original_dll": "d9815326f6d854aafad8f0004cfaf2a548ba2475f86106bcf5e59e2996377c26",
+    "independent_rebuild": false,
+    "convergence_limit_L_s": 0.00028317,
+    "deficit_limit_L_s": 0.0028317000000000004,
+    "project_guard_L_s": 0.001
+  },
+  "reported_as_official": false,
+  "reader": "e4fc433835210933c99df14b9d64cc889b3323d48a215d642e9c4d6aaf743b5b",
+  "comparators": {
+    "pda_review01/review01.json": "86ce54f7260894b17b2e5872d55b57ce0cd0d495294d2913d759403bccb34463",
+    "guest_pda_review01/review02.json": "43877c1362758ecec63cab840417896c21247dcd5010a7c4616ea59605033fbf"
+  },
+  "freeze": "52498d33914b4f17c180e5a0e2e50f1c95239bcfa9af9ef66b74e5872a9dfd06",
+  "report": "e0851db94b38249b0af4f95464d01bd2762ca672639bb4840abb10ff26fd7526",
+  "pairs": 18,
+  "scored_steps": 127440,
+  "endpoints": 129636,
+  "below_threshold_pairs": 7,
+  "max_direct_L_s": 0.0002825714058136697,
+  "max_reported_L_s": 0.00028258492235355703,
+  "single_iteration_steps": 71301,
+  "contrasts": {
+    "original_23": {
+      "max_abs_L": 0.0636222783476228,
+      "changed_onsets": 0,
+      "changed_affected_counts": 0,
+      "changed_overlaps": 0,
+      "changed_recoveries": 0
+    },
+    "min_two_22": {
+      "max_abs_L": 0.0037793638871335133,
+      "changed_onsets": 0,
+      "changed_affected_counts": 0,
+      "changed_overlaps": 0,
+      "changed_recoveries": 0
+    },
+    "toolkit_doubles": {
+      "max_abs_L": 0.0004480053790985039,
+      "changed_onsets": 0,
+      "changed_affected_counts": 0,
+      "changed_overlaps": 0,
+      "changed_recoveries": 0
+    }
+  },
+  "panels": {
+    "graph/1e-4/lower_downstream": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 5.098164530537019e-07,
+          "direct_peak_tick": 1050,
+          "peak_reported_L_s": 5.60556189910244e-07,
+          "iterations": 4530,
+          "single_iteration_ticks": 2550,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "a333b5ad7cecce4c77026eb044ef1f7ecc04eaa9a2ec0e2c6fa57d0224d307d9",
+          "direct": "788e720ab2c9612b5ebadd79d75ba4c741a6947b5880610f668f6b6b9306077b",
+          "inp": "9ae0933da64742f03ef09d9b4555da920793937c426e06560f80f4ac99b6b7d5",
+          "rpt": "98a4f056dc7c1f3ec86a9a4fd44020b4ca45dcf7194847a17c04d515f9710371"
+        },
+        "case": {
+          "peak_direct_L_s": 5.098164530537019e-07,
+          "direct_peak_tick": 3599,
+          "peak_reported_L_s": 5.60556189910244e-07,
+          "iterations": 5653,
+          "single_iteration_ticks": 1440,
+          "activations": [
+            388
+          ],
+          "scored_active_s": 1414,
+          "binary": "f641a05d350750bf2b1d4a463688dd20f023c7ecf97bfd37a0bd86ea3ce68449",
+          "direct": "bde11f97ff2ae6e0dbd16ec574d292848aadb0963bcc0a3a81ca6cf30637349e",
+          "inp": "dba6039ec84bcba52f17702024d7d244b0ac1f2b57835ab3da4261f2aa3f9cb2",
+          "rpt": "1c07ff7bbb86a11cd2714fbc5b528d6c5817a6a4dc0d3ba9bc78afcf341658bc"
+        }
+      },
+      "service": {
+        "extra_L": 4.000136490489581e-05,
+        "first_bin": null,
+        "effect_blocks": 0,
+        "active_s": 0,
+        "shortage_recovery_s": null
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": 0.0,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": 4.000136490489581e-05,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": 4.000136490489581e-05,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": true
+    },
+    "graph/1e-5/lower_downstream": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 5.098164530537019e-07,
+          "direct_peak_tick": 1050,
+          "peak_reported_L_s": 5.60556189910244e-07,
+          "iterations": 4530,
+          "single_iteration_ticks": 2550,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "a333b5ad7cecce4c77026eb044ef1f7ecc04eaa9a2ec0e2c6fa57d0224d307d9",
+          "direct": "788e720ab2c9612b5ebadd79d75ba4c741a6947b5880610f668f6b6b9306077b",
+          "inp": "9ae0933da64742f03ef09d9b4555da920793937c426e06560f80f4ac99b6b7d5",
+          "rpt": "1c07ff7bbb86a11cd2714fbc5b528d6c5817a6a4dc0d3ba9bc78afcf341658bc"
+        },
+        "case": {
+          "peak_direct_L_s": 5.098164530537019e-07,
+          "direct_peak_tick": 3599,
+          "peak_reported_L_s": 5.60556189910244e-07,
+          "iterations": 5653,
+          "single_iteration_ticks": 1440,
+          "activations": [
+            388
+          ],
+          "scored_active_s": 1414,
+          "binary": "f641a05d350750bf2b1d4a463688dd20f023c7ecf97bfd37a0bd86ea3ce68449",
+          "direct": "bde11f97ff2ae6e0dbd16ec574d292848aadb0963bcc0a3a81ca6cf30637349e",
+          "inp": "dba6039ec84bcba52f17702024d7d244b0ac1f2b57835ab3da4261f2aa3f9cb2",
+          "rpt": "1c07ff7bbb86a11cd2714fbc5b528d6c5817a6a4dc0d3ba9bc78afcf341658bc"
+        }
+      },
+      "service": {
+        "extra_L": 4.000136490489581e-05,
+        "first_bin": null,
+        "effect_blocks": 0,
+        "active_s": 0,
+        "shortage_recovery_s": null
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": 0.0,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": 4.000136490489581e-05,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": 4.000136490489581e-05,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": true
+    },
+    "graph/1e-4/lower_upstream": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 5.098164583827725e-07,
+          "direct_peak_tick": 1050,
+          "peak_reported_L_s": 5.60556189910244e-07,
+          "iterations": 4530,
+          "single_iteration_ticks": 2550,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "5ff27b71d9e9e9982eafd22f4d469da9f80bc55cd8e6385184252bec65ed1e13",
+          "direct": "ae1a86aafeefb5c7f3b7af7945fad7e6609c29fb009c08f407b6b949f418097b",
+          "inp": "29b5523f06b035d1b5477cb67d35bfd5a0246e4e6232294e11aa206112893f95",
+          "rpt": "1c07ff7bbb86a11cd2714fbc5b528d6c5817a6a4dc0d3ba9bc78afcf341658bc"
+        },
+        "case": {
+          "peak_direct_L_s": 5.098164583827725e-07,
+          "direct_peak_tick": 3599,
+          "peak_reported_L_s": 5.60556189910244e-07,
+          "iterations": 5673,
+          "single_iteration_ticks": 1440,
+          "activations": [
+            388
+          ],
+          "scored_active_s": 1414,
+          "binary": "e3df9aeba1c40911ea4c3f928d6476be10a134610a26335796f6671e7a353675",
+          "direct": "edae438a7bd81a2bdceb8027c81b1275b43bb5eb777525049e40aa20668e37c6",
+          "inp": "05e5ff086cfc459edbba49df17f9f651c1080b38148eb402d55632ad9c4ad32a",
+          "rpt": "1c07ff7bbb86a11cd2714fbc5b528d6c5817a6a4dc0d3ba9bc78afcf341658bc"
+        }
+      },
+      "service": {
+        "extra_L": 4.000136490489581e-05,
+        "first_bin": null,
+        "effect_blocks": 0,
+        "active_s": 0,
+        "shortage_recovery_s": null
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": 0.0,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": 4.000136490489581e-05,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": 4.000136490489581e-05,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": true
+    },
+    "graph/1e-5/lower_upstream": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 5.098164583827725e-07,
+          "direct_peak_tick": 1050,
+          "peak_reported_L_s": 5.60556189910244e-07,
+          "iterations": 4530,
+          "single_iteration_ticks": 2550,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "5ff27b71d9e9e9982eafd22f4d469da9f80bc55cd8e6385184252bec65ed1e13",
+          "direct": "ae1a86aafeefb5c7f3b7af7945fad7e6609c29fb009c08f407b6b949f418097b",
+          "inp": "29b5523f06b035d1b5477cb67d35bfd5a0246e4e6232294e11aa206112893f95",
+          "rpt": "1c07ff7bbb86a11cd2714fbc5b528d6c5817a6a4dc0d3ba9bc78afcf341658bc"
+        },
+        "case": {
+          "peak_direct_L_s": 5.098164583827725e-07,
+          "direct_peak_tick": 3599,
+          "peak_reported_L_s": 5.60556189910244e-07,
+          "iterations": 5673,
+          "single_iteration_ticks": 1440,
+          "activations": [
+            388
+          ],
+          "scored_active_s": 1414,
+          "binary": "e3df9aeba1c40911ea4c3f928d6476be10a134610a26335796f6671e7a353675",
+          "direct": "edae438a7bd81a2bdceb8027c81b1275b43bb5eb777525049e40aa20668e37c6",
+          "inp": "05e5ff086cfc459edbba49df17f9f651c1080b38148eb402d55632ad9c4ad32a",
+          "rpt": "1c07ff7bbb86a11cd2714fbc5b528d6c5817a6a4dc0d3ba9bc78afcf341658bc"
+        }
+      },
+      "service": {
+        "extra_L": 4.000136490489581e-05,
+        "first_bin": null,
+        "effect_blocks": 0,
+        "active_s": 0,
+        "shortage_recovery_s": null
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": 0.0,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": 4.000136490489581e-05,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": 4.000136490489581e-05,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": true
+    },
+    "graph/1e-4/litres_downstream": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 2.388596005431509e-07,
+          "direct_peak_tick": 3600,
+          "peak_reported_L_s": 4.2721629123221305e-07,
+          "iterations": 3540,
+          "single_iteration_ticks": 3540,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "d57eab25a9783737cdda4450eea97c2a468b4ab97b81034cbb9534077ceb414c",
+          "direct": "53f0cfc7b9e7702685826a5bcfe0828c71ed18de0e43c9a1a0306bc4f9d49790",
+          "inp": "04ea0748d94ead57dc910e474468002003030a33ebbc4f96a23b89c7f42ad20b",
+          "rpt": "7467b324f4b21161e464cadea3cdbeb83a239bc67395ccd1df9897d1d263dfe7"
+        },
+        "case": {
+          "peak_direct_L_s": 0.0002070713019994841,
+          "direct_peak_tick": 2752,
+          "peak_reported_L_s": 0.0002076025720461061,
+          "iterations": 8803,
+          "single_iteration_ticks": 1798,
+          "activations": [
+            375
+          ],
+          "scored_active_s": 1239,
+          "binary": "2f5cafa0f6e1015ca2f8e14a25bb372a80169674ddd19394e33bcc189ba155df",
+          "direct": "e9e1b9e767001ab151fa789ee5667e520111e0dd0f4766fb41cfa3e1a5d46ac5",
+          "inp": "565c7d23bcaadfda4fd763165114c8e71105c74dae065de409bc8fe8f341c248",
+          "rpt": "7467b324f4b21161e464cadea3cdbeb83a239bc67395ccd1df9897d1d263dfe7"
+        }
+      },
+      "service": {
+        "extra_L": 178.2532737031584,
+        "first_bin": 1040,
+        "effect_blocks": 164,
+        "active_s": 574,
+        "shortage_recovery_s": 2680
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": 0.03976638019088341,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": -0.000394647940993309,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": -0.0003296500177896178,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": false
+    },
+    "graph/1e-5/litres_downstream": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 2.3885961475400563e-07,
+          "direct_peak_tick": 3600,
+          "peak_reported_L_s": 4.2721629123221305e-07,
+          "iterations": 6984,
+          "single_iteration_ticks": 96,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "86512d902b92ffaea3e03ad33c0e322415a2dd9a747d717fce57bed590b4cd43",
+          "direct": "0e8630a887154b11d80c45b61152210326eee4507e6a72c7218ba88dea91ee6f",
+          "inp": "04ea0748d94ead57dc910e474468002003030a33ebbc4f96a23b89c7f42ad20b",
+          "rpt": "7467b324f4b21161e464cadea3cdbeb83a239bc67395ccd1df9897d1d263dfe7"
+        },
+        "case": {
+          "peak_direct_L_s": 0.00020706296181671746,
+          "direct_peak_tick": 2752,
+          "peak_reported_L_s": 0.0002076025720461061,
+          "iterations": 9956,
+          "single_iteration_ticks": 651,
+          "activations": [
+            375
+          ],
+          "scored_active_s": 1239,
+          "binary": "48c5382210cbe248a1e82a06b94cf933c3958f6eb4b4ba64e4d2e6284e6aebfd",
+          "direct": "9e5aa07129b8f18787c29673b6803918f3d9b7ba20c09c478ec83b95a667f159",
+          "inp": "565c7d23bcaadfda4fd763165114c8e71105c74dae065de409bc8fe8f341c248",
+          "rpt": "7467b324f4b21161e464cadea3cdbeb83a239bc67395ccd1df9897d1d263dfe7"
+        }
+      },
+      "service": {
+        "extra_L": 178.2533675339078,
+        "first_bin": 1040,
+        "effect_blocks": 164,
+        "active_s": 574,
+        "shortage_recovery_s": 2680
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": 0.03975225873293198,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": -0.0003043096512556076,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": -0.00032929088030186904,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": false
+    },
+    "graph/1e-4/litres_upstream": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 2.388595996549725e-07,
+          "direct_peak_tick": 3600,
+          "peak_reported_L_s": 4.2721629123221305e-07,
+          "iterations": 3540,
+          "single_iteration_ticks": 3540,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "6fd454efaa89f86d7de920d3c2768fa151c9803b0c2be02c14f4aa486983cc0c",
+          "direct": "3095ce98ecf66326c48b5617a3b362a0299b206cdd1ef5e8f08458dae049ec56",
+          "inp": "9f5fd017aedbd642d05eaa36f25e081af7e011860c594a6413053ac9f8294654",
+          "rpt": "7467b324f4b21161e464cadea3cdbeb83a239bc67395ccd1df9897d1d263dfe7"
+        },
+        "case": {
+          "peak_direct_L_s": 0.0001790167437767387,
+          "direct_peak_tick": 2838,
+          "peak_reported_L_s": 0.00017944218003362877,
+          "iterations": 9030,
+          "single_iteration_ticks": 1712,
+          "activations": [
+            375
+          ],
+          "scored_active_s": 1252,
+          "binary": "f4880ab13567235d4cdb1c927ee9b7d5940f798cca3f51ddfab82e68bb0254ac",
+          "direct": "7a497f5df78c0300818d5bb24340698443df09c6dad3cb7543c3dbd530d9e47a",
+          "inp": "c79f18d550d523340f3b0dd5b278522703ca24baef7a663dfe6fa2a2394894a6",
+          "rpt": "7467b324f4b21161e464cadea3cdbeb83a239bc67395ccd1df9897d1d263dfe7"
+        }
+      },
+      "service": {
+        "extra_L": 191.22451058812493,
+        "first_bin": 1040,
+        "effect_blocks": 173,
+        "active_s": 587,
+        "shortage_recovery_s": 2770
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": 0.039177085831795466,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": -0.0003627501428127289,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": -0.0003351235734498914,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": false
+    },
+    "graph/1e-5/litres_upstream": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 2.388596138658272e-07,
+          "direct_peak_tick": 3600,
+          "peak_reported_L_s": 4.2721629123221305e-07,
+          "iterations": 6984,
+          "single_iteration_ticks": 96,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "39c46dd965313074511e9e5cd137ef4dfb610edf5e0ecf4a6e55768abe85ed4c",
+          "direct": "99f7a8db533dd2d3208ac20f70ed9280017cf8d738d4471ab190327b3e455973",
+          "inp": "9f5fd017aedbd642d05eaa36f25e081af7e011860c594a6413053ac9f8294654",
+          "rpt": "7467b324f4b21161e464cadea3cdbeb83a239bc67395ccd1df9897d1d263dfe7"
+        },
+        "case": {
+          "peak_direct_L_s": 0.00017900635887180272,
+          "direct_peak_tick": 2838,
+          "peak_reported_L_s": 0.00017944218003362877,
+          "iterations": 10096,
+          "single_iteration_ticks": 651,
+          "activations": [
+            375
+          ],
+          "scored_active_s": 1252,
+          "binary": "170ce33ebfaf2c4c75c98171c348e12dd6c82312941d0c59eb6ff66e1d5c359e",
+          "direct": "c6ac5f9c94159829614b4a1096b7c5845175b0776017c11a0cae15bd6d66c650",
+          "inp": "c79f18d550d523340f3b0dd5b278522703ca24baef7a663dfe6fa2a2394894a6",
+          "rpt": "acc98108a3102e50dba7199e12fe3c15751775337c9dc9a5b9b1d8269d53823e"
+        }
+      },
+      "service": {
+        "extra_L": 191.22462840043062,
+        "first_bin": 1040,
+        "effect_blocks": 173,
+        "active_s": 587,
+        "shortage_recovery_s": 2770
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": 0.039197737351059914,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": -0.00024796463549137115,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": -0.0003338345733254755,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": false
+    },
+    "graph/1e-4/upper_downstream": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 0.00028252421084307144,
+          "direct_peak_tick": 2231,
+          "peak_reported_L_s": 0.00028258492235355703,
+          "iterations": 7639,
+          "single_iteration_ticks": 2172,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "3ce8719cc395aa8a5508650bdac5e32b6cf3b1968f7e99b4ce4d607c53181874",
+          "direct": "43382a9f053ce23581958369bac0f26265cb1b144e697d0fe462b508ae866637",
+          "inp": "9162605f7c2d4babf556d02bdfdd1512afb73ee3d36922bd1ee19885252ce36f",
+          "rpt": "5aae7d670f81d75972b89c3fb2edb605610d745c7eaa00cf7a4186ccf6579d77"
+        },
+        "case": {
+          "peak_direct_L_s": 1.777094276178559e-07,
+          "direct_peak_tick": 1,
+          "peak_reported_L_s": 9.882519993453798e-07,
+          "iterations": 12684,
+          "single_iteration_ticks": 607,
+          "activations": [
+            362
+          ],
+          "scored_active_s": 1279,
+          "binary": "376cbd73bc82651e0c0e2ac0d7a3451606fc01a575b12880082c86ae74870be6",
+          "direct": "4035439fca2a660ef1cb9f0e68158b71055644049293c059c79c01eb9d3d8c16",
+          "inp": "4b252fc629b1b91aadf4e997867108b52903f7d2ea685f30bc9ff2e9818f5a43",
+          "rpt": "5aae7d670f81d75972b89c3fb2edb605610d745c7eaa00cf7a4186ccf6579d77"
+        }
+      },
+      "service": {
+        "extra_L": 757.8874504300038,
+        "first_bin": 680,
+        "effect_blocks": 292,
+        "active_s": 961,
+        "shortage_recovery_s": null
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": -0.02699525926846036,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": 0.0008032088412619487,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": -0.0004480053790985039,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": false
+    },
+    "graph/1e-5/upper_downstream": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 0.00028246392864073044,
+          "direct_peak_tick": 2231,
+          "peak_reported_L_s": 0.00028258492235355703,
+          "iterations": 9818,
+          "single_iteration_ticks": 0,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "f92de4837f1ce583c4e11e048ad56f7a6dd35bad4d8a170e0a42ec396a605f2c",
+          "direct": "239afcb0c8ed595e96124db9655354e16295e27230dacd748270f87e16373d7f",
+          "inp": "9162605f7c2d4babf556d02bdfdd1512afb73ee3d36922bd1ee19885252ce36f",
+          "rpt": "5aae7d670f81d75972b89c3fb2edb605610d745c7eaa00cf7a4186ccf6579d77"
+        },
+        "case": {
+          "peak_direct_L_s": 1.3647633778646195e-07,
+          "direct_peak_tick": 361,
+          "peak_reported_L_s": 9.882519993453798e-07,
+          "iterations": 13494,
+          "single_iteration_ticks": 307,
+          "activations": [
+            362
+          ],
+          "scored_active_s": 1279,
+          "binary": "9d294e65b8dff9fb0d4aebc91a19dc76c1ccfefce4dd517ea20d3f3bff4094bb",
+          "direct": "6f79e1bd20c66d126e46e970cab904a3ddbefd3cecf03b4189e117d6a44e73dc",
+          "inp": "4b252fc629b1b91aadf4e997867108b52903f7d2ea685f30bc9ff2e9818f5a43",
+          "rpt": "5aae7d670f81d75972b89c3fb2edb605610d745c7eaa00cf7a4186ccf6579d77"
+        }
+      },
+      "service": {
+        "extra_L": 757.8871016496996,
+        "first_bin": 680,
+        "effect_blocks": 292,
+        "active_s": 961,
+        "shortage_recovery_s": null
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": -0.027363245444121276,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": 0.0004744519724226848,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": -0.00044563598066815757,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": false
+    },
+    "graph/1e-4/upper_upstream": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 0.0002825346460024747,
+          "direct_peak_tick": 2231,
+          "peak_reported_L_s": 0.00028258492235355703,
+          "iterations": 7639,
+          "single_iteration_ticks": 2172,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "996792565b4057d10b953844bb5a3d16154a08ff3611eaaf8d1dee76343681ef",
+          "direct": "4098390333b7e6ae0125832d07f857a7c5e417850f73c9dee3c9488cfc01e8d2",
+          "inp": "f47314ab1e735bdfead61ac4a1aa2c161f042277b7d94bd5916085fd992bcd07",
+          "rpt": "5aae7d670f81d75972b89c3fb2edb605610d745c7eaa00cf7a4186ccf6579d77"
+        },
+        "case": {
+          "peak_direct_L_s": 1.777094276178559e-07,
+          "direct_peak_tick": 1,
+          "peak_reported_L_s": 9.75866041308393e-07,
+          "iterations": 12958,
+          "single_iteration_ticks": 607,
+          "activations": [
+            362
+          ],
+          "scored_active_s": 1309,
+          "binary": "b95b4a58514d18af22ad384432c568519dffee64b508a7fd628674a227c11667",
+          "direct": "4ded2fde53b2a1bcf0ca76cc4421d0e3604f0f503352cb1ea7f9f9f4fb68b106",
+          "inp": "9cd37c67c84ce165f03f77c380a45739e1cfc292854ad8c374ccceacd3f354d2",
+          "rpt": "5aae7d670f81d75972b89c3fb2edb605610d745c7eaa00cf7a4186ccf6579d77"
+        }
+      },
+      "service": {
+        "extra_L": 822.6248867916147,
+        "first_bin": 680,
+        "effect_blocks": 292,
+        "active_s": 991,
+        "shortage_recovery_s": null
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": -0.027028786881146516,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": -0.003328138099732314,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": -0.00039248397104074684,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": false
+    },
+    "graph/1e-5/upper_upstream": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 0.0002825714058136697,
+          "direct_peak_tick": 2231,
+          "peak_reported_L_s": 0.00028258492235355703,
+          "iterations": 9818,
+          "single_iteration_ticks": 0,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "e77596931baf598bdd1b92445540f195d40e874f74d8cc072d0b2f3384abc8f1",
+          "direct": "4efb3cbdbc26bc7a05e6915b33fe9e41ac3a194b3bfe19c8af23674843f5288d",
+          "inp": "f47314ab1e735bdfead61ac4a1aa2c161f042277b7d94bd5916085fd992bcd07",
+          "rpt": "5aae7d670f81d75972b89c3fb2edb605610d745c7eaa00cf7a4186ccf6579d77"
+        },
+        "case": {
+          "peak_direct_L_s": 1.3647633867464037e-07,
+          "direct_peak_tick": 361,
+          "peak_reported_L_s": 9.75866041308393e-07,
+          "iterations": 13868,
+          "single_iteration_ticks": 307,
+          "activations": [
+            362
+          ],
+          "scored_active_s": 1309,
+          "binary": "ef9bc41c744bebf992c0823622da973555a86a54dee1f43b117953ec6aa22472",
+          "direct": "eb8a021001fb97352da4d1ca32c5f94ec1fbb5cd199a21559a7bc81564a124d5",
+          "inp": "9cd37c67c84ce165f03f77c380a45739e1cfc292854ad8c374ccceacd3f354d2",
+          "rpt": "366bc927135f398e23b4ffe717aec8e9f6a750318cf8d7eb99a8578852506a58"
+        }
+      },
+      "service": {
+        "extra_L": 822.6244174050371,
+        "first_bin": 680,
+        "effect_blocks": 292,
+        "active_s": 991,
+        "shortage_recovery_s": null
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": -0.027421453105034743,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": -0.0037793638871335133,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": -0.0003943980524354629,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": false
+    },
+    "guest/study2/capacity_m3_8": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 2.436368387037646e-07,
+          "direct_peak_tick": 3600,
+          "peak_reported_L_s": 4.2721629123221305e-07,
+          "iterations": 3540,
+          "single_iteration_ticks": 3540,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "d2aca9288486c6c0b515dc5bca1b03012911707a1d10bd4d8fe64914c0ac506e",
+          "direct": "5e2ad7f9df70edf2e939a1ff2e82b5de71bade0912792ef3729e9e51cff539d8",
+          "inp": "ec830eb9980ddbd833aff47b2617473c0c07ae625f8a6b6589c9f94f9b7cae68",
+          "rpt": "366bc927135f398e23b4ffe717aec8e9f6a750318cf8d7eb99a8578852506a58"
+        },
+        "case": {
+          "peak_direct_L_s": 0.0002624554650521027,
+          "direct_peak_tick": 2615,
+          "peak_reported_L_s": 0.00026297737088887274,
+          "iterations": 9263,
+          "single_iteration_ticks": 1308,
+          "activations": [
+            366
+          ],
+          "scored_active_s": 1279,
+          "binary": "84385e46824cdb95b340d1c2034c6b995ce239daa5f3467f9ed490ca45f0c080",
+          "direct": "f15666ebb0241f7281d986d2578b2765c1b4daf45a787fdc0c23d9cc22a562f5",
+          "inp": "752e651a27d1b257bdfd2a03b9a3588e61bcdf7d0400506367795b8ca348b6a8",
+          "rpt": "366bc927135f398e23b4ffe717aec8e9f6a750318cf8d7eb99a8578852506a58"
+        }
+      },
+      "service": {
+        "extra_L": 219.95329375118067,
+        "first_bin": 910,
+        "effect_blocks": 165,
+        "active_s": 735,
+        "shortage_recovery_s": 2560
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": 0.030502514541154824,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": -0.00042514875531196594,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": -0.00032434312561235856,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": false
+    },
+    "guest/clean/capacity_m3_8": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 2.436368387037646e-07,
+          "direct_peak_tick": 3600,
+          "peak_reported_L_s": 4.2721629123221305e-07,
+          "iterations": 3540,
+          "single_iteration_ticks": 3540,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "d2aca9288486c6c0b515dc5bca1b03012911707a1d10bd4d8fe64914c0ac506e",
+          "direct": "5e2ad7f9df70edf2e939a1ff2e82b5de71bade0912792ef3729e9e51cff539d8",
+          "inp": "ec830eb9980ddbd833aff47b2617473c0c07ae625f8a6b6589c9f94f9b7cae68",
+          "rpt": "366bc927135f398e23b4ffe717aec8e9f6a750318cf8d7eb99a8578852506a58"
+        },
+        "case": {
+          "peak_direct_L_s": 2.436368387037646e-07,
+          "direct_peak_tick": 3600,
+          "peak_reported_L_s": 4.2721629123221305e-07,
+          "iterations": 3540,
+          "single_iteration_ticks": 3540,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "d2aca9288486c6c0b515dc5bca1b03012911707a1d10bd4d8fe64914c0ac506e",
+          "direct": "5e2ad7f9df70edf2e939a1ff2e82b5de71bade0912792ef3729e9e51cff539d8",
+          "inp": "ec830eb9980ddbd833aff47b2617473c0c07ae625f8a6b6589c9f94f9b7cae68",
+          "rpt": "366bc927135f398e23b4ffe717aec8e9f6a750318cf8d7eb99a8578852506a58"
+        }
+      },
+      "service": {
+        "extra_L": 0.0,
+        "first_bin": null,
+        "effect_blocks": 0,
+        "active_s": 0,
+        "shortage_recovery_s": null
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": 0.0,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": 0.0,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": 0.0,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": true
+    },
+    "guest/study2/base": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 2.3442242769178279e-07,
+          "direct_peak_tick": 3600,
+          "peak_reported_L_s": 4.2721629123221305e-07,
+          "iterations": 3540,
+          "single_iteration_ticks": 3540,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "fd34f8403fd875dfaff4fbde99fa790635da2509a37230a186d18ac562e3ab04",
+          "direct": "a8dde55d4f85072e5e39f3d1f0cd0cb08719225b3f21af1cbb80299b0f82dae0",
+          "inp": "d2647df6f20e1b9285b592a9f27ad2aa3e5d3c5512abfa4c7471734bc4489e40",
+          "rpt": "366bc927135f398e23b4ffe717aec8e9f6a750318cf8d7eb99a8578852506a58"
+        },
+        "case": {
+          "peak_direct_L_s": 0.0002287668815976751,
+          "direct_peak_tick": 2850,
+          "peak_reported_L_s": 0.00022925544629304184,
+          "iterations": 8725,
+          "single_iteration_ticks": 1824,
+          "activations": [
+            366
+          ],
+          "scored_active_s": 1439,
+          "binary": "1570714f04d51e427e72a89ed6e8ed54a1c2e8f7b58757910fc4067f7ad82fde",
+          "direct": "64b659514dc217af4f8ea9528104962e7c423ab7c0506e26b9bb0760b66fdee7",
+          "inp": "06708cbb11670819fee1375956f89f875ec9191009ef66fb93d59ea09d1c1c58",
+          "rpt": "366bc927135f398e23b4ffe717aec8e9f6a750318cf8d7eb99a8578852506a58"
+        }
+      },
+      "service": {
+        "extra_L": 141.31740643791903,
+        "first_bin": 1170,
+        "effect_blocks": 160,
+        "active_s": 635,
+        "shortage_recovery_s": 2770
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": 0.0482599608600367,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": -0.0005561511963492194,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": -0.000322363913397794,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": false
+    },
+    "guest/clean/base": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 2.3442242769178279e-07,
+          "direct_peak_tick": 3600,
+          "peak_reported_L_s": 4.2721629123221305e-07,
+          "iterations": 3540,
+          "single_iteration_ticks": 3540,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "fd34f8403fd875dfaff4fbde99fa790635da2509a37230a186d18ac562e3ab04",
+          "direct": "a8dde55d4f85072e5e39f3d1f0cd0cb08719225b3f21af1cbb80299b0f82dae0",
+          "inp": "d2647df6f20e1b9285b592a9f27ad2aa3e5d3c5512abfa4c7471734bc4489e40",
+          "rpt": "366bc927135f398e23b4ffe717aec8e9f6a750318cf8d7eb99a8578852506a58"
+        },
+        "case": {
+          "peak_direct_L_s": 2.3442242769178279e-07,
+          "direct_peak_tick": 3600,
+          "peak_reported_L_s": 4.2721629123221305e-07,
+          "iterations": 3540,
+          "single_iteration_ticks": 3540,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "fd34f8403fd875dfaff4fbde99fa790635da2509a37230a186d18ac562e3ab04",
+          "direct": "a8dde55d4f85072e5e39f3d1f0cd0cb08719225b3f21af1cbb80299b0f82dae0",
+          "inp": "d2647df6f20e1b9285b592a9f27ad2aa3e5d3c5512abfa4c7471734bc4489e40",
+          "rpt": "366bc927135f398e23b4ffe717aec8e9f6a750318cf8d7eb99a8578852506a58"
+        }
+      },
+      "service": {
+        "extra_L": 0.0,
+        "first_bin": null,
+        "effect_blocks": 0,
+        "active_s": 0,
+        "shortage_recovery_s": null
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": 0.0,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": 0.0,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": 0.0,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": true
+    },
+    "guest/study2/capacity_m3_16": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 2.2692465684315266e-07,
+          "direct_peak_tick": 3600,
+          "peak_reported_L_s": 4.2721629123221305e-07,
+          "iterations": 3540,
+          "single_iteration_ticks": 3540,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "79aedbaa15749b3eb78f51905b4f80f3d4cae0c3ccc566f01f3151312451b89d",
+          "direct": "932fc379b7640d5ae4534b189183676a0000183e0be27b0d63c7cdee5a84efc4",
+          "inp": "9004e5eca0364871b785ee1a274f141d8f0022d20957654643c48b4c356a2722",
+          "rpt": "366bc927135f398e23b4ffe717aec8e9f6a750318cf8d7eb99a8578852506a58"
+        },
+        "case": {
+          "peak_direct_L_s": 0.00027882042536120366,
+          "direct_peak_tick": 2828,
+          "peak_reported_L_s": 0.0002793059846810664,
+          "iterations": 7884,
+          "single_iteration_ticks": 2093,
+          "activations": [
+            366
+          ],
+          "scored_active_s": 1439,
+          "binary": "86d5b4864cad2ee8dd3603971af64adac47bf2d26afb0043fa69dcebcadd031f",
+          "direct": "13ea5f391c75865d7c267126ed544ab15678114a4267d6baeab1b774cf8e46ab",
+          "inp": "fd7ed3c5f2e3e04a4bd31016c963c6e9df144f014e8e7f06671dc1e8fac5c413",
+          "rpt": "b7642feaeb014a12163f2e769d9e0c9c35c70834da4e579febdd58f7839540ab"
+        }
+      },
+      "service": {
+        "extra_L": 71.40776594728273,
+        "first_bin": 1420,
+        "effect_blocks": 130,
+        "active_s": 385,
+        "shortage_recovery_s": 2720
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": 0.0636222783476228,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": -0.0008520789444474985,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": -0.0002738503934409664,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": false
+    },
+    "guest/clean/capacity_m3_16": {
+      "arms": {
+        "reference": {
+          "peak_direct_L_s": 2.2692465684315266e-07,
+          "direct_peak_tick": 3600,
+          "peak_reported_L_s": 4.2721629123221305e-07,
+          "iterations": 3540,
+          "single_iteration_ticks": 3540,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "79aedbaa15749b3eb78f51905b4f80f3d4cae0c3ccc566f01f3151312451b89d",
+          "direct": "932fc379b7640d5ae4534b189183676a0000183e0be27b0d63c7cdee5a84efc4",
+          "inp": "9004e5eca0364871b785ee1a274f141d8f0022d20957654643c48b4c356a2722",
+          "rpt": "b7642feaeb014a12163f2e769d9e0c9c35c70834da4e579febdd58f7839540ab"
+        },
+        "case": {
+          "peak_direct_L_s": 2.2692465684315266e-07,
+          "direct_peak_tick": 3600,
+          "peak_reported_L_s": 4.2721629123221305e-07,
+          "iterations": 3540,
+          "single_iteration_ticks": 3540,
+          "activations": [],
+          "scored_active_s": 0,
+          "binary": "79aedbaa15749b3eb78f51905b4f80f3d4cae0c3ccc566f01f3151312451b89d",
+          "direct": "932fc379b7640d5ae4534b189183676a0000183e0be27b0d63c7cdee5a84efc4",
+          "inp": "9004e5eca0364871b785ee1a274f141d8f0022d20957654643c48b4c356a2722",
+          "rpt": "b7642feaeb014a12163f2e769d9e0c9c35c70834da4e579febdd58f7839540ab"
+        }
+      },
+      "service": {
+        "extra_L": 0.0,
+        "first_bin": null,
+        "effect_blocks": 0,
+        "active_s": 0,
+        "shortage_recovery_s": null
+      },
+      "versus": {
+        "original_23": {
+          "extra_L": 0.0,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "min_two_22": {
+          "extra_L": 0.0,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        },
+        "toolkit_doubles": {
+          "extra_L": 0.0,
+          "same_onset": true,
+          "same_affected_blocks": true,
+          "same_alarm_overlap": true,
+          "same_recovery": true
+        }
+      },
+      "neutral": true
+    }
+  },
+  "physical_service_validity_established": false,
+  "formal_rank": null,
+  "scope": "Archived local diagnostic only. The source code and build artifacts were inspected. No independent compiler invocation or native launch. No study or ranking replacement."
+}
