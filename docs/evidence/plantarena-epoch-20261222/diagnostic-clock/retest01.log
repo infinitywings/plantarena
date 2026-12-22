@@ -1,0 +1,17 @@
+test_archived_results_read_only (__main__.Secondary.test_archived_results_read_only) ... ok
+test_bad_scores_and_forged_repair (__main__.Secondary.test_bad_scores_and_forged_repair) ... ok
+test_candidate_and_both_channels (__main__.Secondary.test_candidate_and_both_channels) ... ok
+test_forward_alarm_merging_and_floor_edge (__main__.Secondary.test_forward_alarm_merging_and_floor_edge) ... ok
+test_fresh_minimal_checkout (__main__.Secondary.test_fresh_minimal_checkout) ... ok
+test_independent_recomputation_no_monitor (__main__.Secondary.test_independent_recomputation_no_monitor) ... ok
+test_nonadvancing_clock_never_credited (__main__.Secondary.test_nonadvancing_clock_never_credited) ... ok
+test_plan_tamper_and_exclusive_creation (__main__.Secondary.test_plan_tamper_and_exclusive_creation) ... ok
+test_refuse_preview_and_changed_physical_labels (__main__.Secondary.test_refuse_preview_and_changed_physical_labels) ... ok
+test_repeated_inputs_and_denominators (__main__.Secondary.test_repeated_inputs_and_denominators) ... ok
+test_sub_millisecond_and_frozen_clock (__main__.Secondary.test_sub_millisecond_and_frozen_clock) ... ok
+test_tick_rounding_and_equality (__main__.Secondary.test_tick_rounding_and_equality) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 14.037s
+
+OK

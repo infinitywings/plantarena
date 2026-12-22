@@ -123,6 +123,35 @@ class Secondary(unittest.TestCase):
             with self.assertRaises(ValueError):
                 d.artifact(name)
 
+    def test_sub_millisecond_and_frozen_clock(self):
+        with patch.object(d.time, 'monotonic_ns', return_value=0), patch.object(
+                d.time, 'perf_counter_ns', side_effect=[100, 300, 400, 700]):
+            _, _, folder, _ = self.trial()
+        self.assertEqual(json.loads((folder/'rolling-cost.json').read_bytes())['elapsed_ns'], 200)
+        self.assertEqual(json.loads((folder/'candidate-cost.json').read_bytes())['elapsed_ns'], 300)
+
+    def test_nonadvancing_clock_never_credited(self):
+        with patch.object(d.time, 'perf_counter_ns', return_value=1), self.assertRaisesRegex(
+                ValueError, 'clock did not advance'):
+            self.trial()
+        self.assertTrue((self.temp/'trial/incomplete.json').exists())
+
+    def test_archived_results_read_only(self):
+        archive = d.ROOT/'docs/evidence/plantarena-epoch-20261222/secondary'
+        for label in ('default', 'guest'):
+            plan = archive/(label+'-plan.json')
+            folder = archive/(label+'-run')
+            pin = d.epoch.d.sha(plan)
+            receipt = d.epoch.d.sha(folder/'receipt.json')
+            self.assertEqual(receipt, d.ARCHIVED[pin])
+            expected = json.loads((archive/(label+'-review.json')).read_bytes())
+            self.assertEqual(d.verify(plan, pin, folder, receipt), expected)
+            with self.assertRaises(ValueError):
+                d.verify(plan, pin, folder, '0'*64)
+            with self.assertRaises(ValueError):
+                d.run(plan, pin, self.temp/'forbidden')
+            self.assertFalse((self.temp/'forbidden').exists())
+
     def test_bad_scores_and_forged_repair(self):
         file, pin, folder, receipt = self.trial()
         with self.assertRaises(ValueError):

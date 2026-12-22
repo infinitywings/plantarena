@@ -28,6 +28,8 @@ The window runs from the floored inspection time through the ceiling of stable e
 
 ## Reproduce in a clean checkout
 
+An additional CPython 3.12.13 run on Windows exposed a [clock-resolution failure](../evidence/plantarena-epoch-20261222/diagnostic-clock/reproduction.log). The monotonic clock advanced in 15.625 ms increments. A score pass shorter than that could measure zero and trigger an incorrect timeout message. The corrected host timing uses a 100 ns performance counter on this machine. Both a stalled clock and a late submission still invalidate the attempt. The plan, measurement and verification paths ran in new directories. All four score files and all participant summaries [matched the original plans](../evidence/plantarena-epoch-20261222/diagnostic-clock/verification.json). The new calls took 1.47 to 4.72 ms per monitor. Original plans have separate source identities and can be verified only against their original receipt digests. The [12 passing controls](../evidence/plantarena-epoch-20261222/diagnostic-clock/retest01.log) include the clock failure and the read-only archive path.
+
 Use Python 3.12 and the standard library. The commands below require fresh basenames under `outputs/plantarena_epoch_20261222/secondary`. Each output is new. A change to the detector needs a new plan.
 
 ~~~powershell

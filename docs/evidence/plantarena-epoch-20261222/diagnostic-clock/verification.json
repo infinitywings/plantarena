@@ -1,0 +1,36 @@
+{
+  "runs": [
+    {
+      "label": "default",
+      "plan": "726542892450956fff32c6cb0aa26f79bd4216a181265b186669319a2bf2a372",
+      "receipt": "7287e7e9f491bf55c81c24db6adf3b44fb06da6c79c424172f4991de32d7a69c",
+      "review": "8d3f436297403f6863a05018f8ceb96b8d6cb886d36fc6d059559aff07af6e6c",
+      "score_files_matched": 2,
+      "participants_matched": true
+    },
+    {
+      "label": "guest",
+      "plan": "c99ccd3bbdf0f8b801f1be2bf46876ac7f843022a90a7e3d9f335319647c0a1a",
+      "receipt": "9db9e3a99a39a2cca0a267964a8f49e60ab1caa3a8304204c48456e2e5262f8b",
+      "review": "3f833bf2995a7401fc3ad4a4f4654603643ede9a3dfad0c92c9cbe213bab0164",
+      "score_files_matched": 2,
+      "participants_matched": true
+    }
+  ],
+  "python": "3.12.13 (main, May 10 2026, 19:35:37) [MSC v.1944 64 bit (AMD64)]",
+  "producer": "a6512d00c4752a3568627b9eb958eeaf97e61f7611a19d0b11f7f5419802498e",
+  "clocks": [
+    {
+      "implementation": "GetTickCount64()",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 0.015625
+    },
+    {
+      "implementation": "QueryPerformanceCounter()",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-07
+    }
+  ]
+}
