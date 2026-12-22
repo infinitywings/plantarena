@@ -1,0 +1,1897 @@
+{
+  "version": "wet.changeover_inventory.v1",
+  "rows": 64301,
+  "through_s": 6430.0,
+  "native": {
+    "sha256": "6ce39e4be7dbbdc58c87376073beddc7702daeaca4bee0cc7c77a3552bdf7c30",
+    "bytes": 529755685
+  },
+  "checkpoint_sha256": "ec6253544ea6b8fe143fca3d613f414fa64c9743d5ae4801412d691cdd09ec16",
+  "policy_sha256": "04a8a9dc06316a85e4a6c494e2d0356adc510987de97cfb2bdecce9dcb3d089c",
+  "release_hold_sha256_lf": "fff6c341ad0c9a4c7d02a89a3b4a13a8299d98dc13691c0490101b8107fcee77",
+  "reader_sha256_lf": "d8255bdf7d7123ec362c05db29d02f4ded0f4aa0d3e66c37d297f1d88e86f978",
+  "planning_buffer_plus_receiver_kg": 1.75,
+  "nominal_marker_fraction": 2e-06,
+  "lines": [
+    {
+      "line": 1,
+      "head": "A",
+      "sequence": "R1,CIP,R2",
+      "second_charge_s": 6000.0,
+      "opening": {
+        "public_buffer_and_receiver_kg": 2.0,
+        "observed_minus_planning_kg": 0.25,
+        "bulk": {
+          "mass_kg": 2.0,
+          "marker_kg": 0.0,
+          "origin_1_kg": 0.0,
+          "origin_2_kg": 0.0,
+          "marker_equivalent_share": 0.0
+        },
+        "downstream_including_both_hoses": {
+          "mass_kg": 2.095222320280965,
+          "marker_kg": 0.0,
+          "origin_1_kg": 0.0,
+          "origin_2_kg": 0.0,
+          "marker_equivalent_share": 0.0
+        },
+        "downstream_excluding_inactive_hose": {
+          "mass_kg": 2.0601404175004525,
+          "marker_kg": 0.0,
+          "origin_1_kg": 0.0,
+          "origin_2_kg": 0.0,
+          "marker_equivalent_share": 0.0
+        },
+        "upstream_of_toBuffer_meter": {
+          "mass_kg": 0.02505851619994133,
+          "marker_kg": 0.0,
+          "origin_1_kg": 0.0,
+          "origin_2_kg": 0.0,
+          "marker_equivalent_share": 0.0
+        },
+        "active_hose": "fillA",
+        "inactive_hose": "fillB",
+        "cumulative_meters": {
+          "toBuffer": {
+            "mass_kg": 0.0,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0
+          },
+          "toReceiver": {
+            "mass_kg": 0.0,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0
+          },
+          "fillA": {
+            "mass_kg": 0.0,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0
+          },
+          "fillB": {
+            "mass_kg": 0.0,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0
+          }
+        },
+        "individual_downstream_stores": {
+          "buffer": {
+            "mass_kg": 1.0,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0,
+            "marker_equivalent_share": 0.0
+          },
+          "toReceiver": {
+            "mass_kg": 0.02505851471994025,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0,
+            "marker_equivalent_share": 0.0
+          },
+          "receiver": {
+            "mass_kg": 0.9999999999999999,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0,
+            "marker_equivalent_share": 0.0
+          },
+          "fillA": {
+            "mass_kg": 0.03508190278051253,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0,
+            "marker_equivalent_share": 0.0
+          },
+          "fillB": {
+            "mass_kg": 0.03508190278051253,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0,
+            "marker_equivalent_share": 0.0
+          }
+        }
+      },
+      "at_second_charge": {
+        "public_buffer_and_receiver_kg": 2.200252586006693,
+        "observed_minus_planning_kg": 0.4502525860066928,
+        "bulk": {
+          "mass_kg": 2.200252586006693,
+          "marker_kg": 1.3266221958365283e-06,
+          "origin_1_kg": 3.6078537924593264e-85,
+          "origin_2_kg": -6.085328666057981e-246,
+          "marker_equivalent_share": 0.3014704321389428
+        },
+        "downstream_including_both_hoses": {
+          "mass_kg": 2.2953177309622212,
+          "marker_kg": 1.3635315090838431e-06,
+          "origin_1_kg": 3.7745418411356536e-85,
+          "origin_2_kg": -6.085328666057981e-246,
+          "marker_equivalent_share": 0.29702456672790056
+        },
+        "downstream_excluding_inactive_hose": {
+          "mass_kg": 2.2602358281817088,
+          "marker_kg": 1.3635315090838431e-06,
+          "origin_1_kg": 3.7745418411356536e-85,
+          "origin_2_kg": -6.085328666057981e-246,
+          "marker_equivalent_share": 0.30163478785768183
+        },
+        "upstream_of_toBuffer_meter": {
+          "mass_kg": 0.02498871600742143,
+          "marker_kg": 1.6400847530093914e-08,
+          "origin_1_kg": 2.7220763485223465e-67,
+          "origin_2_kg": 9.690677955686351e-169,
+          "marker_equivalent_share": 0.3281650710909478
+        },
+        "active_hose": "fillA",
+        "inactive_hose": "fillB",
+        "cumulative_meters": {
+          "toBuffer": {
+            "mass_kg": 18.272368476938173,
+            "marker_kg": 1.1976259533637154e-05,
+            "origin_1_kg": 4.980286426806712e-85,
+            "origin_2_kg": -6.085328666002068e-246
+          },
+          "toReceiver": {
+            "mass_kg": 18.777143196047106,
+            "marker_kg": 1.1636481497993637e-05,
+            "origin_1_kg": 1.3220565588995055e-85,
+            "origin_2_kg": -9.7589e-319
+          },
+          "fillA": {
+            "mass_kg": 18.072273208423088,
+            "marker_kg": 1.0612728024554154e-05,
+            "origin_1_kg": 1.2057445856711503e-85,
+            "origin_2_kg": 0.0
+          },
+          "fillB": {
+            "mass_kg": -2.5205912804754125e-30,
+            "marker_kg": -5.924055691323989e-91,
+            "origin_1_kg": -6.679272342768146e-171,
+            "origin_2_kg": 0.0
+          }
+        },
+        "individual_downstream_stores": {
+          "buffer": {
+            "mass_kg": 0.4952947862868868,
+            "marker_kg": 3.2345861280769346e-07,
+            "origin_1_kg": 3.493881103870083e-85,
+            "origin_2_kg": -6.085328666057981e-246,
+            "marker_equivalent_share": 0.32653141297184823
+          },
+          "toReceiver": {
+            "mass_kg": 0.024989054931876534,
+            "marker_kg": 1.6319422831472725e-08,
+            "origin_1_kg": 1.6434876403649756e-86,
+            "origin_2_kg": -4.9964308335727965e-282,
+            "marker_equivalent_share": 0.32653141297183164
+          },
+          "receiver": {
+            "mass_kg": 1.704957799719806,
+            "marker_kg": 1.0031635830288348e-06,
+            "origin_1_kg": 1.1397268858924349e-86,
+            "origin_2_kg": -9.75923e-319,
+            "marker_equivalent_share": 0.29419015039366236
+          },
+          "fillA": {
+            "mass_kg": 0.03499418724313946,
+            "marker_kg": 2.0589890415842083e-08,
+            "origin_1_kg": 2.3392846398296368e-88,
+            "origin_2_kg": 0.0,
+            "marker_equivalent_share": 0.2941901503924582
+          },
+          "fillB": {
+            "mass_kg": 0.03508190278051253,
+            "marker_kg": 6.436965317106434e-37,
+            "origin_1_kg": 7.277320663259751e-117,
+            "origin_2_kg": 0.0,
+            "marker_equivalent_share": 9.174196390342421e-30
+          }
+        }
+      },
+      "through_checkpoint": {
+        "public_buffer_and_receiver_kg": 2.200252586006693,
+        "observed_minus_planning_kg": 0.4502525860066928,
+        "bulk": {
+          "mass_kg": 2.200252586006693,
+          "marker_kg": 1.3266221958365283e-06,
+          "origin_1_kg": 3.6078537924593276e-85,
+          "origin_2_kg": -7.918451349691082e-138,
+          "marker_equivalent_share": 0.3014704321389428
+        },
+        "downstream_including_both_hoses": {
+          "mass_kg": 2.2953177309622212,
+          "marker_kg": 1.363531509083839e-06,
+          "origin_1_kg": 3.774541841135653e-85,
+          "origin_2_kg": -7.918451349691082e-138,
+          "marker_equivalent_share": 0.2970245667278997
+        },
+        "downstream_excluding_inactive_hose": {
+          "mass_kg": 2.2602358281817088,
+          "marker_kg": 1.363531509083839e-06,
+          "origin_1_kg": 3.774541841135653e-85,
+          "origin_2_kg": -7.918451349691082e-138,
+          "marker_equivalent_share": 0.3016347878576809
+        },
+        "upstream_of_toBuffer_meter": {
+          "mass_kg": 0.02498871600742143,
+          "marker_kg": 1.6400847530093914e-08,
+          "origin_1_kg": 3.832109105434455e-57,
+          "origin_2_kg": 8.262520308442543e-57,
+          "marker_equivalent_share": 0.3281650710909478
+        },
+        "active_hose": "fillA",
+        "inactive_hose": "fillB",
+        "cumulative_meters": {
+          "toBuffer": {
+            "mass_kg": 18.272368476938173,
+            "marker_kg": 1.1976259533637154e-05,
+            "origin_1_kg": 4.980286426806712e-85,
+            "origin_2_kg": -7.918451375474012e-138
+          },
+          "toReceiver": {
+            "mass_kg": 18.777143196047106,
+            "marker_kg": 1.1636481497993637e-05,
+            "origin_1_kg": 1.3220565588995055e-85,
+            "origin_2_kg": -2.1374241173606797e-219
+          },
+          "fillA": {
+            "mass_kg": 18.072273208423088,
+            "marker_kg": 1.0612728024554154e-05,
+            "origin_1_kg": 1.2057445856711503e-85,
+            "origin_2_kg": 0.0
+          },
+          "fillB": {
+            "mass_kg": -2.5205912769936766e-30,
+            "marker_kg": -5.916191000531398e-91,
+            "origin_1_kg": -6.670380906374064e-171,
+            "origin_2_kg": 0.0
+          }
+        },
+        "individual_downstream_stores": {
+          "buffer": {
+            "mass_kg": 0.4952947862868868,
+            "marker_kg": 3.2345861280769346e-07,
+            "origin_1_kg": 3.493881103870083e-85,
+            "origin_2_kg": -7.918451349691082e-138,
+            "marker_equivalent_share": 0.32653141297184823
+          },
+          "toReceiver": {
+            "mass_kg": 0.024989054931876534,
+            "marker_kg": 1.6319422831472718e-08,
+            "origin_1_kg": 1.643487640364963e-86,
+            "origin_2_kg": -1.2750822076247549e-190,
+            "marker_equivalent_share": 0.3265314129718315
+          },
+          "receiver": {
+            "mass_kg": 1.704957799719806,
+            "marker_kg": 1.0031635830288348e-06,
+            "origin_1_kg": 1.1397268858924468e-86,
+            "origin_2_kg": -2.137424117360679e-219,
+            "marker_equivalent_share": 0.29419015039366236
+          },
+          "fillA": {
+            "mass_kg": 0.034994187243139484,
+            "marker_kg": 2.0589890415837957e-08,
+            "origin_1_kg": 2.339284639829167e-88,
+            "origin_2_kg": -8.1486137765e-314,
+            "marker_equivalent_share": 0.2941901503923991
+          },
+          "fillB": {
+            "mass_kg": 0.03508190278051253,
+            "marker_kg": 6.436965317106434e-37,
+            "origin_1_kg": 7.277320663259751e-117,
+            "origin_2_kg": -5.165919422683332e-277,
+            "marker_equivalent_share": 9.174196390342421e-30
+          }
+        }
+      },
+      "peak_abs_balance": {
+        "buffer": {
+          "mass_kg": 4.561955857518285e-08,
+          "marker_kg": 4.3503612170980865e-18,
+          "origin_1_kg": 6.27500077813969e-98,
+          "origin_2_kg": 2.9325354454244734e-146
+        },
+        "receiver": {
+          "mass_kg": 9.655849275702622e-08,
+          "marker_kg": 5.202476362035913e-18,
+          "origin_1_kg": 7.192248159643715e-98,
+          "origin_2_kg": 6.290184345309701e-235
+        }
+      },
+      "collections": {
+        "gross": {
+          "mass_kg": 18.072273208423088,
+          "marker_kg": 1.0612728024554154e-05,
+          "origin_1_kg": 1.2057445856711503e-85,
+          "origin_2_kg": 0.0
+        },
+        "prior_pots": {
+          "mass_kg": 18.072272192838348,
+          "marker_kg": 1.061272742700351e-05,
+          "origin_1_kg": 1.2057445177815017e-85,
+          "origin_2_kg": 0.0,
+          "marker_equivalent_share": 0.2936190677564359
+        },
+        "prime": {
+          "mass_kg": 0.0,
+          "marker_kg": 0.0,
+          "origin_1_kg": 0.0,
+          "origin_2_kg": 0.0,
+          "marker_equivalent_share": null
+        },
+        "before_grant_and_after_quiet": {
+          "mass_kg": 1.0155847394166528e-06,
+          "marker_kg": 5.975506449438549e-13,
+          "origin_1_kg": 6.788964854635606e-93,
+          "origin_2_kg": 0.0
+        },
+        "partition_residual": {
+          "mass_kg": 0.0,
+          "marker_kg": 0.0,
+          "origin_1_kg": 0.0,
+          "origin_2_kg": 0.0
+        },
+        "intervals": [
+          {
+            "kind": "prior_pot",
+            "grant_s": 3902.8,
+            "close_s": 3937.6,
+            "quiet_s": 3939.9,
+            "hose_at_grant": {
+              "mass_kg": 0.03508190278051253,
+              "marker_kg": 0.0,
+              "origin_1_kg": 0.0,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.0
+            },
+            "receiver_at_grant": {
+              "mass_kg": 19.775187778367155,
+              "marker_kg": 1.1635204424345303e-05,
+              "origin_1_kg": 1.3095454334297875e-85,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29418695171819065
+            },
+            "included_settling": {
+              "mass_kg": 0.006278459044154139,
+              "marker_kg": 3.6941216187429785e-09,
+              "origin_1_kg": 4.197010031069404e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0036486701297718,
+              "marker_kg": 5.69885588664786e-07,
+              "origin_1_kg": 6.474487174649889e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2839069116641682
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 3967.8,
+            "close_s": 4003.0,
+            "quiet_s": 4005.3,
+            "hose_at_grant": {
+              "mass_kg": 0.03499418668255934,
+              "marker_kg": 2.058989007417566e-08,
+              "origin_1_kg": 2.3392834375794197e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015022339984
+            },
+            "receiver_at_grant": {
+              "mass_kg": 18.77358223871651,
+              "marker_kg": 1.1046005958082539e-05,
+              "origin_1_kg": 1.2549721588403376e-85,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502235015
+            },
+            "included_settling": {
+              "mass_kg": 0.006215401163407908,
+              "marker_kg": 3.6570196039720855e-09,
+              "origin_1_kg": 4.154857289876852e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0045233090254273,
+              "marker_kg": 5.910417263740078e-07,
+              "origin_1_kg": 6.715014621981272e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.294190150225298
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4032.8,
+            "close_s": 4068.4,
+            "quiet_s": 4070.7,
+            "hose_at_grant": {
+              "mass_kg": 0.03499418668868487,
+              "marker_kg": 2.0589890078052868e-08,
+              "origin_1_kg": 2.3392834648063418e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015022730144
+            },
+            "receiver_at_grant": {
+              "mass_kg": 17.76905887023842,
+              "marker_kg": 1.0454964196870153e-05,
+              "origin_1_kg": 1.1878220226380356e-85,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502274068
+            },
+            "included_settling": {
+              "mass_kg": 0.00615162794269386,
+              "marker_kg": 3.61949669725767e-09,
+              "origin_1_kg": 4.112226361643147e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.005134370210969,
+              "marker_kg": 5.914012627460174e-07,
+              "origin_1_kg": 6.719099509138268e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015022931083
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4097.8,
+            "close_s": 4133.8,
+            "quiet_s": 4136.1,
+            "hose_at_grant": {
+              "mass_kg": 0.034994186695776905,
+              "marker_kg": 2.058989008251418e-08,
+              "origin_1_kg": 2.3392834936741898e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015023142353
+            },
+            "receiver_at_grant": {
+              "mass_kg": 16.763924441236252,
+              "marker_kg": 9.863562899674962e-06,
+              "origin_1_kg": 1.1206310376153069e-85,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502315402
+            },
+            "included_settling": {
+              "mass_kg": 0.006087139825341481,
+              "marker_kg": 3.581553159442681e-09,
+              "origin_1_kg": 4.069117542910653e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.005380859843306,
+              "marker_kg": 5.91546292398482e-07,
+              "origin_1_kg": 6.7207473214689135e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015023355305
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4162.8,
+            "close_s": 4199.2,
+            "quiet_s": 4201.5,
+            "hose_at_grant": {
+              "mass_kg": 0.03499418670396161,
+              "marker_kg": 2.058989008704518e-08,
+              "origin_1_kg": 2.3392835243088638e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015022735545
+            },
+            "receiver_at_grant": {
+              "mass_kg": 15.758543523253369,
+              "marker_kg": 9.272016573210983e-06,
+              "origin_1_kg": 1.05342357451454e-85,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502359389
+            },
+            "included_settling": {
+              "mass_kg": 0.00602193781959226,
+              "marker_kg": 3.5431895837801015e-09,
+              "origin_1_kg": 4.0255315079997824e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0052587900836132,
+              "marker_kg": 5.914744689651338e-07,
+              "origin_1_kg": 6.719931401642707e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502377997
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4227.8,
+            "close_s": 4264.6,
+            "quiet_s": 4266.9,
+            "hose_at_grant": {
+              "mass_kg": 0.03499418671337916,
+              "marker_kg": 2.0589890093505154e-08,
+              "origin_1_kg": 2.3392835571415896e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502404844
+            },
+            "receiver_at_grant": {
+              "mass_kg": 14.753284675726388,
+              "marker_kg": 8.680542070589045e-06,
+              "origin_1_kg": 9.862242706547905e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015024061596
+            },
+            "included_settling": {
+              "mass_kg": 0.005956022091820223,
+              "marker_kg": 3.5044060681126125e-09,
+              "origin_1_kg": 3.9814683683960974e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0047641655186883,
+              "marker_kg": 5.911834416253042e-07,
+              "origin_1_kg": 6.716625041823597e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015024292705
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4292.8,
+            "close_s": 4330.0,
+            "quiet_s": 4332.3,
+            "hose_at_grant": {
+              "mass_kg": 0.034994186724214664,
+              "marker_kg": 2.058989010023081e-08,
+              "origin_1_kg": 2.339283592248886e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015024548895
+            },
+            "receiver_at_grant": {
+              "mass_kg": 13.74852045342942,
+              "marker_kg": 8.089358595699043e-06,
+              "origin_1_kg": 9.190580304286316e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502456303
+            },
+            "included_settling": {
+              "mass_kg": 0.0058893904446932765,
+              "marker_kg": 3.4652013196155207e-09,
+              "origin_1_kg": 3.9369266556204724e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0038929288283187,
+              "marker_kg": 5.906708231300228e-07,
+              "origin_1_kg": 6.710801120434339e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502481032
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4357.8,
+            "close_s": 4395.5,
+            "quiet_s": 4397.8,
+            "hose_at_grant": {
+              "mass_kg": 0.034994186736682885,
+              "marker_kg": 2.05898901079404e-08,
+              "origin_1_kg": 2.3392836300370303e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015025082595
+            },
+            "receiver_at_grant": {
+              "mass_kg": 12.744627468498834,
+              "marker_kg": 7.498687739701932e-06,
+              "origin_1_kg": 8.519500294468431e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502510214
+            },
+            "included_settling": {
+              "mass_kg": 0.005821864915004582,
+              "marker_kg": 3.4254706282444463e-09,
+              "origin_1_kg": 3.891787405932182e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0052903288932997,
+              "marker_kg": 5.914930258113582e-07,
+              "origin_1_kg": 6.7201425397059905e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.294190150253668
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4422.8,
+            "close_s": 4460.9,
+            "quiet_s": 4463.2,
+            "hose_at_grant": {
+              "mass_kg": 0.034994186751092296,
+              "marker_kg": 2.0589890116828792e-08,
+              "origin_1_kg": 2.3392836710406827e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015025668666
+            },
+            "receiver_at_grant": {
+              "mass_kg": 11.73933708421116,
+              "marker_kg": 6.907194681439917e-06,
+              "origin_1_kg": 7.847486143360577e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015025685563
+            },
+            "included_settling": {
+              "mass_kg": 0.00575362616383579,
+              "marker_kg": 3.385320291394524e-09,
+              "origin_1_kg": 3.8461713877197416e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.003588950384902,
+              "marker_kg": 5.904919682256294e-07,
+              "origin_1_kg": 6.708769321929997e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015025980544
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4487.8,
+            "close_s": 4526.4,
+            "quiet_s": 4528.7,
+            "hose_at_grant": {
+              "mass_kg": 0.03499418676775161,
+              "marker_kg": 2.0589890127074208e-08,
+              "origin_1_kg": 2.3392837156955827e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502630221
+            },
+            "receiver_at_grant": {
+              "mass_kg": 10.735748079119949,
+              "marker_kg": 6.316702681168404e-06,
+              "origin_1_kg": 7.176609314217703e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.294190150263204
+            },
+            "included_settling": {
+              "mass_kg": 0.005684494466054346,
+              "marker_kg": 3.3446445623411372e-09,
+              "origin_1_kg": 3.799958459738959e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.004081529696224,
+              "marker_kg": 5.907817922019703e-07,
+              "origin_1_kg": 6.712062236053344e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015026633655
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4552.8,
+            "close_s": 4591.9,
+            "quiet_s": 4594.2,
+            "hose_at_grant": {
+              "mass_kg": 0.03499418678715176,
+              "marker_kg": 2.058989013897623e-08,
+              "origin_1_kg": 2.3392837648239442e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015026998546
+            },
+            "receiver_at_grant": {
+              "mass_kg": 9.73166649542292,
+              "marker_kg": 5.725920857335415e-06,
+              "origin_1_kg": 6.505403194160012e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502701762
+            },
+            "included_settling": {
+              "mass_kg": 0.005614469815077072,
+              "marker_kg": 3.3034434372556976e-09,
+              "origin_1_kg": 3.753148618782325e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.004080613206705,
+              "marker_kg": 5.907812529723461e-07,
+              "origin_1_kg": 6.712056253839308e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502736837
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4617.8,
+            "close_s": 4657.4,
+            "quiet_s": 4659.7,
+            "hose_at_grant": {
+              "mass_kg": 0.03499418680989311,
+              "marker_kg": 2.0589890152895964e-08,
+              "origin_1_kg": 2.3392838193739838e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502776892
+            },
+            "receiver_at_grant": {
+              "mass_kg": 8.727585828940356,
+              "marker_kg": 5.1351395731586455e-06,
+              "origin_1_kg": 5.8341976727563105e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015027791023
+            },
+            "included_settling": {
+              "mass_kg": 0.00554355246589644,
+              "marker_kg": 3.261717066102e-09,
+              "origin_1_kg": 3.705742036910161e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0035799561131746,
+              "marker_kg": 5.90486676217508e-07,
+              "origin_1_kg": 6.708709632977972e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015028181683
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4682.8,
+            "close_s": 4722.9,
+            "quiet_s": 4725.2,
+            "hose_at_grant": {
+              "mass_kg": 0.034994186836794214,
+              "marker_kg": 2.0589890169321604e-08,
+              "origin_1_kg": 2.339283880637661e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015028622714
+            },
+            "receiver_at_grant": {
+              "mass_kg": 7.724005820272878,
+              "marker_kg": 4.544652866160982e-06,
+              "origin_1_kg": 5.163326813786549e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502865793
+            },
+            "included_settling": {
+              "mass_kg": 0.005471741844607081,
+              "marker_kg": 3.219465111280664e-09,
+              "origin_1_kg": 3.657738332769011e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.002573227127666,
+              "marker_kg": 5.898943367329739e-07,
+              "origin_1_kg": 6.701980054164601e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901502910658
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4747.8,
+            "close_s": 4788.5,
+            "quiet_s": 4790.8,
+            "hose_at_grant": {
+              "mass_kg": 0.03499418686900833,
+              "marker_kg": 2.0589890188972404e-08,
+              "origin_1_kg": 2.3392839504436597e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015029618095
+            },
+            "receiver_at_grant": {
+              "mass_kg": 6.7214325413170215,
+              "marker_kg": 3.954758499075107e-06,
+              "origin_1_kg": 4.4931289129614576e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015029645734
+            },
+            "included_settling": {
+              "mass_kg": 0.005398862233668922,
+              "marker_kg": 3.1765841839984283e-09,
+              "origin_1_kg": 3.609020046769553e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0035014569353535,
+              "marker_kg": 5.904404888873625e-07,
+              "origin_1_kg": 6.708185273606108e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015030159507
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4812.8,
+            "close_s": 4854.1,
+            "quiet_s": 4856.4,
+            "hose_at_grant": {
+              "mass_kg": 0.034994186908346145,
+              "marker_kg": 2.0589890212918347e-08,
+              "origin_1_kg": 2.3392840317061242e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015030761636
+            },
+            "receiver_at_grant": {
+              "mass_kg": 5.717931033302465,
+              "marker_kg": 3.3643179802754095e-06,
+              "origin_1_kg": 3.8223104907125476e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015030794315
+            },
+            "included_settling": {
+              "mass_kg": 0.005324911811866784,
+              "marker_kg": 3.1330732127442154e-09,
+              "origin_1_kg": 3.559585967125128e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0038057115774794,
+              "marker_kg": 5.906195063503423e-07,
+              "origin_1_kg": 6.710219394245703e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901503141402
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4877.8,
+            "close_s": 4919.7,
+            "quiet_s": 4922.0,
+            "hose_at_grant": {
+              "mass_kg": 0.03499418695756665,
+              "marker_kg": 2.058989024283277e-08,
+              "origin_1_kg": 2.3392841287981514e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015032124796
+            },
+            "receiver_at_grant": {
+              "mass_kg": 4.714125271397682,
+              "marker_kg": 2.773698444455168e-06,
+              "origin_1_kg": 3.151288656793145e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901503216523
+            },
+            "included_settling": {
+              "mass_kg": 0.005249891865727108,
+              "marker_kg": 3.0889329544469955e-09,
+              "origin_1_kg": 3.5094369634448314e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0034768392506361,
+              "marker_kg": 5.904260043821586e-07,
+              "origin_1_kg": 6.708021253599195e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015032926393
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4942.8,
+            "close_s": 4985.3,
+            "quiet_s": 4987.6,
+            "hose_at_grant": {
+              "mass_kg": 0.03499418702140196,
+              "marker_kg": 2.0589890281574966e-08,
+              "origin_1_kg": 2.339284249230546e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901503381472
+            },
+            "receiver_at_grant": {
+              "mass_kg": 3.710648382579016,
+              "marker_kg": 2.1832724110495644e-06,
+              "origin_1_kg": 2.4804866371762215e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.29419015033864815
+            },
+            "included_settling": {
+              "mass_kg": 0.005173803687927858,
+              "marker_kg": 3.0441641697694603e-09,
+              "origin_1_kg": 3.4585739189078766e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0025061785102949,
+              "marker_kg": 5.89854886762301e-07,
+              "origin_1_kg": 6.701532979949819e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901503484069
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 5007.8,
+            "close_s": 5051.0,
+            "quiet_s": 5053.3,
+            "hose_at_grant": {
+              "mass_kg": 0.03499418710907298,
+              "marker_kg": 2.0589890334711156e-08,
+              "origin_1_kg": 2.3392844076370435e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901503603265
+            },
+            "receiver_at_grant": {
+              "mass_kg": 2.708142155261378,
+              "marker_kg": 1.5934174957106896e-06,
+              "origin_1_kg": 1.810333444933586e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901503610138
+            },
+            "included_settling": {
+              "mass_kg": 0.005096469488314881,
+              "marker_kg": 2.998662250476355e-09,
+              "origin_1_kg": 3.406878031597693e-89,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0031843075025186,
+              "marker_kg": 5.902538845558053e-07,
+              "origin_1_kg": 6.7060666469391525e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.2941901503748968
+            }
+          }
+        ]
+      }
+    },
+    {
+      "line": 2,
+      "head": "B",
+      "sequence": "R2,CIP,R1",
+      "second_charge_s": 6060.0,
+      "opening": {
+        "public_buffer_and_receiver_kg": 2.0,
+        "observed_minus_planning_kg": 0.25,
+        "bulk": {
+          "mass_kg": 2.0,
+          "marker_kg": 0.0,
+          "origin_1_kg": 0.0,
+          "origin_2_kg": 0.0,
+          "marker_equivalent_share": 0.0
+        },
+        "downstream_including_both_hoses": {
+          "mass_kg": 2.095222320280965,
+          "marker_kg": 0.0,
+          "origin_1_kg": 0.0,
+          "origin_2_kg": 0.0,
+          "marker_equivalent_share": 0.0
+        },
+        "downstream_excluding_inactive_hose": {
+          "mass_kg": 2.0601404175004525,
+          "marker_kg": 0.0,
+          "origin_1_kg": 0.0,
+          "origin_2_kg": 0.0,
+          "marker_equivalent_share": 0.0
+        },
+        "upstream_of_toBuffer_meter": {
+          "mass_kg": 0.02505851619994133,
+          "marker_kg": 0.0,
+          "origin_1_kg": 0.0,
+          "origin_2_kg": 0.0,
+          "marker_equivalent_share": 0.0
+        },
+        "active_hose": "fillB",
+        "inactive_hose": "fillA",
+        "cumulative_meters": {
+          "toBuffer": {
+            "mass_kg": 0.0,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0
+          },
+          "toReceiver": {
+            "mass_kg": 0.0,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0
+          },
+          "fillA": {
+            "mass_kg": 0.0,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0
+          },
+          "fillB": {
+            "mass_kg": 0.0,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0
+          }
+        },
+        "individual_downstream_stores": {
+          "buffer": {
+            "mass_kg": 1.0,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0,
+            "marker_equivalent_share": 0.0
+          },
+          "toReceiver": {
+            "mass_kg": 0.02505851471994025,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0,
+            "marker_equivalent_share": 0.0
+          },
+          "receiver": {
+            "mass_kg": 0.9999999999999999,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0,
+            "marker_equivalent_share": 0.0
+          },
+          "fillA": {
+            "mass_kg": 0.03508190278051253,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0,
+            "marker_equivalent_share": 0.0
+          },
+          "fillB": {
+            "mass_kg": 0.03508190278051253,
+            "marker_kg": 0.0,
+            "origin_1_kg": 0.0,
+            "origin_2_kg": 0.0,
+            "marker_equivalent_share": 0.0
+          }
+        }
+      },
+      "at_second_charge": {
+        "public_buffer_and_receiver_kg": 1.9711412993196058,
+        "observed_minus_planning_kg": 0.2211412993196058,
+        "bulk": {
+          "mass_kg": 1.9711412993196056,
+          "marker_kg": 2.3943619582980063e-06,
+          "origin_1_kg": 3.067684424608081e-85,
+          "origin_2_kg": 1.776749505041023e-215,
+          "marker_equivalent_share": 0.6073542163427065
+        },
+        "downstream_including_both_hoses": {
+          "mass_kg": 2.066208409779465,
+          "marker_kg": 2.4686852752492833e-06,
+          "origin_1_kg": 3.1810793988607165e-85,
+          "origin_2_kg": 1.776749505041023e-215,
+          "marker_equivalent_share": 0.5973950312961839
+        },
+        "downstream_excluding_inactive_hose": {
+          "mass_kg": 2.0311265069989526,
+          "marker_kg": 2.4686852752492833e-06,
+          "origin_1_kg": 3.1810793988607165e-85,
+          "origin_2_kg": 1.776749505041023e-215,
+          "marker_equivalent_share": 0.6077133223220144
+        },
+        "upstream_of_toBuffer_meter": {
+          "mass_kg": 0.024989087587858137,
+          "marker_kg": 3.327805457503619e-08,
+          "origin_1_kg": 3.405754318728174e-67,
+          "origin_2_kg": 1.611537745098216e-165,
+          "marker_equivalent_share": 0.6658517334423517
+        },
+        "active_hose": "fillB",
+        "inactive_hose": "fillA",
+        "cumulative_meters": {
+          "toBuffer": {
+            "mass_kg": 16.295902054956052,
+            "marker_kg": 2.1667938729771895e-05,
+            "origin_1_kg": 3.306268679832962e-85,
+            "origin_2_kg": 1.7767495050410215e-215
+          },
+          "toReceiver": {
+            "mass_kg": 16.80530132209547,
+            "marker_kg": 2.098538821386325e-05,
+            "origin_1_kg": 1.3683584658336405e-86,
+            "origin_2_kg": -8.522591671754568e-284
+          },
+          "fillA": {
+            "mass_kg": -6.2690086262599555e-28,
+            "marker_kg": -2.609084072582941e-85,
+            "origin_1_kg": -1.6993828447009343e-166,
+            "origin_2_kg": 0.0
+          },
+          "fillB": {
+            "mass_kg": 16.3249161221907,
+            "marker_kg": 1.9199253454523127e-05,
+            "origin_1_kg": 1.2518928097228009e-86,
+            "origin_2_kg": 0.0
+          }
+        },
+        "individual_downstream_stores": {
+          "buffer": {
+            "mass_kg": 0.4906698022929519,
+            "marker_kg": 6.494732667404869e-07,
+            "origin_1_kg": 3.056306805683564e-85,
+            "origin_2_kg": 1.776749505041023e-215,
+            "marker_equivalent_share": 0.6618231483835256
+          },
+          "toReceiver": {
+            "mass_kg": 0.024989492465748914,
+            "marker_kg": 3.307724916036663e-08,
+            "origin_1_kg": 1.13126027566032e-86,
+            "origin_2_kg": -9.642310107680868e-255,
+            "marker_equivalent_share": 0.6618231483833247
+          },
+          "receiver": {
+            "mass_kg": 1.4804714970266537,
+            "marker_kg": 1.7448886915575192e-06,
+            "origin_1_kg": 1.1377618924517087e-87,
+            "origin_2_kg": -8.522591671756786e-284,
+            "marker_equivalent_share": 0.5893016836399468
+          },
+          "fillA": {
+            "mass_kg": 0.03508190278051253,
+            "marker_kg": 7.589432968227251e-33,
+            "origin_1_kg": 4.939409269419175e-114,
+            "origin_2_kg": 0.0,
+            "marker_equivalent_share": 1.081673507806861e-25
+          },
+          "fillB": {
+            "mass_kg": 0.03499571521359792,
+            "marker_kg": 4.124606779091081e-08,
+            "origin_1_kg": 2.6894668660340287e-89,
+            "origin_2_kg": 0.0,
+            "marker_equivalent_share": 0.5893016836370336
+          }
+        }
+      },
+      "through_checkpoint": {
+        "public_buffer_and_receiver_kg": 1.9711412993196058,
+        "observed_minus_planning_kg": 0.2211412993196058,
+        "bulk": {
+          "mass_kg": 1.9711412993196056,
+          "marker_kg": 2.3943619582980063e-06,
+          "origin_1_kg": 3.067684424608083e-85,
+          "origin_2_kg": 1.0542476575984232e-132,
+          "marker_equivalent_share": 0.6073542163427065
+        },
+        "downstream_including_both_hoses": {
+          "mass_kg": 2.066208409779465,
+          "marker_kg": 2.4686852752492833e-06,
+          "origin_1_kg": 3.181079398860717e-85,
+          "origin_2_kg": 1.0542476575984232e-132,
+          "marker_equivalent_share": 0.5973950312961839
+        },
+        "downstream_excluding_inactive_hose": {
+          "mass_kg": 2.0311265069989526,
+          "marker_kg": 2.4686852752492833e-06,
+          "origin_1_kg": 3.181079398860717e-85,
+          "origin_2_kg": 1.0542476575984232e-132,
+          "marker_equivalent_share": 0.6077133223220144
+        },
+        "upstream_of_toBuffer_meter": {
+          "mass_kg": 0.024989087587858137,
+          "marker_kg": 3.327805457503619e-08,
+          "origin_1_kg": 3.4057543187693464e-67,
+          "origin_2_kg": 8.878270117688362e-78,
+          "marker_equivalent_share": 0.6658517334423517
+        },
+        "active_hose": "fillB",
+        "inactive_hose": "fillA",
+        "cumulative_meters": {
+          "toBuffer": {
+            "mass_kg": 16.295902054956052,
+            "marker_kg": 2.1667938729771895e-05,
+            "origin_1_kg": 3.306268679832962e-85,
+            "origin_2_kg": 1.0542476575984235e-132
+          },
+          "toReceiver": {
+            "mass_kg": 16.80530132209547,
+            "marker_kg": 2.098538821386325e-05,
+            "origin_1_kg": 1.368358465833657e-86,
+            "origin_2_kg": -6.591685351599571e-246
+          },
+          "fillA": {
+            "mass_kg": -6.269008626260288e-28,
+            "marker_kg": -2.609084949148894e-85,
+            "origin_1_kg": -1.6993834151938405e-166,
+            "origin_2_kg": 0.0
+          },
+          "fillB": {
+            "mass_kg": 16.3249161221907,
+            "marker_kg": 1.9199253454523127e-05,
+            "origin_1_kg": 1.2518928097228009e-86,
+            "origin_2_kg": 0.0
+          }
+        },
+        "individual_downstream_stores": {
+          "buffer": {
+            "mass_kg": 0.4906698022929519,
+            "marker_kg": 6.494732667404869e-07,
+            "origin_1_kg": 3.056306805683564e-85,
+            "origin_2_kg": 1.0542476575984232e-132,
+            "marker_equivalent_share": 0.6618231483835256
+          },
+          "toReceiver": {
+            "mass_kg": 0.024989492465748914,
+            "marker_kg": 3.307724916036659e-08,
+            "origin_1_kg": 1.1312602756603032e-86,
+            "origin_2_kg": -2.632418875561052e-218,
+            "marker_equivalent_share": 0.6618231483833239
+          },
+          "receiver": {
+            "mass_kg": 1.4804714970266537,
+            "marker_kg": 1.7448886915575192e-06,
+            "origin_1_kg": 1.1377618924519003e-87,
+            "origin_2_kg": -6.591685351599572e-246,
+            "marker_equivalent_share": 0.5893016836399468
+          },
+          "fillA": {
+            "mass_kg": 0.03508190278051253,
+            "marker_kg": 7.589432968227251e-33,
+            "origin_1_kg": 4.939409269419175e-114,
+            "origin_2_kg": -1.013e-321,
+            "marker_equivalent_share": 1.081673507806861e-25
+          },
+          "fillB": {
+            "mass_kg": 0.03499571521359792,
+            "marker_kg": 4.124606779091081e-08,
+            "origin_1_kg": 2.6894668660340287e-89,
+            "origin_2_kg": -3.0986099572489385e-300,
+            "marker_equivalent_share": 0.5893016836370336
+          }
+        }
+      },
+      "peak_abs_balance": {
+        "buffer": {
+          "mass_kg": 4.71860992501405e-08,
+          "marker_kg": 7.79609124652858e-18,
+          "origin_1_kg": 1.2001367608463887e-99,
+          "origin_2_kg": 3.1282548362235952e-148
+        },
+        "receiver": {
+          "mass_kg": 1.0955504414766892e-07,
+          "marker_kg": 8.334804200982315e-18,
+          "origin_1_kg": 3.678990665689823e-99,
+          "origin_2_kg": 1.0162340898095202e-261
+        }
+      },
+      "collections": {
+        "gross": {
+          "mass_kg": 16.3249161221907,
+          "marker_kg": 1.9199253454523127e-05,
+          "origin_1_kg": 1.2518928097228009e-86,
+          "origin_2_kg": 0.0
+        },
+        "prior_pots": {
+          "mass_kg": 16.066348188624694,
+          "marker_kg": 1.8935851930156612e-05,
+          "origin_1_kg": 1.2347176530462983e-86,
+          "origin_2_kg": 0.0,
+          "marker_equivalent_share": 0.5893016791321498
+        },
+        "prime": {
+          "mass_kg": 0.25856698339025636,
+          "marker_kg": 2.634004044858651e-07,
+          "origin_1_kg": 1.7175083654366853e-88,
+          "origin_2_kg": 0.0,
+          "marker_equivalent_share": 0.5093465550632845
+        },
+        "before_grant_and_after_quiet": {
+          "mass_kg": 9.50175749969695e-07,
+          "marker_kg": 1.1198806496031074e-12,
+          "origin_1_kg": 7.302213582426901e-94,
+          "origin_2_kg": 0.0
+        },
+        "partition_residual": {
+          "mass_kg": 0.0,
+          "marker_kg": 0.0,
+          "origin_1_kg": 0.0,
+          "origin_2_kg": 0.0
+        },
+        "intervals": [
+          {
+            "kind": "prime",
+            "grant_s": 3902.8,
+            "close_s": 3911.9,
+            "quiet_s": 3914.2,
+            "hose_at_grant": {
+              "mass_kg": 0.03508190278051253,
+              "marker_kg": 0.0,
+              "origin_1_kg": 0.0,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.0
+            },
+            "receiver_at_grant": {
+              "mass_kg": 17.805301395801933,
+              "marker_kg": 2.098538816642224e-05,
+              "origin_1_kg": 1.3683570279656029e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016832439044
+            },
+            "included_settling": {
+              "mass_kg": 0.006201579773150334,
+              "marker_kg": 7.309149009828084e-09,
+              "origin_1_kg": 4.765947372137823e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 0.25856698339025636,
+              "marker_kg": 2.634004044858651e-07,
+              "origin_1_kg": 1.7175083654366853e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5093465550632845
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 3967.8,
+            "close_s": 4003.5,
+            "quiet_s": 4005.8,
+            "hose_at_grant": {
+              "mass_kg": 0.034995714903337374,
+              "marker_kg": 4.12459312793494e-08,
+              "origin_1_kg": 2.6894504090613073e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5892997384576358
+            },
+            "receiver_at_grant": {
+              "mass_kg": 17.546820539329406,
+              "marker_kg": 2.068074175889283e-05,
+              "origin_1_kg": 1.3484925119404102e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016832462342
+            },
+            "included_settling": {
+              "mass_kg": 0.006137625289964976,
+              "marker_kg": 7.233825829134821e-09,
+              "origin_1_kg": 4.716833037096746e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0055786156774442,
+              "marker_kg": 1.1851782056004645e-06,
+              "origin_1_kg": 7.727981925663536e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016155688765
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4032.8,
+            "close_s": 4068.9,
+            "quiet_s": 4071.2,
+            "hose_at_grant": {
+              "mass_kg": 0.03499571462622131,
+              "marker_kg": 4.1246067071914324e-08,
+              "origin_1_kg": 2.6894594446854178e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016832553808
+            },
+            "receiver_at_grant": {
+              "mass_kg": 16.541241865335724,
+              "marker_kg": 1.9495563348761803e-05,
+              "origin_1_kg": 1.2712127675454353e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016832556338
+            },
+            "included_settling": {
+              "mass_kg": 0.006072956834834553,
+              "marker_kg": 7.157607370331454e-09,
+              "origin_1_kg": 4.667134946943505e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0057367273829367,
+              "marker_kg": 1.1853646927267978e-06,
+              "origin_1_kg": 7.729198455890888e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016832602292
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4097.8,
+            "close_s": 4134.3,
+            "quiet_s": 4136.6,
+            "hose_at_grant": {
+              "mass_kg": 0.034995714634667066,
+              "marker_kg": 4.124606708256545e-08,
+              "origin_1_kg": 2.6894596380021646e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.589301683265338
+            },
+            "receiver_at_grant": {
+              "mass_kg": 15.535505079862316,
+              "marker_kg": 1.831019858788885e-05,
+              "origin_1_kg": 1.1939208667436785e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016832656182
+            },
+            "included_settling": {
+              "mass_kg": 0.0060075725951178605,
+              "marker_kg": 7.080545285410663e-09,
+              "origin_1_kg": 4.616886783210539e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0055252498163387,
+              "marker_kg": 1.185115444575581e-06,
+              "origin_1_kg": 7.727573798608819e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016832705318
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4162.8,
+            "close_s": 4199.7,
+            "quiet_s": 4202.0,
+            "hose_at_grant": {
+              "mass_kg": 0.03499571464438958,
+              "marker_kg": 4.124606709405614e-08,
+              "origin_1_kg": 2.6894598442028663e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.589301683265791
+            },
+            "receiver_at_grant": {
+              "mass_kg": 14.529979772753641,
+              "marker_kg": 1.7125083076108173e-05,
+              "origin_1_kg": 1.1166452125446694e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016832762845
+            },
+            "included_settling": {
+              "mass_kg": 0.005941473925612506,
+              "marker_kg": 7.002641171144537e-09,
+              "origin_1_kg": 4.566089589190396e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.004940201286939,
+              "marker_kg": 1.1844259044305536e-06,
+              "origin_1_kg": 7.723078245546583e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.589301683281136
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4227.8,
+            "close_s": 4265.1,
+            "quiet_s": 4267.4,
+            "hose_at_grant": {
+              "mass_kg": 0.034995714655569776,
+              "marker_kg": 4.124606710874472e-08,
+              "origin_1_kg": 2.6894600651916392e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016832873874
+            },
+            "receiver_at_grant": {
+              "mass_kg": 13.525039514818705,
+              "marker_kg": 1.5940657105230637e-05,
+              "origin_1_kg": 1.0394145138597452e-86,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016832876999
+            },
+            "included_settling": {
+              "mass_kg": 0.005874661120238933,
+              "marker_kg": 6.923895373942023e-09,
+              "origin_1_kg": 4.51474359339885e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0039775941204567,
+              "marker_kg": 1.183291372407914e-06,
+              "origin_1_kg": 7.71568115579602e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016832933142
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4292.8,
+            "close_s": 4330.6,
+            "quiet_s": 4332.9,
+            "hose_at_grant": {
+              "mass_kg": 0.03499571466843966,
+              "marker_kg": 4.12460671247699e-08,
+              "origin_1_kg": 2.6894603029933785e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016832996273
+            },
+            "receiver_at_grant": {
+              "mass_kg": 12.52106186471798,
+              "marker_kg": 1.4757365667162798e-05,
+              "origin_1_kg": 9.622577860223272e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016832999726
+            },
+            "included_settling": {
+              "mass_kg": 0.005806955130583269,
+              "marker_kg": 6.844096866754795e-09,
+              "origin_1_kg": 4.462711199585667e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0052753766470497,
+              "marker_kg": 1.184820943288438e-06,
+              "origin_1_kg": 7.72565546890111e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833060392
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4357.8,
+            "close_s": 4396.0,
+            "quiet_s": 4398.3,
+            "hose_at_grant": {
+              "mass_kg": 0.03499571468332222,
+              "marker_kg": 4.124606714320522e-08,
+              "origin_1_kg": 2.6894605610537967e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833124101
+            },
+            "receiver_at_grant": {
+              "mass_kg": 11.51578643288005,
+              "marker_kg": 1.3572544659145378e-05,
+              "origin_1_kg": 8.850013152086506e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833133011
+            },
+            "included_settling": {
+              "mass_kg": 0.005738535856046667,
+              "marker_kg": 6.763457679609668e-09,
+              "origin_1_kg": 4.410130665703271e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.003480403962759,
+              "marker_kg": 1.1827053824676087e-06,
+              "origin_1_kg": 7.711861667911306e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833199172
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4422.8,
+            "close_s": 4461.5,
+            "quiet_s": 4463.8,
+            "hose_at_grant": {
+              "mass_kg": 0.03499571470054309,
+              "marker_kg": 4.12460671645516e-08,
+              "origin_1_kg": 2.6894608422020754e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833274091
+            },
+            "receiver_at_grant": {
+              "mass_kg": 10.512305974424203,
+              "marker_kg": 1.238983921277069e-05,
+              "origin_1_kg": 8.078827822776686e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.589301683327826
+            },
+            "included_settling": {
+              "mass_kg": 0.005669221366515487,
+              "marker_kg": 6.681763389066261e-09,
+              "origin_1_kg": 4.356862183351129e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0038710989218291,
+              "marker_kg": 1.18316585689216e-06,
+              "origin_1_kg": 7.714865044424899e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833350895
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4487.8,
+            "close_s": 4527.0,
+            "quiet_s": 4529.3,
+            "hose_at_grant": {
+              "mass_kg": 0.03499571472062266,
+              "marker_kg": 4.124606718933364e-08,
+              "origin_1_kg": 2.689461151714845e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833433565
+            },
+            "receiver_at_grant": {
+              "mass_kg": 9.508434821685409,
+              "marker_kg": 1.1206673292768216e-05,
+              "origin_1_kg": 7.30734215639712e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833438096
+            },
+            "included_settling": {
+              "mass_kg": 0.0055990166529049645,
+              "marker_kg": 6.599019877425344e-09,
+              "origin_1_kg": 4.30290959587078e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0037669472984252,
+              "marker_kg": 1.1830431034719893e-06,
+              "origin_1_kg": 7.714065557081873e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833519348
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4552.8,
+            "close_s": 4592.5,
+            "quiet_s": 4594.8,
+            "hose_at_grant": {
+              "mass_kg": 0.034995714744202086,
+              "marker_kg": 4.124606721836546e-08,
+              "origin_1_kg": 2.689461495753198e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833610879
+            },
+            "receiver_at_grant": {
+              "mass_kg": 8.504667821330328,
+              "marker_kg": 1.0023630127082004e-05,
+              "origin_1_kg": 6.535936438901903e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833615775
+            },
+            "included_settling": {
+              "mass_kg": 0.005527916117697984,
+              "marker_kg": 6.515220547501351e-09,
+              "origin_1_kg": 4.248268612456303e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0031618037033372,
+              "marker_kg": 1.1823298792309547e-06,
+              "origin_1_kg": 7.709415996922186e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833706133
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4617.8,
+            "close_s": 4658.1,
+            "quiet_s": 4660.4,
+            "hose_at_grant": {
+              "mass_kg": 0.03499571477216053,
+              "marker_kg": 4.124606725271039e-08,
+              "origin_1_kg": 2.689461882771019e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833809904
+            },
+            "receiver_at_grant": {
+              "mass_kg": 7.501505965229613,
+              "marker_kg": 8.8413001864133e-06,
+              "origin_1_kg": 5.764995676970824e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833815633
+            },
+            "included_settling": {
+              "mass_kg": 0.005455746161873165,
+              "marker_kg": 6.430160794824996e-09,
+              "origin_1_kg": 4.192805837640628e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0045236962071176,
+              "marker_kg": 1.1839350103637883e-06,
+              "origin_1_kg": 7.719883480199054e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016833918863
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4682.8,
+            "close_s": 4723.6,
+            "quiet_s": 4725.9,
+            "hose_at_grant": {
+              "mass_kg": 0.03499571480584098,
+              "marker_kg": 4.124606729399059e-08,
+              "origin_1_kg": 2.689462325996908e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016834036262
+            },
+            "receiver_at_grant": {
+              "mass_kg": 6.496982217346221,
+              "marker_kg": 7.657365115461951e-06,
+              "origin_1_kg": 4.993008167905978e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.589301683404461
+            },
+            "included_settling": {
+              "mass_kg": 0.0053826840528348185,
+              "marker_kg": 6.3440495473927785e-09,
+              "origin_1_kg": 4.136657525917516e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0028281227240505,
+              "marker_kg": 1.181936601797283e-06,
+              "origin_1_kg": 7.706854157219836e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016834164503
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4747.8,
+            "close_s": 4789.2,
+            "quiet_s": 4791.5,
+            "hose_at_grant": {
+              "mass_kg": 0.03499571484706422,
+              "marker_kg": 4.124606734445094e-08,
+              "origin_1_kg": 2.689462842694263e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.589301683430408
+            },
+            "receiver_at_grant": {
+              "mass_kg": 5.494154043712575,
+              "marker_kg": 6.475428453979949e-06,
+              "origin_1_kg": 4.222323589508615e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016834311671
+            },
+            "included_settling": {
+              "mass_kg": 0.005308552310159698,
+              "marker_kg": 6.256677626195067e-09,
+              "origin_1_kg": 4.079687322509457e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.003015676009685,
+              "marker_kg": 1.1821576527893386e-06,
+              "origin_1_kg": 7.708297134998624e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016834454359
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4812.8,
+            "close_s": 4854.8,
+            "quiet_s": 4857.1,
+            "hose_at_grant": {
+              "mass_kg": 0.034995714898985474,
+              "marker_kg": 4.124606740787982e-08,
+              "origin_1_kg": 2.6894634635818286e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016834623307
+            },
+            "receiver_at_grant": {
+              "mass_kg": 4.491138317625989,
+              "marker_kg": 5.2932707424866795e-06,
+              "origin_1_kg": 3.4514947131044917e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016834632581
+            },
+            "included_settling": {
+              "mass_kg": 0.005233350838881989,
+              "marker_kg": 6.168044919450618e-09,
+              "origin_1_kg": 4.021895224114289e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0025687946712285,
+              "marker_kg": 1.1816309570105576e-06,
+              "origin_1_kg": 7.704864766690562e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016834810068
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4877.8,
+            "close_s": 4920.5,
+            "quiet_s": 4922.8,
+            "hose_at_grant": {
+              "mass_kg": 0.03499571496701251,
+              "marker_kg": 4.124606749085028e-08,
+              "origin_1_kg": 2.6894642408632203e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016835022438
+            },
+            "receiver_at_grant": {
+              "mass_kg": 3.488569473643067,
+              "marker_kg": 4.111639727673355e-06,
+              "origin_1_kg": 2.6810090721752043e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016835034711
+            },
+            "included_settling": {
+              "mass_kg": 0.005156903579697669,
+              "marker_kg": 6.077943922864381e-09,
+              "origin_1_kg": 3.963146073398098e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.0038099460347976,
+              "marker_kg": 1.1830937822787656e-06,
+              "origin_1_kg": 7.714405715863396e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016835269299
+            }
+          },
+          {
+            "kind": "prior_pot",
+            "grant_s": 4942.8,
+            "close_s": 4986.2,
+            "quiet_s": 4988.5,
+            "hose_at_grant": {
+              "mass_kg": 0.03499571506233923,
+              "marker_kg": 4.124606760695289e-08,
+              "origin_1_kg": 2.6894652828785776e-89,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016835558249
+            },
+            "receiver_at_grant": {
+              "mass_kg": 2.484759479029483,
+              "marker_kg": 2.9285458884550303e-06,
+              "origin_1_kg": 1.9095693353562794e-87,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016835574937
+            },
+            "included_settling": {
+              "mass_kg": 0.005079210493935449,
+              "marker_kg": 5.986374591292887e-09,
+              "origin_1_kg": 3.903440215285904e-90,
+              "origin_2_kg": 0.0
+            },
+            "through_quiet": {
+              "mass_kg": 1.004287934160299,
+              "marker_kg": 1.1836571408244173e-06,
+              "origin_1_kg": 7.718082732911129e-88,
+              "origin_2_kg": 0.0,
+              "marker_equivalent_share": 0.5893016835924111
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "prior_failures": [
+    {
+      "sample": 28787,
+      "time_s": 2878.7,
+      "check": "phase_energy_J",
+      "residual": 2.00038720946759,
+      "limit": 2
+    },
+    {
+      "sample": 28791,
+      "time_s": 2879.1,
+      "check": "whole_energy_J",
+      "residual": 2.000570885837078,
+      "limit": 2
+    },
+    {
+      "sample": 34199,
+      "time_s": 3419.9,
+      "check": "wet_energy_J",
+      "residual": -2.0009640199132264,
+      "limit": 2
+    }
+  ],
+  "basis": "The two zones start downstream of the toBuffer meter. The buffer zone retains the toReceiver line. The receiver zone retains both hoses. The inactive hose remains in the balance. The toBuffer line belongs upstream. Settling through quiet is included, later idle liquid and B prime are reported separately.",
+  "scope": "Archived prefix before the second release. The 1.75 kg planning allowance concerns the later release. Differences at charge are descriptive. Marker-equivalent share uses nominal 2 ppm and cannot establish recipe purity or material age. Both origin tags identify recovered feed only. No second collection, product, controller, energy, dry custody or terminal credit.",
+  "verified": false,
+  "admitted": false,
+  "physical_body": false,
+  "customer_release": false,
+  "whole_testbed_qualified": false,
+  "formal_rank": null
+}
