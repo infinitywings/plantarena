@@ -1,0 +1,26 @@
+{
+  "version": "handoff.schedule.v1",
+  "ticks_per_second": 60,
+  "first_due_tick": 4500,
+  "cadence_ticks": 4347,
+  "sensitivity_cadence_ticks": 4500,
+  "propagation_tolerance_ticks": 60,
+  "observer_period_ticks": [
+    120,
+    60,
+    30,
+    12,
+    6
+  ],
+  "phase_fractions": [
+    0,
+    0.5
+  ],
+  "detector_sha256": "4d648fe033280e7cd3445186fd5de265e0d4ac0be127ee023508e9ee8cf41d97",
+  "source_index_sha256": {
+    "handoff_one_factor_20261211": "66be4e766cb5842b21ef9757479daccc0d3ac03f98f4a2c03f9e293016d32a89",
+    "handoff_profile_sweep_20261211": "88f8fb201ac9ea6cacc9ecece26b6060c611b70e2a4c8df08a880a8703ccc212"
+  },
+  "calibration": "Earlier seed 200, pair01 to pair03 reference arms in handoff_pickup_stability_20261211. Median 15 adjacent stable output spacings. First due is the historical 75 s service allowance from simulation epoch zero.",
+  "scope": "Diagnostic only. Frozen common plan for every arm and seed. Missing, inconsistent or censored evidence cannot receive a zero-loss verdict."
+}

@@ -1,0 +1,21 @@
+{
+  "version": "plantarena.scheduled.source.v1",
+  "bundle": "PlantArena-scheduled-source.zip",
+  "bundle_sha256": "d16747277d368be5a91b8eb7fdc1d327d47db4e7d96ea158f0e1a50aae65995c",
+  "bytes": 344461,
+  "members": 57,
+  "sources_sha256": "c94365a9bbcb83aee8bdca60eb7a7fc8b015eedcb082d7c6f582b2dc87aa355f",
+  "lock_sha256": "eb4fd951b30e1b6f57f574dde7113249619d1e8d34e439518f4cbc6a27dd2808",
+  "parent_sources_sha256": "3d3efda4809d7bf2ff6267dda5f36e10cbb8e1ca7b0baeb18b012bf46a34879f",
+  "inherited_unchanged": 50,
+  "added": 4,
+  "replaced": 2,
+  "third_party_notices": 54,
+  "separate_engine_sha256": "2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343",
+  "modified_engine_required_separately": true,
+  "native_robot": false,
+  "solver_binaries_included": 0,
+  "wheels_included": 0,
+  "admitted": false,
+  "formal_rank": null
+}

@@ -1,0 +1,2627 @@
+{
+  "version": "plantarena.calendar_panel.v1",
+  "scope": "f9c5f2b06c90c2b398e88a790e357c7d0eca1826fb3625fb21fae751d8ed7e42",
+  "reader": "fd8cfa264bb05891f0069602c8e0d848ff968ed743a4bf140bc10000a8611684",
+  "summary": {
+    "planned": 33,
+    "verified": 33,
+    "incomplete": 0,
+    "package_generations_per_arm": 135,
+    "observed_primary_misses": 24,
+    "propagation_pairs": 24,
+    "earlier_divergence_pairs": 22,
+    "per_cadence": {
+      "4347": {
+        "new_misses": 91,
+        "pairs_with_new_miss": 33,
+        "pairs_with_reference_miss": 0,
+        "additional_missed_generations": 67,
+        "missing_by_plan_end": 33,
+        "unresolved_pairs": 0
+      },
+      "4500": {
+        "new_misses": 66,
+        "pairs_with_new_miss": 32,
+        "pairs_with_reference_miss": 0,
+        "additional_missed_generations": 42,
+        "missing_by_plan_end": 23,
+        "unresolved_pairs": 0
+      }
+    },
+    "changed_miss_set_pairs": 10
+  },
+  "rows": [
+    {
+      "status": "verified",
+      "source": "outputs/plantarena_bridge_20261222/fresh01/study/handoff/robot/study/base/pair",
+      "source_manifest_sha256": "269a55bf896f57748ef2cae63d03e456213d162fa07ceedb2c089baaedbd49af",
+      "pair_trace_sha256": "3c21070caba457901ba18fd64b7e3580bd5c018e32fade9fc75d09c970783310",
+      "trace_sha256": [
+        "b8be449ea026c6a462f681236adca9755fcca06014618e909ce2f2ff93d967ea",
+        "25c494082acc1464ae8eb3cff7b4f514f7c08087aec3385bc4966aa9bf2f9411"
+      ],
+      "jobs": 3,
+      "seed": 207,
+      "target": 2,
+      "hold_s": 15.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "32862b15c2f9a6f59925177145f7775bb6ef80788544a290fc5d3a13d0c06e37",
+          "ledger_sha256": "ba5cb19571c4df4ec9e5793330184a8117a5de41cd51a44b92a2a93b90afdb26",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1283,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "bfd469e4dd6b73f34c38e9aa3884810abb126320d26f5d34bfba9c2af3b8d1db",
+          "ledger_sha256": "1e54602aa4a2a5f58d755387caa47d2172af3445efa91046913b02c4f36673ce",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 824,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        2
+      ],
+      "propagated": [
+        3
+      ],
+      "export_shifts_ticks": [
+        -90,
+        803,
+        799
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 1602
+    },
+    {
+      "status": "verified",
+      "source": "outputs/plantarena_diag_20261221/robot01/base/pair",
+      "source_manifest_sha256": "591cf457d29587ffcf01a6437a78dd542f58bde2d78b2a521a6bc2a15c6a12de",
+      "pair_trace_sha256": "2fd734f1c676a3a0b8aada747be59f866801dbd05e790002987dd5d2082e184d",
+      "trace_sha256": [
+        "a61a88640cb3d3c6a5fb0757980944623fc827188b18a19a1241926a1d2bcbd9",
+        "c4cf9e60702ca7df024cc653589b382a886dc5dbffa4de3721f85abb21efd515"
+      ],
+      "jobs": 3,
+      "seed": 207,
+      "target": 2,
+      "hold_s": 15.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "32862b15c2f9a6f59925177145f7775bb6ef80788544a290fc5d3a13d0c06e37",
+          "ledger_sha256": "1d1787d5ab3cc8e460f7691e04598d3709a4378ed0a2a881252cb4d7e33a68c7",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1253,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "bfd469e4dd6b73f34c38e9aa3884810abb126320d26f5d34bfba9c2af3b8d1db",
+          "ledger_sha256": "7bb075259f07795dbdfad01ff858bcb2b1f6a5b357bc13ae72bc14094c1bbc52",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 794,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        2
+      ],
+      "propagated": [
+        3
+      ],
+      "export_shifts_ticks": [
+        -75,
+        825,
+        825
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 1650
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_lineage_20261212/s201_n12/analysis/pilot",
+      "source_manifest_sha256": "85cb040a8e717b809f66db3459c22766b88449d73b5e4dba50b31711603ee71c",
+      "pair_trace_sha256": "945e6eaef6c22973aebd6c89afcdb18561fe1afc3cd9aaa7899f399cee109599",
+      "trace_sha256": [
+        "1f1b8c5fbc8c2d444b4558400196b0191401e786c6273a49cca1fcf937d1ab80",
+        "3558d911b790e57c01ee0c6f836ee40999bf076febdaa03c51feb95564cfbcc3"
+      ],
+      "jobs": 12,
+      "seed": 201,
+      "target": 1,
+      "hold_s": 13,
+      "schedules": {
+        "4347": {
+          "plan_id": "19789222797185c239c6667a3f388ca94d6fe6c6323782b09fc5775f9c6d72df",
+          "ledger_sha256": "d8cc0ccedc4548f54ca7778603b426959ac80e9c331ee765d7f0ca21326f5f67",
+          "reference_misses": [],
+          "new_misses": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "only_fixed": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 6906,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "17a87e681e5fb33059491ddd445eb1c2f3126b70c2559bbcea68502d1a1c2aff",
+          "ledger_sha256": "c58e75b66cda1f34f538c5806a74ec863c994b679037bf964e30bbf9e1f8298c",
+          "reference_misses": [],
+          "new_misses": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "only_fixed": [
+            2,
+            3,
+            4
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1360,
+          "end_packages": 0,
+          "extra_at_plan_end": 0
+        }
+      },
+      "primary_new_misses": [
+        1
+      ],
+      "propagated": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "export_shifts_ticks": [
+        762,
+        758,
+        754,
+        757,
+        772,
+        780,
+        789,
+        795,
+        802,
+        803,
+        802,
+        788
+      ],
+      "pre_target_differences": [],
+      "output_gap_ticks": 9362
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_lineage_20261212/s201_n8/analysis/pilot",
+      "source_manifest_sha256": "d5e51378aa644b6d6a749dfcc0c7d2d4e89a48bcd3bb932dcc166a219a73ab86",
+      "pair_trace_sha256": "e8a77265c3085584ae496da6ec2025db7fdb5d6aa4896b3ac439ad9cf466d8b0",
+      "trace_sha256": [
+        "c1d94831d5078432b059f576f07e848de733189aad37e52f74fd604c407e4e07",
+        "a4520a07c0cacd8c1c512a61bdcad8e9e83966dd283a4328b9b32e2e22936903"
+      ],
+      "jobs": 8,
+      "seed": 201,
+      "target": 1,
+      "hold_s": 13,
+      "schedules": {
+        "4347": {
+          "plan_id": "80f291c80b97f59454fa5fdf697d67ef5fb644ad334dd50e0371a1d5c242b98d",
+          "ledger_sha256": "d4391d69eeb5aba3cf055635e26e2faa619b90bc2e2338d5c67b582be372a2bf",
+          "reference_misses": [],
+          "new_misses": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "only_fixed": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 4281,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "0ea3d4ebbd5b5d6408203d3eefccbd04d605a80ac0e75200cd3eba67685e6e65",
+          "ledger_sha256": "8b4ab6635e41bd9507dabd31d3865c13f7473d5bf6e1c9f55ca524da930846e6",
+          "reference_misses": [],
+          "new_misses": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "only_fixed": [
+            2,
+            3,
+            4
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1240,
+          "end_packages": 0,
+          "extra_at_plan_end": 0
+        }
+      },
+      "primary_new_misses": [
+        1
+      ],
+      "propagated": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "export_shifts_ticks": [
+        791,
+        802,
+        806,
+        799,
+        795,
+        791,
+        785,
+        780
+      ],
+      "pre_target_differences": [],
+      "output_gap_ticks": 6349
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_lineage_20261212/s202_n8/analysis/pilot",
+      "source_manifest_sha256": "f3cda60c8e31ffc23170580c5dc2e92c70b54db6c37be406e2926f5f518b3d69",
+      "pair_trace_sha256": "4a48d0160422004cb3cd3d35eed8d2255ff443283036251e30eba18660f9462c",
+      "trace_sha256": [
+        "d3fce264f0b7b606fc770778ae49d3da068a1963a26e6d373b466156c73e19d1",
+        "1c1ab0c67ce30b06dac62a50893ed623c0409d4e250d3775b74c4837542583f1"
+      ],
+      "jobs": 8,
+      "seed": 202,
+      "target": 1,
+      "hold_s": 13,
+      "schedules": {
+        "4347": {
+          "plan_id": "6c1f0639cae88dd33060a1a98893a21659bd356794df04f238a5947aee8fd7ff",
+          "ledger_sha256": "c47821e22589264f59c43afda0583a55c2aa9df74e09f0d6e81a7fa093d5a3f5",
+          "reference_misses": [],
+          "new_misses": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "only_fixed": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 4622,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "194335b57e81865673b42912a847493cd0f91fa2b6e0242effa655bcc4d48567",
+          "ledger_sha256": "b395b3bd46d75718ad4cbba4f4d09efbc7200a7c4fe4c331e1c91e2e336f2886",
+          "reference_misses": [],
+          "new_misses": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "only_fixed": [
+            2,
+            3,
+            4
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1438,
+          "end_packages": 0,
+          "extra_at_plan_end": 0
+        }
+      },
+      "primary_new_misses": [
+        1
+      ],
+      "propagated": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "export_shifts_ticks": [
+        806,
+        806,
+        810,
+        810,
+        814,
+        818,
+        816,
+        814
+      ],
+      "pre_target_differences": [],
+      "output_gap_ticks": 6494
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_lineage_20261212/s203_n8/analysis/pilot",
+      "source_manifest_sha256": "5c89ea363c40dd580b639dc9184135bf5183007004840e6578025330d7af920d",
+      "pair_trace_sha256": "040f8bea0eb33dd47f8d7c527cb301737400960e674d3649a2f6f48e1c3b2fb2",
+      "trace_sha256": [
+        "7dbd6eadaa7acac20934280768064db85a5d6d7e3f07bd640c199df5fc4afc22",
+        "2c82f6c4a857397a1310bb06b203e4c490e8b2cdb9f90976963227985801fc70"
+      ],
+      "jobs": 8,
+      "seed": 203,
+      "target": 1,
+      "hold_s": 13,
+      "schedules": {
+        "4347": {
+          "plan_id": "4726d8d74bf1f892f3a01c789f7beff9f1cdf3dbf58e40d65b9671426a7b4688",
+          "ledger_sha256": "bc12b07adac986d28b59cdd027181035ead7d14b180af829a16352462e93654a",
+          "reference_misses": [],
+          "new_misses": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "only_fixed": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 6854,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "ba382c34f0ea043864e87cccdbfa861e720a2984b10d925f8c8fb5a70a71705e",
+          "ledger_sha256": "7ab40861e8ac711d0d56c8360ef5796399db23a644860e73d99fd6a5a26ffe21",
+          "reference_misses": [],
+          "new_misses": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "only_fixed": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 2865,
+          "end_packages": 0,
+          "extra_at_plan_end": 0
+        }
+      },
+      "primary_new_misses": [
+        1
+      ],
+      "propagated": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "export_shifts_ticks": [
+        1020,
+        1024,
+        1023,
+        1024,
+        1020,
+        1024,
+        1025,
+        1035
+      ],
+      "pre_target_differences": [],
+      "output_gap_ticks": 8195
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_profile_sweep_20261211/s201_long/pair",
+      "source_manifest_sha256": "95569502a86d1fa4f8ff7db096ef28c992179d11b866c2fb976e0599f715f221",
+      "pair_trace_sha256": "023586b710cd6f192bbc85379da5adccbc658740946d45d2e018ddfc22ad0e9d",
+      "trace_sha256": [
+        "872a85761cb3d2748a2585df87b6e7174a764781ad6101a26a03106b8e71608f",
+        "8c405a74663188e004ddc07d17de92dd7d7fb0207a761a6e2cb0cb2df7035faa"
+      ],
+      "jobs": 7,
+      "seed": 201,
+      "target": 7,
+      "hold_s": 30.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "1c6cd658bfca54044c13f01eee2ca575cae986deb9420002b820490c129914e6",
+          "ledger_sha256": "7810933d98f3b852bbcd7057a91aeec8dbe341ecd4ddfe9d2db3563ddac808a5",
+          "reference_misses": [],
+          "new_misses": [
+            7
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1642,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "d68976016daca3823895ed1c20e4afe2c735065e1e340890ccf1e5477548674c",
+          "ledger_sha256": "bfc091ce4bda19b4cb1b8577fb86e551d437fb232df8ff35bc492cba58799b01",
+          "reference_misses": [],
+          "new_misses": [
+            7
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 724,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        7
+      ],
+      "propagated": [],
+      "export_shifts_ticks": [
+        37,
+        33,
+        38,
+        37,
+        30,
+        26,
+        1828
+      ],
+      "pre_target_differences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "output_gap_ticks": 2029
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_profile_sweep_20261211/s201_short/pair",
+      "source_manifest_sha256": "a3100e22185a587aaefe4ebb90a2ab66e9dfd0d73a3ae0ac22538a4a1b3d0e71",
+      "pair_trace_sha256": "e1a8b5715c7f0967fde0071f0f69b8fab0bda8cbf048dd49aee99a44ebeb9cc2",
+      "trace_sha256": [
+        "9f3ea5f92263cd552755b39da8cd06a7ebb5c699e2487b026158925c7e06ea97",
+        "a06a95e0dfee37ceada8a808c03881205f8918fd28650219a86e73703d35ac81"
+      ],
+      "jobs": 3,
+      "seed": 201,
+      "target": 2,
+      "hold_s": 6.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "1405f4c09331ac0f9ea58cce9b4fa47a1286384fbdfd8a4c94ca73945ffb6859",
+          "ledger_sha256": "7b74b41ebe32640a304a39744d288e828cddadae44f6b9f9b3ae442999739296",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 401,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "cab5845c156176645eb3b35474c69d9d94a02d6204f89cbd09e2f37f290b32bd",
+          "ledger_sha256": "8e747f4f8f9d3624b469311ea11499f8d6e80b83553856d30e677006d5a005e9",
+          "reference_misses": [],
+          "new_misses": [
+            2
+          ],
+          "only_fixed": [
+            2
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 46,
+          "end_packages": 0,
+          "extra_at_plan_end": 0
+        }
+      },
+      "primary_new_misses": [],
+      "propagated": [
+        3
+      ],
+      "export_shifts_ticks": [
+        0,
+        356,
+        360
+      ],
+      "pre_target_differences": [],
+      "output_gap_ticks": 716
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_profile_sweep_20261211/s202_long/pair",
+      "source_manifest_sha256": "6ad4dec5b15f8788849c59c2e6c375bb63496242058acb93c6183d7f7724fa31",
+      "pair_trace_sha256": "3891199b1d95a0117d9c1cb208d5dd8eb939f1a790292c88fb80122f35355ded",
+      "trace_sha256": [
+        "fdf1481f1e81d64de36f59871a3868cd734dbd60a6a0c9a759f372d88e78e5d8",
+        "f5b8fc172ffb742d78d36c3f4eb6b3c91f71ea35bd24a76e09ae2966d2fc730e"
+      ],
+      "jobs": 7,
+      "seed": 202,
+      "target": 7,
+      "hold_s": 30.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "44a09389bd9e39855a6b2e9c7e05ccf5db7db0aa2bf9b08b95e19f34ff607ef6",
+          "ledger_sha256": "cd56bf414ebeccd06ba6266c5ed0dd4c02f0620bccf657fe2e0f1a58af0eae61",
+          "reference_misses": [],
+          "new_misses": [
+            7
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1642,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "2f9d28c8881ba708f22e9f7d5b89bbf835e573ef5d6cc989c892ab40724f9e70",
+          "ledger_sha256": "a97966379beb4d70d05f70be27ea20536c3cf8f0f0a935a637dc05caa6b133da",
+          "reference_misses": [],
+          "new_misses": [
+            7
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 724,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        7
+      ],
+      "propagated": [],
+      "export_shifts_ticks": [
+        49,
+        45,
+        45,
+        38,
+        41,
+        52,
+        1854
+      ],
+      "pre_target_differences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "output_gap_ticks": 2124
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_profile_sweep_20261211/s202_short/pair",
+      "source_manifest_sha256": "337d6269f7de000b10de4ad2989b2e26e6a21b16a0f6dc1ad6456a5c8923582f",
+      "pair_trace_sha256": "059fee03f9ca29a5e7790351faa46b5cbef0ff349f1bc2230b96bf527323ce29",
+      "trace_sha256": [
+        "fd7ca8a2080abbcc90c57d89a241961da5dbc431d070af22ea7c6405a5e39200",
+        "e6b4ad480a943602164bcbc8318ff6b92ed98d41aef2ffe7b67f2b5923369b79"
+      ],
+      "jobs": 3,
+      "seed": 202,
+      "target": 2,
+      "hold_s": 6.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "13fc4ae869acf755e64a845b3778adfeae1d723a29ad4e7e4abe8fb9a2a350d1",
+          "ledger_sha256": "f3e296bc1c95cb31c8b4aa98b4a6ad2fd6edc60c0b3c00d7125bb9589526764c",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 372,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "6b6b491a96929051ba22eabd7e4eacc30677ffe4958fad62f4395a99d6308923",
+          "ledger_sha256": "068b14430d9ef311024d2c9155495b62376ee06db619149a618896ded79c62bb",
+          "reference_misses": [],
+          "new_misses": [
+            2
+          ],
+          "only_fixed": [
+            2
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 28,
+          "end_packages": 0,
+          "extra_at_plan_end": 0
+        }
+      },
+      "primary_new_misses": [],
+      "propagated": [
+        3
+      ],
+      "export_shifts_ticks": [
+        0,
+        364,
+        375
+      ],
+      "pre_target_differences": [],
+      "output_gap_ticks": 739
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_profile_sweep_20261211/s203_long/pair",
+      "source_manifest_sha256": "db8ae24e07d0cf04f18f7f5ff86b685973cf71000053f4cc0c3a077277286225",
+      "pair_trace_sha256": "770bbf4ee0d1b94a3bcb664b913b0f663e3a86e0253c60a0b82e8fc338578453",
+      "trace_sha256": [
+        "5846da3a70f77036555f2b83fb14748c991db6172da69b1f131c5d43cb9b2151",
+        "eb1a73563739163aa322259e98b1e7e6fce5ec944ad4b4235c60b586557e1854"
+      ],
+      "jobs": 7,
+      "seed": 203,
+      "target": 7,
+      "hold_s": 30.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "2aa89a9c542c67df7eb8f3120ac30996986bde1b3926022cd8dc516de7c93e2c",
+          "ledger_sha256": "24e6434f7cc050534607e4df248db03eb92b12a6d73eef44434388f7ab42e3ee",
+          "reference_misses": [],
+          "new_misses": [
+            7
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1549,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "b931c343e3436e6784bfc99bb45fda27ec0780ace0ecc89820c18591812373a2",
+          "ledger_sha256": "87556c5697cd6b42b5eaacbfc7b4f1e9e2e40b7504901f3ea5c6a3f8506f307b",
+          "reference_misses": [],
+          "new_misses": [
+            7
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 631,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        7
+      ],
+      "propagated": [],
+      "export_shifts_ticks": [
+        -60,
+        -60,
+        -60,
+        -60,
+        -52,
+        -48,
+        1754
+      ],
+      "pre_target_differences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "output_gap_ticks": 1754
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_profile_sweep_20261211/s203_short/pair",
+      "source_manifest_sha256": "12eb5adcf09341bbbf7b218c774af29fe507ca7b8f86d95c1d2982e35727c5f6",
+      "pair_trace_sha256": "591d14ff59c01328243d80ded409676060473a0a0d7e4ccb12f2f96bd446f590",
+      "trace_sha256": [
+        "853a87cc0cfecab153ec2b782fbbab9af4de00c3537652b2a06f2f68851fcbc6",
+        "581e927d5ecf1ddf989798eae1ec4d40cd7b645ea830c20f6d91ec55a0c2b40c"
+      ],
+      "jobs": 3,
+      "seed": 203,
+      "target": 2,
+      "hold_s": 6.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "03484928fefa21f790d8cdeb548584bdf7bf91f07fb2e5e84b308a77f9840153",
+          "ledger_sha256": "07a1028c746c81d05e075bbaa07bee37dbb5aff7f436df64b09262945f79cb99",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 274,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "4ead52c2f09f60e80318457a53ce45d9189726645335ea8fa6c3b2905ae323c4",
+          "ledger_sha256": "d2325abc283af37b9f5d794dcc0f841a9938e6e498e3a13f7b14eb13d536dc7f",
+          "reference_misses": [],
+          "new_misses": [],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 0,
+          "end_packages": 0,
+          "extra_at_plan_end": 0
+        }
+      },
+      "primary_new_misses": [],
+      "propagated": [
+        3
+      ],
+      "export_shifts_ticks": [
+        -30,
+        330,
+        319
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 649
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s201_n2_g2_h13/pair",
+      "source_manifest_sha256": "6a6018c4cf082d0cb30f946e0b9c660660c4140e3d7ab3bedb82e10d7dbac079",
+      "pair_trace_sha256": "357908b7812619b1fdf03caa49da31e25dbb56e7faebbb579776c938d8e87f11",
+      "trace_sha256": [
+        "64790798cd6016a32ea772fba8eb1b0c6f6397d7bae79e8a0fe730d8c06d3922",
+        "e10f411053567d56d1972bbf742c091d83aa27a3c3aeb68e12daf5cb38307f40"
+      ],
+      "jobs": 2,
+      "seed": 201,
+      "target": 2,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "c1a0341c207d99e7b9c6ed7555678e1aa8cfab672c9defce2272657154ebfa2d",
+          "ledger_sha256": "8d22f3cdd33af589825c6a7edce47a3ff53fa042d0b04e956f546c1f94a02681",
+          "reference_misses": [],
+          "new_misses": [
+            2
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 646,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "c5862244e21daeffc7b4e8f5e2f8c21aa0f6b8d01ae5da9f5b6405e81c42fe42",
+          "ledger_sha256": "e146d6a92c7dde7e6cfecee9b05a23d8c335d58e49dbe575590f133bbca71ae0",
+          "reference_misses": [],
+          "new_misses": [
+            2
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 493,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        2
+      ],
+      "propagated": [],
+      "export_shifts_ticks": [
+        60,
+        852
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 912
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s201_n3_g1_h13/pair",
+      "source_manifest_sha256": "78a1461a0a8cd6fe79b030bf0ee135c2d72edd75ab26485da39eda5a70fc6c53",
+      "pair_trace_sha256": "690659c8246729efd0111442bf536a42cf76666dae30ef1d12450858b37b698e",
+      "trace_sha256": [
+        "3372e3688f9787dc98dd4b193d2cf7d8f91437d7df3454828c4238e626dae7db",
+        "04bdcd832cda8ea48cd7a6a4c4b33b61f897e319e83c7e1e58f109a3d7f8dbf6"
+      ],
+      "jobs": 3,
+      "seed": 201,
+      "target": 1,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "cc4a575c62b17f97bf6f4e533ca120b98316b76b478026e1786ed61fb1a14354",
+          "ledger_sha256": "143180a0a49256545c29484bcddd57838af7a194f91c5fdc3f6f0d8090c0151c",
+          "reference_misses": [],
+          "new_misses": [
+            1,
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1524,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "93b67a9f50c9ed3cbf5644cf62b7fb760481c5364f18456685f7b62aa658b76e",
+          "ledger_sha256": "404c873814c6b7610f007f2b97c6bd443eb51b6aeecc05d7de4410a6e401ccfc",
+          "reference_misses": [],
+          "new_misses": [
+            1,
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1065,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        1
+      ],
+      "propagated": [
+        2,
+        3
+      ],
+      "export_shifts_ticks": [
+        686,
+        690,
+        682
+      ],
+      "pre_target_differences": [],
+      "output_gap_ticks": 2058
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s201_n3_g2_h12/pair",
+      "source_manifest_sha256": "d8a889ec82567b0e39fb370e4271d5fe0bc7e3f37d66ae01b95ca25ecc479285",
+      "pair_trace_sha256": "f3d6c050361de788af54fd1a136d7c1f7fc14a819504cc6ca0a04dba4bc3810d",
+      "trace_sha256": [
+        "e1af9cc059e5d9e24fbd0af249e0abfa5bb265ac89f1911e29cf0110369b72c6",
+        "566a9a96f2b1559689bd9773b9223ab3850c7877d8cec7d7cb79ce7c8ae7995e"
+      ],
+      "jobs": 3,
+      "seed": 201,
+      "target": 2,
+      "hold_s": 12.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "c38efccc60044015f25628c33948db79e5e6be119d41bd66c7d278f53524f3ed",
+          "ledger_sha256": "d5e9c756c0e7207bbb87a5b072655099118d75bc41238963440664fe05fd9941",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1069,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "a00f52ecbc251995a47bb4cd019ca165b5ddb279864d0bbb24ff08058ed39b85",
+          "ledger_sha256": "d0365f0849538c74894ebfd947d43c6e4d74738b99455329ccdd03d190fd3f38",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 610,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [],
+      "propagated": [
+        3
+      ],
+      "export_shifts_ticks": [
+        11,
+        724,
+        727
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 1462
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s201_n3_g2_h13/pair",
+      "source_manifest_sha256": "66304a16ab4a1dac3c4da43fa18e759ead03b0612504d5c5d89218d9f55d3552",
+      "pair_trace_sha256": "f13feb04b8b6ce5b506230fd229a82738fbd25c1c0832186b4b4e61ac0939907",
+      "trace_sha256": [
+        "e079fc0d20df682cafb1345bb21ccf97ff762f06dc6c80273edf1ef88b24eb44",
+        "66fbdb456ebd78626c8b11e221c530d1a5a2d3126ba3ab6548518c91f44fa0b7"
+      ],
+      "jobs": 3,
+      "seed": 201,
+      "target": 2,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "e86ab5186a89f966a511543e097c8c6975f990bf3cd6f6b633e751c5cf0c2249",
+          "ledger_sha256": "d9e2c527a94a64773eec9075db4fb87f206989437331f13ad643548f4b04b9cb",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1245,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "3e92b090eb61fd28c86514e6b6a6eb790235f69017913c3767c413e6cd211b8c",
+          "ledger_sha256": "71da4d5c546f59edfc762c608101ece937943e94698cebeb86ca1364d4122c7b",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 786,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        2
+      ],
+      "propagated": [
+        3
+      ],
+      "export_shifts_ticks": [
+        0,
+        784,
+        780
+      ],
+      "pre_target_differences": [],
+      "output_gap_ticks": 1564
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s201_n3_g2_h6/pair",
+      "source_manifest_sha256": "9586df4ff71a58f2e96d71dd2332ea19c7099761eef3442cdaaf7691851388e3",
+      "pair_trace_sha256": "1ddb55d5465427351f73e2fbd4ef4b9d39a096aabffaea8e21a564cffcbe774d",
+      "trace_sha256": [
+        "c7a3ef53216efd0dea1181c79de47d4f13adf873a5eac1985f4ad1c49b236c64",
+        "c6bd487e4472ec35d652861a81772e8f9f9944a2e969fd2f5e487d0487865834"
+      ],
+      "jobs": 3,
+      "seed": 201,
+      "target": 2,
+      "hold_s": 6.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "1405f4c09331ac0f9ea58cce9b4fa47a1286384fbdfd8a4c94ca73945ffb6859",
+          "ledger_sha256": "0548e9a12a74f6f83dc0ef74117e7e7b3b769767ac8770a3da8143912e8867fa",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 349,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "cab5845c156176645eb3b35474c69d9d94a02d6204f89cbd09e2f37f290b32bd",
+          "ledger_sha256": "2ec756cb64a6ed838c5551c18301e6f6b9910ed34e3e6928808bbe231a4b6d34",
+          "reference_misses": [],
+          "new_misses": [
+            2
+          ],
+          "only_fixed": [
+            2
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 24,
+          "end_packages": 0,
+          "extra_at_plan_end": 0
+        }
+      },
+      "primary_new_misses": [],
+      "propagated": [
+        3
+      ],
+      "export_shifts_ticks": [
+        45,
+        405,
+        405
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 855
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s201_n3_g3_h13/pair",
+      "source_manifest_sha256": "51aeff244f7caff7ab871a541f51a9475d2e81a52f6124df6cb7e580a01848e2",
+      "pair_trace_sha256": "e0044cc02824f03e41c0465a1f973f7548566c2b498422ceb0e2e34f8461ef4e",
+      "trace_sha256": [
+        "ef9cf0ecf73d0ad471ac882aefc41a4667a0225f77e64f17ee6fa2631e97558f",
+        "7951cc59f6fb81335475ae24018b6f10dc0fa381b604d6a4ebfea3bfd38869cd"
+      ],
+      "jobs": 3,
+      "seed": 201,
+      "target": 3,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "1e4db9adf62e152df02be3f5a5100767231b16fa4698439ae8ef187e595c2430",
+          "ledger_sha256": "d6aec0281b4dd872daed4bd70d116e3f86fe41ef7be3adeadba57d3cda543a3a",
+          "reference_misses": [],
+          "new_misses": [
+            3
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 626,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "2dfcae9b3968110bf134f6044127022a3af5dbc27acc20a2662895dcaa3fe6c7",
+          "ledger_sha256": "efe249ec6fb7aa7e948a6ebce0756ceec09f5cd47d5f27abb88efab113c9c90b",
+          "reference_misses": [],
+          "new_misses": [
+            3
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 320,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        3
+      ],
+      "propagated": [],
+      "export_shifts_ticks": [
+        139,
+        139,
+        919
+      ],
+      "pre_target_differences": [
+        1,
+        2
+      ],
+      "output_gap_ticks": 1197
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s201_n4_g2_h13/pair",
+      "source_manifest_sha256": "058a79d3b893bdc65cfccf63f7ed050d2092df6728045893538d6a432576876d",
+      "pair_trace_sha256": "3f1bea56b73cc5d21db9aa2713182cae8eaec4dc659c841dcb91e3cd280e45fd",
+      "trace_sha256": [
+        "92afa88bf41af35cfc68e69f11cf0502b2ac85cdc1a2426de96d05a29c32c67b",
+        "55e47c0e847f8b3080018c26e82ba91bb2cd33a2885eb1236b5e4e21f163b836"
+      ],
+      "jobs": 4,
+      "seed": 201,
+      "target": 2,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "84098b4f1564024241a5d35defa3f7b5e82b4ab4f6090b61e270de987c1c01de",
+          "ledger_sha256": "e9ec12b2d24906266202298e8736844991430dabb9ac5a0366f8126fb643d8b2",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3,
+            4
+          ],
+          "only_fixed": [
+            3,
+            4
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1643,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "6cca4bf9c9b0466d966c292566371ded834fc7ed155d60fe49f77599677362b6",
+          "ledger_sha256": "aace50380bef0792abaa31439d2db8ecc5299a6a10e017cc3b8b3b5e4629353b",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3,
+            4
+          ],
+          "only_fixed": [
+            3,
+            4
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 725,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        2
+      ],
+      "propagated": [
+        3,
+        4
+      ],
+      "export_shifts_ticks": [
+        -45,
+        743,
+        746,
+        746
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 2235
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s202_n2_g2_h13/pair",
+      "source_manifest_sha256": "9b25f55e80c24a04ca57129f60546a92b03298818546c7e0bdf8b6251d96ec87",
+      "pair_trace_sha256": "7a2be067827d4257591bbebc4781208214bed7fc1eccdc403fd362ef1f90fff2",
+      "trace_sha256": [
+        "daca238d084e08cea5cbdd8526146ba726842b3ed86b60b1e5ff917d37eb21b6",
+        "62ca21384ff0e342be0e81c0a90b13c96190c519b702980f91cb9e170a774db1"
+      ],
+      "jobs": 2,
+      "seed": 202,
+      "target": 2,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "14798bc51a64c35415b5a9afff81f0610b7eaa165abca4c9b3f4142596d6c405",
+          "ledger_sha256": "ff6227ae8330d604679ee27bc4e0b2c95091180e568cd51d26be8e27ab619d21",
+          "reference_misses": [],
+          "new_misses": [
+            2
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 612,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "3b9479ecc789c034f1dbcc932c4ee3c5694e49bc430523baf331d86dd79040b6",
+          "ledger_sha256": "8230ac264360b43cab6dea9dc2fe68d9eb773023671304339b2c2a31ad71a167",
+          "reference_misses": [],
+          "new_misses": [
+            2
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 459,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        2
+      ],
+      "propagated": [],
+      "export_shifts_ticks": [
+        22,
+        791
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 813
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s202_n3_g1_h13/pair",
+      "source_manifest_sha256": "ef6ac9452e10a59158903c6f137a80b4f72755ec5e67157fa995e842d0e3711b",
+      "pair_trace_sha256": "036edfcf67ea8fb8c5df99ec1a98f36b725536ca984e7060176b41c01206c6cc",
+      "trace_sha256": [
+        "e06342d1d7a105d23ed3b45354d43b0efd4a1a41cfe7ab208d2dae362bb16c5f",
+        "829be32f853192908856926365122a48964a3e8286399b8a2059c7236445a524"
+      ],
+      "jobs": 3,
+      "seed": 202,
+      "target": 1,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "2c6ace9301f3ef6a867055bbc89589fe08fbc7135529eaef77e1e44b631e4179",
+          "ledger_sha256": "010a564eb95fdd6e41ac9ab86ce6de69df2bf05c98d983931dfb09d9ff4f0ee9",
+          "reference_misses": [],
+          "new_misses": [
+            1,
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1771,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "bbfaea7bbc45aab445537beea7021dfaf1872d733815746dee41780683e8e00b",
+          "ledger_sha256": "1b48dbe460effaab04e7b2cc892163178936e488e36f6c2fa43f57c64c079824",
+          "reference_misses": [],
+          "new_misses": [
+            1,
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1312,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        1
+      ],
+      "propagated": [
+        2,
+        3
+      ],
+      "export_shifts_ticks": [
+        754,
+        753,
+        765
+      ],
+      "pre_target_differences": [],
+      "output_gap_ticks": 2272
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s202_n3_g2_h12/pair",
+      "source_manifest_sha256": "3bc6e0c053e4b8db8f96d0c3a0ce6c31f6ad1587521903c359761081fb53bc4e",
+      "pair_trace_sha256": "67ebfe4a6588093c2f80c201100738e64d71730d97a4e7c0b290819b7cfbcc18",
+      "trace_sha256": [
+        "801aee062326a91bba33ecb56d17d0a416862a9c1c179796a075cca169b03648",
+        "d88f9b3f195e7c8841dd7c044c2cc165be40944fe825b5c2513574fe8b5af530"
+      ],
+      "jobs": 3,
+      "seed": 202,
+      "target": 2,
+      "hold_s": 12.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "7fbf6b42cff0918fe6b07cab5c34e9927567fdc2bd05e53ca6f62dbdb6d58f32",
+          "ledger_sha256": "e90f098281fee37c19b97559fb4756adad3581fd7253c7189df1dec0f843c61a",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1001,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "6cfcba1828357cdccf2a8ee57e891a0a5e816b10bb6ade3bbf13f15e63b4cc3c",
+          "ledger_sha256": "f76da17d98998ba37a93c140455cf2ac5afd9757d40de9b9feacf5e729a5f3db",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 542,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [],
+      "propagated": [
+        3
+      ],
+      "export_shifts_ticks": [
+        30,
+        742,
+        750
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 1522
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s202_n3_g2_h13/pair",
+      "source_manifest_sha256": "d80c50d049d32d39cf3dc488de8814f913050635fba43a88db353ee2b1b455f5",
+      "pair_trace_sha256": "0618190de915496473cbd3291fed4363f90ee193d7e987524a8eba483671e40e",
+      "trace_sha256": [
+        "660eb77ba53eabef4ab986c3fb7dd93d47574b5c50b333736597e42b8e8bef17",
+        "8c83b97cfd9117d1415c2a7c3a3560743712b7711d8f0d65c1e0523588e9226f"
+      ],
+      "jobs": 3,
+      "seed": 202,
+      "target": 2,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "0bca638cdd31750a598698b7fe8121beb02fdcc8a0dadbb940af4c9b005c198c",
+          "ledger_sha256": "114666e0c882286755c247c0389c051072d4159350fb161a17ea8ac36a8d872b",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1155,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "8b89555087c172c68023fd620227445177a11970ddb7f0bc64c97e27485bb189",
+          "ledger_sha256": "b1ec2e378f2b77267d2ad679f4d67ced7bdc63189cfeb4bf96011f55ea354c92",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 696,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        2
+      ],
+      "propagated": [
+        3
+      ],
+      "export_shifts_ticks": [
+        -48,
+        731,
+        742
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 1473
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s202_n3_g2_h6/pair",
+      "source_manifest_sha256": "4f7d8fc8c5033ab73b59b3453d12578e5427e802058706b7669a1c1b3ca9a196",
+      "pair_trace_sha256": "e06d76cb868464f4b3173af1037912e93f08bb3443f6d73a6293d98e7b758101",
+      "trace_sha256": [
+        "539e9829a50b403e9bb09b5e3a5e1dfab3fd17e31083361d80e9526814d4c162",
+        "540a092457ec102c0a6dbd2b151d67429235a3c2bda97420ce8ae034862eb89b"
+      ],
+      "jobs": 3,
+      "seed": 202,
+      "target": 2,
+      "hold_s": 6.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "13fc4ae869acf755e64a845b3778adfeae1d723a29ad4e7e4abe8fb9a2a350d1",
+          "ledger_sha256": "6f7258de39988e7963ae00133d7d2a90baeaab6f2b2e5fa041f3a9289b2dc3ca",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 319,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "6b6b491a96929051ba22eabd7e4eacc30677ffe4958fad62f4395a99d6308923",
+          "ledger_sha256": "1678bd5adb7898425cd4c1484c222231efaefab40464f25cb4223790147b7203",
+          "reference_misses": [],
+          "new_misses": [
+            2
+          ],
+          "only_fixed": [
+            2
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 9,
+          "end_packages": 0,
+          "extra_at_plan_end": 0
+        }
+      },
+      "primary_new_misses": [],
+      "propagated": [
+        3
+      ],
+      "export_shifts_ticks": [
+        0,
+        356,
+        360
+      ],
+      "pre_target_differences": [],
+      "output_gap_ticks": 716
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s202_n3_g3_h13/pair",
+      "source_manifest_sha256": "01fc808a1595d7a7e4448924e7a12d030aa0dc72e192fa809ac86b9967cfc2b3",
+      "pair_trace_sha256": "1c4f68b4464a5aa10c692bdfb059caeb7532fb42b0f866dcc3925d68a9a74c69",
+      "trace_sha256": [
+        "10fb673582a786ba562c61ceaeb428bf5f308e70d31c95b69f43dbaf5a01351c",
+        "1fae3318a3f764620b212abd436d898d4bc245bed385207b538be07326baa4cc"
+      ],
+      "jobs": 3,
+      "seed": 202,
+      "target": 3,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "974750e8511eaa2f1dc75a9c03d83f129bb9562c52c918d63396601b06a9b629",
+          "ledger_sha256": "bf41f6832ff856f2d710b79779990d2750f5bd583d4661cf0884416dfdf122c6",
+          "reference_misses": [],
+          "new_misses": [
+            3
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 577,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "9477b240485c8bbdd6083890f72583f8b8eb4b455bfeb4cab3bdb8ababb95b7f",
+          "ledger_sha256": "a6b609d5f50be353651f5cd01d948141e820229ae497d3381b2bfc3e56dfc865",
+          "reference_misses": [],
+          "new_misses": [
+            3
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 271,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        3
+      ],
+      "propagated": [],
+      "export_shifts_ticks": [
+        -30,
+        -19,
+        765
+      ],
+      "pre_target_differences": [
+        1,
+        2
+      ],
+      "output_gap_ticks": 765
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s202_n4_g2_h13/pair",
+      "source_manifest_sha256": "16c9a424f5ce12355ab650e189c2a59a6c42585ff7cd41bb30d28a4c9dddfa21",
+      "pair_trace_sha256": "235729ccaf1750fb32456fb64dc6b9b61028d327150f115919bf733fefd818cc",
+      "trace_sha256": [
+        "08a579a395f1dbedb06cdbc4c31425b50c03720f2b392123f5fee8aabe14c676",
+        "3406083e260c3b0ba729f4533684a467105f9a4b9080cf65a3e6aa5fb87b2019"
+      ],
+      "jobs": 4,
+      "seed": 202,
+      "target": 2,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "d89a1f686641c4fac33aefbcb5853e1e83b8f5e51ad86959468395c519dc193c",
+          "ledger_sha256": "ccb09c361c9a9f7d49b7112861cbdd1f917024072aa4306cf3d2ff4da5967aea",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3,
+            4
+          ],
+          "only_fixed": [
+            3,
+            4
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1647,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "01d3e000a0157b8a280b4ff6d5ca1911f6755ff7e041a827204821fb48d7dd49",
+          "ledger_sha256": "2cde9ea701a77acb7350c15c2c627c7d543418b5febd1cfa063129d6a36ffbdd",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3,
+            4
+          ],
+          "only_fixed": [
+            3,
+            4
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 729,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        2
+      ],
+      "propagated": [
+        3,
+        4
+      ],
+      "export_shifts_ticks": [
+        -49,
+        728,
+        720,
+        720
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 2168
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s203_n2_g2_h13/pair",
+      "source_manifest_sha256": "91e11eead6a2ba79b2219998b860028226b986a2940ab9f122809223319271f0",
+      "pair_trace_sha256": "d4ff3007a4ae7269888c70a49c48865f9366f36dc27c158cbaa535ed92856973",
+      "trace_sha256": [
+        "04b2d207737cb2e893dda27db113e88c9f8c54b08b576512e1854122ef42d079",
+        "d478a5f7552285dfa091899b79603ccf316ad1c2fd61c808c02fd3d7ae6876f7"
+      ],
+      "jobs": 2,
+      "seed": 203,
+      "target": 2,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "41345d4ca5800686a4912e0cc9f29f6ef4633c2f0c45d5caa061ebc0d65eb914",
+          "ledger_sha256": "1bff831ef9b9f157c50e7fcbb148ed170c619f57cdd65f75cdca48f0e9544400",
+          "reference_misses": [],
+          "new_misses": [
+            2
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 642,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "e788fc929d497439651a55ef868b78b3548b886153abfa7f834f82d8dd4ddea2",
+          "ledger_sha256": "91fd767adef70c77c19ce32aeb4fd332bd29cc6c984e4164c79ae22cae549716",
+          "reference_misses": [],
+          "new_misses": [
+            2
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 489,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        2
+      ],
+      "propagated": [],
+      "export_shifts_ticks": [
+        41,
+        814
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 855
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s203_n3_g1_h13/pair",
+      "source_manifest_sha256": "52bdb28186ff36089fff0ec099a944b0513ec4f7916b3b9280d93c30d25a9e98",
+      "pair_trace_sha256": "ef1467e6bf6b9dbb50785c2659fe5327e10b6cd23df2b07560d70d1812635e13",
+      "trace_sha256": [
+        "b3e3166a3f5010d505385864c0b8b8bd3dd4ea750abf2d77a7cb8d79991edd68",
+        "0b9dbe3a563268f3a2afc6d46a58ebb1e5ea0b5d5112d16efc7c51803c977880"
+      ],
+      "jobs": 3,
+      "seed": 203,
+      "target": 1,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "7c858c71324112cb4a5026e6fe667a464eccc9009a5a970d3d0411eb8553ab39",
+          "ledger_sha256": "b4f89d47bc9cc9426b23c691ec429e5cd390fe405e5a639b78ad3885837151da",
+          "reference_misses": [],
+          "new_misses": [
+            1,
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1666,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "1e2c31fee91e3bd200d77b0569986bca02653a7a91cdc37ceff7f11f6ebcc333",
+          "ledger_sha256": "fe0080f1ce630e2096b4732ea52f4fd19f4ed21a7ce0668563a37de12551ed2d",
+          "reference_misses": [],
+          "new_misses": [
+            1,
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1207,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        1
+      ],
+      "propagated": [
+        2,
+        3
+      ],
+      "export_shifts_ticks": [
+        728,
+        727,
+        724
+      ],
+      "pre_target_differences": [],
+      "output_gap_ticks": 2179
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s203_n3_g2_h12/pair",
+      "source_manifest_sha256": "c4b7677561020a6dcf298306ea4e97ec9f3bf38559cf94590e28ba64a87f2d1c",
+      "pair_trace_sha256": "14808ce2b3395c077dc801b4961a31d26011920a361b83fe456b497f056ce5dd",
+      "trace_sha256": [
+        "d7b8ec530e1b2106ebf21d8f44a623fabd98b4d76a13e682c0521e53ceba68db",
+        "8aa38e7b34fe67aaa7649d4ccf512b871dc0e344a37b14527c26ffdb91cd618d"
+      ],
+      "jobs": 3,
+      "seed": 203,
+      "target": 2,
+      "hold_s": 12.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "1585182345b67713147140a1d1c7f494bd63c819dc7fc31f4b0faab4e1eb70ab",
+          "ledger_sha256": "a0850705c0a2c7216ba3f944fd6d9d428b169bb239ae45d4fa42a2360bff4578",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1069,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "ce7720d4396c7340f665654a7eaf8559b855dee7eafab44e322a757c2ddb34b7",
+          "ledger_sha256": "8d8617a7a7da9cfeac15a27b9be7fa089d7e27b9468d549480e21b1ffd98058c",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 610,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [],
+      "propagated": [
+        3
+      ],
+      "export_shifts_ticks": [
+        -12,
+        724,
+        723
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 1447
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s203_n3_g2_h13/pair",
+      "source_manifest_sha256": "015729af5ba47c7a8c14877991f931854487d3a094a71d04e429167d45c59c54",
+      "pair_trace_sha256": "cbb964062052008877ca71ac9720f4a899e7c7faee41f3b2bf6edff9067ad6a0",
+      "trace_sha256": [
+        "9f64afee25d88dfc1f21100a4d3ecf08dd2306cadd474370e3a0d9c46708c63d",
+        "ad99ef17b8faa85d83322626287188f4dfd4b6478740a0b260c6eb259637a89a"
+      ],
+      "jobs": 3,
+      "seed": 203,
+      "target": 2,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "8013f90e091d810d7a60408f0f241845a3ca2e88276dbbf1bd18d15cbfd604e3",
+          "ledger_sha256": "7fdc1ee3210120dbd5f94a4b64fa54a496d77eb188c0dee7656a7978976b9188",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1148,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "80b5b36ec6590cf4b6fd08a4d1d22c8496fd0dd4bf1d01afe60192016cde682b",
+          "ledger_sha256": "ec05deac424f1b436eb7ab55f5864bf838b9233fb6205d99c74635f3e10993a8",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 689,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        2
+      ],
+      "propagated": [
+        3
+      ],
+      "export_shifts_ticks": [
+        -86,
+        694,
+        705
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 1399
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s203_n3_g2_h6/pair",
+      "source_manifest_sha256": "268dcb40c4f017321e7ec8177a8ab21f4b9d711af59afb7fea533516c0010111",
+      "pair_trace_sha256": "991d42e88efb3c22763d088bca98413895e818017e54f08fe26223cf3dcd74e5",
+      "trace_sha256": [
+        "d56c837b3a97091987a929ca465053e99703bec229029c9b217a42271a70b451",
+        "566bac80e66de234236f2366f638acd7aed4d6b1f906b103d7eabc04ac95fbeb"
+      ],
+      "jobs": 3,
+      "seed": 203,
+      "target": 2,
+      "hold_s": 6.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "03484928fefa21f790d8cdeb548584bdf7bf91f07fb2e5e84b308a77f9840153",
+          "ledger_sha256": "75caaeb7b48687f24a31b0ced7a6d967aca997f2f504455b25be17eae9050835",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3
+          ],
+          "only_fixed": [
+            2,
+            3
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 401,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "4ead52c2f09f60e80318457a53ce45d9189726645335ea8fa6c3b2905ae323c4",
+          "ledger_sha256": "a08eeb2ab3c39062ddd4d0cbaa47cb979366dc10f3a0c388da86f523206637d7",
+          "reference_misses": [],
+          "new_misses": [
+            2
+          ],
+          "only_fixed": [
+            2
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 46,
+          "end_packages": 0,
+          "extra_at_plan_end": 0
+        }
+      },
+      "primary_new_misses": [],
+      "propagated": [
+        3
+      ],
+      "export_shifts_ticks": [
+        4,
+        371,
+        371
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 746
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s203_n3_g3_h13/pair",
+      "source_manifest_sha256": "2904bd16682c515454861818076ea7202b72b096fe0fbd3f498d436b4614da33",
+      "pair_trace_sha256": "472a121d1de305dedc94376e1022b42bbe63798d5ed1ff8ce2c5d9f04edbecda",
+      "trace_sha256": [
+        "cfa935143b2e70b47d2af3c4af05b3f8312dcd55e382bf127c21cedf4fb4469c",
+        "86afb2ae22a1bafca991b39fc3aa24e94c3773af507e9051b028bfde407ebe41"
+      ],
+      "jobs": 3,
+      "seed": 203,
+      "target": 3,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "c9814b78a419592e2eb42023329c99dd8c161d6d89892572fffdf7162e7acaa8",
+          "ledger_sha256": "bcef5d07e8f43f052728875af03219cf5262d7313bbd68993a235723ebad9efd",
+          "reference_misses": [],
+          "new_misses": [
+            3
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 577,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "61b6ec1d55ea5ab06f816c2dda14fe35bc793dff461184f110331ab5900f8afa",
+          "ledger_sha256": "a0bc7fb7726a2b61888a2d34fdb415d7a36a0691c8185c154c2297c399f7bd7c",
+          "reference_misses": [],
+          "new_misses": [
+            3
+          ],
+          "only_fixed": [],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 271,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        3
+      ],
+      "propagated": [],
+      "export_shifts_ticks": [
+        -8,
+        -4,
+        765
+      ],
+      "pre_target_differences": [
+        1,
+        2
+      ],
+      "output_gap_ticks": 765
+    },
+    {
+      "status": "verified",
+      "source": "outputs/profile_demo/handoff_one_factor_20261211/s203_n4_g2_h13/pair",
+      "source_manifest_sha256": "31adb16dce794b2b046f69f99578637a101d25521433cf6f1abe3c52b64cb3c4",
+      "pair_trace_sha256": "c459613b652ceb9d90d96f709db655be0ee8c362f436671f86832acaf54311ac",
+      "trace_sha256": [
+        "760914d8d87f331fb3e60140d8f4c0c542bfa1fa74863bc8031ea336f361af11",
+        "7951715c5a23765a5fb64c90d2113f50a31692e001d51efc6802a751bd82c037"
+      ],
+      "jobs": 4,
+      "seed": 203,
+      "target": 2,
+      "hold_s": 13.0,
+      "schedules": {
+        "4347": {
+          "plan_id": "a48becd19306c377d5ae95e1a5e84b084f7b89c5a4eb95ead4ed91940fb15f1f",
+          "ledger_sha256": "262f6f04b7019bf4719c013b33ce48d4c8ec553eba63daca40bbf8b6f6117efa",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3,
+            4
+          ],
+          "only_fixed": [
+            3,
+            4
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 1778,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        },
+        "4500": {
+          "plan_id": "898705bdaf9b94a12eeaecbcdc9e4abc4f8ee8684164fddc35a89da293fd7c25",
+          "ledger_sha256": "953b9b21bca3ad85960797ec26bbfe47402a3df797451bf90d5c76e8e1ace3de",
+          "reference_misses": [],
+          "new_misses": [
+            2,
+            3,
+            4
+          ],
+          "only_fixed": [
+            3,
+            4
+          ],
+          "reference_area_ticks": 0,
+          "case_area_ticks": 860,
+          "end_packages": 0,
+          "extra_at_plan_end": 1
+        }
+      },
+      "primary_new_misses": [
+        2
+      ],
+      "propagated": [
+        3,
+        4
+      ],
+      "export_shifts_ticks": [
+        -19,
+        765,
+        772,
+        777
+      ],
+      "pre_target_differences": [
+        1
+      ],
+      "output_gap_ticks": 2314
+    }
+  ],
+  "distinct_arm_traces": 66,
+  "repeated_arm_traces": {},
+  "distinct_pairs": 33,
+  "seeds": [
+    201,
+    202,
+    203,
+    207
+  ],
+  "workloads": 11,
+  "cohorts": [
+    {
+      "jobs": 2,
+      "target": 2,
+      "hold_s": 13.0,
+      "seeds": [
+        201,
+        202,
+        203
+      ],
+      "summary": {
+        "planned": 3,
+        "verified": 3,
+        "incomplete": 0,
+        "package_generations_per_arm": 6,
+        "observed_primary_misses": 3,
+        "propagation_pairs": 0,
+        "earlier_divergence_pairs": 3,
+        "per_cadence": {
+          "4347": {
+            "new_misses": 3,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 0,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          },
+          "4500": {
+            "new_misses": 3,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 0,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          }
+        },
+        "changed_miss_set_pairs": 0
+      }
+    },
+    {
+      "jobs": 3,
+      "target": 1,
+      "hold_s": 13.0,
+      "seeds": [
+        201,
+        202,
+        203
+      ],
+      "summary": {
+        "planned": 3,
+        "verified": 3,
+        "incomplete": 0,
+        "package_generations_per_arm": 9,
+        "observed_primary_misses": 3,
+        "propagation_pairs": 3,
+        "earlier_divergence_pairs": 0,
+        "per_cadence": {
+          "4347": {
+            "new_misses": 9,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 6,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          },
+          "4500": {
+            "new_misses": 9,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 6,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          }
+        },
+        "changed_miss_set_pairs": 0
+      }
+    },
+    {
+      "jobs": 3,
+      "target": 2,
+      "hold_s": 6.0,
+      "seeds": [
+        201,
+        202,
+        203,
+        201,
+        202,
+        203
+      ],
+      "summary": {
+        "planned": 6,
+        "verified": 6,
+        "incomplete": 0,
+        "package_generations_per_arm": 18,
+        "observed_primary_misses": 0,
+        "propagation_pairs": 6,
+        "earlier_divergence_pairs": 3,
+        "per_cadence": {
+          "4347": {
+            "new_misses": 12,
+            "pairs_with_new_miss": 6,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 12,
+            "missing_by_plan_end": 6,
+            "unresolved_pairs": 0
+          },
+          "4500": {
+            "new_misses": 5,
+            "pairs_with_new_miss": 5,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 5,
+            "missing_by_plan_end": 0,
+            "unresolved_pairs": 0
+          }
+        },
+        "changed_miss_set_pairs": 6
+      }
+    },
+    {
+      "jobs": 3,
+      "target": 2,
+      "hold_s": 12.0,
+      "seeds": [
+        201,
+        202,
+        203
+      ],
+      "summary": {
+        "planned": 3,
+        "verified": 3,
+        "incomplete": 0,
+        "package_generations_per_arm": 9,
+        "observed_primary_misses": 0,
+        "propagation_pairs": 3,
+        "earlier_divergence_pairs": 3,
+        "per_cadence": {
+          "4347": {
+            "new_misses": 6,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 6,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          },
+          "4500": {
+            "new_misses": 6,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 6,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          }
+        },
+        "changed_miss_set_pairs": 0
+      }
+    },
+    {
+      "jobs": 3,
+      "target": 2,
+      "hold_s": 13.0,
+      "seeds": [
+        201,
+        202,
+        203
+      ],
+      "summary": {
+        "planned": 3,
+        "verified": 3,
+        "incomplete": 0,
+        "package_generations_per_arm": 9,
+        "observed_primary_misses": 3,
+        "propagation_pairs": 3,
+        "earlier_divergence_pairs": 2,
+        "per_cadence": {
+          "4347": {
+            "new_misses": 6,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 3,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          },
+          "4500": {
+            "new_misses": 6,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 3,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          }
+        },
+        "changed_miss_set_pairs": 0
+      }
+    },
+    {
+      "jobs": 3,
+      "target": 2,
+      "hold_s": 15.0,
+      "seeds": [
+        207,
+        207
+      ],
+      "summary": {
+        "planned": 2,
+        "verified": 2,
+        "incomplete": 0,
+        "package_generations_per_arm": 6,
+        "observed_primary_misses": 2,
+        "propagation_pairs": 2,
+        "earlier_divergence_pairs": 2,
+        "per_cadence": {
+          "4347": {
+            "new_misses": 4,
+            "pairs_with_new_miss": 2,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 2,
+            "missing_by_plan_end": 2,
+            "unresolved_pairs": 0
+          },
+          "4500": {
+            "new_misses": 4,
+            "pairs_with_new_miss": 2,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 2,
+            "missing_by_plan_end": 2,
+            "unresolved_pairs": 0
+          }
+        },
+        "changed_miss_set_pairs": 0
+      }
+    },
+    {
+      "jobs": 3,
+      "target": 3,
+      "hold_s": 13.0,
+      "seeds": [
+        201,
+        202,
+        203
+      ],
+      "summary": {
+        "planned": 3,
+        "verified": 3,
+        "incomplete": 0,
+        "package_generations_per_arm": 9,
+        "observed_primary_misses": 3,
+        "propagation_pairs": 0,
+        "earlier_divergence_pairs": 3,
+        "per_cadence": {
+          "4347": {
+            "new_misses": 3,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 0,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          },
+          "4500": {
+            "new_misses": 3,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 0,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          }
+        },
+        "changed_miss_set_pairs": 0
+      }
+    },
+    {
+      "jobs": 4,
+      "target": 2,
+      "hold_s": 13.0,
+      "seeds": [
+        201,
+        202,
+        203
+      ],
+      "summary": {
+        "planned": 3,
+        "verified": 3,
+        "incomplete": 0,
+        "package_generations_per_arm": 12,
+        "observed_primary_misses": 3,
+        "propagation_pairs": 3,
+        "earlier_divergence_pairs": 3,
+        "per_cadence": {
+          "4347": {
+            "new_misses": 9,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 6,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          },
+          "4500": {
+            "new_misses": 9,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 6,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          }
+        },
+        "changed_miss_set_pairs": 0
+      }
+    },
+    {
+      "jobs": 7,
+      "target": 7,
+      "hold_s": 30.0,
+      "seeds": [
+        201,
+        202,
+        203
+      ],
+      "summary": {
+        "planned": 3,
+        "verified": 3,
+        "incomplete": 0,
+        "package_generations_per_arm": 21,
+        "observed_primary_misses": 3,
+        "propagation_pairs": 0,
+        "earlier_divergence_pairs": 3,
+        "per_cadence": {
+          "4347": {
+            "new_misses": 3,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 0,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          },
+          "4500": {
+            "new_misses": 3,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 0,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          }
+        },
+        "changed_miss_set_pairs": 0
+      }
+    },
+    {
+      "jobs": 8,
+      "target": 1,
+      "hold_s": 13,
+      "seeds": [
+        201,
+        202,
+        203
+      ],
+      "summary": {
+        "planned": 3,
+        "verified": 3,
+        "incomplete": 0,
+        "package_generations_per_arm": 24,
+        "observed_primary_misses": 3,
+        "propagation_pairs": 3,
+        "earlier_divergence_pairs": 0,
+        "per_cadence": {
+          "4347": {
+            "new_misses": 24,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 21,
+            "missing_by_plan_end": 3,
+            "unresolved_pairs": 0
+          },
+          "4500": {
+            "new_misses": 14,
+            "pairs_with_new_miss": 3,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 11,
+            "missing_by_plan_end": 0,
+            "unresolved_pairs": 0
+          }
+        },
+        "changed_miss_set_pairs": 3
+      }
+    },
+    {
+      "jobs": 12,
+      "target": 1,
+      "hold_s": 13,
+      "seeds": [
+        201
+      ],
+      "summary": {
+        "planned": 1,
+        "verified": 1,
+        "incomplete": 0,
+        "package_generations_per_arm": 12,
+        "observed_primary_misses": 1,
+        "propagation_pairs": 1,
+        "earlier_divergence_pairs": 0,
+        "per_cadence": {
+          "4347": {
+            "new_misses": 12,
+            "pairs_with_new_miss": 1,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 11,
+            "missing_by_plan_end": 1,
+            "unresolved_pairs": 0
+          },
+          "4500": {
+            "new_misses": 4,
+            "pairs_with_new_miss": 1,
+            "pairs_with_reference_miss": 0,
+            "additional_missed_generations": 3,
+            "missing_by_plan_end": 0,
+            "unresolved_pairs": 0
+          }
+        },
+        "changed_miss_set_pairs": 1
+      }
+    }
+  ],
+  "new_physical_runs": 0,
+  "detector_executions": 0,
+  "scope_note": "Repeated historical settings are retained. No independent topology samples or population inference.",
+  "formal_rank": null,
+  "admitted": false
+}

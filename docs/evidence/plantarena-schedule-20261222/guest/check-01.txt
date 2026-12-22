@@ -1,0 +1,33 @@
+{
+  "jobs": [
+    {
+      "Generation": 1,
+      "ReferenceOverdueTicks": 0,
+      "CaseOverdueTicks": 0,
+      "ExportShiftTicks": -75,
+      "BirthShiftTicks": 0,
+      "ServiceShiftTicks": -75,
+      "Propagated": false
+    },
+    {
+      "Generation": 2,
+      "ReferenceOverdueTicks": 0,
+      "CaseOverdueTicks": 478,
+      "ExportShiftTicks": 825,
+      "BirthShiftTicks": -75,
+      "ServiceShiftTicks": 900,
+      "Propagated": false
+    },
+    {
+      "Generation": 3,
+      "ReferenceOverdueTicks": 0,
+      "CaseOverdueTicks": 316,
+      "ExportShiftTicks": 825,
+      "BirthShiftTicks": 829,
+      "ServiceShiftTicks": -4,
+      "Propagated": true
+    }
+  ],
+  "extra_package_seconds": 13.233333333333333,
+  "match": true
+}

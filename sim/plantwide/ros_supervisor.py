@@ -3,12 +3,14 @@ import argparse,json,os,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from sim.robotcell.trajectory import admit_trajectory
+from sim.robotcell import handoff_start
 
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--plan',type=Path,required=True);parser.add_argument('--rmw',default='rmw_zenoh_cpp');args=parser.parse_args()
     spec=json.loads((ROOT/'configs/robot/ur10_cell.json').read_text());plan=json.loads(args.plan.read_text())
     config=json.loads((args.plan.parent/'coupling_config.json').read_text())
+    synchronize_home=handoff_start.enabled(config)
     os.environ.update(ROS_DOMAIN_ID=str(spec['ros_domain_id']),ROS_DISTRO='jazzy',RMW_IMPLEMENTATION=args.rmw)
     import rclpy
     from rclpy.action import ActionClient
@@ -46,7 +48,7 @@ def main():
             rclpy.spin_once(node,timeout_sec=.02)
         if seq not in replies:raise TimeoutError('Job request timed out')
         return replies[seq]
-    def move(name):
+    def move(name, *, initial=False):
         nonlocal last_reference
         target=plan[name]['positions'];measured=[latest[n] for n in spec['joints']]
         start=last_reference or measured
@@ -61,7 +63,10 @@ def main():
         nanos=round(duration*1e9);point.time_from_start.sec=nanos//1000000000;point.time_from_start.nanosec=nanos%1000000000;message.trajectory.points=[point]
         events.append({'event':'motion_started','job_id':state.get('job',{}).get('id') if state.get('job') else None,'name':name,'time_s':state['time_s'],
                        'measured_initial':measured,'reference_initial':start,'target':target,'duration_s':duration,'profile_peak_rad_s':limit,'carrying':carrying})
-        future=action.send_goal_async(message);wait(future.done);handle=future.result()
+        future=action.send_goal_async(message)
+        if initial and synchronize_home:
+            handoff_start.dispatch(args.output/'start_sync.json',state)
+        wait(future.done);handle=future.result()
         if not handle.accepted:raise RuntimeError('Trajectory rejected')
         future=handle.get_result_async();deadline=time.monotonic()+120
         while not future.done() and time.monotonic()<deadline:
@@ -93,7 +98,10 @@ def main():
         if not result['wrong_job_rejected']:raise RuntimeError('Wrong job ID accepted')
         rejected=service(machine,Trigger.Request());result['empty_fixture_rejected']=not rejected.success
         if rejected.success:raise RuntimeError('Empty fixture accepted')
-        move('home')
+        if synchronize_home:
+            wait(lambda:handoff_start.tick(state['time_s'])>=handoff_start.TICK,120)
+            handoff_start.first_job(state)
+        move('home',initial=True)
         for index in range(config['jobs']):
             wait(lambda:state.get('job') and state['job']['id'] not in result['completed_jobs'],120)
             job_id=state['job']['id'];started=state['time_s']

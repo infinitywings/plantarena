@@ -1,0 +1,124 @@
+[
+  {
+    "name": "fresh01_recording",
+    "request": {
+      "brief": "Monitor robot handoff of 3 packages. First due at 75 seconds. One package every 72.45 seconds.",
+      "delay_generation": 2,
+      "seed": 207,
+      "hold_s": 15.0
+    },
+    "recorded": "outputs\\plantarena_bridge_20261222\\fresh01\\study\\handoff\\robot\\study\\base\\pair",
+    "source_pin": "269a55bf896f57748ef2cae63d03e456213d162fa07ceedb2c089baaedbd49af",
+    "normal": false,
+    "detector": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298"
+  },
+  {
+    "name": "previous_recording",
+    "request": {
+      "brief": "Monitor robot handoff of 3 packages. First due at 75 seconds. One package every 72.45 seconds.",
+      "delay_generation": 2,
+      "seed": 207,
+      "hold_s": 15.0
+    },
+    "recorded": "outputs\\plantarena_diag_20261221\\robot01\\base\\pair",
+    "source_pin": "591cf457d29587ffcf01a6437a78dd542f58bde2d78b2a521a6bc2a15c6a12de",
+    "normal": false,
+    "detector": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298"
+  },
+  {
+    "name": "fresh01_looser",
+    "request": {
+      "brief": "Monitor robot handoff of 3 packages. First due at 75 seconds. One package every 75 seconds.",
+      "delay_generation": 2,
+      "seed": 207,
+      "hold_s": 15.0
+    },
+    "recorded": "outputs\\plantarena_bridge_20261222\\fresh01\\study\\handoff\\robot\\study\\base\\pair",
+    "source_pin": "269a55bf896f57748ef2cae63d03e456213d162fa07ceedb2c089baaedbd49af",
+    "normal": false,
+    "detector": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298"
+  },
+  {
+    "name": "first_generation",
+    "request": {
+      "brief": "Monitor robot handoff of 3 packages.",
+      "delay_generation": 1,
+      "seed": 201,
+      "hold_s": 13.0
+    },
+    "recorded": "outputs\\profile_demo\\handoff_one_factor_20261211\\s201_n3_g1_h13\\pair",
+    "source_pin": "78a1461a0a8cd6fe79b030bf0ee135c2d72edd75ab26485da39eda5a70fc6c53",
+    "normal": false,
+    "detector": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298"
+  },
+  {
+    "name": "last_generation",
+    "request": {
+      "brief": "Monitor robot handoff of 7 packages.",
+      "delay_generation": 7,
+      "seed": 203,
+      "hold_s": 30.0
+    },
+    "recorded": "outputs\\profile_demo\\handoff_profile_sweep_20261211\\s203_long\\pair",
+    "source_pin": "db8ae24e07d0cf04f18f7f5ff86b685973cf71000053f4cc0c3a077277286225",
+    "normal": false,
+    "detector": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298"
+  },
+  {
+    "name": "two_packages",
+    "request": {
+      "brief": "Monitor robot handoff of 2 packages.",
+      "delay_generation": 2,
+      "seed": 201,
+      "hold_s": 13.0
+    },
+    "recorded": "outputs\\profile_demo\\handoff_one_factor_20261211\\s201_n2_g2_h13\\pair",
+    "source_pin": "6a6018c4cf082d0cb30f946e0b9c660660c4140e3d7ab3bedb82e10d7dbac079",
+    "normal": false,
+    "detector": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298"
+  },
+  {
+    "name": "water_negative",
+    "request": {
+      "brief": "Monitor water delivery through an 11.5 m3 tank. Customer demand of 3.97137 liters per second.",
+      "reserve_join": "both"
+    },
+    "recorded": "",
+    "source_pin": null,
+    "normal": true,
+    "detector": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298"
+  },
+  {
+    "name": "water_standby",
+    "request": {
+      "brief": "Monitor water delivery through an 11.5 m3 tank. Customer demand of 3.97137 liters per second.",
+      "reserve_join": "both"
+    },
+    "recorded": "",
+    "source_pin": null,
+    "normal": false,
+    "detector": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298"
+  },
+  {
+    "name": "water_withheld",
+    "request": {
+      "brief": "我想监测供水系统的水量是否异常。有一个水泵和储水罐。用户需求为每秒 4.137 升。水箱容积未知。",
+      "alternatives": true,
+      "reserve_join": "upstream"
+    },
+    "recorded": "",
+    "source_pin": null,
+    "normal": false,
+    "detector": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298"
+  },
+  {
+    "name": "failed_detector",
+    "request": {
+      "brief": "Monitor water delivery through an 11.5 m3 tank. Customer demand of 3.97137 liters per second."
+    },
+    "recorded": "",
+    "source_pin": null,
+    "normal": false,
+    "detector": "b770b540c915f591b5b1323d9830c642641474ae8c4a649043952a08b31a776a"
+  }
+]

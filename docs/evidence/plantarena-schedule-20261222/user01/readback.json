@@ -1,0 +1,951 @@
+{
+  "verified_inventories": true,
+  "studies": [
+    {
+      "status": "verified",
+      "scheduled": 1,
+      "completed": 1,
+      "plan_sha256": "f5126bb37136f32f905d33faf149286d88f003c6970d085a3c767439aef57c84",
+      "receipt_sha256": "78ee5b9a0cb122de7e1f01ab44fbbafe5828cfb86bba8d896b3f52b1b1008e24",
+      "acquire_wall_s": 16.469000000040978,
+      "verify_wall_s": 4.280999999959022,
+      "source": "archived_isaac_ros2",
+      "verified_offline": true,
+      "name": "fresh01_recording",
+      "calendar": {
+        "status": "verified",
+        "jobs": [
+          {
+            "generation": 1,
+            "body": "job-000066",
+            "items": [
+              "item-000131",
+              "item-000132"
+            ],
+            "reference_export_s": 72.33333333333333,
+            "case_export_s": 70.83333333333333,
+            "fixed_due_s": 75.0,
+            "reference_lateness_s": -2.6666666666666665,
+            "case_lateness_s": -4.166666666666667,
+            "export_shift_s": -1.5,
+            "birth_shift_s": 0.0,
+            "elapsed_service_shift_s": -1.5,
+            "observed_case_due_s": 76,
+            "observed_case_export_s": 71
+          },
+          {
+            "generation": 2,
+            "body": "job-000067",
+            "items": [
+              "item-000133",
+              "item-000134"
+            ],
+            "reference_export_s": 144.76666666666668,
+            "case_export_s": 158.15,
+            "fixed_due_s": 147.45,
+            "reference_lateness_s": -2.683333333333333,
+            "case_lateness_s": 10.7,
+            "export_shift_s": 13.383333333333333,
+            "birth_shift_s": -1.5,
+            "elapsed_service_shift_s": 14.883333333333333,
+            "observed_case_due_s": 156,
+            "observed_case_export_s": 159
+          },
+          {
+            "generation": 3,
+            "body": "job-000068",
+            "items": [
+              "item-000135",
+              "item-000136"
+            ],
+            "reference_export_s": 217.26666666666668,
+            "case_export_s": 230.58333333333334,
+            "fixed_due_s": 219.9,
+            "reference_lateness_s": -2.6333333333333333,
+            "case_lateness_s": 10.683333333333334,
+            "export_shift_s": 13.316666666666666,
+            "birth_shift_s": 13.366666666666667,
+            "elapsed_service_shift_s": -0.05,
+            "observed_case_due_s": 243,
+            "observed_case_export_s": 231
+          }
+        ],
+        "primary_new_misses": [
+          2
+        ],
+        "fixed_new_misses": [
+          2,
+          3
+        ],
+        "missed_only_under_fixed": [
+          3
+        ],
+        "cleared_misses": [],
+        "propagated_generations": [
+          3
+        ],
+        "calendar_reference": {
+          "area_package_seconds": 0.0,
+          "peak_packages": 0,
+          "end_packages": 0,
+          "last_clear_s": null
+        },
+        "calendar_case": {
+          "area_package_seconds": 21.383333333333333,
+          "peak_packages": 1,
+          "end_packages": 0,
+          "last_clear_s": 230.58333333333334
+        },
+        "output_gap_against_reference": {
+          "area_package_seconds": 26.7,
+          "peak_packages": 1,
+          "end_packages": 0,
+          "last_clear_s": 230.58333333333334
+        },
+        "missing_at_last_due_delta": 1,
+        "extra_package_seconds": 21.383333333333333,
+        "native_ledger_sha256": "ba5cb19571c4df4ec9e5793330184a8117a5de41cd51a44b92a2a93b90afdb26",
+        "scope": "Diagnostic schedule from simulation epoch zero. Primary scores use the original per-birth deadlines. A later delivery after the held job is an observed shift. It does not establish exclusive causation.",
+        "formal_rank": null,
+        "admitted": false
+      },
+      "eligible": false,
+      "rows": [
+        {
+          "key": "base",
+          "join": "handoff",
+          "status": "verified",
+          "decisions": 618,
+          "reasons": [
+            "FALSE_STARTS",
+            "OCCUPANCY"
+          ],
+          "eligible": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "status": "verified",
+      "scheduled": 1,
+      "completed": 1,
+      "plan_sha256": "f5126bb37136f32f905d33faf149286d88f003c6970d085a3c767439aef57c84",
+      "receipt_sha256": "92fc1cce9be121f0aa8c15bf2abfe6d0a0fc792f94760a2b04182154a669f826",
+      "acquire_wall_s": 17.70299999997951,
+      "verify_wall_s": 4.547000000020489,
+      "source": "archived_isaac_ros2",
+      "verified_offline": true,
+      "name": "previous_recording",
+      "calendar": {
+        "status": "verified",
+        "jobs": [
+          {
+            "generation": 1,
+            "body": "job-000066",
+            "items": [
+              "item-000131",
+              "item-000132"
+            ],
+            "reference_export_s": 71.83333333333333,
+            "case_export_s": 70.58333333333333,
+            "fixed_due_s": 75.0,
+            "reference_lateness_s": -3.1666666666666665,
+            "case_lateness_s": -4.416666666666667,
+            "export_shift_s": -1.25,
+            "birth_shift_s": 0.0,
+            "elapsed_service_shift_s": -1.25,
+            "observed_case_due_s": 76,
+            "observed_case_export_s": 71
+          },
+          {
+            "generation": 2,
+            "body": "job-000067",
+            "items": [
+              "item-000133",
+              "item-000134"
+            ],
+            "reference_export_s": 144.21666666666667,
+            "case_export_s": 157.96666666666667,
+            "fixed_due_s": 147.45,
+            "reference_lateness_s": -3.2333333333333334,
+            "case_lateness_s": 10.516666666666667,
+            "export_shift_s": 13.75,
+            "birth_shift_s": -1.25,
+            "elapsed_service_shift_s": 15.0,
+            "observed_case_due_s": 155,
+            "observed_case_export_s": 158
+          },
+          {
+            "generation": 3,
+            "body": "job-000068",
+            "items": [
+              "item-000135",
+              "item-000136"
+            ],
+            "reference_export_s": 216.51666666666668,
+            "case_export_s": 230.26666666666668,
+            "fixed_due_s": 219.9,
+            "reference_lateness_s": -3.3833333333333333,
+            "case_lateness_s": 10.366666666666667,
+            "export_shift_s": 13.75,
+            "birth_shift_s": 13.816666666666666,
+            "elapsed_service_shift_s": -0.06666666666666667,
+            "observed_case_due_s": 243,
+            "observed_case_export_s": 231
+          }
+        ],
+        "primary_new_misses": [
+          2
+        ],
+        "fixed_new_misses": [
+          2,
+          3
+        ],
+        "missed_only_under_fixed": [
+          3
+        ],
+        "cleared_misses": [],
+        "propagated_generations": [
+          3
+        ],
+        "calendar_reference": {
+          "area_package_seconds": 0.0,
+          "peak_packages": 0,
+          "end_packages": 0,
+          "last_clear_s": null
+        },
+        "calendar_case": {
+          "area_package_seconds": 20.883333333333333,
+          "peak_packages": 1,
+          "end_packages": 0,
+          "last_clear_s": 230.26666666666668
+        },
+        "output_gap_against_reference": {
+          "area_package_seconds": 27.5,
+          "peak_packages": 1,
+          "end_packages": 0,
+          "last_clear_s": 230.26666666666668
+        },
+        "missing_at_last_due_delta": 1,
+        "extra_package_seconds": 20.883333333333333,
+        "native_ledger_sha256": "1d1787d5ab3cc8e460f7691e04598d3709a4378ed0a2a881252cb4d7e33a68c7",
+        "scope": "Diagnostic schedule from simulation epoch zero. Primary scores use the original per-birth deadlines. A later delivery after the held job is an observed shift. It does not establish exclusive causation.",
+        "formal_rank": null,
+        "admitted": false
+      },
+      "eligible": false,
+      "rows": [
+        {
+          "key": "base",
+          "join": "handoff",
+          "status": "verified",
+          "decisions": 618,
+          "reasons": [
+            "FALSE_STARTS",
+            "OCCUPANCY"
+          ],
+          "eligible": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "status": "verified",
+      "scheduled": 1,
+      "completed": 1,
+      "plan_sha256": "282d310605f484baf25b4edac2f1e25782da47154cfd41f2cedc896ae122c305",
+      "receipt_sha256": "b4d31b23a4dbef4d5e845f4ae709e19afc0263ecc337eb33cfe93ddd2e43d70f",
+      "acquire_wall_s": 25.641000000061467,
+      "verify_wall_s": 5.155999999959022,
+      "source": "archived_isaac_ros2",
+      "verified_offline": true,
+      "name": "fresh01_looser",
+      "calendar": {
+        "status": "verified",
+        "jobs": [
+          {
+            "generation": 1,
+            "body": "job-000066",
+            "items": [
+              "item-000131",
+              "item-000132"
+            ],
+            "reference_export_s": 72.33333333333333,
+            "case_export_s": 70.83333333333333,
+            "fixed_due_s": 75.0,
+            "reference_lateness_s": -2.6666666666666665,
+            "case_lateness_s": -4.166666666666667,
+            "export_shift_s": -1.5,
+            "birth_shift_s": 0.0,
+            "elapsed_service_shift_s": -1.5,
+            "observed_case_due_s": 76,
+            "observed_case_export_s": 71
+          },
+          {
+            "generation": 2,
+            "body": "job-000067",
+            "items": [
+              "item-000133",
+              "item-000134"
+            ],
+            "reference_export_s": 144.76666666666668,
+            "case_export_s": 158.15,
+            "fixed_due_s": 150.0,
+            "reference_lateness_s": -5.233333333333333,
+            "case_lateness_s": 8.15,
+            "export_shift_s": 13.383333333333333,
+            "birth_shift_s": -1.5,
+            "elapsed_service_shift_s": 14.883333333333333,
+            "observed_case_due_s": 156,
+            "observed_case_export_s": 159
+          },
+          {
+            "generation": 3,
+            "body": "job-000068",
+            "items": [
+              "item-000135",
+              "item-000136"
+            ],
+            "reference_export_s": 217.26666666666668,
+            "case_export_s": 230.58333333333334,
+            "fixed_due_s": 225.0,
+            "reference_lateness_s": -7.733333333333333,
+            "case_lateness_s": 5.583333333333333,
+            "export_shift_s": 13.316666666666666,
+            "birth_shift_s": 13.366666666666667,
+            "elapsed_service_shift_s": -0.05,
+            "observed_case_due_s": 243,
+            "observed_case_export_s": 231
+          }
+        ],
+        "primary_new_misses": [
+          2
+        ],
+        "fixed_new_misses": [
+          2,
+          3
+        ],
+        "missed_only_under_fixed": [
+          3
+        ],
+        "cleared_misses": [],
+        "propagated_generations": [
+          3
+        ],
+        "calendar_reference": {
+          "area_package_seconds": 0.0,
+          "peak_packages": 0,
+          "end_packages": 0,
+          "last_clear_s": null
+        },
+        "calendar_case": {
+          "area_package_seconds": 13.733333333333333,
+          "peak_packages": 1,
+          "end_packages": 0,
+          "last_clear_s": 230.58333333333334
+        },
+        "output_gap_against_reference": {
+          "area_package_seconds": 26.7,
+          "peak_packages": 1,
+          "end_packages": 0,
+          "last_clear_s": 230.58333333333334
+        },
+        "missing_at_last_due_delta": 1,
+        "extra_package_seconds": 13.733333333333333,
+        "native_ledger_sha256": "1e54602aa4a2a5f58d755387caa47d2172af3445efa91046913b02c4f36673ce",
+        "scope": "Diagnostic schedule from simulation epoch zero. Primary scores use the original per-birth deadlines. A later delivery after the held job is an observed shift. It does not establish exclusive causation.",
+        "formal_rank": null,
+        "admitted": false
+      },
+      "eligible": false,
+      "rows": [
+        {
+          "key": "base",
+          "join": "handoff",
+          "status": "verified",
+          "decisions": 618,
+          "reasons": [
+            "FALSE_STARTS",
+            "OCCUPANCY"
+          ],
+          "eligible": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "status": "verified",
+      "scheduled": 1,
+      "completed": 1,
+      "plan_sha256": "420f4c33bc2b380d9cb4aba1cc91fc9123d42d4d599ace4c6c87d4d4cd3c8064",
+      "receipt_sha256": "d25d6e92020eef4f10a2df718991047399a68d7c4181526f1aecafa616edbc73",
+      "acquire_wall_s": 18.780999999959022,
+      "verify_wall_s": 4.219000000040978,
+      "source": "archived_isaac_ros2",
+      "verified_offline": true,
+      "name": "first_generation",
+      "calendar": {
+        "status": "verified",
+        "jobs": [
+          {
+            "generation": 1,
+            "body": "job-000066",
+            "items": [
+              "item-000131",
+              "item-000132"
+            ],
+            "reference_export_s": 72.08333333333333,
+            "case_export_s": 83.51666666666667,
+            "fixed_due_s": 75.0,
+            "reference_lateness_s": -2.9166666666666665,
+            "case_lateness_s": 8.516666666666667,
+            "export_shift_s": 11.433333333333334,
+            "birth_shift_s": 0.0,
+            "elapsed_service_shift_s": 11.433333333333334,
+            "observed_case_due_s": 76,
+            "observed_case_export_s": 84
+          },
+          {
+            "generation": 2,
+            "body": "job-000067",
+            "items": [
+              "item-000133",
+              "item-000134"
+            ],
+            "reference_export_s": 144.46666666666667,
+            "case_export_s": 155.96666666666667,
+            "fixed_due_s": 147.45,
+            "reference_lateness_s": -2.9833333333333334,
+            "case_lateness_s": 8.516666666666667,
+            "export_shift_s": 11.5,
+            "birth_shift_s": 11.433333333333334,
+            "elapsed_service_shift_s": 0.06666666666666667,
+            "observed_case_due_s": 168,
+            "observed_case_export_s": 156
+          },
+          {
+            "generation": 3,
+            "body": "job-000068",
+            "items": [
+              "item-000135",
+              "item-000136"
+            ],
+            "reference_export_s": 216.9,
+            "case_export_s": 228.26666666666668,
+            "fixed_due_s": 219.9,
+            "reference_lateness_s": -3.0,
+            "case_lateness_s": 8.366666666666667,
+            "export_shift_s": 11.366666666666667,
+            "birth_shift_s": 11.433333333333334,
+            "elapsed_service_shift_s": -0.06666666666666667,
+            "observed_case_due_s": 241,
+            "observed_case_export_s": 229
+          }
+        ],
+        "primary_new_misses": [
+          1
+        ],
+        "fixed_new_misses": [
+          1,
+          2,
+          3
+        ],
+        "missed_only_under_fixed": [
+          2,
+          3
+        ],
+        "cleared_misses": [],
+        "propagated_generations": [
+          2,
+          3
+        ],
+        "calendar_reference": {
+          "area_package_seconds": 0.0,
+          "peak_packages": 0,
+          "end_packages": 0,
+          "last_clear_s": null
+        },
+        "calendar_case": {
+          "area_package_seconds": 25.4,
+          "peak_packages": 1,
+          "end_packages": 0,
+          "last_clear_s": 228.26666666666668
+        },
+        "output_gap_against_reference": {
+          "area_package_seconds": 34.3,
+          "peak_packages": 1,
+          "end_packages": 0,
+          "last_clear_s": 228.26666666666668
+        },
+        "missing_at_last_due_delta": 1,
+        "extra_package_seconds": 25.4,
+        "native_ledger_sha256": "143180a0a49256545c29484bcddd57838af7a194f91c5fdc3f6f0d8090c0151c",
+        "scope": "Diagnostic schedule from simulation epoch zero. Primary scores use the original per-birth deadlines. A later delivery after the held job is an observed shift. It does not establish exclusive causation.",
+        "formal_rank": null,
+        "admitted": false
+      },
+      "eligible": false,
+      "rows": [
+        {
+          "key": "base",
+          "join": "handoff",
+          "status": "verified",
+          "decisions": 614,
+          "reasons": [
+            "FALSE_STARTS",
+            "OCCUPANCY"
+          ],
+          "eligible": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "status": "verified",
+      "scheduled": 1,
+      "completed": 1,
+      "plan_sha256": "18b5ea680f6e4d7fed9d69630ab711f9cde9a1232cba3bceede8a691b9c3175f",
+      "receipt_sha256": "09e85fc583a22ab371f9dc3bc9fe1381ad2a3b4d5dcf3cf0e54543ddc9baf12e",
+      "acquire_wall_s": 27.812000000150874,
+      "verify_wall_s": 7.390999999828637,
+      "source": "archived_isaac_ros2",
+      "verified_offline": true,
+      "name": "last_generation",
+      "calendar": {
+        "status": "verified",
+        "jobs": [
+          {
+            "generation": 1,
+            "body": "job-000065",
+            "items": [
+              "item-000129",
+              "item-000130"
+            ],
+            "reference_export_s": 71.7,
+            "case_export_s": 70.7,
+            "fixed_due_s": 75.0,
+            "reference_lateness_s": -3.3,
+            "case_lateness_s": -4.3,
+            "export_shift_s": -1.0,
+            "birth_shift_s": 0.0,
+            "elapsed_service_shift_s": -1.0,
+            "observed_case_due_s": 76,
+            "observed_case_export_s": 71
+          },
+          {
+            "generation": 2,
+            "body": "job-000066",
+            "items": [
+              "item-000131",
+              "item-000132"
+            ],
+            "reference_export_s": 144.08333333333334,
+            "case_export_s": 143.08333333333334,
+            "fixed_due_s": 147.45,
+            "reference_lateness_s": -3.3666666666666667,
+            "case_lateness_s": -4.366666666666666,
+            "export_shift_s": -1.0,
+            "birth_shift_s": -1.0,
+            "elapsed_service_shift_s": 0.0,
+            "observed_case_due_s": 156,
+            "observed_case_export_s": 144
+          },
+          {
+            "generation": 3,
+            "body": "job-000067",
+            "items": [
+              "item-000133",
+              "item-000134"
+            ],
+            "reference_export_s": 216.51666666666668,
+            "case_export_s": 215.51666666666668,
+            "fixed_due_s": 219.9,
+            "reference_lateness_s": -3.3833333333333333,
+            "case_lateness_s": -4.383333333333334,
+            "export_shift_s": -1.0,
+            "birth_shift_s": -1.0,
+            "elapsed_service_shift_s": 0.0,
+            "observed_case_due_s": 228,
+            "observed_case_export_s": 216
+          },
+          {
+            "generation": 4,
+            "body": "job-000068",
+            "items": [
+              "item-000135",
+              "item-000136"
+            ],
+            "reference_export_s": 288.98333333333335,
+            "case_export_s": 287.98333333333335,
+            "fixed_due_s": 292.35,
+            "reference_lateness_s": -3.3666666666666667,
+            "case_lateness_s": -4.366666666666666,
+            "export_shift_s": -1.0,
+            "birth_shift_s": -1.0,
+            "elapsed_service_shift_s": 0.0,
+            "observed_case_due_s": 300,
+            "observed_case_export_s": 288
+          },
+          {
+            "generation": 5,
+            "body": "job-000069",
+            "items": [
+              "item-000137",
+              "item-000138"
+            ],
+            "reference_export_s": 361.35,
+            "case_export_s": 360.48333333333335,
+            "fixed_due_s": 364.8,
+            "reference_lateness_s": -3.45,
+            "case_lateness_s": -4.316666666666666,
+            "export_shift_s": -0.8666666666666667,
+            "birth_shift_s": -0.9333333333333333,
+            "elapsed_service_shift_s": 0.06666666666666667,
+            "observed_case_due_s": 373,
+            "observed_case_export_s": 361
+          },
+          {
+            "generation": 6,
+            "body": "job-000070",
+            "items": [
+              "item-000139",
+              "item-000140"
+            ],
+            "reference_export_s": 433.78333333333336,
+            "case_export_s": 432.98333333333335,
+            "fixed_due_s": 437.25,
+            "reference_lateness_s": -3.466666666666667,
+            "case_lateness_s": -4.266666666666667,
+            "export_shift_s": -0.8,
+            "birth_shift_s": -0.8666666666666667,
+            "elapsed_service_shift_s": 0.06666666666666667,
+            "observed_case_due_s": 445,
+            "observed_case_export_s": 433
+          },
+          {
+            "generation": 7,
+            "body": "job-000071",
+            "items": [
+              "item-000141",
+              "item-000142"
+            ],
+            "reference_export_s": 506.28333333333336,
+            "case_export_s": 535.5166666666667,
+            "fixed_due_s": 509.7,
+            "reference_lateness_s": -3.4166666666666665,
+            "case_lateness_s": 25.816666666666666,
+            "export_shift_s": 29.233333333333334,
+            "birth_shift_s": -0.8166666666666667,
+            "elapsed_service_shift_s": 30.05,
+            "observed_case_due_s": 518,
+            "observed_case_export_s": 536
+          }
+        ],
+        "primary_new_misses": [
+          7
+        ],
+        "fixed_new_misses": [
+          7
+        ],
+        "missed_only_under_fixed": [],
+        "cleared_misses": [],
+        "propagated_generations": [],
+        "calendar_reference": {
+          "area_package_seconds": 0.0,
+          "peak_packages": 0,
+          "end_packages": 0,
+          "last_clear_s": null
+        },
+        "calendar_case": {
+          "area_package_seconds": 25.816666666666666,
+          "peak_packages": 1,
+          "end_packages": 0,
+          "last_clear_s": 535.5166666666667
+        },
+        "output_gap_against_reference": {
+          "area_package_seconds": 29.233333333333334,
+          "peak_packages": 1,
+          "end_packages": 0,
+          "last_clear_s": 535.5166666666667
+        },
+        "missing_at_last_due_delta": 1,
+        "extra_package_seconds": 25.816666666666666,
+        "native_ledger_sha256": "24e6434f7cc050534607e4df248db03eb92b12a6d73eef44434388f7ab42e3ee",
+        "scope": "Diagnostic schedule from simulation epoch zero. Primary scores use the original per-birth deadlines. A later delivery after the held job is an observed shift. It does not establish exclusive causation.",
+        "formal_rank": null,
+        "admitted": false
+      },
+      "eligible": false,
+      "rows": [
+        {
+          "key": "base",
+          "join": "handoff",
+          "status": "verified",
+          "decisions": 1248,
+          "reasons": [
+            "FALSE_STARTS",
+            "OCCUPANCY"
+          ],
+          "eligible": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "status": "verified",
+      "scheduled": 1,
+      "completed": 1,
+      "plan_sha256": "bbe6efaf4c02ea756501f066ed8ec74b8e7b401332d77360ecd879ab52e94f95",
+      "receipt_sha256": "1198c06d2065fbd5192c253d5b2090fb04724effff7e92d4cbe4f8bf9a7fd2c7",
+      "acquire_wall_s": 16.82799999997951,
+      "verify_wall_s": 3.9840000001713634,
+      "source": "archived_isaac_ros2",
+      "verified_offline": true,
+      "name": "two_packages",
+      "calendar": {
+        "status": "verified",
+        "jobs": [
+          {
+            "generation": 1,
+            "body": "job-000066",
+            "items": [
+              "item-000131",
+              "item-000132"
+            ],
+            "reference_export_s": 71.58333333333333,
+            "case_export_s": 72.58333333333333,
+            "fixed_due_s": 75.0,
+            "reference_lateness_s": -3.4166666666666665,
+            "case_lateness_s": -2.4166666666666665,
+            "export_shift_s": 1.0,
+            "birth_shift_s": 0.0,
+            "elapsed_service_shift_s": 1.0,
+            "observed_case_due_s": 76,
+            "observed_case_export_s": 73
+          },
+          {
+            "generation": 2,
+            "body": "job-000067",
+            "items": [
+              "item-000133",
+              "item-000134"
+            ],
+            "reference_export_s": 144.01666666666668,
+            "case_export_s": 158.21666666666667,
+            "fixed_due_s": 147.45,
+            "reference_lateness_s": -3.433333333333333,
+            "case_lateness_s": 10.766666666666667,
+            "export_shift_s": 14.2,
+            "birth_shift_s": 1.0,
+            "elapsed_service_shift_s": 13.2,
+            "observed_case_due_s": 158,
+            "observed_case_export_s": 159
+          }
+        ],
+        "primary_new_misses": [
+          2
+        ],
+        "fixed_new_misses": [
+          2
+        ],
+        "missed_only_under_fixed": [],
+        "cleared_misses": [],
+        "propagated_generations": [],
+        "calendar_reference": {
+          "area_package_seconds": 0.0,
+          "peak_packages": 0,
+          "end_packages": 0,
+          "last_clear_s": null
+        },
+        "calendar_case": {
+          "area_package_seconds": 10.766666666666667,
+          "peak_packages": 1,
+          "end_packages": 0,
+          "last_clear_s": 158.21666666666667
+        },
+        "output_gap_against_reference": {
+          "area_package_seconds": 15.2,
+          "peak_packages": 1,
+          "end_packages": 0,
+          "last_clear_s": 158.21666666666667
+        },
+        "missing_at_last_due_delta": 1,
+        "extra_package_seconds": 10.766666666666667,
+        "native_ledger_sha256": "8d22f3cdd33af589825c6a7edce47a3ff53fa042d0b04e956f546c1f94a02681",
+        "scope": "Diagnostic schedule from simulation epoch zero. Primary scores use the original per-birth deadlines. A later delivery after the held job is an observed shift. It does not establish exclusive causation.",
+        "formal_rank": null,
+        "admitted": false
+      },
+      "eligible": false,
+      "rows": [
+        {
+          "key": "base",
+          "join": "handoff",
+          "status": "verified",
+          "decisions": 464,
+          "reasons": [
+            "FALSE_STARTS",
+            "OCCUPANCY"
+          ],
+          "eligible": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "status": "verified",
+      "scheduled": 2,
+      "completed": 2,
+      "plan_sha256": "64fd08b2f4be8f67dc980164013beeb97046789ab23e879d7f93a1c8d08c6f93",
+      "receipt_sha256": "db9ee1020eb15e5812648aff8ff33149214eef4748406f059fb4106c8342969e",
+      "acquire_wall_s": 10.234999999869615,
+      "verify_wall_s": 2.094000000040978,
+      "source": "fresh_checked_epanet23",
+      "verified_offline": true,
+      "name": "water_negative",
+      "calendar": null,
+      "eligible": false,
+      "rows": [
+        {
+          "key": "base",
+          "join": "downstream",
+          "status": "verified",
+          "decisions": 7080,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "eligible": false,
+          "error": null
+        },
+        {
+          "key": "base",
+          "join": "upstream",
+          "status": "verified",
+          "decisions": 7080,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "eligible": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "status": "verified",
+      "scheduled": 2,
+      "completed": 2,
+      "plan_sha256": "64fd08b2f4be8f67dc980164013beeb97046789ab23e879d7f93a1c8d08c6f93",
+      "receipt_sha256": "53e6b4ad5c452ac7c1da81fe9ea00eb40d0c94c1563a362747679df6c4a42965",
+      "acquire_wall_s": 9.171000000089407,
+      "verify_wall_s": 2.328999999910593,
+      "source": "fresh_checked_epanet23",
+      "verified_offline": true,
+      "name": "water_standby",
+      "calendar": null,
+      "eligible": true,
+      "rows": [
+        {
+          "key": "base",
+          "join": "downstream",
+          "status": "verified",
+          "decisions": 7080,
+          "reasons": [],
+          "eligible": true,
+          "error": null
+        },
+        {
+          "key": "base",
+          "join": "upstream",
+          "status": "verified",
+          "decisions": 7080,
+          "reasons": [],
+          "eligible": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "status": "withheld",
+      "scheduled": 3,
+      "completed": 2,
+      "plan_sha256": "7ba7182508a7496a328cc1f0958fa25bcc59156a99620b5276955bdca9017199",
+      "receipt_sha256": "de4810f018723d144b75e99912f32d25b4300f2f259c16c81676b1376b97d748",
+      "acquire_wall_s": 15.030999999959022,
+      "verify_wall_s": 4.094000000040978,
+      "source": "fresh_checked_epanet23",
+      "verified_offline": true,
+      "name": "water_withheld",
+      "calendar": null,
+      "eligible": false,
+      "rows": [
+        {
+          "key": "base",
+          "join": "upstream",
+          "status": "verified",
+          "decisions": 7080,
+          "reasons": [],
+          "eligible": true,
+          "error": null
+        },
+        {
+          "key": "capacity_m3_8",
+          "join": "upstream",
+          "status": "withheld",
+          "decisions": 0,
+          "reasons": {
+            "reference": {
+              "producer": [],
+              "reader": []
+            },
+            "case": {
+              "producer": [
+                "BACKFLOW"
+              ],
+              "reader": [
+                "BACKFLOW"
+              ]
+            }
+          },
+          "eligible": false,
+          "error": null
+        },
+        {
+          "key": "capacity_m3_16",
+          "join": "upstream",
+          "status": "verified",
+          "decisions": 7080,
+          "reasons": [],
+          "eligible": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "status": "incomplete",
+      "scheduled": 1,
+      "completed": 0,
+      "plan_sha256": "752e4ec8a7912da2b2c17fe2e8d443e801e766ff85a5b07ebab302218bc03b01",
+      "receipt_sha256": "f60abead225732d925eefaeec256b119c802fede8a0356db93573db8689ab520",
+      "acquire_wall_s": 3.202999999979511,
+      "verify_wall_s": 0.5930000001098961,
+      "source": "fresh_checked_epanet23",
+      "verified_offline": true,
+      "name": "failed_detector",
+      "calendar": null,
+      "eligible": false,
+      "rows": [
+        {
+          "key": "base",
+          "join": "downstream",
+          "status": "incomplete",
+          "decisions": 0,
+          "reasons": null,
+          "eligible": false,
+          "error": "RuntimeError"
+        }
+      ]
+    }
+  ],
+  "admitted": false,
+  "formal_rank": null
+}

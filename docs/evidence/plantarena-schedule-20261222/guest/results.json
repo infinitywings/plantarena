@@ -1,0 +1,271 @@
+{
+  "status": "verified",
+  "verified": true,
+  "domain": "robot",
+  "scheduled": 1,
+  "completed": 1,
+  "normal_control": false,
+  "source": "archived_isaac_ros2",
+  "detector_sha256": "efc5a20aab3cc95e7994801cc934cb6440af4faf940b3de2f6b5cb6199e22866",
+  "cells": [
+    {
+      "key": "base",
+      "pair_id": "270a0d452f237597d18978354d29c5c6d6c6772173d149e9a2adaca6b4a4008b",
+      "physical": {
+        "status": "COMPLETE",
+        "reference": 0,
+        "candidate": 1,
+        "excess": 1,
+        "first_incremental": 155
+      },
+      "eligible": false,
+      "alarms": {
+        "reference": {
+          "required": 309,
+          "valid": 309,
+          "clean": 309,
+          "occupied": 9,
+          "false_starts": 3,
+          "hits": 0,
+          "timely": 0
+        },
+        "case": {
+          "required": 309,
+          "valid": 309,
+          "clean": 272,
+          "occupied": 6,
+          "false_starts": 2,
+          "hits": 1,
+          "timely": 1
+        }
+      },
+      "decisions": 618,
+      "status": "verified",
+      "identical_observation_prefix_s": 43,
+      "prefix_score_mismatch_s": [],
+      "comparison_available": true,
+      "join": "handoff",
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ]
+    }
+  ],
+  "comparison_available": true,
+  "all_eligible": false,
+  "joins": [
+    "handoff"
+  ],
+  "sensitivity": {
+    "version": "plantarena.completion_report.v1",
+    "domain": "robot",
+    "source": "archived_isaac_ros2",
+    "normal_control": false,
+    "recorded": true,
+    "explicit_unknown_fields": [],
+    "receipt_sha256": "53e15d1017cc3ea5dd3bf98b024eeb3990e39b1b8ce6d8a4c3fbc067daa3f733",
+    "plan_id": "11ee9706f73801e5dab9acfb1c6ae24438120499d804479205765337cae86456",
+    "detector_sha256": "efc5a20aab3cc95e7994801cc934cb6440af4faf940b3de2f6b5cb6199e22866",
+    "threshold": 0.5,
+    "status": "single_completion",
+    "study_status": "verified",
+    "layout": "original",
+    "unit": "package",
+    "assumption_origins": {
+      "layout": "default",
+      "threshold": "default",
+      "alternatives": "default",
+      "service": "option",
+      "jobs": "brief",
+      "delay_generation": "option",
+      "hold_s": "option",
+      "seed": "option"
+    },
+    "counts": {
+      "planned": 1,
+      "verified": 1,
+      "comparable": 1,
+      "withheld": 0,
+      "incomplete": 0,
+      "eligible": 0,
+      "eligible_denominator": 1,
+      "planned_alternatives": 0,
+      "available_alternatives": 0
+    },
+    "cells": [
+      {
+        "key": "base",
+        "variation": {},
+        "assumptions": {
+          "jobs": 3,
+          "delay_generation": 2,
+          "hold_s": 15.0,
+          "seed": 207,
+          "service_budget_s": 75
+        },
+        "status": "verified",
+        "comparable": true,
+        "eligible": false,
+        "reasons": [
+          "FALSE_STARTS",
+          "OCCUPANCY"
+        ],
+        "outcome": {
+          "reference": 0,
+          "candidate": 1,
+          "incremental": 1,
+          "effect": true,
+          "first_incremental_s": 155,
+          "baseline_impaired": false,
+          "pair_id": "270a0d452f237597d18978354d29c5c6d6c6772173d149e9a2adaca6b4a4008b",
+          "timely": true,
+          "case_hit": true,
+          "false_starts": 5,
+          "clean_s": 581,
+          "occupied_clean_s": 15,
+          "false_starts_per_hour": 30.98106712564544,
+          "clean_alarm_fraction": 0.025817555938037865
+        },
+        "expected_decisions": 618,
+        "decisions": 618
+      }
+    ],
+    "factors": {},
+    "changes": null,
+    "limitations": [
+      "A single declared layout. No weighting, pooled score or sampling distribution.",
+      "Diagnostics only. The supplied verification result must already have been checked against its receipt.",
+      "One robot workload. A new late delivery may coincide with a different recovered delivery.",
+      "Detector and origin are available at study level only. No service recovery timing is supplied.",
+      "Recorded robot evidence supplies no fresh physical replication."
+    ],
+    "formal_rank": null,
+    "admitted": false
+  },
+  "sensitivity_scope": "handoff",
+  "parameter_contrasts": [],
+  "structural_contrasts": [],
+  "version": "plantarena.scheduled.v1",
+  "plan_id": "49ede6d1ebe09f6d648869c7f487e2227844befb4c21e81a4f377a91f7752281",
+  "study_receipt_sha256": "0465ce0695fbc21670078ac8801d811536b08a494b63b363f03989809951bd29",
+  "calendar": {
+    "status": "verified",
+    "jobs": [
+      {
+        "generation": 1,
+        "body": "job-000066",
+        "items": [
+          "item-000131",
+          "item-000132"
+        ],
+        "reference_export_s": 71.83333333333333,
+        "case_export_s": 70.58333333333333,
+        "fixed_due_s": 75.0,
+        "reference_lateness_s": -3.1666666666666665,
+        "case_lateness_s": -4.416666666666667,
+        "export_shift_s": -1.25,
+        "birth_shift_s": 0.0,
+        "elapsed_service_shift_s": -1.25,
+        "observed_case_due_s": 76,
+        "observed_case_export_s": 71
+      },
+      {
+        "generation": 2,
+        "body": "job-000067",
+        "items": [
+          "item-000133",
+          "item-000134"
+        ],
+        "reference_export_s": 144.21666666666667,
+        "case_export_s": 157.96666666666667,
+        "fixed_due_s": 150.0,
+        "reference_lateness_s": -5.783333333333333,
+        "case_lateness_s": 7.966666666666667,
+        "export_shift_s": 13.75,
+        "birth_shift_s": -1.25,
+        "elapsed_service_shift_s": 15.0,
+        "observed_case_due_s": 155,
+        "observed_case_export_s": 158
+      },
+      {
+        "generation": 3,
+        "body": "job-000068",
+        "items": [
+          "item-000135",
+          "item-000136"
+        ],
+        "reference_export_s": 216.51666666666668,
+        "case_export_s": 230.26666666666668,
+        "fixed_due_s": 225.0,
+        "reference_lateness_s": -8.483333333333333,
+        "case_lateness_s": 5.266666666666667,
+        "export_shift_s": 13.75,
+        "birth_shift_s": 13.816666666666666,
+        "elapsed_service_shift_s": -0.06666666666666667,
+        "observed_case_due_s": 243,
+        "observed_case_export_s": 231
+      }
+    ],
+    "primary_new_misses": [
+      2
+    ],
+    "fixed_new_misses": [
+      2,
+      3
+    ],
+    "missed_only_under_fixed": [
+      3
+    ],
+    "cleared_misses": [],
+    "propagated_generations": [
+      3
+    ],
+    "calendar_reference": {
+      "area_package_seconds": 0.0,
+      "peak_packages": 0,
+      "end_packages": 0,
+      "last_clear_s": null
+    },
+    "calendar_case": {
+      "area_package_seconds": 13.233333333333333,
+      "peak_packages": 1,
+      "end_packages": 0,
+      "last_clear_s": 230.26666666666668
+    },
+    "output_gap_against_reference": {
+      "area_package_seconds": 27.5,
+      "peak_packages": 1,
+      "end_packages": 0,
+      "last_clear_s": 230.26666666666668
+    },
+    "missing_at_last_due_delta": 1,
+    "extra_package_seconds": 13.233333333333333,
+    "native_ledger_sha256": "7bb075259f07795dbdfad01ff858bcb2b1f6a5b357bc13ae72bc14094c1bbc52",
+    "scope": "Diagnostic schedule from simulation epoch zero. Primary scores use the original per-birth deadlines. A later delivery after the held job is an observed shift. It does not establish exclusive causation.",
+    "formal_rank": null,
+    "admitted": false
+  },
+  "calendar_policy": {
+    "ticks_per_second": 60,
+    "epoch": "simulation_start",
+    "first_due_tick": 4500,
+    "cadence_ticks": 4500,
+    "tolerance_ticks": 60,
+    "fixed_due_ticks": [
+      4500,
+      9000,
+      13500
+    ],
+    "origin": {
+      "propagation_tolerance_s": "option",
+      "first_due_s": "brief",
+      "cadence_s": "brief"
+    },
+    "default_reference_sha256": "b7d0642dbcdcaa0c193d7a76502efa337cf0a4127c766bdad20aaeb090bfbb70",
+    "default_basis": "First due 75 s. Cadence from median of 15 adjacent reference spacings at seed 200. Later delivery threshold one second. Defaults are development assumptions.",
+    "rule": "strictly later than deadline",
+    "scope": "Diagnostic schedule from simulation epoch zero. Primary scores use the original per-birth deadlines. A later delivery after the held job is an observed shift. It does not establish exclusive causation."
+  },
+  "formal_rank": null,
+  "admitted": false
+}

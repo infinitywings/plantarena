@@ -1,0 +1,403 @@
+{
+  "source": "137e2f783f78c368c4c44f2296572b7517d9280e86352f90b179692fb237ffa0",
+  "script": "c88edc6d090b5e60d84352f07a1e0c24269e76c0f36c6279842b0dd7e63fbe09",
+  "production_eligible": false,
+  "customer_release": false,
+  "scope": "Bounded transport and support at 10 Hz only. Robot commands at 120 Hz. No full-run claim.",
+  "start": "2026-12-22T03:05:31.653077",
+  "point": {
+    "clock": {
+      "credited": 18000,
+      "dispatch_sha256": "155b2c4cf4d0c809ae3b267e567443ff52fb834e97d0a16e5ee34e14e0859203",
+      "peak_rad": 5.959529891796933e-08,
+      "max_wait_ms": 4.6791,
+      "origin_step": 382,
+      "repeated_at_camera_steps": 738,
+      "command_rows_checked": 18000,
+      "unconfirmed_command_rows": 0
+    },
+    "confirmed_sha256": "191d8c4e7f88747c005e9b69bdcfdac662aa56444ff798b789f995082b2868e9",
+    "prior_pending": 0,
+    "states": {
+      "observations": 1500,
+      "bodies": {
+        "A000": {
+          "active_owners": [
+            [
+              1,
+              "EXT_A"
+            ],
+            [
+              21,
+              "transit:t00001"
+            ],
+            [
+              61,
+              "IN_A"
+            ],
+            [
+              259,
+              "transit:t00004"
+            ],
+            [
+              299,
+              "FILL_A"
+            ],
+            [
+              812,
+              "transit:t00029"
+            ],
+            [
+              852,
+              "CAP_A"
+            ],
+            [
+              1172,
+              "transit:t00043"
+            ],
+            [
+              1211,
+              "WEIGH_A"
+            ],
+            [
+              1280,
+              "transit:t00048"
+            ],
+            [
+              1320,
+              "ACC1_A"
+            ],
+            [
+              1372,
+              "transit:t00051"
+            ],
+            [
+              1412,
+              "ACC2_A"
+            ],
+            [
+              1462,
+              "transit:t00055"
+            ]
+          ],
+          "minimum_support_N": 1.0993118286132812,
+          "unsupported": [],
+          "peak_delta_m": 0.0040621757692080075,
+          "travel_m": 3.3744949436453355,
+          "start": [
+            4.549999713897705,
+            -0.3500000238418579,
+            0.8399999141693115
+          ],
+          "end": [
+            1.175762414932251,
+            -0.34936895966529846,
+            0.8400000333786011
+          ],
+          "controller": "ACC2_A",
+          "support": [
+            "ACC2_A",
+            "PICK_A"
+          ],
+          "contents_kg_kg_J": [
+            1.0065223793228923,
+            5.715769042806511e-07,
+            145012.2381420638
+          ]
+        },
+        "B000": {
+          "active_owners": [
+            [
+              1,
+              "EXT_B"
+            ],
+            [
+              316,
+              "transit:t00007"
+            ],
+            [
+              356,
+              "IN_B"
+            ],
+            [
+              554,
+              "transit:t00015"
+            ],
+            [
+              594,
+              "FILL_B"
+            ],
+            [
+              1115,
+              "transit:t00040"
+            ],
+            [
+              1155,
+              "CAP_B"
+            ],
+            [
+              1475,
+              "transit:t00054"
+            ]
+          ],
+          "minimum_support_N": 1.0887441635131836,
+          "unsupported": [],
+          "peak_delta_m": 0.004062175761664721,
+          "travel_m": 2.22489362097704,
+          "start": [
+            4.549999713897705,
+            -0.75,
+            0.839999794960022
+          ],
+          "end": [
+            2.3253626823425293,
+            -0.7498786449432373,
+            0.8400000333786011
+          ],
+          "controller": "CAP_B",
+          "support": [
+            "CAP_B",
+            "WEIGH_B"
+          ],
+          "contents_kg_kg_J": [
+            1.0056352616284576,
+            1.1852487827688705e-06,
+            145265.5889077673
+          ]
+        }
+      },
+      "tool_max_from_first_observed_m": 8.772937639428402e-06,
+      "action_counts": {
+        "arm_token": {
+          "HOME:startup": 1500
+        },
+        "motion": {
+          "HOME": 85,
+          "None": 1415
+        },
+        "gripper": {
+          "OPEN": 1500
+        },
+        "handling": {
+          "HOME": 85,
+          "IDLE": 1415
+        },
+        "proof": {
+          "IDLE": 1500
+        }
+      },
+      "weigh_claims": {
+        "A": {
+          "A000": {
+            "tick": 74880,
+            "reported_gross_kg": 1.1324198927313773,
+            "reported_lid_present": true,
+            "precheck_ok": true
+          }
+        },
+        "B": {}
+      },
+      "pick_proofs": {}
+    }
+  },
+  "band": {
+    "clock": {
+      "credited": 18000,
+      "dispatch_sha256": "155b2c4cf4d0c809ae3b267e567443ff52fb834e97d0a16e5ee34e14e0859203",
+      "peak_rad": 5.959529891796933e-08,
+      "max_wait_ms": 72.8771,
+      "origin_step": 382,
+      "repeated_at_camera_steps": 794,
+      "command_rows_checked": 18000,
+      "unconfirmed_command_rows": 0
+    },
+    "confirmed_sha256": "191d8c4e7f88747c005e9b69bdcfdac662aa56444ff798b789f995082b2868e9",
+    "prior_pending": 0,
+    "states": {
+      "observations": 1500,
+      "bodies": {
+        "A000": {
+          "active_owners": [
+            [
+              1,
+              "EXT_A"
+            ],
+            [
+              21,
+              "transit:t00001"
+            ],
+            [
+              61,
+              "IN_A"
+            ],
+            [
+              259,
+              "transit:t00004"
+            ],
+            [
+              299,
+              "FILL_A"
+            ],
+            [
+              812,
+              "transit:t00029"
+            ],
+            [
+              852,
+              "CAP_A"
+            ],
+            [
+              1172,
+              "transit:t00043"
+            ],
+            [
+              1211,
+              "WEIGH_A"
+            ],
+            [
+              1280,
+              "transit:t00048"
+            ],
+            [
+              1320,
+              "ACC1_A"
+            ],
+            [
+              1372,
+              "transit:t00051"
+            ],
+            [
+              1412,
+              "ACC2_A"
+            ],
+            [
+              1462,
+              "transit:t00055"
+            ]
+          ],
+          "minimum_support_N": 1.0993118286132812,
+          "unsupported": [],
+          "peak_delta_m": 0.0040621757692080075,
+          "travel_m": 3.3744949436453355,
+          "start": [
+            4.549999713897705,
+            -0.3500000238418579,
+            0.8399999141693115
+          ],
+          "end": [
+            1.175762414932251,
+            -0.34936895966529846,
+            0.8400000333786011
+          ],
+          "controller": "ACC2_A",
+          "support": [
+            "ACC2_A",
+            "PICK_A"
+          ],
+          "contents_kg_kg_J": [
+            1.0065223793228923,
+            5.715769042806511e-07,
+            145012.2381420638
+          ]
+        },
+        "B000": {
+          "active_owners": [
+            [
+              1,
+              "EXT_B"
+            ],
+            [
+              316,
+              "transit:t00007"
+            ],
+            [
+              356,
+              "IN_B"
+            ],
+            [
+              554,
+              "transit:t00015"
+            ],
+            [
+              594,
+              "FILL_B"
+            ],
+            [
+              1115,
+              "transit:t00040"
+            ],
+            [
+              1155,
+              "CAP_B"
+            ],
+            [
+              1475,
+              "transit:t00054"
+            ]
+          ],
+          "minimum_support_N": 1.0887441635131836,
+          "unsupported": [],
+          "peak_delta_m": 0.004062175761664721,
+          "travel_m": 2.22489362097704,
+          "start": [
+            4.549999713897705,
+            -0.75,
+            0.839999794960022
+          ],
+          "end": [
+            2.3253626823425293,
+            -0.7498786449432373,
+            0.8400000333786011
+          ],
+          "controller": "CAP_B",
+          "support": [
+            "CAP_B",
+            "WEIGH_B"
+          ],
+          "contents_kg_kg_J": [
+            1.0056352616284576,
+            1.1852487827688705e-06,
+            145265.5889077673
+          ]
+        }
+      },
+      "tool_max_from_first_observed_m": 8.772937639428402e-06,
+      "action_counts": {
+        "arm_token": {
+          "HOME:startup": 1500
+        },
+        "motion": {
+          "HOME": 85,
+          "None": 1415
+        },
+        "gripper": {
+          "OPEN": 1500
+        },
+        "handling": {
+          "HOME": 85,
+          "IDLE": 1415
+        },
+        "proof": {
+          "IDLE": 1500
+        }
+      },
+      "weigh_claims": {
+        "A": {
+          "A000": {
+            "tick": 74880,
+            "reported_gross_kg": 1.1324198927313773,
+            "reported_lid_present": true,
+            "precheck_ok": true
+          }
+        },
+        "B": {}
+      },
+      "pick_proofs": {}
+    }
+  },
+  "commands_complete": true,
+  "exact_command_match": true,
+  "exact_state_match": true,
+  "prior_process_match": true,
+  "end": "2026-12-22T03:06:04.898215"
+}

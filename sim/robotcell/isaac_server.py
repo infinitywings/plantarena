@@ -74,6 +74,8 @@ def main():
     cell = None
     wet_display = None
     bridge = None
+    synchronize_home = False
+    home_released = False
     recorder = None
     timeline = omni.timeline.get_timeline_interface()
     trace = []
@@ -115,7 +117,13 @@ def main():
             cell=NativeFactoryCell(stage,spec,args.output,args.fault,coupling_config=coupling)
         elif args.task == "plantwide":
             from sim.plantwide.robot_coupling import CoupledTendingCell
+            from sim.robotcell import handoff_start
             coupling=json.loads(args.plant_config.read_text())
+            synchronize_home = handoff_start.enabled(coupling)
+            if synchronize_home and (args.controller != 'external_topics' or args.fault != 'none'
+                                      or spec['physics_dt_s'] != 1/60 or args.plant_seed is not None
+                                      or args.jobs is not None):
+                raise ValueError('The registered handoff timing trial requires its original external controller and workload')
             if coupling.get('process_backend')=='openmodelica':
                 from sim.processnet.robot_coupling import FactoryTendingCell
                 CoupledTendingCell=FactoryTendingCell
@@ -163,6 +171,7 @@ def main():
         if args.controller=="in_process":
             node.create_subscription(JointState, f'/{spec["ros_namespace"]}/joint_states', on_state, 10)
         def tick():
+            nonlocal home_released
             for _ in range(4):rclpy.spin_once(node, timeout_sec=0)
             # The external controller follows /clock. If its ROS executor stalls,
             # let it catch up in wall time before advancing another physics step.
@@ -186,6 +195,17 @@ def main():
             if bridge and timeline.is_playing():bridge.step()
             if cell and timeline.is_playing():
                 cell.step()
+                if synchronize_home and not home_released and bridge is not None:
+                    now=SimulationManager.get_simulation_time
+                    if handoff_start.tick(now()) >= handoff_start.TICK:
+                        state=cell.state()
+                        # Resend the one measured state to a late subscriber.
+                        # This adds no physics step or participant release.
+                        def resend():
+                            cell.publisher.publish(String(data=json.dumps(state)))
+                        handoff_start.gate(args.output,state,now,lambda:rclpy.spin_once(node,timeout_sec=.01),
+                                           resend,controller_trace,bridge.command_trace)
+                        home_released=True
                 if wet_display:wet_display.refresh()
             if recorder and timeline.is_playing():recorder.step()
         def wait(predicate, seconds=60):
@@ -253,6 +273,8 @@ def main():
         while app.is_running() and time.monotonic() < deadline and not (args.stop_file and args.stop_file.exists()):
             tick()
             if args.task=='native_factory' and cell.local_time()>=coupling['max_sim_seconds']:break
+        if synchronize_home and not home_released:
+            raise RuntimeError('Missing handoff synchronization receipt')
         if cell:
             cell.save()
         if wet_display:
