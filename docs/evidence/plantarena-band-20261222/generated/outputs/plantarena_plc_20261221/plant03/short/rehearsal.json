@@ -1,0 +1,260 @@
+{
+    "id":  "s1_v4_stop_rehearsal",
+    "lineage":  "S1 v4 two-order rehearsal only. Early stop at 400 s and 10 s hold. Campaign gate stays open.",
+    "command_override_lane":  "A",
+    "command_override_start_tick":  1200,
+    "command_override_end_tick":  3600,
+    "command_override_value":  1,
+    "clock_ticks_per_second":  600,
+    "centering_fixture":  "servo side locators with passive X-axis rollers; guide horizontal position while allowing liquid weight to remain on the weighing support",
+    "roller_radius_m":  0.01,
+    "roller_length_m":  0.08,
+    "roller_mass_kg":  0.02,
+    "roller_bearing":  "ideal passive revolute joint; no motor, pose reset or fixed payload constraint",
+    "weight_instrument":  "ideal summed support wrench from belt and centering contacts, including tangential friction; no contents-ledger input",
+    "tracer_model":  "finite buffer/hose/cup inventories; bidirectional upwind advection with noEvent at zero flux; trace does not change carrier properties",
+    "additional_dilution_check":  "finite0.1kg pure-carrier inlet/lane at0.02kg/s during5..10s; conservation and a changed outlet fraction required",
+    "mechanical_gravity_m_s2":  9.81,
+    "clamp_stability_s":  0.3,
+    "maximum_wet_check_wall_s_per_run":  180,
+    "station_index_definition":  "optical/geometrical nest position; belt or clamp support is an independent measurement and custody audit",
+    "fault_stop_policy":  "stop and preserve the native case on an absorbing station FAULT; never wait for a production endpoint it cannot reach",
+    "numerical_packet_limits_kg_kg_J":  [
+                                            1E-09,
+                                            1E-14,
+                                            1E-05
+                                        ],
+    "numerical_total_limits_kg_kg_J":  [
+                                           1E-07,
+                                           1E-12,
+                                           0.2
+                                       ],
+    "numerical_policy":  "a signed tiny cumulative increment is recorded in a separate nonmaterial numerical account, without changing FMU counters or physical contents; larger or accumulating discrepancies fail",
+    "status":  "component_plan_not_whole_production",
+    "lanes":  [
+                  "A",
+                  "B"
+              ],
+    "bodies_per_lane":  9,
+    "approach_beam_distance_m":  0.05,
+    "approach_beam_half_width_m":  0.006,
+    "encoder_anchor_distance_m":  0.052,
+    "nest_sensor_tolerance_m":  0.015,
+    "body_stopped_tolerance_m_s":  0.01,
+    "full_receipt_boundary_margin_m":  0.015,
+    "endpoint_stability_s":  1,
+    "physics_dt_s":  0.008333333333333333,
+    "coupling_period_s":  0.1,
+    "control_period_s":  0.1,
+    "maximum_simulation_s":  10800.0,
+    "maximum_wall_s":  129600.0,
+    "initial_boundary":  "finite prepared-fluid commissioning inventory, not an executed upstream recipe; optional conservative incoming ports await batch integration",
+    "body_wall_m":  0.002,
+    "actual_inner_size_m":  [
+                                0.156,
+                                0.116,
+                                0.078
+                            ],
+    "actual_geometric_capacity_kg":  1.411488,
+    "cavity_volume_m3":  0.001411488,
+    "capacity_reference_density_kg_m3":  1000,
+    "operating_density":  "read from weakly compressible MSL liquid at nozzle; fixed-density geometric capacity above is a nominal drawing value",
+    "target_contents_kg":  1,
+    "early_close_contents_kg":  0.99,
+    "accepted_contents_error_kg":  0.02,
+    "settle_s":  0.6,
+    "jaw_open_center_offset_m":  0.115,
+    "jaw_stroke_m":  0.047,
+    "jaw_closed_indication_m":  0.04,
+    "jaw_speed_m_s":  0.09,
+    "nozzle_stroke_m":  0.06,
+    "nozzle_speed_m_s":  0.12,
+    "drive_force_limit_N":  15,
+    "drive_stiffness_N_m":  5000,
+    "drive_damping_N_s_m":  100,
+    "mass_residual_tolerance_kg":  1E-06,
+    "tracer_residual_tolerance_kg":  1E-11,
+    "energy_residual_tolerance_J":  2,
+    "fmi_reference_steps_s":  [
+                                  0.05,
+                                  0.025
+                              ],
+    "fmi_reference_step_difference_kg":  1E-05,
+    "fmi_reference_open_interval_s":  [
+                                          2,
+                                          20
+                                      ],
+    "fmi_reference_end_s":  30,
+    "minimum_tail_after_close_kg":  0.001,
+    "native_endpoint":  "Original A000 with original lid and received liquid reaches supported Q502, gripper actually releases/retracts; both first-lane fills/cap/prechecks present. Other WIP preserved. This is a coupled engineering increment, not goalcompletion.",
+    "cases":  [
+                  {
+                      "id":  "nominal",
+                      "change":  "none"
+                  }
+              ],
+    "scope":  "F2 native production-to-package commissioning: native R1 batch -\u003e receiver -\u003e gravity dosing heads -\u003e original bodies -\u003e closure/checkweigh -\u003e actual UR10/Q502 -\u003e supported export; finite commissioning orders only",
+    "package_profile":  "configs/design/reference_package_v3.json",
+    "capper_plan":  "configs/design/capping_commissioning_v3.json",
+    "capper_validation":  "outputs/materialflow_capping_20261202/matched_readback_v6.json",
+    "packaging_forged_target_body":  "A000",
+    "packaging_forged_max_scans":  20,
+    "downstream_proof_N":  2.0,
+    "downstream_proof_hold_s":  1.0,
+    "downstream_proof_displacement_limit_m":  0.0005,
+    "downstream_proof_min_failure_m":  0.002,
+    "downstream_proof_cutoff_m":  0.01,
+    "weigh_settle_s":  0.5,
+    "weigh_gross_tolerance_kg":  0.02,
+    "robot_transfer_profile":  "configs/design/robot_transfer_v2.json",
+    "factory_floor_center_m":  [
+                                   3.5,
+                                   0.5,
+                                   -0.05
+                               ],
+    "factory_floor_size_m":  [
+                                 11,
+                                 6,
+                                 0.1
+                             ],
+    "native_line":  {
+                        "build":  "outputs/rq_hfix_20261204/dual_build_v2",
+                        "input_bridge":  "outputs/wet_native_line_20261029/input_bridge_build_v4",
+                        "lines":  [
+                                      {
+                                          "program":  "R1,CIP,R2",
+                                          "start_s":  2.0
+                                      },
+                                      {
+                                          "program":  "R2,CIP,R1",
+                                          "start_s":  60.0
+                                      }
+                                  ],
+                        "lane_heads":  {
+                                           "A":  [
+                                                     1,
+                                                     "A"
+                                                 ],
+                                           "B":  [
+                                                     2,
+                                                     "B"
+                                                 ]
+                                       },
+                        "join_receiver_kg":  6.0,
+                        "maximum_join_s":  4000.0,
+                        "join_wall_timeout_s":  7200,
+                        "steady_local":  "SLT-HFIX",
+                        "step_wall_timeout_s":  900,
+                        "basis":  "S1 (W3a): the dual H-fix plant CPSWetHFix.DualFillingLineInputSLT, rebuilt with an 18,000 s horizon (dual_build_v2; horizon-only difference from the F1-qualified dual_build_v1, checked by sim/materialflow/s1_campaign.py), running the RQ-HFIX DC1 v1 programmes R1,CIP,R2 at 2 s on line 1 and R2,CIP,R1 at 60 s on line 2; each dry lane served by one head of its own line. W3b: join_rule first_batch (join once every line has released its first batch) with the release hold: each later batch waits at cool -\u003e release until its receiver has drained to the declared heel, in the plant PLC (gate C, setup/gen_plant_gc_plc.py) and in its twin (sim/materialflow/release_hold.py); the next recipe blends with the declared 1.75 kg planning heel (heel-compensated blend; no receiver drain or purge exists in this plant).",
+                        "qualified_build":  "outputs/rq_hfix_20261130/dual_build_v1",
+                        "join_rule":  "first_batch",
+                        "release_hold":  {
+                                             "declaration":  "docs/scenarios/S1_W3B_PER_BATCH_JOIN_20261204_EN.md#design",
+                                             "hold_point":  "cool_to_release",
+                                             "drained_receiver_kg":  1.99775,
+                                             "planning_heel_kg":  1.75,
+                                             "changeover":  "heel_compensated_blend"
+                                         }
+                    },
+    "s1_campaign":  {
+                        "declaration":  "docs/scenarios/S1_PREREQUISITES_DECLARATION_20261203_EN.md#D5",
+                        "maximum_simulation_s":  10800.0,
+                        "maximum_wall_s":  129600.0,
+                        "control":  {
+                                        "cell_control":  "plc_plant",
+                                        "dose_coupling":  true,
+                                        "robot_jobs":  "plc_bridge",
+                                        "robot_control":  "ros2_control"
+                                    },
+                        "profiles":  {
+                                         "unload_profile":  "configs/design/robot_unloading_v3.json",
+                                         "inspection_profile":  "configs/design/q502_retention_v9.json",
+                                         "boundary_supply":  "configs/design/boundary_supply_s1_v1.json",
+                                         "grip_hold_lock":  "configs/design/grip_hold_lock_v2.json"
+                                     },
+                        "flags":  {
+                                      "surface_rest_off":  true,
+                                      "scrap_tray_exchange":  true,
+                                      "arm_velocity_feedforward":  false,
+                                      "ros2_arm_velocity_feedforward":  true
+                                  },
+                        "demand_packages_per_h":  18.5,
+                        "campaign_simulation_s":  10800.0,
+                        "order_count":  56,
+                        "demand_basis":  "18.5 packages/h over 10,800 s = 55.5 packages, rounded up to 56 orders, 28 per lane",
+                        "supply_counts":  {
+                                              "bodies_per_lane":  {
+                                                                      "pre_placed":  9,
+                                                                      "external_stock":  21,
+                                                                      "total":  30,
+                                                                      "demand":  28,
+                                                                      "margin":  2
+                                                                  },
+                                              "lids_per_lane":  {
+                                                                    "magazine":  6,
+                                                                    "refill_pool":  24,
+                                                                    "total":  30,
+                                                                    "demand":  28,
+                                                                    "margin":  2
+                                                                },
+                                              "scrap_tray":  "3 lids with the S0-1N v4 exchange (q502_retention_v9 scrap_capacity_lids)"
+                                          },
+                        "wet_margins":  {
+                                            "source":  "RQ-HFIX DC1 v1 (outputs/rq_hfix_20261130/dc1_v1/line_res.csv; docs/evidence/rq-hfix-20261130/dc1_audit_v1_readback.json): the same programmes and starts, run standalone to 6,700.5 s",
+                                            "water_kg":  {
+                                                             "initial":  150.0,
+                                                             "used_line_1":  28.18,
+                                                             "used_line_2":  28.49,
+                                                             "final":  93.33,
+                                                             "margin":  93.33
+                                                         },
+                                            "stock_kg":  {
+                                                             "initial":  100.0,
+                                                             "used_line_1":  18.72,
+                                                             "used_line_2":  18.38,
+                                                             "final":  62.9,
+                                                             "margin":  62.9
+                                                         },
+                                            "waste_kg_per_line":  {
+                                                                      "initial":  0.5,
+                                                                      "final_line_1":  13.1,
+                                                                      "final_line_2":  13.04,
+                                                                      "high_alarm":  42.5,
+                                                                      "margin_line_1":  29.4,
+                                                                      "margin_line_2":  29.46
+                                                                  },
+                                            "receiver_kg_per_line":  {
+                                                                         "high_alarm":  42.5,
+                                                                         "dc1_max_line_1":  19.77,
+                                                                         "dc1_max_line_2":  19.13,
+                                                                         "whole_programme_before_join_line_1":  34.13
+                                                                     },
+                                            "product_kg_per_line":  {
+                                                                        "line_1":  {
+                                                                                       "R1":  18.26,
+                                                                                       "R2":  15.87
+                                                                                   },
+                                                                        "line_2":  {
+                                                                                       "R2":  16.29,
+                                                                                       "R1":  17.86
+                                                                                   }
+                                                                    },
+                                            "packages_per_lane_from_product":  {
+                                                                                   "A":  33,
+                                                                                   "B":  33,
+                                                                                   "demand":  28,
+                                                                                   "note":  "one head per line serves its lane; about 0.26 kg purge per head before its first package"
+                                                                               }
+                                        },
+                        "refusals_pending":  [
+                                                 "container ingress under the dry PLC (W4 identity slots)",
+                                                 "plant PLC regeneration for this plan (setup/gen_plant_gc_plc.py; order count 56 after W4)"
+                                             ]
+                    },
+    "planned_stop":  {
+                         "declaration":  "docs/scenarios/S1_W5_PLANNED_STOP_20261204_EN.md#design",
+                         "stop_at_s":  400,
+                         "hold_s":  10,
+                         "stop_timeout_s":  3600.0
+                     }
+}
