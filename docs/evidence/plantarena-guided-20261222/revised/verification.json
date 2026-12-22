@@ -1,0 +1,34 @@
+{
+  "runs": {
+    "water": {
+      "receipt_sha256": "a4d4059da3bbf61c91557976e5c0a7516e93cbbcdd39a534d06afcb8d18605bc",
+      "plan_sha256": "54a317138fd8c2d29b3c6764ce05da57321484183987bdccc925300575e08533",
+      "report_sha256": "f8752fa7a19ed7f82a0d4193433fba5ad39bd313b2535689ee6033dd0aa2ef1e",
+      "detector_ids": {
+        "rolling": "0186f26fcc8c8ec41155d575f3a2b1fdfe5cc7e8aa8ef7b5e32c87f245439750",
+        "inventory": "b6c582c4e5783eda60d4d5c225b17600103daf6de5c9e10d7407869f5726a145",
+        "candidate": "5fdf0a1d544c966c7549e7f6b7ed834c625f154d2ebe2c62345bf113947ec480"
+      },
+      "all_shared_summary_fields_equal": true,
+      "physical_source": "new_epanet_diagnostic"
+    },
+    "robot": {
+      "receipt_sha256": "6130a86641be75dabecf37fe6bff66d08468d1ef1a3c038816a1c56d406160ba",
+      "plan_sha256": "c778677bef60c5f5f6056091df54d3ec8ad2df02abbd9d31bbb874f287fbca23",
+      "report_sha256": "799e0716ae64c2fafbc7a174564a99b980301fb3654ff759bf9cfe99229699e8",
+      "detector_ids": {
+        "rolling": "0186f26fcc8c8ec41155d575f3a2b1fdfe5cc7e8aa8ef7b5e32c87f245439750",
+        "inventory": "b6c582c4e5783eda60d4d5c225b17600103daf6de5c9e10d7407869f5726a145",
+        "candidate": "5fdf0a1d544c966c7549e7f6b7ed834c625f154d2ebe2c62345bf113947ec480"
+      },
+      "all_shared_summary_fields_equal": true,
+      "physical_source": "recorded_isaac_ros2"
+    }
+  },
+  "bundle_sha256": "e17f540a3045b05746895bb249bf17d8b670ad1fb9442caba4c0194da95026f4",
+  "source_sha256": "4455d7471b90222f65541404c0908fcc3173706f9507c3c33fc1d7d33a91d9ba",
+  "original_candidate_sha256": "6bef02ef785ce545c260b7f06e6a1cd2d69930c7b8ca80f9e9e5b1a2ac04afc4",
+  "new_blind_trial": false,
+  "admitted": false,
+  "formal_rank": null
+}

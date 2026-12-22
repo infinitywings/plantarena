@@ -23,10 +23,11 @@ PARENT = ROOT/'docs/evidence/plantarena-family-20261222/PlantArena-family-source
 ZIP_PIN = 'ed341597acf94503c7a4c1099c43bbe0adca9b9315c10f5f7d66fa718df6e735'
 SOURCE_PIN = '399279e00724d8d414566b2ff0ff7c2a2c68f2fd7a89cca6a74bcb663d006b2b'
 ENGINE = '2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343'
-VERSION = 'plantarena.guided.source.v1'
+VERSION = 'plantarena.guided.source.v1.1'
 BUNDLE = 'PlantArena-guided-source.zip'
 OVERLAY = ('START_HERE.md', 'setup/guided_water.py', 'setup/plantarena.py',
-           'sim/profile_demo/guided_handoff.py', 'sim/profile_demo/guided_review.py')
+           'sim/profile_demo/guided_handoff.py', 'sim/profile_demo/guided_review.py',
+           'sim/profile_demo/guided_report.py')
 RENAME = {'START_HERE.md': 'FAMILY.md', 'sources.json': 'family-sources.json'}
 STAMP = (2026, 12, 22, 0, 0, 0)
 MODE = 0o100644 << 16

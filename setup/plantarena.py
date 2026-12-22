@@ -15,12 +15,48 @@ from sim.profile_demo import guided_handoff as robot, family_portable
 from sim.profile_demo.study_fairness import read, digest, identity, check
 from sim.profile_demo.guided_handoff import put, same
 
-VERSION='plantarena.guided.v1'
+VERSION='plantarena.guided.v1.1'
 WATER='new_epanet_diagnostic'
 LIMITS=dict(admitted=False,formal_rank=None)
 FILES=('setup/plantarena.py','setup/guided_water.py','sim/profile_demo/guided_handoff.py',
        'sim/profile_demo/guided_review.py','sim/profile_demo/family_portable.py',
-       'sim/profile_demo/family_contrasts.py')
+       'sim/profile_demo/family_contrasts.py','sim/profile_demo/guided_report.py')
+
+
+def water_origins(mapping,entries):
+    """The inner plan describes the translated text. Preserve provenance of the user's actual words."""
+    edits={e['field'] for e in mapping['edits']}
+    options=mapping['original']
+    labels=[]
+    for entry in entries:
+        row=dict(entry)
+        key=entry['field']
+        if key=='filters' and key in edits:
+            given=key in options
+            row.update(origin='explicit count option' if given else 'assumed count for unspecified parallel filters',
+                       uncertain=not given)
+        if key=='reserve_join' and key in edits:
+            row.update(origin='unknown in original brief, comparing both joins',uncertain=True)
+        elif len(row['values'])>1 and key in ('filters','outlets','reserve_join'):
+            row.update(origin='comparing alternatives',uncertain=True)
+        labels.append(row)
+    return labels
+
+
+def report_bytes(plan,study,pin):
+    summary=read(study/'summary.json')
+    if plan['domain']=='water':
+        from sim.profile_demo import family_report
+        details=plan['assumptions']
+        same(details['values'],water_origins(details['translated'],plan['plan']['panels'][0]['assumptions']),
+             'Original assumption labels')
+        same(details['translated']['original'],plan['request'],'Original user brief')
+        same(details['translated']['translated'],plan['plan']['panels'][0]['request'],'Translated input')
+        check(details['original']==plan['request']['brief'],'User description changed')
+        summary.update(brief=details['original'],assumptions=details['values'],plan_sha256=pin)
+        return family_report.render(summary).encode()
+    from sim.profile_demo import guided_report
+    return guided_report.render(plan,summary).encode()
 
 
 def source_map():
@@ -43,8 +79,11 @@ def prepare(request,candidate=None,source=None,record_sha256=None):
         detail=robot.freeze(request,candidate,source,record_sha256)
         if source==robot.LIVE:
             detail['native_pins']=robot.live_sources()
+            detail['launcher_pins']={k:digest(ROOT/k) for k in
+                                     ('setup/launch_guided_handoff.ps1','setup/runtime_lock.ps1')}
         cell=detail['design']['intake']['plan']['candidates'][0]
-        assumptions=dict(values=cell['assumptions'],origins=cell['origins'],evidence=source,
+        backend='Recorded Isaac Sim UR10 and ROS2' if source==robot.REPLAY else 'Fresh Isaac Sim UR10 and ROS2'
+        assumptions=dict(values=dict(cell['assumptions'],backend=backend),origins=cell['origins'],evidence=source,
                          interpretation='Ordinary startup. Confirm recorded settings before replay.')
         domain='robot'
     else:
@@ -54,7 +93,7 @@ def prepare(request,candidate=None,source=None,record_sha256=None):
         translated,panel=guided_water.interpret(request)
         check(panel['status']=='ready',panel.get('question','Clarify the service outcome'))
         detail=guided_water.s.envelope([panel],candidate)
-        assumptions=dict(original=original,translated=translated,values=panel['assumptions'],
+        assumptions=dict(original=original,translated=translated,values=water_origins(translated,panel['assumptions']),
                          settings=[c['spec'] for c in panel['cells']])
         domain='water'
     return dict(version=VERSION,domain=domain,source=source,request=request,assumptions=assumptions,
@@ -77,10 +116,14 @@ def portable(folder,receipt_pin,plan_pin):
     seal=folder/'receipt.json'
     check(folder.is_dir() and not folder.is_symlink() and not seal.is_symlink()
           and digest(seal)==receipt_pin,'Outer receipt SHA-256 mismatch')
-    check({p.name for p in folder.iterdir()}=={'plan.json','study','receipt.json'},'Unexpected run contents')
     r=read(seal)
     plan=read(folder/'plan.json')
-    check(plan['version']==VERSION and r['version']==VERSION and plan_pin==r['plan_sha256']==digest(folder/'plan.json')
+    current=plan['version']==VERSION
+    names={'plan.json','study','receipt.json'}|({'report.html'} if current else set())
+    check({p.name for p in folder.iterdir()}==names and all(not p.is_symlink() and not p.is_junction()
+          for p in folder.iterdir()),'Unexpected run contents')
+    check((current or plan['version']=='plantarena.guided.v1') and r['version']==plan['version']
+          and plan_pin==r['plan_sha256']==digest(folder/'plan.json')
           and r['domain']==plan['domain'] and r['source']==plan['source'] and
           all(r[k] is v and plan[k] is v for k,v in LIMITS.items()),'Changed study identity')
     body=plan['plan']
@@ -95,11 +138,15 @@ def portable(folder,receipt_pin,plan_pin):
         result=dict(verified=raw['verified'],**raw['primary'])
     else:
         check(plan['domain']=='robot' and plan['source']==body['source'],'Robot provenance')
+        check(current==('prehold_clock' in body),'Unbound robot comparison clock')
         raw=robot.verify(study,pin,body)
         result=dict(verified=True,scheduled=1,verified_pairs=1,withheld_pairs=0,failed_pairs=0,
                     scored_decisions=sum(v['decisions'] for v in raw['monitors'].values()),
                     primary=raw['primary'],fixed_calendar_new_misses=raw['calendar']['new_misses'],
                     prehold_identical=raw['prehold_identical'],causal_effect_established=False)
+    if current:
+        check(digest(folder/'report.html')==r['report_sha256'] and
+              (folder/'report.html').read_bytes()==report_bytes(plan,study,plan_pin),'Presentation drift')
     check(digest(seal)==receipt_pin and digest(folder/'plan.json')==plan_pin,'Run changed during review')
     return dict(**result,domain=plan['domain'],source=plan['source'],plan_sha256=plan_pin,
                 receipt_sha256=receipt_pin,study_sha256=pin,detector_ids=plan['detector_ids'],
@@ -128,15 +175,18 @@ def execute(folder,plan,record=None):
         if source==WATER:
             # Solver restores its working directory to a known writable place.
             os.chdir(parent)
-            subpin=family_study.execute(target,detail,show)
+            subpin=family_study.execute(target,detail,lambda m:show(dict(study=m)))
         else:
             subpin=robot.execute(target,detail,record)
         check(source_map()==approved['sources'] and digest(parent/'plan.json')==pin,'Sources changed during study')
+        with (parent/'report.html').open('xb') as f:
+            f.write(report_bytes(approved,target,pin))
         put(parent/'receipt.json',dict(version=VERSION,domain=plan['domain'],source=source,
+                                       report_sha256=digest(parent/'report.html'),
                                        plan_sha256=pin,study_sha256=subpin,
                                        elapsed_ns=time.perf_counter_ns()-start,**LIMITS))
         seal=digest(parent/'receipt.json')
-        show(dict(plan_sha256=pin,receipt_sha256=seal))
+        show(dict(plan_sha256=pin,receipt_sha256=seal,report='report.html'))
         return portable(parent,seal,pin)
     except Exception as error:
         put(parent/'failure.json',dict(stage='acquisition_or_review',reason=str(error)[:1000],

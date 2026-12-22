@@ -46,7 +46,7 @@ $brief = 'Monitor water delivery through a pump, filter and tank.'
 & $py -I -B $tool run --brief $brief --candidate ..\detector.json --output ..\water
 ```
 
-Read the assumptions emitted before the summary. Open `..\water\study\report.html` in a browser. A dependency deprecation warning may appear on stderr. The final JSON lists the two outer pins you need for verification.
+Read the assumptions emitted before the summary. Open `..\water\report.html` in a browser. It shows the original request and flags inferred counts and unknown connections. Inside `study`, the frozen water engine describes its translated request. A dependency deprecation warning may appear on stderr. The final JSON lists the two outer pins you need for verification.
 
 Describe **delivered quantity**, since this model only represents hydraulic resistance. English and Chinese intake support a 2–6 L/s total demand, 8–16 m³ storage, one or two parallel filters and one or two equally supplied outlets. Defaults are 4 L/s, 12 m³, one filter and one outlet. Use `--filters both`, `--outlets both` or `--reserve-join both` to compare alternatives when counts or placement are unspecified. If you provide a rate with two customers, state **total** demand. Serial filters, unequal demands and contaminant claims are outside this model. Review the translated text, defaults, possible joins, equipment graph and simulation profile in `plan.json`. Extra shortage is calculated for each outlet over 10-second intervals after warm-up. A 0.1 L increment qualifies. Two clear bins after restart are needed for recovery. See FAMILY.md for the earlier water interface and limits.
 
@@ -73,6 +73,8 @@ For either domain, replace `run` with `plan` and change `--output` to a new file
 ```
 
 ## Independent verification
+
+For the robot, open `..\robot\report.html` for a job-by-job timing and alarm breakdown. Each domain's top-level report is bound to the receipt and reconstructed during verification. The outer plan preserves what you wrote and what the planner inferred. The nested plan preserves the simulator's exact inputs.
 
 Keep the last JSON's `plan_sha256` and `receipt_sha256` separately. Supply the matching pair for each run. Copy the complete run directory before moving to another machine. A run with a `failure.json` or a missing receipt remains incomplete.
 

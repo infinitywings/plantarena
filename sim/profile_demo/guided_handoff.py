@@ -128,6 +128,7 @@ def freeze(request,candidate,source,record_pin):
     branches=[v['rules'][passive_rules.ROBOT] for v in rules.values()]
     check(all(x not in branches[:j] for j,x in enumerate(branches)),'Repeated robot rule')
     return dict(version=PROTOCOL,request=request,design=plan,source=source,record_sha256=record_pin,
+                prehold_clock='native_60_Hz',
                 profile_sha256=identity(profile),rules=rules,header=HEADER,arms=list(ROLES),
                 calendar=CALENDAR,allowance=dict(episodes=2,sim_ticks=2*end,scored=2*(end-warm),
                 wall_s=300,feedback='none',model_calls=0),**SCOPE)
@@ -216,8 +217,18 @@ def audit(study,plan,write=False):
                  if x!=y),end)
     held=physical['events']
     first_hold=held[0][0] if held else None
+    epoch={}
+    identical=prefix>=first_hold if first_hold is not None else prefix==end
+    if 'prehold_clock' in plan:
+        check(plan['prehold_clock']=='native_60_Hz','Unsupported event comparison clock')
+        marks=[calendar_review.tick(e['time_s']) for e in read(pair/'case/native/client/result.json')['events']
+               if e['event']=='handoff_hold_begin']
+        check((first_hold is None and not marks) or (len(marks)==1 and marks[0]//60==first_hold),
+              'Hold marker and scoring window disagree')
+        epoch['hold_start_tick']=marks[0] if marks else None
+        identical=prefix*60>=marks[0] if marks else prefix==end
     return dict(source=plan['source'],primary=physical['physical'],calendar=calendar,public_group=trace,
-                monitors=monitors,prehold_identical=(prefix>=first_hold if first_hold is not None else prefix==end),
+                monitors=monitors,prehold_identical=identical,**epoch,
                 first_different_sample_s=prefix if prefix<end else None,hold_start_bin_s=first_hold,
                 service_rule='Ceiling of stable delivery vs 75 s from birth. Fixed 75 s cadence is supplemental.',
                 scope='Ordinary startup. A difference before the hold prevents attributing changes solely to it.',
@@ -253,6 +264,7 @@ def verify(study,pin,expected):
     allowed={'pair','record','plan.json','summary.json','receipt.json',*(key+'.json' for key in plan['rules'])}
     if plan['source']==LIVE:
         allowed.add('acquisition')
+        check_runtime(study/'acquisition',plan['native_pins'])
         for role in ROLES:
             base=study/'acquisition'/role
             for name in RAW:
@@ -261,6 +273,7 @@ def verify(study,pin,expected):
             check(digest(manifest)==read(study/'record/record.json')['native'][role]['native_manifest_sha256'],
                   'Wrong live manifest')
             same(read(manifest)['source_hashes'],plan['native_pins'],'New run code differs from enrollment')
+            same(inventory(base/'native/source',''),plan['native_pins'],'Native source copy changed')
     check({p.name for p in study.iterdir()}==allowed,'Unexpected handoff contents')
     result=audit(study,plan)
     same(read(study/'summary.json'),result,'Changed outcome')
@@ -280,6 +293,20 @@ def live_sources():
     names.extend('configs/scenarios/'+name for name in
                  ('batchline_v1.json','plantwide_runtime_v1.json','plantwide_cip_v1.json'))
     return {k:digest(ROOT/k) for k in sorted(names)}
+
+
+def check_runtime(root,pins):
+    expected={key:pins['configs/robot/runtime/'+key] for key in ('pixi.toml','pixi.lock')}
+    ids=[]
+    for role in ROLES:
+        path=root/role/'native/runtime_inventory.json'
+        check(path.is_file() and not path.is_symlink(),'Missing robot runtime')
+        meta=read(path)
+        same(meta['runtime_file_hashes'],expected,'Robot package locks disagree with plan')
+        check(meta['gpu'] and meta['ros_packages'] and meta['packages'],'Incomplete robot environment')
+        ids.append(digest(path))
+    check(ids[0]==ids[1],'Unmatched robot runtime')
+    return ids[0]
 
 
 def launch(study,plan):
@@ -304,3 +331,4 @@ def launch(study,plan):
         same(manifest['source_hashes'],plan['native_pins'],'Acquisition source inventory')
         same(inventory(arm/'native/source',''),plan['native_pins'],'Runtime source snapshot')
         check(read(arm/'native/result.json')['passed'] is True,'Failed native robot arm')
+    check_runtime(root,plan['native_pins'])
