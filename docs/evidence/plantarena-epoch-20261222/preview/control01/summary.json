@@ -1,0 +1,249 @@
+{
+  "scope": "Offline liveness model and measured historical timing. No new trial.",
+  "protocol": {
+    "protocol": "4ef2bf0841336d0d8b9eae14b4ec5795afcaf56eb44c79fd393faeeba1d76649",
+    "sources": 56,
+    "other": 8,
+    "arms": 8,
+    "attempts_per_arm": 1
+  },
+  "preview_sha256": "4c4f25109bc0363eb28cdc260381ce1fe0c9a301b9b88350c50f25bddb7f4e92",
+  "controls": [
+    {
+      "synthetic": true,
+      "mode": "late_joint",
+      "gate_accepted": false,
+      "expected_timeout": true,
+      "reason": "Home dispatch not acquired within the startup wall budget",
+      "initial_control_available": true,
+      "simulated_wall_s": 120.0,
+      "physics_ticks_advanced": 0,
+      "same_tick_resends": 1111,
+      "latest_joint_seen": false,
+      "represented_action_acceptance": false,
+      "transitions": [
+        {
+          "event": "received_republished_cell_state",
+          "tick": 721,
+          "simulated_wall_s": 0.1
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "mode": "timely",
+      "gate_accepted": true,
+      "expected_timeout": false,
+      "reason": null,
+      "initial_control_available": true,
+      "simulated_wall_s": 0.13,
+      "physics_ticks_advanced": 0,
+      "same_tick_resends": 1,
+      "latest_joint_seen": true,
+      "represented_action_acceptance": false,
+      "transitions": [
+        {
+          "event": "received_republished_cell_state",
+          "tick": 721,
+          "simulated_wall_s": 0.1
+        },
+        {
+          "event": "wrong_job_rejected",
+          "tick": 721,
+          "simulated_wall_s": 0.11
+        },
+        {
+          "event": "empty_fixture_rejected",
+          "tick": 721,
+          "simulated_wall_s": 0.12
+        },
+        {
+          "event": "home_request_sent",
+          "tick": 721,
+          "simulated_wall_s": 0.13
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "mode": "queued_joint",
+      "gate_accepted": true,
+      "expected_timeout": false,
+      "reason": null,
+      "initial_control_available": true,
+      "simulated_wall_s": 0.32,
+      "physics_ticks_advanced": 0,
+      "same_tick_resends": 3,
+      "latest_joint_seen": true,
+      "represented_action_acceptance": false,
+      "transitions": [
+        {
+          "event": "received_republished_cell_state",
+          "tick": 721,
+          "simulated_wall_s": 0.1
+        },
+        {
+          "event": "received_queued_joint_state",
+          "tick": 721,
+          "simulated_wall_s": 0.3
+        },
+        {
+          "event": "wrong_job_rejected",
+          "tick": 721,
+          "simulated_wall_s": 0.3
+        },
+        {
+          "event": "empty_fixture_rejected",
+          "tick": 721,
+          "simulated_wall_s": 0.31
+        },
+        {
+          "event": "home_request_sent",
+          "tick": 721,
+          "simulated_wall_s": 0.32
+        }
+      ]
+    },
+    {
+      "synthetic": true,
+      "mode": "late_controller",
+      "gate_accepted": false,
+      "expected_timeout": true,
+      "reason": "Home dispatch not acquired within the startup wall budget",
+      "initial_control_available": false,
+      "simulated_wall_s": 120.0,
+      "physics_ticks_advanced": 0,
+      "same_tick_resends": 1111,
+      "latest_joint_seen": false,
+      "represented_action_acceptance": false,
+      "transitions": [
+        {
+          "event": "received_republished_cell_state",
+          "tick": 721,
+          "simulated_wall_s": 0.1
+        }
+      ]
+    }
+  ],
+  "historical": {
+    "verified": true,
+    "arms": 66,
+    "summary": {
+      "first_command": {
+        "min": 333,
+        "median": 396.5,
+        "max": 624,
+        "before": 66,
+        "at": 0,
+        "after": 0
+      },
+      "first_applied": {
+        "min": 335,
+        "median": 398.5,
+        "max": 626,
+        "before": 66,
+        "at": 0,
+        "after": 0
+      },
+      "first_controller_state": {
+        "min": 338,
+        "median": 406.0,
+        "max": 657,
+        "before": 66,
+        "at": 0,
+        "after": 0
+      },
+      "empty_rejection": {
+        "min": 596,
+        "median": 692.0,
+        "max": 967,
+        "before": 56,
+        "at": 1,
+        "after": 9
+      },
+      "home": {
+        "min": 594,
+        "median": 691.0,
+        "max": 966,
+        "before": 56,
+        "at": 3,
+        "after": 7
+      }
+    },
+    "all_three_at_least_ticks_before_gate": {
+      "0": 66,
+      "3": 66,
+      "30": 66,
+      "60": 66,
+      "120": 65,
+      "180": 65,
+      "240": 65
+    },
+    "minimum_margin_ticks": 64,
+    "matched_setting": [
+      {
+        "index": 11,
+        "role": "reference",
+        "seed": 203,
+        "jobs": 3,
+        "requested_s": 6.0,
+        "first_command": 404,
+        "first_applied": 406,
+        "first_controller_state": 421,
+        "prior_controller_ticks": 300,
+        "empty_rejection": 697,
+        "home": 695
+      },
+      {
+        "index": 11,
+        "role": "case",
+        "seed": 203,
+        "jobs": 3,
+        "requested_s": 6.0,
+        "first_command": 416,
+        "first_applied": 418,
+        "first_controller_state": 433,
+        "prior_controller_ticks": 288,
+        "empty_rejection": 674,
+        "home": 673
+      },
+      {
+        "index": 30,
+        "role": "reference",
+        "seed": 203,
+        "jobs": 3,
+        "requested_s": 6.0,
+        "first_command": 383,
+        "first_applied": 385,
+        "first_controller_state": 403,
+        "prior_controller_ticks": 318,
+        "empty_rejection": 711,
+        "home": 710
+      },
+      {
+        "index": 30,
+        "role": "case",
+        "seed": 203,
+        "jobs": 3,
+        "requested_s": 6.0,
+        "first_command": 390,
+        "first_applied": 392,
+        "first_controller_state": 407,
+        "prior_controller_ticks": 314,
+        "empty_rejection": 712,
+        "home": 710
+      }
+    ],
+    "historical_only": true,
+    "client_subscription_time_known": false,
+    "panels": {
+      "timing": "6bffbe5dd940a531f5cc7a86f362b3c3e97a9e0ab881dd25430c01853042a5dc",
+      "phase": "63ae960bafb5604db92fa97805f1c97b53414c14eac63d56bf0a59d9a41eaa1c",
+      "calendar": "29038b8000813fea5259a4d98f6830674d5880f3adce4f36135e8bc7ef99ccfc"
+    }
+  },
+  "history_sha256": "b57f091f3dc365f47f133fff8b76e00941a58522f90f80dae1cbd14e3a45520a",
+  "native_runs": 0,
+  "formal_rank": null,
+  "admitted": false
+}
