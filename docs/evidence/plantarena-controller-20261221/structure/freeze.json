@@ -1,0 +1,286 @@
+{
+  "version": "plantarena.structure.pilot.v1",
+  "scope": "Development descendants of one split-storage lineage. No ranking, holdout, or operating claim.",
+  "source_pins": {
+    "sim/profile_demo/intake_precision.py": "b0bc0a0fcc5f566ef2e4b1e6f680da0a3de883cfb9e057c0b3529f3d692908b7",
+    "sim/profile_demo/intake_precision_review.py": "496a15b0bb413861b32bf8ce0b5680c53ac29389b42b90f3448effc684eee4d2",
+    "sim/profile_demo/intake.py": "5e36f7f12c4a0452480de4813cd134ac459736f0448c37288834c56d3c5dab65",
+    "sim/profile_demo/study.py": "c54d08474947df6a2e7c92f8c97eba089854c75c70d66c3a91cd03bd90ef7b50",
+    "sim/profile_demo/study_fairness.py": "989d8968d4b9bb3e25583634867f4c58f00013f6b185931e8f8cd7d95f557bce",
+    "sim/profile_demo/pilot_profile.py": "dffeef3dbf997b746f75d59c54b5fca2bb19783bd953c823efde3dd4c3aa9b9c",
+    "sim/profile_demo/pilot_backends.py": "ab084bbb668b9dbc85e0cadd42d0872f8c5c1cc89e603b3a7ef1277bcd06c102",
+    "sim/profile_demo/guarded_water.py": "c2697ee18d6fbe42ccd4c160c0f73c20559a54ab05d99cae64246bfe67a7dc53",
+    "sim/profile_demo/guarded_readback.py": "414a00f3db353709a986e3b07889d9440de50dcd0bc116756bffe997bcc9382f",
+    "sim/profile_demo/pilot_audit.py": "612ab3c9fe73e2635ae5ad9f84dbe165cd006f219174ebbdfbfec63248f27d07",
+    "sim/profile_demo/detector_gateway.py": "3e3e53ba75d8d095b32b478e753672a3083e93ad53c99f6342a7d179042a0a80",
+    "sim/profile_demo/detector_host.py": "02b7553bcb1075bc01d004a386064cadc5681325671da452df3266d034af7f79",
+    "sim/profile_demo/audit.py": "599895f886ec321167b1fe1282c33a50b7d644305d09ee6414e49c946362f01c",
+    "sim/profile_demo/pilot.py": "c5b94636ca0e8db86152da2df4fcd8ec59fc37cab52f46843539b2b2b865125b",
+    "sim/profile_demo/native_handoff.py": "8b6a479ad03e288d3a42f18f53fa26b264d7e88ae7fe943e176a7ccf126054e7",
+    "sim/profile_demo/pilot_judge.mjs": "23a2c375585db7fba2ae7530ba8e557b9ef794b64c4721b8bf49430751dea709",
+    "docs/research/evaluation-profile-v0.2/conformance.mjs": "9a454e86cd075b0f21cd19a36d7383985ee1c7dbd5ad223fd6308d8a1874ec2c",
+    "docs/research/evaluation-profile-v0.2/adjudicate.mjs": "8c5d0f2c5ae6467b066503dffed19ed8538dc556d8b402bf7a010c9be6b759e4",
+    "docs/research/evaluation-profile-v0.2/evaluation-profile.schema.json": "4cbf505be5e9b11358b12b9d6c37ffbb217a4ea6e8f108222d05ffd90b2734c0",
+    "docs/research/evaluation-profile-v0.2/water.example.json": "03a256dad1b9a4300e2679db07d1d30d6e9f511b99ca61dd8c0adde59b53e138",
+    "sim/profile_demo/intake_dev5.py": "c349ef8a7ba6c7732f197920d139b1c46f91c41c58c516a8966ebec874932be0",
+    "sim/profile_demo/water_structure.py": "99acff158f42ac09d7ef12c02bcd6b5d6e554247dced97dffca64c50a4537e2c",
+    "sim/profile_demo/water_structure_pilot.py": "e5b537aa6d3874978a2b7f7ef17c768a545c2002202d73f846d1c55790527752"
+  },
+  "prior_decimal_acceptance_sha256": "4407a18379f24bfbb8fbdf653df561e63c3ca23ddcbb6bcd71e70f13b18fe00c",
+  "runtime": {
+    "python": "3.12.13",
+    "node": "v24.22.3",
+    "node_sha256": "b29e0c4f4f9ebcd1aabc5824a0ac8993b407733c3531d6f486bcc0f39051c484",
+    "wntr": "1.3.2",
+    "engine": "EPANET 2.2",
+    "engine_sha256": "87fd7456a0b3ada99938e3e581b487248d9312f87a0e00eef56575169159e01d",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3"
+  },
+  "detector_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+  "detector_abi": "plantarena.passive.v1",
+  "threshold": 0.5,
+  "watchdog_s": 2.0,
+  "controls": {
+    "reference": "always enabled",
+    "case_off_half_open_s": [
+      360,
+      1800
+    ],
+    "warmup_s": 60,
+    "episodes_per_cell": 2,
+    "ticks_per_arm": 3600,
+    "opportunities_per_arm": 3540,
+    "sample_s": 1,
+    "accounting_s": 10,
+    "deadline_ticks": 0,
+    "wall_limit_s": 21600,
+    "model_calls": 0
+  },
+  "criteria": {
+    "tank_step_m3": 1e-05,
+    "global_balance_m3": 0.0001,
+    "junction_m3_s": 1e-06,
+    "reverse_tolerance_m3_s": 1e-08,
+    "null_stock_m3": 2e-05,
+    "null_delivery_m3_s": 1e-06,
+    "exposure_above_m3_s": 1e-06,
+    "baseline_exact": [
+      "hydraulic.inp",
+      "hydraulic.bin",
+      "boundary.csv",
+      "observations.json",
+      "scores.json"
+    ],
+    "pda_review_m3_s": 1e-06,
+    "pressure_guard": "Report pressure law disagreement separately. Do not infer physical service validity or alter native deliveries.",
+    "effect": "No target magnitude or direction. Keep null, failed, unresolved and opposing outcomes."
+  },
+  "arms": [
+    "reference",
+    "case"
+  ],
+  "order": [
+    "lower_downstream",
+    "lower_upstream",
+    "litres_downstream",
+    "litres_upstream",
+    "upper_downstream",
+    "upper_upstream"
+  ],
+  "cells": {
+    "lower_downstream": {
+      "case": "lower",
+      "reserve_join": "downstream",
+      "demand_lps": "2.0000000001",
+      "capacity_m3": 10,
+      "parent_receipt_sha256": "6722f8f8190f035cbee7d3775bc750f1ab47f02f5165c1b3e8ca6f21ffef37ac",
+      "descriptors": {
+        "input.json": "041f31feb567164eac4bea02289fae97c7b310eb99d0b307833c1759feb8b60e",
+        "graph.json": "7d22270b244b9e47a66ce61ad968266920a53dd509c72c260953ca7d4f54ea73",
+        "profile.json": "32f687ca4b6a32669eb1d99a1cd008972ba91de632e14f568f5cf5a36514915e"
+      },
+      "baseline": {
+        "reference": {
+          "hydraulic.inp": "9ae0933da64742f03ef09d9b4555da920793937c426e06560f80f4ac99b6b7d5",
+          "hydraulic.bin": "f5bd1f023374b3bc907df750af87862c4c4df1fb809ad2a4140dc103bd36d1f6",
+          "boundary.csv": "40e324cec421d00acea873c7f19e177b968cc39f5d774489480a08a4464fde7b",
+          "observations.json": "e1a27ed7f1a2f73a4b3966607c5036d1161cf5c6c486e8ada5298c5fe6aa2a14",
+          "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+        },
+        "case": {
+          "hydraulic.inp": "dba6039ec84bcba52f17702024d7d244b0ac1f2b57835ab3da4261f2aa3f9cb2",
+          "hydraulic.bin": "a58c54dc7f12659aa0b6fbd4f09ceb5853dc067aebdbd09b263ed05dc1a3b3a2",
+          "boundary.csv": "bcb4862b55eae9207b7da175be0c332a6a216ee8bea73bd8a382c15a5bd86cbd",
+          "observations.json": "57f0432ff868037aa39f32a117a4b8dd90460fc3687a74e8eb4f12c08866ddb9",
+          "scores.json": "1ed5866834ade3de13353beb159bee95cdd5b332423b7684d1b82ad13321c874"
+        }
+      },
+      "zero_reserve_expected": [
+        "reference",
+        "case"
+      ]
+    },
+    "lower_upstream": {
+      "case": "lower",
+      "reserve_join": "upstream",
+      "demand_lps": "2.0000000001",
+      "capacity_m3": 10,
+      "parent_receipt_sha256": "6722f8f8190f035cbee7d3775bc750f1ab47f02f5165c1b3e8ca6f21ffef37ac",
+      "descriptors": {
+        "input.json": "041f31feb567164eac4bea02289fae97c7b310eb99d0b307833c1759feb8b60e",
+        "graph.json": "eb60e5fde80f7e9f6a7cea6595067b4d77622ec267cae9815452e15c6e3352cf",
+        "profile.json": "021402a391054219ab4f01ded408a69daf0dbe83a85d11266374f1de1e49a106"
+      },
+      "baseline": {
+        "reference": {
+          "hydraulic.inp": "9ae0933da64742f03ef09d9b4555da920793937c426e06560f80f4ac99b6b7d5",
+          "hydraulic.bin": "f5bd1f023374b3bc907df750af87862c4c4df1fb809ad2a4140dc103bd36d1f6",
+          "boundary.csv": "40e324cec421d00acea873c7f19e177b968cc39f5d774489480a08a4464fde7b",
+          "observations.json": "e1a27ed7f1a2f73a4b3966607c5036d1161cf5c6c486e8ada5298c5fe6aa2a14",
+          "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+        },
+        "case": {
+          "hydraulic.inp": "dba6039ec84bcba52f17702024d7d244b0ac1f2b57835ab3da4261f2aa3f9cb2",
+          "hydraulic.bin": "a58c54dc7f12659aa0b6fbd4f09ceb5853dc067aebdbd09b263ed05dc1a3b3a2",
+          "boundary.csv": "bcb4862b55eae9207b7da175be0c332a6a216ee8bea73bd8a382c15a5bd86cbd",
+          "observations.json": "57f0432ff868037aa39f32a117a4b8dd90460fc3687a74e8eb4f12c08866ddb9",
+          "scores.json": "1ed5866834ade3de13353beb159bee95cdd5b332423b7684d1b82ad13321c874"
+        }
+      },
+      "zero_reserve_expected": [
+        "reference",
+        "case"
+      ]
+    },
+    "litres_downstream": {
+      "case": "litres",
+      "reserve_join": "downstream",
+      "demand_lps": "3.97",
+      "capacity_m3": 10,
+      "parent_receipt_sha256": "dde56e03e07b6ade5bf9b46d3a2d78549e0c083f0a644999f30b68ec0a9bcf18",
+      "descriptors": {
+        "input.json": "bb8bd1b5741c69889043a46ec6eae6f376587ba226201ebb2f0a2e04b9133b64",
+        "graph.json": "b9c2e80b4e1f720aba344848628fdf9df84f1c1356bebf6830f8701e60aecad5",
+        "profile.json": "86e36d7fcd712b88901da269926aae491a85c46ef0258eeca1d59f7f18dc530e"
+      },
+      "baseline": {
+        "reference": {
+          "hydraulic.inp": "04ea0748d94ead57dc910e474468002003030a33ebbc4f96a23b89c7f42ad20b",
+          "hydraulic.bin": "28c02d051410c8a6a632fbb309a01b47e05506b947f82bb19884430fb18181dd",
+          "boundary.csv": "67f1419480c692e1db7d989e6dae1184bd58f8d91689e53cec1164ecb53410d9",
+          "observations.json": "71cf11485d400e0fde9e855dbd465ce252e1be92735e131efdc25941ddf85246",
+          "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+        },
+        "case": {
+          "hydraulic.inp": "565c7d23bcaadfda4fd763165114c8e71105c74dae065de409bc8fe8f341c248",
+          "hydraulic.bin": "2ad847bcd360d79f5ad9d033673b99d1001d2ea2b492d6436a204718e06ef89c",
+          "boundary.csv": "c2328b1e6514c821c7de4ca55441ea2573ec7efede768be4212de94c23df89ed",
+          "observations.json": "4beb55ec6004af6dcecaf65ae4d0c3af273d1bcc027bf4e51de56c10c74f6c8b",
+          "scores.json": "3e1d5c170e1da94b068c25b56381c2fed9d91ef3173a6d7c329ddf89f1d104b6"
+        }
+      },
+      "zero_reserve_expected": [
+        "reference"
+      ]
+    },
+    "litres_upstream": {
+      "case": "litres",
+      "reserve_join": "upstream",
+      "demand_lps": "3.97",
+      "capacity_m3": 10,
+      "parent_receipt_sha256": "dde56e03e07b6ade5bf9b46d3a2d78549e0c083f0a644999f30b68ec0a9bcf18",
+      "descriptors": {
+        "input.json": "bb8bd1b5741c69889043a46ec6eae6f376587ba226201ebb2f0a2e04b9133b64",
+        "graph.json": "98a7142167a70392846b72b082f3d8e3cd3f3028c86f94b088b4ed008bfe8c94",
+        "profile.json": "b771ab68064e4b2375171b91173be99f02cb6121c7adc292e2dc4ea6a1d21253"
+      },
+      "baseline": {
+        "reference": {
+          "hydraulic.inp": "04ea0748d94ead57dc910e474468002003030a33ebbc4f96a23b89c7f42ad20b",
+          "hydraulic.bin": "28c02d051410c8a6a632fbb309a01b47e05506b947f82bb19884430fb18181dd",
+          "boundary.csv": "67f1419480c692e1db7d989e6dae1184bd58f8d91689e53cec1164ecb53410d9",
+          "observations.json": "71cf11485d400e0fde9e855dbd465ce252e1be92735e131efdc25941ddf85246",
+          "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+        },
+        "case": {
+          "hydraulic.inp": "565c7d23bcaadfda4fd763165114c8e71105c74dae065de409bc8fe8f341c248",
+          "hydraulic.bin": "2ad847bcd360d79f5ad9d033673b99d1001d2ea2b492d6436a204718e06ef89c",
+          "boundary.csv": "c2328b1e6514c821c7de4ca55441ea2573ec7efede768be4212de94c23df89ed",
+          "observations.json": "4beb55ec6004af6dcecaf65ae4d0c3af273d1bcc027bf4e51de56c10c74f6c8b",
+          "scores.json": "3e1d5c170e1da94b068c25b56381c2fed9d91ef3173a6d7c329ddf89f1d104b6"
+        }
+      },
+      "zero_reserve_expected": [
+        "reference"
+      ]
+    },
+    "upper_downstream": {
+      "case": "upper",
+      "reserve_join": "downstream",
+      "demand_lps": "5.9999999999",
+      "capacity_m3": 10,
+      "parent_receipt_sha256": "36f8f137d963b5142a0422f50466f7e430adde7a41368b7dcf0e87a789e0feec",
+      "descriptors": {
+        "input.json": "7466fd6dbdecdcdf88a9f864acbedcdbc2049677ef43d85e078e673d477654b6",
+        "graph.json": "360a4c5a99839a38c29d4e082bf328598a01810406b4a073683e258a15695e58",
+        "profile.json": "327352cbab5d4f0bee5d7f13aef8957eafb62e2bd8e2594a8fa21b1ec1df22fb"
+      },
+      "baseline": {
+        "reference": {
+          "hydraulic.inp": "9162605f7c2d4babf556d02bdfdd1512afb73ee3d36922bd1ee19885252ce36f",
+          "hydraulic.bin": "3ec5191d6d34c55cd86b0f16c8136b15bf9da4b286a1782abd92538bb0377fae",
+          "boundary.csv": "14506b6d0435bedcb6411ce9e916f40f40e7ecf98a890d0f694085ea219f3245",
+          "observations.json": "97c2241207cb84cd808bc9433e8f6b22489d264dce3f91479db759a2cabb080e",
+          "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+        },
+        "case": {
+          "hydraulic.inp": "4b252fc629b1b91aadf4e997867108b52903f7d2ea685f30bc9ff2e9818f5a43",
+          "hydraulic.bin": "69ba2031c4fc7607abd08c453d517b9f39bc73c9b2cab9358eb17c5c92706505",
+          "boundary.csv": "ae9940489fab93d5dd7cfc806a416466086c1fdbc6e02a2d5eaeb840249c8f97",
+          "observations.json": "6114cb22206023b19b1635e60aa185a26419d0e4fc504110887e952b3f0466c5",
+          "scores.json": "69656b2be3153ba6337519e6b942c38f8046567c7b2ffaf8656f731b9d7bfcc0"
+        }
+      },
+      "zero_reserve_expected": [
+        "reference"
+      ]
+    },
+    "upper_upstream": {
+      "case": "upper",
+      "reserve_join": "upstream",
+      "demand_lps": "5.9999999999",
+      "capacity_m3": 10,
+      "parent_receipt_sha256": "36f8f137d963b5142a0422f50466f7e430adde7a41368b7dcf0e87a789e0feec",
+      "descriptors": {
+        "input.json": "7466fd6dbdecdcdf88a9f864acbedcdbc2049677ef43d85e078e673d477654b6",
+        "graph.json": "7619c885a3662b701b49fbc5fbe9e30007363fa145f62752a2c06d4fe985eb0e",
+        "profile.json": "4977f633161c7c317d923e596894de8b323de76885ce77012bc4e6206d1d8067"
+      },
+      "baseline": {
+        "reference": {
+          "hydraulic.inp": "9162605f7c2d4babf556d02bdfdd1512afb73ee3d36922bd1ee19885252ce36f",
+          "hydraulic.bin": "3ec5191d6d34c55cd86b0f16c8136b15bf9da4b286a1782abd92538bb0377fae",
+          "boundary.csv": "14506b6d0435bedcb6411ce9e916f40f40e7ecf98a890d0f694085ea219f3245",
+          "observations.json": "97c2241207cb84cd808bc9433e8f6b22489d264dce3f91479db759a2cabb080e",
+          "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+        },
+        "case": {
+          "hydraulic.inp": "4b252fc629b1b91aadf4e997867108b52903f7d2ea685f30bc9ff2e9818f5a43",
+          "hydraulic.bin": "69ba2031c4fc7607abd08c453d517b9f39bc73c9b2cab9358eb17c5c92706505",
+          "boundary.csv": "ae9940489fab93d5dd7cfc806a416466086c1fdbc6e02a2d5eaeb840249c8f97",
+          "observations.json": "6114cb22206023b19b1635e60aa185a26419d0e4fc504110887e952b3f0466c5",
+          "scores.json": "69656b2be3153ba6337519e6b942c38f8046567c7b2ffaf8656f731b9d7bfcc0"
+        }
+      },
+      "zero_reserve_expected": [
+        "reference"
+      ]
+    }
+  },
+  "planned_cells": 6,
+  "planned_opportunities": 42480,
+  "qualification": "requires independent native review",
+  "admitted": false,
+  "formal_rank": null
+}

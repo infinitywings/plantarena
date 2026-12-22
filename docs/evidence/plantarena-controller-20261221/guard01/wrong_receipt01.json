@@ -1,0 +1,10 @@
+{
+  "version": "plantarena.dev5.guarded_demand.v1",
+  "status": "invalid_evidence",
+  "verified_original": false,
+  "admitted": false,
+  "physical_comparison": null,
+  "formal_rank": null,
+  "error": "ValueError",
+  "detail": "External receipt mismatch"
+}
