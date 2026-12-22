@@ -1,0 +1,94 @@
+{
+  "config": {
+    "version": "s1.wet_startup_prime.v1",
+    "scope": "wet_only_development",
+    "whole_testbed_qualified": false,
+    "assay": false,
+    "customer_release": false,
+    "clock_hz": 10,
+    "join_tick": 29318,
+    "stop_tick": 30820,
+    "wall_limit_s": 1200,
+    "arms": [
+      "reference",
+      "prime"
+    ],
+    "b_cup": {
+      "absent_ticks": 20,
+      "high_ticks": 30,
+      "target_kg": 0.25,
+      "capacity_kg": 0.35,
+      "reserve_kg": 0.3,
+      "settle_ticks": 60,
+      "clearance_ticks": 30,
+      "scale_resolution_kg": 0.001
+    },
+    "windows": {
+      "A": [
+        [
+          29686,
+          30035
+        ],
+        [
+          30382,
+          30734
+        ]
+      ],
+      "B": [
+        [
+          29686,
+          30042
+        ],
+        [
+          30389,
+          30749
+        ]
+      ]
+    },
+    "limits": {
+      "kg": [
+        0.98,
+        1.02
+      ],
+      "share": {
+        "A": [
+          0.27,
+          0.33
+        ],
+        "B": [
+          0.57,
+          0.63
+        ]
+      },
+      "marker_per_stock_kg": 2e-06,
+      "unassigned_kg": 1e-08,
+      "mass_kg": 1e-06,
+      "tracer_kg": 1e-11,
+      "energy_J": 2
+    },
+    "sensitivity": {
+      "share_pp": 0.25,
+      "hose_inventory_fraction": 0.05,
+      "dose_kg": 0.001
+    },
+    "basis": "Original first two PLC requests of each lane from guarded QA. Standard W3b 0.25 kg prime cutoff. Single simulated 0.35 kg catch vessel reserved for B. Engineering development assumptions include a conservative 0.30 kg startup allowance, 1 g totalizer, six seconds for tail, three seconds for index, scripted presence and independent high switch. Sensor stress and displaced heel sensitivity are hypothetical. No assay or qualification. No extra packages, automatic retries, shift in package windows or unrecorded discharge.",
+    "inputs": {
+      "configs/design/robot_packaging_native_line_hfix_s1_v2.json": "0fc7f6d22bd38c1bde030ef8f4ea306a6837a69be9d7852157a9e8be1b34d08a",
+      "outputs/rq_hfix_20261204/dual_build_v2/manifest.json": "f7f86e2d63591464638d5136c82430d5556af38b0fc3af0b7e0199d91fce73ce",
+      "outputs/wet_native_line_20261029/input_bridge_build_v4/manifest.json": "2e0b45fc2943e25f4cc3d11838b8a9a9511e806cc8b8ef33d877c74a57307f5b",
+      "outputs/s1_release_20261221/trial01/short/run01/attempt_1/native_line/wet_plc_trace.jsonl": "3af046145967508566c66d8f2ea0a660b2804e4f0e9a89cca9ccb1f350391d43"
+    }
+  },
+  "sources": {
+    "setup/run_s1_wet_prime.py": "06a515612fd90423fe42adf70aab4542f37c1e513931e96614eebf8862234a6b",
+    "configs/design/s1_wet_startup_prime_v1.json": "4a99ae26a066077c40a72ee1c30d1cae2e184d39bed260b40364b64dd05f7059",
+    "setup/launch_s1_wet_prime.ps1": "7b71a32d79e28341bf78ca60245b92d80e2589939149dba0595c39b063d0ac12",
+    "sim/materialflow/release_hold.py": "2bce9e49cf6e86047b0d8a2320550bf6633d783a99227a2d9a67f913340eaa1d",
+    "sim/materialflow/dose_grant.py": "e2e992e695e82bfee80797836a3e39d0bcc71d05fd39acb58c815c186e319ad9",
+    "sim/materialflow/recipe_plc.py": "b275b5aa27660c7ae2d3621b6500c82fcd627955054c1280a93bc2e2ef887ac8",
+    "sim/materialflow/native_line_worker.py": "291666add62447e836fb683cd64b92cfce56aeea41922540f84ab059e157bee2",
+    "sim/materialflow/line_channels.py": "dad38cf125504c6fb6d80cc62c1dee65c1928659c67dbab9bdff7102d17d969a",
+    "sim/processnet/native_io.py": "92f90848ed095b4be03ee26526973f7d8d374bb90e9a34eef02f9ee454b38fe7"
+  },
+  "python": "3.13.13 (main, May 10 2026, 19:26:54) [Clang 22.1.3 ]"
+}
