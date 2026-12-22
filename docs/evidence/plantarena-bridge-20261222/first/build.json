@@ -1,0 +1,21 @@
+{
+  "version": "plantarena.bridge.source.v1",
+  "bundle": "PlantArena-bridge-source.zip",
+  "bundle_sha256": "c6f1712daa9f66bd44194322240fb1c321a145dba4c9cde1f8ac6361e097050c",
+  "bytes": 316275,
+  "members": 53,
+  "sources_sha256": "5d17aadda4f0a00b61f8f6440b84fd3d122c1428ce7fd6a23b18b35c3da78602",
+  "lock_sha256": "4be3c73d061e433ec508879d5a5cae235837e6f1d0d14727413f10af52f2805a",
+  "parent_sources_sha256": "d5cb31fa40a0f3ff3ac008c220950531f5bf8dcbba3e8df0097ff98e826b7117",
+  "inherited_unchanged": 44,
+  "added": 6,
+  "replaced": 2,
+  "third_party_notices": 54,
+  "separate_engine_sha256": "2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343",
+  "modified_engine_required_separately": true,
+  "native_robot": false,
+  "solver_binaries_included": 0,
+  "wheels_included": 0,
+  "admitted": false,
+  "formal_rank": null
+}
