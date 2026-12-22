@@ -149,6 +149,19 @@ The [roadmap](ROADMAP.md) tracks both the framework and plant work. The
 
 ## Quick start
 
+**Compare two detectors from a clean checkout.** On Windows x64 with CPython 3.12
+and pip, run the following from the repository root. This downloads six pinned
+dependencies from PyPI, replays four water-supply pairs and independently checks the
+scores. Open the printed HTML report. The [replay guide](distribution/plantarena-local/exam/REPLAY.md)
+also covers offline use and your own bounded JSON detector.
+
+```powershell
+py -3.12 -I -B distribution/plantarena-local/exam/replay_water.py --download
+```
+
+The default comparison requires 38 recorded result files to match exactly.
+The input archive contains existing simulations. The example has no formal ranking.
+
 **Check a real archived run without installing a simulator.** From this checkout,
 use Python 3.11 or newer. The reader recomputes package contents and the failed
 rail velocity test. A successful exit means the observations reproduced.

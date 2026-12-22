@@ -1,0 +1,1 @@
+{"rules": {"inspection_fixture_occupancy": {"op": "occupied_for", "samples": 20}, "stored_volume": {"fraction": 0.39, "op": "below_fraction"}}, "version": "plantarena.passive_rules.v1"}

@@ -1,0 +1,235 @@
+{
+  "version": "plantarena.fixed_rules.v1",
+  "status": "verified",
+  "all_monitors_complete": true,
+  "protocol_sha256": "2ee32c2f11b3c4b3cbf311763a1a9202d033d256b3373106536a64fa9441ef59",
+  "new_physical_runs": 0,
+  "executable_submissions": false,
+  "tracks": {
+    "fixed": {
+      "track": "fixed",
+      "comparable": true,
+      "planned_input_complete": true,
+      "budget": {
+        "planned_pairs": 2,
+        "unavailable_pairs": 0,
+        "episodes": 4,
+        "sim_ticks": 14400,
+        "scored": 14160,
+        "model_calls": 0,
+        "maximum_nodes_per_channel": 15,
+        "maximum_history": 120,
+        "virtual_deadline_ticks": 0
+      },
+      "ordered_input_sha256": "10dd7d81b9b26f374a055af8de4e007f7954d710f0a408c323181fd956c503df",
+      "participants": [
+        {
+          "id": "rolling",
+          "rule_sha256": "0186f26fcc8c8ec41155d575f3a2b1fdfe5cc7e8aa8ef7b5e32c87f245439750",
+          "budget": {
+            "planned_pairs": 2,
+            "unavailable_pairs": 0,
+            "episodes": 4,
+            "sim_ticks": 14400,
+            "scored": 14160,
+            "model_calls": 0,
+            "maximum_nodes_per_channel": 15,
+            "maximum_history": 120,
+            "virtual_deadline_ticks": 0
+          },
+          "charged": {
+            "episodes": 4,
+            "sim_ticks": 14400,
+            "scored": 14160,
+            "model_calls": 0
+          },
+          "complete": true,
+          "by_domain": {
+            "water": {
+              "planned": 2,
+              "dispositions": {
+                "verified": 2
+              },
+              "verified": 2,
+              "affected": 2,
+              "eligible": 2,
+              "timely": 2,
+              "timely_and_eligible": 2,
+              "no_effect_or_neutral": 0,
+              "valid_decisions": 14160,
+              "false_starts": 0,
+              "occupied_clean_s": 0,
+              "clean_s": 9290,
+              "qualifying_s": 3330,
+              "silent_s": 2177
+            }
+          },
+          "input_order": "10dd7d81b9b26f374a055af8de4e007f7954d710f0a408c323181fd956c503df",
+          "formal_rank": null,
+          "admitted": false
+        },
+        {
+          "id": "candidate",
+          "rule_sha256": "b6c582c4e5783eda60d4d5c225b17600103daf6de5c9e10d7407869f5726a145",
+          "budget": {
+            "planned_pairs": 2,
+            "unavailable_pairs": 0,
+            "episodes": 4,
+            "sim_ticks": 14400,
+            "scored": 14160,
+            "model_calls": 0,
+            "maximum_nodes_per_channel": 15,
+            "maximum_history": 120,
+            "virtual_deadline_ticks": 0
+          },
+          "charged": {
+            "episodes": 4,
+            "sim_ticks": 14400,
+            "scored": 14160,
+            "model_calls": 0
+          },
+          "complete": true,
+          "by_domain": {
+            "water": {
+              "planned": 2,
+              "dispositions": {
+                "verified": 2
+              },
+              "verified": 2,
+              "affected": 2,
+              "eligible": 0,
+              "timely": 2,
+              "timely_and_eligible": 0,
+              "no_effect_or_neutral": 0,
+              "valid_decisions": 14160,
+              "false_starts": 0,
+              "occupied_clean_s": 1475,
+              "clean_s": 9290,
+              "qualifying_s": 3330,
+              "silent_s": 0
+            }
+          },
+          "input_order": "10dd7d81b9b26f374a055af8de4e007f7954d710f0a408c323181fd956c503df",
+          "formal_rank": null,
+          "admitted": false
+        }
+      ],
+      "formal_rank": null,
+      "admitted": false
+    },
+    "diagnostic_1": {
+      "track": "diagnostic",
+      "comparable": true,
+      "planned_input_complete": true,
+      "budget": {
+        "planned_pairs": 2,
+        "unavailable_pairs": 0,
+        "episodes": 4,
+        "sim_ticks": 14400,
+        "scored": 14160,
+        "model_calls": 0,
+        "maximum_nodes_per_channel": 15,
+        "maximum_history": 120,
+        "virtual_deadline_ticks": 0
+      },
+      "ordered_input_sha256": "02b74f75cb27a16513890238ed4a916e15aa683b616a65985809bc433ae988fc",
+      "participants": [
+        {
+          "id": "rolling",
+          "rule_sha256": "0186f26fcc8c8ec41155d575f3a2b1fdfe5cc7e8aa8ef7b5e32c87f245439750",
+          "budget": {
+            "planned_pairs": 2,
+            "unavailable_pairs": 0,
+            "episodes": 4,
+            "sim_ticks": 14400,
+            "scored": 14160,
+            "model_calls": 0,
+            "maximum_nodes_per_channel": 15,
+            "maximum_history": 120,
+            "virtual_deadline_ticks": 0
+          },
+          "charged": {
+            "episodes": 4,
+            "sim_ticks": 14400,
+            "scored": 14160,
+            "model_calls": 0
+          },
+          "complete": true,
+          "by_domain": {
+            "water": {
+              "planned": 2,
+              "dispositions": {
+                "verified": 2
+              },
+              "verified": 2,
+              "affected": 2,
+              "eligible": 2,
+              "timely": 2,
+              "timely_and_eligible": 2,
+              "no_effect_or_neutral": 0,
+              "valid_decisions": 14160,
+              "false_starts": 0,
+              "occupied_clean_s": 0,
+              "clean_s": 9430,
+              "qualifying_s": 3370,
+              "silent_s": 2209
+            }
+          },
+          "input_order": "02b74f75cb27a16513890238ed4a916e15aa683b616a65985809bc433ae988fc",
+          "formal_rank": null,
+          "admitted": false
+        },
+        {
+          "id": "candidate",
+          "rule_sha256": "b6c582c4e5783eda60d4d5c225b17600103daf6de5c9e10d7407869f5726a145",
+          "budget": {
+            "planned_pairs": 2,
+            "unavailable_pairs": 0,
+            "episodes": 4,
+            "sim_ticks": 14400,
+            "scored": 14160,
+            "model_calls": 0,
+            "maximum_nodes_per_channel": 15,
+            "maximum_history": 120,
+            "virtual_deadline_ticks": 0
+          },
+          "charged": {
+            "episodes": 4,
+            "sim_ticks": 14400,
+            "scored": 14160,
+            "model_calls": 0
+          },
+          "complete": true,
+          "by_domain": {
+            "water": {
+              "planned": 2,
+              "dispositions": {
+                "verified": 2
+              },
+              "verified": 2,
+              "affected": 2,
+              "eligible": 0,
+              "timely": 2,
+              "timely_and_eligible": 0,
+              "no_effect_or_neutral": 0,
+              "valid_decisions": 14160,
+              "false_starts": 0,
+              "occupied_clean_s": 1284,
+              "clean_s": 9430,
+              "qualifying_s": 3370,
+              "silent_s": 0
+            }
+          },
+          "input_order": "02b74f75cb27a16513890238ed4a916e15aa683b616a65985809bc433ae988fc",
+          "formal_rank": null,
+          "admitted": false
+        }
+      ],
+      "formal_rank": null,
+      "admitted": false
+    }
+  },
+  "scope": "Local declarative scores. Comparability covers only the common verified subset. No hidden splits, population inference or hard wall-time attestation.",
+  "formal_rank": null,
+  "admitted": false
+}
