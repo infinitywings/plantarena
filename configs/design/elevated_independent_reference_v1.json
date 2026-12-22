@@ -1,0 +1,36 @@
+{
+  "id": "plantarena.gravity.reference.v1",
+  "registered_before": "First independent reference comparison. Earlier native results, including late alerts and censored outcomes, are known. This check is retrospective.",
+  "plan_sha256": "6f6ed33c223ce075b331f09582196fc6ee837e55e1cf22aec741a0aa70748356",
+  "receipt_sha256": "13c47fbc98d49dd926b16c8be18087867d4946dda8fd5fd51871210ea2c59aa9",
+  "reference": "Rigid tank storage balance, incompressible flow and instantaneous algebraic head relations. Integrate physical time, split pump transitions at seconds 360 and 1800, compute independent cumulative customer deficits and storage. No calibration against EPANET readings. Reuse the nominal geometry, pressure law, H-W constants and pump curve only.",
+  "pairs": 24,
+  "arms": [
+    "reference",
+    "case"
+  ],
+  "steps_s": [
+    1,
+    0.5,
+    0.25
+  ],
+  "readings": "Compare all 3601 native storage endpoints; compare 3600 reported flow intervals to both instantaneous and time-integrated values; preserve left-endpoint simulator convention. Score each implementation independently with frozen ten-second and 0.1 L service rules. Re-evaluate monitor decisions through independent predicates using the same JSON, no fitting.",
+  "diagnostic_bands": {
+    "why": "Engineering sensitivity bands, not certified accuracy or a replacement cutoff. One second carries at most 5 L of commanded service. The level allowance of 3 mm is 0.075% of usable depth; that is 7.5–12 L depending on capacity. A coarser guard remains visible if native readings cross an outcome threshold.",
+    "native_vs_quarter": {
+      "peak_level_m": 0.003,
+      "peak_instantaneous_delivery_lps_per_customer": 0.005,
+      "extra_shortage_difference_l": 5,
+      "maximum_confirmed_onset_and_recovery_bin_shift_s": 10,
+      "classification": "Keep no-event, right-censored and recovered classes distinct. Do not substitute the horizon for a censored recovery."
+    },
+    "half_vs_quarter": {
+      "peak_storage_m3": 0.00001,
+      "integrated_extra_shortage_l": 0.01,
+      "classification": "Retain every event bin flip"
+    }
+  },
+  "report": "Per-layout discrepancy, refinement, worst case, all control decisions, count of threshold and eligibility changes with timing margins. Count all scheduled pairs and all failures. Do not pool reverse controls. No inference about a real site, isolation or formal rank.",
+  "formal_rank": null,
+  "admitted": false
+}

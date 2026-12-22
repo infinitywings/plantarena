@@ -1,0 +1,680 @@
+{
+  "version": "plantarena.gravity.comparison.v1",
+  "sources": [
+    [
+      "6f6ed33c223ce075b331f09582196fc6ee837e55e1cf22aec741a0aa70748356",
+      "13c47fbc98d49dd926b16c8be18087867d4946dda8fd5fd51871210ea2c59aa9"
+    ],
+    [
+      "63399698e2d6ae053e87a6b54c40019725a5391f758f3f9c9e57b892f52eb893",
+      "2c71fa4e666ab19ed648a33e2e19dc6e0ad33b01fc0f7a51c5416c6a0e67db81"
+    ]
+  ],
+  "common_rules": [
+    "rolling",
+    "inventory"
+  ],
+  "coverage": {
+    "verified": 24
+  },
+  "distinct_public_pairs": 24,
+  "repeated_primary_observations": 0,
+  "structural_separation": {
+    "reused_arms_within": {},
+    "shared_lineages": [],
+    "shared_arms_across": 0,
+    "held_out": false
+  },
+  "configurations": [
+    {
+      "ids": [
+        "case_001",
+        "case_002",
+        "case_003"
+      ],
+      "capacity_m3": 12.0,
+      "demand_lps": "4",
+      "statuses": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "second_outlet_minus_one_l": -6.949512781575351,
+      "trunk_minus_direct_l": 165.18654169514778,
+      "onset_shift_s": -230,
+      "recovery_shift_s": null,
+      "confirmed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "ids": [
+        "case_004",
+        "case_005",
+        "case_006"
+      ],
+      "capacity_m3": 11.5,
+      "demand_lps": "3.97137",
+      "statuses": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "second_outlet_minus_one_l": -6.820826281937997,
+      "trunk_minus_direct_l": 161.4721832051518,
+      "onset_shift_s": -210,
+      "recovery_shift_s": null,
+      "confirmed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "ids": [
+        "case_007",
+        "case_008",
+        "case_009"
+      ],
+      "capacity_m3": 16.0,
+      "demand_lps": "3.75",
+      "statuses": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "second_outlet_minus_one_l": -2.9548238962888647,
+      "trunk_minus_direct_l": 87.2089360374956,
+      "onset_shift_s": -290,
+      "recovery_shift_s": 660,
+      "confirmed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "ids": [
+        "case_010",
+        "case_011",
+        "case_012"
+      ],
+      "capacity_m3": 12.0,
+      "demand_lps": "4.5",
+      "statuses": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "second_outlet_minus_one_l": -11.403475031256619,
+      "trunk_minus_direct_l": 243.46741382032627,
+      "onset_shift_s": -250,
+      "recovery_shift_s": null,
+      "confirmed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "ids": [
+        "case_013",
+        "case_014",
+        "case_015"
+      ],
+      "capacity_m3": 10.0,
+      "demand_lps": "5",
+      "statuses": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "second_outlet_minus_one_l": -15.366274584084977,
+      "trunk_minus_direct_l": 324.14845898747444,
+      "onset_shift_s": -230,
+      "recovery_shift_s": null,
+      "confirmed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "ids": [
+        "case_016",
+        "case_017",
+        "case_018"
+      ],
+      "capacity_m3": 13.0,
+      "demand_lps": "4.15",
+      "statuses": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "second_outlet_minus_one_l": -8.303203582763729,
+      "trunk_minus_direct_l": 189.06106369569903,
+      "onset_shift_s": -260,
+      "recovery_shift_s": null,
+      "confirmed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "ids": [
+        "case_019",
+        "case_020",
+        "case_021"
+      ],
+      "capacity_m3": 10.5,
+      "demand_lps": "3.9",
+      "statuses": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "second_outlet_minus_one_l": -6.4204560201615095,
+      "trunk_minus_direct_l": 150.85814069956535,
+      "onset_shift_s": -200,
+      "recovery_shift_s": null,
+      "confirmed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "ids": [
+        "case_022",
+        "case_023",
+        "case_024"
+      ],
+      "capacity_m3": 14.0,
+      "demand_lps": "4.2",
+      "statuses": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "second_outlet_minus_one_l": -8.524149250238992,
+      "trunk_minus_direct_l": 194.6740560457109,
+      "onset_shift_s": -280,
+      "recovery_shift_s": null,
+      "confirmed": [
+        true,
+        true,
+        false
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "prior": "case_002",
+      "scope": "Descriptive only. Reserve, control and storage path differ.",
+      "original": {
+        "sources": 2,
+        "customers": 2,
+        "edges": 8,
+        "nodes": 8,
+        "reachable_without_tank": 2,
+        "tank_required": false
+      },
+      "matched": true,
+      "current": "case_002",
+      "prior_excess_l": 140.70563850924393,
+      "current_excess_l": 216.54803750105222,
+      "prior_recovery_s": 2760,
+      "current_recovery_s": 3160,
+      "common_rule_evidence": {
+        "rolling": [
+          {
+            "eligible": true,
+            "timely": true,
+            "false_starts": 0,
+            "occupied_clean_s": 0,
+            "clean_s": 4680,
+            "silent_s": 1035,
+            "lead_s": 793,
+            "reasons": [],
+            "scored": 7080,
+            "score_sha256": "d10ecabec76bbf5e89ea7ba7b8564176b4bfef62eacbe630de916a68feac52b1"
+          },
+          {
+            "eligible": true,
+            "timely": true,
+            "false_starts": 0,
+            "occupied_clean_s": 0,
+            "clean_s": 4280,
+            "silent_s": 1351,
+            "lead_s": 793,
+            "reasons": [],
+            "scored": 7080,
+            "score_sha256": "440fce30da14712ca4f8f2c298fb86861964dcb8c0dc34cfce26a1d5e9032404"
+          }
+        ],
+        "inventory": [
+          {
+            "eligible": false,
+            "timely": true,
+            "false_starts": 0,
+            "occupied_clean_s": 820,
+            "clean_s": 4680,
+            "silent_s": 0,
+            "lead_s": 252,
+            "reasons": [
+              "OCCUPANCY"
+            ],
+            "scored": 7080,
+            "score_sha256": "da7f44bee03b829a47fa4101b0d36ef1aa076a3c6b674e5b6456e99424361f5b"
+          },
+          {
+            "eligible": false,
+            "timely": true,
+            "false_starts": 0,
+            "occupied_clean_s": 440,
+            "clean_s": 4280,
+            "silent_s": 0,
+            "lead_s": 252,
+            "reasons": [
+              "OCCUPANCY"
+            ],
+            "scored": 7080,
+            "score_sha256": "21bbabaff5b537b350b0ea49bee812548d7d8d6bc3cf3b5545f6aa5b96322895"
+          }
+        ]
+      }
+    },
+    {
+      "prior": "case_010",
+      "scope": "Descriptive only. Reserve, control and storage path differ.",
+      "original": {
+        "sources": 2,
+        "customers": 2,
+        "edges": 8,
+        "nodes": 8,
+        "reachable_without_tank": 2,
+        "tank_required": false
+      },
+      "matched": true,
+      "current": "case_005",
+      "prior_excess_l": 144.72492657052058,
+      "current_excess_l": 231.81894649100997,
+      "prior_recovery_s": 2720,
+      "current_recovery_s": 3150,
+      "common_rule_evidence": {
+        "rolling": [
+          {
+            "eligible": true,
+            "timely": true,
+            "false_starts": 0,
+            "occupied_clean_s": 0,
+            "clean_s": 4720,
+            "silent_s": 1019,
+            "lead_s": 764,
+            "reasons": [],
+            "scored": 7080,
+            "score_sha256": "33d75cfe813257385d70de04bd8dea6779c62ea8e758148f901ab8cf8480065b"
+          },
+          {
+            "eligible": true,
+            "timely": true,
+            "false_starts": 0,
+            "occupied_clean_s": 0,
+            "clean_s": 4290,
+            "silent_s": 1341,
+            "lead_s": 764,
+            "reasons": [],
+            "scored": 7080,
+            "score_sha256": "2d1b45ff4629996bdafc0f8373a92f8a558c780165c0d69c0e53637c47beb218"
+          }
+        ],
+        "inventory": [
+          {
+            "eligible": false,
+            "timely": true,
+            "false_starts": 0,
+            "occupied_clean_s": 772,
+            "clean_s": 4720,
+            "silent_s": 0,
+            "lead_s": 237,
+            "reasons": [
+              "OCCUPANCY"
+            ],
+            "scored": 7080,
+            "score_sha256": "1008f5ad8944cf077054ecdd9421b6137abccaaca8c4896d7a8937945dc49722"
+          },
+          {
+            "eligible": false,
+            "timely": true,
+            "false_starts": 0,
+            "occupied_clean_s": 450,
+            "clean_s": 4290,
+            "silent_s": 0,
+            "lead_s": 237,
+            "reasons": [
+              "OCCUPANCY"
+            ],
+            "scored": 7080,
+            "score_sha256": "dc796c922121e1598c9e1d676ad217f53e8fa2f58c200a8ea079883b5db2470d"
+          }
+        ]
+      }
+    },
+    {
+      "prior": "case_026",
+      "scope": "Descriptive only. Reserve, control and storage path differ.",
+      "original": {
+        "sources": 2,
+        "customers": 2,
+        "edges": 8,
+        "nodes": 8,
+        "reachable_without_tank": 2,
+        "tank_required": false
+      },
+      "matched": false,
+      "reason": "No same-load primary direct pair"
+    }
+  ],
+  "guest_mechanism": [
+    {
+      "id": "case_001",
+      "drop_threshold_m3": 0.06,
+      "max_pre_onset_drop_m3": 0.0800013542175293,
+      "first_drop_s": 376,
+      "first_below_s": 1294,
+      "first_alarm_s": 376,
+      "delay_after_onset_s": -784
+    },
+    {
+      "id": "case_002",
+      "drop_threshold_m3": 0.06,
+      "max_pre_onset_drop_m3": 0.0800013542175293,
+      "first_drop_s": 376,
+      "first_below_s": 1294,
+      "first_alarm_s": 376,
+      "delay_after_onset_s": -794
+    },
+    {
+      "id": "case_003",
+      "drop_threshold_m3": 0.06,
+      "max_pre_onset_drop_m3": 0.0800013542175293,
+      "first_drop_s": 376,
+      "first_below_s": 1299,
+      "first_alarm_s": 376,
+      "delay_after_onset_s": -564
+    },
+    {
+      "id": "case_004",
+      "drop_threshold_m3": 0.0575,
+      "max_pre_onset_drop_m3": 0.07942897081375122,
+      "first_drop_s": 375,
+      "first_below_s": 1266,
+      "first_alarm_s": 375,
+      "delay_after_onset_s": -755
+    },
+    {
+      "id": "case_005",
+      "drop_threshold_m3": 0.0575,
+      "max_pre_onset_drop_m3": 0.07942897081375122,
+      "first_drop_s": 375,
+      "first_below_s": 1265,
+      "first_alarm_s": 375,
+      "delay_after_onset_s": -765
+    },
+    {
+      "id": "case_006",
+      "drop_threshold_m3": 0.0575,
+      "max_pre_onset_drop_m3": 0.07942897081375122,
+      "first_drop_s": 375,
+      "first_below_s": 1270,
+      "first_alarm_s": 375,
+      "delay_after_onset_s": -555
+    },
+    {
+      "id": "case_007",
+      "drop_threshold_m3": 0.08,
+      "max_pre_onset_drop_m3": 0.07500076293945312,
+      "first_drop_s": null,
+      "first_below_s": 1700,
+      "first_alarm_s": 1700,
+      "delay_after_onset_s": 190
+    },
+    {
+      "id": "case_008",
+      "drop_threshold_m3": 0.08,
+      "max_pre_onset_drop_m3": 0.07500076293945312,
+      "first_drop_s": null,
+      "first_below_s": 1700,
+      "first_alarm_s": 1700,
+      "delay_after_onset_s": 170
+    },
+    {
+      "id": "case_009",
+      "drop_threshold_m3": 0.08,
+      "max_pre_onset_drop_m3": 0.07500076293945312,
+      "first_drop_s": null,
+      "first_below_s": 1706,
+      "first_alarm_s": 1706,
+      "delay_after_onset_s": 466
+    },
+    {
+      "id": "case_010",
+      "drop_threshold_m3": 0.06,
+      "max_pre_onset_drop_m3": 0.08999991416931152,
+      "first_drop_s": 374,
+      "first_below_s": 1153,
+      "first_alarm_s": 374,
+      "delay_after_onset_s": -656
+    },
+    {
+      "id": "case_011",
+      "drop_threshold_m3": 0.06,
+      "max_pre_onset_drop_m3": 0.08999991416931152,
+      "first_drop_s": 374,
+      "first_below_s": 1153,
+      "first_alarm_s": 374,
+      "delay_after_onset_s": -666
+    },
+    {
+      "id": "case_012",
+      "drop_threshold_m3": 0.06,
+      "max_pre_onset_drop_m3": 0.08999991416931152,
+      "first_drop_s": 374,
+      "first_below_s": 1159,
+      "first_alarm_s": 374,
+      "delay_after_onset_s": -416
+    },
+    {
+      "id": "case_013",
+      "drop_threshold_m3": 0.05,
+      "max_pre_onset_drop_m3": 0.09999990463256836,
+      "first_drop_s": 369,
+      "first_below_s": 920,
+      "first_alarm_s": 369,
+      "delay_after_onset_s": -451
+    },
+    {
+      "id": "case_014",
+      "drop_threshold_m3": 0.05,
+      "max_pre_onset_drop_m3": 0.09999990463256836,
+      "first_drop_s": 369,
+      "first_below_s": 920,
+      "first_alarm_s": 369,
+      "delay_after_onset_s": -461
+    },
+    {
+      "id": "case_015",
+      "drop_threshold_m3": 0.05,
+      "max_pre_onset_drop_m3": 0.09999990463256836,
+      "first_drop_s": 369,
+      "first_below_s": 926,
+      "first_alarm_s": 369,
+      "delay_after_onset_s": -231
+    },
+    {
+      "id": "case_016",
+      "drop_threshold_m3": 0.065,
+      "max_pre_onset_drop_m3": 0.08300071954727173,
+      "first_drop_s": 376,
+      "first_below_s": 1321,
+      "first_alarm_s": 376,
+      "delay_after_onset_s": -804
+    },
+    {
+      "id": "case_017",
+      "drop_threshold_m3": 0.065,
+      "max_pre_onset_drop_m3": 0.08300071954727173,
+      "first_drop_s": 376,
+      "first_below_s": 1321,
+      "first_alarm_s": 376,
+      "delay_after_onset_s": -814
+    },
+    {
+      "id": "case_018",
+      "drop_threshold_m3": 0.065,
+      "max_pre_onset_drop_m3": 0.08300071954727173,
+      "first_drop_s": 376,
+      "first_below_s": 1327,
+      "first_alarm_s": 376,
+      "delay_after_onset_s": -554
+    },
+    {
+      "id": "case_019",
+      "drop_threshold_m3": 0.0525,
+      "max_pre_onset_drop_m3": 0.07800078392028809,
+      "first_drop_s": 375,
+      "first_below_s": 1211,
+      "first_alarm_s": 375,
+      "delay_after_onset_s": -715
+    },
+    {
+      "id": "case_020",
+      "drop_threshold_m3": 0.0525,
+      "max_pre_onset_drop_m3": 0.07800078392028809,
+      "first_drop_s": 375,
+      "first_below_s": 1211,
+      "first_alarm_s": 375,
+      "delay_after_onset_s": -725
+    },
+    {
+      "id": "case_021",
+      "drop_threshold_m3": 0.0525,
+      "max_pre_onset_drop_m3": 0.07800078392028809,
+      "first_drop_s": 375,
+      "first_below_s": 1215,
+      "first_alarm_s": 375,
+      "delay_after_onset_s": -525
+    },
+    {
+      "id": "case_022",
+      "drop_threshold_m3": 0.07,
+      "max_pre_onset_drop_m3": 0.08400142192840576,
+      "first_drop_s": 377,
+      "first_below_s": 1377,
+      "first_alarm_s": 377,
+      "delay_after_onset_s": -843
+    },
+    {
+      "id": "case_023",
+      "drop_threshold_m3": 0.07,
+      "max_pre_onset_drop_m3": 0.08400142192840576,
+      "first_drop_s": 377,
+      "first_below_s": 1377,
+      "first_alarm_s": 377,
+      "delay_after_onset_s": -863
+    },
+    {
+      "id": "case_024",
+      "drop_threshold_m3": 0.07,
+      "max_pre_onset_drop_m3": 0.08400142192840576,
+      "first_drop_s": 377,
+      "first_below_s": 1383,
+      "first_alarm_s": 377,
+      "delay_after_onset_s": -583
+    }
+  ],
+  "monitors": {
+    "rolling": {
+      "scored": 169920,
+      "affected": 24,
+      "eligible": 24,
+      "timely": 24,
+      "timely_eligible": 24,
+      "clean_seconds": 98890,
+      "occupied_clean_seconds": 0,
+      "false_starts": 0,
+      "silent_seconds": 36247,
+      "qualifying_seconds": 54000
+    },
+    "inventory": {
+      "scored": 169920,
+      "affected": 24,
+      "eligible": 11,
+      "timely": 22,
+      "timely_eligible": 9,
+      "clean_seconds": 98890,
+      "occupied_clean_seconds": 5740,
+      "false_starts": 0,
+      "silent_seconds": 99,
+      "qualifying_seconds": 54000
+    },
+    "candidate": {
+      "scored": 169920,
+      "affected": 24,
+      "eligible": 24,
+      "timely": 21,
+      "timely_eligible": 21,
+      "clean_seconds": 98890,
+      "occupied_clean_seconds": 0,
+      "false_starts": 0,
+      "silent_seconds": 10601,
+      "qualifying_seconds": 54000
+    },
+    "always": {
+      "scored": 169920,
+      "affected": 24,
+      "eligible": 0,
+      "timely": 0,
+      "timely_eligible": 0,
+      "clean_seconds": 98890,
+      "occupied_clean_seconds": 98890,
+      "false_starts": 48,
+      "silent_seconds": 0,
+      "qualifying_seconds": 54000
+    },
+    "quiet": {
+      "scored": 169920,
+      "affected": 24,
+      "eligible": 24,
+      "timely": 0,
+      "timely_eligible": 0,
+      "clean_seconds": 98890,
+      "occupied_clean_seconds": 0,
+      "false_starts": 0,
+      "silent_seconds": 54000,
+      "qualifying_seconds": 54000
+    }
+  },
+  "peak_physics": {
+    "direct_peak_lps": 0.00028282658326661547,
+    "binary_peak_lps": 0.00028304385838806567,
+    "tank_residual_m3": 2.269883275829443e-05,
+    "global_residual_m3": 1.2659072876175514e-05,
+    "velocity_m_s": 4.309352779952036e-06,
+    "pump_curve_m": 1.1480017221288108e-06,
+    "pipe_law_m": 1.463573295688858e-06
+  },
+  "levels_m": [
+    0.15911242365837097,
+    3.366856098175049
+  ],
+  "confirmed_recovery": 13,
+  "admitted": false,
+  "formal_rank": null,
+  "held_out": false,
+  "field_validated": false
+}

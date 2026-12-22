@@ -1,0 +1,131 @@
+{
+  "version": "plantarena.gravity.extension.v1",
+  "policy_sha256": "659c57b4a45cf5f9315cbb3f6e312a573b47341f84fe852afcd1add2dc27f6c3",
+  "source": "314eef4ae29a5cd225923ea1d27411d7eaaac87135687b575dc09d72b07b0c98",
+  "rows": [
+    {
+      "id": "case_001",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_002",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_003",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_004",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_005",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_006",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_007",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_008",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_009",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_010",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_011",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_012",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_013",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_014",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_015",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_016",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_017",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_018",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_019",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_020",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_021",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_022",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_023",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    },
+    {
+      "id": "case_024",
+      "error": "KeyError",
+      "reason": "'steps_s'"
+    }
+  ],
+  "all_completed": false,
+  "admitted": false,
+  "formal_rank": null,
+  "scope": "Four-hour reference projections from the same model, not new native runs or field data. Original eligibility and recovery verdicts remain unchanged. Extra clean burden is supplementary."
+}

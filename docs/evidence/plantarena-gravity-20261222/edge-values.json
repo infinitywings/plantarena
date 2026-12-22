@@ -1,0 +1,114 @@
+{
+  "basis": "Supplementary trace of the changed quarter-second comparisons after the diagnostic, without adjustment.",
+  "reference": "314eef4ae29a5cd225923ea1d27411d7eaaac87135687b575dc09d72b07b0c98",
+  "observations": [
+    {
+      "case_id": "case_009",
+      "participant": "inventory",
+      "tick": 3236,
+      "capacity_m3": 16.0,
+      "rule": {
+        "op": "below_fraction",
+        "fraction": 0.575
+      },
+      "limit_m3": 9.2,
+      "measurements": [
+        {
+          "native": true,
+          "storage_m3": 9.200061798095703,
+          "drop_20_m3": -0.02659130096435547,
+          "alarm": false,
+          "previous": true,
+          "following": false
+        },
+        {
+          "native": false,
+          "storage_m3": 9.199824330949012,
+          "drop_20_m3": -0.026589852179675688,
+          "alarm": true,
+          "previous": true,
+          "following": false
+        }
+      ]
+    },
+    {
+      "case_id": "case_009",
+      "participant": "candidate",
+      "tick": 1977,
+      "capacity_m3": 16.0,
+      "rule": {
+        "op": "any",
+        "args": [
+          {
+            "op": "drop_fraction",
+            "lag": 20,
+            "fraction": 0.005
+          },
+          {
+            "op": "below_fraction",
+            "fraction": 0.45
+          }
+        ]
+      },
+      "limit_m3": 7.2,
+      "measurements": [
+        {
+          "native": true,
+          "storage_m3": 7.200007438659668,
+          "drop_20_m3": -0.03779792785644531,
+          "alarm": false,
+          "previous": true,
+          "following": false
+        },
+        {
+          "native": false,
+          "storage_m3": 7.199984334336051,
+          "drop_20_m3": -0.03779262774317971,
+          "alarm": true,
+          "previous": true,
+          "following": false
+        }
+      ]
+    },
+    {
+      "case_id": "case_012",
+      "participant": "candidate",
+      "tick": 3447,
+      "capacity_m3": 12.0,
+      "rule": {
+        "op": "any",
+        "args": [
+          {
+            "op": "drop_fraction",
+            "lag": 20,
+            "fraction": 0.005
+          },
+          {
+            "op": "below_fraction",
+            "fraction": 0.45
+          }
+        ]
+      },
+      "limit_m3": 5.4,
+      "measurements": [
+        {
+          "native": true,
+          "storage_m3": 5.400087475776672,
+          "drop_20_m3": -0.023803353309631348,
+          "alarm": false,
+          "previous": true,
+          "following": false
+        },
+        {
+          "native": false,
+          "storage_m3": 5.399835651666536,
+          "drop_20_m3": -0.0238005662895997,
+          "alarm": true,
+          "previous": true,
+          "following": false
+        }
+      ]
+    }
+  ],
+  "admitted": false
+}
