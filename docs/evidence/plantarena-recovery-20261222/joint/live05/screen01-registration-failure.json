@@ -1,0 +1,17 @@
+{
+  "stage": "registration",
+  "error": "KeyError",
+  "field": "commitRequest",
+  "affected": "Historical live02 CSV control reconstruction",
+  "launch_count": 0,
+  "trial": "screen01",
+  "original_runner_sha256": "81edb04db0c364fa38c93caf53e1f89adb2714fb98a05fca7eee6a36ad65d100",
+  "diagnosis": "The CSV contains consumedAt, consumedEpoch, rejectedCommits and 28 applied channels. The commit request bit belongs to the owner layer.",
+  "retained_templates": {
+    "unchanged": "cfb588ecd75eee3b2fbc5f7184869ac16d81d6316dfa93f2a1e864bb82717e4b",
+    "tolerance": "c6d8deb8253abe1a81733810e4f36b6f76e5f8878670bb417750851000a2f69b",
+    "scales": "09fbbd0bf4da4294ee68bf3a694579455a8d94af8369d586ca47e146db5da709",
+    "combined": "f8d5251fbef2140afe1920d615d498ee54abe1cc90f07fcf0c3c56cea928cc40"
+  },
+  "admitted": false
+}

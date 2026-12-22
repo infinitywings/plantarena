@@ -1,0 +1,49 @@
+{
+  "prefix_matched": true,
+  "sha256": "f4ab83c24ec6b15a5b66ad0fb930b715040bf8685803a98624a2b411c11bcccf",
+  "steps": 40101,
+  "join_tick": 39028,
+  "failures": [
+    {
+      "sample": 28787,
+      "time_s": 2878.7,
+      "check": "phase_energy_J",
+      "residual": 2.00038720946759,
+      "limit": 2
+    },
+    {
+      "sample": 28791,
+      "time_s": 2879.1,
+      "check": "whole_energy_J",
+      "residual": 2.000570885837078,
+      "limit": 2
+    },
+    {
+      "sample": 34199,
+      "time_s": 3419.9,
+      "check": "wet_energy_J",
+      "residual": -2.0009640199132264,
+      "limit": 2
+    }
+  ],
+  "gross_head_kg": {
+    "1A": 2.008172103182488,
+    "1B": -2.52059128070957e-30,
+    "2A": -6.269008626063655e-28,
+    "2B": 1.2641457213963716
+  },
+  "first_source_s": [
+    3295.3,
+    null
+  ],
+  "active_recipe_phase": [
+    "cip_circulate",
+    "cip_circulate"
+  ],
+  "balance_passed": false,
+  "verified": false,
+  "admitted": false,
+  "whole_testbed_qualified": false,
+  "formal_rank": null,
+  "scope": "Native prefix only. No terminal, full owner audit, product, shipment or ranking credit."
+}
