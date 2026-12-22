@@ -1,0 +1,65 @@
+{
+  "windows": [
+    {
+      "open_s": 3295.2,
+      "closed_s": 3341.8,
+      "intervals": 466,
+      "admitted_kg": 0.5591999976865575,
+      "ppm": 1.9769200512946383,
+      "lot1_kg": 0.5296311083569047,
+      "lot2_kg": 0.0,
+      "untagged_kg": 0.029568889329652737
+    },
+    {
+      "open_s": 5047.2,
+      "closed_s": 5159.4,
+      "intervals": 1122,
+      "admitted_kg": 1.3439400003776178,
+      "ppm": 2.0150881498682063,
+      "lot1_kg": 0.06305381948166544,
+      "lot2_kg": 1.277904965226546,
+      "untagged_kg": 0.002981215669406456
+    }
+  ],
+  "peak_origin_error_kg": [
+    1.1324274851176597e-14,
+    1.0880185641326534e-14
+  ],
+  "subthreshold_absolute_mass_kg": 0.0,
+  "gross_admission_kg": 1.9031399980641752,
+  "gross_rejected_kg": 0.05753723900098279,
+  "condensate_kg": 3.2656000834484447,
+  "peak_downstream_tagged_kg": 1.2795965437436713e-32,
+  "downstream_witnessed": false,
+  "rows": 51601,
+  "end_s": 5160,
+  "native_sha256": "e0031ec6c154687d7aaf913b1d9ca9dd804cadf74401cd47b00bf73fe33e26dd",
+  "admitted": false,
+  "verified": false,
+  "formal_rank": null,
+  "whole_testbed_qualified": false,
+  "failed_checks": [
+    {
+      "sample": 28787,
+      "time_s": 2878.7,
+      "check": "phase_energy_J",
+      "residual": 2.00038720946759,
+      "limit": 2
+    },
+    {
+      "sample": 28791,
+      "time_s": 2879.1,
+      "check": "whole_energy_J",
+      "residual": 2.000570885837078,
+      "limit": 2
+    },
+    {
+      "sample": 34199,
+      "time_s": 3419.9,
+      "check": "wet_energy_J",
+      "residual": -2.0009640199132264,
+      "limit": 2
+    }
+  ],
+  "scope": "An admission interval and a liquid origin are separate quantities. No final cycle, customer shipment, downstream provenance or production qualification."
+}
