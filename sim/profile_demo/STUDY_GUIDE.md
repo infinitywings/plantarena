@@ -1,5 +1,7 @@
 # PlantArena study entry point
 
+For a first evaluation, start with the [intake guide](../../docs/research/INTAKE_V1_20261221_EN.md). The intake command keeps the original brief and parameter provenance, can run a reviewed plan verbatim and invokes a second evidence reader. The lower-level study commands below regenerate the plan.
+
 Use this local development workflow to check how missing assumptions affect an evaluation. Run it with your own trusted Python detector. There is no external submission sandbox or formal leaderboard.
 
 ## First run
