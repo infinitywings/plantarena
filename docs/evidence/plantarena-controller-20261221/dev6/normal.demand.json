@@ -1,0 +1,141 @@
+{
+  "version": "plantarena.dev5.guarded_demand.v1",
+  "reader_sha256": "bb49d41c45be1907c2acda923f0d4362ed06485c1281a99830105a410840cb7b",
+  "receipt_sha256": "b7868b89bb365a62368a7af9b47581b07f7c1296bffda59ee201ed7e68c04e1d",
+  "original_report_sha256": "2a3efa14af159fc040aba16b39c362928344199ee682c92ee755c2bfd748e473",
+  "original_detector_report": {
+    "version": "plantarena.intake.water.v3",
+    "status": "verified",
+    "plan_id": "32918589f404313277f4fb4a8ef74ce9a478aa0e57d393b3d473fadd412af7de",
+    "source": "fresh_epanet",
+    "detector_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+    "summary": {
+      "planned": 1,
+      "verified": 1,
+      "complete": true,
+      "effect_stable": null,
+      "incremental_cells": 0,
+      "timely_cells": 0,
+      "excess_range": [
+        0.0,
+        0.0
+      ],
+      "unit": "m3",
+      "eligible_cells": 0,
+      "sim_ticks": 7200,
+      "rank": null
+    },
+    "cells": [
+      {
+        "key": "base",
+        "pair_id": "e4437b14ad977711bab94f44fcf7b62361109cdd70408ae23a2dc6afaceb5295",
+        "flow": {
+          "lps": "3.97",
+          "m3_s": "0.00397",
+          "native_inputs": 2,
+          "boundary_rows": 7200,
+          "judge_rows": 3600
+        },
+        "physical": {
+          "status": "COMPLETE",
+          "reference": 0.0,
+          "candidate": 0.0,
+          "excess": 0.0,
+          "first_absolute": null,
+          "first_incremental": null
+        },
+        "decisions": 7080,
+        "eligible": false,
+        "alarms": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          }
+        }
+      }
+    ],
+    "formal_rank": null,
+    "admitted": false,
+    "brief_sha256": "ffef4a9869c128b2db8d7b5ce6999148c10669c4f54bc004d65313c6112ba2d4",
+    "explicit_unknowns": []
+  },
+  "criteria": {
+    "backend": "water.epanet_level_guard@0.3.0",
+    "intake": "plantarena.intake.water.v3",
+    "scored_half_open_s": [
+      60,
+      3600
+    ],
+    "minimum_pressure_m": 0.0,
+    "required_pressure_m": 8.0,
+    "pressure_exponent": 0.5,
+    "maximum_absolute_residual_m3_s": 1e-06
+  },
+  "numerical_status": "within_tolerance",
+  "checked_ticks": 7080,
+  "violating_ticks": 0,
+  "cells": [
+    {
+      "key": "base",
+      "arms": {
+        "reference": {
+          "within_tolerance": true,
+          "scored_ticks": 3540,
+          "violations": 0,
+          "violating_half_open_s": [],
+          "peak": {
+            "tick": 1809,
+            "pressure_m": 9.190698623657227,
+            "measured_m3_s": 0.003970001220703125,
+            "formula_m3_s": 0.00397,
+            "absolute_residual_m3_s": 1.2207031253874678e-09
+          },
+          "binary_sha256": "28c02d051410c8a6a632fbb309a01b47e05506b947f82bb19884430fb18181dd",
+          "input_sha256": "04ea0748d94ead57dc910e474468002003030a33ebbc4f96a23b89c7f42ad20b"
+        },
+        "case": {
+          "within_tolerance": true,
+          "scored_ticks": 3540,
+          "violations": 0,
+          "violating_half_open_s": [],
+          "peak": {
+            "tick": 1809,
+            "pressure_m": 9.190698623657227,
+            "measured_m3_s": 0.003970001220703125,
+            "formula_m3_s": 0.00397,
+            "absolute_residual_m3_s": 1.2207031253874678e-09
+          },
+          "binary_sha256": "28c02d051410c8a6a632fbb309a01b47e05506b947f82bb19884430fb18181dd",
+          "input_sha256": "04ea0748d94ead57dc910e474468002003030a33ebbc4f96a23b89c7f42ad20b"
+        }
+      },
+      "capacity_m3": 10.0,
+      "demand_m3_s": 0.00397,
+      "numerical_status": "within_tolerance",
+      "original_event": false,
+      "original_reasons": [
+        "NO_EVENTS"
+      ],
+      "event_recall": null,
+      "comparison_status": "undefined_no_event"
+    }
+  ],
+  "verified_original": true,
+  "physical_comparison": null,
+  "admitted": false,
+  "formal_rank": null
+}

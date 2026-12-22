@@ -1,0 +1,201 @@
+{
+  "verified": true,
+  "reader_sha256": "6425720734b32b52175939dfcfeca5e8ffcd87240a40951b0a64343a5452748f",
+  "suite_sha256": "f759080948f17aa94a3e5f05d114fb6291dbee6146f595086980b571aa7cfd60",
+  "build": {
+    "version": "0.1.0.dev6",
+    "previous_wheel": "87804ca419a25cb779977f216d8c80285c0d249a82c408ece73b8915fdff0c24",
+    "previous_zip": "2be46f44bf3dddcb0087daf39f8bae7439cedb5accfe6c56193bc6db52bf6b80",
+    "guard_sha256": "bb49d41c45be1907c2acda923f0d4362ed06485c1281a99830105a410840cb7b",
+    "bundle": "PlantArena-Local-dev6.zip",
+    "bundle_sha256": "bcdd69e4241c8bbb5dc07282b0d71af15968a5c75172a41655d020d2ab7ca23a",
+    "wheel": "plantarena_local-0.1.0.dev6-py3-none-any.whl",
+    "wheel_sha256": "775bb1ea6260be398618a63300b799c7beef85ae3f1e8719567a9e899b970ffd",
+    "install_sha256": "438e5985b9f92c3081580a1421fe65fb02119c75aecc0e66c56fbe4374e8e304",
+    "assets": 39,
+    "unchanged_dev5_assets": 33,
+    "source_index": "76a96dcedd702d72852c2210dec6156af30d1006e11f3bb5798b115d23d2d176",
+    "build_inputs": {
+      "build_dev6.py": "0684487bb74861a5dcdb9cac12bb1b8a770aa57689d4ca72c21b55196a4ec441",
+      "guard_entry.py": "dcc9283a4ae28095e03c4400824f8672060338922abbcdc1ebdd68c34703873b",
+      "README.md": "c43a41d2b74f452dca247f52afddd02e9447003a38a4276c2bcbee3c09a1c896",
+      "requirements-win-py312.lock": "c37ed8660f864a0c6d8ddedb49dfe103c6422300a2ab5994fcef29d0f7772cf5",
+      "install.py": "b44b6995506ac9700b59d3c2d065f052e4674684c1e3de53d6b6dbf061f492ee"
+    }
+  },
+  "installation": {
+    "doctor": {
+      "warning": "Water delivery estimates from EPANET 2.2 may be physically invalid. A verified detector report alone cannot establish water loss. This model does not assess chemistry or water quality.",
+      "status": "ready",
+      "distribution": "0.1.0.dev6",
+      "scope": "water-delivery-and-recorded-handoff-development",
+      "assets": {
+        "files": 39,
+        "manifest_sha256": "76a96dcedd702d72852c2210dec6156af30d1006e11f3bb5798b115d23d2d176"
+      },
+      "runtime": {
+        "python": "3.12.13",
+        "node": "v24.22.3",
+        "wntr": "1.3.2",
+        "epanet": "2.2",
+        "engine_sha256": "87fd7456a0b3ada99938e3e581b487248d9312f87a0e00eef56575169159e01d",
+        "jsonschema": "4.25.1",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3"
+      },
+      "live_robot": false,
+      "archived_robot": true,
+      "coverage": "historical guarded water studies only",
+      "guard": {
+        "version": "plantarena.dev5.guarded_demand.v1",
+        "reader_sha256": "bb49d41c45be1907c2acda923f0d4362ed06485c1281a99830105a410840cb7b",
+        "command": "guard STUDY --receipt-sha256 PIN --output NEW_FILE",
+        "automatically_screened": "decimal evaluate with the guarded v3 profile",
+        "tolerance_m3_s": 1e-06,
+        "physical_comparison": null,
+        "verify_scope": "Original software result only. Run guard for pressure consistency."
+      }
+    },
+    "offline": true,
+    "base_python_explicit": true,
+    "dependencies": 24,
+    "creation_sha256": "faabe38d52a18e93c2e591fddcb264110fd64b2486e1dba2ac7d02ba3709a976",
+    "freeze_sha256": "4be0c764db8bdb607694a8eced755446385d3f0d98ffb2417fec3390412ae651"
+  },
+  "installed_groups": 5,
+  "cli_calls": 23,
+  "test_log_sha256": "134ae0fdbf72dac8a2ae485998afa07fb428dee5e13b679d3675ac7c3c53c599",
+  "command_logs": {
+    "corrupt.json": "df53660ba1b81cd8b772f7b8bc9c34a344fd511ff456dbdea4f02ef479a2b828",
+    "doctor.json": "7aabb2f168ef1cc24f6205b48079598d8e592d67fd7d9666336efc5aa6be5073",
+    "example.json": "a03897dfcb94d62fda60472f7cfff4a456cb2b3411d3426f46ef35ff18e69abc",
+    "existing_guard.json": "73fb0bbbcf8566b458b03be7f8fde0ba2fa674b3c66c85cf7d3495d31716baf7",
+    "guard_clean.json": "f2ab207ed46961d242bb6f1182812ad9d4260488aab09b6ca8b335d87255bb32",
+    "guard_inside.json": "653744fde0737333c77a161094263ba55f509b6f61e46b531451e71bbfd3d2a4",
+    "guard_study2.json": "c1055d580cb3cd7a7dc2286c87c00f5ba1d8fad9cd34bd66a6e06eeb00f7bba2",
+    "legacy_clean.json": "48a93152d61df537922e85048a8dd36272fc1874daeedde78dd5759de451665e",
+    "legacy_study2.json": "5828473d8bbb06e041a494c94b0a4d90935ff280f3e90d06c3349e3a725a4b34",
+    "missing_pin.json": "cab99bf493c4cfcb7a663aa0a2efd2c097819f27ca78d46cbd522f565a6df19c",
+    "monitor.json": "37ae75b15830e848469a3e089975b5b2b44641f5379bf02e27ca13a72ee90d83",
+    "normal.json": "6dcf7e7779034295a2b9e286acbfe88d92a8ccdc3a13bcf327e7734212cc602d",
+    "original_command.json": "01dd51aa02fce0e9ed9fcf5a258443cc94f7df94a5ac5445e95255d473994ce2",
+    "repeat_normal.json": "6924723225daf9286e76be6d2a74ade8610fe0e3160395ef2d3bc27b9f2354ea",
+    "repeat_scheduled.json": "48728ba3f712911a1f4f848742bfb5e94164f6b6d7a05d00f4d26d8f0257ae11",
+    "robot.json": "1276343ecce61cdfb0211add9a37b5c231bfb0efa6ee13294be7d1a54fb88139",
+    "scheduled.json": "a68900324858ab82954d89973f7aeb307069cbb11c6424b91fd74fcc4b8c0f45",
+    "uncovered.json": "c5e876489b08208572af8854777085cd4e9757ac4120ad4c30d03b13dc5986c6",
+    "unsupported_v2.json": "43b39e1a362f4fe896488c3fdb9e8d978b47d95ec9525e9e7a55ca6b11ad28c9",
+    "verify_normal.json": "b376c17678ba0d3d995d14da4dec807289a5d83236b927945bddd40766bbea48",
+    "verify_scheduled.json": "3be39da2d453ea3db5c51191507d5d85d748f49e9b6c9bf205a6e65d47799ec3",
+    "would_overwrite.json": "3b5d4a5caa56cdd460713db3c49e65c442c59d375d5741e257e0e8f15c23c62e",
+    "wrong_pin.json": "578f48af11190705e7f102ae7f43d55be74dd60edf88a0aee3db2ad09823292d"
+  },
+  "expected_exits": {
+    "corrupt": 2,
+    "doctor": 0,
+    "example": 0,
+    "existing_guard": 2,
+    "guard_clean": 0,
+    "guard_inside": 2,
+    "guard_study2": 5,
+    "legacy_clean": 0,
+    "legacy_study2": 0,
+    "missing_pin": 2,
+    "monitor": 0,
+    "normal": 0,
+    "original_command": 0,
+    "repeat_normal": 0,
+    "repeat_scheduled": 5,
+    "robot": 0,
+    "scheduled": 5,
+    "uncovered": 4,
+    "unsupported_v2": 4,
+    "verify_normal": 0,
+    "verify_scheduled": 0,
+    "would_overwrite": 2,
+    "wrong_pin": 2
+  },
+  "fresh_guarded": {
+    "scheduled": {
+      "guard_sha256": "fff71f8b9224fe978f668538f468914c7bebad774aa7db72bb4c2490e5959245",
+      "receipt_sha256": "1950c16ede1059b9a3184e7141ce7afb0dc1939baee064f0c9629457d17ed6fb",
+      "status": "withheld_numerical",
+      "original_eligible": true,
+      "checked_ticks": 7080,
+      "violating_ticks": 262,
+      "case": {
+        "within_tolerance": false,
+        "scored_ticks": 3540,
+        "violations": 262,
+        "violating_half_open_s": [
+          [
+            1014,
+            1276
+          ]
+        ],
+        "peak": {
+          "tick": 1275,
+          "pressure_m": 7.580776214599609,
+          "measured_m3_s": 0.003969999551773071,
+          "formula_m3_s": 0.0038645804403693515,
+          "absolute_residual_m3_s": 0.00010541911140371941
+        },
+        "binary_sha256": "2ad847bcd360d79f5ad9d033673b99d1001d2ea2b492d6436a204718e06ef89c",
+        "input_sha256": "565c7d23bcaadfda4fd763165114c8e71105c74dae065de409bc8fe8f341c248"
+      },
+      "historical_grade_unchanged": true
+    },
+    "normal": {
+      "guard_sha256": "ad3774915a2d163ad63cdb8d906d3f95590c36954675fee07e998373f3bb2373",
+      "receipt_sha256": "b7868b89bb365a62368a7af9b47581b07f7c1296bffda59ee201ed7e68c04e1d",
+      "status": "undefined_no_event",
+      "original_eligible": false,
+      "checked_ticks": 7080,
+      "violating_ticks": 0,
+      "case": {
+        "within_tolerance": true,
+        "scored_ticks": 3540,
+        "violations": 0,
+        "violating_half_open_s": [],
+        "peak": {
+          "tick": 1809,
+          "pressure_m": 9.190698623657227,
+          "measured_m3_s": 0.003970001220703125,
+          "formula_m3_s": 0.00397,
+          "absolute_residual_m3_s": 1.2207031253874678e-09
+        },
+        "binary_sha256": "28c02d051410c8a6a632fbb309a01b47e05506b947f82bb19884430fb18181dd",
+        "input_sha256": "04ea0748d94ead57dc910e474468002003030a33ebbc4f96a23b89c7f42ad20b"
+      },
+      "historical_grade_unchanged": true
+    }
+  },
+  "archived_guest": {
+    "study2": {
+      "receipt_sha256": "998d82748bd5fcbe310c598bab9f3c967a109b5bb06229f9e8ba48b81b97ba29",
+      "guard_sha256": "089785b61cccd91f25faa50975543d7f15c4764ae36add8417ce632fab32c022",
+      "status": "withheld_numerical",
+      "checked_ticks": 21240,
+      "violating_ticks": 937,
+      "guard_file_byte_identical": true,
+      "historical_verification_unchanged": true
+    },
+    "clean": {
+      "receipt_sha256": "b686b5ab920a7181c2a45fff5f90c2229144078bb3285d9f528dcff421ef4642",
+      "guard_sha256": "590374ae0b45d83f758012bd33dcf62dae69c5bf98aa295eef6654c86ae549ec",
+      "status": "undefined_no_event",
+      "checked_ticks": 21240,
+      "violating_ticks": 0,
+      "guard_file_byte_identical": true,
+      "historical_verification_unchanged": true
+    }
+  },
+  "robot_recording_decisions": 618,
+  "hosts": 1,
+  "installation_count": 1,
+  "acquisition_root": "outputs/plantarena_dev6_20261221",
+  "actor": "local developer",
+  "physical_comparison": null,
+  "admitted": false,
+  "formal_rank": null
+}
