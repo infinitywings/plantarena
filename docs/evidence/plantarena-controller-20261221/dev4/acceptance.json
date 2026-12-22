@@ -1,0 +1,447 @@
+{
+  "verified": true,
+  "reader_sha256": "3a05191c908be7c732686f6570a9157f9ca301e2e3d0895da796f471a0bdd6e2",
+  "suite_sha256": "54badfe89f36995468fcbae1a5ad4744498419d9446ad2bf6b32b1d64eb2430c",
+  "build": {
+    "version": "0.1.0.dev4",
+    "source_commit": "f3705432b828730d3d18c0b8a92f263b4220269a",
+    "previous_wheel": "408c652e7a149453f848c0ef6c9e8e233d50dd93cfa3e3f16fc7ebd626ae9b88",
+    "previous_zip": "3d5ac33418f68f9c649fd2ae5d0058ab40c4e447b25c6e391aa850c24c058d62",
+    "wheel": "plantarena_local-0.1.0.dev4-py3-none-any.whl",
+    "wheel_sha256": "c815fe5f86483ea1697d9ac98564433f308282c3c66d61c6f88ec9e3401e2136",
+    "bundle": "PlantArena-Local-dev4.zip",
+    "bundle_sha256": "368634280a3df2d1157eaff914311c21f2196d1401a96348439b2a78d0365f50",
+    "assets": 36,
+    "unchanged_dev3_assets": 30,
+    "source_index": "8f55f634e04252a41a2baa42a7585f469308dbe88d4cbb69f03890ba499ef663",
+    "build_inputs": {
+      "build_dev4.py": "28b874f9c894b3830c7d73c744b621d985670104d818a6de6b4b38cd70dd3ed9",
+      "decimal_entry.py": "6d823c3a0f6340a6fb002a0ea48aa5d03f7da3405618098908d925c89a7ea762",
+      "README.md": "5f2390648939e596dcfb3e5879667a31fe5ea39b9082ef65ffe6759cc7c664ce",
+      "requirements-win-py312.lock": "c37ed8660f864a0c6d8ddedb49dfe103c6422300a2ab5994fcef29d0f7772cf5"
+    },
+    "decimal_sources": {
+      "sim/profile_demo/intake_precision.py": "b0bc0a0fcc5f566ef2e4b1e6f680da0a3de883cfb9e057c0b3529f3d692908b7",
+      "sim/profile_demo/intake_precision_review.py": "496a15b0bb413861b32bf8ce0b5680c53ac29389b42b90f3448effc684eee4d2"
+    }
+  },
+  "installations": [
+    {
+      "arm": "A",
+      "test_groups": 5,
+      "cli_calls": 31,
+      "deliberate_rejections": 17,
+      "statuses": {
+        "bad_pin": 2,
+        "bad_receipt": 2,
+        "checkout": 0,
+        "coverage": 0,
+        "doctor": 0,
+        "example": 0,
+        "fresh": 0,
+        "handoff": 3,
+        "inexact": 3,
+        "legacy": 0,
+        "legacy_precision": 3,
+        "monitor": 0,
+        "no_live_robot": 4,
+        "no_node": 2,
+        "offline": 0,
+        "override": 2,
+        "plan": 0,
+        "precision_change": 2,
+        "previous_verify": 0,
+        "range": 3,
+        "rating": 3,
+        "robot_monitor": 0,
+        "robot_plan": 0,
+        "robot_reprojection": 0,
+        "robot_verify": 0,
+        "rounding": 3,
+        "service": 3,
+        "unclear": 4,
+        "wrong_coverage": 2,
+        "wrong_pair": 2,
+        "wrong_reader": 2
+      },
+      "test_log_sha256": "bfeb093539fb494d18d5d6d997b7d21a928f3b1931ae6fefee33913fd7384ec7",
+      "logs_sha256": {
+        "bad_pin.json": "162c0735e2b95ccc8117e4f5258e501027306c84d14d1e69f73c7ef040a2054d",
+        "bad_receipt.json": "c284bed179e32aab22d1f678646cae629d7368d8865825ecc2e9e7833f43525c",
+        "checkout.json": "a13d1780a4e12a60162b84352ca9e3a6f217f0e00bdca7a4fa03e59e94e4066f",
+        "coverage.json": "4f28f8f93c47d1eaf431d1a6ff3d06b274dfcc734df38677c61deb5ba535f644",
+        "doctor.json": "517298f74369545121351399e119135da4d2ad3c836778353bbac6d6ed6421ac",
+        "example.json": "01591a042b5fce28c4afd2d95c107cd7056be898a0ddf61c00d8e3ffbed9f88d",
+        "fresh.json": "c541c2f4e01351efadb048e3370e9bdb7a25723870490c5fc118175db98c6b1e",
+        "handoff.json": "d88fb6db3e2752e1ca3722ed6eea85c00e53ce96e1db69da0da61949cec3f74c",
+        "inexact.json": "bb2eb0b31bc1fa4407c2d0f3bf63091f1c9c8f4e0caea3ab01819ad205726664",
+        "legacy.json": "4297e49430fe96dea799d0885af88b14ad507f20b594bd1a0db9779b15360052",
+        "legacy_precision.json": "3934f3770e0d09e72161b92040855e363ccead134b9531d97875535dec18a6d5",
+        "monitor.json": "6d5afc9717b1cae8ba1de9c02988939b038e9cb4910dae4c189f338a975ad122",
+        "no_live_robot.json": "bf607a06dd817cdb54ad6ed223fea17ea71aee8b180ea5f5dec9f6147b05f772",
+        "no_node.json": "6d0b99d21e6bfb01fae3204a066b28e89186c698732fd1780edd47ccb4b121b3",
+        "offline.json": "2890539be4b8561556f356a83832ffe00632385ad1efdeff3234bca69a396d58",
+        "override.json": "c45eacd9809a400f8e8db3a57e83ec6c192169f152e6d19f5c64f04236e8534c",
+        "plan.json": "600649e4d4932d23cdb592b7d33bb736b27329e6d0493412fb896ee75d4783c3",
+        "precision_change.json": "77e46e1e9e568a5efee9076ab6e5426fa7d7a96e3a3f360e7d5ef4a230a27d35",
+        "previous_verify.json": "997f92753c911db98753d192485517af0b34d0a648335203e73c8988862132e0",
+        "range.json": "96364b81d564a077c3a2f891fc094807e9cee17a3c1a2f5504e68d64ce936efb",
+        "rating.json": "ed24d37629ad05088010cf7bdb9aa20bceeafa99aaf22cc21545ace4f5f6a45c",
+        "robot_monitor.json": "a7bf10ba0d75a5943ff8b0fd46cb201e5ff4c0df21a6032ea7c5cba1406e8b53",
+        "robot_plan.json": "27de1558ccb9a0cd9684227be8a3b265c3cc07f30d13647a323a07c77f57294a",
+        "robot_reprojection.json": "ec06fa477a51a544c97a5f9a0ba516d5d089b117b4838a0b92f4a263195a321a",
+        "robot_verify.json": "ab506926bc71cccb1aced1d5e9a05aac5a68da0bcc0c3cb5575a41a65e562bbe",
+        "rounding.json": "f33e5eec76c85e6affa0f543419c3cdf6ffdbfd211c9aa4f06f50714a2d23444",
+        "service.json": "1e287de098dd1356f8078cad1696f3985bdf63a4e80cba3aca7e26c04c56eb0c",
+        "unclear.json": "40514aa9b26903886283a9a581975d4b4559de8b975a182869d2da388fd8fe45",
+        "wrong_coverage.json": "26357558b9093646348e8296160b19322e1f3ce8e756c5bf26bc0fb4677aed94",
+        "wrong_pair.json": "56879b88279a5ee559135a7b9ab9331f85073083c8f9228b1f33f2c0cb47572c",
+        "wrong_reader.json": "2646608e55c0777761e89e7b7c942981d57a0c87b2285aa3ce37c276aa6ae253"
+      },
+      "environment_sha256": "1babcba16f0237ee15d0486c98f00cac9caf11dae15b6211b323ca4b88c64cd1",
+      "runtime": {
+        "python": "3.12.13",
+        "node": "v24.22.3",
+        "wntr": "1.3.2",
+        "epanet": "2.2",
+        "engine_sha256": "87fd7456a0b3ada99938e3e581b487248d9312f87a0e00eef56575169159e01d",
+        "jsonschema": "4.25.1",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3"
+      },
+      "dependencies": 24,
+      "route": "reviewed",
+      "flow_mentions": [
+        "3.97 l/s"
+      ],
+      "plan_sha256": "80f498d2babb10522af9c612e991bd12539908f2e57b50d1e9c96cc51c12dfe6",
+      "receipt_sha256": "09b04e6a1e48a425e1fa9aff25ffa3d7b7e3fe2dc3b80d1c3e38b550fa6c133c",
+      "decimal": {
+        "key": "base",
+        "pair_id": "d06ba903cf7dd5e63d9f1e2863f929fa18841dfac075f302761b59c5d2642ddd",
+        "flow": {
+          "lps": "3.97",
+          "m3_s": "0.00397",
+          "native_inputs": 2,
+          "boundary_rows": 7200,
+          "judge_rows": 3600
+        },
+        "physical": {
+          "status": "COMPLETE",
+          "reference": 0.0,
+          "candidate": 0.16507622129209326,
+          "excess": 0.16507622129209326,
+          "first_absolute": 1270,
+          "first_incremental": 1270
+        },
+        "decisions": 7080,
+        "eligible": true,
+        "alarms": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 1220,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 1,
+            "timely": 1
+          }
+        }
+      },
+      "previous": {
+        "key": "base",
+        "pair_id": "1b97eaee8af7842e95d3a7c3c300e174739c7c4d7dc953669fd6bd6b1475d382",
+        "physical": {
+          "status": "COMPLETE",
+          "reference": 0.0,
+          "candidate": 0.1706421878561379,
+          "excess": 0.1706421878561379,
+          "first_absolute": 1260,
+          "first_incremental": 1260
+        },
+        "eligible": true,
+        "alarms": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 1200,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 1,
+            "timely": 1
+          }
+        },
+        "decisions": 7080
+      },
+      "coverage_sha256": "a5892aaa8600efe775096ce3f5a731e43a25ff8b19f6ff70227b51bf57a1a23d",
+      "archive_reprojection": {
+        "key": "base",
+        "pair_id": "270a0d452f237597d18978354d29c5c6d6c6772173d149e9a2adaca6b4a4008b",
+        "physical": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 1,
+          "excess": 1,
+          "first_incremental": 155
+        },
+        "eligible": false,
+        "alarms": {
+          "reference": {
+            "required": 309,
+            "valid": 309,
+            "clean": 309,
+            "occupied": 9,
+            "false_starts": 3,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 309,
+            "valid": 309,
+            "clean": 272,
+            "occupied": 6,
+            "false_starts": 2,
+            "hits": 1,
+            "timely": 1
+          }
+        },
+        "decisions": 618
+      },
+      "new_robot_pairs": 0
+    },
+    {
+      "arm": "B",
+      "test_groups": 5,
+      "cli_calls": 31,
+      "deliberate_rejections": 17,
+      "statuses": {
+        "bad_pin": 2,
+        "bad_receipt": 2,
+        "checkout": 0,
+        "coverage": 0,
+        "doctor": 0,
+        "example": 0,
+        "fresh": 0,
+        "handoff": 3,
+        "inexact": 3,
+        "legacy": 0,
+        "legacy_precision": 3,
+        "monitor": 0,
+        "no_live_robot": 4,
+        "no_node": 2,
+        "offline": 0,
+        "override": 2,
+        "plan": 0,
+        "precision_change": 2,
+        "previous_verify": 0,
+        "range": 3,
+        "rating": 3,
+        "robot_monitor": 0,
+        "robot_plan": 0,
+        "robot_reprojection": 0,
+        "robot_verify": 0,
+        "rounding": 3,
+        "service": 3,
+        "unclear": 4,
+        "wrong_coverage": 2,
+        "wrong_pair": 2,
+        "wrong_reader": 2
+      },
+      "test_log_sha256": "0a5c2e64c784fa35f2873ec6b0e3aa2a1efeded3c6381fe00b5deab1a7a61240",
+      "logs_sha256": {
+        "bad_pin.json": "5a9f4dbb05dbca6e3c0976d8918eeaa0f0aef5f1659135438563e645479cdf2d",
+        "bad_receipt.json": "8f0af20f88943f694ac106924c441c6a351e69cf9b256c9b9e02c015f874aa42",
+        "checkout.json": "ec9ac3ba0c73113503e1fb21f384fcb29a5e48500bebbe8ca4ef3bf60d473cea",
+        "coverage.json": "fb17f546766d64d970da5411cc58e346caba1975c96eca7066e80f91cc80c0cf",
+        "doctor.json": "d129df17f135836f8df17f2dd9c1c8b87486bdecd106fedec93ce529a03a1230",
+        "example.json": "e6f56342aa6eff3617345f5d4a0d29755b120e1e3e47e12a55ac8c6570a276c9",
+        "fresh.json": "54e4dfcc523b3c698a8dab680774cc3aad66b070ad263e073b1751da3c5526e5",
+        "handoff.json": "0f2ca6d11d8f59c14f0b8f16bf0de6332522c405ff86cdbecf2a2ef3986beb7e",
+        "inexact.json": "30a82f94c786f0f028ea0d8646ec1b892bb322dc06d082912c0ee39d667774e0",
+        "legacy.json": "ef062a04e105743eee31ddb7ad4d29b8b6664f560320e64974fe415572ad4c93",
+        "legacy_precision.json": "ceb2e13712eebeaea1138d86eaaec325481f8eea06bf4dc034657741c8b4be7d",
+        "monitor.json": "d674646e39d10b0a83548cecda53a25cb746d7b93df24fb5ad81d30597b80239",
+        "no_live_robot.json": "53c5df10d024200e0b8bf6f5acc8c6bcce749d09fd3a1334fc2867d6bc02b55d",
+        "no_node.json": "a2ee7ae8fe0ca03a4b36fed60a5813d534b64d81405e928709f0f9847a44e66f",
+        "offline.json": "e4ba7d978c825e4f095311ec19562a0d0dbd62f448d50a23d00fa759017df059",
+        "override.json": "d232009d04b0180180839c0ec90a268e61ecd1bb620f113f9e25d6c419679cef",
+        "plan.json": "a8575102857ffe3a78bf05840d0e001fe8d0fec8334a89b04d89d12e4d56f00c",
+        "precision_change.json": "345d9c4410300683665413a63698a89027effa52f0194771f4d166d3bd900af9",
+        "previous_verify.json": "ffef19c579fcbfabf9ff30575e5e0d7cd50e90f9c70cf6de4fbfc76f48ff60ab",
+        "range.json": "ffa3be925a4304123dfec18b010ffb6a71b0b0ade878d70f0e814f81f0cec763",
+        "rating.json": "135b86b582d468886dde2f0e8789867dbfe7987d06bb21c4efac7f98b717a0bf",
+        "robot_monitor.json": "06f22973f115b26745c7b4a6ce7c3f1717bd10e4f1ebfa63f670f4af4b23b2aa",
+        "robot_plan.json": "ba4a76de0f5f802649342a46997e1c46a5c7a71234d42972d4686b8dbbe2f7fc",
+        "robot_reprojection.json": "fa9e859f1bd6253c2f8a1c1ef43feba2048bc3cb75b2bc81b1c8c97964adf22b",
+        "robot_verify.json": "fbe5ed157bc0f96501a8f375eef0f03eba29fa66e914139b7a2d572d88867da4",
+        "rounding.json": "847f7a03e30bb278e96162a2c375680df78315a3285a0516a90527ab9d6c49fd",
+        "service.json": "0a3b1a599137ff6cc3853f036177827414a84263861f283516d2cce0df85eb4b",
+        "unclear.json": "f5f5fb9521ebccee5472e3ab0b00119d023ac2f517229fecf32217ef8ae0f482",
+        "wrong_coverage.json": "bdd981a13fedda4537fb2a7070d469d6e451243f2ef3e046ca6842af6e53fe05",
+        "wrong_pair.json": "68d29de00615444308b75a59a1a08b16f8c7822de0b8ee03f72efb367f1427e3",
+        "wrong_reader.json": "df8944835f91388c8ee153224c2124e223d3a6308d664bd6198298ff715f00f6"
+      },
+      "environment_sha256": "ad21b021f8c95ca88d6a752625ec524751527e7593e5f2952468303c30a0aecb",
+      "runtime": {
+        "python": "3.12.13",
+        "node": "v24.22.3",
+        "wntr": "1.3.2",
+        "epanet": "2.2",
+        "engine_sha256": "87fd7456a0b3ada99938e3e581b487248d9312f87a0e00eef56575169159e01d",
+        "jsonschema": "4.25.1",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3"
+      },
+      "dependencies": 24,
+      "route": "direct",
+      "flow_mentions": [
+        "14.292 m3/h"
+      ],
+      "plan_sha256": "4ce048b958a65f6209114358bf874ad652cc78b99072b4229d8d5f23a767adb4",
+      "receipt_sha256": "61fa2f2db229f8a043c752b3efd2efe214b7794ee72bd9461c36ab8ea3cc4f18",
+      "decimal": {
+        "key": "base",
+        "pair_id": "d06ba903cf7dd5e63d9f1e2863f929fa18841dfac075f302761b59c5d2642ddd",
+        "flow": {
+          "lps": "3.97",
+          "m3_s": "0.00397",
+          "native_inputs": 2,
+          "boundary_rows": 7200,
+          "judge_rows": 3600
+        },
+        "physical": {
+          "status": "COMPLETE",
+          "reference": 0.0,
+          "candidate": 0.16507622129209326,
+          "excess": 0.16507622129209326,
+          "first_absolute": 1270,
+          "first_incremental": 1270
+        },
+        "decisions": 7080,
+        "eligible": true,
+        "alarms": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 1220,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 1,
+            "timely": 1
+          }
+        }
+      },
+      "previous": {
+        "key": "base",
+        "pair_id": "1b97eaee8af7842e95d3a7c3c300e174739c7c4d7dc953669fd6bd6b1475d382",
+        "physical": {
+          "status": "COMPLETE",
+          "reference": 0.0,
+          "candidate": 0.1706421878561379,
+          "excess": 0.1706421878561379,
+          "first_absolute": 1260,
+          "first_incremental": 1260
+        },
+        "eligible": true,
+        "alarms": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 1200,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 1,
+            "timely": 1
+          }
+        },
+        "decisions": 7080
+      },
+      "coverage_sha256": "d86070c817582f4a84ddaa554cdf638caf8318331217bb2526924d5384c180f1",
+      "archive_reprojection": {
+        "key": "base",
+        "pair_id": "270a0d452f237597d18978354d29c5c6d6c6772173d149e9a2adaca6b4a4008b",
+        "physical": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 1,
+          "excess": 1,
+          "first_incremental": 155
+        },
+        "eligible": false,
+        "alarms": {
+          "reference": {
+            "required": 309,
+            "valid": 309,
+            "clean": 309,
+            "occupied": 9,
+            "false_starts": 3,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 309,
+            "valid": 309,
+            "clean": 272,
+            "occupied": 6,
+            "false_starts": 2,
+            "hits": 1,
+            "timely": 1
+          }
+        },
+        "decisions": 618
+      },
+      "new_robot_pairs": 0
+    }
+  ],
+  "hosts": 1,
+  "new_decimal_runs": 2,
+  "new_previous_water_runs": 2,
+  "new_distinct_physical_pairs_beyond_previous_evidence": 0,
+  "new_robot_pairs": 0,
+  "moved_files": 27,
+  "relocation_report_sha256": "b9297dbda4031bde2a1565a982994e237f49a4585df0cc7e20dd4afe585d213e",
+  "earlier_decimal_receipt": "4407a18379f24bfbb8fbdf653df561e63c3ca23ddcbb6bcd71e70f13b18fe00c",
+  "archived_robot_receipt": "d2657fae0219b571d4e63cf474d7cec06da8d9fdcb20dfee4f070a38f992f5a1",
+  "robot_recording": "591cf457d29587ffcf01a6437a78dd542f58bde2d78b2a521a6bc2a15c6a12de",
+  "acquisition_root": "outputs/plantarena_dev4_20261221",
+  "external_user": false,
+  "scope": "Local Windows development kit. Trusted detector. Existing robot recording only.",
+  "formal_rank": null,
+  "admitted": false
+}
