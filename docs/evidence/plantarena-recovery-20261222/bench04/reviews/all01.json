@@ -1,0 +1,2433 @@
+{
+  "whole_plant_qualified": false,
+  "admitted": false,
+  "formal_rank": null,
+  "verified": true,
+  "bench_pass": true,
+  "source": "bench04",
+  "reader": "86017c0869aa3bb90bb6e1cb33d432f8f6d7a5ae5c966ba47ddcafc31d133ee7",
+  "build": "0cdd185197ee3559b6d1caa1b0ded378dd3fe51e30aa2bd6241863ca5a5dbd02",
+  "gate": "12f4540682dcd154d997172266e1eb830e9ccfbd09c716ba99f31520e94509ea",
+  "control": "559e5c3d746f366e12ac74a946959fd7bfda3f97f085253fe6dd453ebc264bc5",
+  "prefix": false,
+  "prior_failures": {
+    "bench01": "Model parsing failed before a usable build",
+    "bench02": "Missing sparse Jacobian pattern at runtime, exit 255, header only",
+    "bench03": {
+      "status": "subprocess.TimeoutExpired",
+      "timeout_s": 900,
+      "credit": false,
+      "interrupted_sha256": "28429318bb08ff9d71adcab563114a2c6d98b3dbf87d1316381f28dffd309336",
+      "raw_sha256": "cc08db6e95fa45c8451bb26dae74fad118f1dadcaca669b8f2848260ac5e898c",
+      "last_complete_s": 1770.8,
+      "complete_rows": 9063,
+      "partial_bytes": 398,
+      "partial_sha256": "da256974d062e54c61dbe4c0c308c97566806525fbc94c9a36cf964c8bd349e8"
+    },
+    "sha256": {
+      "bench01/compile.log": "2e36ce5864615e96164e6abf4bedb1e7c64f33f1482dfb95f5d4d3aca7102abb",
+      "bench01/inputs.json": "3865a81354ca993b2b88581637955839982d97c0f20ec6a5a0d5162c7a60a451",
+      "bench01/compile-exit.json": "95f34afc47406e836e302df89ae95769d3b010df1e4de7fdab67079541e12c1f",
+      "bench02/build.json": "e1b9c534bbcc2a1ac52d24fe926c1b504aee589b74abf3c7352b435dc55aecae",
+      "bench02/normal/trace.csv": "f238e3d67706d00c04999c289c3d618a99a8bbe568ca0fbbe205285098ec6230",
+      "bench02/normal/simulation-exit.json": "71a14b7048bbeaaec7b72ad5e45c5122802c54337ae18139d95a7818760f1085",
+      "bench02/normal/simulation.log": "1118f92d2da7873037942847aabc4bacb5612055e0f43855704bc166c2773792"
+    }
+  },
+  "arms": {
+    "normal": {
+      "arm": "normal",
+      "complete": true,
+      "through": null,
+      "receipt": "95f42fcfac3876333d14ad9e124248a353a912ae1e7bbfe03b7e72becaec5f65",
+      "simulation_log_head": "LOG_SUCCESS       | info    | The initialization finished successfully with 3 homotopy steps.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+      "trace": {
+        "sha256": "743abf3e707002fa3f6aaeba9bff61db94be8998a7c23bd8cfe2e728643abb1b",
+        "raw_rows": 36259,
+        "unique_grid": 36001,
+        "extra_rows": 258,
+        "sample_multiplicities": {
+          "2": 258,
+          "1": 35743
+        },
+        "first_repeated_s": 0.0,
+        "through_s": 7200.0
+      },
+      "transitions": [
+        {
+          "lot": 1,
+          "state": 1,
+          "scan": 1000,
+          "entered_s": 200.0,
+          "witness_s": 200.0,
+          "raw_scan": 1000.0,
+          "physical_s": 200.0,
+          "native_since_s": 200.0,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 2,
+          "scan": 1213,
+          "entered_s": 242.6,
+          "witness_s": 242.6,
+          "raw_scan": 1213.0,
+          "physical_s": 242.6,
+          "native_since_s": 242.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 3,
+          "scan": 12708,
+          "entered_s": 2541.6,
+          "witness_s": 2541.6,
+          "raw_scan": 12708.0,
+          "physical_s": 2541.6,
+          "native_since_s": 2541.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 4,
+          "scan": 12733,
+          "entered_s": 2546.6,
+          "witness_s": 2546.6,
+          "raw_scan": 12733.0,
+          "physical_s": 2546.6,
+          "native_since_s": 2546.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 5,
+          "scan": 12878,
+          "entered_s": 2575.6,
+          "witness_s": 2575.6,
+          "raw_scan": 12878.0,
+          "physical_s": 2575.6,
+          "native_since_s": 2575.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 6,
+          "scan": 12918,
+          "entered_s": 2583.6,
+          "witness_s": 2583.6,
+          "raw_scan": 12918.0,
+          "physical_s": 2583.6,
+          "native_since_s": 2583.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 7,
+          "scan": 13174,
+          "entered_s": 2634.8,
+          "witness_s": 2634.8,
+          "raw_scan": 13174.0,
+          "physical_s": 2634.8,
+          "native_since_s": 2634.8,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 2,
+          "state": 1,
+          "scan": 13204,
+          "entered_s": 2640.8,
+          "witness_s": 2640.8,
+          "raw_scan": 13204.0,
+          "physical_s": 2640.8,
+          "native_since_s": 2640.8,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 2,
+          "state": 2,
+          "scan": 13495,
+          "entered_s": 2699.0,
+          "witness_s": 2699.0,
+          "raw_scan": 13495.0,
+          "physical_s": 2699.0,
+          "native_since_s": 2699.0,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 2,
+          "state": 3,
+          "scan": 21209,
+          "entered_s": 4241.8,
+          "witness_s": 4241.8,
+          "raw_scan": 21209.0,
+          "physical_s": 4241.8,
+          "native_since_s": 4241.8,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 2,
+          "state": 4,
+          "scan": 21234,
+          "entered_s": 4246.8,
+          "witness_s": 4246.8,
+          "raw_scan": 21234.0,
+          "physical_s": 4246.8,
+          "native_since_s": 4246.8,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 2,
+          "state": 5,
+          "scan": 21540,
+          "entered_s": 4308.0,
+          "witness_s": 4308.0,
+          "raw_scan": 21540.0,
+          "physical_s": 4308.0,
+          "native_since_s": 4308.0,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 2,
+          "state": 6,
+          "scan": 21612,
+          "entered_s": 4322.4,
+          "witness_s": 4322.4,
+          "raw_scan": 21612.0,
+          "physical_s": 4322.4,
+          "native_since_s": 4322.400000000001,
+          "stamp_offset_s": -9.094947017729282e-13
+        },
+        {
+          "lot": 2,
+          "state": 7,
+          "scan": 22173,
+          "entered_s": 4434.6,
+          "witness_s": 4434.6,
+          "raw_scan": 22173.0,
+          "physical_s": 4434.6,
+          "native_since_s": 4434.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 2,
+          "state": 8,
+          "scan": 22203,
+          "entered_s": 4440.6,
+          "witness_s": 4440.6,
+          "raw_scan": 22203.0,
+          "physical_s": 4440.6,
+          "native_since_s": 4440.6,
+          "stamp_offset_s": 0.0
+        }
+      ],
+      "lots": [
+        {
+          "start": 200.0,
+          "feed_kg": 2.0389457351735736,
+          "accepted_kg": 0.5591999994845661,
+          "accepted_marker_kg": 1.105405396146317e-06,
+          "first_return_s": 2588.2,
+          "last_return_s": 2634.6,
+          "min_ppm": 1.966815337349208,
+          "max_ppm": 1.976943269832173,
+          "max_return_K": 303.5321282970305,
+          "measured_flow_rows": 233,
+          "mean_return_ppm": 1.9767621551595265
+        },
+        {
+          "start": 2640.8,
+          "feed_kg": 2.6879540390532464,
+          "accepted_kg": 1.3439399999025778,
+          "accepted_marker_kg": 2.708251853918945e-06,
+          "first_return_s": 4322.6,
+          "last_return_s": 4434.4,
+          "min_ppm": 1.980069859917605,
+          "max_ppm": 2.015444788683914,
+          "max_return_K": 305.4898574430752,
+          "measured_flow_rows": 560,
+          "mean_return_ppm": 2.01515830626015
+        }
+      ],
+      "maxima": {
+        "mass_kg": 3.391842540168e-08,
+        "energy_J": 0.4558459036052227,
+        "marker_kg": 6.749158523722265e-18,
+        "hot_water_kg": 0.0,
+        "cold_water_kg": 0.0,
+        "utility_water_kg": 0.0,
+        "raw_marker_kg": 5.505714157152952e-20,
+        "stock_mass_kg": 1.7376100558408325e-12,
+        "stock_marker_kg": 6.649632152419885e-18,
+        "stock_energy_J": 5.426700226962566e-07,
+        "utility_energy_J": 2.8365243363026593e-05,
+        "recovery_energy_J": 0.45585462993381043,
+        "recovery_marker_kg": 8.093135113218823e-20,
+        "hot_transfer_J": 0.0,
+        "cold_transfer_J": 0.0,
+        "b_transfer_J": 0.0,
+        "product_path_mass_kg": 1.296879270640261e-14,
+        "condenser_mass_kg": 4.25173896090314e-09,
+        "evaporator_mass_kg": 3.395564807107121e-08,
+        "origin_1_upstream_kg": 1.7430501486614958e-14,
+        "origin_1_stock_kg": 2.5757174171303632e-14,
+        "origin_1_whole_kg": 2.8199664825478976e-14,
+        "origin_2_upstream_kg": 3.9968028886505635e-15,
+        "origin_2_stock_kg": 2.1760371282653068e-14,
+        "origin_2_whole_kg": 1.84297022087776e-14
+      },
+      "peak_at_s": {
+        "mass_kg": 4246.0,
+        "energy_J": 4246.0,
+        "marker_kg": 6744.6,
+        "hot_water_kg": 0.0,
+        "cold_water_kg": 0.0,
+        "utility_water_kg": 0.0,
+        "raw_marker_kg": 2656.4,
+        "stock_mass_kg": 3450.6,
+        "stock_marker_kg": 6744.6,
+        "stock_energy_J": 6749.6,
+        "utility_energy_J": 7200.0,
+        "recovery_energy_J": 4246.0,
+        "recovery_marker_kg": 4431.6,
+        "hot_transfer_J": 0.0,
+        "cold_transfer_J": 0.0,
+        "b_transfer_J": 0.0,
+        "product_path_mass_kg": 4423.6,
+        "condenser_mass_kg": 7188.2,
+        "evaporator_mass_kg": 4246.0,
+        "origin_1_upstream_kg": 4434.6,
+        "origin_1_stock_kg": 6662.4,
+        "origin_1_whole_kg": 4328.2,
+        "origin_2_upstream_kg": 4412.8,
+        "origin_2_stock_kg": 6701.8,
+        "origin_2_whole_kg": 6701.8
+      },
+      "control_images": {
+        "previous": 9589,
+        "same": 26670
+      },
+      "extraction_edges": [
+        {
+          "scan": 2943,
+          "measured_kg": 1.16018175833073,
+          "extracting": true,
+          "witness_s": 588.6,
+          "raw_scan": 2943,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160181758330727
+        },
+        {
+          "scan": 3045,
+          "measured_kg": 1.01966145888882,
+          "extracting": false,
+          "witness_s": 609.2,
+          "raw_scan": 3045,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019661458888809
+        },
+        {
+          "scan": 3825,
+          "measured_kg": 1.160183993355453,
+          "extracting": true,
+          "witness_s": 765.2,
+          "raw_scan": 3825,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160183993355487
+        },
+        {
+          "scan": 3928,
+          "measured_kg": 1.018786855312221,
+          "extracting": false,
+          "witness_s": 785.8,
+          "raw_scan": 3928,
+          "stamp_offset_s": 0.1999999999999318,
+          "sampled_cond_kg": 1.018786855311928
+        },
+        {
+          "scan": 4697,
+          "measured_kg": 1.16008843054256,
+          "extracting": true,
+          "witness_s": 939.6,
+          "raw_scan": 4697,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160088430542633
+        },
+        {
+          "scan": 4800,
+          "measured_kg": 1.018953615602237,
+          "extracting": false,
+          "witness_s": 960.2,
+          "raw_scan": 4800,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.018953615601664
+        },
+        {
+          "scan": 5561,
+          "measured_kg": 1.160170876360652,
+          "extracting": true,
+          "witness_s": 1112.4,
+          "raw_scan": 5561,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160170876360763
+        },
+        {
+          "scan": 5664,
+          "measured_kg": 1.019175565288234,
+          "extracting": false,
+          "witness_s": 1133.0,
+          "raw_scan": 5664,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019175565287385
+        },
+        {
+          "scan": 6419,
+          "measured_kg": 1.160010168306546,
+          "extracting": true,
+          "witness_s": 1284.0,
+          "raw_scan": 6419,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160010168306695
+        },
+        {
+          "scan": 6522,
+          "measured_kg": 1.019090737868154,
+          "extracting": false,
+          "witness_s": 1304.6,
+          "raw_scan": 6522,
+          "stamp_offset_s": 0.1999999999998181,
+          "sampled_cond_kg": 1.019090737867032
+        },
+        {
+          "scan": 7276,
+          "measured_kg": 1.160150347386957,
+          "extracting": true,
+          "witness_s": 1455.4,
+          "raw_scan": 7276,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160150347387143
+        },
+        {
+          "scan": 7379,
+          "measured_kg": 1.019272707118817,
+          "extracting": false,
+          "witness_s": 1476.0,
+          "raw_scan": 7379,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019272707117421
+        },
+        {
+          "scan": 8131,
+          "measured_kg": 1.160176554310152,
+          "extracting": true,
+          "witness_s": 1626.4,
+          "raw_scan": 8131,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160176554310377
+        },
+        {
+          "scan": 8234,
+          "measured_kg": 1.019321972209463,
+          "extracting": false,
+          "witness_s": 1647.0,
+          "raw_scan": 8234,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019321972207792
+        },
+        {
+          "scan": 8985,
+          "measured_kg": 1.160159555199906,
+          "extracting": true,
+          "witness_s": 1797.2,
+          "raw_scan": 8985,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160159555200168
+        },
+        {
+          "scan": 9088,
+          "measured_kg": 1.019317744638453,
+          "extracting": false,
+          "witness_s": 1817.8,
+          "raw_scan": 9088,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019317744636509
+        },
+        {
+          "scan": 9838,
+          "measured_kg": 1.160032421415131,
+          "extracting": true,
+          "witness_s": 1967.8,
+          "raw_scan": 9838,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.16003242141543
+        },
+        {
+          "scan": 9941,
+          "measured_kg": 1.019197700183958,
+          "extracting": false,
+          "witness_s": 1988.4,
+          "raw_scan": 9941,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019197700181743
+        },
+        {
+          "scan": 10692,
+          "measured_kg": 1.160144454084683,
+          "extracting": true,
+          "witness_s": 2138.6,
+          "raw_scan": 10692,
+          "stamp_offset_s": 0.1999999999998181,
+          "sampled_cond_kg": 1.160144454084921
+        },
+        {
+          "scan": 10795,
+          "measured_kg": 1.019313683297709,
+          "extracting": false,
+          "witness_s": 2159.2,
+          "raw_scan": 10795,
+          "stamp_offset_s": 0.1999999999998181,
+          "sampled_cond_kg": 1.019313683296109
+        },
+        {
+          "scan": 11545,
+          "measured_kg": 1.160089022042782,
+          "extracting": true,
+          "witness_s": 2309.2,
+          "raw_scan": 11545,
+          "stamp_offset_s": 0.1999999999998181,
+          "sampled_cond_kg": 1.16008902204287
+        },
+        {
+          "scan": 11648,
+          "measured_kg": 1.019260450446765,
+          "extracting": false,
+          "witness_s": 2329.8,
+          "raw_scan": 11648,
+          "stamp_offset_s": 0.20000000000027285,
+          "sampled_cond_kg": 1.019260450446256
+        },
+        {
+          "scan": 12398,
+          "measured_kg": 1.160047887058519,
+          "extracting": true,
+          "witness_s": 2479.6,
+          "raw_scan": 12398,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160047887058457
+        },
+        {
+          "scan": 12501,
+          "measured_kg": 1.019220543454306,
+          "extracting": false,
+          "witness_s": 2500.2,
+          "raw_scan": 12501,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019220543454888
+        },
+        {
+          "scan": 14696,
+          "measured_kg": 1.160132853432414,
+          "extracting": true,
+          "witness_s": 2939.2,
+          "raw_scan": 14696,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160132853431986
+        },
+        {
+          "scan": 14798,
+          "measured_kg": 1.019193695902446,
+          "extracting": false,
+          "witness_s": 2959.6,
+          "raw_scan": 14798,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019193695906004
+        },
+        {
+          "scan": 15591,
+          "measured_kg": 1.160086294454785,
+          "extracting": true,
+          "witness_s": 3118.2,
+          "raw_scan": 15591,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160086294454187
+        },
+        {
+          "scan": 15693,
+          "measured_kg": 1.019930618942905,
+          "extracting": false,
+          "witness_s": 3138.6,
+          "raw_scan": 15693,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019930618947595
+        },
+        {
+          "scan": 16461,
+          "measured_kg": 1.160100388888493,
+          "extracting": true,
+          "witness_s": 3292.2,
+          "raw_scan": 16461,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160100388887734
+        },
+        {
+          "scan": 16564,
+          "measured_kg": 1.018874578538307,
+          "extracting": false,
+          "witness_s": 3312.8,
+          "raw_scan": 16564,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.018874578544104
+        },
+        {
+          "scan": 17328,
+          "measured_kg": 1.160163351676907,
+          "extracting": true,
+          "witness_s": 3465.6,
+          "raw_scan": 17328,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160163351675989
+        },
+        {
+          "scan": 17431,
+          "measured_kg": 1.019118985149335,
+          "extracting": false,
+          "witness_s": 3486.2,
+          "raw_scan": 17431,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019118985156237
+        },
+        {
+          "scan": 18188,
+          "measured_kg": 1.160067782272898,
+          "extracting": true,
+          "witness_s": 3637.6,
+          "raw_scan": 18188,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160067782271825
+        },
+        {
+          "scan": 18291,
+          "measured_kg": 1.019121532299374,
+          "extracting": false,
+          "witness_s": 3658.2,
+          "raw_scan": 18291,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019121532307372
+        },
+        {
+          "scan": 19045,
+          "measured_kg": 1.1600336199322,
+          "extracting": true,
+          "witness_s": 3809.0,
+          "raw_scan": 19045,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160033619930974
+        },
+        {
+          "scan": 19148,
+          "measured_kg": 1.019141177110945,
+          "extracting": false,
+          "witness_s": 3829.6,
+          "raw_scan": 19148,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019141177120035
+        },
+        {
+          "scan": 19901,
+          "measured_kg": 1.160156508506319,
+          "extracting": true,
+          "witness_s": 3980.2,
+          "raw_scan": 19901,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160156508504941
+        },
+        {
+          "scan": 20004,
+          "measured_kg": 1.019293756208364,
+          "extracting": false,
+          "witness_s": 4000.8,
+          "raw_scan": 20004,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019293756218553
+        },
+        {
+          "scan": 20755,
+          "measured_kg": 1.160086466785304,
+          "extracting": true,
+          "witness_s": 4151.0,
+          "raw_scan": 20755,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160086466783776
+        },
+        {
+          "scan": 20858,
+          "measured_kg": 1.019240123195541,
+          "extracting": false,
+          "witness_s": 4171.6,
+          "raw_scan": 20858,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019240123206819
+        }
+      ],
+      "control_revision": 2,
+      "opening": {
+        "mass_kg": 110.01573063937936,
+        "energy_J": 28412601.59152286,
+        "marker_kg": 0.00020800000000000001,
+        "hot_water_kg": 41.50000000000001,
+        "cold_water_kg": 32.5
+      },
+      "last_checked_s": 7200.0,
+      "scan_evidence": {
+        "observed": 36001,
+        "missing": [],
+        "final_encoded": 36000,
+        "initial_minus_one": true,
+        "pending_terminal": false,
+        "missing_interior": []
+      },
+      "ranges": {
+        "evapP": [
+          5108.114291934363,
+          23631.5790166858
+        ],
+        "condP": [
+          2511.671786612185,
+          15000.0
+        ],
+        "evapVol": [
+          0.0003437954452924463,
+          0.003079947730338531
+        ],
+        "condVol": [
+          0.0009891255225880499,
+          0.001167953416033333
+        ],
+        "stockKg": [
+          83.9031399993817,
+          100.0
+        ],
+        "bKg": [
+          0.025,
+          1.394999991528205
+        ],
+        "rawKg": [
+          3.27310022577318,
+          8.0
+        ],
+        "condensateKg": [
+          0.0,
+          3.291199961913387
+        ],
+        "rejectKg": [
+          0.0,
+          0.05765999527245987
+        ],
+        "hotSupply": [
+          347.5155266766216,
+          349.0613388302614
+        ],
+        "coldSupply": [
+          292.1707959553106,
+          294.3789553545548
+        ],
+        "accepted": [
+          0.0,
+          0.012
+        ],
+        "purge": [
+          0.0,
+          0.007999999999999998
+        ],
+        "evPPM": [
+          0.0,
+          2.087374610131618
+        ]
+      },
+      "end": {
+        "time": 7200.0,
+        "state": 8.0,
+        "lot": 2.0,
+        "trip": 0.0,
+        "headroom": 1.0,
+        "stockKg": 83.9031399993817,
+        "stockMarker": 0.0001678139344126505,
+        "drawKg": 18.0000000000043,
+        "rawKg": 3.27310022577318,
+        "condensateKg": 3.291199961913387,
+        "acceptedKg": 1.903139999387144,
+        "rejectKg": 0.05765999527245987,
+        "evapP": 22889.5494957729,
+        "condP": 3007.539363531005,
+        "evapKg": 0.3374716574437138,
+        "condKg": 1.083672142976032,
+        "bKg": 0.04859999395160364,
+        "lineMarker": 4.032060851599915e-08,
+        "lineJ": 3921.183916366489,
+        "hotJ": 8713468.631633326,
+        "coldJ": -8492427.476739872,
+        "bColdJ": -268418.8011354504,
+        "shaftJ": 737.6018062209894,
+        "evPPM": 2.01662627432197,
+        "analyzer": 2.01662627432198,
+        "bPPM": 2.015444788683915
+      },
+      "accepted_origins_kg": [
+        0.592684935477893,
+        1.277904960013589
+      ],
+      "pumped_origins_kg": [
+        0.6379999942163949,
+        1.346399994394807
+      ],
+      "drawn_origins_kg": [
+        0.07091838312602311,
+        0.08528545009808168
+      ],
+      "retained_origins_kg": {
+        "lineOrigin": [
+          0.0004016801917054615,
+          0.01957992833341027
+        ],
+        "bOrigin": [
+          0.001952165488736441,
+          0.0465584459060536
+        ],
+        "rejectOrigin": [
+          0.0429612130580774,
+          0.00235666014175759
+        ],
+        "stockOrigin": [
+          0.5217665523518653,
+          1.192619509915511
+        ]
+      },
+      "exposure": {
+        "condensate_threshold_crossings": 41,
+        "purge_flow_edges": 40
+      },
+      "first_fill_offset_s": 0.0,
+      "checks": {
+        "no_trip": true,
+        "balances": true,
+        "two_cycles": true,
+        "each_feed": true,
+        "each_return": true,
+        "each_origin_drawn": true,
+        "condensate": true,
+        "accepted_quality": true,
+        "scan_continuity": true,
+        "transitions_witnessed": true,
+        "start_aligned": true,
+        "extraction_witnessed": true,
+        "all_encoded_scans": true
+      },
+      "observed_checks_passed": true
+    },
+    "refined": {
+      "arm": "refined",
+      "complete": true,
+      "through": null,
+      "receipt": "93f27d52561ea253162af172e8445e70bf927ae83ef2402f49b4e9582e3bed2d",
+      "simulation_log_head": "LOG_SUCCESS       | info    | The initialization finished successfully with 3 homotopy steps.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+      "trace": {
+        "sha256": "4a971f7b5201c158b9979248564c03b837fb5d4bbf36e3d69253471a4aeec6ee",
+        "raw_rows": 36259,
+        "unique_grid": 36001,
+        "extra_rows": 258,
+        "sample_multiplicities": {
+          "2": 258,
+          "1": 35743
+        },
+        "first_repeated_s": 0.0,
+        "through_s": 7200.0
+      },
+      "transitions": [
+        {
+          "lot": 1,
+          "state": 1,
+          "scan": 1000,
+          "entered_s": 200.0,
+          "witness_s": 200.0,
+          "raw_scan": 1000.0,
+          "physical_s": 200.0,
+          "native_since_s": 200.0,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 2,
+          "scan": 1213,
+          "entered_s": 242.6,
+          "witness_s": 242.6,
+          "raw_scan": 1213.0,
+          "physical_s": 242.6,
+          "native_since_s": 242.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 3,
+          "scan": 12708,
+          "entered_s": 2541.6,
+          "witness_s": 2541.6,
+          "raw_scan": 12708.0,
+          "physical_s": 2541.6,
+          "native_since_s": 2541.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 4,
+          "scan": 12733,
+          "entered_s": 2546.6,
+          "witness_s": 2546.6,
+          "raw_scan": 12733.0,
+          "physical_s": 2546.6,
+          "native_since_s": 2546.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 5,
+          "scan": 12878,
+          "entered_s": 2575.6,
+          "witness_s": 2575.6,
+          "raw_scan": 12878.0,
+          "physical_s": 2575.6,
+          "native_since_s": 2575.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 6,
+          "scan": 12918,
+          "entered_s": 2583.6,
+          "witness_s": 2583.6,
+          "raw_scan": 12918.0,
+          "physical_s": 2583.6,
+          "native_since_s": 2583.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 7,
+          "scan": 13174,
+          "entered_s": 2634.8,
+          "witness_s": 2634.8,
+          "raw_scan": 13174.0,
+          "physical_s": 2634.8,
+          "native_since_s": 2634.8,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 2,
+          "state": 1,
+          "scan": 13204,
+          "entered_s": 2640.8,
+          "witness_s": 2640.8,
+          "raw_scan": 13204.0,
+          "physical_s": 2640.8,
+          "native_since_s": 2640.8,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 2,
+          "state": 2,
+          "scan": 13495,
+          "entered_s": 2699.0,
+          "witness_s": 2699.0,
+          "raw_scan": 13495.0,
+          "physical_s": 2699.0,
+          "native_since_s": 2699.0,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 2,
+          "state": 3,
+          "scan": 21209,
+          "entered_s": 4241.8,
+          "witness_s": 4241.8,
+          "raw_scan": 21209.0,
+          "physical_s": 4241.8,
+          "native_since_s": 4241.8,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 2,
+          "state": 4,
+          "scan": 21234,
+          "entered_s": 4246.8,
+          "witness_s": 4246.8,
+          "raw_scan": 21234.0,
+          "physical_s": 4246.8,
+          "native_since_s": 4246.8,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 2,
+          "state": 5,
+          "scan": 21540,
+          "entered_s": 4308.0,
+          "witness_s": 4308.0,
+          "raw_scan": 21540.0,
+          "physical_s": 4308.0,
+          "native_since_s": 4308.0,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 2,
+          "state": 6,
+          "scan": 21612,
+          "entered_s": 4322.4,
+          "witness_s": 4322.4,
+          "raw_scan": 21612.0,
+          "physical_s": 4322.4,
+          "native_since_s": 4322.400000000001,
+          "stamp_offset_s": -9.094947017729282e-13
+        },
+        {
+          "lot": 2,
+          "state": 7,
+          "scan": 22173,
+          "entered_s": 4434.6,
+          "witness_s": 4434.6,
+          "raw_scan": 22173.0,
+          "physical_s": 4434.6,
+          "native_since_s": 4434.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 2,
+          "state": 8,
+          "scan": 22203,
+          "entered_s": 4440.6,
+          "witness_s": 4440.6,
+          "raw_scan": 22203.0,
+          "physical_s": 4440.6,
+          "native_since_s": 4440.6,
+          "stamp_offset_s": 0.0
+        }
+      ],
+      "lots": [
+        {
+          "start": 200.0,
+          "feed_kg": 2.038945736009251,
+          "accepted_kg": 0.559199999483403,
+          "accepted_marker_kg": 1.105405408237254e-06,
+          "first_return_s": 2588.2,
+          "last_return_s": 2634.6,
+          "min_ppm": 1.966815358866393,
+          "max_ppm": 1.976943291460145,
+          "max_return_K": 303.5321283125157,
+          "measured_flow_rows": 233,
+          "mean_return_ppm": 1.9767621767854855
+        },
+        {
+          "start": 2640.8,
+          "feed_kg": 2.6879540468911363,
+          "accepted_kg": 1.343939999901583,
+          "accepted_marker_kg": 2.70825188986427e-06,
+          "first_return_s": 4322.6,
+          "last_return_s": 4434.4,
+          "min_ppm": 1.980069881964549,
+          "max_ppm": 2.01544481546993,
+          "max_return_K": 305.4898606795346,
+          "measured_flow_rows": 560,
+          "mean_return_ppm": 2.0151583330078693
+        }
+      ],
+      "maxima": {
+        "mass_kg": 2.269921139941289e-08,
+        "energy_J": 0.2781386226415634,
+        "marker_kg": 1.3254371558635292e-17,
+        "hot_water_kg": 0.0,
+        "cold_water_kg": 0.0,
+        "utility_water_kg": 0.0,
+        "raw_marker_kg": 5.590417451878382e-20,
+        "stock_mass_kg": 8.886003044494828e-12,
+        "stock_marker_kg": 1.327618265702709e-17,
+        "stock_energy_J": 1.404885551892221e-06,
+        "utility_energy_J": 3.584875032558443e-05,
+        "recovery_energy_J": 0.27814501741318054,
+        "recovery_marker_kg": 1.1374726039339194e-19,
+        "hot_transfer_J": 0.0,
+        "cold_transfer_J": 0.0,
+        "b_transfer_J": 0.0,
+        "product_path_mass_kg": 4.245909179800833e-14,
+        "condenser_mass_kg": 4.335611869521472e-09,
+        "evaporator_mass_kg": 2.267639942488131e-08,
+        "origin_1_upstream_kg": 2.6978419498391304e-14,
+        "origin_1_stock_kg": 3.47499806707674e-14,
+        "origin_1_whole_kg": 3.1308289294429414e-14,
+        "origin_2_upstream_kg": 8.215650382226158e-15,
+        "origin_2_stock_kg": 9.303668946358812e-14,
+        "origin_2_whole_kg": 9.015010959956271e-14
+      },
+      "peak_at_s": {
+        "mass_kg": 2700.8,
+        "energy_J": 4246.0,
+        "marker_kg": 2602.6,
+        "hot_water_kg": 0.0,
+        "cold_water_kg": 0.0,
+        "utility_water_kg": 0.0,
+        "raw_marker_kg": 2651.6,
+        "stock_mass_kg": 6704.6,
+        "stock_marker_kg": 2602.6,
+        "stock_energy_J": 2630.2,
+        "utility_energy_J": 7199.2,
+        "recovery_energy_J": 4246.0,
+        "recovery_marker_kg": 4433.6,
+        "hot_transfer_J": 0.0,
+        "cold_transfer_J": 0.0,
+        "b_transfer_J": 0.0,
+        "product_path_mass_kg": 4355.6,
+        "condenser_mass_kg": 7200.0,
+        "evaporator_mass_kg": 4246.0,
+        "origin_1_upstream_kg": 4434.6,
+        "origin_1_stock_kg": 6662.4,
+        "origin_1_whole_kg": 4334.0,
+        "origin_2_upstream_kg": 4347.6,
+        "origin_2_stock_kg": 6750.0,
+        "origin_2_whole_kg": 6750.0
+      },
+      "control_images": {
+        "previous": 9589,
+        "same": 26670
+      },
+      "extraction_edges": [
+        {
+          "scan": 2943,
+          "measured_kg": 1.160181765183482,
+          "extracting": true,
+          "witness_s": 588.6,
+          "raw_scan": 2943,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160181765183479
+        },
+        {
+          "scan": 3045,
+          "measured_kg": 1.019661465793139,
+          "extracting": false,
+          "witness_s": 609.2,
+          "raw_scan": 3045,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019661465793128
+        },
+        {
+          "scan": 3825,
+          "measured_kg": 1.16018400048891,
+          "extracting": true,
+          "witness_s": 765.2,
+          "raw_scan": 3825,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160184000488945
+        },
+        {
+          "scan": 3928,
+          "measured_kg": 1.018786862464185,
+          "extracting": false,
+          "witness_s": 785.8,
+          "raw_scan": 3928,
+          "stamp_offset_s": 0.1999999999999318,
+          "sampled_cond_kg": 1.018786862463891
+        },
+        {
+          "scan": 4697,
+          "measured_kg": 1.160088437790956,
+          "extracting": true,
+          "witness_s": 939.6,
+          "raw_scan": 4697,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160088437791029
+        },
+        {
+          "scan": 4800,
+          "measured_kg": 1.018953622859272,
+          "extracting": false,
+          "witness_s": 960.2,
+          "raw_scan": 4800,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.018953622858699
+        },
+        {
+          "scan": 5561,
+          "measured_kg": 1.160170883667907,
+          "extracting": true,
+          "witness_s": 1112.4,
+          "raw_scan": 5561,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160170883668018
+        },
+        {
+          "scan": 5664,
+          "measured_kg": 1.019175572600456,
+          "extracting": false,
+          "witness_s": 1133.0,
+          "raw_scan": 5664,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019175572599607
+        },
+        {
+          "scan": 6419,
+          "measured_kg": 1.160010175646684,
+          "extracting": true,
+          "witness_s": 1284.0,
+          "raw_scan": 6419,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160010175646833
+        },
+        {
+          "scan": 6522,
+          "measured_kg": 1.019090745210514,
+          "extracting": false,
+          "witness_s": 1304.6,
+          "raw_scan": 6522,
+          "stamp_offset_s": 0.1999999999998181,
+          "sampled_cond_kg": 1.019090745209392
+        },
+        {
+          "scan": 7276,
+          "measured_kg": 1.160150354759971,
+          "extracting": true,
+          "witness_s": 1455.4,
+          "raw_scan": 7276,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160150354760158
+        },
+        {
+          "scan": 7379,
+          "measured_kg": 1.019272714493342,
+          "extracting": false,
+          "witness_s": 1476.0,
+          "raw_scan": 7379,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019272714491945
+        },
+        {
+          "scan": 8131,
+          "measured_kg": 1.160176561697567,
+          "extracting": true,
+          "witness_s": 1626.4,
+          "raw_scan": 8131,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160176561697791
+        },
+        {
+          "scan": 8234,
+          "measured_kg": 1.019321979597708,
+          "extracting": false,
+          "witness_s": 1647.0,
+          "raw_scan": 8234,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019321979596038
+        },
+        {
+          "scan": 8985,
+          "measured_kg": 1.160159562605495,
+          "extracting": true,
+          "witness_s": 1797.2,
+          "raw_scan": 8985,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160159562605757
+        },
+        {
+          "scan": 9088,
+          "measured_kg": 1.019317752043783,
+          "extracting": false,
+          "witness_s": 1817.8,
+          "raw_scan": 9088,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.01931775204184
+        },
+        {
+          "scan": 9838,
+          "measured_kg": 1.160032428770792,
+          "extracting": true,
+          "witness_s": 1967.8,
+          "raw_scan": 9838,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160032428771091
+        },
+        {
+          "scan": 9941,
+          "measured_kg": 1.01919770753846,
+          "extracting": false,
+          "witness_s": 1988.4,
+          "raw_scan": 9941,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019197707536245
+        },
+        {
+          "scan": 10692,
+          "measured_kg": 1.160144461639581,
+          "extracting": true,
+          "witness_s": 2138.6,
+          "raw_scan": 10692,
+          "stamp_offset_s": 0.1999999999998181,
+          "sampled_cond_kg": 1.160144461639818
+        },
+        {
+          "scan": 10795,
+          "measured_kg": 1.019313690854426,
+          "extracting": false,
+          "witness_s": 2159.2,
+          "raw_scan": 10795,
+          "stamp_offset_s": 0.1999999999998181,
+          "sampled_cond_kg": 1.019313690852826
+        },
+        {
+          "scan": 11545,
+          "measured_kg": 1.16008902969605,
+          "extracting": true,
+          "witness_s": 2309.2,
+          "raw_scan": 11545,
+          "stamp_offset_s": 0.1999999999998181,
+          "sampled_cond_kg": 1.160089029696138
+        },
+        {
+          "scan": 11648,
+          "measured_kg": 1.019260458100893,
+          "extracting": false,
+          "witness_s": 2329.8,
+          "raw_scan": 11648,
+          "stamp_offset_s": 0.20000000000027285,
+          "sampled_cond_kg": 1.019260458100385
+        },
+        {
+          "scan": 12398,
+          "measured_kg": 1.160047894977302,
+          "extracting": true,
+          "witness_s": 2479.6,
+          "raw_scan": 12398,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.16004789497724
+        },
+        {
+          "scan": 12501,
+          "measured_kg": 1.0192205513861,
+          "extracting": false,
+          "witness_s": 2500.2,
+          "raw_scan": 12501,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019220551386682
+        },
+        {
+          "scan": 14696,
+          "measured_kg": 1.160132874582981,
+          "extracting": true,
+          "witness_s": 2939.2,
+          "raw_scan": 14696,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160132874582553
+        },
+        {
+          "scan": 14798,
+          "measured_kg": 1.019193717219742,
+          "extracting": false,
+          "witness_s": 2959.6,
+          "raw_scan": 14798,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019193717223299
+        },
+        {
+          "scan": 15591,
+          "measured_kg": 1.16008631641713,
+          "extracting": true,
+          "witness_s": 3118.2,
+          "raw_scan": 15591,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160086316416531
+        },
+        {
+          "scan": 15693,
+          "measured_kg": 1.019930640950031,
+          "extracting": false,
+          "witness_s": 3138.6,
+          "raw_scan": 15693,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019930640954721
+        },
+        {
+          "scan": 16461,
+          "measured_kg": 1.160100411171774,
+          "extracting": true,
+          "witness_s": 3292.2,
+          "raw_scan": 16461,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160100411171015
+        },
+        {
+          "scan": 16564,
+          "measured_kg": 1.018874600814835,
+          "extracting": false,
+          "witness_s": 3312.8,
+          "raw_scan": 16564,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.018874600820633
+        },
+        {
+          "scan": 17328,
+          "measured_kg": 1.160163374064797,
+          "extracting": true,
+          "witness_s": 3465.6,
+          "raw_scan": 17328,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160163374063879
+        },
+        {
+          "scan": 17431,
+          "measured_kg": 1.019119007659587,
+          "extracting": false,
+          "witness_s": 3486.2,
+          "raw_scan": 17431,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019119007666489
+        },
+        {
+          "scan": 18188,
+          "measured_kg": 1.16006780484669,
+          "extracting": true,
+          "witness_s": 3637.6,
+          "raw_scan": 18188,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160067804845617
+        },
+        {
+          "scan": 18291,
+          "measured_kg": 1.019121554869056,
+          "extracting": false,
+          "witness_s": 3658.2,
+          "raw_scan": 18291,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019121554877055
+        },
+        {
+          "scan": 19045,
+          "measured_kg": 1.160033642610046,
+          "extracting": true,
+          "witness_s": 3809.0,
+          "raw_scan": 19045,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.16003364260882
+        },
+        {
+          "scan": 19148,
+          "measured_kg": 1.019141199779755,
+          "extracting": false,
+          "witness_s": 3829.6,
+          "raw_scan": 19148,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019141199788846
+        },
+        {
+          "scan": 19901,
+          "measured_kg": 1.16015653120854,
+          "extracting": true,
+          "witness_s": 3980.2,
+          "raw_scan": 19901,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160156531207162
+        },
+        {
+          "scan": 20004,
+          "measured_kg": 1.019293778906888,
+          "extracting": false,
+          "witness_s": 4000.8,
+          "raw_scan": 20004,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019293778917077
+        },
+        {
+          "scan": 20755,
+          "measured_kg": 1.160086489473388,
+          "extracting": true,
+          "witness_s": 4151.0,
+          "raw_scan": 20755,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160086489471859
+        },
+        {
+          "scan": 20858,
+          "measured_kg": 1.019240145879248,
+          "extracting": false,
+          "witness_s": 4171.6,
+          "raw_scan": 20858,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019240145890526
+        }
+      ],
+      "control_revision": 2,
+      "opening": {
+        "mass_kg": 110.01573063937936,
+        "energy_J": 28412601.59152286,
+        "marker_kg": 0.00020800000000000001,
+        "hot_water_kg": 41.50000000000001,
+        "cold_water_kg": 32.5
+      },
+      "last_checked_s": 7200.0,
+      "scan_evidence": {
+        "observed": 36001,
+        "missing": [],
+        "final_encoded": 36000,
+        "initial_minus_one": true,
+        "pending_terminal": false,
+        "missing_interior": []
+      },
+      "ranges": {
+        "evapP": [
+          5108.114601237414,
+          23631.57903434163
+        ],
+        "condP": [
+          2511.671943339159,
+          15000.0
+        ],
+        "evapVol": [
+          0.0003437954193298752,
+          0.003079947719686716
+        ],
+        "condVol": [
+          0.0009891255224742828,
+          0.0011679534234693
+        ],
+        "stockKg": [
+          83.90313999939767,
+          100.0
+        ],
+        "bKg": [
+          0.025,
+          1.394999991527184
+        ],
+        "rawKg": [
+          3.273100217099613,
+          8.0
+        ],
+        "condensateKg": [
+          0.0,
+          3.291199961911864
+        ],
+        "rejectKg": [
+          0.0,
+          0.05765999527248491
+        ],
+        "hotSupply": [
+          347.5155269474454,
+          349.0613388302414
+        ],
+        "coldSupply": [
+          292.1707959553358,
+          294.3789553758165
+        ],
+        "accepted": [
+          0.0,
+          0.012
+        ],
+        "purge": [
+          0.0,
+          0.007999999999999998
+        ],
+        "evPPM": [
+          0.0,
+          2.087374633031993
+        ]
+      },
+      "end": {
+        "time": 7200.0,
+        "state": 8.0,
+        "lot": 2.0,
+        "trip": 0.0,
+        "headroom": 1.0,
+        "stockKg": 83.90313999939767,
+        "stockMarker": 0.0001678139344567664,
+        "drawKg": 17.99999999999585,
+        "rawKg": 3.273100217099613,
+        "condensateKg": 3.291199961911864,
+        "acceptedKg": 1.903139999384986,
+        "rejectKg": 0.05765999527248491,
+        "evapP": 22889.54991458042,
+        "condP": 3007.539514365833,
+        "evapKg": 0.3374716319347871,
+        "condKg": 1.08367216558271,
+        "bKg": 0.04859999395156542,
+        "lineMarker": 4.032060905564454e-08,
+        "lineJ": 3921.183992882519,
+        "hotJ": 8713468.527193563,
+        "coldJ": -8492427.554283885,
+        "bColdJ": -268418.7905720168,
+        "shaftJ": 737.6018059278712,
+        "evPPM": 2.016626301563761,
+        "analyzer": 2.016626301563759,
+        "bPPM": 2.015444815469923
+      },
+      "accepted_origins_kg": [
+        0.5926849354775838,
+        1.277904960011759
+      ],
+      "pumped_origins_kg": [
+        0.6379999942161356,
+        1.346399994392901
+      ],
+      "drawn_origins_kg": [
+        0.07091838312588497,
+        0.08528545009787039
+      ],
+      "retained_origins_kg": {
+        "lineOrigin": [
+          0.0004016801917117405,
+          0.01957992833340376
+        ],
+        "bOrigin": [
+          0.001952165488765425,
+          0.04655844590598533
+        ],
+        "rejectOrigin": [
+          0.04296121305810165,
+          0.002356660141755992
+        ],
+        "stockOrigin": [
+          0.5217665523516812,
+          1.192619509913796
+        ]
+      },
+      "exposure": {
+        "condensate_threshold_crossings": 41,
+        "purge_flow_edges": 40
+      },
+      "first_fill_offset_s": 0.0,
+      "checks": {
+        "no_trip": true,
+        "balances": true,
+        "two_cycles": true,
+        "each_feed": true,
+        "each_return": true,
+        "each_origin_drawn": true,
+        "condensate": true,
+        "accepted_quality": true,
+        "scan_continuity": true,
+        "transitions_witnessed": true,
+        "start_aligned": true,
+        "extraction_witnessed": true,
+        "all_encoded_scans": true
+      },
+      "observed_checks_passed": true
+    },
+    "full": {
+      "arm": "full",
+      "complete": true,
+      "through": null,
+      "receipt": "d21f7a9bc7d6132f0e528e85c1b217b4a55e7121495cc6ccabc1a8115e82a21c",
+      "simulation_log_head": "LOG_SUCCESS       | info    | The initialization finished successfully with 3 homotopy steps.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+      "trace": {
+        "sha256": "30bcaa2ce5e05f1cab2faacb2211a6b36980e80530d349ac111820d46e7d4bc4",
+        "raw_rows": 36259,
+        "unique_grid": 36001,
+        "extra_rows": 258,
+        "sample_multiplicities": {
+          "2": 258,
+          "1": 35743
+        },
+        "first_repeated_s": 0.0,
+        "through_s": 7200.0
+      },
+      "transitions": [
+        {
+          "lot": 1,
+          "state": 1,
+          "scan": 1000,
+          "entered_s": 200.0,
+          "witness_s": 200.0,
+          "raw_scan": 1000.0,
+          "physical_s": 200.0,
+          "native_since_s": 200.0,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 2,
+          "scan": 1213,
+          "entered_s": 242.6,
+          "witness_s": 242.6,
+          "raw_scan": 1213.0,
+          "physical_s": 242.6,
+          "native_since_s": 242.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 3,
+          "scan": 12708,
+          "entered_s": 2541.6,
+          "witness_s": 2541.6,
+          "raw_scan": 12708.0,
+          "physical_s": 2541.6,
+          "native_since_s": 2541.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 4,
+          "scan": 12733,
+          "entered_s": 2546.6,
+          "witness_s": 2546.6,
+          "raw_scan": 12733.0,
+          "physical_s": 2546.6,
+          "native_since_s": 2546.6,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 5,
+          "scan": 12878,
+          "entered_s": 2575.6,
+          "witness_s": 2575.6,
+          "raw_scan": 12878.0,
+          "physical_s": 2575.6,
+          "native_since_s": 2575.6,
+          "stamp_offset_s": 0.0
+        }
+      ],
+      "lots": [
+        {
+          "start": 200.0,
+          "feed_kg": 2.038945735179908,
+          "accepted_kg": 0.0,
+          "accepted_marker_kg": 0.0,
+          "first_return_s": null,
+          "last_return_s": null,
+          "min_ppm": null,
+          "max_ppm": null,
+          "max_return_K": null,
+          "measured_flow_rows": 0,
+          "mean_return_ppm": null
+        },
+        {
+          "start": null,
+          "feed_kg": 0.0,
+          "accepted_kg": 0.0,
+          "accepted_marker_kg": 0.0,
+          "first_return_s": null,
+          "last_return_s": null,
+          "min_ppm": null,
+          "max_ppm": null,
+          "max_return_K": null,
+          "measured_flow_rows": 0,
+          "mean_return_ppm": null
+        }
+      ],
+      "maxima": {
+        "mass_kg": 1.084296741282742e-08,
+        "energy_J": 0.21820909529924393,
+        "marker_kg": 2.710505431213761e-20,
+        "hot_water_kg": 0.0,
+        "cold_water_kg": 0.0,
+        "utility_water_kg": 0.0,
+        "raw_marker_kg": 3.5575383784680614e-20,
+        "stock_mass_kg": 0.0,
+        "stock_marker_kg": 0.0,
+        "stock_energy_J": 0.0,
+        "utility_energy_J": 9.489567909781726e-05,
+        "recovery_energy_J": 0.21821027265315251,
+        "recovery_marker_kg": 2.8663462586187515e-20,
+        "hot_transfer_J": 0.0,
+        "cold_transfer_J": 0.0,
+        "b_transfer_J": 0.0,
+        "product_path_mass_kg": 3.3306690738754696e-16,
+        "condenser_mass_kg": 1.6377347256124608e-09,
+        "evaporator_mass_kg": 1.0292356300567462e-08,
+        "origin_1_upstream_kg": 4.440892098500626e-16,
+        "origin_1_stock_kg": 0.0,
+        "origin_1_whole_kg": 4.440892098500626e-16,
+        "origin_2_upstream_kg": 0.0,
+        "origin_2_stock_kg": 0.0,
+        "origin_2_whole_kg": 0.0
+      },
+      "peak_at_s": {
+        "mass_kg": 609.4,
+        "energy_J": 2767.0,
+        "marker_kg": 245.8,
+        "hot_water_kg": 0.0,
+        "cold_water_kg": 0.0,
+        "utility_water_kg": 0.0,
+        "raw_marker_kg": 246.0,
+        "stock_mass_kg": 0.0,
+        "stock_marker_kg": 0.0,
+        "stock_energy_J": 0.0,
+        "utility_energy_J": 7200.0,
+        "recovery_energy_J": 2767.4,
+        "recovery_marker_kg": 2567.6,
+        "hot_transfer_J": 0.0,
+        "cold_transfer_J": 0.0,
+        "b_transfer_J": 0.0,
+        "product_path_mass_kg": 2569.4,
+        "condenser_mass_kg": 609.4,
+        "evaporator_mass_kg": 2578.2,
+        "origin_1_upstream_kg": 2563.0,
+        "origin_1_stock_kg": 0.0,
+        "origin_1_whole_kg": 2563.0,
+        "origin_2_upstream_kg": 0.0,
+        "origin_2_stock_kg": 0.0,
+        "origin_2_whole_kg": 0.0
+      },
+      "control_images": {
+        "previous": 9589,
+        "same": 26670
+      },
+      "extraction_edges": [
+        {
+          "scan": 2943,
+          "measured_kg": 1.16018175832803,
+          "extracting": true,
+          "witness_s": 588.6,
+          "raw_scan": 2943,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.160181758328027
+        },
+        {
+          "scan": 3045,
+          "measured_kg": 1.019661458886101,
+          "extracting": false,
+          "witness_s": 609.2,
+          "raw_scan": 3045,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019661458886091
+        },
+        {
+          "scan": 3825,
+          "measured_kg": 1.160183993352667,
+          "extracting": true,
+          "witness_s": 765.2,
+          "raw_scan": 3825,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160183993352702
+        },
+        {
+          "scan": 3928,
+          "measured_kg": 1.018786855309437,
+          "extracting": false,
+          "witness_s": 785.8,
+          "raw_scan": 3928,
+          "stamp_offset_s": 0.1999999999999318,
+          "sampled_cond_kg": 1.018786855309144
+        },
+        {
+          "scan": 4697,
+          "measured_kg": 1.160088430539749,
+          "extracting": true,
+          "witness_s": 939.6,
+          "raw_scan": 4697,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160088430539821
+        },
+        {
+          "scan": 4800,
+          "measured_kg": 1.018953615599394,
+          "extracting": false,
+          "witness_s": 960.2,
+          "raw_scan": 4800,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.018953615598821
+        },
+        {
+          "scan": 5561,
+          "measured_kg": 1.160170876357804,
+          "extracting": true,
+          "witness_s": 1112.4,
+          "raw_scan": 5561,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160170876357915
+        },
+        {
+          "scan": 5664,
+          "measured_kg": 1.01917556528539,
+          "extracting": false,
+          "witness_s": 1133.0,
+          "raw_scan": 5664,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019175565284542
+        },
+        {
+          "scan": 6419,
+          "measured_kg": 1.160010168303703,
+          "extracting": true,
+          "witness_s": 1284.0,
+          "raw_scan": 6419,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160010168303852
+        },
+        {
+          "scan": 6522,
+          "measured_kg": 1.019090737864902,
+          "extracting": false,
+          "witness_s": 1304.6,
+          "raw_scan": 6522,
+          "stamp_offset_s": 0.1999999999998181,
+          "sampled_cond_kg": 1.01909073786378
+        },
+        {
+          "scan": 7276,
+          "measured_kg": 1.160150347383691,
+          "extracting": true,
+          "witness_s": 1455.4,
+          "raw_scan": 7276,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160150347383877
+        },
+        {
+          "scan": 7379,
+          "measured_kg": 1.01927270711554,
+          "extracting": false,
+          "witness_s": 1476.0,
+          "raw_scan": 7379,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019272707114143
+        },
+        {
+          "scan": 8131,
+          "measured_kg": 1.160176554306875,
+          "extracting": true,
+          "witness_s": 1626.4,
+          "raw_scan": 8131,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.1601765543071
+        },
+        {
+          "scan": 8234,
+          "measured_kg": 1.019321972206237,
+          "extracting": false,
+          "witness_s": 1647.0,
+          "raw_scan": 8234,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019321972204567
+        },
+        {
+          "scan": 8985,
+          "measured_kg": 1.160159555196679,
+          "extracting": true,
+          "witness_s": 1797.2,
+          "raw_scan": 8985,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160159555196941
+        },
+        {
+          "scan": 9088,
+          "measured_kg": 1.019317744635167,
+          "extracting": false,
+          "witness_s": 1817.8,
+          "raw_scan": 9088,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019317744633223
+        },
+        {
+          "scan": 9838,
+          "measured_kg": 1.160032421411829,
+          "extracting": true,
+          "witness_s": 1967.8,
+          "raw_scan": 9838,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.160032421412129
+        },
+        {
+          "scan": 9941,
+          "measured_kg": 1.019197700180673,
+          "extracting": false,
+          "witness_s": 1988.4,
+          "raw_scan": 9941,
+          "stamp_offset_s": 0.20000000000004547,
+          "sampled_cond_kg": 1.019197700178458
+        },
+        {
+          "scan": 10692,
+          "measured_kg": 1.160144454081404,
+          "extracting": true,
+          "witness_s": 2138.6,
+          "raw_scan": 10692,
+          "stamp_offset_s": 0.1999999999998181,
+          "sampled_cond_kg": 1.160144454081641
+        },
+        {
+          "scan": 10795,
+          "measured_kg": 1.019313683294442,
+          "extracting": false,
+          "witness_s": 2159.2,
+          "raw_scan": 10795,
+          "stamp_offset_s": 0.1999999999998181,
+          "sampled_cond_kg": 1.019313683292842
+        },
+        {
+          "scan": 11545,
+          "measured_kg": 1.160089022039533,
+          "extracting": true,
+          "witness_s": 2309.2,
+          "raw_scan": 11545,
+          "stamp_offset_s": 0.1999999999998181,
+          "sampled_cond_kg": 1.16008902203962
+        },
+        {
+          "scan": 11648,
+          "measured_kg": 1.019260450443568,
+          "extracting": false,
+          "witness_s": 2329.8,
+          "raw_scan": 11648,
+          "stamp_offset_s": 0.20000000000027285,
+          "sampled_cond_kg": 1.019260450443059
+        },
+        {
+          "scan": 12398,
+          "measured_kg": 1.160047887055692,
+          "extracting": true,
+          "witness_s": 2479.6,
+          "raw_scan": 12398,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.16004788705563
+        },
+        {
+          "scan": 12501,
+          "measured_kg": 1.019220543451506,
+          "extracting": false,
+          "witness_s": 2500.2,
+          "raw_scan": 12501,
+          "stamp_offset_s": 0.0,
+          "sampled_cond_kg": 1.019220543452088
+        }
+      ],
+      "control_revision": 2,
+      "opening": {
+        "mass_kg": 110.01573063937936,
+        "energy_J": 28412601.59152286,
+        "marker_kg": 0.00020800000000000001,
+        "hot_water_kg": 41.50000000000001,
+        "cold_water_kg": 32.5
+      },
+      "last_checked_s": 7200.0,
+      "scan_evidence": {
+        "observed": 36001,
+        "missing": [],
+        "final_encoded": 36000,
+        "initial_minus_one": true,
+        "pending_terminal": false,
+        "missing_interior": []
+      },
+      "ranges": {
+        "evapP": [
+          5108.114291560772,
+          23631.58069198473
+        ],
+        "condP": [
+          2208.403789622497,
+          15000.0
+        ],
+        "evapVol": [
+          0.0003453544625371114,
+          0.00307492381190464
+        ],
+        "condVol": [
+          0.0009891255225884855,
+          0.001167953416030035
+        ],
+        "stockKg": [
+          100.0,
+          100.0
+        ],
+        "bKg": [
+          0.025,
+          0.6629999942161473
+        ],
+        "rawKg": [
+          5.961054264820092,
+          8.0
+        ],
+        "condensateKg": [
+          0.0,
+          1.975999977633188
+        ],
+        "rejectKg": [
+          0.0,
+          0.0
+        ],
+        "hotSupply": [
+          347.5155266766564,
+          349.0613388302614
+        ],
+        "coldSupply": [
+          292.1970396091692,
+          294.1935227596369
+        ],
+        "accepted": [
+          0.0,
+          0.0
+        ],
+        "purge": [
+          0.0,
+          0.007999999999999998
+        ],
+        "evPPM": [
+          0.0,
+          2.087374610414539
+        ]
+      },
+      "end": {
+        "time": 7200.0,
+        "state": 5.0,
+        "lot": 1.0,
+        "trip": 0.0,
+        "headroom": 0.0,
+        "stockKg": 100.0,
+        "stockMarker": 0.0002,
+        "drawKg": 0.0,
+        "rawKg": 5.961054264820092,
+        "condensateKg": 1.975999977633188,
+        "acceptedKg": 0.0,
+        "rejectKg": 0.0,
+        "evapP": 23631.58069198473,
+        "condP": 2208.403789981723,
+        "evapKg": 0.3388748591049269,
+        "condKg": 1.055943193609636,
+        "bKg": 0.6629999942161473,
+        "lineMarker": 2.087358172078868e-08,
+        "lineJ": 3715.598073759206,
+        "hotJ": 5138894.347079365,
+        "coldJ": -5213588.500338398,
+        "bColdJ": -116795.9191488473,
+        "shaftJ": 364.6314698057802,
+        "evPPM": 2.087374610414539,
+        "analyzer": 2.087374610414519,
+        "bPPM": 1.976943269819049
+      },
+      "accepted_origins_kg": [
+        0.0,
+        0.0
+      ],
+      "pumped_origins_kg": [
+        0.6379999942161476,
+        0.0
+      ],
+      "drawn_origins_kg": [
+        0.0,
+        0.0
+      ],
+      "retained_origins_kg": {
+        "lineOrigin": [
+          0.009999999999999995,
+          0.0
+        ],
+        "bOrigin": [
+          0.6279999942161477,
+          0.0
+        ],
+        "rejectOrigin": [
+          0.0,
+          0.0
+        ],
+        "stockOrigin": [
+          0.0,
+          0.0
+        ]
+      },
+      "exposure": {
+        "condensate_threshold_crossings": 24,
+        "purge_flow_edges": 24
+      },
+      "first_fill_offset_s": 0.0,
+      "checks": {
+        "no_trip": true,
+        "balances": true,
+        "no_delivery": true,
+        "blocked_stock": true,
+        "scan_continuity": true,
+        "transitions_witnessed": true,
+        "start_aligned": true,
+        "extraction_witnessed": true,
+        "all_encoded_scans": true
+      },
+      "observed_checks_passed": true
+    },
+    "unheated": {
+      "arm": "unheated",
+      "complete": true,
+      "through": null,
+      "receipt": "c77dda8b0b555dc1af65fc19354ec05e47db7e4b317f4d14853dc5931796cd8c",
+      "simulation_log_head": "LOG_SUCCESS       | info    | The initialization finished successfully with 3 homotopy steps.\nLOG_SUCCESS       | info    | The simulation finished successfully.\n",
+      "trace": {
+        "sha256": "ee510f0a44f78a119213430c906b5b10dc4a08cc156f87880769d8b16dbcab27",
+        "raw_rows": 36259,
+        "unique_grid": 36001,
+        "extra_rows": 258,
+        "sample_multiplicities": {
+          "2": 258,
+          "1": 35743
+        },
+        "first_repeated_s": 0.0,
+        "through_s": 7200.0
+      },
+      "transitions": [
+        {
+          "lot": 1,
+          "state": 1,
+          "scan": 1000,
+          "entered_s": 200.0,
+          "witness_s": 200.0,
+          "raw_scan": 1000.0,
+          "physical_s": 200.0,
+          "native_since_s": 200.0,
+          "stamp_offset_s": 0.0
+        },
+        {
+          "lot": 1,
+          "state": 2,
+          "scan": 1213,
+          "entered_s": 242.6,
+          "witness_s": 242.6,
+          "raw_scan": 1213.0,
+          "physical_s": 242.6,
+          "native_since_s": 242.6,
+          "stamp_offset_s": 0.0
+        }
+      ],
+      "lots": [
+        {
+          "start": 200.0,
+          "feed_kg": 2.0389457368128534,
+          "accepted_kg": 0.0,
+          "accepted_marker_kg": 0.0,
+          "first_return_s": null,
+          "last_return_s": null,
+          "min_ppm": null,
+          "max_ppm": null,
+          "max_return_K": null,
+          "measured_flow_rows": 0,
+          "mean_return_ppm": null
+        },
+        {
+          "start": null,
+          "feed_kg": 0.0,
+          "accepted_kg": 0.0,
+          "accepted_marker_kg": 0.0,
+          "first_return_s": null,
+          "last_return_s": null,
+          "min_ppm": null,
+          "max_ppm": null,
+          "max_return_K": null,
+          "measured_flow_rows": 0,
+          "mean_return_ppm": null
+        }
+      ],
+      "maxima": {
+        "mass_kg": 9.157801628134621e-09,
+        "energy_J": 0.16507631167769432,
+        "marker_kg": 7.616520261710669e-18,
+        "hot_water_kg": 0.0,
+        "cold_water_kg": 0.0,
+        "utility_water_kg": 0.0,
+        "raw_marker_kg": 2.541098841762901e-20,
+        "stock_mass_kg": 1.6484591469634324e-12,
+        "stock_marker_kg": 7.616520261710669e-18,
+        "stock_energy_J": 8.009374141693115e-07,
+        "utility_energy_J": 0.0002335445449510587,
+        "recovery_energy_J": 0.1648435674233042,
+        "recovery_marker_kg": 1.7364175418713157e-20,
+        "hot_transfer_J": 0.0,
+        "cold_transfer_J": 0.0,
+        "b_transfer_J": 0.0,
+        "product_path_mass_kg": 0.0,
+        "condenser_mass_kg": 1.7156711606958197e-09,
+        "evaporator_mass_kg": 7.442968463777788e-09,
+        "origin_1_upstream_kg": 0.0,
+        "origin_1_stock_kg": 0.0,
+        "origin_1_whole_kg": 0.0,
+        "origin_2_upstream_kg": 0.0,
+        "origin_2_stock_kg": 0.0,
+        "origin_2_whole_kg": 0.0
+      },
+      "peak_at_s": {
+        "mass_kg": 6704.6,
+        "energy_J": 7200.0,
+        "marker_kg": 6746.8,
+        "hot_water_kg": 0.0,
+        "cold_water_kg": 0.0,
+        "utility_water_kg": 0.0,
+        "raw_marker_kg": 206.0,
+        "stock_mass_kg": 3450.4,
+        "stock_marker_kg": 6746.8,
+        "stock_energy_J": 6750.2,
+        "utility_energy_J": 7200.0,
+        "recovery_energy_J": 7200.0,
+        "recovery_marker_kg": 229.2,
+        "hot_transfer_J": 0.0,
+        "cold_transfer_J": 0.0,
+        "b_transfer_J": 0.0,
+        "product_path_mass_kg": 0.0,
+        "condenser_mass_kg": 7200.0,
+        "evaporator_mass_kg": 7200.0,
+        "origin_1_upstream_kg": 0.0,
+        "origin_1_stock_kg": 0.0,
+        "origin_1_whole_kg": 0.0,
+        "origin_2_upstream_kg": 0.0,
+        "origin_2_stock_kg": 0.0,
+        "origin_2_whole_kg": 0.0
+      },
+      "control_images": {
+        "previous": 9589,
+        "same": 26670
+      },
+      "extraction_edges": [],
+      "control_revision": 2,
+      "opening": {
+        "mass_kg": 110.01573063937936,
+        "energy_J": 28412601.59152286,
+        "marker_kg": 0.00020800000000000001,
+        "hot_water_kg": 41.50000000000001,
+        "cold_water_kg": 32.5
+      },
+      "last_checked_s": 7200.0,
+      "scan_evidence": {
+        "observed": 36001,
+        "missing": [],
+        "final_encoded": 36000,
+        "initial_minus_one": true,
+        "pending_terminal": false,
+        "missing_interior": []
+      },
+      "ranges": {
+        "evapP": [
+          5108.113638643014,
+          20000.0
+        ],
+        "condP": [
+          2207.02432103627,
+          15000.0
+        ],
+        "evapVol": [
+          0.0009911147377468336,
+          0.003039455968199834
+        ],
+        "condVol": [
+          0.000988547147534906,
+          0.001
+        ],
+        "stockKg": [
+          81.999999999993,
+          100.0
+        ],
+        "bKg": [
+          0.025,
+          0.025
+        ],
+        "rawKg": [
+          5.961054263187147,
+          8.0
+        ],
+        "condensateKg": [
+          0.0,
+          0.0
+        ],
+        "rejectKg": [
+          0.0,
+          0.0
+        ],
+        "hotSupply": [
+          348.1498960894146,
+          349.0613388302615
+        ],
+        "coldSupply": [
+          292.1859367048802,
+          293.15
+        ],
+        "accepted": [
+          0.0,
+          0.0
+        ],
+        "purge": [
+          0.0,
+          0.0
+        ],
+        "evPPM": [
+          0.0,
+          0.6745799954223849
+        ]
+      },
+      "end": {
+        "time": 7200.0,
+        "state": 2.0,
+        "lot": 1.0,
+        "trip": 0.0,
+        "headroom": 1.0,
+        "stockKg": 81.999999999993,
+        "stockMarker": 0.0001639999999999959,
+        "drawKg": 18.00000000000608,
+        "rawKg": 5.961054263187147,
+        "condensateKg": 0.0,
+        "acceptedKg": 0.0,
+        "rejectKg": 0.0,
+        "evapP": 5236.915811537429,
+        "condP": 2207.024321289095,
+        "evapKg": 3.022541063558721,
+        "condKg": 0.9869150015667592,
+        "bKg": 0.025,
+        "lineMarker": 0.0,
+        "lineJ": 2098.4,
+        "hotJ": -61723.41083558624,
+        "coldJ": -180589.8062495462,
+        "bColdJ": -2.365578920950904,
+        "shaftJ": 0.0,
+        "evPPM": 0.674579995420221,
+        "analyzer": 0.6745799954202212,
+        "bPPM": 0.0
+      },
+      "accepted_origins_kg": [
+        0.0,
+        0.0
+      ],
+      "pumped_origins_kg": [
+        0.0,
+        0.0
+      ],
+      "drawn_origins_kg": [
+        0.0,
+        0.0
+      ],
+      "retained_origins_kg": {
+        "lineOrigin": [
+          0.0,
+          0.0
+        ],
+        "bOrigin": [
+          0.0,
+          0.0
+        ],
+        "rejectOrigin": [
+          0.0,
+          0.0
+        ],
+        "stockOrigin": [
+          0.0,
+          0.0
+        ]
+      },
+      "exposure": {},
+      "first_fill_offset_s": 0.0,
+      "checks": {
+        "no_trip": true,
+        "balances": true,
+        "no_delivery": true,
+        "scan_continuity": true,
+        "transitions_witnessed": true,
+        "start_aligned": true,
+        "extraction_witnessed": true,
+        "all_encoded_scans": true
+      },
+      "observed_checks_passed": true
+    }
+  },
+  "failures": {},
+  "scope": "Offline printed-sample and meter checks. No independent property solver, between-sample peak bound, downstream package or plant admission.",
+  "refinement": {
+    "sequence_equal": true,
+    "max_transition_delta_s": 0.0,
+    "total_return_delta_kg": 2.1580515152663793e-12,
+    "origin_return_delta_kg": [
+      3.091971123581061e-13,
+      1.830091633792108e-12
+    ],
+    "passed": true
+  }
+}

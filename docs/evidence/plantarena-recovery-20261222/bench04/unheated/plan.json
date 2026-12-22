@@ -1,0 +1,11 @@
+{
+  "name": "unheated",
+  "max_step_s": 0.1,
+  "overrides": {
+    "noHeat": 1
+  },
+  "build": "0cdd185197ee3559b6d1caa1b0ded378dd3fe51e30aa2bd6241863ca5a5dbd02",
+  "control": "559e5c3d746f366e12ac74a946959fd7bfda3f97f085253fe6dd453ebc264bc5",
+  "admitted": false,
+  "formal_rank": null
+}
