@@ -1,0 +1,93 @@
+{
+  "scope": "isolated_live_openmodelica_physx",
+  "config": {
+    "version": "s1.prime_carriage.v1",
+    "scope": "isolated_isaac_wet_replay",
+    "physics_hz": 120,
+    "end_frame": 2880,
+    "clock_tolerance_s": 1e-06,
+    "base_m": [
+      3.15,
+      -1.02,
+      0.92
+    ],
+    "stroke_m": 0.27,
+    "outer_m": [
+      0.092,
+      0.112,
+      0.05
+    ],
+    "wall_m": 0.002,
+    "tare_kg": 0.12,
+    "capacity_kg": 0.35,
+    "minimum_density_kg_m3": 990,
+    "arrival_frame": 216,
+    "return_start_frame": 2400,
+    "return_end_frame": 2712,
+    "parked_deadline_frame": 2760,
+    "position_tolerance_m": 0.002,
+    "stationary_m_s": 0.005,
+    "speed_limit_m_s": 0.35,
+    "mirror_tolerance_m": 1e-06,
+    "mass_tolerance_kg": 2e-06,
+    "stiffness_N_m": 5000,
+    "damping_N_s_m": 100,
+    "force_limit_N": 15,
+    "join_tick": 29318,
+    "first_cup_tick": 29368,
+    "clearance_tick": 29518,
+    "source": "outputs/plantarena_diag_20261221/priming01",
+    "audit_sha256": "ad80551cab5e2b444d60af2daf2041b884a4cf55eed0b7dc881d7cff472351ad",
+    "ledger_sha256": "053d614e998739806d6818f50d5b2f58a6e04f339a9486980c2ce27b74311946",
+    "geometry": "outputs/s1_release_20261221/trial01/short/run01/attempt_1/mechanisms.json",
+    "geometry_sha256": "44cb2fd54f1a609a0ece1331dbf571230b6f4660f738b57f9d97dd09266a0ad0",
+    "basis": "Hollow vessel driven by a world-fixed prismatic joint using the S1 station force limit and gains. Fixed raised nozzle and open side rollers. Outer dimensions and tare are development assumptions. Recorded wet increments update rigid mass properties every 12 steps. The minimum density gives a conservative liquid height. No actual dry station, moving hoses, PLC, plumbing, certified freeboard or slosh dynamics."
+  },
+  "sources": {
+    "setup/run_s1_live_prime.py": "e526830672997583958575a7e382c1057422c58aad1969941cf60f74c2d8cbe0",
+    "setup/launch_s1_live_prime.ps1": "69aa700288eb72aac55c2657ae93c3e015ded6197615cbcd5f1af9001cbb9b61",
+    "setup/run_s1_prime_carriage.py": "760021fbdce0c8cad62fc759548e534041837b938332a75e80c3fb222bd91420",
+    "configs/design/s1_prime_carriage_v1.json": "3624dc8aad0f1d19374241aedfb755fc11d3de0391b79cf03df14cf0379599e6",
+    "setup/run_s1_wet_prime.py": "06a515612fd90423fe42adf70aab4542f37c1e513931e96614eebf8862234a6b",
+    "configs/design/s1_wet_startup_prime_v1.json": "4a99ae26a066077c40a72ee1c30d1cae2e184d39bed260b40364b64dd05f7059",
+    "sim/processnet/bridge.py": "e16c27544f4585c1e221e58b6215513e5907221b7bf0b7b36b03fef280d3e713",
+    "sim/processnet/native_io.py": "92f90848ed095b4be03ee26526973f7d8d374bb90e9a34eef02f9ee454b38fe7",
+    "sim/materialflow/line_channels.py": "dad38cf125504c6fb6d80cc62c1dee65c1928659c67dbab9bdff7102d17d969a",
+    "sim/materialflow/native_line_worker.py": "291666add62447e836fb683cd64b92cfce56aeea41922540f84ab059e157bee2",
+    "sim/materialflow/dose_grant.py": "e2e992e695e82bfee80797836a3e39d0bcc71d05fd39acb58c815c186e319ad9",
+    "sim/materialflow/recipe_plc.py": "b275b5aa27660c7ae2d3621b6500c82fcd627955054c1280a93bc2e2ef887ac8",
+    "sim/materialflow/release_hold.py": "2bce9e49cf6e86047b0d8a2320550bf6633d783a99227a2d9a67f913340eaa1d",
+    "sim/materialflow/filling.py": "41c6d50a01f662ff7f4cf7bb00dbcb43242689e1df6d470b2b5c630abc097fb2",
+    "setup/run_s1_live_prime_hr.py": "9a6095d2f477ba9734ce7cbb7ab5a6ab1d5f4044c88d72e6d2b6481766dd4ec1",
+    "setup/launch_s1_live_prime_hr.ps1": "62677219e478444f631d0d6a5c95ff07a03091f30629386b68f147da666d0cef"
+  },
+  "scene_sha256": "bacc5a4aacaa271e19233a50e1ec46967ac56cc3083e9704552130b1cb65e3a3",
+  "controller": "Python DoseTwin",
+  "stop_tick": 29558,
+  "assumed_high_ticks": [
+    29338,
+    29368
+  ],
+  "live_wet": true,
+  "whole_testbed_qualified": false,
+  "instrument": {
+    "previous": "68ed53cb16b371288957aa9b84dadc0149ca67aeafaa4c4dafbb087540484953",
+    "nested": "perf_counter_ns",
+    "clock": {
+      "implementation": "QueryPerformanceCounter()",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-07
+    },
+    "coarse": {
+      "implementation": "GetTickCount64()",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 0.015625
+    },
+    "calls": 242,
+    "positive_duration_required": true,
+    "nonoverlap_required": true,
+    "unchanged_trajectory_required": true
+  }
+}

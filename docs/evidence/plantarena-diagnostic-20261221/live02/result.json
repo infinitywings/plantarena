@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "live_wet": true,
+  "closed_loop": true,
+  "customer_release": false,
+  "whole_testbed_qualified": false,
+  "assay": false,
+  "join_wall_s": 321.9599984998349,
+  "physics_engine": "physx",
+  "solver_attribute": "PGS",
+  "frames": 2881,
+  "contents": [
+    0.2557421358990462,
+    2.600718896763944e-07,
+    35555.77379207185
+  ],
+  "maximum": {
+    "speed": 0.28088557720184526,
+    "stopped_error": 1.688064154451555e-07,
+    "mirror_shift": 0.0
+  },
+  "frames_sha256": "a126eec6861158c78df1611f2025239eac8e99ba68831e0980434b7f6fdca866",
+  "scene_sha256": "ed00ed9e1a48582e5bd67425d4686d12d9cc355c5df87dcb4bf1afb71637fa7e",
+  "wall_s": 349.7517359999474,
+  "files": {
+    "wet_transactions.jsonl": "69534584889d08830a8d64c9b24f0e05c9d9970ed4367eec2fc2a3fe9e4b16bb",
+    "timing.jsonl": "611ea992a3ecffa40fcc2d6c1f688d4f25d66cb66b7622838d893c1416e23e60",
+    "receipts.jsonl": "7b32c5fc9b228026df214083c60e1e2baeed62376fbd4fc1efaaac830fd7f39d",
+    "clock.json": "ba633b26e2f4d632aa717b7d79b31b226d2c8001d59880d9d0e4ddf52af45003",
+    "native_line/line_res.csv": "723e1ba1525f8d1f0148f66a5f6da0d992d39a72dc3d82ed2690788d3075ad2a",
+    "native_line/result.json": "bf0b554de9e62a97e6d2d0c30722e9d052f15fdd8791a5935ea6d6fbd5a93c4f"
+  }
+}

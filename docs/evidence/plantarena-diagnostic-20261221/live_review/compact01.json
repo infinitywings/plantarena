@@ -1,0 +1,43 @@
+{
+  "verified": true,
+  "scope": "Archived 24 s coupling only",
+  "frames": 2881,
+  "wet_endpoints": 241,
+  "scans": 240,
+  "transfers": 150,
+  "contents_kg_marker_kg_enthalpy_J": [
+    0.2557421358990462,
+    2.600718896763944e-07,
+    35555.77379207185
+  ],
+  "tail_kg": 0.0062019830037049195,
+  "peak_balance_errors": {
+    "global": [
+      9.492737262917217e-09,
+      2.7267684638010437e-17,
+      0.15149495005607605,
+      0.0
+    ],
+    "A": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "B": [
+      1.9539925233402755e-13,
+      1.6263032587282567e-19,
+      4.20641154050827e-05
+    ]
+  },
+  "final_rigid_kg": 0.3757421374320984,
+  "velocity_errors": {
+    "max_integral_error_m": 1.176909951994265e-06,
+    "max_trapezoid_error_m": 1.1506137885253231e-06,
+    "max_speed_gap_m_s": 7.115304470062256e-06
+  },
+  "registered_hz": 120.0,
+  "strict_timing": true,
+  "whole_testbed_qualified": false,
+  "customer_release": false,
+  "formal_rank": null
+}
