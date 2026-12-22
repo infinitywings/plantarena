@@ -26,6 +26,7 @@ JOIN = 29318
 REFERENCE = ROOT/'docs/evidence/plantarena-qa-20261221/custody.json'
 PRIOR = '93e31138b0ac0d59fbd9d222c11d288fc6d540eb998cafa5a547020e742237de'
 PLANT = '76fea51b6e27a55b4ef2fa03499a9f8bf33c5498b98fee135747e0a52f2087b6'
+FORCE = '10823eb5f8a8bc2c5db2234abdd6440f642722cbf782a56d75b633edac1359ef'
 BUILD = 'b172fe9abffc9d5763ab039a8a76fbb5eba47f518765dfe9b4fb9de03d120e55'
 PLUGINS = '15a52e0eeedd01e3211f2b5fb27d6abcc01dc45029c30bd7a7fcaa96ed1b4f24'
 LIBRARIES = ('build/cps_modbus.so', 'build/cps_wet.so', 'build/libplc_plant.so')
@@ -54,9 +55,10 @@ def reference():
     return dict(receipt_sha256=PRIOR, B000=prior, disposition='QA', customer_released=[])
 
 
-def bind(folder):
-    require(digest(folder/'manifest.json') == PLANT, 'Not the original V3 plant01 acquisition')
+def bind(folder, *, pin=PLANT):
+    require(pin in (PLANT,FORCE) and digest(folder/'manifest.json') == pin, 'Wrong V3 acquisition')
     m = read(folder/'manifest.json')
+    require(('rail' in m['s1_collector']) == (pin==FORCE),'Actuator and manifest disagree')
     same(m['s1_quality_release'], qa.POLICY, 'Changed QA policy')
     for name, h in m['source_sha256'].items():
         require(digest(folder/'source'/name) == h, 'Changed acquisition source '+name)
@@ -498,9 +500,9 @@ def prefix(folder, steps):
                 grade_certified=False, customer_released=[], manifest_sha256=PLANT)
 
 
-def audit(folder):
+def audit(folder, *, pin=PLANT):
     evidence = reference()
-    bind(folder)
+    bind(folder,pin=pin)
     m, result = qa.auditable(folder)
     same(result['planned_stop']['key'], m['plan']['planned_stop'], 'Different stop plan')
     steps = result['samples']

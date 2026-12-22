@@ -20,10 +20,13 @@ import audit_s1_clock_coupled as clocks
 import s1_readback_v2 as former
 import s1_product_readback as product
 import test_collector_dry as dry
-from sim.materialflow import collector_redrive
+from sim.materialflow import collector_redrive,collector_force
+import review_plant_handoff as grip_reader
+import review_plant_proof as lid_reader
 
 EVIDENCE=ROOT/'docs/evidence/plantarena-controller-20261221/plant01'
 ATTEMPT=ROOT/'outputs/plantarena_plc_20261221/plant01/short/run01/attempt_1'
+POINT=ROOT/'outputs/plantarena_plc_20261221/plant02/short/run01/attempt_1'
 read,check,digest=plant.read,plant.require,plant.digest
 
 
@@ -33,7 +36,7 @@ def save(path, payload):
         f.write('\n')
 
 
-def finished(folder):
+def finished(folder,*,pin=custody.PLANT):
     header = read(folder.parent/'series.json')
     trial, = header['attempts']
     check(header['final_attempt']==1 and header['max_attempts']==1 and header['ros2_stack']=='isaac' and
@@ -43,9 +46,10 @@ def finished(folder):
           'Missing or censored launch attempt')
     check(not any((folder/name).exists() for name in ('failure.json','result_partial.json','identity_refusal.json',
           'dry_plc_close_error.txt','wet_close_error.txt','failure_traceback.txt')),'Incomplete trial')
-    manifest=custody.bind(folder)
+    check(('--s1-rail-force' in header['cycle_args'])==(pin==custody.FORCE),'Changed actuation')
+    manifest=custody.bind(folder,pin=pin)
     outcome=read(folder/'result.json')
-    check(digest(folder.parent.parent/'preflight/manifest.json')==custody.PLANT and
+    check(digest(folder.parent.parent/'preflight/manifest.json')==pin and
           outcome['component_expectation_met'] and outcome['component_endpoint'] and
           not outcome['whole_testbed_qualified'],'Mismatched acquisition')
     return manifest,outcome
@@ -97,7 +101,7 @@ def hold(folder,m,result):
                 first_new_charge_ticks=next_charge, coupled=coupled, restart_scope='PLC only')
 
 
-def crosscheck(layers):
+def crosscheck(layers,*,pin=custody.PLANT,receipts=EVIDENCE):
     physical,qa,clock,twin,stop,grades=[layers[k] for k in ('physical','qa','clock','twin','hold','product')]
     n=physical['intervals']
     check(physical['scope']=='closed interval' and clock['controller_updates']==n*12,
@@ -122,9 +126,10 @@ def crosscheck(layers):
         item=final[key]
         receiver=qa['receipts'][key]
         observed=qa['evaluator_only_packet_grades'][key]
-        grip=read(EVIDENCE/(hand+'.json'))
-        lid=read(EVIDENCE/(proof+'.json'))
-        check(grip['manifest_sha256']==physical['manifest_sha256']==custody.PLANT and
+        grip=read(receipts/(hand+'.json'))
+        lid=read(receipts/(proof+'.json'))
+        check(grip['manifest_sha256']==physical['manifest_sha256']==pin and
+              (pin==custody.PLANT or lid.get('manifest_sha256')==pin) and
               grip['pickup']['item']==lid['item']==key and grip['pickup']['table_owner']<lid['baseline']['frame']
               and lid['result']==verdict==item['closure'] and receiver['destination']==end
               and item['route']==route==receiver['route'] and item['removal_s']==receiver['removed_tick']/600 and
@@ -143,20 +148,28 @@ def crosscheck(layers):
                 package_count=grades['filled'], full_plant_admitted=False, formal_rank=None)
 
 
-def audit(folder,out):
-    m,result=finished(folder)
+def audit(folder,out,*,pin=custody.PLANT):
+    m,result=finished(folder,pin=pin)
     out.mkdir()
     layers={}
     summary=dict(verified=False, evidence={}, failures={}, reader=digest(Path(__file__)),
                  physical_qualification=False, formal_rank=None, customer_release=False,
                  result=digest(folder/'result.json'),manifest=digest(folder/'manifest.json'))
-    for label,reader,fn in [
+    tasks=[
             ('hold',former,lambda:hold(folder,m,result)),
             ('clock',clocks,lambda:clocks.clock(folder,folder.with_name(folder.name+'_timing'),result)),
             ('physical',plant,lambda:plant.audit(folder,None)),
             ('twin',dry,lambda:dry.replay(folder)),
             ('product',product,lambda:product.audit(folder)),
-            ('qa',custody,lambda:custody.audit(folder))]:
+            ('qa',custody,lambda:custody.audit(folder,pin=pin))]
+    if pin==custody.FORCE:
+        tasks.append(('force',collector_force,lambda:collector_force.audit(folder)))
+        for uid,hand,proof in [('A000','hand02','proof01'),('B000','handB01','proofB01')]:
+            tasks.extend([
+                (proof,lid_reader,lambda key=uid:lid_reader.assess(folder,key,12*result['samples'],pin=pin)),
+                (hand,grip_reader,lambda key=uid,bar=proof:grip_reader.review(
+                    folder,layers[bar]['baseline']['frame'],key,pin=pin,archive=out/'physical.json'))])
+    for label,reader,fn in tasks:
         start=time.monotonic()
         try:
             layers[label]=fn()
@@ -170,7 +183,12 @@ def audit(folder,out):
         print(label,round(time.monotonic()-start,2),summary['failures'].get(label,'verified'),flush=True)
     if not summary['failures']:
         try:
-            summary['chain']=crosscheck(layers)
+            summary['chain']=crosscheck(layers,pin=pin,receipts=EVIDENCE if pin==custody.PLANT else out)
+            if pin==custody.FORCE:
+                impulse=layers['force']
+                check(impulse['complete'] and impulse['frames']==result['samples']*12,
+                      'Incomplete actuator readback')
+                summary['chain']['impulse_passed']=impulse['impulse_passed']
             summary['verified']=True
         except Exception as exc:
             summary['failures']['agreement']=repr(exc)
@@ -181,8 +199,10 @@ def audit(folder,out):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--force-rail',action='store_true')
     args=parser.parse_args()
     out=args.output.resolve()
-    check(out.parent==ATTEMPT.parents[2] and not out.exists(),'New directory beside short required')
-    if not audit(ATTEMPT,out)['verified']:
+    folder=POINT if args.force_rail else ATTEMPT
+    check(out.parent==folder.parents[2] and not out.exists(),'New directory beside short required')
+    if not audit(folder,out,pin=custody.FORCE if args.force_rail else custody.PLANT)['verified']:
         raise SystemExit(1)

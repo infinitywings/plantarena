@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT/'docs/evidence/plantarena-controller-20261221/plant01/review07.json'
 MANIFEST = '76fea51b6e27a55b4ef2fa03499a9f8bf33c5498b98fee135747e0a52f2087b6'
+POINT = '10823eb5f8a8bc2c5db2234abdd6440f642722cbf782a56d75b633edac1359ef'
 RATE = 120
 
 
@@ -163,12 +164,14 @@ class Pick:
                     peak_step_distance_m=self.max_change)
 
 
-def review(folder, n, uid):
+def review(folder, n, uid, *, pin=MANIFEST, archive=ARCHIVE):
     manifest = (folder/'manifest.json').read_bytes()
-    check(sha256(manifest).hexdigest()==MANIFEST and type(n) is int and n>0,'Wrong run or horizon')
+    check(pin in (MANIFEST,POINT) and sha256(manifest).hexdigest()==pin and type(n) is int and n>0,
+          'Wrong run or horizon')
     plan = json.loads(manifest)
-    base = json.loads(ARCHIVE.read_bytes())
-    check(base['manifest_sha256']==MANIFEST and not base['physical_motion_accepted'],'Unexpected prior')
+    base = json.loads(archive.read_bytes())
+    check(base['manifest_sha256']==pin and (pin==POINT or not base['physical_motion_accepted']),
+          'Unexpected prior')
     item = base['receipts']['measured_after_station_exit'][uid]
     witness = Pick(uid,plan['body_tare_kg'],item['kg'])
     t = folder.with_name(folder.name+'_timing')
@@ -209,8 +212,8 @@ def review(folder, n, uid):
             if frame>item['station_exit_frame']:
                 witness.update(frame,body)
     return dict(verified=True,scope='Fixed prefix through first support at Q502 plus recorded margin.',
-                reader_sha256=sha256(Path(__file__).read_bytes()).hexdigest(), manifest_sha256=MANIFEST,
-                first_fills_sha256=sha256(ARCHIVE.read_bytes()).hexdigest(), stream_sha256=digest.hexdigest(),
+                reader_sha256=sha256(Path(__file__).read_bytes()).hexdigest(), manifest_sha256=pin,
+                first_fills_sha256=sha256(archive.read_bytes()).hexdigest(), stream_sha256=digest.hexdigest(),
                 frames=n, observer_states=len(states), clock_steps=len(clocks), camera_steps_with_repeats=len(repeats),
                 repeated_clock_only=sum(repeats.values()), peak_wait_ms=delay/1e6, peak_target_error_rad=peak,
                 pickup=witness.result(), whole_testbed_qualified=False, customer_release=False, formal_rank=None)

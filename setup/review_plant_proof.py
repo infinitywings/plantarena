@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from audit_capping import local, world
-from review_plant_handoff import MANIFEST, check
+from review_plant_handoff import MANIFEST, POINT, check
 
 
 def geometry(body, lid, package):
@@ -46,10 +46,10 @@ def resolve(row, package, uid):
                 body=part['p'])
 
 
-def assess(folder, uid, stop):
+def assess(folder, uid, stop, *, pin=MANIFEST):
     raw_manifest = (folder/'manifest.json').read_bytes()
     m = json.loads(raw_manifest)
-    check(hashlib.sha256(raw_manifest).hexdigest()==MANIFEST and
+    check(pin in (MANIFEST,POINT) and hashlib.sha256(raw_manifest).hexdigest()==pin and
           m['q502_proof_plan']['control_period_s']==.05,'Wrong variant or period')
     policy = m['q502_proof_plan']
     limit = policy['maximum_relative_displacement_m']
@@ -95,11 +95,11 @@ def assess(folder, uid, stop):
                         qualified is not None and i-qualified>=round(120*policy['proof_hold_s'])) else None
                     check(control['verdict']==conclusion, 'Derived result differs from reported inspection')
                     if conclusion:
-                        check(i==stop,'Earlier verdict in requested interval')
+                        check(i==stop or pin==POINT,'Earlier verdict in requested interval')
                         if conclusion=='REJECT':
                             check(control['reason']=='lid_relative_separation','Different rejection reason')
                         return dict(verified=True, scope='First article proof only', item=uid, lid='L'+uid,
-                            frames=stop, control_period_s=.05, threshold_m=limit,
+                            frames=i, manifest_sha256=pin, control_period_s=.05, threshold_m=limit,
                             raw_prefix_sha256=digest.hexdigest(), baseline=baseline, observations=records,
                             result=conclusion, reason=control['reason'], reader=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                             whole_testbed_qualified=False,customer_release=False)
