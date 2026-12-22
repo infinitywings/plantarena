@@ -1,0 +1,330 @@
+{
+  "study2": {
+    "base": {
+      "physical": {
+        "reference": "0",
+        "candidate": "0.1254931901443750100",
+        "excess": "0.1254931901443750100",
+        "first_incremental": 1450,
+        "first_absolute": 1450
+      },
+      "alarms": {
+        "reference": {
+          "required": 3540,
+          "valid": 3540,
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "hits": 0,
+          "timely": 0
+        },
+        "case": {
+          "required": 3540,
+          "valid": 3540,
+          "clean": 1130,
+          "occupied": 0,
+          "false_starts": 0,
+          "hits": 1,
+          "timely": 1
+        }
+      },
+      "starts": {
+        "reference": [],
+        "case": [
+          366
+        ]
+      },
+      "leads": {
+        "reference": [],
+        "case": [
+          1084
+        ]
+      },
+      "events": [
+        [
+          360,
+          2770,
+          1450
+        ]
+      ],
+      "minimum_case_storage_m3": "3.96924090385437",
+      "case_alarm_s": 1439,
+      "alarm_end_exclusive_s": 1805,
+      "threshold_blocks": 132,
+      "silent_threshold_blocks": 96,
+      "silent_threshold_L": "72.9796545382589288000",
+      "silent_any_positive_L": "73.3836065921932672000",
+      "unmet_L": "125.4931901443750100000",
+      "alarm_delay_s": 6,
+      "capacity_m3": 12,
+      "eligibility_reported": true
+    },
+    "capacity_m3_8": {
+      "physical": {
+        "reference": "0",
+        "candidate": "0.2094901808995753693",
+        "excess": "0.2094901808995753693",
+        "first_incremental": 1090,
+        "first_absolute": 1090
+      },
+      "alarms": {
+        "reference": {
+          "required": 3540,
+          "valid": 3540,
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "hits": 0,
+          "timely": 0
+        },
+        "case": {
+          "required": 3540,
+          "valid": 3540,
+          "clean": 1340,
+          "occupied": 0,
+          "false_starts": 0,
+          "hits": 1,
+          "timely": 1
+        }
+      },
+      "starts": {
+        "reference": [],
+        "case": [
+          366
+        ]
+      },
+      "leads": {
+        "reference": [],
+        "case": [
+          724
+        ]
+      },
+      "events": [
+        [
+          360,
+          2560,
+          1090
+        ]
+      ],
+      "minimum_case_storage_m3": "2.0993428230285645",
+      "case_alarm_s": 1276,
+      "alarm_end_exclusive_s": 1642,
+      "threshold_blocks": 147,
+      "silent_threshold_blocks": 91,
+      "silent_threshold_L": "109.8309213433414689000",
+      "silent_any_positive_L": "110.1123674694448706000",
+      "unmet_L": "209.4901808995753693000",
+      "alarm_delay_s": 6,
+      "capacity_m3": 8,
+      "eligibility_reported": true
+    },
+    "capacity_m3_16": {
+      "physical": {
+        "reference": "0",
+        "candidate": "0.0511645318485796719",
+        "excess": "0.0511645318485796719",
+        "first_incremental": 1800,
+        "first_absolute": 1800
+      },
+      "alarms": {
+        "reference": {
+          "required": 3540,
+          "valid": 3540,
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "hits": 0,
+          "timely": 0
+        },
+        "case": {
+          "required": 3540,
+          "valid": 3540,
+          "clean": 1170,
+          "occupied": 0,
+          "false_starts": 0,
+          "hits": 1,
+          "timely": 1
+        }
+      },
+      "starts": {
+        "reference": [],
+        "case": [
+          366
+        ]
+      },
+      "leads": {
+        "reference": [],
+        "case": [
+          1434
+        ]
+      },
+      "events": [
+        [
+          360,
+          2730,
+          1800
+        ]
+      ],
+      "minimum_case_storage_m3": "6.426459312438964",
+      "case_alarm_s": 1439,
+      "alarm_end_exclusive_s": 1805,
+      "threshold_blocks": 93,
+      "silent_threshold_blocks": 92,
+      "silent_threshold_L": "49.5854031551629286000",
+      "silent_any_positive_L": "50.1348708581179363000",
+      "unmet_L": "51.1645318485796719000",
+      "alarm_delay_s": 6,
+      "capacity_m3": 16,
+      "eligibility_reported": true
+    }
+  },
+  "clean": {
+    "base": {
+      "physical": {
+        "reference": "0",
+        "candidate": "0",
+        "excess": "0",
+        "first_incremental": null,
+        "first_absolute": null
+      },
+      "alarms": {
+        "reference": {
+          "required": 3540,
+          "valid": 3540,
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "hits": 0,
+          "timely": 0
+        },
+        "case": {
+          "required": 3540,
+          "valid": 3540,
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "hits": 0,
+          "timely": 0
+        }
+      },
+      "starts": {
+        "reference": [],
+        "case": []
+      },
+      "leads": {
+        "reference": [],
+        "case": []
+      },
+      "events": [],
+      "minimum_case_storage_m3": "9.0",
+      "case_alarm_s": 0,
+      "alarm_end_exclusive_s": null,
+      "threshold_blocks": 0,
+      "silent_threshold_blocks": 0,
+      "silent_threshold_L": 0,
+      "silent_any_positive_L": "0",
+      "unmet_L": "0",
+      "alarm_delay_s": null,
+      "capacity_m3": 12,
+      "eligibility_reported": false
+    },
+    "capacity_m3_8": {
+      "physical": {
+        "reference": "0",
+        "candidate": "0",
+        "excess": "0",
+        "first_incremental": null,
+        "first_absolute": null
+      },
+      "alarms": {
+        "reference": {
+          "required": 3540,
+          "valid": 3540,
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "hits": 0,
+          "timely": 0
+        },
+        "case": {
+          "required": 3540,
+          "valid": 3540,
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "hits": 0,
+          "timely": 0
+        }
+      },
+      "starts": {
+        "reference": [],
+        "case": []
+      },
+      "leads": {
+        "reference": [],
+        "case": []
+      },
+      "events": [],
+      "minimum_case_storage_m3": "6.0",
+      "case_alarm_s": 0,
+      "alarm_end_exclusive_s": null,
+      "threshold_blocks": 0,
+      "silent_threshold_blocks": 0,
+      "silent_threshold_L": 0,
+      "silent_any_positive_L": "0",
+      "unmet_L": "0",
+      "alarm_delay_s": null,
+      "capacity_m3": 8,
+      "eligibility_reported": false
+    },
+    "capacity_m3_16": {
+      "physical": {
+        "reference": "0",
+        "candidate": "0",
+        "excess": "0",
+        "first_incremental": null,
+        "first_absolute": null
+      },
+      "alarms": {
+        "reference": {
+          "required": 3540,
+          "valid": 3540,
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "hits": 0,
+          "timely": 0
+        },
+        "case": {
+          "required": 3540,
+          "valid": 3540,
+          "clean": 3540,
+          "occupied": 0,
+          "false_starts": 0,
+          "hits": 0,
+          "timely": 0
+        }
+      },
+      "starts": {
+        "reference": [],
+        "case": []
+      },
+      "leads": {
+        "reference": [],
+        "case": []
+      },
+      "events": [],
+      "minimum_case_storage_m3": "11.999999999999998",
+      "case_alarm_s": 0,
+      "alarm_end_exclusive_s": null,
+      "threshold_blocks": 0,
+      "silent_threshold_blocks": 0,
+      "silent_threshold_L": 0,
+      "silent_any_positive_L": "0",
+      "unmet_L": "0",
+      "alarm_delay_s": null,
+      "capacity_m3": 16,
+      "eligibility_reported": false
+    }
+  }
+}

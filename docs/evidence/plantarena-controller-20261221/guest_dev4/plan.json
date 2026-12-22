@@ -1,0 +1,19 @@
+{
+  "version": "plantarena.intake.water.v2",
+  "status": "unsupported",
+  "brief": "I want to test an anomaly detector for water delivery. There is a pump and one storage tank, and customer demand is 14.292 m³/h. I have no tank size yet.",
+  "question": "The requested equipment or exclusion conflicts with this layout. Choose another validated model.",
+  "choices": [
+    {
+      "service": "delivery",
+      "description": "Water quantity and unmet demand. One pump, filter resistance, tank and reserve.",
+      "supported": true
+    },
+    {
+      "service": "quality",
+      "description": "Unsupported. Chemical or microbial quality needs a constituent model.",
+      "supported": false
+    }
+  ],
+  "formal_rank": null
+}
