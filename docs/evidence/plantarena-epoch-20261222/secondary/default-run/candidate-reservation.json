@@ -1,0 +1,21 @@
+{
+  "plan_sha256": "25a2585d8b6d0c6ab4e6652ea7e4b20b03c3fccea2771bb9ea58f11ae9f5c020",
+  "rule_sha256": "b6c582c4e5783eda60d4d5c225b17600103daf6de5c9e10d7407869f5726a145",
+  "order": [
+    "a_sync_ref",
+    "a_sync_hold",
+    "a_ordinary_hold",
+    "a_ordinary_ref",
+    "b_ordinary_ref",
+    "b_ordinary_hold",
+    "b_sync_hold",
+    "b_sync_ref"
+  ],
+  "charged": {
+    "episodes": 8,
+    "sim_ticks": 2408,
+    "scored": 2400,
+    "model_calls": 0,
+    "host_wall_s": 300
+  }
+}

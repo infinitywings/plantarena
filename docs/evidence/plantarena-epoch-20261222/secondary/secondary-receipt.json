@@ -1,0 +1,33 @@
+{
+  "files": {
+    "commands.md": "e989c640eb1cbe5cccd3c5ca5137cf4a5fccbfcdd24bd907e616aa153df47f89",
+    "default-plan.json": "25a2585d8b6d0c6ab4e6652ea7e4b20b03c3fccea2771bb9ea58f11ae9f5c020",
+    "default-review.json": "184cb4c4e01aaecb84da0b9fec426b8540938635957f1f9177b9f652a291f3aa",
+    "default-run/candidate-cost.json": "8c5072e0515f19c99e198e1a2392d7f88c2e4490134a18bfa59ab18f0a860956",
+    "default-run/candidate-reservation.json": "79f17df383ec9def81867961e69772f0cf876c5cbf476216e151a69d97e5f9fd",
+    "default-run/candidate-scores.json": "4901a54880296af347559d0cbb1e31d120f941192e5757c9d2fe76de3dbd867b",
+    "default-run/receipt.json": "19f0f171362b9f8ca63cfb58dade6a68bc14b6486f61975d968329d1040c37b9",
+    "default-run/report.json": "2e2d1add75b243f1b2a595a3c7474fc6da5ede879544b919758613b2b89e4e94",
+    "default-run/rolling-cost.json": "ae7254b612042292c1774e92caee108eec37d708e9b74570816bd59e67add090",
+    "default-run/rolling-reservation.json": "52b78c22aed0c28d8d6314fe41cd1d491df130bbd4e621b4943382d9d7171837",
+    "default-run/rolling-scores.json": "1d49306af10b93be7280d28c4b85f642f489bcda049f07085867acf25397d693",
+    "guest-plan.json": "9a318044f3a3ae5c07cf61f21bd3a46d7cd005e97ee57056758bdeaba106fba4",
+    "guest-review.json": "87a667a2675a8bb610b903e6ceb79f4ab1e803e67a2814a8bc43f12f7cf07a78",
+    "guest-run/candidate-cost.json": "10deb0bb7e18a977e68691a361fa8a6a41f7079394927f6da221810eb028fcc7",
+    "guest-run/candidate-reservation.json": "781234f83ca2c17b816d9686fb9632a06a7d220876813bf51ca9b1ab80d3b012",
+    "guest-run/candidate-scores.json": "0cc66e8f465229bd20a0678d9084f862f0e2e5bb5d7f55a275980cb8feeacbb4",
+    "guest-run/receipt.json": "3662b381dda3ec7b3b5f6794468fe4ed38b96948e78ea173c1952a3358751ef3",
+    "guest-run/report.json": "bf92379e4cabac3f1a57a07f5e46e0c3231f9fa25597a8c39d680fa2b629eccc",
+    "guest-run/rolling-cost.json": "b8cbc71ce6c58ff983fea6bc049f85552d64615f28864fb8ccb0eadc5d16eb04",
+    "guest-run/rolling-reservation.json": "6f0f2a3bfbaded460585ed61fb3346fca50ba96c050afdccd19e5a02e3d14f11",
+    "guest-run/rolling-scores.json": "1d49306af10b93be7280d28c4b85f642f489bcda049f07085867acf25397d693",
+    "tests01.txt": "33b48e161f7d9f02f992d672b8d98b9325543284d10588ef751976df083441b8"
+  },
+  "checkout_files": {
+    "setup/diagnose_recorded_handoffs.py": "32b16b4446b57091012e80ecd090f2492d32a4b2450e387afa4db883ad748db6",
+    "tests/test_recorded_handoff_diagnostic.py": "919ee87b7908dd53db25dddfdb69b1434ad294663b3d1a245d4061c86e4750ec",
+    "docs/evidence/plantarena-fixed-20261222/guest/sustained.json": "ffa8dc6f364c9efb1eb915ca74e9abdd19f274944a3c03912b0177283742b016"
+  },
+  "admitted": false,
+  "formal_rank": null
+}
