@@ -21,6 +21,11 @@ POLICY=ROOT/'configs/design/recovery_wet_control_v1.json'
 PIN='04a8a9dc06316a85e4a6c494e2d0356adc510987de97cfb2bdecce9dcb3d089c'
 PREVIOUS='f47a413999f32b7d83808853cfbe20b2402f870af728982cadce6f81476bb179'
 CURRENT='b71fb6a66bd236935a1eabcb3e68736c7cf01f377079e35d6f5f367fe9e6b3c4'
+EVENT_RUNNER='851a34ee4d1b1d39c77d61c33e712a5922bef21a6ba38960ff2c250e2ae5ce85'
+PRODUCTION_RUNNER='5b7ae9d20b00edb9e91153a757c33dbc3aa31ff402f444fe5452e23d6ae09ad1'
+STAND_PIN='a0d90033c2c364bf47641342fdcf6003c76edc6f875ff397619d470718b4b996'
+EVENT_POLICY='1178a1c156ad78b97fc523c4b5935a2a1011d3526a489e23fd01b9d0dba86f30'
+CONTROL_RECEIPT='28ccec60f8f7295189248aa3d746cd25a9b8bddfa386fb113bed104dcf47484e'
 COMMON=['native.csv','history.json','progress.jsonl','registration.json','result.json','cost.json',
         'owner/io_events.jsonl','owner/native_frames.jsonl','owner/native.log','owner/native_res.csv']
 
@@ -111,8 +116,10 @@ def journal(path,raw,report):
     counts=Counter()
     observed={}
     last_epoch=0
+    terminal=None
     for x in records(path):
         event=x['event']
+        check(terminal is None or event=='process_closed','New operation after terminal phase observation')
         counts[event]+=1
         if event=='initialized':
             check(not starts and current is None,'Initialization duplicated')
@@ -146,6 +153,16 @@ def journal(path,raw,report):
                 report['initial_publication']=dict(changed=changed,phase=row['phase'],before_s=starts['time'],
                                                    after_s=row['time'],target_s=row['target_s'])
                 first=row
+            elif row['phase']=='terminal_phase_event':
+                check(terminal is None and active['phase']==row['phase'] and
+                      (row['target_s']-active['from_time_s'])**2<1e-16 and row['time']>=active['from_time_s']
+                      and all(row[k]==current[k] for k in ('consumedEpoch','consumedAt','commitRequest',
+                                                           'requestedEpoch','rejectedCommits')),
+                      'New epoch at terminal phase observation')
+                terminal=dict(before_s=active['from_time_s'],target_s=row['target_s'],actual_s=row['time'],
+                              frame=sequence)
+            else:
+                check(row['phase']=='advance','Unknown step purpose')
             epoch=row['consumedEpoch']
             check(epoch in (last_epoch,last_epoch+1) and row['rejectedCommits']==0,'Native commit sequencing')
             if epoch!=last_epoch:
@@ -174,19 +191,79 @@ def journal(path,raw,report):
           and not end['unresolved_step_request'] and end['graceful_requested'],'Unclosed runtime')
     check(writes.keys()==stage.keys()==confirmations.keys(),'Unconsumed payload')
     report['events']=dict(counts)
+    report['terminal_event']=terminal
     report['native_frames']=sequence
     report['commits']={name:dict(epoch=r['epoch'],values=r['values'][:-1],receipt=confirmations[name],
                                   first_frame=observed[r['epoch']])
                        for name,r in writes.items()}
 
 
+def check_event(trial,report,stage,updated,end):
+    if not updated:
+        check(report['terminal_event'] is None,'Unexpected event on an earlier trial')
+        return
+    record=load(trial/'terminal.json')
+    scheduled=0.
+    for _ in range(end//2):
+        scheduled+=.2
+    needed=scheduled>end/10+1e-12
+    check(record['predicted_s']==scheduled and record['requested'] is needed and
+          record['controller_invocations']==0 and record['scored'] is False and
+          abs(record['public_s']-end/10)<=1e-8 and abs(scheduled-end/10)<=1e-8,'Wrong external phase contract')
+    event=report['terminal_event']
+    check(bool(event)==needed,'Missing or redundant final event')
+    if needed:
+        check(event['before_s']==record['public_s'] and event['actual_s']==record['observed_s'] and
+              event['frame']==report['native_frames'] and event['target_s']==end/10 and
+              abs(event['actual_s']-scheduled)<=1e-12 and abs(event['actual_s']-end/10)<=1e-8,
+              'Unscheduled physical advance')
+    if stage=='shared':
+        previous=BASE/'live03/receipt.json'
+        check(sha(previous)==CONTROL_RECEIPT,'Unbound control')
+        anchors=load(previous)
+        comparison={k:sha(trial/k)==anchors[k] for k in ('native.csv','history.json','progress.jsonl')}
+        report['byte_replay']=comparison
+        check(all(comparison.values()),'Original physical samples or issued commands changed')
+
+
+def production_checks(trial,info,report):
+    check(info['runner']==PRODUCTION_RUNNER and info['stands']==STAND_PIN and info['finite_rack'] is True,
+          'Not the measured stand trial')
+    plan=ROOT/'configs/design/recovery_stand_protocol_v1.json'
+    check(sha(plan)==STAND_PIN and info['inputs']['setup/recovered_stands.py']==load(plan)['fixed_inputs']['stand'],
+          'Changed collection profile')
+    check(re.fullmatch('[a-f0-9]{64}',info['prior']),'Missing shared review')
+    prior=BASE/'joint_review'/(info['prior']+'.json')
+    check(sha(prior)==info['prior'],'Changed prerequisite')
+    earlier=load(prior)
+    check(earlier['verified'] and earlier['stage']=='shared' and earlier['build']==info['build'] and
+          earlier['control']==info['control'] and earlier['phase_witness']['scans']==6001 and
+          earlier['coverage']['credited']==12001 and earlier['thermal_overlap']['passed'] and
+          re.fullmatch('live[0-9]{2,3}',earlier['original']),'Different prior acquisition')
+    source=BASE/earlier['original']/'receipt.json'
+    check(sha(source)==earlier['receipt'],'Unconfirmed shared arm')
+    digest=hashlib.sha256()
+    with (trial/'native.csv').open('rb') as f:
+        for _ in range(12002):
+            raw=f.readline()
+            check(raw.endswith(b'\n'),'Truncated prefix')
+            digest.update(raw)
+    report['prior_prefix_match']=digest.hexdigest()==load(source)['native.csv']
+    report['review_sources']={k:sha(ROOT/'setup'/k) for k in
+                              ('audit_recovered_recipe.py','audit_recovered_stands.py','recovered_lots.py')}
+
+
 def verify(trial,pin,report):
     check(sha(POLICY)==PIN and sha(trial/'receipt.json')==pin,'Receipt or design differs')
     policy=load(POLICY)
     info=load(trial/'registration.json')
-    zero=info['runner']==CURRENT
-    check(info['runner'] in (PREVIOUS,CURRENT) and not (trial/'failure.json').exists(),'Rejected run')
-    all_files=COMMON+(['initialization.json'] if zero else [])
+    updated=info['runner'] in (EVENT_RUNNER,PRODUCTION_RUNNER)
+    zero=info['runner']==CURRENT or updated
+    check(info['runner'] in (PREVIOUS,CURRENT,EVENT_RUNNER,PRODUCTION_RUNNER) and
+          not (trial/'failure.json').exists(),'Rejected run')
+    if updated:
+        check(info['terminal_policy']==EVENT_POLICY,'Terminal registration differs')
+    all_files=COMMON+(['initialization.json'] if zero else [])+(['terminal.json'] if updated else [])
     check(load(trial/'receipt.json')=={k:sha(trial/k) for k in sorted(all_files)},'Changed native recording')
     b=BASE/'coupledBuild01'
     check(sha(b/'bundle.json')==policy['build']==info['build'] and info['control']==PIN,'Changed build')
@@ -209,6 +286,12 @@ def verify(trial,pin,report):
     else:
         opening=provisional
     balances=Balance(policy)
+    if stage=='production':
+        from audit_recovered_recipe import RecipeWitness
+        from audit_recovered_stands import StandWitness
+        from recovered_lots import LotWitness
+        production_checks(trial,info,report)
+        recipes,stands,lots=RecipeWitness(policy),StandWitness(policy),LotWitness(policy)
     counts=Counter()
     mismatches=[]
     matrix=native_groups(trial/'owner/native_res.csv',columns,counts)
@@ -235,6 +318,10 @@ def verify(trial,pin,report):
         expected=next(reversed(known.values()))['values'] if known else [0.]*28
         check(all(row[f'applied[{j}]']==v for j,v in enumerate(expected,1)),'Applied values changed')
         heat.add(row)
+        if stage=='production':
+            recipes.add(row)
+            stands.add(row)
+            lots.add(row)
         balances.add(row)
         samples+=1
     check(next(logs,None) is None and samples==end+1,'Short or excess samples')
@@ -254,6 +341,7 @@ def verify(trial,pin,report):
               tr['receipt']==receipt and tr['payload_matches'] and receipt['payload']==tr['payload'] and
               all(receipt['payload'][key]==v['values'][i] for i,key in enumerate(cfg['spec']['payload'])),
               'Receipt disagrees with measurement')
+    check_event(trial,report,stage,updated,end)
     report['first_visible_at_commit_time']=[name for name,rec in report['commits'].items()
                                             if abs(rec['first_frame']['at']-rec['first_frame']['time'])<1e-7]
     details=report['initial_publication']
@@ -275,7 +363,12 @@ def verify(trial,pin,report):
     if stage in ('shared','production'):
         checks['thermal_overlap']=report['thermal_overlap']['passed'] and row['rec.vaporKg']>0
     if stage=='production':
-        checks['independent_release_and_provenance_review_required']=False
+        history=load(trial/'history.json')
+        report['recipe_witness']=recipes.report(history)
+        report['stand_witness']=stands.report(history)
+        report['lot_witness']=lots.report(report['phase_witness'])
+        checks.update(matched_start=report['prior_prefix_match'],recipes=report['recipe_witness']['passed'],
+                      measured_stands=report['stand_witness']['passed'],phase_lots=report['lot_witness']['passed'])
     check(sha(trial/'receipt.json')==pin,'Receipt changed during audit')
     report['verified']=all(checks.values()) and report['balances']['passed']
 

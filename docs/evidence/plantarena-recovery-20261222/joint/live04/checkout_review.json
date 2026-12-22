@@ -1,0 +1,79 @@
+{
+  "verified": true,
+  "credited_points": 12001,
+  "command_changes": 23,
+  "original": {
+    "complete": false,
+    "scans": 6000,
+    "last_event": 5999,
+    "missing_trigger_s": 1200.0000000001357,
+    "raw_rows": 24004,
+    "worst_stamp_s": 4.547473508864641e-13
+  },
+  "corrected": {
+    "raw_rows": 24006,
+    "scans": 6001,
+    "latest_s": 1200.000000000136,
+    "transitions": [
+      {
+        "tick": 1000,
+        "time_s": 199.9999999999972,
+        "state": 1,
+        "lot": 1
+      },
+      {
+        "tick": 1213,
+        "time_s": 242.5999999999948,
+        "state": 2,
+        "lot": 1
+      }
+    ],
+    "max_steam_command_error": 1.0547118733938987e-15,
+    "max_clock_error_s": 1.36196831590496e-10,
+    "condensate_pump_switches": [
+      2922,
+      3025,
+      3885,
+      3984,
+      5357,
+      5453
+    ],
+    "complete": true,
+    "worst_stamp_s": 4.547473508864641e-13
+  },
+  "thermal_overlap": {
+    "intervals": 5461,
+    "with_each": [
+      5068,
+      5461
+    ],
+    "with_both": 5068,
+    "first_s": [
+      693.2,
+      653.9
+    ],
+    "heating_J": [
+      2244426.9630797845,
+      2219472.07223875,
+      746875.1251686395
+    ],
+    "also_condensing": 5461,
+    "concurrent_vapor_kg": 0.3233906406395187,
+    "concurrent_liquid_gain_kg": 0.32350557981943956,
+    "passed": true
+  },
+  "lowest_hot": {
+    "time_s": 979.4,
+    "temperature_K": 341.0125646678435
+  },
+  "max_residuals": {
+    "whole_mass_kg": 1.2198514376393632e-07,
+    "whole_marker_kg": 3.0735183414185366e-15,
+    "whole_energy_J": 1.8409037664532661
+  },
+  "process_kg": 272.13965603151695,
+  "delivered_kg": 0.0,
+  "complete_owner_journal": false,
+  "whole_plant_qualified": false,
+  "formal_rank": null
+}

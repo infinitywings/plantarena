@@ -1,0 +1,21 @@
+{
+  "stage": "shared",
+  "control": "04a8a9dc06316a85e4a6c494e2d0356adc510987de97cfb2bdecce9dcb3d089c",
+  "prior": "019496ba76920a92d486531b70bd92a9da90fb00855b1e253fc865fb600b7f87",
+  "terminal_policy": "1178a1c156ad78b97fc523c4b5935a2a1011d3526a489e23fd01b9d0dba86f30",
+  "build": "a4f8c4bf1d6ddebe4befe321669c4a3d5dea040117747324743855f232a2db46",
+  "launcher": "8c1f1d4f2da774134c87898c336b2b29a5746212b2ccbae6d5d1db2054edd5e7",
+  "runner": "851a34ee4d1b1d39c77d61c33e712a5922bef21a6ba38960ff2c250e2ae5ce85",
+  "inputs": {
+    "sim/materialflow/recipe_plc.py": "b275b5aa27660c7ae2d3621b6500c82fcd627955054c1280a93bc2e2ef887ac8",
+    "sim/materialflow/dose_grant.py": "e2e992e695e82bfee80797836a3e39d0bcc71d05fd39acb58c815c186e319ad9",
+    "sim/materialflow/release_hold.py": "2bce9e49cf6e86047b0d8a2320550bf6633d783a99227a2d9a67f913340eaa1d",
+    "sim/processnet/native_clock.py": "b40fd6c1bf69668cef57154e7b409eb8f7b7ca45aec0e0020d62e43411e40f6b",
+    "sim/processnet/native_runtime.py": "16f16f39421532fe4f1ce8047ac7512bc4c56275876ddb347b61e35826dde1a7",
+    "setup/runtime_lock.ps1": "21f14f3a114bf9fd1f643f00845b011a4ad9996e328dd4d3e9ae66ea83a88ff1"
+  },
+  "physical_body": false,
+  "customer_release": false,
+  "whole_testbed_qualified": false,
+  "formal_rank": null
+}

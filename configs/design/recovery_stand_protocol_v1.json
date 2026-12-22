@@ -1,0 +1,36 @@
+{
+  "id": "G1-joint-collection-stand-v1",
+  "stage": "production",
+  "control_sha256": "04a8a9dc06316a85e4a6c494e2d0356adc510987de97cfb2bdecce9dcb3d089c",
+  "simulation_source": "a4f8c4bf1d6ddebe4befe321669c4a3d5dea040117747324743855f232a2db46",
+  "fixed_inputs": {
+    "stand": "4cb4e2ef33c39400baf9ffa485cae1e8323f40ed5149444c253cc3dc121c0cf9",
+    "terminal_policy": "1178a1c156ad78b97fc523c4b5935a2a1011d3526a489e23fd01b9d0dba86f30",
+    "component_audit": "5de86b697a3f3a59426845f2b2a49b0ba4f581c7c9947502dc82fdef2e463737",
+    "paired_origin": "31db08282a6152aeabe4fb616b703f6df89c5cabb84e0ff417767f6d46864197"
+  },
+  "enrollment": "Require sealed wet recovery component review, confirmed dual-nozzle origin comparison, passed 1200 s shared trial including terminal phase clock and no public change from the matched startup. Recheck exact byte equality of first 12001 rows of the long study before awarding production evidence.",
+  "derivative": "Replace the independent stand request in the short build with measured rack capacity, coupled first release and full history. No earlier study admitted a pot. Use the original receipt and W3b release hold for recipe changes. Fixed limited wet test only.",
+  "sampling": "No control action at opening or final measurement. At each 100 ms public edge the stand first reads previous releases, fill meters and transfer states, then the recipe and dosing twins process the requests. The measured next row closes that interval. Preserve all pre- and post-event rows. No final command on the event-only request.",
+  "conditions": {
+    "join_kg_each": 6,
+    "join_by_s": 4000,
+    "per_lane_capacity_including_prime_kg": 40,
+    "product_slots_each": 38,
+    "first_B_diversion_capacity_kg": 0.35,
+    "prime_close_kg": 0.25,
+    "other_close_kg": 0.997,
+    "spacing_from_grant_s": 65,
+    "overflow": "Latch all further requests off, keep recording motion and balance. Reserve full slot at grant. Never infer lost tails from a subsequent stock change.",
+    "wet_inputs": "Same 20 fields as short runs. No evaluator grades, origin channel or offline window. Keep each last pot on the stand through the idle interval. Assign measured outlet deltas to the granted stand or a separate unassigned entry. The B prime is never credited as a product.",
+    "origin": "At least 1 mg per recovered source at both stock meters and both corresponding completed second-batch product collections. Count actual measured transfers while keeping outlet motion after closure, pre-grant flow, residuals, rejected liquid and waste distinct. No positive product evidence from prime, idle, inactive or unassigned flow.",
+    "recovery": "Require both ordered state-6 admission periods, both distinct sources, the original pressure, quality and temperature bounds, no reverse flow, and production balances within the frozen thresholds. Apply the registered measurement windows from the design as development limits only.",
+    "recipes": "Both prescribed recipes with measured release, the specified in-band thermal holds and a three-rinse changeover per line. Require measured rinse water, finite waste and isolation. A state transition by itself earns no material credit. Preserve stall, numerical and unresolved cases.",
+    "hardware": "The reference uses thermodynamic and traced hydraulic models with Python soft controllers. Collection stands emulate a measured wet receiving load only. Customer release, dry support, coupled PLC restart and full-system qualification require separate evidence."
+  },
+  "duration_s": 11500,
+  "physical_budget": "One fresh trial per attempt, no in-place continuation or output replacement. Preserve unsuccessful registrations, no automatic retries or automatic promotion.",
+  "fallback": "If recovered stock is late, keep the schedule and report actual origin evidence. Do not shift the time axis.",
+  "full_production_qualification": false,
+  "formal_rank": null
+}

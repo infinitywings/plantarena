@@ -17,6 +17,8 @@ import traceback
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+sys.path.insert(0,str(ROOT/'setup'))
+from recovered_stands import StandBank
 from sim.materialflow.recipe_plc import RecipePLC
 from sim.materialflow.dose_grant import DoseTwin
 from sim.materialflow import release_hold
@@ -28,8 +30,13 @@ BUILD=BASE/'coupledBuild01'
 PLAN=ROOT/'configs/design/recovery_wet_control_v1.json'
 PRIOR=ROOT/'configs/design/robot_packaging_native_line_hfix_s1_v4.json'
 PIN='04a8a9dc06316a85e4a6c494e2d0356adc510987de97cfb2bdecce9dcb3d089c'
+TERMINAL=ROOT/'docs/scenarios/RECOVERY_TERMINAL_EVENT_20261222_EN.md'
+POLICY_PIN='1178a1c156ad78b97fc523c4b5935a2a1011d3526a489e23fd01b9d0dba86f30'
+STANDS=ROOT/'configs/design/recovery_stand_protocol_v1.json'
+STAND_PIN='a0d90033c2c364bf47641342fdcf6003c76edc6f875ff397619d470718b4b996'
 HEADS={'A':(1,'A'),'B':(2,'B')}
 CONTROLS={
+    'setup/recovered_stands.py':'4cb4e2ef33c39400baf9ffa485cae1e8323f40ed5149444c253cc3dc121c0cf9',
     'sim/materialflow/recipe_plc.py':'b275b5aa27660c7ae2d3621b6500c82fcd627955054c1280a93bc2e2ef887ac8',
     'sim/materialflow/dose_grant.py':'e2e992e695e82bfee80797836a3e39d0bcc71d05fd39acb58c815c186e319ad9',
     'sim/materialflow/release_hold.py':'2bce9e49cf6e86047b0d8a2320550bf6633d783a99227a2d9a67f913340eaa1d',
@@ -56,7 +63,7 @@ def save(path,data):
 
 def validate(stage,prior):
     check(os.getenv('CPS_WET_EXCLUSIVE')=='1','Enter through the runtime lock')
-    check(sha(PLAN)==PIN,'Changed campaign')
+    check(sha(PLAN)==PIN and sha(TERMINAL)==POLICY_PIN,'Changed campaign')
     plan=read(PLAN)
     check(sha(BUILD/'bundle.json')==plan['build'] and sha(PRIOR)==plan['base_config'],'Changed plant')
     bundle=read(BUILD/'bundle.json')
@@ -70,6 +77,7 @@ def validate(stage,prior):
     check(len(cfg['spec']['read_channels'])==618 and len(cfg['public'])==len(set(cfg['public']))==20 and
           len(cfg['spec']['payload'])==28 and all(cfg['aliases'][k] not in cfg['private'] for k in cfg['public']),
           'Private instrument or missing channel')
+    check(sha(STANDS)==STAND_PIN,'Modified receiving policy')
     if stage!='connection':
         expected={'shared':'connection','production':'shared'}[stage]
         prereq=BASE/'joint_review'/((prior or 'missing')+'.json')
@@ -77,7 +85,29 @@ def validate(stage,prior):
         r=read(prereq)
         check(r['stage']==expected and r['verified'] and r['control']==PIN and r['build']==plan['build'],
               'Different or incomplete prior stage')
+        if stage=='production':
+            require_production(r)
     return plan,cfg,native,bridge
+
+
+def require_production(shared):
+    gates=read(STANDS)['fixed_inputs']
+    component=ROOT/'docs/evidence/plantarena-recovery-20261222'
+    phase=component/'bench04/reviews/all01.json'
+    outlet=component/'outlet/review01.json'
+    check(sha(phase)==gates['component_audit'] and read(phase)['bench_pass']
+          and sha(outlet)==gates['paired_origin'] and read(outlet)['nozzle_gate'],
+          'Missing independent component evidence')
+    check(shared['verified'] and shared['stage']=='shared' and shared['phase_witness']['scans']==6001
+          and shared['coverage']['credited']==12001 and shared['thermal_overlap']['passed']
+          and shared['balances']['passed'] and shared['terminal_event'] and not shared['mismatches']
+          and shared['byte_replay']==dict.fromkeys(('history.json','progress.jsonl','native.csv'),True),
+          'Shared experiment lacks release evidence')
+    check(re.fullmatch('live[0-9]{2,3}',shared['original']),'Unrecognized source folder')
+    trial=BASE/shared['original']
+    check(sha(trial/'receipt.json')==shared['receipt'] and
+          all(sha(trial/n)==pin for n,pin in read(trial/'receipt.json').items()),
+          'Shared trace changed')
 
 
 class Stand:
@@ -106,37 +136,72 @@ class Stand:
 
 
 class Supervisor:
-    def __init__(self,plan,native,cfg):
+    def __init__(self,plan,native,cfg,*,production=False):
         self.program=plan['program']
         self.public=tuple(cfg['public'])
         self.plc=RecipePLC([(x['sequence'],x['start_s']) for x in self.program],
                            release_hold=release_hold.check_native_line(native))
         self.dose=DoseTwin(HEADS)
-        self.slots={lane:Stand(plan['metrology']) for lane in HEADS}
+        self.bank=StandBank(plan) if production else None
+        self.slots={} if production else {lane:Stand(plan['metrology']) for lane in HEADS}
 
     def scan(self,tick,seen,payload):
         check(set(seen)==set(self.public),'Unpermitted measurement')
         for L,design in zip(self.plc.lines,self.program,strict=True):
             self.plc.downstream_hold[L.line]=L.step>=2 and tick<10*design['second_charge_not_before_s']
+        if self.bank:
+            demand=self.bank.begin(tick,seen,self.plc,self.dose)
         release_hold.update(self.plc,self.dose,HEADS,seen)
         cmd=dict(self.plc.scan(tick*.1,seen,payload) or payload)
-        demand={k:self.slots[k].request(k,tick,self.dose.lanes[k],seen[f'line[{n}].fill{h}.transferredMass'])
-                for k,(n,h) in HEADS.items()}
+        if not self.bank:
+            demand={k:self.slots[k].request(k,tick,self.dose.lanes[k],seen[f'line[{n}].fill{h}.transferredMass'])
+                    for k,(n,h) in HEADS.items()}
         self.dose.scan(tick,self.plc,seen,demand)
+        if self.bank:
+            self.bank.end(tick,seen,self.plc,self.dose)
         for k,(n,h) in HEADS.items():
             cmd[f'line{n}_fill_{h.lower()}']=self.dose.lanes[k].fill
         return cmd
 
     def history(self):
+        if self.bank:
+            return dict(stages=[line.log for line in self.plc.lines],stands=self.bank.report())
         return dict(stages=[line.log for line in self.plc.lines],
                     receivers={k:dict(completed=v.entries,pending=v.pending) for k,v in self.slots.items()})
+
+
+def terminal_schedule(end,period):
+    target=end/10
+    expected=0.
+    check(round(target/period)*period==target,'Unknown phase endpoint')
+    for _ in range(round(target/period)):
+        expected+=period
+    check(abs(expected-target)<=1e-8,'Terminal event outside native tolerance')
+    return target,expected
+
+
+async def terminal(owner,end,period):
+    target,expected=terminal_schedule(end,period)
+    previous=owner.snapshot
+    check(abs(previous['time']-target)<=1e-8,'No final wet observation')
+    required=expected>target+1e-12
+    event=previous
+    if required:
+        event=await owner._step(target,'terminal_phase_event')
+        check(abs(event['time']-expected)<=1e-12 and abs(event['time']-target)<=1e-8
+              and event['time']>=previous['time'],'Unexpected terminal observation')
+        keys=['consumedAt','consumedEpoch','commitRequest','requestedEpoch','rejectedCommits',
+              *[f'applied[{j}]' for j in range(1,29)]]
+        check(all(event[k]==previous[k] for k in keys),'Controller command at closure')
+    return dict(public_s=previous['time'],requested=required,predicted_s=expected,
+                observed_s=event['time'],controller_invocations=0,scored=False)
 
 
 async def acquire(stage,out,plan,cfg,native,bridge):
     end=10*plan['stages'][stage]
     spec=cfg['spec']
     owner=NativeIOOwner(BUILD,out/'owner',spec,input_bridge=bridge,request_timeout=180)
-    supervisor=Supervisor(plan,native,cfg)
+    supervisor=Supervisor(plan,native,cfg,production=stage=='production')
     closed=False
     try:
         await owner.open()
@@ -172,6 +237,8 @@ async def acquire(stage,out,plan,cfg,native,bridge):
                     if tick%5000==0 or tick==end:
                         print(status,flush=True)
                 if tick==end:
+                    if supervisor.bank:
+                        supervisor.bank.finish(tick,{k:row[cfg['aliases'][k]] for k in cfg['public']})
                     break
                 if tick:
                     seen={k:row[cfg['aliases'][k]] for k in cfg['public']}
@@ -182,6 +249,7 @@ async def acquire(stage,out,plan,cfg,native,bridge):
                 await owner.advance_to((tick+1)*.1)
         check(all(v['status']=='consumed' and v['payload_matches'] for v in owner.transactions.values()),
               'Incomplete controller receipt')
+        save(out/'terminal.json',await terminal(owner,end,plan['clock']['recovery_s']))
         closed=True
     finally:
         await owner.close(graceful=closed)
@@ -204,12 +272,13 @@ def main():
     try:
         plan,cfg,native,bridge=validate(a.stage,a.prerequisite)
         save(out/'registration.json',dict(stage=a.stage,control=PIN,prior=a.prerequisite,
+             terminal_policy=POLICY_PIN,stands=STAND_PIN,finite_rack=a.stage=='production',
              build=plan['build'],launcher=sha(ROOT/'setup/launch_recovered_plant.ps1'),runner=sha(Path(__file__)),
              inputs=CONTROLS,**SCOPE))
         operation=acquire(a.stage,out,plan,cfg,native,bridge)
         asyncio.run(asyncio.wait_for(operation,plan['max_wall_s'][a.stage]))
         save(out/'cost.json',dict(elapsed_s=time.monotonic()-start))
-        files=['native.csv','history.json','progress.jsonl','registration.json','result.json','cost.json','initialization.json',
+        files=['native.csv','history.json','progress.jsonl','registration.json','result.json','cost.json','initialization.json','terminal.json',
                'owner/io_events.jsonl','owner/native_frames.jsonl','owner/native.log','owner/native_res.csv']
         save(out/'receipt.json',{k:sha(out/k) for k in files})
         print('Closed',sha(out/'receipt.json'),flush=True)
