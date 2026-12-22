@@ -1,0 +1,70 @@
+{
+  "revision": 1,
+  "arms": [
+    "point",
+    "band"
+  ],
+  "dt_s": 0.008333333333333333,
+  "frames": 17953,
+  "clearance": 3552,
+  "last_frame": 17952,
+  "minutes_at_heel": 2,
+  "solver": "TGS",
+  "iterations": [
+    32,
+    8
+  ],
+  "active_axis": "world Y",
+  "gains": [
+    5000.0,
+    100.0
+  ],
+  "limit_N": 15.0,
+  "half_width_m": 1e-05,
+  "heel_kg": 0.02,
+  "max_travel_error_m": 0.002,
+  "speed_gap_m_s": 0.005,
+  "max_interior_force_residual_N": 0.001,
+  "allocation": "Both arms explicitly use 32/8 on the isolated carriage.",
+  "original_rail_mode": "Not independently recorded. Production explicitly configures robot parts.",
+  "driver": "7cff3e2d9c5e1a837a21c3718b3b89de7608cd18117d7d59cfec65150e1bd6b7",
+  "design": "f50b2e778f769be6996c7d67fbf7143cb85e0fce787be763d3efde665fe6a1e5",
+  "dependencies": {
+    "setup/run_s1_rail_force.py": "aa39072e33582255ddcc5a542e389da4f629bae66dabc4581c01a6452bb55351",
+    "sim/materialflow/collector_force.py": "1aaa28573f925e3200b8cc57ea2858e16db43d1149e40688f76d957ee56074bd",
+    "setup/audit_prime_carriage.py": "95a5464fffd4b41c4fe5078d26429d1d1e04942e98ac5bab04be641dfd7759fc",
+    "setup/audit_carriage_variants.py": "65ec7eda50e8ed30f8e2b0dd874dd4012e245418a27b6d085d2614c3d79ce40c",
+    "sim/materialflow/filling.py": "41c6d50a01f662ff7f4cf7bb00dbcb43242689e1df6d470b2b5c630abc097fb2"
+  },
+  "scene": "bacc5a4aacaa271e19233a50e1ec46967ac56cc3083e9704552130b1cb65e3a3",
+  "prefixes": {
+    "collector_frames.jsonl": [
+      3721,
+      "8989e421ccc5fd44167bceeea23921204b7ee2036d2c851a1624fd352eef3a7c"
+    ],
+    "collector_forces.jsonl": [
+      3720,
+      "d77b6d294fe9de90b587423fc25f7efeb8b665a912e3e3c3814c475c694a3937"
+    ],
+    "collector_routes.jsonl": [
+      310,
+      "3c0282d1bc2f621fbf52c95f55e3ac637bb2460677f75afe06999199b813b2a0"
+    ],
+    "wet_transactions.jsonl": [
+      311,
+      "783fc673c88d8e4f0da9002d5bf27272a72c34ba18cbd14da85271a0f9711f6f"
+    ],
+    "collector_drain.jsonl": [
+      113,
+      "146851a53b89dd435e9efbc0209a02df6c7d737b9bcfc07319fd6d9589debc93"
+    ]
+  },
+  "api": "f9d5863e2cf4b9f4746831e0f26e4f346046a107fa6f96bc8dbe16e058cd50eb",
+  "source": "10823eb5f8a8bc2c5db2234abdd6440f642722cbf782a56d75b633edac1359ef",
+  "paired": "98193f155d89cb7bd3880b820dfda583e6ec5abe6270eba8a05521f7159d8afc",
+  "input_sha256": "2153c47cebe77a40d896574a54ee7add4a217d05589bfee77fd75b8920d7b76c",
+  "live_wet": false,
+  "production_scene": false,
+  "whole_testbed_qualified": false,
+  "serialized_inputs_sha256": "a0b82e93f0c380114e004f08317818d6ed2354ca12b5ac988c6cbf046e894983"
+}

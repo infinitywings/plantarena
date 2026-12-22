@@ -1,0 +1,60 @@
+{
+  "scope": "Development record. 340 actual frames at 5 fps, nominally 10x.",
+  "native_sha256": "488c53221ec370cfb179038c9e12809a26e7f12a57abdc2ed180de3f247f99ae",
+  "encoded_video": "8e01f1e20226fa825238c0238012fc09e38af45fdb6ed0996ec6569cf6930f8b",
+  "closed_readback": "4792b86d25e1228a2c08c5d7d65ff4f9a33f2e69059f00dff529d3f7739acb32",
+  "image_count": 340,
+  "ffmpeg_sha256": "5d1aa3706022b2f1814993c7108ca689a0a2e6fe9af91ec15dbf0bc05d6d39e4",
+  "voice": "Microsoft Zira Desktop",
+  "English": [
+    {
+      "start": 0,
+      "end": 4.4786848072562355,
+      "text": "Plant Arena. Two liquid production lines share hot and cold utilities."
+    },
+    {
+      "start": 5,
+      "end": 11.818458049886623,
+      "text": "The two lines fill separate packages. A small cup collected the first liquid from line B, before the conveyor started moving."
+    },
+    {
+      "start": 16,
+      "end": 20.173696145124715,
+      "text": "The robot lifts the first package from line A and lowers it onto the inspection table."
+    },
+    {
+      "start": 23,
+      "end": 27.678775510204083,
+      "text": "The lid separates under load. The robot sends the package to the reject conveyor."
+    },
+    {
+      "start": 32,
+      "end": 37.28371882086168,
+      "text": "The same robot now picks up the first package from line B. Its lid passes the pull test."
+    },
+    {
+      "start": 40,
+      "end": 44.78879818594104,
+      "text": "A planned stop blocks new orders. The robot finishes work already in the cell."
+    },
+    {
+      "start": 48,
+      "end": 53.82371882086168,
+      "text": "Line B reaches the receiving dock. This first package stays in quality hold, pending a separate assay."
+    },
+    {
+      "start": 56,
+      "end": 60.27378684807256,
+      "text": "The cup rail failed its velocity check. This run is for testing only."
+    },
+    {
+      "start": 62,
+      "end": 67.48349206349206,
+      "text": "Finally, both lines go quiet. The controller restarts, and production resumes."
+    }
+  ],
+  "duration_s": 68,
+  "final_sha256": "e8eae39964b29579539f5f196a5d9067d3a05eda55b4089140c4b926eaaa0347",
+  "subtitles_sha256": "79df49984a19a9236a684676b0d712eae0dd1299b4193a9996ed08538b161c47",
+  "full_plant_admitted": false
+}
