@@ -1,0 +1,82 @@
+{
+  "verified": true,
+  "scope": "Isolated compiler-matched controller replay only",
+  "whole_testbed_qualified": false,
+  "customer_release": false,
+  "checkpoint": {
+    "seq": 29612,
+    "tick": 29612,
+    "phase": 7,
+    "drain": 0,
+    "permission": 0
+  },
+  "before_exit": 0,
+  "restored": {
+    "seq": 29612,
+    "tick": 29612,
+    "phase": 7,
+    "drain": 0,
+    "permission": 0
+  },
+  "reconnect": {
+    "retained_acks": {
+      "dry": 0,
+      "wet": 29613
+    },
+    "journal_length": 29612,
+    "retained_prefix": 29612,
+    "re_driven": 0,
+    "re_driven_mismatches": 0,
+    "inflight": {
+      "channel": "wet",
+      "seq": 29613,
+      "already_applied": true
+    },
+    "recover_wall_s": 0.0027657300233840942
+  },
+  "resumed": {
+    "seq": 29613,
+    "tick": 29613,
+    "phase": 5,
+    "drain": 1,
+    "permission": 0
+  },
+  "last": {
+    "seq": 29737,
+    "tick": 29737,
+    "phase": 6,
+    "drain": 0,
+    "permission": 1
+  },
+  "after_exit": 0,
+  "redriven": 29612,
+  "suffix": 125,
+  "logical_scans": 29737,
+  "application_writes": 59349,
+  "unchanged_images": true,
+  "physical_events_issued": 0,
+  "first_permit": 388,
+  "elapsed_s": 596.1045675908681,
+  "files": {
+    "after/build/cps_modbus.so": "e0df0296a0e5fb09ddb800c7ea3907b944b47e4502418f348314aeb3994185f5",
+    "after/build/cps_wet.so": "2e18bdba6882eb396a85e5f8b8601dcfcc3f4c8f1ffc516fa67471b2fabc50c3",
+    "after/build/libplc_plant.so": "533dc7bb3e0cc5526ffd5acd0ee1379a51448cda27c205a14ccf7cab18c65e78",
+    "after/build_receipt.json": "d6bbb9d63158fa3e33dff32f25e72cbb53f4249722d5143ef696fc3166fe7895",
+    "after/exit.json": "85226b00804b78a9efaa8db6d27d25e2cd44a1b2ab01d2335297429c99f6ebf3",
+    "after/plugins.conf": "15a52e0eeedd01e3211f2b5fb27d6abcc01dc45029c30bd7a7fcaa96ed1b4f24",
+    "after/ready.json": "b91dceeb81d0c72d57030fbb9a6b9e9746b223b64883525e551b0fcc3f1b6ec9",
+    "after/runtime.log": "0213b137bc1b5234440a4887e17e25d52138356c538bc25161db0aadafbe42b6",
+    "before/build/cps_modbus.so": "e0df0296a0e5fb09ddb800c7ea3907b944b47e4502418f348314aeb3994185f5",
+    "before/build/cps_wet.so": "2e18bdba6882eb396a85e5f8b8601dcfcc3f4c8f1ffc516fa67471b2fabc50c3",
+    "before/build/libplc_plant.so": "533dc7bb3e0cc5526ffd5acd0ee1379a51448cda27c205a14ccf7cab18c65e78",
+    "before/build_receipt.json": "d6bbb9d63158fa3e33dff32f25e72cbb53f4249722d5143ef696fc3166fe7895",
+    "before/exit.json": "85226b00804b78a9efaa8db6d27d25e2cd44a1b2ab01d2335297429c99f6ebf3",
+    "before/plugins.conf": "15a52e0eeedd01e3211f2b5fb27d6abcc01dc45029c30bd7a7fcaa96ed1b4f24",
+    "before/ready.json": "c778ecb1beaffd65e1b2be1abb026e32e5d1fe96a07a11fad111e56acdb7df28",
+    "before/runtime.log": "9aa4572a4083e58a38a06be4a74be3485a3aa8cffeaa87eea5680c2723b00b34",
+    "contract.json": "af26cab0b751ed434ac1a6d51a6c2e4c37f8509e33e1d88eb463e8bf6a6e8cec",
+    "original.jsonl": "0fef23617afd5bbb64400b5c4fbc7de4291a51a4d60876c0ea9e710ea8e1afc3",
+    "redrive.jsonl": "0e70293cf65ec160757372db50f74c41d25e549107ed0f3a01551fa7dc0333d0",
+    "suffix.jsonl": "6eb798aa641db93f64a2104e3378eb3a7ad3c4c8b0642323a7fd58bd5c52cb0b"
+  }
+}

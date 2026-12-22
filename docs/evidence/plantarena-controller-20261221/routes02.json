@@ -1,0 +1,255 @@
+{
+  "verified": true,
+  "reader": "920bd140a954d5cd0ba9c39b8ce110ab0afdfcea6a568c17329254ae633922d1",
+  "module": "26cf94d5fc11b17c3414bd4f903aec2f91b748f69e544757a7ed2f54df52b23c",
+  "scope": "Separate recorded arms. No combined schedule, customer authorization or new physical run.",
+  "packages": {
+    "scans": 6792,
+    "packets": 13584,
+    "positive_body_packets": 5885,
+    "grants": [
+      {
+        "event": "grant",
+        "tick": 22140,
+        "item_id": "A000",
+        "lane": "A",
+        "batch": 1,
+        "first": true,
+        "wet_tick": 29686,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 22140,
+        "item_id": "B000",
+        "lane": "B",
+        "batch": 1,
+        "first": true,
+        "wet_tick": 29686,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 63900,
+        "item_id": "A001",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 30382,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 64320,
+        "item_id": "B001",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 30389,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 105840,
+        "item_id": "A002",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 31081,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 106740,
+        "item_id": "B002",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 31096,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 148080,
+        "item_id": "A003",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 31785,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 149460,
+        "item_id": "B003",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 31808,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 190500,
+        "item_id": "A004",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 32492,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 192360,
+        "item_id": "B004",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 32523,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 233160,
+        "item_id": "A005",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 33203,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 235500,
+        "item_id": "B005",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 33242,
+        "recipe": "R2"
+      },
+      {
+        "event": "grant",
+        "tick": 276060,
+        "item_id": "A006",
+        "lane": "A",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 33918,
+        "recipe": "R1"
+      },
+      {
+        "event": "grant",
+        "tick": 278880,
+        "item_id": "B006",
+        "lane": "B",
+        "batch": 1,
+        "first": false,
+        "wet_tick": 33965,
+        "recipe": "R2"
+      }
+    ],
+    "units": {
+      "A000": {
+        "kg": 1.0065223796262088,
+        "after_close_kg": 0.006278383072987559,
+        "after_idle_kg": 6.230321369926628e-08
+      },
+      "B000": {
+        "kg": 1.0056797143251133,
+        "after_close_kg": 0.006154353020461079,
+        "after_idle_kg": 6.103017935465971e-08
+      },
+      "A001": {
+        "kg": 1.00449957880304,
+        "after_close_kg": 0.006215323610601953,
+        "after_idle_kg": 6.165707455707548e-08
+      },
+      "B001": {
+        "kg": 1.0058353715179662,
+        "after_close_kg": 0.006089860475313014,
+        "after_idle_kg": 6.03545906585623e-08
+      },
+      "A002": {
+        "kg": 1.005110320584646,
+        "after_close_kg": 0.006151548762519443,
+        "after_idle_kg": 6.101190708207582e-08
+      },
+      "B002": {
+        "kg": 1.0057175290258429,
+        "after_close_kg": 0.0060246527262011185,
+        "after_idle_kg": 5.9634499116612e-08
+      },
+      "A003": {
+        "kg": 1.0053564851707204,
+        "after_close_kg": 0.006087060912005171,
+        "after_idle_kg": 6.027849419609765e-08
+      },
+      "B003": {
+        "kg": 1.005227087199383,
+        "after_close_kg": 0.00595873170613892,
+        "after_idle_kg": 5.902472732799424e-08
+      },
+      "A004": {
+        "kg": 1.0052340704173597,
+        "after_close_kg": 0.006021857548296872,
+        "after_idle_kg": 5.966241634070002e-08
+      },
+      "B004": {
+        "kg": 1.004360054892108,
+        "after_close_kg": 0.005892094056743069,
+        "after_idle_kg": 5.827441018624313e-08
+      },
+      "A005": {
+        "kg": 1.004739081880797,
+        "after_close_kg": 0.005955939820855072,
+        "after_idle_kg": 5.9002767116567156e-08
+      },
+      "B005": {
+        "kg": 1.003112451549014,
+        "after_close_kg": 0.005824743008163935,
+        "after_idle_kg": 5.75660257240429e-08
+      },
+      "A006": {
+        "kg": 1.0038675293296109,
+        "after_close_kg": 0.005889306890073165,
+        "after_idle_kg": 5.823949766892156e-08
+      },
+      "B006": {
+        "kg": 1.0040981606777466,
+        "after_close_kg": 0.005756498877181215,
+        "after_idle_kg": 5.7011027010389626e-08
+      }
+    },
+    "customer_release": false,
+    "first_units": [
+      "A000",
+      "B000"
+    ]
+  },
+  "collector": {
+    "recovery": {
+      "scans": 420,
+      "prime_intervals": 150,
+      "prime_kg": 0.2557421358990462,
+      "qa_grants": 0,
+      "next_batch_counter": {
+        "A": 0,
+        "B": 0
+      },
+      "customer_release": false
+    },
+    "matched": {
+      "scans": 420,
+      "prime_intervals": 150,
+      "prime_kg": 0.2557421358990462,
+      "qa_grants": 0,
+      "next_batch_counter": {
+        "A": 0,
+        "B": 0
+      },
+      "customer_release": false
+    }
+  },
+  "whole_testbed_qualified": false
+}
