@@ -1,0 +1,27 @@
+{
+  "stop": {
+    "issue": 240000,
+    "start": 400830,
+    "end": 406830,
+    "running": 406890,
+    "ready_at_stop": [],
+    "masks": {
+      "0": 200
+    },
+    "exports": {},
+    "shipments": [],
+    "strict_quiet": true,
+    "journal": {
+      "dry": 33430,
+      "wet": 36003
+    }
+  },
+  "held_wet": 100,
+  "held_dry": 200,
+  "first_new_charge_ticks": {
+    "1": 406860,
+    "2": 406860
+  },
+  "coupled": 6792,
+  "restart_scope": "PLC only"
+}

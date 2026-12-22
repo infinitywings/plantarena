@@ -1,0 +1,44 @@
+{
+  "version": "plantarena.band.close.v1",
+  "readers_and_report": {
+    "setup/check_recorded_carriage.py": "124bc1da2f7257cdfc454d8d936f894f7d9ce4bb1b077f4eb2c70ebcb605cc90",
+    "docs/scenarios/S1_BAND_CLOSURE_20261222_EN.md": "111923cfaa639a5a6484d3c1eb2fcd6278483b1a5f28f5442062529f1d5675f5",
+    "setup/review_band_campaign.py": "2c6f8707c69cce29930d82bb5b6e7ab0c8f95e3b6078ff2ba624d41f8f69e9b9"
+  },
+  "files": {
+    "clock.json": "9069cd9c922d40b632d09adb1835b5a0b000f6473b5e14813a9d4f28915609cd",
+    "exact.json": "8aab6024b729d1efb04b1f87071cf6705bd98a8d8c1fedf75bfa3996069c940d",
+    "force.json": "274adf0a666c5bb0b43a106e3cd2b9babc418ec7221d4c2ad641fd1dc1048449",
+    "hand02.json": "e793c592298140e00bd5462cbb7fbbe05991cbc9bd501239b5ebd00d4bcb215b",
+    "handB01.json": "93b60bbdcae495c6a7df3dab69ff85f61badd5e6c92401cd7317e56811dd5c8f",
+    "hold.json": "afe29775548bae9f21622a202159a7a41a7fa086a38f77e8bd1a84232c7603be",
+    "motion.zip": "dbcd54efb759d8fcc899fb3ea541ba01909d559c32a691b1e55492c73bab30a9",
+    "physical.json": "5004fef8bb40bd9f36ecddfb6fa8ee01b991f1917635619e6507fc2f293177e8",
+    "product.json": "b7167535572f6e7bde3fd0aaa0996bdb2344eaef554aaacbac06c47f01d7b179",
+    "proof01.json": "e0933d9814b71fb18e065c2ca2854b9c68f43c9824a53bd16ac7e53e78c97089",
+    "proofB01.json": "d8afc426c3098e74dae65658962a956926dd3433cac052729977cb7ca5940c42",
+    "qa.json": "952e4e30e58ea9689bb8052070f4c4f1c5f701cda0d64a937915ef3f97e1a919",
+    "report.json": "c846599a18f27cf82a69fe2a2cc0a65be6c40c10fed4265fd81f10ca7a072a6f",
+    "stop.json": "9f6f34231e6a0731367b56d5fc22ee8cc1c73ff1340600e1b36a21d3ee159714",
+    "twin.json": "0e27a990d77d405b340779c108f9fd133af90cbc1b0d4beffb3cca4b3858572b"
+  },
+  "original_launch": "401ffac1e9741013a9bff693d1a93f966ec658be3c645978e347df4d544aa225",
+  "replay_witness": "cd28c49b61810187766f46725778d41e30ac32a4ecc8016d679a540c10d23d0b",
+  "replay": {
+    "frame": 80232,
+    "wall_s": 715.4748444349971,
+    "mismatches": 0,
+    "re_driven": {
+      "dry": 33430,
+      "wet": 36003
+    },
+    "collector_observations": 6686,
+    "physical_events_issued": 0,
+    "verified_images_sha256": "dfc8f222eb8a3fef7d031b8f3c11ca0984f56fee38181307f411d083becc45c3"
+  },
+  "scope": "Native paired movement, archived layer digests, and local full comparison",
+  "component_candidate": true,
+  "production_substitution": false,
+  "whole_testbed_qualified": false,
+  "formal_rank": null
+}

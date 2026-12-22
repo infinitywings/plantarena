@@ -1,0 +1,1255 @@
+{
+  "state": "RUN",
+  "transitions": [
+    [
+      240000,
+      1
+    ],
+    [
+      400830,
+      2
+    ],
+    [
+      406830,
+      3
+    ],
+    [
+      406890,
+      0
+    ]
+  ],
+  "mask": {
+    "tick": 407520,
+    "mask": 1,
+    "blocking": [
+      "inbound"
+    ],
+    "withheld": 0,
+    "busy_wet": true,
+    "robot_mode": 3,
+    "mechanical_completions": 2,
+    "fill_done": [
+      7,
+      6
+    ]
+  },
+  "stopping_observations": 5361,
+  "stopped_observations": 200,
+  "attributed_scans": {
+    "inbound": 1271,
+    "outbound": 1820,
+    "robot": 1424,
+    "wet_permission_missing": 5361,
+    "wet_only": 2419,
+    "dry_only": 0,
+    "both": 2942,
+    "cap_B": 927,
+    "weigh_A": 10,
+    "fill_B": 102,
+    "fill_A": 178,
+    "weigh_B": 10,
+    "cap_A": 463
+  },
+  "first_dry_clear_tick": 284370,
+  "first_wet_consent_consumed_tick": 400830,
+  "wet_transitions": {
+    "A": [
+      [
+        240000,
+        {
+          "phase": "cip_drain",
+          "program_index": 1,
+          "released": 1,
+          "rinse": 3,
+          "head": "granted",
+          "held_code": 0,
+          "not_ready": [
+            "cip_drain",
+            "granted"
+          ]
+        }
+      ],
+      [
+        255240,
+        {
+          "phase": "cip_drain",
+          "program_index": 1,
+          "released": 1,
+          "rinse": 3,
+          "head": "tail",
+          "held_code": 0,
+          "not_ready": [
+            "cip_drain",
+            "tail"
+          ]
+        }
+      ],
+      [
+        256620,
+        {
+          "phase": "cip_drain",
+          "program_index": 1,
+          "released": 1,
+          "rinse": 3,
+          "head": "idle",
+          "held_code": 0,
+          "not_ready": [
+            "cip_drain"
+          ]
+        }
+      ],
+      [
+        276060,
+        {
+          "phase": "cip_drain",
+          "program_index": 1,
+          "released": 1,
+          "rinse": 3,
+          "head": "granted",
+          "held_code": 0,
+          "not_ready": [
+            "cip_drain",
+            "granted"
+          ]
+        }
+      ],
+      [
+        293100,
+        {
+          "phase": "wait",
+          "program_index": 2,
+          "released": 1,
+          "rinse": 0,
+          "head": "granted",
+          "held_code": 0,
+          "not_ready": [
+            "granted"
+          ]
+        }
+      ],
+      [
+        298380,
+        {
+          "phase": "wait",
+          "program_index": 2,
+          "released": 1,
+          "rinse": 0,
+          "head": "tail",
+          "held_code": 0,
+          "not_ready": [
+            "tail"
+          ]
+        }
+      ],
+      [
+        299760,
+        {
+          "phase": "wait",
+          "program_index": 2,
+          "released": 1,
+          "rinse": 0,
+          "head": "idle",
+          "held_code": 1,
+          "not_ready": []
+        }
+      ],
+      [
+        406860,
+        {
+          "phase": "water",
+          "program_index": 2,
+          "released": 1,
+          "rinse": 0,
+          "head": "idle",
+          "held_code": 0,
+          "not_ready": [
+            "water"
+          ]
+        }
+      ]
+    ],
+    "B": [
+      [
+        240000,
+        {
+          "phase": "cip_drain",
+          "program_index": 1,
+          "released": 1,
+          "rinse": 2,
+          "head": "idle",
+          "held_code": 0,
+          "not_ready": [
+            "cip_drain"
+          ]
+        }
+      ],
+      [
+        253500,
+        {
+          "phase": "cip_drain",
+          "program_index": 1,
+          "released": 1,
+          "rinse": 2,
+          "head": "granted",
+          "held_code": 0,
+          "not_ready": [
+            "cip_drain",
+            "granted"
+          ]
+        }
+      ],
+      [
+        272220,
+        {
+          "phase": "cip_fill",
+          "program_index": 1,
+          "released": 1,
+          "rinse": 3,
+          "head": "granted",
+          "held_code": 0,
+          "not_ready": [
+            "cip_fill",
+            "granted"
+          ]
+        }
+      ],
+      [
+        276120,
+        {
+          "phase": "cip_fill",
+          "program_index": 1,
+          "released": 1,
+          "rinse": 3,
+          "head": "tail",
+          "held_code": 0,
+          "not_ready": [
+            "cip_fill",
+            "tail"
+          ]
+        }
+      ],
+      [
+        277500,
+        {
+          "phase": "cip_fill",
+          "program_index": 1,
+          "released": 1,
+          "rinse": 3,
+          "head": "idle",
+          "held_code": 0,
+          "not_ready": [
+            "cip_fill"
+          ]
+        }
+      ],
+      [
+        294240,
+        {
+          "phase": "cip_transfer",
+          "program_index": 1,
+          "released": 1,
+          "rinse": 3,
+          "head": "idle",
+          "held_code": 0,
+          "not_ready": [
+            "cip_transfer"
+          ]
+        }
+      ],
+      [
+        332400,
+        {
+          "phase": "cip_drain",
+          "program_index": 1,
+          "released": 1,
+          "rinse": 3,
+          "head": "idle",
+          "held_code": 0,
+          "not_ready": [
+            "cip_drain"
+          ]
+        }
+      ],
+      [
+        400800,
+        {
+          "phase": "wait",
+          "program_index": 2,
+          "released": 1,
+          "rinse": 0,
+          "head": "idle",
+          "held_code": 1,
+          "not_ready": []
+        }
+      ],
+      [
+        406860,
+        {
+          "phase": "water",
+          "program_index": 2,
+          "released": 1,
+          "rinse": 0,
+          "head": "idle",
+          "held_code": 0,
+          "not_ready": [
+            "water"
+          ]
+        }
+      ]
+    ]
+  },
+  "first_held_per_line_ticks": {
+    "A": 299760,
+    "B": 400800
+  },
+  "first_charge_after_resume_ticks": {
+    "A": 406860,
+    "B": 406860
+  },
+  "stop_inventory": {
+    "active_inbound": 4,
+    "active_outbound": 1,
+    "stations": {
+      "A": {
+        "item": "A005",
+        "feed": true
+      },
+      "B": {
+        "item": "B004",
+        "feed": false
+      }
+    },
+    "completed": 10
+  },
+  "weigh_claim_codes": [
+    [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005
+    ],
+    [
+      2001,
+      2002,
+      2003,
+      2004,
+      2005
+    ]
+  ],
+  "held_order_changes": [
+    [
+      240000,
+      [
+        1002,
+        2002
+      ]
+    ],
+    [
+      406830,
+      []
+    ]
+  ],
+  "robot_jobs_at_stop": 2,
+  "active_blocking_samples": {
+    "A": {
+      "cip_drain": 885,
+      "granted": 626,
+      "tail": 46
+    },
+    "B": {
+      "cip_drain": 1677,
+      "granted": 377,
+      "cip_fill": 367,
+      "tail": 23,
+      "cip_transfer": 636
+    }
+  },
+  "dry_changes": [
+    [
+      240000,
+      [
+        259,
+        2,
+        2
+      ]
+    ],
+    [
+      243240,
+      [
+        267,
+        2,
+        2
+      ]
+    ],
+    [
+      243750,
+      [
+        331,
+        2,
+        2
+      ]
+    ],
+    [
+      243960,
+      [
+        329,
+        2,
+        2
+      ]
+    ],
+    [
+      244050,
+      [
+        265,
+        2,
+        2
+      ]
+    ],
+    [
+      247050,
+      [
+        267,
+        2,
+        2
+      ]
+    ],
+    [
+      252690,
+      [
+        299,
+        2,
+        2
+      ]
+    ],
+    [
+      253080,
+      [
+        297,
+        2,
+        2
+      ]
+    ],
+    [
+      253470,
+      [
+        265,
+        2,
+        2
+      ]
+    ],
+    [
+      255210,
+      [
+        281,
+        2,
+        2
+      ]
+    ],
+    [
+      257160,
+      [
+        273,
+        2,
+        2
+      ]
+    ],
+    [
+      257490,
+      [
+        257,
+        2,
+        2
+      ]
+    ],
+    [
+      264150,
+      [
+        385,
+        2,
+        2
+      ]
+    ],
+    [
+      264450,
+      [
+        257,
+        2,
+        2
+      ]
+    ],
+    [
+      265890,
+      [
+        261,
+        2,
+        2
+      ]
+    ],
+    [
+      272130,
+      [
+        260,
+        2,
+        2
+      ]
+    ],
+    [
+      275250,
+      [
+        276,
+        2,
+        2
+      ]
+    ],
+    [
+      276030,
+      [
+        260,
+        2,
+        2
+      ]
+    ],
+    [
+      276090,
+      [
+        292,
+        2,
+        2
+      ]
+    ],
+    [
+      276540,
+      [
+        294,
+        2,
+        2
+      ]
+    ],
+    [
+      278370,
+      [
+        263,
+        2,
+        2
+      ]
+    ],
+    [
+      279780,
+      [
+        259,
+        2,
+        2
+      ]
+    ],
+    [
+      282600,
+      [
+        257,
+        2,
+        2
+      ]
+    ],
+    [
+      282720,
+      [
+        1,
+        2,
+        2
+      ]
+    ],
+    [
+      284370,
+      [
+        0,
+        2,
+        2
+      ]
+    ],
+    [
+      285660,
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      286770,
+      [
+        10,
+        2,
+        2
+      ]
+    ],
+    [
+      291750,
+      [
+        8,
+        2,
+        2
+      ]
+    ],
+    [
+      297090,
+      [
+        10,
+        2,
+        2
+      ]
+    ],
+    [
+      298350,
+      [
+        26,
+        2,
+        2
+      ]
+    ],
+    [
+      299790,
+      [
+        26,
+        2,
+        0
+      ]
+    ],
+    [
+      300630,
+      [
+        10,
+        2,
+        0
+      ]
+    ],
+    [
+      300660,
+      [
+        2,
+        2,
+        0
+      ]
+    ],
+    [
+      305400,
+      [
+        0,
+        2,
+        0
+      ]
+    ],
+    [
+      308490,
+      [
+        2,
+        2,
+        0
+      ]
+    ],
+    [
+      314520,
+      [
+        0,
+        2,
+        0
+      ]
+    ],
+    [
+      317610,
+      [
+        2,
+        2,
+        0
+      ]
+    ],
+    [
+      323670,
+      [
+        0,
+        2,
+        0
+      ]
+    ],
+    [
+      326760,
+      [
+        2,
+        2,
+        0
+      ]
+    ],
+    [
+      332790,
+      [
+        0,
+        2,
+        0
+      ]
+    ],
+    [
+      335880,
+      [
+        2,
+        2,
+        0
+      ]
+    ],
+    [
+      341910,
+      [
+        0,
+        2,
+        0
+      ]
+    ]
+  ],
+  "controller_digest": "12370f5991a854e48d9a5f30a01ae169e6da989e2236bd4e4fc38d89ec79b5e0",
+  "restart_boundary": {
+    "tick": 401160,
+    "frame": 80232,
+    "images": "dfc8f222eb8a3fef7d031b8f3c11ca0984f56fee38181307f411d083becc45c3"
+  },
+  "restart": {
+    "tick": 401160,
+    "frame": 80232,
+    "images": "dfc8f222eb8a3fef7d031b8f3c11ca0984f56fee38181307f411d083becc45c3",
+    "owners": [
+      13,
+      50
+    ],
+    "counts": {
+      "dry": 33430,
+      "wet": 36003
+    },
+    "clock_unchanged": true,
+    "physical_transfers_replayed": 0
+  },
+  "restart_status": "verified",
+  "grade_basis": "independent bulk counter readback, no assay or customer release",
+  "packages": {
+    "A000": {
+      "kg": 1.0065223793228923,
+      "marker_kg": 5.715769042806511e-07,
+      "enthalpy_J": 145012.2381420638,
+      "grant_s": 36.9,
+      "station_complete_s": 75.5,
+      "measured_share": 0.28393651051512747,
+      "candidate_eligible": true
+    },
+    "B000": {
+      "kg": 1.0056352616284576,
+      "marker_kg": 1.1852487827688705e-06,
+      "enthalpy_J": 145265.5889077673,
+      "grant_s": 66.4,
+      "station_complete_s": 105.8,
+      "measured_share": 0.5893035119162184,
+      "candidate_eligible": true
+    },
+    "A001": {
+      "kg": 1.0044995789180544,
+      "marker_kg": 5.910282446949586e-07,
+      "enthalpy_J": 146140.82021095345,
+      "grant_s": 106.5,
+      "station_complete_s": 145.4,
+      "measured_share": 0.2941903894731119,
+      "candidate_eligible": true
+    },
+    "B001": {
+      "kg": 1.0057937301291506,
+      "marker_kg": 1.185435709495737e-06,
+      "enthalpy_J": 145288.47262061902,
+      "grant_s": 136.8,
+      "station_complete_s": 176.6,
+      "measured_share": 0.5893035887902777,
+      "candidate_eligible": true
+    },
+    "A002": {
+      "kg": 1.0051103211791843,
+      "marker_kg": 5.913875937117219e-07,
+      "enthalpy_J": 146229.66292442434,
+      "grant_s": 176.4,
+      "station_complete_s": 215.7,
+      "measured_share": 0.2941903894778001,
+      "candidate_eligible": true
+    },
+    "B002": {
+      "kg": 1.005582600917292,
+      "marker_kg": 1.1851868711119634e-06,
+      "enthalpy_J": 145257.96159752447,
+      "grant_s": 207.6,
+      "station_complete_s": 247.8,
+      "measured_share": 0.5893035888005801,
+      "candidate_eligible": true
+    },
+    "A003": {
+      "kg": 1.0053564857241417,
+      "marker_kg": 5.915324322039286e-07,
+      "enthalpy_J": 146265.46409670287,
+      "grant_s": 246.8,
+      "station_complete_s": 286.5,
+      "measured_share": 0.2941903894805321,
+      "candidate_eligible": true
+    },
+    "B003": {
+      "kg": 1.0049978709809904,
+      "marker_kg": 1.1844977042341711e-06,
+      "enthalpy_J": 145173.48272066377,
+      "grant_s": 278.9,
+      "station_complete_s": 319.5,
+      "measured_share": 0.5893035888115707,
+      "candidate_eligible": true
+    },
+    "A004": {
+      "kg": 1.005234068111796,
+      "marker_kg": 5.914604040302252e-07,
+      "enthalpy_J": 146247.64108942205,
+      "grant_s": 317.5,
+      "station_complete_s": 357.6,
+      "measured_share": 0.2941903894787451,
+      "candidate_eligible": true
+    },
+    "B004": {
+      "kg": 1.0040355557666931,
+      "marker_kg": 1.1833635126391933e-06,
+      "enthalpy_J": 145034.46033913444,
+      "grant_s": 350.5,
+      "station_complete_s": 391.5,
+      "measured_share": 0.5893035888233875,
+      "candidate_eligible": true
+    },
+    "A005": {
+      "kg": 1.0047390820942468,
+      "marker_kg": 5.911691637965786e-07,
+      "enthalpy_J": 146175.61390311248,
+      "grant_s": 388.6,
+      "station_complete_s": 429.1,
+      "measured_share": 0.2941903894911523,
+      "candidate_eligible": true
+    },
+    "B005": {
+      "kg": 1.0026916760022813,
+      "marker_kg": 1.1817796063288599e-06,
+      "enthalpy_J": 144840.3195451605,
+      "grant_s": 422.5,
+      "station_complete_s": 463.9,
+      "measured_share": 0.5893035888363011,
+      "candidate_eligible": true
+    },
+    "A006": {
+      "kg": 1.003867529185099,
+      "marker_kg": 5.906563588259143e-07,
+      "enthalpy_J": 146048.80073804886,
+      "grant_s": 460.1,
+      "station_complete_s": 501.0,
+      "measured_share": 0.2941903894956073,
+      "candidate_eligible": true
+    }
+  },
+  "additional_grants": [
+    "B005",
+    "A006"
+  ],
+  "package_kg": 13.064066139960278,
+  "collector": [
+    0.25574213488916236,
+    2.6007188795525717e-07,
+    35555.77358616919
+  ],
+  "material": {
+    "A": {
+      "before_stop_application": {
+        "reactor_kg": 3.5792059572590063,
+        "receiver_kg": 14.443781477376586,
+        "measured_receiver_kg": 14.449251868081467,
+        "mix_kg": 1.7666610846561108,
+        "waste_kg": 10.106220692794201,
+        "waste_in_kg": 9.606220695036919,
+        "active_outlet_kg": 5.333569633819687,
+        "feed_water_kg": 23.654285053044234,
+        "reserve_kg": 0.4952747971763643
+      },
+      "at_400s": {
+        "reactor_kg": 3.5752166167337984,
+        "receiver_kg": 14.441046495916503,
+        "measured_receiver_kg": 14.446516715507489,
+        "mix_kg": 1.76666108465611,
+        "waste_kg": 10.110210052798113,
+        "waste_in_kg": 9.610210055039714,
+        "active_outlet_kg": 5.336304615286375,
+        "feed_water_kg": 23.654285053044234,
+        "reserve_kg": 0.4952747971763643
+      },
+      "through_cut": {
+        "reactor_kg": 0.5859780254225204,
+        "receiver_kg": 12.742021680849525,
+        "measured_receiver_kg": 12.742021680849525,
+        "mix_kg": 1.8343486768150579,
+        "waste_kg": 13.099456573559973,
+        "waste_in_kg": 12.59945657724859,
+        "active_outlet_kg": 7.035329444535511,
+        "feed_water_kg": 23.73679647681575,
+        "reserve_kg": 0.4952747971763643
+      },
+      "change": {
+        "reactor_kg": -2.993227931836486,
+        "receiver_kg": -1.7017597965270603,
+        "measured_receiver_kg": -1.707230187231941,
+        "mix_kg": 0.06768759215894704,
+        "waste_kg": 2.9932358807657717,
+        "waste_in_kg": 2.993235882211671,
+        "active_outlet_kg": 1.7017598107158234,
+        "feed_water_kg": 0.08251142377151766,
+        "reserve_kg": 0.0
+      },
+      "delta_from_400s": {
+        "reactor_kg": -2.989238591311278,
+        "receiver_kg": -1.6990248150669771,
+        "measured_receiver_kg": -1.7044950346579633,
+        "mix_kg": 0.06768759215894793,
+        "waste_kg": 2.98924652076186,
+        "waste_in_kg": 2.9892465222088767,
+        "active_outlet_kg": 1.6990248292491357,
+        "feed_water_kg": 0.08251142377151766,
+        "reserve_kg": 0.0
+      }
+    },
+    "B": {
+      "before_stop_application": {
+        "reactor_kg": 2.6397605910913184,
+        "receiver_kg": 12.5240394438795,
+        "measured_receiver_kg": 12.5240394438795,
+        "mix_kg": 1.7681542678004882,
+        "waste_kg": 6.949139384045123,
+        "waste_in_kg": 6.449139369232653,
+        "active_outlet_kg": 5.28178715431176,
+        "feed_water_kg": 11.73202830181858,
+        "reserve_kg": 0.49056995680201204
+      },
+      "at_400s": {
+        "reactor_kg": 2.635575244539881,
+        "receiver_kg": 12.5240394438795,
+        "measured_receiver_kg": 12.5240394438795,
+        "mix_kg": 1.768154267800488,
+        "waste_kg": 6.953324754568792,
+        "waste_in_kg": 6.453324739753776,
+        "active_outlet_kg": 5.28178715431176,
+        "feed_water_kg": 11.73202830181858,
+        "reserve_kg": 0.49056995680201204
+      },
+      "through_cut": {
+        "reactor_kg": 0.584483052184141,
+        "receiver_kg": 11.52134777006427,
+        "measured_receiver_kg": 11.52134777006427,
+        "mix_kg": 1.8349532591912066,
+        "waste_kg": 13.060837881221344,
+        "waste_in_kg": 12.560837871454085,
+        "active_outlet_kg": 6.284478830314041,
+        "feed_water_kg": 15.870098009132432,
+        "reserve_kg": 0.49056995680201204
+      },
+      "change": {
+        "reactor_kg": -2.0552775389071773,
+        "receiver_kg": -1.0026916738152298,
+        "measured_receiver_kg": -1.0026916738152298,
+        "mix_kg": 0.06679899139071832,
+        "waste_kg": 6.111698497176221,
+        "waste_in_kg": 6.111698502221432,
+        "active_outlet_kg": 1.0026916760022804,
+        "feed_water_kg": 4.138069707313852,
+        "reserve_kg": 0.0
+      },
+      "delta_from_400s": {
+        "reactor_kg": -2.05109219235574,
+        "receiver_kg": -1.0026916738152298,
+        "measured_receiver_kg": -1.0026916738152298,
+        "mix_kg": 0.06679899139071854,
+        "waste_kg": 6.107513126652552,
+        "waste_in_kg": 6.107513131700309,
+        "active_outlet_kg": 1.0026916760022804,
+        "feed_water_kg": 4.138069707313852,
+        "reserve_kg": 0.0
+      }
+    }
+  },
+  "unassigned": [
+    1.0946799022797016e-13,
+    1.7420926626179195e-17,
+    1.1240408639423475e-06
+  ],
+  "verified_qa_event_count": 18,
+  "dock": {
+    "A000": {
+      "rest": 256140,
+      "requested": 292140,
+      "reserved": 292140,
+      "confirmed": 292170
+    },
+    "B000": {
+      "rest": 344970,
+      "requested": 380970,
+      "reserved": 386970,
+      "confirmed": 387000
+    }
+  },
+  "inspection": {
+    "A000": {
+      "tick": 138330,
+      "verdict": "REJECT"
+    },
+    "B000": {
+      "tick": 235380,
+      "verdict": "PASS"
+    }
+  },
+  "filed_qa_dispositions": [
+    {
+      "event": "reserved",
+      "tick": 292140,
+      "item_id": "A000",
+      "route": "REJECT",
+      "requested_tick": 292140,
+      "destination": "REJECT",
+      "slot": null
+    },
+    {
+      "event": "received",
+      "tick": 292170,
+      "item_id": "A000",
+      "route": "REJECT",
+      "requested_tick": 292140,
+      "destination": "REJECT",
+      "slot": null
+    },
+    {
+      "event": "hold_begin",
+      "tick": 380970,
+      "item_id": "B000",
+      "route": "GOOD",
+      "requested_tick": 380970,
+      "destination": "QA",
+      "slot": null
+    },
+    {
+      "event": "reserved",
+      "tick": 386970,
+      "item_id": "B000",
+      "route": "GOOD",
+      "requested_tick": 380970,
+      "destination": "QA",
+      "slot": 1
+    },
+    {
+      "event": "received",
+      "tick": 387000,
+      "item_id": "B000",
+      "route": "GOOD",
+      "requested_tick": 380970,
+      "destination": "QA",
+      "slot": 1
+    }
+  ],
+  "manifest": "c5f20e8539bd237e91e58875a99c798ffed6bdfef52d13c35833e6422f1d2318",
+  "balance": {
+    "end_tick": 36110,
+    "samples": 36111,
+    "applied_values": 1011052,
+    "max_absolute": {
+      "global": [
+        2.762340045592282e-08,
+        1.0929481603604019e-13,
+        0.46382925659418106,
+        0.0
+      ],
+      "A": [
+        6.25897023098787e-09,
+        1.0503208545953324e-18,
+        0.10066884322441183
+      ],
+      "B": [
+        3.1038434045171925e-09,
+        2.049819732355407e-18,
+        0.05000995096634142
+      ]
+    },
+    "peak_at_tick": {
+      "global": [
+        33286,
+        7084,
+        33286,
+        0
+      ],
+      "A": [
+        24452,
+        34228,
+        24452
+      ],
+      "B": [
+        25806,
+        33941,
+        25806
+      ]
+    },
+    "global_limits_kg_kg_J_kg": [
+      1e-06,
+      1e-11,
+      2,
+      1e-05
+    ]
+  },
+  "parked": {
+    "worst_m": 9.99110166928365e-22,
+    "first_breach_frame": null,
+    "integral_m": 9.99110166928365e-22,
+    "trapezoid_m": 9.99110166928365e-22,
+    "displacement_m": 0.0,
+    "passed": true
+  },
+  "terminal": {
+    "by_item": {
+      "A000": {
+        "positions": 7200,
+        "first_support_tick": 256140,
+        "min_fraction": 0.9998565088465515,
+        "observed_removal": 292140,
+        "observed_absence": 292170,
+        "owners": [
+          [
+            240000,
+            "REJECT_05"
+          ],
+          [
+            241330,
+            "transit:physical_outbound_t00006"
+          ],
+          [
+            243720,
+            "REJECT_06"
+          ],
+          [
+            250445,
+            "transit:physical_outbound_t00007"
+          ],
+          [
+            252845,
+            "REJECT_07"
+          ],
+          [
+            292140,
+            "BOUNDARY_SINK"
+          ]
+        ],
+        "supported_export": {
+          "event": "supported_external_body_export",
+          "tick": 216320,
+          "item_id": "A000",
+          "body_path": "/World/Bodies/A000",
+          "receiver": "REJECT_03",
+          "route": "REJECT",
+          "body_trailing_edge_y_m": 2.5504284714004886,
+          "export_plane_y_m": 2.55,
+          "receiving_support_N": 10.973264694213867,
+          "actor_retired": false
+        }
+      },
+      "B000": {
+        "positions": 8400,
+        "first_support_tick": 344970,
+        "min_fraction": 1.0119883214262644,
+        "observed_removal": 386970,
+        "observed_absence": 387000,
+        "owners": [
+          [
+            240000,
+            "Q502"
+          ],
+          [
+            255125,
+            "transit:physical_robot_q_pick_B000"
+          ],
+          [
+            258385,
+            "ROBOT"
+          ],
+          [
+            271800,
+            "GOOD_00"
+          ],
+          [
+            279955,
+            "transit:physical_outbound_t00008"
+          ],
+          [
+            282360,
+            "GOOD_01"
+          ],
+          [
+            289100,
+            "transit:physical_outbound_t00009"
+          ],
+          [
+            291505,
+            "GOOD_02"
+          ],
+          [
+            302770,
+            "transit:physical_outbound_t00010"
+          ],
+          [
+            305155,
+            "GOOD_03"
+          ],
+          [
+            311905,
+            "transit:physical_outbound_t00011"
+          ],
+          [
+            314290,
+            "GOOD_04"
+          ],
+          [
+            321045,
+            "transit:physical_outbound_t00012"
+          ],
+          [
+            323435,
+            "GOOD_05"
+          ],
+          [
+            330170,
+            "transit:physical_outbound_t00013"
+          ],
+          [
+            332560,
+            "GOOD_06"
+          ],
+          [
+            339290,
+            "transit:physical_outbound_t00014"
+          ],
+          [
+            341680,
+            "GOOD_07"
+          ],
+          [
+            386970,
+            "BOUNDARY_SINK"
+          ]
+        ],
+        "supported_export": {
+          "event": "supported_external_body_export",
+          "tick": 305155,
+          "item_id": "B000",
+          "body_path": "/World/Bodies/B000",
+          "receiver": "GOOD_03",
+          "route": "GOOD",
+          "body_trailing_edge_y_m": 2.550479749787769,
+          "export_plane_y_m": 2.55,
+          "receiving_support_N": 11.101476669311523,
+          "actor_retired": false
+        }
+      }
+    },
+    "outbound_frames": 81504,
+    "raw_digest": "f41d525b77f4360d1472b522b10fa7d6db1a70917bcaba5968faaffb2c127940"
+  }
+}
