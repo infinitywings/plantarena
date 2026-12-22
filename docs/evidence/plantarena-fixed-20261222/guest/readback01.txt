@@ -1,0 +1,13 @@
+Plan and receipt digests verified with Get-FileHash. 50 receipt entries verified.
+fixed rolling downstream scores in [1130,2750) active 571 silent 1049. Alarm after recovery 0 s.
+fixed rolling upstream scores in [1130,2840) active 582 silent 1128. Alarm after recovery 0 s.
+fixed rolling checked order, starts, per-arm totals and water values for 6 episodes with 15020 ticks and 14778 scored decisions.
+fixed sustained downstream scores in [1130,2750) active 1620 silent 0. Alarm after recovery 792 s.
+fixed sustained upstream scores in [1130,2840) active 1710 silent 0. Alarm after recovery 760 s.
+fixed sustained checked order, starts, per-arm totals and water values for 6 episodes with 15020 ticks and 14778 scored decisions.
+diagnostic_1 rolling downstream scores in [1040,2680) active 574 silent 1066. Alarm after recovery 0 s.
+diagnostic_1 rolling upstream scores in [1040,2770) active 587 silent 1143. Alarm after recovery 0 s.
+diagnostic_1 rolling checked order, starts, per-arm totals and water values for 4 episodes with 14400 ticks and 14160 scored decisions.
+diagnostic_1 sustained downstream scores in [1040,2680) active 1640 silent 0. Alarm after recovery 690 s.
+diagnostic_1 sustained upstream scores in [1040,2770) active 1730 silent 0. Alarm after recovery 685 s.
+diagnostic_1 sustained checked order, starts, per-arm totals and water values for 4 episodes with 14400 ticks and 14160 scored decisions.

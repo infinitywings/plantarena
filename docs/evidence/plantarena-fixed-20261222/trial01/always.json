@@ -1,0 +1,13 @@
+{
+  "version": "plantarena.passive_rules.v1",
+  "rules": {
+    "stored_volume": {
+      "op": "constant",
+      "value": 1
+    },
+    "inspection_fixture_occupancy": {
+      "op": "constant",
+      "value": 1
+    }
+  }
+}

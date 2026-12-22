@@ -1,0 +1,10 @@
+{
+  "plan_sha256": "2ee32c2f11b3c4b3cbf311763a1a9202d033d256b3373106536a64fa9441ef59",
+  "receipt_sha256": "5975f2a96f9fd26da3258cdb65431ce97c97876a335fc809b2baa78d9751bbd2",
+  "report_sha256": "9faf635a6a6177901d757ccf1575c8f4a81a28b02acb85895d5f14a6993080c9",
+  "verified": true,
+  "new_physical_runs": 0,
+  "detector_code_loaded": false,
+  "admitted": false,
+  "formal_rank": null
+}

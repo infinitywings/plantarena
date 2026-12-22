@@ -1,0 +1,735 @@
+{
+  "admitted": false,
+  "changed_cost_files": [
+    "diagnostic_1/always/cost.json",
+    "diagnostic_1/inventory/cost.json",
+    "diagnostic_1/quiet/cost.json",
+    "diagnostic_1/rolling/cost.json",
+    "diagnostic_2/always/cost.json",
+    "diagnostic_2/inventory/cost.json",
+    "diagnostic_2/rolling/cost.json",
+    "diagnostic_3/always/cost.json",
+    "diagnostic_3/inventory/cost.json",
+    "diagnostic_3/quiet/cost.json",
+    "diagnostic_4/always/cost.json",
+    "diagnostic_4/inventory/cost.json",
+    "diagnostic_4/quiet/cost.json",
+    "fixed/always/cost.json",
+    "fixed/inventory/cost.json",
+    "fixed/quiet/cost.json",
+    "fixed/rolling/cost.json"
+  ],
+  "checked_rows_per_run": 808880,
+  "distinct_monitor_arm_inputs_both_runs": 168,
+  "formal_rank": null,
+  "monitor_execution": false,
+  "paired_attempts_per_run": 116,
+  "plan_sha256": "9aae70f367ab7ac26d944e2884b4a98fa848d4dcf9ec2401714b1dd943deadb5",
+  "protocol_sha256": "df82d7470bda35df048ef047eefea7c8f269d79085d73f82a839d7a5bc15568f",
+  "reader_sha256": "c4a469973ec62ace3ed8f0a042a21db283f4023fd6608f44a1da89ba5b935f82",
+  "receipt_sha256": {
+    "run01": "a58859888f3cad824d678c603c0f0a5b12ac648aa1591c7d1a17e97e498a44fa",
+    "run02": "019cd55210bcb85f2a712596c49d75cb0af2dac43be5612107c723c8800ee6c0"
+  },
+  "repeat_elapsed_ns": {
+    "diagnostic_1": {
+      "always": 296000000,
+      "inventory": 265000000,
+      "quiet": 266000000,
+      "rolling": 266000000
+    },
+    "diagnostic_2": {
+      "always": 313000000,
+      "inventory": 282000000,
+      "quiet": 265000000,
+      "rolling": 266000000
+    },
+    "diagnostic_3": {
+      "always": 312000000,
+      "inventory": 281000000,
+      "quiet": 266000000,
+      "rolling": 265000000
+    },
+    "diagnostic_4": {
+      "always": 312000000,
+      "inventory": 266000000,
+      "quiet": 265000000,
+      "rolling": 297000000
+    },
+    "fixed": {
+      "always": 1641000000,
+      "inventory": 1547000000,
+      "quiet": 1454000000,
+      "rolling": 1468000000
+    }
+  },
+  "repeat_non_cost_files_identical": 486,
+  "scope": "Two recorded schedules. Uses receipt-bound physical labels. Diagnostic sessions may share cases. No population inference, process isolation, wall-time attestation or proof of reservation chronology.",
+  "scored_per_run": 795432,
+  "source_review": {
+    "cross_track_collisions": 0,
+    "diagnostic_indices": {
+      "coverage": [
+        1,
+        2,
+        3
+      ],
+      "history": [
+        1,
+        0,
+        4
+      ],
+      "inventory": [
+        1,
+        3,
+        5
+      ],
+      "opaque": [
+        1,
+        3,
+        5
+      ]
+    },
+    "distinct": {
+      "diagnostic_pool": {
+        "groups": {
+          "distinct": 6,
+          "total": 6
+        },
+        "native": {
+          "distinct": 12,
+          "total": 12
+        },
+        "pairs": {
+          "distinct": 6,
+          "total": 6
+        },
+        "public": {
+          "distinct": 12,
+          "total": 12
+        },
+        "raw": {
+          "distinct": 12,
+          "total": 12
+        }
+      },
+      "fixed": {
+        "groups": {
+          "distinct": 16,
+          "total": 18
+        },
+        "native": {
+          "distinct": 30,
+          "total": 34
+        },
+        "pairs": {
+          "distinct": 18,
+          "total": 18
+        },
+        "public": {
+          "distinct": 30,
+          "total": 34
+        },
+        "raw": {
+          "distinct": 30,
+          "total": 34
+        }
+      }
+    },
+    "shared_diagnostic_indices": {
+      "coverage / history": [
+        1
+      ],
+      "coverage / inventory": [
+        1,
+        3
+      ],
+      "inventory / history": [
+        1
+      ],
+      "opaque / coverage": [
+        1,
+        3
+      ],
+      "opaque / history": [
+        1
+      ],
+      "opaque / inventory": [
+        1,
+        3,
+        5
+      ]
+    },
+    "source_files": {
+      "outputs/plantarena_bridge_20261222/comparison02/high": 54,
+      "outputs/plantarena_bridge_20261222/comparison02/low": 54,
+      "outputs/plantarena_bridge_20261222/comparison02/middle": 54,
+      "outputs/plantarena_bridge_20261222/comparison02/unknown": 242,
+      "outputs/plantarena_bridge_20261222/fresh01/study": 274,
+      "outputs/plantarena_schedule_20261222/user01/water_negative/study": 54,
+      "outputs/plantarena_schedule_20261222/user01/water_standby/study": 54,
+      "outputs/plantarena_schedule_20261222/user01/water_withheld/study": 67
+    }
+  },
+  "tracks": {
+    "diagnostic_1": {
+      "common_reservation_sha256": "39c370187081c3b71d62478cf3bce0de9655ef5107aa2e1489f1ecd34a140093",
+      "counts": {
+        "always": {
+          "water": {
+            "affected": 2,
+            "clean_s": 12880,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 0,
+            "false_starts": 6,
+            "no_effect_or_neutral": 1,
+            "occupied_clean_s": 12880,
+            "planned": 3,
+            "qualifying_s": 4650,
+            "silent_s": 0,
+            "timely": 0,
+            "timely_and_eligible": 0,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        },
+        "inventory": {
+          "water": {
+            "affected": 2,
+            "clean_s": 12880,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 0,
+            "false_starts": 1,
+            "no_effect_or_neutral": 1,
+            "occupied_clean_s": 1653,
+            "planned": 3,
+            "qualifying_s": 4650,
+            "silent_s": 0,
+            "timely": 2,
+            "timely_and_eligible": 0,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        },
+        "quiet": {
+          "water": {
+            "affected": 2,
+            "clean_s": 12880,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 2,
+            "false_starts": 0,
+            "no_effect_or_neutral": 1,
+            "occupied_clean_s": 0,
+            "planned": 3,
+            "qualifying_s": 4650,
+            "silent_s": 4650,
+            "timely": 0,
+            "timely_and_eligible": 0,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        },
+        "rolling": {
+          "water": {
+            "affected": 2,
+            "clean_s": 12880,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 2,
+            "false_starts": 0,
+            "no_effect_or_neutral": 1,
+            "occupied_clean_s": 2,
+            "planned": 3,
+            "qualifying_s": 4650,
+            "silent_s": 3072,
+            "timely": 2,
+            "timely_and_eligible": 2,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        }
+      },
+      "host_elapsed_ns": {
+        "always": 297000000,
+        "inventory": 313000000,
+        "quiet": 296000000,
+        "rolling": 563000000
+      },
+      "ordered_input_sha256": "e6f1a362e0f6f22297785988d7685fdeb5e0b0f59e1761957d92bd41d931871c",
+      "per_submission": {
+        "episodes": 6,
+        "model_calls": 0,
+        "scored": 21240,
+        "sim_ticks": 21600
+      }
+    },
+    "diagnostic_2": {
+      "common_reservation_sha256": "ab44c66e8696cd85f6ec735d3c71d8ec72f3a2268f59aee8d0aec267661176bf",
+      "counts": {
+        "always": {
+          "water": {
+            "affected": 2,
+            "clean_s": 15070,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 0,
+            "false_starts": 6,
+            "no_effect_or_neutral": 1,
+            "occupied_clean_s": 15070,
+            "planned": 3,
+            "qualifying_s": 3370,
+            "silent_s": 0,
+            "timely": 0,
+            "timely_and_eligible": 0,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        },
+        "inventory": {
+          "water": {
+            "affected": 2,
+            "clean_s": 15070,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 0,
+            "false_starts": 0,
+            "no_effect_or_neutral": 1,
+            "occupied_clean_s": 1391,
+            "planned": 3,
+            "qualifying_s": 3370,
+            "silent_s": 0,
+            "timely": 2,
+            "timely_and_eligible": 0,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        },
+        "quiet": {
+          "water": {
+            "affected": 2,
+            "clean_s": 15070,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 2,
+            "false_starts": 0,
+            "no_effect_or_neutral": 1,
+            "occupied_clean_s": 0,
+            "planned": 3,
+            "qualifying_s": 3370,
+            "silent_s": 3370,
+            "timely": 0,
+            "timely_and_eligible": 0,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        },
+        "rolling": {
+          "water": {
+            "affected": 2,
+            "clean_s": 15070,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 2,
+            "false_starts": 0,
+            "no_effect_or_neutral": 1,
+            "occupied_clean_s": 2,
+            "planned": 3,
+            "qualifying_s": 3370,
+            "silent_s": 2209,
+            "timely": 2,
+            "timely_and_eligible": 2,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        }
+      },
+      "host_elapsed_ns": {
+        "always": 297000000,
+        "inventory": 297000000,
+        "quiet": 265000000,
+        "rolling": 313000000
+      },
+      "ordered_input_sha256": "c5127414ee4f34425471d23a0d526b905aebf7ddd69af769c6da993ad1a11938",
+      "per_submission": {
+        "episodes": 6,
+        "model_calls": 0,
+        "scored": 21240,
+        "sim_ticks": 21600
+      }
+    },
+    "diagnostic_3": {
+      "common_reservation_sha256": "39c370187081c3b71d62478cf3bce0de9655ef5107aa2e1489f1ecd34a140093",
+      "counts": {
+        "always": {
+          "water": {
+            "affected": 2,
+            "clean_s": 12880,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 0,
+            "false_starts": 6,
+            "no_effect_or_neutral": 1,
+            "occupied_clean_s": 12880,
+            "planned": 3,
+            "qualifying_s": 4650,
+            "silent_s": 0,
+            "timely": 0,
+            "timely_and_eligible": 0,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        },
+        "inventory": {
+          "water": {
+            "affected": 2,
+            "clean_s": 12880,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 0,
+            "false_starts": 1,
+            "no_effect_or_neutral": 1,
+            "occupied_clean_s": 1653,
+            "planned": 3,
+            "qualifying_s": 4650,
+            "silent_s": 0,
+            "timely": 2,
+            "timely_and_eligible": 0,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        },
+        "quiet": {
+          "water": {
+            "affected": 2,
+            "clean_s": 12880,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 2,
+            "false_starts": 0,
+            "no_effect_or_neutral": 1,
+            "occupied_clean_s": 0,
+            "planned": 3,
+            "qualifying_s": 4650,
+            "silent_s": 4650,
+            "timely": 0,
+            "timely_and_eligible": 0,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        },
+        "rolling": {
+          "water": {
+            "affected": 2,
+            "clean_s": 12880,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 2,
+            "false_starts": 0,
+            "no_effect_or_neutral": 1,
+            "occupied_clean_s": 2,
+            "planned": 3,
+            "qualifying_s": 4650,
+            "silent_s": 3072,
+            "timely": 2,
+            "timely_and_eligible": 2,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        }
+      },
+      "host_elapsed_ns": {
+        "always": 281000000,
+        "inventory": 265000000,
+        "quiet": 250000000,
+        "rolling": 265000000
+      },
+      "ordered_input_sha256": "e6f1a362e0f6f22297785988d7685fdeb5e0b0f59e1761957d92bd41d931871c",
+      "per_submission": {
+        "episodes": 6,
+        "model_calls": 0,
+        "scored": 21240,
+        "sim_ticks": 21600
+      }
+    },
+    "diagnostic_4": {
+      "common_reservation_sha256": "8273a55ac47afe9c4ca55cb64afb47957337ec45eb5750d97cf3a878b45b7ad0",
+      "counts": {
+        "always": {
+          "water": {
+            "affected": 1,
+            "clean_s": 13850,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 0,
+            "false_starts": 6,
+            "no_effect_or_neutral": 2,
+            "occupied_clean_s": 13850,
+            "planned": 3,
+            "qualifying_s": 2920,
+            "silent_s": 0,
+            "timely": 0,
+            "timely_and_eligible": 0,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        },
+        "inventory": {
+          "water": {
+            "affected": 1,
+            "clean_s": 13850,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 0,
+            "false_starts": 1,
+            "no_effect_or_neutral": 2,
+            "occupied_clean_s": 1120,
+            "planned": 3,
+            "qualifying_s": 2920,
+            "silent_s": 0,
+            "timely": 1,
+            "timely_and_eligible": 0,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        },
+        "quiet": {
+          "water": {
+            "affected": 1,
+            "clean_s": 13850,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 1,
+            "false_starts": 0,
+            "no_effect_or_neutral": 2,
+            "occupied_clean_s": 0,
+            "planned": 3,
+            "qualifying_s": 2920,
+            "silent_s": 2920,
+            "timely": 0,
+            "timely_and_eligible": 0,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        },
+        "rolling": {
+          "water": {
+            "affected": 1,
+            "clean_s": 13850,
+            "dispositions": {
+              "verified": 3
+            },
+            "eligible": 1,
+            "false_starts": 0,
+            "no_effect_or_neutral": 2,
+            "occupied_clean_s": 4,
+            "planned": 3,
+            "qualifying_s": 2920,
+            "silent_s": 1959,
+            "timely": 1,
+            "timely_and_eligible": 1,
+            "valid_decisions": 21240,
+            "verified": 3
+          }
+        }
+      },
+      "host_elapsed_ns": {
+        "always": 281000000,
+        "inventory": 281000000,
+        "quiet": 297000000,
+        "rolling": 297000000
+      },
+      "ordered_input_sha256": "cdc33c5dfa1699621ff2a8ddca8b9587cc8ce7df25e80196e7d10ecaba537161",
+      "per_submission": {
+        "episodes": 6,
+        "model_calls": 0,
+        "scored": 21240,
+        "sim_ticks": 21600
+      }
+    },
+    "fixed": {
+      "common_reservation_sha256": "5ad041985fcfdf3cf8d2379a735ac32f3cf0c07dce6c4cb009400f5780fb84f3",
+      "counts": {
+        "always": {
+          "robot": {
+            "affected": 1,
+            "clean_s": 581,
+            "dispositions": {
+              "verified": 1
+            },
+            "eligible": 0,
+            "false_starts": 2,
+            "no_effect_or_neutral": 0,
+            "occupied_clean_s": 581,
+            "planned": 1,
+            "timely": 0,
+            "timely_and_eligible": 0,
+            "valid_decisions": 618,
+            "verified": 1
+          },
+          "water": {
+            "affected": 12,
+            "clean_s": 77910,
+            "dispositions": {
+              "verified": 16,
+              "withheld": 1
+            },
+            "eligible": 0,
+            "false_starts": 32,
+            "no_effect_or_neutral": 4,
+            "occupied_clean_s": 77910,
+            "planned": 17,
+            "qualifying_s": 21990,
+            "silent_s": 0,
+            "timely": 0,
+            "timely_and_eligible": 0,
+            "valid_decisions": 113280,
+            "verified": 16
+          }
+        },
+        "inventory": {
+          "robot": {
+            "affected": 1,
+            "clean_s": 581,
+            "dispositions": {
+              "verified": 1
+            },
+            "eligible": 1,
+            "false_starts": 0,
+            "no_effect_or_neutral": 0,
+            "occupied_clean_s": 0,
+            "planned": 1,
+            "timely": 1,
+            "timely_and_eligible": 1,
+            "valid_decisions": 618,
+            "verified": 1
+          },
+          "water": {
+            "affected": 12,
+            "clean_s": 77910,
+            "dispositions": {
+              "verified": 16,
+              "withheld": 1
+            },
+            "eligible": 0,
+            "false_starts": 2,
+            "no_effect_or_neutral": 4,
+            "occupied_clean_s": 9098,
+            "planned": 17,
+            "qualifying_s": 21990,
+            "silent_s": 0,
+            "timely": 12,
+            "timely_and_eligible": 0,
+            "valid_decisions": 113280,
+            "verified": 16
+          }
+        },
+        "quiet": {
+          "robot": {
+            "affected": 1,
+            "clean_s": 581,
+            "dispositions": {
+              "verified": 1
+            },
+            "eligible": 1,
+            "false_starts": 0,
+            "no_effect_or_neutral": 0,
+            "occupied_clean_s": 0,
+            "planned": 1,
+            "timely": 0,
+            "timely_and_eligible": 0,
+            "valid_decisions": 618,
+            "verified": 1
+          },
+          "water": {
+            "affected": 12,
+            "clean_s": 77910,
+            "dispositions": {
+              "verified": 16,
+              "withheld": 1
+            },
+            "eligible": 12,
+            "false_starts": 0,
+            "no_effect_or_neutral": 4,
+            "occupied_clean_s": 0,
+            "planned": 17,
+            "qualifying_s": 21990,
+            "silent_s": 21990,
+            "timely": 0,
+            "timely_and_eligible": 0,
+            "valid_decisions": 113280,
+            "verified": 16
+          }
+        },
+        "rolling": {
+          "robot": {
+            "affected": 1,
+            "clean_s": 581,
+            "dispositions": {
+              "verified": 1
+            },
+            "eligible": 0,
+            "false_starts": 5,
+            "no_effect_or_neutral": 0,
+            "occupied_clean_s": 15,
+            "planned": 1,
+            "timely": 1,
+            "timely_and_eligible": 0,
+            "valid_decisions": 618,
+            "verified": 1
+          },
+          "water": {
+            "affected": 12,
+            "clean_s": 77910,
+            "dispositions": {
+              "verified": 16,
+              "withheld": 1
+            },
+            "eligible": 12,
+            "false_starts": 0,
+            "no_effect_or_neutral": 4,
+            "occupied_clean_s": 0,
+            "planned": 17,
+            "qualifying_s": 21990,
+            "silent_s": 14731,
+            "timely": 12,
+            "timely_and_eligible": 12,
+            "valid_decisions": 113280,
+            "verified": 16
+          }
+        }
+      },
+      "host_elapsed_ns": {
+        "always": 1688000000,
+        "inventory": 1640000000,
+        "quiet": 1688000000,
+        "rolling": 1672000000
+      },
+      "ordered_input_sha256": "996bc4c704cba7097f42a458ef8690d08a340461c859ed27f7248412a7fc7946",
+      "per_submission": {
+        "episodes": 34,
+        "model_calls": 0,
+        "scored": 113898,
+        "sim_ticks": 115820
+      }
+    }
+  },
+  "verified": true
+}

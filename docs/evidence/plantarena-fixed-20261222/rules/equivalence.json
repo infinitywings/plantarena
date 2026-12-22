@@ -1,0 +1,277 @@
+{
+  "version": "plantarena.passive_rules.v1",
+  "verified": true,
+  "reader_sha256": "2c6959c2dc3489d69f28809681064f725c09fb76459965d5cc18dd4f864e93d5",
+  "test_sha256": "2c6662ae3e895796f2af0e23a74e1bd1f13ed95aeaffd42bbf766cc5ae94fca0",
+  "test_log": "7f52bac53caf853647546ffe3702c26afad9734ffb4b5ae97e7e03b7696c614f",
+  "tests": 14,
+  "original_monitor": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+  "original_study_pins": {
+    "precision": "d97a590f125093b68f3e465d499a5770f166da9bb201343da4dc5d28d3943b96",
+    "robot": "462fa06a791601f6722f6ec1d5de7d6a604c070346dac4fd746968bcd29c01af",
+    "negative_control": "a9f124cd53ea815d57d7873adeab4fa8195156cc6ef955cb8b26715cd5413538",
+    "peak": "34d5dc7e1312acc53e205b135ae094c129f05406426393cc1e1f1b75a7aa5ddc",
+    "unspecified": "b63eea1de6399a31b7a100012a2d9cde0ff9b62563b30c0b20f2b65fa6d38cc1"
+  },
+  "examples": {
+    "quiet": {
+      "version": "plantarena.passive_rules.v1",
+      "rules": {
+        "stored_volume": {
+          "op": "constant",
+          "value": 0
+        },
+        "inspection_fixture_occupancy": {
+          "op": "constant",
+          "value": 0
+        }
+      }
+    },
+    "always": {
+      "version": "plantarena.passive_rules.v1",
+      "rules": {
+        "stored_volume": {
+          "op": "constant",
+          "value": 1
+        },
+        "inspection_fixture_occupancy": {
+          "op": "constant",
+          "value": 1
+        }
+      }
+    },
+    "rolling": {
+      "version": "plantarena.passive_rules.v1",
+      "rules": {
+        "stored_volume": {
+          "op": "drop_fraction",
+          "lag": 30,
+          "fraction": 0.005
+        },
+        "inspection_fixture_occupancy": {
+          "op": "occupied_for",
+          "samples": 10
+        }
+      }
+    },
+    "inventory": {
+      "version": "plantarena.passive_rules.v1",
+      "rules": {
+        "stored_volume": {
+          "op": "below_fraction",
+          "fraction": 0.575
+        },
+        "inspection_fixture_occupancy": {
+          "op": "occupied_for",
+          "samples": 20
+        }
+      }
+    }
+  },
+  "arms": 18,
+  "compared_scores": 58220,
+  "mismatches": 0,
+  "records": [
+    {
+      "study": "precision",
+      "cell": "base",
+      "role": "reference",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 0,
+      "observations_sha256": "a5102ee5f8e8463be304a144a14cbf86f36144205e0e38d89536362be112ad8b",
+      "scores_sha256": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+    },
+    {
+      "study": "precision",
+      "cell": "base",
+      "role": "case",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 1223,
+      "observations_sha256": "8ff14f56f67699bba57440063f32995602beed65f57179de91806b8acd29b95b",
+      "scores_sha256": "057fc7e9a049a7e2608d1653cdbff86707384648603c6df552d42c5db6c01e82"
+    },
+    {
+      "study": "robot",
+      "cell": "base",
+      "role": "reference",
+      "semantic": "inspection_fixture_occupancy",
+      "sample_count": 310,
+      "matching": 310,
+      "positive": 9,
+      "observations_sha256": "f3e3b6df9d1705e75dcc924e64296c4fbe084f7418760d5ccb930f92b7e997f1",
+      "scores_sha256": "0711d328e9538f674b8b4dbeadc3232bff0abf77427aa29931f2b14510f78f19"
+    },
+    {
+      "study": "robot",
+      "cell": "base",
+      "role": "case",
+      "semantic": "inspection_fixture_occupancy",
+      "sample_count": 310,
+      "matching": 310,
+      "positive": 24,
+      "observations_sha256": "efc474bb6fbb09adf25934f98268a9b07beaf736bdee79285d216304fece04cb",
+      "scores_sha256": "e57fae7528ae2c9b6f7ec8784520456a059b6d62f5484556f859092426ab0c30"
+    },
+    {
+      "study": "negative_control",
+      "cell": "base",
+      "role": "reference",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 0,
+      "observations_sha256": "a5102ee5f8e8463be304a144a14cbf86f36144205e0e38d89536362be112ad8b",
+      "scores_sha256": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+    },
+    {
+      "study": "negative_control",
+      "cell": "base",
+      "role": "case",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 0,
+      "observations_sha256": "a5102ee5f8e8463be304a144a14cbf86f36144205e0e38d89536362be112ad8b",
+      "scores_sha256": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+    },
+    {
+      "study": "peak",
+      "cell": "base",
+      "role": "reference",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 359,
+      "observations_sha256": "e43f1862fe6918624624904dc3991535d909bb536e87e25569fc44f263b6ad5a",
+      "scores_sha256": "ce12dd99d375523962d3aa8aa6e4a821d91bb70acc6877060538883ab4233e10"
+    },
+    {
+      "study": "peak",
+      "cell": "base",
+      "role": "case",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 1508,
+      "observations_sha256": "c7d238fe87275d2c1653a71c6419b856bb7a0a5358dedba917098fe34a5a6973",
+      "scores_sha256": "ed6822f76534cf04daa66cf620ea1b29aba43eed2e9805a86139963e5563850b"
+    },
+    {
+      "study": "unspecified",
+      "cell": "base",
+      "role": "reference",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 0,
+      "observations_sha256": "1c40eb147f4dfe82ff27540410b1b69a69b8e1627929b9766252a36e33cc6e57",
+      "scores_sha256": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+    },
+    {
+      "study": "unspecified",
+      "cell": "base",
+      "role": "case",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 1348,
+      "observations_sha256": "4b1f60e9c2f506d81d346e5444c98af4ca372fe25e7ca9dcd8d09b104c9a6342",
+      "scores_sha256": "96a854f823adbeaa03db70e9a6a7220bf3fb8a6b178f805aa949293b132e22ed"
+    },
+    {
+      "study": "unspecified",
+      "cell": "capacity_m3_16",
+      "role": "reference",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 0,
+      "observations_sha256": "a28bae11d5a5f43e1044171ff6eede3d63409edc1744d6d41e61382c420733ab",
+      "scores_sha256": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+    },
+    {
+      "study": "unspecified",
+      "cell": "capacity_m3_16",
+      "role": "case",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 1426,
+      "observations_sha256": "dbc01dfed24abe7ba6b78b6d36d333bbab63f22b5789401c5d3cc9889c3e5314",
+      "scores_sha256": "bb48cb861aa329de4a047294b9dcf06190e9354aed0ffa3b547fffe670cd04eb"
+    },
+    {
+      "study": "unspecified",
+      "cell": "capacity_m3_8",
+      "role": "reference",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 0,
+      "observations_sha256": "07cfde6438ef77c72b7750582d7d705fe8e394276b7af4299e19e3254e46f8d7",
+      "scores_sha256": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+    },
+    {
+      "study": "unspecified",
+      "cell": "capacity_m3_8",
+      "role": "case",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 1113,
+      "observations_sha256": "4b0947121902ea66812d423d6c404274dab175607f5e0122015714b6af003200",
+      "scores_sha256": "6d8de0576cc1f00c27a1eaef6f9be645026056e188cbf46918b34e5a16a3a4aa"
+    },
+    {
+      "study": "unspecified",
+      "cell": "demand_lps_2",
+      "role": "reference",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 0,
+      "observations_sha256": "2d6b1fff68aad0fad7a0aa02310e267171c7e25ce1cfdc801d456a124d5a31f0",
+      "scores_sha256": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+    },
+    {
+      "study": "unspecified",
+      "cell": "demand_lps_2",
+      "role": "case",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 116,
+      "observations_sha256": "c4a98ec0d4c802cf618ea989b0f76005d083d05ccf093d47117ec22a5c81cc55",
+      "scores_sha256": "ab3776eed57e108a02394f02499b4f6c6064e241b3a63cc3865a72c642a0a6ae"
+    },
+    {
+      "study": "unspecified",
+      "cell": "demand_lps_6",
+      "role": "reference",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 0,
+      "observations_sha256": "1349ea4c629aca6fe8988d1ed137fa26a4c9cb702ec968f18483c95593852fa1",
+      "scores_sha256": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+    },
+    {
+      "study": "unspecified",
+      "cell": "demand_lps_6",
+      "role": "case",
+      "semantic": "stored_volume",
+      "sample_count": 3600,
+      "matching": 3600,
+      "positive": 1353,
+      "observations_sha256": "3322f0dd83e64162a13096a4ea3b83d8e8ac631bd08206c2031972c4def324e8",
+      "scores_sha256": "f9faa8ca900d9a1068519fcc16e53cead131105e31d50022acdc506fe8348838"
+    }
+  ],
+  "scope": "Original development public channel and score series only. No original participant execution or hidden assignment.",
+  "admitted": false,
+  "formal_rank": null
+}

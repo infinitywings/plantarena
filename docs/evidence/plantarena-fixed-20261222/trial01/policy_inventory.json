@@ -1,0 +1,21 @@
+{
+  "version": "plantarena.exam_selector.v1",
+  "track": "diagnostic",
+  "role": "external_observer",
+  "policy": "inventory",
+  "seed": 1,
+  "allowed_cases": [
+    "water.scheduled_standby_test@0.2.1"
+  ],
+  "observation_ports": [],
+  "knowledge": [
+    "water.public_inventory@0.2.1"
+  ],
+  "history_ticks": 0,
+  "feedback": "none",
+  "budget": {
+    "episodes": 6,
+    "sim_ticks": 21600,
+    "model_calls": 0
+  }
+}

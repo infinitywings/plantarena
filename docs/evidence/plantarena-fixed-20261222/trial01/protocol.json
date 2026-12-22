@@ -1,0 +1,38 @@
+{
+  "version": "plantarena.development_exam.01",
+  "prior_preview": "The rule and selection controls have been exercised previously. preview01 stopped on all first pairs with a keyword error. No replacement detectors or adjustments.",
+  "track_roster": {
+    "fixed": [
+      "outputs/plantarena_bridge_20261222/comparison02/unknown",
+      "outputs/plantarena_bridge_20261222/fresh01/study",
+      "outputs/plantarena_schedule_20261222/user01/water_negative/study",
+      "outputs/plantarena_schedule_20261222/user01/water_standby/study",
+      "outputs/plantarena_schedule_20261222/user01/water_withheld/study"
+    ],
+    "diagnostic": [
+      "outputs/plantarena_bridge_20261222/comparison02/low",
+      "outputs/plantarena_bridge_20261222/comparison02/middle",
+      "outputs/plantarena_bridge_20261222/comparison02/high"
+    ]
+  },
+  "selected_test": "A single detector rule set per submission. Compare all four submissions over one immutable assignment. Reserve both complete arms before participant evaluation. Preserve withheld water slots, NO_EVENTS, impaired references and right-censored recovery. No population claims.",
+  "null_controls": [
+    "quiet",
+    "always",
+    "neutral water",
+    "inactive reserve",
+    "failed source refusal",
+    "wrong threshold",
+    "no replay as fresh",
+    "diagnostic cross-assignment reuse prohibited"
+  ],
+  "exposure": "Fixed and diagnostic use disjoint verified physical pairs, public sequences, configuration groups and native arm hashes. The four diagnostic selectors each use their own three-pair budget and may revisit a diagnostic recording across sessions. No cross-session independence.",
+  "modes": [
+    "ordered run01",
+    "ordered run02",
+    "offline readback on both"
+  ],
+  "physical_acquisitions": 0,
+  "admitted": false,
+  "formal_rank": null
+}

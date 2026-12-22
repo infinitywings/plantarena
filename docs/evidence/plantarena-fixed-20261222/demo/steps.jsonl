@@ -1,0 +1,4 @@
+{"step": "install", "exit": 0, "elapsed_s": 18.265999999828637, "output_sha256": "d956ee1227ebd3e624c2626f330ac2ca94417426ec92525bd9b7637d6e6ddb56"}
+{"step": "freeze", "exit": 0, "elapsed_s": 4.25, "output_sha256": "863a532295698f62098b435f66195d7e0a5282738ccdd813bf3b0ada9fb603e3"}
+{"step": "run", "exit": 0, "elapsed_s": 5.171000000089407, "output_sha256": "6235dae607c9fee5e4b49cbcf79f8474bbb646b99c50050e0f96ac461e1bedc1"}
+{"step": "verify", "exit": 0, "elapsed_s": 3.984999999869615, "output_sha256": "6235dae607c9fee5e4b49cbcf79f8474bbb646b99c50050e0f96ac461e1bedc1"}

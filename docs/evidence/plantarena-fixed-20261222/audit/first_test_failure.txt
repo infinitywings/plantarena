@@ -1,0 +1,8 @@
+Initial unit-test run, 10 checks, 9 passed including both frozen recordings. No review result changed.
+FAIL: test_no_lookahead_or_detector_execution (__main__.Accounting.test_no_lookahead_or_detector_execution)
+  File "D:\CPS\tests\test_fixed_inputs.py", line 20
+    self.assertEqual(review.witness('rolling', water, 12.0, False), {31})
+AssertionError: Items in the first set but not the second:
+30
+
+The intended subthreshold negative at sample 30 was 7.375 from baseline 7.5, which exceeds the study's 0.060 m3 threshold. Correct the test stimulus to 7.46875, preserving the positive at sample 31. No reader change.
