@@ -1,0 +1,151 @@
+{
+  "verified": true,
+  "scheduled": 2,
+  "verified_pairs": 2,
+  "withheld_pairs": 0,
+  "failed_pairs": 0,
+  "scored_decisions": 42480,
+  "public_groups": 2,
+  "receipt_sha256": "a8c6f812ea27300ab0fb73c7d28e6655653f72cd6e5f71523536470db99d6229",
+  "plan_sha256": "b9542afa738758a5d5bf5c0c896b5f475ff008e2c91ce6509618bea8f50da2f1",
+  "roster": [
+    "rolling",
+    "inventory",
+    "candidate"
+  ],
+  "rows": [
+    {
+      "id": "case_001",
+      "panel_index": 0,
+      "cell_index": 0,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "b2fb464b405f781c8f39ea481620ddce853ac3b1ce47aa30ef10aa38273b72cf",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4710,
+          "silent_s": 1001,
+          "lead_s": 793,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "a5abd2d88491108a64cbdc0dbfef75ea608f97f78db5373e3b218285455db2d9"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 789,
+          "clean_s": 4710,
+          "silent_s": 0,
+          "lead_s": 248,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "4d2eb3059bd17b8e470add6e2d8acf620deda394e895b403e961a9ed87488f7d"
+        },
+        "candidate": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4710,
+          "silent_s": 927,
+          "lead_s": 473,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "61cb7811f544ba283c7eb677b6315f84b66d03f5248bcc1a8659599d43c08db8"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 138.01378909498473,
+      "excess_l": 138.01378909498473,
+      "onset_s": 1170,
+      "recovery_s": 2730,
+      "qualifying_s": 1560,
+      "service_sha256": "5ee4409b9ef33abb992d0eb00c41bf247b47b252ec0be21973d6c5743d92fb43",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_002",
+      "panel_index": 0,
+      "cell_index": 1,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "65a92ae45531ff3f5818e24ffa8f593cbc4a4fcdbd9977b983e3588b8f0bf536",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4680,
+          "silent_s": 1028,
+          "lead_s": 793,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "5b83402c1a6b0587207b689d98d68d2198945fed6a22e9852cf683bc35cdf601"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 785,
+          "clean_s": 4680,
+          "silent_s": 0,
+          "lead_s": 248,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "b28843ec77f8ef23b2a53dbfa8b8d7dc89a46506a447e47800053aa5cde7cb8c"
+        },
+        "candidate": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4680,
+          "silent_s": 956,
+          "lead_s": 473,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "a05cf312fdddc56c4823767f6906a81b099d40a396fd16a45488ba9aa08ed431"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 141.2390848249199,
+      "excess_l": 141.2390848249199,
+      "onset_s": 1170,
+      "recovery_s": 2760,
+      "qualifying_s": 1590,
+      "service_sha256": "e1a2f2cfbed6e4048c289cf27ba309e7baf5cddb7992e95a66d8adb9543ec716",
+      "scored_decisions": 21240
+    }
+  ],
+  "primary": {
+    "scheduled": 2,
+    "verified_pairs": 2,
+    "failed_pairs": 0,
+    "withheld_pairs": 0,
+    "scored_decisions": 42480,
+    "public_groups": 2
+  },
+  "repeat": {
+    "scheduled": 0,
+    "verified_pairs": 0,
+    "failed_pairs": 0,
+    "withheld_pairs": 0,
+    "scored_decisions": 0,
+    "public_groups": 0
+  },
+  "scope": "Paired hydraulic, service and recorded alarm evidence only. Failed slots remain unverified. No controller, simulator, executable detector or planner was run.",
+  "admitted": false,
+  "formal_rank": null
+}
