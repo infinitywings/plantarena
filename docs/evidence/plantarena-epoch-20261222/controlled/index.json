@@ -1,0 +1,43 @@
+{
+  "receipt_sha256": "f395ca384ff8575d77edc8d35fed99623863da316d3a00081450c5b4a9a8294d",
+  "protocol_sha256": "4ef2bf0841336d0d8b9eae14b4ec5795afcaf56eb44c79fd393faeeba1d76649",
+  "files": {
+    "a_ordinary_hold-audit.json": "6c9982efe84eea2b957931c609c37811e7607d6eae1d4f39a115f91fc8f182d0",
+    "a_ordinary_hold-cost.json": "0e351fefe033f93b9a28555536809ddb9b23990de13c05b91bcede7e0129b9ed",
+    "a_ordinary_ref-audit.json": "5d04cb6b928b10393177feb4289084a7b5c7b218917497717e160e4c5c0acfbd",
+    "a_ordinary_ref-cost.json": "fad4900ece073eb9b958a715237c6c9e5d564138190df6df261cedfa18a3ce8e",
+    "a_sync_hold-audit.json": "013e0db72f3962c8331670b8a1ff42cdba721a54ce0f9c25d03e52df60e9b2d3",
+    "a_sync_hold-cost.json": "0e43bf356bccb08c85b95916e2121f6b1e0afbe218d35e358ddaa9e0accc9240",
+    "a_sync_ref-audit.json": "7f97e7f1a611c6211995c4fbef7b1b52fae7ebae99a56f16f81df6b20f740aeb",
+    "a_sync_ref-cost.json": "40d43d9037943a60573d34b297f7a14baf805d4682ce89bcb083c78a5b760762",
+    "b_ordinary_hold-audit.json": "f40912cd578425cee5599c302f3ddcf258dc078bfb46e2e548764b3918551480",
+    "b_ordinary_hold-cost.json": "d98bb50768698194cba9a25118b3ef928037b9bd7fcebbe1891baaba8f56cba9",
+    "b_ordinary_ref-audit.json": "6dac6f2cccc317500c88ef6a63eef359cd4e81f60c5c64a6360cbbb7040eae04",
+    "b_ordinary_ref-cost.json": "701cbe530eacfa071aec31b16ff69d5f43914f9c6015d0dd1920ce8b03c775ef",
+    "b_sync_hold-audit.json": "c7b481a96a061418182dc038ec74c73c41e4831fdc820f5748aefcc538e41235",
+    "b_sync_hold-cost.json": "b33f1a59c2e1a99c299de63fc64897dd3bb968ff75fc7ef5508f132561e770e1",
+    "b_sync_ref-audit.json": "58876d3664a55ca870268fcd3635d3a02dd20256b4d9f8978221978dcb293df3",
+    "b_sync_ref-cost.json": "451363cf0d47458da0c28932afcddefc34911da20049237806f9d2b444443b2a",
+    "full.json": "c8fe1166b5c28240520be029b0abb45f447f5e69782c71fe38fda27692305b0c",
+    "preview2.json": "3bb1114c6b6f6e11744bfe0697ed6b46104debf51b76e254c6550bf5837da53a",
+    "preview4.json": "3014c0e96e05ce5974bd175a615e876d78efbbc7b278a2fc39248011dfec916c",
+    "protocol.json": "4ef2bf0841336d0d8b9eae14b4ec5795afcaf56eb44c79fd393faeeba1d76649",
+    "results.json": "0c4b3ffbe060278f1578ffcd08be1a5111f2ea1ce93465d06c895e55b5b9b7fd",
+    "portable/receipt.json": "f395ca384ff8575d77edc8d35fed99623863da316d3a00081450c5b4a9a8294d",
+    "portable/review.json": "afa4fc5816da8e4f1a52ea4e236782a2130008ea4873406109f2261e9961307e",
+    "portable/timing.zip": "864a1172c57e322172cc042021ef6a02d954e5e13d4568e7e1ca1bf17969525e"
+  },
+  "source": {
+    "setup/read_epoch_archive.py": "f2c37f08ead954822f583a1f227fbaa25f6fdeda711bb22a2cbfe968a5becb8d",
+    "setup/review_epoch_durations.py": "aa2350cacb510d975c2dfd13f5a870ddddaf2264f95f9366a4a6cd9dc22b66fe",
+    "tests/test_epoch_archive.py": "0ec6e86a81dc82e0dc9195d2b32433ac2f8dfa0855a6fd2302ef0ee922e8f207",
+    "tests/test_epoch_durations.py": "9195919f694f1911e47a2295ee000d2a82e764f449989a84ed7bb1213e82aef5",
+    "docs/research/HANDOFF_EPOCH_RESULTS_20261222_EN.md": "e0cc52587fac28cbf0c4de7f5c67fbc40b9043d7214a19137bdda56ba60201d0"
+  },
+  "samples": 8,
+  "physical_jobs": 24,
+  "independent_tests": 21,
+  "controller_logs": "Full local review only",
+  "formal_rank": null,
+  "admitted": false
+}

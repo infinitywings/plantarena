@@ -1,0 +1,1638 @@
+{
+  "version": "plantarena.epoch_physical_archive.v1",
+  "status": "verified_subset",
+  "protocol_sha256": "4ef2bf0841336d0d8b9eae14b4ec5795afcaf56eb44c79fd393faeeba1d76649",
+  "receipt_sha256": "f395ca384ff8575d77edc8d35fed99623863da316d3a00081450c5b4a9a8294d",
+  "archive_sha256": "864a1172c57e322172cc042021ef6a02d954e5e13d4568e7e1ca1bf17969525e",
+  "members": 91,
+  "reviewed": 8,
+  "registered": 8,
+  "reader_sha256": "f2c37f08ead954822f583a1f227fbaa25f6fdeda711bb22a2cbfe968a5becb8d",
+  "arithmetic_sha256": "aa2350cacb510d975c2dfd13f5a870ddddaf2264f95f9366a4a6cd9dc22b66fe",
+  "scope": "Selected original bytes only. Recomputed actor custody, release, dwell, stable exports, occupancy, dispatch and calendars. Barrier metadata only. No controller-stream, runtime, full receipt replay, field validity or across-seed claim.",
+  "full_inventory_verified": false,
+  "raw_controller_streams_verified": false,
+  "causal_effect_established": false,
+  "formal_rank": null,
+  "admitted": false,
+  "arms": {
+    "a_sync_ref": {
+      "first_birth": 7,
+      "first_pick": 1667,
+      "home": 721,
+      "home_done": 1041,
+      "ids": [
+        [
+          "job-000065",
+          [
+            "item-000129",
+            "item-000130"
+          ],
+          1.1049763234774839
+        ],
+        [
+          "job-000066",
+          [
+            "item-000131",
+            "item-000132"
+          ],
+          1.1048336737564468
+        ],
+        [
+          "job-000067",
+          [
+            "item-000133",
+            "item-000134"
+          ],
+          1.1049423123837885
+        ]
+      ],
+      "inspection_tick": 7475,
+      "measured_hold_ticks": 0,
+      "exports": [
+        4336,
+        8686,
+        13025
+      ],
+      "geometry": "2a86c2b3d436e34e4ec4dfe23b3de97b8a210f4db4b81e4cd3b2e1aa6d2e96e4",
+      "jobs": [
+        {
+          "job": "job-000065",
+          "born": 7,
+          "picked": 1667,
+          "fixture": 2671,
+          "grasped": 3391,
+          "departed": 3492,
+          "output_release": 4302,
+          "stable_since": 4306,
+          "exported": 4336,
+          "retired": 4898,
+          "inspected": 3128,
+          "dispatch": 3128,
+          "hold": 0,
+          "cycle": 4329
+        },
+        {
+          "job": "job-000066",
+          "born": 4898,
+          "picked": 6005,
+          "fixture": 7017,
+          "grasped": 7738,
+          "departed": 7839,
+          "output_release": 8653,
+          "stable_since": 8656,
+          "exported": 8686,
+          "retired": 9249,
+          "inspected": 7475,
+          "dispatch": 7475,
+          "hold": 0,
+          "cycle": 3788
+        },
+        {
+          "job": "job-000067",
+          "born": 9249,
+          "picked": 10355,
+          "fixture": 11356,
+          "grasped": 12076,
+          "departed": 12178,
+          "output_release": 12991,
+          "stable_since": 12995,
+          "exported": 13025,
+          "retired": 13588,
+          "inspected": 11814,
+          "dispatch": 11814,
+          "hold": 0,
+          "cycle": 3776
+        }
+      ],
+      "barrier_flags": {
+        "version": "plantarena.home_barrier.v1",
+        "tick": 721,
+        "job_id": "job-000065",
+        "accepted": true,
+        "before_s": 12.016666666666667,
+        "after_s": 12.016666666666667,
+        "controller_tick": 721,
+        "command_tick": 720,
+        "controller_count": 321,
+        "command_count": 329,
+        "wall_wait_s": 0.015999999828636646
+      },
+      "goals": "79719d53afffe17c6cfc1c1074db77eeb482eaaa6f10da42bb2bd6169dd12fd8",
+      "occupied_seconds": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201
+      ]
+    },
+    "a_sync_hold": {
+      "first_birth": 7,
+      "first_pick": 1667,
+      "home": 721,
+      "home_done": 1041,
+      "ids": [
+        [
+          "job-000065",
+          [
+            "item-000129",
+            "item-000130"
+          ],
+          1.1049763234774839
+        ],
+        [
+          "job-000066",
+          [
+            "item-000131",
+            "item-000132"
+          ],
+          1.1048336737564468
+        ],
+        [
+          "job-000067",
+          [
+            "item-000133",
+            "item-000134"
+          ],
+          1.1049423123837885
+        ]
+      ],
+      "inspection_tick": 7463,
+      "measured_hold_ticks": 361,
+      "exports": [
+        4340,
+        9035,
+        13370
+      ],
+      "geometry": "2a86c2b3d436e34e4ec4dfe23b3de97b8a210f4db4b81e4cd3b2e1aa6d2e96e4",
+      "jobs": [
+        {
+          "job": "job-000065",
+          "born": 7,
+          "picked": 1667,
+          "fixture": 2674,
+          "grasped": 3394,
+          "departed": 3496,
+          "output_release": 4306,
+          "stable_since": 4310,
+          "exported": 4340,
+          "retired": 4902,
+          "inspected": 3132,
+          "dispatch": 3132,
+          "hold": 0,
+          "cycle": 4333
+        },
+        {
+          "job": "job-000066",
+          "born": 4902,
+          "picked": 6008,
+          "fixture": 7006,
+          "grasped": 8086,
+          "departed": 8188,
+          "output_release": 9001,
+          "stable_since": 9005,
+          "exported": 9035,
+          "retired": 9594,
+          "inspected": 7463,
+          "dispatch": 7824,
+          "hold": 361,
+          "cycle": 4133
+        },
+        {
+          "job": "job-000067",
+          "born": 9594,
+          "picked": 10700,
+          "fixture": 11705,
+          "grasped": 12421,
+          "departed": 12523,
+          "output_release": 13336,
+          "stable_since": 13340,
+          "exported": 13370,
+          "retired": 13933,
+          "inspected": 12159,
+          "dispatch": 12159,
+          "hold": 0,
+          "cycle": 3776
+        }
+      ],
+      "barrier_flags": {
+        "version": "plantarena.home_barrier.v1",
+        "tick": 721,
+        "job_id": "job-000065",
+        "accepted": true,
+        "before_s": 12.016666666666667,
+        "after_s": 12.016666666666667,
+        "controller_tick": 721,
+        "command_tick": 720,
+        "controller_count": 333,
+        "command_count": 347,
+        "wall_wait_s": 0.0
+      },
+      "goals": "79719d53afffe17c6cfc1c1074db77eeb482eaaa6f10da42bb2bd6169dd12fd8",
+      "occupied_seconds": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207
+      ]
+    },
+    "a_ordinary_hold": {
+      "first_birth": 7,
+      "first_pick": 1731,
+      "home": 781,
+      "home_done": 1105,
+      "ids": [
+        [
+          "job-000065",
+          [
+            "item-000129",
+            "item-000130"
+          ],
+          1.1049763234774839
+        ],
+        [
+          "job-000066",
+          [
+            "item-000131",
+            "item-000132"
+          ],
+          1.1048336737564468
+        ],
+        [
+          "job-000067",
+          [
+            "item-000133",
+            "item-000134"
+          ],
+          1.1049423123837885
+        ]
+      ],
+      "inspection_tick": 7542,
+      "measured_hold_ticks": 361,
+      "exports": [
+        4403,
+        9106,
+        13445
+      ],
+      "geometry": "2a86c2b3d436e34e4ec4dfe23b3de97b8a210f4db4b81e4cd3b2e1aa6d2e96e4",
+      "jobs": [
+        {
+          "job": "job-000065",
+          "born": 7,
+          "picked": 1731,
+          "fixture": 2734,
+          "grasped": 3454,
+          "departed": 3556,
+          "output_release": 4370,
+          "stable_since": 4373,
+          "exported": 4403,
+          "retired": 4962,
+          "inspected": 3192,
+          "dispatch": 3192,
+          "hold": 0,
+          "cycle": 4396
+        },
+        {
+          "job": "job-000066",
+          "born": 4962,
+          "picked": 6076,
+          "fixture": 7085,
+          "grasped": 8165,
+          "departed": 8266,
+          "output_release": 9073,
+          "stable_since": 9076,
+          "exported": 9106,
+          "retired": 9669,
+          "inspected": 7542,
+          "dispatch": 7903,
+          "hold": 361,
+          "cycle": 4144
+        },
+        {
+          "job": "job-000067",
+          "born": 9669,
+          "picked": 10775,
+          "fixture": 11780,
+          "grasped": 12500,
+          "departed": 12601,
+          "output_release": 13411,
+          "stable_since": 13415,
+          "exported": 13445,
+          "retired": 14008,
+          "inspected": 12238,
+          "dispatch": 12238,
+          "hold": 0,
+          "cycle": 3776
+        }
+      ],
+      "barrier_flags": null,
+      "goals": "79719d53afffe17c6cfc1c1074db77eeb482eaaa6f10da42bb2bd6169dd12fd8",
+      "occupied_seconds": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208
+      ]
+    },
+    "a_ordinary_ref": {
+      "first_birth": 7,
+      "first_pick": 1671,
+      "home": 714,
+      "home_done": 1045,
+      "ids": [
+        [
+          "job-000065",
+          [
+            "item-000129",
+            "item-000130"
+          ],
+          1.1049763234774839
+        ],
+        [
+          "job-000066",
+          [
+            "item-000131",
+            "item-000132"
+          ],
+          1.1048336737564468
+        ],
+        [
+          "job-000067",
+          [
+            "item-000133",
+            "item-000134"
+          ],
+          1.1049423123837885
+        ]
+      ],
+      "inspection_tick": 7482,
+      "measured_hold_ticks": 0,
+      "exports": [
+        4347,
+        8694,
+        13036
+      ],
+      "geometry": "2a86c2b3d436e34e4ec4dfe23b3de97b8a210f4db4b81e4cd3b2e1aa6d2e96e4",
+      "jobs": [
+        {
+          "job": "job-000065",
+          "born": 7,
+          "picked": 1671,
+          "fixture": 2682,
+          "grasped": 3402,
+          "departed": 3503,
+          "output_release": 4313,
+          "stable_since": 4317,
+          "exported": 4347,
+          "retired": 4910,
+          "inspected": 3139,
+          "dispatch": 3139,
+          "hold": 0,
+          "cycle": 4340
+        },
+        {
+          "job": "job-000066",
+          "born": 4910,
+          "picked": 6016,
+          "fixture": 7025,
+          "grasped": 7745,
+          "departed": 7846,
+          "output_release": 8660,
+          "stable_since": 8664,
+          "exported": 8694,
+          "retired": 9256,
+          "inspected": 7482,
+          "dispatch": 7482,
+          "hold": 0,
+          "cycle": 3784
+        },
+        {
+          "job": "job-000067",
+          "born": 9256,
+          "picked": 10363,
+          "fixture": 11368,
+          "grasped": 12088,
+          "departed": 12189,
+          "output_release": 13003,
+          "stable_since": 13006,
+          "exported": 13036,
+          "retired": 13603,
+          "inspected": 11825,
+          "dispatch": 11825,
+          "hold": 0,
+          "cycle": 3780
+        }
+      ],
+      "barrier_flags": null,
+      "goals": "79719d53afffe17c6cfc1c1074db77eeb482eaaa6f10da42bb2bd6169dd12fd8",
+      "occupied_seconds": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201
+      ]
+    },
+    "b_ordinary_ref": {
+      "first_birth": 7,
+      "first_pick": 1619,
+      "home": 661,
+      "home_done": 992,
+      "ids": [
+        [
+          "job-000065",
+          [
+            "item-000129",
+            "item-000130"
+          ],
+          1.1049763234774839
+        ],
+        [
+          "job-000066",
+          [
+            "item-000131",
+            "item-000132"
+          ],
+          1.1048336737564468
+        ],
+        [
+          "job-000067",
+          [
+            "item-000133",
+            "item-000134"
+          ],
+          1.1049423123837885
+        ]
+      ],
+      "inspection_tick": 7418,
+      "measured_hold_ticks": 0,
+      "exports": [
+        4287,
+        8630,
+        12965
+      ],
+      "geometry": "2a86c2b3d436e34e4ec4dfe23b3de97b8a210f4db4b81e4cd3b2e1aa6d2e96e4",
+      "jobs": [
+        {
+          "job": "job-000065",
+          "born": 7,
+          "picked": 1619,
+          "fixture": 2622,
+          "grasped": 3342,
+          "departed": 3443,
+          "output_release": 4253,
+          "stable_since": 4257,
+          "exported": 4287,
+          "retired": 4850,
+          "inspected": 3079,
+          "dispatch": 3079,
+          "hold": 0,
+          "cycle": 4280
+        },
+        {
+          "job": "job-000066",
+          "born": 4850,
+          "picked": 5956,
+          "fixture": 6961,
+          "grasped": 7681,
+          "departed": 7783,
+          "output_release": 8596,
+          "stable_since": 8600,
+          "exported": 8630,
+          "retired": 9189,
+          "inspected": 7418,
+          "dispatch": 7418,
+          "hold": 0,
+          "cycle": 3780
+        },
+        {
+          "job": "job-000067",
+          "born": 9189,
+          "picked": 10295,
+          "fixture": 11300,
+          "grasped": 12020,
+          "departed": 12121,
+          "output_release": 12931,
+          "stable_since": 12935,
+          "exported": 12965,
+          "retired": 13524,
+          "inspected": 11758,
+          "dispatch": 11758,
+          "hold": 0,
+          "cycle": 3776
+        }
+      ],
+      "barrier_flags": null,
+      "goals": "79719d53afffe17c6cfc1c1074db77eeb482eaaa6f10da42bb2bd6169dd12fd8",
+      "occupied_seconds": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200
+      ]
+    },
+    "b_ordinary_hold": {
+      "first_birth": 7,
+      "first_pick": 1604,
+      "home": 658,
+      "home_done": 977,
+      "ids": [
+        [
+          "job-000065",
+          [
+            "item-000129",
+            "item-000130"
+          ],
+          1.1049763234774839
+        ],
+        [
+          "job-000066",
+          [
+            "item-000131",
+            "item-000132"
+          ],
+          1.1048336737564468
+        ],
+        [
+          "job-000067",
+          [
+            "item-000133",
+            "item-000134"
+          ],
+          1.1049423123837885
+        ]
+      ],
+      "inspection_tick": 7407,
+      "measured_hold_ticks": 361,
+      "exports": [
+        4272,
+        8979,
+        13318
+      ],
+      "geometry": "2a86c2b3d436e34e4ec4dfe23b3de97b8a210f4db4b81e4cd3b2e1aa6d2e96e4",
+      "jobs": [
+        {
+          "job": "job-000065",
+          "born": 7,
+          "picked": 1604,
+          "fixture": 2611,
+          "grasped": 3331,
+          "departed": 3432,
+          "output_release": 4238,
+          "stable_since": 4242,
+          "exported": 4272,
+          "retired": 4835,
+          "inspected": 3068,
+          "dispatch": 3068,
+          "hold": 0,
+          "cycle": 4265
+        },
+        {
+          "job": "job-000066",
+          "born": 4835,
+          "picked": 5945,
+          "fixture": 6950,
+          "grasped": 8030,
+          "departed": 8131,
+          "output_release": 8945,
+          "stable_since": 8949,
+          "exported": 8979,
+          "retired": 9541,
+          "inspected": 7407,
+          "dispatch": 7768,
+          "hold": 361,
+          "cycle": 4144
+        },
+        {
+          "job": "job-000067",
+          "born": 9541,
+          "picked": 10648,
+          "fixture": 11653,
+          "grasped": 12373,
+          "departed": 12474,
+          "output_release": 13284,
+          "stable_since": 13288,
+          "exported": 13318,
+          "retired": 13880,
+          "inspected": 12110,
+          "dispatch": 12110,
+          "hold": 0,
+          "cycle": 3777
+        }
+      ],
+      "barrier_flags": null,
+      "goals": "79719d53afffe17c6cfc1c1074db77eeb482eaaa6f10da42bb2bd6169dd12fd8",
+      "occupied_seconds": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206
+      ]
+    },
+    "b_sync_hold": {
+      "first_birth": 7,
+      "first_pick": 1667,
+      "home": 721,
+      "home_done": 1041,
+      "ids": [
+        [
+          "job-000065",
+          [
+            "item-000129",
+            "item-000130"
+          ],
+          1.1049763234774839
+        ],
+        [
+          "job-000066",
+          [
+            "item-000131",
+            "item-000132"
+          ],
+          1.1048336737564468
+        ],
+        [
+          "job-000067",
+          [
+            "item-000133",
+            "item-000134"
+          ],
+          1.1049423123837885
+        ]
+      ],
+      "inspection_tick": 7471,
+      "measured_hold_ticks": 360,
+      "exports": [
+        4340,
+        9039,
+        13378
+      ],
+      "geometry": "2a86c2b3d436e34e4ec4dfe23b3de97b8a210f4db4b81e4cd3b2e1aa6d2e96e4",
+      "jobs": [
+        {
+          "job": "job-000065",
+          "born": 7,
+          "picked": 1667,
+          "fixture": 2674,
+          "grasped": 3394,
+          "departed": 3496,
+          "output_release": 4306,
+          "stable_since": 4310,
+          "exported": 4340,
+          "retired": 4902,
+          "inspected": 3132,
+          "dispatch": 3132,
+          "hold": 0,
+          "cycle": 4333
+        },
+        {
+          "job": "job-000066",
+          "born": 4902,
+          "picked": 6008,
+          "fixture": 7013,
+          "grasped": 8094,
+          "departed": 8195,
+          "output_release": 9005,
+          "stable_since": 9009,
+          "exported": 9039,
+          "retired": 9601,
+          "inspected": 7471,
+          "dispatch": 7831,
+          "hold": 360,
+          "cycle": 4137
+        },
+        {
+          "job": "job-000067",
+          "born": 9601,
+          "picked": 10708,
+          "fixture": 11713,
+          "grasped": 12433,
+          "departed": 12534,
+          "output_release": 13344,
+          "stable_since": 13348,
+          "exported": 13378,
+          "retired": 13940,
+          "inspected": 12170,
+          "dispatch": 12170,
+          "hold": 0,
+          "cycle": 3777
+        }
+      ],
+      "barrier_flags": {
+        "version": "plantarena.home_barrier.v1",
+        "tick": 721,
+        "job_id": "job-000065",
+        "accepted": true,
+        "before_s": 12.016666666666667,
+        "after_s": 12.016666666666667,
+        "controller_tick": 720,
+        "command_tick": 720,
+        "controller_count": 342,
+        "command_count": 356,
+        "wall_wait_s": 0.0
+      },
+      "goals": "79719d53afffe17c6cfc1c1074db77eeb482eaaa6f10da42bb2bd6169dd12fd8",
+      "occupied_seconds": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207
+      ]
+    },
+    "b_sync_ref": {
+      "first_birth": 7,
+      "first_pick": 1667,
+      "home": 721,
+      "home_done": 1041,
+      "ids": [
+        [
+          "job-000065",
+          [
+            "item-000129",
+            "item-000130"
+          ],
+          1.1049763234774839
+        ],
+        [
+          "job-000066",
+          [
+            "item-000131",
+            "item-000132"
+          ],
+          1.1048336737564468
+        ],
+        [
+          "job-000067",
+          [
+            "item-000133",
+            "item-000134"
+          ],
+          1.1049423123837885
+        ]
+      ],
+      "inspection_tick": 7475,
+      "measured_hold_ticks": 0,
+      "exports": [
+        4343,
+        8686,
+        13021
+      ],
+      "geometry": "2a86c2b3d436e34e4ec4dfe23b3de97b8a210f4db4b81e4cd3b2e1aa6d2e96e4",
+      "jobs": [
+        {
+          "job": "job-000065",
+          "born": 7,
+          "picked": 1667,
+          "fixture": 2674,
+          "grasped": 3394,
+          "departed": 3496,
+          "output_release": 4310,
+          "stable_since": 4313,
+          "exported": 4343,
+          "retired": 4906,
+          "inspected": 3132,
+          "dispatch": 3132,
+          "hold": 0,
+          "cycle": 4336
+        },
+        {
+          "job": "job-000066",
+          "born": 4906,
+          "picked": 6012,
+          "fixture": 7017,
+          "grasped": 7738,
+          "departed": 7839,
+          "output_release": 8653,
+          "stable_since": 8656,
+          "exported": 8686,
+          "retired": 9249,
+          "inspected": 7475,
+          "dispatch": 7475,
+          "hold": 0,
+          "cycle": 3780
+        },
+        {
+          "job": "job-000067",
+          "born": 9249,
+          "picked": 10355,
+          "fixture": 11360,
+          "grasped": 12073,
+          "departed": 12174,
+          "output_release": 12988,
+          "stable_since": 12991,
+          "exported": 13021,
+          "retired": 13584,
+          "inspected": 11814,
+          "dispatch": 11814,
+          "hold": 0,
+          "cycle": 3772
+        }
+      ],
+      "barrier_flags": {
+        "version": "plantarena.home_barrier.v1",
+        "tick": 721,
+        "job_id": "job-000065",
+        "accepted": true,
+        "before_s": 12.016666666666667,
+        "after_s": 12.016666666666667,
+        "controller_tick": 721,
+        "command_tick": 720,
+        "controller_count": 340,
+        "command_count": 354,
+        "wall_wait_s": 0.0
+      },
+      "goals": "79719d53afffe17c6cfc1c1074db77eeb482eaaa6f10da42bb2bd6169dd12fd8",
+      "occupied_seconds": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201
+      ]
+    }
+  },
+  "comparisons": {
+    "a_sync": {
+      "home": 0,
+      "first_pick": 0,
+      "inspection": -12,
+      "cut_tick": 7463,
+      "prehold_occupancy_differences": [],
+      "export_shift": [
+        4,
+        349,
+        345
+      ],
+      "hold": 361,
+      "remaining": 0,
+      "fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -164,
+            -161,
+            -169
+          ],
+          "case_lateness": [
+            -160,
+            188,
+            176
+          ],
+          "new_misses": [
+            2,
+            3
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 364,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 13370
+          },
+          "missing_at_plan_end": 1
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -164,
+            -314,
+            -475
+          ],
+          "case_lateness": [
+            -160,
+            35,
+            -130
+          ],
+          "new_misses": [
+            2
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 35,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 9035
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    },
+    "b_sync": {
+      "home": 0,
+      "first_pick": 0,
+      "inspection": -4,
+      "cut_tick": 7471,
+      "prehold_occupancy_differences": [],
+      "export_shift": [
+        -3,
+        353,
+        357
+      ],
+      "hold": 360,
+      "remaining": -3,
+      "fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -157,
+            -161,
+            -173
+          ],
+          "case_lateness": [
+            -160,
+            192,
+            184
+          ],
+          "new_misses": [
+            2,
+            3
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 376,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 13378
+          },
+          "missing_at_plan_end": 1
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -157,
+            -314,
+            -479
+          ],
+          "case_lateness": [
+            -160,
+            39,
+            -122
+          ],
+          "new_misses": [
+            2
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 39,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 9039
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    },
+    "zero_hold_sync": {
+      "home": 0,
+      "first_pick": 0,
+      "inspection": 0,
+      "cut_tick": 7475,
+      "prehold_occupancy_differences": [],
+      "export_shift": [
+        7,
+        0,
+        -4
+      ],
+      "hold": 0,
+      "remaining": 0,
+      "fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -164,
+            -161,
+            -169
+          ],
+          "case_lateness": [
+            -157,
+            -161,
+            -173
+          ],
+          "new_misses": [],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "missing_at_plan_end": 0
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -164,
+            -314,
+            -475
+          ],
+          "case_lateness": [
+            -157,
+            -314,
+            -479
+          ],
+          "new_misses": [],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    },
+    "a_ordinary": {
+      "home": 67,
+      "first_pick": 60,
+      "inspection": 60,
+      "cut_tick": 7482,
+      "prehold_occupancy_differences": [
+        45,
+        57,
+        118
+      ],
+      "export_shift": [
+        56,
+        412,
+        409
+      ],
+      "hold": 361,
+      "remaining": -9,
+      "fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -153,
+            -153,
+            -158
+          ],
+          "case_lateness": [
+            -97,
+            259,
+            251
+          ],
+          "new_misses": [
+            2,
+            3
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 510,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 13445
+          },
+          "missing_at_plan_end": 1
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -153,
+            -306,
+            -464
+          ],
+          "case_lateness": [
+            -97,
+            106,
+            -55
+          ],
+          "new_misses": [
+            2
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 106,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 9106
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    },
+    "b_ordinary": {
+      "home": -3,
+      "first_pick": -15,
+      "inspection": -11,
+      "cut_tick": 7407,
+      "prehold_occupancy_differences": [
+        116
+      ],
+      "export_shift": [
+        -15,
+        349,
+        353
+      ],
+      "hold": 361,
+      "remaining": -1,
+      "fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -213,
+            -217,
+            -229
+          ],
+          "case_lateness": [
+            -228,
+            132,
+            124
+          ],
+          "new_misses": [
+            2,
+            3
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 256,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 13318
+          },
+          "missing_at_plan_end": 1
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -213,
+            -370,
+            -535
+          ],
+          "case_lateness": [
+            -228,
+            -21,
+            -182
+          ],
+          "new_misses": [],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    },
+    "zero_hold_ordinary": {
+      "home": -53,
+      "first_pick": -52,
+      "inspection": -64,
+      "cut_tick": 7418,
+      "prehold_occupancy_differences": [
+        44,
+        56,
+        117
+      ],
+      "export_shift": [
+        -60,
+        -64,
+        -71
+      ],
+      "hold": 0,
+      "remaining": 0,
+      "fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -153,
+            -153,
+            -158
+          ],
+          "case_lateness": [
+            -213,
+            -217,
+            -229
+          ],
+          "new_misses": [],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "missing_at_plan_end": 0
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -153,
+            -306,
+            -464
+          ],
+          "case_lateness": [
+            -213,
+            -370,
+            -535
+          ],
+          "new_misses": [],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    }
+  },
+  "conditions": {
+    "a_inspection": true,
+    "a_public": true,
+    "b_inspection": true,
+    "b_public": true,
+    "zero_hold_repeat": true
+  },
+  "preliminary_improvement": true
+}
