@@ -17,6 +17,29 @@ import compare_coupled_rail as r
 
 
 class Timing(unittest.TestCase):
+    def test_dwell_distinguishes_constant_pose_and_integrated_velocity(self):
+        row=dict(frame=0,p=[3.15,-1.02,.92],v=[0.,-.00013,0.],target=0.)
+        check=r.Parked(row)
+        for n in range(1,2401):
+            check.observe(dict(row,frame=n))
+        early=check.summary()
+        self.assertFalse(early['diagnostic_passed'])
+        self.assertAlmostEqual(early['peak_error_m'],.0026)
+        self.assertEqual(early['first_over_2mm_frame'],1847)
+        for n in range(2401,4801):
+            check.observe(dict(row,frame=n,v=[0.,.00013,0.]))
+        self.assertAlmostEqual(check.summary()['right_integral_m'],0.)
+        self.assertFalse(check.summary()['diagnostic_passed'])
+
+    def test_dwell_checks_clock_and_target(self):
+        row=dict(frame=100,p=[3.15,-1.02,.92],v=[0.,0.,0.],target=0.)
+        check=r.Parked(row)
+        check.observe(dict(row,frame=101))
+        self.assertTrue(check.summary()['diagnostic_passed'])
+        for kwargs in [dict(frame=103),dict(frame=102,target=.001),dict(frame=102,v=[0.,float('nan'),0.])]:
+            with self.subTest(kwargs=kwargs),self.assertRaises(ValueError):
+                check.observe({**row,**kwargs})
+
     def test_changed_order_and_suffix(self):
         x = r.differences([0,1,2,3,4],[0,1,2,7,4,8],dry=True)
         self.assertEqual(x['first'],dict(index=4,frame=12,block='C'))

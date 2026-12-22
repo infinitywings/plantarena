@@ -261,6 +261,7 @@ class Cut(plant.Reader):
         self.peak_gap = 0.
         self.peak_speed = 0.
         self.peak_drift = 0.
+        self.parked = None
         self.prev_frame = self.left
         self.physical = self.macros(self.physical)
         self.dry = self.dry_images(self.dry)
@@ -274,6 +275,11 @@ class Cut(plant.Reader):
             check(frame['target']==target,f'Unscheduled motion at {n}')
             self.registers['rail_target'].append(target)
             prior = self.prev_frame
+            if self.permit is not None:
+                if self.parked is None:
+                    check(n==self.permit+1, 'Unobserved beginning of parked dwell')
+                    self.parked=Parked(prior)
+                self.parked.observe(frame)
             speed = (frame['p'][1]-prior['p'][1])*120
             pose_speed = math.dist(frame['p'],prior['p'])*120
             require_stationary = (self.dispatch is None or
@@ -370,6 +376,7 @@ class Cut(plant.Reader):
                                      station_exit_frame=self.exit[uid],after_grant_kg=self.tails[uid])
         check(abs(self.unassigned[0]) < self.limits['unassigned_kg'],'Unassigned liquid')
         return dict(steps=self.left['frame'],motion=motion,peak_gap_m_s=self.peak_gap,
+                    post_clearance=self.parked.summary() if self.parked else None,
                     peak_speed_m_s=self.peak_speed,peak_stationary_error_m=self.peak_drift,
                     first_b=dict(dispatch_frame=self.b_command,motion_frame=self.b_motion,
                                  max_shift_before_clearance_m=self.max_preclearance_displacement,
@@ -480,6 +487,41 @@ def verify_closure(authority,physical):
           'Campaign crosscheck failed')
 
 
+class Parked:
+    """Additional diagnostic, deliberately separate from the frozen travel windows.
+
+    Compare net pose with integrated signed Y velocity over the *entire*
+    period at home. An early disagreement cannot disappear on a later return.
+    """
+    def __init__(self, first):
+        self.start=self.previous=first
+        self.right=self.trap=self.worst=self.travel=0.
+        self.breach=None
+        self.nonzero=0
+
+    def observe(self, row):
+        n=row['frame']
+        v=row['v'][1]
+        prior=self.previous
+        check(n==prior['frame']+1 and math.isfinite(v) and math.isfinite(row['p'][1])
+              and row['target']==0., 'Unbound or non-stationary rail sample')
+        self.right+=v/120
+        self.trap+=(v+prior['v'][1])/240
+        self.travel=row['p'][1]-self.start['p'][1]
+        self.worst=max(self.worst,abs(self.right-self.travel),abs(self.trap-self.travel))
+        if self.worst>.002 and self.breach is None:
+            self.breach=n
+        self.nonzero+=int(v!=0.)
+        self.previous=row
+
+    def summary(self):
+        return dict(first_frame=self.start['frame'],last_frame=self.previous['frame'],
+                    nonzero_velocity_steps=self.nonzero,displacement_m=self.travel,
+                    right_integral_m=self.right,trapezoid_integral_m=self.trap,
+                    peak_error_m=self.worst,first_over_2mm_frame=self.breach,
+                    diagnostic_passed=self.breach is None)
+
+
 def differences(x,y,dry=False,frames=False):
     count = 0
     first = last = None
@@ -532,6 +574,10 @@ def outcome(arms,streams,complete):
     prior = bool(old['motion'] and not old['motion']['velocity_consistent'] and
                  old['motion']['legs']['index']['trapezoid_error_m']>.002)
     improved = prior and b['motion_passed'] and b['force']['impulse_passed']
+    rest=new.get('post_clearance')
+    consistent=bool(rest and rest['last_frame']==b['samples']*12 and rest['diagnostic_passed'])
+    divergence=any(x['different'] or x['joint_only'] or x['point_only'] for x in measured.values())
+    same_target=a['clock']['dispatch_sha256']==b['clock']['dispatch_sha256']
     if improved and complete:
         check(a['closure'] and b['closure'],'Missing campaign layer')
     return dict(matched_registers_and_targets=measured,changed_packages=changed,
@@ -539,8 +585,10 @@ def outcome(arms,streams,complete):
                 a['clock']['dispatch_sha256']==b['clock']['dispatch_sha256'],
                 historical_discrepancy_reproduced=prior,force_motion_checks_passed=bool(improved),
                 component_candidate=bool(complete and improved),
-                requires_explanation=bool(process),
-                replacement_supported=bool(complete and improved and not process))
+                additional_dwell_consistent=consistent,
+                requires_explanation=bool(process or divergence or not same_target or not consistent),
+                replacement_supported=bool(complete and improved and consistent and not process
+                                           and not divergence and same_target))
 
 
 def evaluate(intervals, reports, result):

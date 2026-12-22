@@ -8,6 +8,12 @@ statuses, branch names and next steps are superseded.
 
 ## Current
 
+For the 22 December development state, start with the [v1 acceptance matrix](research/PLANTARENA_V1_ACCEPTANCE_EN.md).
+The [local installation paths](research/LOCAL_DELIVERY_20261222_EN.md) distinguish the distributed
+water solver from the [convergence experiment](research/CONVERGED_WATER_PILOT_20261221_EN.md).
+For the factory, read the [closed trial](scenarios/S1_V3_CLOSED_TRIAL_20261222_EN.md) alongside the
+[portable recomputation guide](scenarios/S1_FIRST_PACKAGES_REPRODUCE_EN.md).
+
 | Document | What it is |
 |---|---|
 | [INSTALL](INSTALL.md) | Full installation: Windows/WSL2 runtimes, Linux host script, local configuration |

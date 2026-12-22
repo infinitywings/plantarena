@@ -22,18 +22,19 @@
   <a href="#citation">Citation</a>
 </p>
 
-**PlantArena** is an open testbed of a small factory in which the physics, the
-control software and the clock are all real and causally closed. A liquid product
-is mixed and reacted on two wet lines, dosed into containers, capped, checked,
-handled by a UR10 robot and exported, with finite stocks and no part ever
-teleported or respawned. It is built so that anomaly detectors and adversarial
-testers can be evaluated against a plant whose every effect has a physical cause.
+**PlantArena** is a research framework for evaluating anomaly detectors on simulated
+physical systems. Start with a short brief, review the generated assumptions and
+alternatives, attach a passive detector and check the resulting measurements.
+The current development kits cover water delivery and recorded robot handoffs.
+The factory is a separate high-complexity reference. Its two wet lines share
+utilities and feed a packaging, inspection and robotic handling cell.
 
 > [!NOTE]
-> **Research preview.** The control and clock gate (G3) has passed; the wet and
-> discrete loops are partly qualified; sustained operation, fault recovery,
-> interfaces and the release package (G4–G7) are still open. Studies of detectors
-> and AI testers will start only after all eight gates pass.
+> **Research preview.** The [acceptance matrix](docs/research/PLANTARENA_V1_ACCEPTANCE_EN.md)
+> separates development evidence from release criteria. The [water pressure check](docs/research/DEMAND_LAW_GUARD_20261221_EN.md)
+> can withhold a physical comparison even when the detector trace verifies. The
+> [factory rehearsal](docs/scenarios/S1_V3_CLOSED_TRIAL_20261222_EN.md) completed
+> two mechanical orders and failed a motion check. Whole-plant ranking remains closed.
 
 <p align="center">
   <img src="docs/figures/simulation.gif" alt="Animated Isaac Sim footage of one production cycle: product from the OpenModelica wet plant is dosed into containers, which are capped and weighed; the UR10 places a container on the Q502 fixture, the lid is pulled for a retention check, and the container is lowered onto the GOOD conveyor; a second container follows" width="100%">
@@ -122,12 +123,9 @@ The [material chain](docs/figures/material_chain.svg) and the
 
 ## Project status
 
-<p align="center">
-  <img src="docs/figures/gates.svg" alt="Completion gates G0 to G7: G0 process rationale and G3 control and clock passed; G1 wet loop and G2 discrete loop partly qualified; G4 to G7 not started" width="100%">
-</p>
-
-PlantArena counts as complete only when all eight gates of the
-[goal](docs/GOAL_TESTBED_CLOSED_LOOP_V1_EN.md) pass. As of 3 December 2026:
+The [factory gates](docs/GOAL_TESTBED_CLOSED_LOOP_V1_EN.md) apply alongside the
+[framework requirements](docs/research/PLANTARENA_V1_ACCEPTANCE_EN.md).
+The following table summarizes the factory evidence through 22 December 2026.
 
 | Gate | Status | Key evidence |
 |---|---|---|
@@ -135,10 +133,10 @@ PlantArena counts as complete only when all eight gates of the
 | G1 Wet loop | 🟡 Partly qualified | [RQ](docs/scenarios/WET_NATIVE_REQUALIFY_SLM2B_20261104_EN.md), [DC1](docs/scenarios/WET_NATIVE_DUALCIP_SLM2B_20261105_EN.md), [TR](docs/scenarios/WET_NATIVE_TRIP_SLM2B_20261105_EN.md), [H](docs/scenarios/WET_NATIVE_HIGH_TRIP_SLM2B_20261106_EN.md); two plant fixes and requalification passed ([HF](docs/scenarios/WET_HFIX_REQUALIFY_20261130_EN.md)); STAG-OPEN, concentration and condensation open |
 | G2 Discrete loop | 🟡 Partly qualified | [F2](docs/scenarios/NATIVE_CYCLE_F2_20261103_EN.md), [F2-R](docs/scenarios/NATIVE_REJECT_PATH_F2R_20261104_EN.md); boundary sink ([S0-1](docs/scenarios/S0_1_BOUNDARY_SINK_20261201_EN.md)) and filled grip with drop recovery ([S0-2](docs/scenarios/S0_2_FILLED_GRIP_20261203_EN.md)) passed; container ingress open |
 | G3 Control and clock | 🟢 Passed | [R1](docs/scenarios/ROS2_ROBOT_GATE_R1_20261109_EN.md)–[R4](docs/scenarios/DRY_LINE_PLC_GATE_R4_20261116_EN.md), [C1](docs/scenarios/PLANT_PLC_GATE_C1_20261117_EN.md)–[C3](docs/scenarios/PLANT_RESTART_GATE_C3_20261117_EN.md), [Gate C](docs/scenarios/PLANT_DUAL_LINE_GATE_C_20261119_EN.md) (19 November) |
-| G4 Sustained operation | ⚪ Not started | S1 campaigns at 18.5 packages per hour |
-| G5 Faults and recovery | ⚪ Not started | S2 fault matrix |
-| G6 Interfaces | ⚪ Not started | Versioned module contracts |
-| G7 Reproducible evidence | ⚪ Not started | Frozen release, recordings, Linux replication |
+| G4 Sustained operation | Open | [The prior 56-order verdict](docs/evidence/plantarena-v1-20261221/campaign_verdict.json) remains negative. The short rehearsal cannot establish sustained capacity. |
+| G5 Faults and recovery | Open | [Startup, weak closure, QA and PLC recovery](docs/scenarios/S1_V3_CLOSED_TRIAL_20261222_EN.md) cover a subset of the S2 matrix. |
+| G6 Interfaces | Open | [Profile and detector contracts](docs/research/INTAKE_V1_20261221_EN.md) have local pilots. General replacement and isolation remain open. |
+| G7 Reproducible evidence | Open | [Portable first-article readback](docs/scenarios/S1_FIRST_PACKAGES_REPRODUCE_EN.md) and [Windows kit](docs/research/LOCAL_DELIVERY_20261222_EN.md). Independent hosts and Linux replication remain open. |
 
 **Early stress tests** on the qualified slice (exploratory, not gate evidence): an
 LLM-guided attack drove off-spec batches past a GDN detector with no alarm while
@@ -146,17 +144,28 @@ MinMax alarmed ([Q2](docs/scenarios/PLANT_Q2_ADVERSARIAL_V2_20261119_EN.md)), an
 two single actuator faults caused silent harm on line 2 while the PLC reported
 normal completion ([Q1](docs/scenarios/PLANT_Q1_FAULTS_V3_20261121_EN.md)).
 
-**Roadmap.** Close S0 and freeze the design → S1 sustained campaigns (G4) → S2
-fault matrix (G5) → interface contracts and release package (G6, G7) → Linux
-replication → the first study on the whole plant: can tester agents find and
-substantiate blind spots of a frozen defence, judged by independent readers, and what
-do process knowledge and feedback add over strong non-AI baselines
-([design](docs/PLAN_NEXT_STEPS_20261109_EN.md#5b-after-g7-the-first-study-tester-agents-and-defence-blind-spots)).
-The [roadmap](ROADMAP.md) shows the current goal; the full plan, with each step's
-gate and criteria, is in [PLAN_NEXT_STEPS](docs/PLAN_NEXT_STEPS_20261109_EN.md);
-dated results are in the [progress log](docs/PROGRESS.md).
+The [roadmap](ROADMAP.md) tracks both the framework and plant work. The
+[progress log](docs/PROGRESS.md) links to historical evidence.
 
 ## Quick start
+
+**Check a real archived run without installing a simulator.** From this checkout,
+use Python 3.11 or newer. The reader recomputes package contents and the failed
+rail velocity test. A successful exit means the observations reproduced.
+
+```bash
+python -I -S -B setup/verify_plant_startup.py
+python -I -S -B tests/test_plant_startup.py
+```
+
+**Run your own detector.** See the [local Windows guide](docs/research/LOCAL_DELIVERY_20261222_EN.md)
+and [evaluation commands](distribution/plantarena-local/dev6/README.md).
+Use trusted code only. Local kits and the acquisition host's raw archives live
+outside Git. The [checkout pilot](sim/profile_demo/USER_GUIDE.md) also documents
+the separate live robot backend. Read the [solver study](docs/research/PDA_NUMERICAL_VALIDATION_20261221_EN.md)
+before interpreting any water shortage as a physical effect.
+
+### Full factory development environment
 
 **Requirements.** Windows 11 with WSL2, or Ubuntu 22.04; an NVIDIA RTX GPU for
 Isaac Sim; [uv](https://docs.astral.sh/uv/) and Git. All results so far ran on
