@@ -1,0 +1,417 @@
+{
+  "scope": "Offline continuation of one recorded parked endpoint. Later poses and faults are fixtures. No new PhysX, OpenModelica, hardware, PLC, CIP, assay or customer-release validation.",
+  "source": "docs/evidence/plantarena-diagnostic-20261221/live02",
+  "decompressed_sha256": {
+    "frames.jsonl": "a126eec6861158c78df1611f2025239eac8e99ba68831e0980434b7f6fdca866",
+    "receipts.jsonl": "7b32c5fc9b228026df214083c60e1e2baeed62376fbd4fc1efaaac830fd7f39d"
+  },
+  "source_sha256": {
+    "tests/test_startup_waste.py": "1e7e77ebfaa79587a007a2ee7e62ed2a098b208ca0acceee56d76bff81500cc8",
+    "sim/materialflow/startup_waste.py": "e8abc428ebb8954fd66006a5fb346a8a053efef8c2349effa1e3af354822f618"
+  },
+  "start_tick": 29558,
+  "tick_s": 0.1,
+  "intervals": 180,
+  "substeps": [
+    1,
+    10
+  ],
+  "incoming": [
+    0.2557421358990462,
+    2.600718896763944e-07,
+    35555.77379207185
+  ],
+  "design": "S1 B startup cup to an independent waste receiver. Development model only.\n\nUse the 10 Hz wet clock. A left-edge switch image is the sole PLC input. The\ncaller must hold the parked pose throughout extraction and reject an intervening\nloss of docking before committing a right-edge rigid-body mass update. The model\ncannot move the carriage. Its flow interlock uses measured presence independently\nof the drain command. Receipts and tracer/enthalpy inventories are observer-only.\n\nThe assumed fitting is a normally closed docking connection to a cup pickup.\nAt the dock a fixed self-priming positive-displacement pump draws homogeneous\nfluid. An anti-siphon valve traps the line contents on stop or receiver exchange.\nAt 1000 kg/m\u00b3, a 6 mm bore times 354 mm holds about 10 g. A 25 g/s setting\ngives 0.88 m/s, 0.4 s dry-line fill and about 9.43 s pumping for the recorded\n255.742 g batch. The 20 g low switch leaves about 2.1 mm over an 88 x 108 mm\nflat floor. The 450 g cutoff leaves 50 g below the receiver's 500 g capacity.\nThese are sizing assumptions, not calibrated hardware. There is no CIP path.\n\nAll transfers carry [kg, marker kg, J] on the incoming process enthalpy datum.\nThe line starts dry. One isolated cup per instance means its contents have\nconstant composition. Assume adiabatic transfer, negligible pump work on fluid,\nno line drainage, air accounting, actuator dynamics, splash or thermal loss.\nSwitches and totalizers are ideal. Flow is a metered interval mean. A terminal\nfraction of a stroke stops at the hard cutoff, not at the following PLC scan.\n",
+  "absolute_balance_limits": [
+    1e-12,
+    1e-17,
+    1e-07
+  ],
+  "whole_testbed_qualified": false,
+  "scenarios": "Drain held on even when blocked. Dock absent [16,31), failed pump [20,40), or separate 450 g and 449 g initial receivers. In both exchange cases the pump command is off [10,60) and custody changes at offset 60. Offsets count local 100 ms scans. Receipts include the exchange event.",
+  "cases": {
+    "normal": {
+      "first_draw_tick": 29558,
+      "last_draw_end_tick": 29653,
+      "first_outlet_end_tick": 29563,
+      "blocked": {
+        "cup_low": 85
+      },
+      "receipts_sha256": "5791476960cec9c8639c1c18e1f7161d70a0c17a6cb2691f835ddbb289a7ebed",
+      "final": {
+        "version": "s1.startup_waste.v1",
+        "start_tick": 29558,
+        "end_tick": 29738,
+        "hz": 10,
+        "substeps": 1,
+        "units": [
+          "kg",
+          "marker_kg",
+          "J"
+        ],
+        "source": "/World/Catch_B",
+        "via": "B-STARTUP-SUCTION",
+        "initial_total": [
+          0.2557421358990462,
+          2.600718896763944e-07,
+          35555.77379207185
+        ],
+        "initial_cup": [
+          0.2557421358990462,
+          2.600718896763944e-07,
+          35555.77379207185
+        ],
+        "cup": [
+          0.02,
+          2.0338603082525074e-08,
+          2780.595670484854
+        ],
+        "line": [
+          0.01,
+          1.0169301541262537e-08,
+          1390.297835242427
+        ],
+        "receiver_id": "WASTE-B-001",
+        "receiver": [
+          0.2257421358990462,
+          2.2956398505260678e-07,
+          31384.88028634457
+        ],
+        "exported": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "exchanges": [],
+        "residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_abs_residual": [
+          0.0,
+          5.293955920339377e-23,
+          7.275957614183426e-12
+        ],
+        "flow_ticks": 95,
+        "blocked_ticks": 85,
+        "whole_testbed_qualified": false,
+        "customer_release": false
+      },
+      "ten_substeps_receipts_sha256": "5791476960cec9c8639c1c18e1f7161d70a0c17a6cb2691f835ddbb289a7ebed"
+    },
+    "dock_loss": {
+      "first_draw_tick": 29558,
+      "last_draw_end_tick": 29668,
+      "first_outlet_end_tick": 29563,
+      "blocked": {
+        "unparked": 15,
+        "cup_low": 70
+      },
+      "receipts_sha256": "1cd62cfe3a412b886f65242dcf03f0bd23b9c4bc730938b2c280ce0e3410c5d9",
+      "final": {
+        "version": "s1.startup_waste.v1",
+        "start_tick": 29558,
+        "end_tick": 29738,
+        "hz": 10,
+        "substeps": 1,
+        "units": [
+          "kg",
+          "marker_kg",
+          "J"
+        ],
+        "source": "/World/Catch_B",
+        "via": "B-STARTUP-SUCTION",
+        "initial_total": [
+          0.2557421358990462,
+          2.600718896763944e-07,
+          35555.77379207185
+        ],
+        "initial_cup": [
+          0.2557421358990462,
+          2.600718896763944e-07,
+          35555.77379207185
+        ],
+        "cup": [
+          0.02,
+          2.0338603082525074e-08,
+          2780.595670484854
+        ],
+        "line": [
+          0.01,
+          1.0169301541262537e-08,
+          1390.297835242427
+        ],
+        "receiver_id": "WASTE-B-001",
+        "receiver": [
+          0.2257421358990462,
+          2.2956398505260678e-07,
+          31384.88028634457
+        ],
+        "exported": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "exchanges": [],
+        "residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_abs_residual": [
+          0.0,
+          5.293955920339377e-23,
+          7.275957614183426e-12
+        ],
+        "flow_ticks": 95,
+        "blocked_ticks": 85,
+        "whole_testbed_qualified": false,
+        "customer_release": false
+      },
+      "ten_substeps_receipts_sha256": "1cd62cfe3a412b886f65242dcf03f0bd23b9c4bc730938b2c280ce0e3410c5d9"
+    },
+    "failed_then_repaired": {
+      "first_draw_tick": 29558,
+      "last_draw_end_tick": 29673,
+      "first_outlet_end_tick": 29563,
+      "blocked": {
+        "pump_failed": 20,
+        "cup_low": 65
+      },
+      "receipts_sha256": "d6447cf61aabc4f45c821adb9c061e43e7a02cacebd7339f612d3380008e6b8b",
+      "final": {
+        "version": "s1.startup_waste.v1",
+        "start_tick": 29558,
+        "end_tick": 29738,
+        "hz": 10,
+        "substeps": 1,
+        "units": [
+          "kg",
+          "marker_kg",
+          "J"
+        ],
+        "source": "/World/Catch_B",
+        "via": "B-STARTUP-SUCTION",
+        "initial_total": [
+          0.2557421358990462,
+          2.600718896763944e-07,
+          35555.77379207185
+        ],
+        "initial_cup": [
+          0.2557421358990462,
+          2.600718896763944e-07,
+          35555.77379207185
+        ],
+        "cup": [
+          0.02,
+          2.0338603082525074e-08,
+          2780.595670484854
+        ],
+        "line": [
+          0.01,
+          1.0169301541262537e-08,
+          1390.297835242427
+        ],
+        "receiver_id": "WASTE-B-001",
+        "receiver": [
+          0.2257421358990462,
+          2.2956398505260678e-07,
+          31384.88028634457
+        ],
+        "exported": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "exchanges": [],
+        "residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_abs_residual": [
+          0.0,
+          5.293955920339377e-23,
+          7.275957614183426e-12
+        ],
+        "flow_ticks": 95,
+        "blocked_ticks": 85,
+        "whole_testbed_qualified": false,
+        "customer_release": false
+      },
+      "ten_substeps_receipts_sha256": "d6447cf61aabc4f45c821adb9c061e43e7a02cacebd7339f612d3380008e6b8b"
+    },
+    "full_then_exchange": {
+      "first_draw_tick": 29618,
+      "last_draw_end_tick": 29713,
+      "first_outlet_end_tick": 29623,
+      "blocked": {
+        "receiver_high": 10,
+        "cup_low": 25
+      },
+      "receipts_sha256": "d35fd63aa20f747d905ff5e55a82e478d26733ec39b71b1bf7b39fdf02d80634",
+      "final": {
+        "version": "s1.startup_waste.v1",
+        "start_tick": 29558,
+        "end_tick": 29738,
+        "hz": 10,
+        "substeps": 1,
+        "units": [
+          "kg",
+          "marker_kg",
+          "J"
+        ],
+        "source": "/World/Catch_B",
+        "via": "B-STARTUP-SUCTION",
+        "initial_total": [
+          0.7057421358990462,
+          4.760071889676394e-06,
+          80555.77379207185
+        ],
+        "initial_cup": [
+          0.2557421358990462,
+          2.600718896763944e-07,
+          35555.77379207185
+        ],
+        "cup": [
+          0.02,
+          2.0338603082525074e-08,
+          2780.595670484854
+        ],
+        "line": [
+          0.01,
+          1.0169301541262537e-08,
+          1390.297835242427
+        ],
+        "receiver_id": "WASTE-B-002",
+        "receiver": [
+          0.2257421358990462,
+          2.2956398505260678e-07,
+          31384.88028634457
+        ],
+        "exported": [
+          0.45,
+          4.5e-06,
+          45000.0
+        ],
+        "exchanges": [
+          {
+            "event": "sealed_receiver_exchange",
+            "tick": 29618,
+            "service_since": 29568,
+            "sealed_receiver_id": "WASTE-B-001",
+            "recipient_id": "sealed-storage",
+            "stock": [
+              0.45,
+              4.5e-06,
+              45000.0
+            ],
+            "replacement_id": "WASTE-B-002"
+          }
+        ],
+        "residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_abs_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flow_ticks": 95,
+        "blocked_ticks": 35,
+        "whole_testbed_qualified": false,
+        "customer_release": false
+      },
+      "ten_substeps_receipts_sha256": "d35fd63aa20f747d905ff5e55a82e478d26733ec39b71b1bf7b39fdf02d80634"
+    },
+    "partial_then_exchange": {
+      "first_draw_tick": 29558,
+      "last_draw_end_tick": 29708,
+      "first_outlet_end_tick": 29563,
+      "blocked": {
+        "receiver_high": 5,
+        "cup_low": 30
+      },
+      "receipts_sha256": "c94e782f9e64b5616e0a7290227b0a89782f599e23798811985af1697c49663f",
+      "final": {
+        "version": "s1.startup_waste.v1",
+        "start_tick": 29558,
+        "end_tick": 29738,
+        "hz": 10,
+        "substeps": 1,
+        "units": [
+          "kg",
+          "marker_kg",
+          "J"
+        ],
+        "source": "/World/Catch_B",
+        "via": "B-STARTUP-SUCTION",
+        "initial_total": [
+          0.7047421358990462,
+          1.2600718896763944e-06,
+          75555.77379207185
+        ],
+        "initial_cup": [
+          0.2557421358990462,
+          2.600718896763944e-07,
+          35555.77379207185
+        ],
+        "cup": [
+          0.02,
+          2.0338603082525074e-08,
+          2780.595670484854
+        ],
+        "line": [
+          0.01,
+          1.0169301541262537e-08,
+          1390.297835242427
+        ],
+        "receiver_id": "WASTE-B-002",
+        "receiver": [
+          0.2247421358990462,
+          2.285470548984805e-07,
+          31245.850502820325
+        ],
+        "exported": [
+          0.45,
+          1.0010169301541261e-06,
+          40139.029783524245
+        ],
+        "exchanges": [
+          {
+            "event": "sealed_receiver_exchange",
+            "tick": 29618,
+            "service_since": 29568,
+            "sealed_receiver_id": "WASTE-B-001",
+            "recipient_id": "sealed-storage",
+            "stock": [
+              0.45,
+              1.0010169301541261e-06,
+              40139.029783524245
+            ],
+            "replacement_id": "WASTE-B-002"
+          }
+        ],
+        "residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_abs_residual": [
+          0.0,
+          2.117582368135751e-22,
+          0.0
+        ],
+        "flow_ticks": 95,
+        "blocked_ticks": 35,
+        "whole_testbed_qualified": false,
+        "customer_release": false
+      },
+      "ten_substeps_receipts_sha256": "c94e782f9e64b5616e0a7290227b0a89782f599e23798811985af1697c49663f"
+    }
+  },
+  "tests_passed": 11
+}

@@ -1,0 +1,74 @@
+{
+  "verified": true,
+  "scope": "42 seconds of matched and recovery simulation after join",
+  "arms": {
+    "matched": {
+      "permit_s": 32.5,
+      "margin_s": 4.3,
+      "steps": 5040,
+      "scans": 420,
+      "deposit_intervals": 150,
+      "applied_values": 11760,
+      "suction_intervals": 95,
+      "withdrawn_kg": 0.23574213589904622,
+      "delivered_kg": 0.2257421358990462,
+      "residual_cup_kg": 0.02,
+      "retained_line_kg": 0.01,
+      "sealed_kg": 0.0,
+      "active_receiver_kg": 0.2257421358990462,
+      "exchange_scans": [],
+      "peak_custody_error": [
+        1.961569793414314e-26,
+        5.293955920339377e-23,
+        7.275957614183426e-12
+      ],
+      "observed_package_deliveries": null
+    },
+    "recovery": {
+      "permit_s": 38.8,
+      "margin_s": -2.0,
+      "steps": 5040,
+      "scans": 420,
+      "deposit_intervals": 150,
+      "applied_values": 11760,
+      "suction_intervals": 95,
+      "withdrawn_kg": 0.23574213589904622,
+      "delivered_kg": 0.2257421358990462,
+      "residual_cup_kg": 0.02,
+      "retained_line_kg": 0.01,
+      "sealed_kg": 0.45,
+      "active_receiver_kg": 0.2057421358990462,
+      "exchange_scans": [
+        295
+      ],
+      "peak_custody_error": [
+        1.1102230246251565e-16,
+        5.293955920339377e-23,
+        1.4551915228366852e-11
+      ],
+      "observed_package_deliveries": null
+    }
+  },
+  "shift_s": 6.3,
+  "joined_balance_peaks": {
+    "global": [
+      1.1042232017643983e-08,
+      2.236980132380717e-16,
+      0.17623452842235565,
+      0.0
+    ],
+    "A": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "B": [
+      1.9539925233402755e-13,
+      1.6263032587282567e-19,
+      4.20641154050827e-05
+    ]
+  },
+  "whole_testbed_qualified": false,
+  "formal_rank": null,
+  "customer_release": false
+}

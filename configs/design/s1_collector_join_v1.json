@@ -1,0 +1,80 @@
+{
+  "version": "s1.collector.join.v1",
+  "scope": "isolated dual wet native + compiled plant PLC wet channel + force-driven B carriage + finite waste boundary",
+  "toolchain": {
+    "build": "outputs/plantarena_plc_20261221/build01",
+    "program_sha256": "10999f8713e371a6c8b345a1280d38d52cb82e3127b6494839848cd92781a99f",
+    "build_sha256": "c233d944aa6c52309fcebc11152c73c042406db46240013970a63486ee916220"
+  },
+  "geometry": "configs/design/s1_prime_carriage_v1.json",
+  "join_tick": 29318,
+  "scans": 420,
+  "plant_hz": 10,
+  "physics_hz": 120,
+  "arms": {
+    "matched": {
+      "home_suppressed": [],
+      "pump_unavailable": [],
+      "waste_initial": [
+        0,
+        0,
+        0
+      ]
+    },
+    "recovery": {
+      "home_suppressed": [
+        230,
+        233
+      ],
+      "pump_unavailable": [
+        300,
+        310
+      ],
+      "waste_initial": [
+        0.43,
+        0,
+        43000
+      ]
+    }
+  },
+  "common": {
+    "high_inhibition": [
+      20,
+      50
+    ],
+    "waste_enabled": 230,
+    "exchange_dwell_ticks": 50,
+    "settle_min_ticks": 60,
+    "return_min_ticks": 30,
+    "stroke_frames": [
+      216,
+      312
+    ],
+    "waste_substeps": 10,
+    "deadline_tick_from_join": 368
+  },
+  "thresholds": {
+    "max_pos_m": 0.002,
+    "stopped_speed_m_s": 0.005,
+    "travel_speed_m_s": 0.35,
+    "velocity_difference_m_s": 0.005,
+    "integrated_velocity_error_m": 0.002,
+    "mirror_m": 0.000001,
+    "rigid_kg": 0.000002,
+    "unassigned": [
+      1e-8,
+      1e-12,
+      0.01
+    ],
+    "waste_balance": [
+      1e-12,
+      1e-12,
+      0.000001
+    ]
+  },
+  "basis": "Historical plant and S1 startup geometry. 5 s at high and de-energized before sealed-vessel exchange. Prefill is declared marker-free inventory with 100 kJ/kg specific enthalpy. A 0.43 kg initial charge leaves 20 g headroom to high. The second package station in the earlier QA run requested B000 36.8 s after join. Use as a fixed counterfactual reference only. Every scenario must inhibit feed under loss of permission and reach parked low before allowing the package path. The nominal and composite recovery arms use identical upstream inputs. Single fault attribution requires separate controls.",
+  "physical_grading": false,
+  "customer_release": false,
+  "whole_testbed_qualified": false,
+  "production_ranking": false
+}

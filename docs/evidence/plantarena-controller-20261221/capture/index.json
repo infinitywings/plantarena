@@ -1,0 +1,63 @@
+{
+  "files": {
+    "joined.csv.gz": {
+      "bytes": 2554846,
+      "sha256": "bfda208b52e7771e2757939635327f1551dab7b431c3b9adcace8b55c283c090"
+    },
+    "matched/clock.json.gz": {
+      "bytes": 109,
+      "sha256": "ba633b26e2f4d632aa717b7d79b31b226d2c8001d59880d9d0e4ddf52af45003"
+    },
+    "matched/controller.jsonl.gz": {
+      "bytes": 485728,
+      "sha256": "eec8bdd6515ec1bb80e58eddc063d4fdef1f5e236fbd841ca12d8cc10a8bbdef"
+    },
+    "matched/frames.jsonl.gz": {
+      "bytes": 3070708,
+      "sha256": "ffc18a0bbebc8723e8727f012b9ea6659404f0ddcb881104682b8a0d5c33be1b"
+    },
+    "matched/receipts.jsonl.gz": {
+      "bytes": 207575,
+      "sha256": "ab469c7ddf063ced56bd983c695d466328a25efab38b60471b0a29e072d2ca96"
+    },
+    "matched/waste.jsonl.gz": {
+      "bytes": 116169,
+      "sha256": "663d3c30cf44eaa4ddf97ecdbc3539ac719a7d0458c4603957340faec91dede4"
+    },
+    "matched/waste_summary.json.gz": {
+      "bytes": 1013,
+      "sha256": "483cb021829bd590bc2a6399a8839e645151def5d81c08cad9c425f7d7614c53"
+    },
+    "recovery/clock.json.gz": {
+      "bytes": 109,
+      "sha256": "ba633b26e2f4d632aa717b7d79b31b226d2c8001d59880d9d0e4ddf52af45003"
+    },
+    "recovery/controller.jsonl.gz": {
+      "bytes": 485703,
+      "sha256": "5cefc755f57026e4b547fe95a4c56ea1dafc742a65cb97ce7063a2d0cf3b48e4"
+    },
+    "recovery/frames.jsonl.gz": {
+      "bytes": 3085180,
+      "sha256": "05ae44b0a7d79c61c0caf01e612b25b8dfdab9c50cb1f19a2f8132798ed11045"
+    },
+    "recovery/receipts.jsonl.gz": {
+      "bytes": 207899,
+      "sha256": "1e943d84ab8350e27d2fbb9da9bd7face48353abdded50ed888b66b48f39f9dd"
+    },
+    "recovery/waste.jsonl.gz": {
+      "bytes": 116101,
+      "sha256": "61fcf98f90a4a872a8674b30f49248640ce2df33455b570688294882e1a22d25"
+    },
+    "recovery/waste_summary.json.gz": {
+      "bytes": 1376,
+      "sha256": "2feb2aa199b860bb22afe2ee88f802e31a3c8797696cee60b0ce7cc3ffbda767"
+    }
+  },
+  "from_tick": 29318,
+  "intervals": 420,
+  "sources": {
+    "matched": "5b84c0873545800d342f64e9fbdd1039b68c7b01f9b95dc78995f040447bc8c5",
+    "recovery": "3171ff6c039bb547027ed4722e7babd46b336aa3274d7283837d43b94a1a365b"
+  },
+  "version": "s1.collector.extract.v2"
+}

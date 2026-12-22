@@ -1,0 +1,110 @@
+{
+  "verified": true,
+  "passed": true,
+  "scope": "paired collector permissions only",
+  "reader_sha256": "beaa8e04051c83edcf71210aa642157399399c929112e277b1a9a31319b3d09d",
+  "reports": {
+    "matched01.json": "060efeb7f54bf6340eb3fe20d730e3ad6c2fc9add0aca6fa2d4a73a72601a286",
+    "recovery01.json": "84180c0277d80f3bfc5f96770b79189479d78c0d9c09bea4b78c6620c972de1e"
+  },
+  "paired_samples": 29737,
+  "wet_csv_sha256": "bf1d556635c021602b07817736294b94521e59b99cf554b2039032d66136e09e",
+  "identical_native_commands": 832636,
+  "identical_physical_scene": true,
+  "changed_IW_offsets_half_open": {
+    "7": [
+      [
+        230,
+        233
+      ]
+    ],
+    "10": [
+      [
+        245,
+        295
+      ]
+    ],
+    "12": [
+      [
+        300,
+        310
+      ]
+    ],
+    "11": [
+      [
+        325,
+        388
+      ]
+    ]
+  },
+  "changed_QW_offsets_half_open": {
+    "15": [
+      [
+        230,
+        233
+      ],
+      [
+        245,
+        295
+      ],
+      [
+        300,
+        310
+      ],
+      [
+        325,
+        388
+      ]
+    ],
+    "29": [
+      [
+        230,
+        233
+      ],
+      [
+        245,
+        295
+      ],
+      [
+        300,
+        310
+      ],
+      [
+        325,
+        388
+      ]
+    ],
+    "45": [
+      [
+        245,
+        295
+      ],
+      [
+        300,
+        310
+      ]
+    ],
+    "30": [
+      [
+        325,
+        388
+      ]
+    ]
+  },
+  "first_permission_scan": {
+    "matched": 325,
+    "recovery": 388
+  },
+  "permission_shift_s": 6.3,
+  "permit_relative_to_historical_request_s": {
+    "matched": -4.3,
+    "recovery": 2.0
+  },
+  "limitations": [
+    "The interventions form a composite scenario. These intervals describe switch and command changes. They do not isolate individual causal effects.",
+    "No package was requested or delivered. Late readiness is relative to the earlier B000 request."
+  ],
+  "whole_testbed_qualified": false,
+  "customer_release": false,
+  "formal_rank": null
+}

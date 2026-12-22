@@ -1,0 +1,74 @@
+{
+  "version": "s1.startup_waste.v1",
+  "start_tick": 29548,
+  "end_tick": 29738,
+  "hz": 10,
+  "substeps": 10,
+  "units": [
+    "kg",
+    "marker_kg",
+    "J"
+  ],
+  "source": "/World/Catch_B",
+  "via": "B-STARTUP-SUCTION",
+  "initial_total": [
+    0.6857421358990462,
+    2.600718896763944e-07,
+    78555.77379207185
+  ],
+  "initial_cup": [
+    0.2557421358990462,
+    2.600718896763944e-07,
+    35555.77379207185
+  ],
+  "cup": [
+    0.02,
+    2.0338603082525074e-08,
+    2780.595670484854
+  ],
+  "line": [
+    0.01,
+    1.0169301541262537e-08,
+    1390.297835242427
+  ],
+  "receiver_id": "WASTE-B-002",
+  "receiver": [
+    0.2057421358990462,
+    2.092253819700817e-07,
+    28604.284615859713
+  ],
+  "exported": [
+    0.45,
+    2.0338603082525074e-08,
+    45780.59567048485
+  ],
+  "exchanges": [
+    {
+      "event": "sealed_receiver_exchange",
+      "tick": 29613,
+      "service_since": 29563,
+      "sealed_receiver_id": "WASTE-B-001",
+      "recipient_id": "sealed-storage",
+      "stock": [
+        0.45,
+        2.0338603082525074e-08,
+        45780.59567048485
+      ],
+      "replacement_id": "WASTE-B-002"
+    }
+  ],
+  "residual": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_abs_residual": [
+    0.0,
+    5.293955920339377e-23,
+    1.4551915228366852e-11
+  ],
+  "flow_ticks": 95,
+  "blocked_ticks": 0,
+  "whole_testbed_qualified": false,
+  "customer_release": false
+}

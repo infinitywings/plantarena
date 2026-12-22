@@ -1,0 +1,336 @@
+{
+  "version": "s1.collector.iec.review.v1",
+  "reader_sha256": "beaa8e04051c83edcf71210aa642157399399c929112e277b1a9a31319b3d09d",
+  "whole_testbed_qualified": false,
+  "customer_release": false,
+  "formal_rank": null,
+  "build": {
+    "iec": {
+      "line_ranges_zero_based_half_open": [
+        {
+          "change": "new collector function block",
+          "old": [
+            2176,
+            2176
+          ],
+          "new": [
+            2176,
+            2298
+          ]
+        },
+        {
+          "change": "instance and spare input/output words",
+          "old": [
+            2178,
+            2178
+          ],
+          "new": [
+            2300,
+            2324
+          ]
+        },
+        {
+          "change": "B filler gate",
+          "old": [
+            4537,
+            4537
+          ],
+          "new": [
+            4683,
+            4684
+          ]
+        },
+        {
+          "change": "B inbound reservations",
+          "old": [
+            4542,
+            4543
+          ],
+          "new": [
+            4689,
+            4694
+          ]
+        },
+        {
+          "change": "B dry command gate",
+          "old": [
+            4614,
+            4614
+          ],
+          "new": [
+            4765,
+            4766
+          ]
+        },
+        {
+          "change": "B dry command inhibition",
+          "old": [
+            4615,
+            4615
+          ],
+          "new": [
+            4767,
+            4768
+          ]
+        },
+        {
+          "change": "sample checks and B request selection",
+          "old": [
+            4828,
+            4829
+          ],
+          "new": [
+            4981,
+            4995
+          ]
+        },
+        {
+          "change": "planned stop requires safe collector state",
+          "old": [
+            4842,
+            4843
+          ],
+          "new": [
+            5008,
+            5011
+          ]
+        },
+        {
+          "change": "collector status and fault response",
+          "old": [
+            4910,
+            4910
+          ],
+          "new": [
+            5078,
+            5095
+          ]
+        }
+      ],
+      "original_lines": 4922,
+      "result_lines": 5107,
+      "original_lines_unchanged": 4919,
+      "original_locations_unchanged": 1399,
+      "new_locations": {
+        "IW605": "C_inActive",
+        "IW606": "C_inIndexed",
+        "IW607": "C_inHome",
+        "IW608": "C_inUp",
+        "IW609": "C_inHigh",
+        "IW610": "C_inAvailable",
+        "IW611": "C_inLow",
+        "IW612": "C_inFault",
+        "IW613": "C_inQuiet",
+        "IW614": "C_inEcho",
+        "IW615": "C_inClear",
+        "QW415": "C_outPhase",
+        "QW427": "C_outMove",
+        "QW428": "C_outDose",
+        "QW429": "C_outDrain",
+        "QW430": "C_outPermit",
+        "QW431": "C_outFailure",
+        "QW443": "C_outDestination",
+        "QW444": "C_outCupDoses",
+        "QW445": "C_outBlocked",
+        "QW446": "C_outAge",
+        "QW447": "C_outEcho"
+      }
+    },
+    "changed": [
+      "build/libplc_plant.so",
+      "generated/compile_receipt.json",
+      "plant_gc/PlantControl.st",
+      "plant_gc/plan_constants.json"
+    ],
+    "unchanged": 20,
+    "node_versions": [
+      "v20.2.0",
+      "v24.22.1"
+    ],
+    "frozen_sha256": {
+      "outputs/s1_release_20261221/trial01/short/build/plant_gc/PlantControl.st": "9f6511b6bb9a935f3dec9c1c6a092af9f17e4ec922138ed746ae6b14b43312c3",
+      "outputs/s1_release_20261221/trial01/short/build/plant_gc/plan_constants.json": "ab0e9aafd5992b1c273f80f4c354b0f6e16141a3ca4f048c4309c74dbb0ff0ed",
+      "outputs/s1_release_20261221/trial01/short/build/build_receipt.json": "0786361818ad03ff1788a4cbc8445a67a960f5d727c0e0237ec76fa82b809dab",
+      "outputs/s1_release_20261221/trial01/short/preflight/manifest.json": "91a3b651a3c5a3f0398b6cc65e78015d9b94603c8a00e87c4b480103feb75dc0",
+      "outputs/s1_release_20261221/trial01/short/run01/attempt_1/native_line/wet_plc_trace.jsonl": "3af046145967508566c66d8f2ea0a660b2804e4f0e9a89cca9ccb1f350391d43",
+      "outputs/plantarena_diag_20261221/live_review/hr01.json": "4206f1e1dcee29eb17cd1f575f77bc5f4b4e40243313ba177204102bbb18e29a",
+      "outputs/plantarena_plc_20261221/build01/plant_gc/PlantControl.st": "10999f8713e371a6c8b345a1280d38d52cb82e3127b6494839848cd92781a99f",
+      "outputs/plantarena_plc_20261221/build01/plant_gc/plan_constants.json": "214d09e0de06408bbc10b57089dc5668cbdde14efcd42128eba2bec5cf3bce0a",
+      "outputs/plantarena_plc_20261221/build01/build_receipt.json": "c233d944aa6c52309fcebc11152c73c042406db46240013970a63486ee916220",
+      "outputs/plantarena_plc_20261221/build01/generated/generated.cpp": "0a31a95ab1d86f4922449a2c4d3f9f136f29515cfa839dfaaf49b6af562baa3d",
+      "plc/collector/StartupCollector.st": "4ab7958cadf526d2ebc96de5b3edbb0b3bb736f371e3d229bdc832e0aaf831a2",
+      "setup/build_collector_source.py": "7c9d36c1e4094bfc7e6868206214a7c57790dc4493210bc7d9e8623baefb9ece",
+      "sim/materialflow/wet_plc.py": "e21857fc8becbd336059aba55030445e7428331a3703efa411d2340aec3c7c4a",
+      "setup/build_plant_plc.py": "29879738a6cbc76c46e24e27724f30f0edfda9f12e3fd70d48f42010d88bb29d",
+      "setup/compile_plant_plc.mjs": "9407e0d7ef664ad77509cda48fa5cf8919177416299ded06481823f6f9aad6cc",
+      "outputs/plantarena_plc_20261221/probe01/probe.jsonl": "0feef9efbb3038ad157427610d61c6c5ceeb16c6856f4295f7b9856c1abc1634",
+      "configs/design/s1_collector_join_v1.json": "293e87d1f8759591be997772d31be8bb5e10fa0f45637801e76ed67182ee45a9",
+      "configs/design/robot_packaging_native_line_hfix_s1_v4.json": "bc3cd88045d9b1c901be61a2fc1373e60063954b556b5a729bbd06c6cbb8bfa6",
+      "sim/materialflow/native_line_worker.py": "291666add62447e836fb683cd64b92cfce56aeea41922540f84ab059e157bee2",
+      "sim/materialflow/collector_worker.py": "5c6eb6b4b42ed16f6f26316078bb97a752346ec9b4fae6b0d39bf8e448f9ee5e",
+      "sim/materialflow/startup_waste.py": "e8abc428ebb8954fd66006a5fb346a8a053efef8c2349effa1e3af354822f618"
+    },
+    "application": "649a28e1f659f2f1b2163ce5fd139b4ca391aa2c1cc411f289cbefe36b4bac86",
+    "runtime": "8d69d935a7915bef9b67bbea46cf87c68d112246",
+    "compiler": "fcccfbdf53704fad1f5e71dd2a05d440b9028b47"
+  },
+  "probe": {
+    "runtime": {
+      "pid": 13,
+      "log_sha256": "e156a1fafca6a87c700dc978ce3c051ff22a3557d3686fe2b67a3300614cb6d3",
+      "receipt_sha256": "c233d944aa6c52309fcebc11152c73c042406db46240013970a63486ee916220",
+      "diagnostics": {
+        "[WARN]": 8,
+        "[ERROR]": 3
+      }
+    },
+    "unchanged": 21,
+    "early_activation_rejected": [
+      22,
+      23,
+      24
+    ],
+    "clock_latched": 25
+  },
+  "runtime": {
+    "pid": 14,
+    "log_sha256": "749ed22c798f48c62bfd63bf5d0bfdb48ca885087731ce110910725227bebf97",
+    "receipt_sha256": "c233d944aa6c52309fcebc11152c73c042406db46240013970a63486ee916220",
+    "diagnostics": {
+      "[WARN]": 8,
+      "[ERROR]": 577
+    }
+  },
+  "verified": true,
+  "passed": true,
+  "arm": "matched",
+  "folder": "live02",
+  "files": {
+    "clock.json": "ba633b26e2f4d632aa717b7d79b31b226d2c8001d59880d9d0e4ddf52af45003",
+    "native_line/line_res.csv": "bf1d556635c021602b07817736294b94521e59b99cf554b2039032d66136e09e",
+    "native_line/join.json": "057fd015e5eef80312a2c55b56bac996ad5ad247abb98ca3ef557c1ed29860d5",
+    "native_line/result.json": "76472a695e2dd1ee8037a2589726aaf391ec3fd9bf81142984c4f8e2418549cd",
+    "native_line/wet_plc_trace.jsonl": "d1ca40c4152c1f9c9089f19be9ef787c3ccc2b2a4de5bc252c4932e58994d019",
+    "plc/runtime.log": "749ed22c798f48c62bfd63bf5d0bfdb48ca885087731ce110910725227bebf97",
+    "plc/ready.json": "e9d2a75fd561f02ee16a9efb37208b626a7bfb87f41b33e60d27b9c892f101e9",
+    "plc/exit.json": "85226b00804b78a9efaa8db6d27d25e2cd44a1b2ab01d2335297429c99f6ebf3",
+    "wet_transactions.jsonl": "1093a7a31c6d62dd560a5a575e7911b9664f980b7854878c115d73412a69e56b",
+    "rpc_timing.jsonl": "9c2b573ee81c45c18c3d758a821e0616a414371548c3f31d57d3f00e1aa1a2b6",
+    "receipts.jsonl": "e58e8d0fde1a38d0337952fcdde32838e9a9adbea0d2201553ae02baa470dd50",
+    "waste.jsonl": "663d3c30cf44eaa4ddf97ecdbc3539ac719a7d0458c4603957340faec91dede4",
+    "waste_summary.json": "483cb021829bd590bc2a6399a8839e645151def5d81c08cad9c425f7d7614c53",
+    "frames.jsonl": "ffc18a0bbebc8723e8727f012b9ea6659404f0ddcb881104682b8a0d5c33be1b",
+    "scene.usda": "ed00ed9e1a48582e5bd67425d4686d12d9cc355c5df87dcb4bf1afb71637fa7e",
+    "protocol.json": "94ce5901e2d4893a1b18dbe1ffe7b91bdc7e07ace0d95b4334052810852d1726",
+    "native_line/owner/native_frames.jsonl": "08ab877829be0e322a2136fa0d6af2f6e400ed0e336783e40aa57cac1811a47e",
+    "result.json": "ff824a21d86384db6f4ac068e4c307bdb8aa3bf222f7f0085eefb6ac2a71c384"
+  },
+  "plc": {
+    "scans": 29737,
+    "prejoin_identical": 29317,
+    "postjoin_scans": 420,
+    "native_returns": 29746,
+    "all_applied_channels": 28,
+    "checked_command_values": 832636,
+    "checked_input_registers": 3211596,
+    "checked_return_words": 4252391,
+    "prejoin_comparison": "All submitted values and complete QW and QL vectors.",
+    "live02_equal_through_sample_tick": 29558,
+    "native_epochs": 43,
+    "first_public_difference_from_qa": 29369,
+    "qa_command_differences": {
+      "line2_fill_b": 142,
+      "line1_fill_a": 52
+    },
+    "head_command_changes": [
+      [
+        29368,
+        1.0
+      ],
+      [
+        29458,
+        0.0
+      ]
+    ],
+    "wet_chain_sha256": "eacf43ab02612db04cf7b5f405ce6e74648193f1e3812954b1fb339c9fecff08",
+    "collector": {
+      "phase_counts": {
+        "1": 50,
+        "2": 90,
+        "3": 60,
+        "4": 30,
+        "5": 95,
+        "6": 95
+      },
+      "blocked_counts": {
+        "1": 20,
+        "3": 30
+      },
+      "transitions_offset_phase_reason": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          20,
+          1,
+          3
+        ],
+        [
+          50,
+          2,
+          0
+        ],
+        [
+          140,
+          3,
+          0
+        ],
+        [
+          200,
+          4,
+          0
+        ],
+        [
+          230,
+          5,
+          0
+        ],
+        [
+          325,
+          6,
+          0
+        ]
+      ],
+      "dose_ticks_half_open": [
+        29368,
+        29458
+      ],
+      "head_record_tick": 29481,
+      "head_report_kg": 0.25574207436147844,
+      "cup_complete_tick": 29518,
+      "pump_on_scans": 95,
+      "first_pump_scan": 230,
+      "sealed_exchange_scan": null,
+      "pump_draw_kg": 0.23574213589879942,
+      "remaining_cup_kg": 0.02,
+      "remaining_line_kg": 0.01,
+      "remaining_receiver_kg": 0.2257421358987994,
+      "suppressed_home": [],
+      "permit_scan": 325,
+      "deadline_scan": 368,
+      "permit_minus_deadline_s": -4.3,
+      "late_permission": false,
+      "actual_packages": 0
+    }
+  },
+  "scope": "OpenPLC IEC control path for the declared isolated collector trial",
+  "limitations": [
+    "The plant runtime executed its wet channel. No S transaction, dry package or robot was requested. No dry command gate or actual delivery outcome is qualified.",
+    "The collector destination is independent of the wet state 2 grant. A grant in this run belongs to the cup only. The reported head total at grant settlement excludes a later numerical tail.",
+    "Positions and loads reconstruct the switches only. Separate motion, material and timing reviews are necessary. No inference of unmeasured equipment dynamics.",
+    "Live02 is the earlier 24 s Python-grant trial. Its native solver rows are compared as a historical reference. The guarded QA trace is used before the join and as the retained CIP state.",
+    "The observed interlocks do not cover every failure branch. A late permit is a counterfactual readiness result and does not fail the controller evidence check."
+  ]
+}

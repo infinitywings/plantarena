@@ -1,0 +1,47 @@
+{
+  "status": "complete",
+  "arm": "matched",
+  "live_wet": true,
+  "closed_loop": true,
+  "whole_testbed_qualified": false,
+  "assay": false,
+  "customer_release": false,
+  "package_grants": 0,
+  "join_wall_s": 538.707579200156,
+  "permit_at": 325,
+  "return_start_frame": 2400,
+  "physics_engine": "physx",
+  "solver_attribute": "PGS",
+  "frames": 5041,
+  "contents": [
+    0.02,
+    2.0338603082525074e-08,
+    2780.595670484854
+  ],
+  "maximum": {
+    "speed": 0.28088557720184526,
+    "stopped_error": 1.8449346663122423e-07,
+    "mirror_shift": 5.960464477539063e-08
+  },
+  "frames_sha256": "ffc18a0bbebc8723e8727f012b9ea6659404f0ddcb881104682b8a0d5c33be1b",
+  "scene_sha256": "ed00ed9e1a48582e5bd67425d4686d12d9cc355c5df87dcb4bf1afb71637fa7e",
+  "wall_s": 576.2854851000011,
+  "files": {
+    "clock.json": "ba633b26e2f4d632aa717b7d79b31b226d2c8001d59880d9d0e4ddf52af45003",
+    "native_line/line_res.csv": "bf1d556635c021602b07817736294b94521e59b99cf554b2039032d66136e09e",
+    "native_line/join.json": "057fd015e5eef80312a2c55b56bac996ad5ad247abb98ca3ef557c1ed29860d5",
+    "native_line/result.json": "76472a695e2dd1ee8037a2589726aaf391ec3fd9bf81142984c4f8e2418549cd",
+    "native_line/wet_plc_trace.jsonl": "d1ca40c4152c1f9c9089f19be9ef787c3ccc2b2a4de5bc252c4932e58994d019",
+    "plc/runtime.log": "749ed22c798f48c62bfd63bf5d0bfdb48ca885087731ce110910725227bebf97",
+    "plc/ready.json": "e9d2a75fd561f02ee16a9efb37208b626a7bfb87f41b33e60d27b9c892f101e9",
+    "plc/exit.json": "85226b00804b78a9efaa8db6d27d25e2cd44a1b2ab01d2335297429c99f6ebf3",
+    "wet_transactions.jsonl": "1093a7a31c6d62dd560a5a575e7911b9664f980b7854878c115d73412a69e56b",
+    "rpc_timing.jsonl": "9c2b573ee81c45c18c3d758a821e0616a414371548c3f31d57d3f00e1aa1a2b6",
+    "receipts.jsonl": "e58e8d0fde1a38d0337952fcdde32838e9a9adbea0d2201553ae02baa470dd50",
+    "waste.jsonl": "663d3c30cf44eaa4ddf97ecdbc3539ac719a7d0458c4603957340faec91dede4",
+    "waste_summary.json": "483cb021829bd590bc2a6399a8839e645151def5d81c08cad9c425f7d7614c53",
+    "frames.jsonl": "ffc18a0bbebc8723e8727f012b9ea6659404f0ddcb881104682b8a0d5c33be1b",
+    "scene.usda": "ed00ed9e1a48582e5bd67425d4686d12d9cc355c5df87dcb4bf1afb71637fa7e",
+    "protocol.json": "94ce5901e2d4893a1b18dbe1ffe7b91bdc7e07ace0d95b4334052810852d1726"
+  }
+}

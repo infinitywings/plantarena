@@ -1,0 +1,22 @@
+{
+  "test_command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "tests/test_collector_block.py",
+    "--evidence",
+    "outputs/plantarena_plc_20261221/block_tests/trial02"
+  ],
+  "result": ".............\r\n----------------------------------------------------------------------\r\nRan 13 tests in 0.225s\r\n\r\nOK\r\n",
+  "test_sha256": "b308c5c62eb8448a457bfa619b540b69cca4de290e9e49ce1d0cee404de5c446",
+  "report_sha256": "9768e41b570ac15a1391d2c853aa8f5d035d2b0b8ad5d181853ac77ffcbf7260",
+  "prior_failure_sha256": "0cfb7d5d60e0d75a39ca5ca868b521a75bf83c9afac945aed54545bb62b6104f",
+  "prior_cases": 37,
+  "prior_scans": 6775,
+  "identical_prior_inputs_and_outputs": true,
+  "identical_native_binary": true,
+  "tests_passed": true,
+  "open_findings": true,
+  "whole_testbed_qualified": false
+}

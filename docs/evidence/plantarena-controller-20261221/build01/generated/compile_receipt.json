@@ -1,0 +1,7 @@
+{
+  "compiler_revision": "fcccfbdf53704fad1f5e71dd2a05d440b9028b47",
+  "source_sha256": "10999f8713e371a6c8b345a1280d38d52cb82e3127b6494839848cd92781a99f",
+  "node": "v24.22.1",
+  "warnings": [],
+  "method": "unmodified official public API, including debugger pointer table"
+}

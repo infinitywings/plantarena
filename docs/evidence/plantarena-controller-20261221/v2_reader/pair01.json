@@ -1,0 +1,115 @@
+{
+  "api": "s1.collector.iec.pair.v2",
+  "verified": true,
+  "passed": true,
+  "reader_sha256": "4b21e9eddbad7a5c0d606206f4b8e07c8fbfea13b7b91494b4649106a1914202",
+  "reports": {
+    "matched01.json": "0767d791969132fb244c06d17fcc5f83d63ac247ee376069b3db1deb4f36cf9d",
+    "recovery01.json": "bc84239963a703d5f12e118dcbb4b7d66697dfe38948a8e5dfb0f432a0a2ca76"
+  },
+  "changed_input_offsets": {
+    "5": [
+      [
+        230,
+        233
+      ]
+    ],
+    "6": [
+      [
+        231,
+        388
+      ]
+    ],
+    "7": [
+      [
+        231,
+        388
+      ]
+    ],
+    "10": [
+      [
+        245,
+        295
+      ]
+    ],
+    "12": [
+      [
+        300,
+        310
+      ]
+    ],
+    "11": [
+      [
+        325,
+        388
+      ]
+    ]
+  },
+  "changed_output_offsets": {
+    "15": [
+      [
+        230,
+        233
+      ],
+      [
+        245,
+        295
+      ],
+      [
+        300,
+        310
+      ],
+      [
+        325,
+        388
+      ]
+    ],
+    "29": [
+      [
+        230,
+        233
+      ],
+      [
+        245,
+        295
+      ],
+      [
+        300,
+        310
+      ],
+      [
+        325,
+        388
+      ]
+    ],
+    "45": [
+      [
+        245,
+        295
+      ],
+      [
+        300,
+        310
+      ]
+    ],
+    "30": [
+      [
+        325,
+        388
+      ]
+    ]
+  },
+  "identical_applied_values": 832636,
+  "per_arm_native_scans": 29737,
+  "permit_scans": {
+    "matched": 325,
+    "recovery": 388
+  },
+  "permission_shift_s": 6.3,
+  "changed_decisions_from_v1": 0,
+  "whole_testbed_qualified": false,
+  "actual_packages": 0,
+  "customer_release": false,
+  "production_ranking": false,
+  "scope": "Paired IEC decisions on two declared traces. No independent failure attribution or delivery claim."
+}

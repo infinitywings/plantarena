@@ -1,0 +1,4518 @@
+{
+  "version": "s1.collector.block_review.v2",
+  "scope": "Standalone native function block on synthetic open-loop 100 ms inputs. No PLC owner, pressure sensor, mechanical motion, measured liquid, ABI binding, runtime timing or process qualification.",
+  "assumptions": "A nominal 255.742 g cup, suction 2.5 g per eligible prior scan, 20 g heel, nearest gram with ties to even. No measured pump motion in premature_low. Only the command latch is assessed after a terminal trip. Head activity and pump switches are qualitative conditions. Permit refers only to the parked collector.",
+  "build": {
+    "archive": "outputs/plantarena_plc_20261221/build02",
+    "receipt": "d6bbb9d63158fa3e33dff32f25e72cbb53f4249722d5143ef696fc3166fe7895",
+    "st_sha256": "67ec1ef871b408299376703bf867406c3c3b1f9666192990cfa65a988f0ae1d9",
+    "merged_sha256": "c42fda5fe60c0a325a9052a238576184af3c4cea8f032f1995e30b1a1b3800c4",
+    "generated_cpp": "dcff1e6ac52a4d9e7d2e796ef13e1d834be17d996652a883557cff7f8325c9eb",
+    "generated_hpp": "6ae1e68c6b28c850f09bd5cce820e68de62154acd0e8662b777d2f74b8b9cc92",
+    "byte_range_half_open": [
+      428801,
+      435221
+    ],
+    "fb_sha256": "e46372c41b65a1eb5d85ff1f3effecc0395a0f2bbd2301728b90c453f267fdc9",
+    "strucpp_revision": "fcccfbdf53704fad1f5e71dd2a05d440b9028b47",
+    "header_set_sha256": "8e7b58d6d945a5de51c1508c90065ce2d7fcda1f32a804f730df7c2d222fb073",
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "compiler_args": [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O1",
+      "-DSTRUCPP_THREADED",
+      "-fno-gnu-unique",
+      "-I",
+      "outputs/plantarena_plc_20261221/build02/generated",
+      "-I",
+      "external/strucpp/src/runtime/include",
+      "outputs/plantarena_plc_20261221/block_v2/trial01/isolated.cpp",
+      "-o",
+      "outputs/plantarena_plc_20261221/block_v2/trial01/isolated"
+    ],
+    "unit_sha256": "18a58c793e41c0cbe994f8ea377111a858b344ea10ae64e59556698e94122f21",
+    "binary_sha256": "11c18116d0e6e3745276fb9c77e05b4d49bbd0258d2fedbf2a732905b7d071b5"
+  },
+  "harness_sha256": "23c4db9ae287a58361f63a722014c7eaba3c8906dd7e4237770a02f7b589ae7b",
+  "prior_harness_sha256": "8b8deb00e5b2bd9b05835d454a19be67e1197c65a708df3d0655c4cb250066ac",
+  "earlier": {
+    "inputs": "5047ee5fcbe7364f040b51c0efc0ed49cad735ff4c65a3e9f8d82c8f0c04e0e6",
+    "outputs": "3cab2bf9d27ffd16973e7c0eda49c86494c773beb2d5d8f3c12522515e89775d",
+    "report": "9768e41b570ac15a1391d2c853aa8f5d035d2b0b8ad5d181853ac77ffcbf7260",
+    "matched_cases": 38,
+    "matched_scans": 7108,
+    "identical_outputs": [
+      "nominal",
+      "no_raised",
+      "held_during_dose",
+      "start_not_empty",
+      "start_off_home",
+      "no_at_fill",
+      "head_busy_on_entry",
+      "high_during_dose",
+      "production_lost",
+      "mass_limit",
+      "low_stuck_true",
+      "no_tail_clear",
+      "missing_return",
+      "drain_lost_home",
+      "both_levels_after_permit",
+      "lost_home_after_permit",
+      "full_receiver",
+      "pump_failure",
+      "held_drain",
+      "both_levels_inhibit",
+      "held_permit",
+      "head_not_ready_after_permit"
+    ]
+  },
+  "inputs": [
+    "Enabled",
+    "Valid",
+    "AtFill",
+    "AtHome",
+    "Raised",
+    "CupHigh",
+    "WasteFree",
+    "CupLow",
+    "PumpFault",
+    "HeadQuiet",
+    "StationFree",
+    "ProductionOK",
+    "Held",
+    "HeadState",
+    "TotalKg",
+    "CupG",
+    "DrawG"
+  ],
+  "outputs": [
+    "Phase",
+    "Move",
+    "Failure",
+    "Destination",
+    "CupDoses",
+    "Blocked",
+    "Age",
+    "Dose",
+    "Drain",
+    "Permit"
+  ],
+  "outputs_prefix": [
+    "case_index",
+    "scan_index"
+  ],
+  "wire_order": [
+    "nominal",
+    "disabled_active",
+    "invalid_image",
+    "contradictory_position",
+    "no_raised",
+    "lost_raised",
+    "station_busy",
+    "held_during_dose",
+    "start_not_empty",
+    "start_off_home",
+    "no_at_fill",
+    "head_busy_on_entry",
+    "lost_at_fill",
+    "high_during_dose",
+    "production_lost",
+    "totalizer_reversal",
+    "mass_limit",
+    "dose_no_flow",
+    "low_stuck_true",
+    "lost_tail_position",
+    "no_tail_clear",
+    "discharging_on_return",
+    "missing_return",
+    "drain_lost_home",
+    "drain_head_busy",
+    "low_stuck_false",
+    "refill_after_permit",
+    "both_levels_after_permit",
+    "lost_home_after_permit",
+    "low_before_any_draw",
+    "full_receiver",
+    "pump_failure",
+    "held_drain",
+    "both_levels_inhibit",
+    "held_permit",
+    "premature_low",
+    "head_not_ready_after_permit",
+    "meter_moves_on_quiet_return",
+    "cup_out_of_range",
+    "draw_out_of_range",
+    "gram_residual_at_entry",
+    "draw_before_filling",
+    "head_before_filling",
+    "fill_mass_disagreement",
+    "draw_during_tail",
+    "quiet_meter_during_drain",
+    "no_measured_extraction",
+    "low_after_one_stroke",
+    "cup_stagnant",
+    "pump_meter_stagnant",
+    "offsetting_meter_errors",
+    "meter_moves_while_off",
+    "low_one_scan_early",
+    "low_lost_on_permit",
+    "cup_refills_switch_still_low",
+    "meter_increases_after_drain",
+    "meter_resets_after_drain",
+    "head_below_initial_total",
+    "next_package",
+    "pump_fault_after_drain",
+    "waste_full_after_drain",
+    "head_active_after_drain"
+  ],
+  "data_sha256": "77a3b623c9e03f407f79b7634d8d2da3b70572558457d03f1f5fd442df76c4fa",
+  "results_sha256": "5e4b79b84d06f9a8ca7c7d1420443613e23fc98ae4858f298975a2add43adf29",
+  "cases": {
+    "nominal": {
+      "scans": 350,
+      "trip_scan": null,
+      "failure": 0,
+      "first_permit": 325,
+      "permit_scans": 25,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": null,
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 349,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "v1": {
+        "trip_scan": null,
+        "failure": 0,
+        "drain_scans": 95,
+        "first_permit": 325,
+        "permit_scans": 25,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "disabled_active": {
+      "scans": 71,
+      "trip_scan": 67,
+      "failure": 1,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 17,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          67,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 67,
+        "CupG": 47,
+        "DrawG": 0,
+        "TotalKg": 0.047135333333333335,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 1,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 70,
+        "CupG": 55,
+        "DrawG": 0,
+        "TotalKg": 0.055453333333333334,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 1,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 67,
+        "failure": 1,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 1,
+      "first_change": 67
+    },
+    "invalid_image": {
+      "scans": 76,
+      "trip_scan": 72,
+      "failure": 2,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 22,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          72,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 72,
+        "CupG": 61,
+        "DrawG": 0,
+        "TotalKg": 0.06099866666666667,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 2,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 75,
+        "CupG": 69,
+        "DrawG": 0,
+        "TotalKg": 0.06931666666666667,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 2,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 72,
+        "failure": 2,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 1,
+      "first_change": 72
+    },
+    "contradictory_position": {
+      "scans": 68,
+      "trip_scan": 64,
+      "failure": 2,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 14,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          64,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 64,
+        "CupG": 39,
+        "DrawG": 0,
+        "TotalKg": 0.038817333333333336,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 2,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 67,
+        "CupG": 47,
+        "DrawG": 0,
+        "TotalKg": 0.047135333333333335,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 2,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 64,
+        "failure": 2,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 1,
+      "first_change": 64
+    },
+    "no_raised": {
+      "scans": 4,
+      "trip_scan": 0,
+      "failure": 3,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 0,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 0,
+        "CupG": 0,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 3,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 3,
+        "CupG": 0,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 3,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 0,
+        "failure": 3,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "lost_raised": {
+      "scans": 73,
+      "trip_scan": 69,
+      "failure": 3,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 19,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          69,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 69,
+        "CupG": 53,
+        "DrawG": 0,
+        "TotalKg": 0.052680666666666674,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 3,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 72,
+        "CupG": 61,
+        "DrawG": 0,
+        "TotalKg": 0.06099866666666667,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 3,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 69,
+        "failure": 3,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 1,
+      "first_change": 69
+    },
+    "station_busy": {
+      "scans": 85,
+      "trip_scan": 81,
+      "failure": 3,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 31,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          81,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 81,
+        "CupG": 86,
+        "DrawG": 0,
+        "TotalKg": 0.08595266666666668,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 3,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 84,
+        "CupG": 94,
+        "DrawG": 0,
+        "TotalKg": 0.09427066666666667,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 3,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 81,
+        "failure": 3,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 1,
+      "first_change": 81
+    },
+    "held_during_dose": {
+      "scans": 111,
+      "trip_scan": 107,
+      "failure": 3,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 57,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          107,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 107,
+        "CupG": 158,
+        "DrawG": 0,
+        "TotalKg": 0.15804200000000002,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 3,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 110,
+        "CupG": 166,
+        "DrawG": 0,
+        "TotalKg": 0.16636,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 3,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 107,
+        "failure": 3,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "start_not_empty": {
+      "scans": 4,
+      "trip_scan": 0,
+      "failure": 4,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 0,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 0,
+        "CupG": 50,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 4,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 3,
+        "CupG": 50,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 4,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 0,
+        "failure": 4,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "start_off_home": {
+      "scans": 4,
+      "trip_scan": 0,
+      "failure": 4,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 0,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 0,
+        "CupG": 0,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 4,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 3,
+        "CupG": 0,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 4,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 0,
+        "failure": 4,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "no_at_fill": {
+      "scans": 104,
+      "trip_scan": 100,
+      "failure": 5,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 0,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          100,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 100,
+        "CupG": 0,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 5,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 103,
+        "CupG": 0,
+        "DrawG": 0,
+        "TotalKg": 0.14695133333333335,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 5,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 100,
+        "failure": 5,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "head_busy_on_entry": {
+      "scans": 54,
+      "trip_scan": 50,
+      "failure": 6,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 0,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 50,
+        "CupG": 0,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": true,
+        "HeadState": 4,
+        "Phase": 9,
+        "Failure": 6,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 53,
+        "CupG": 8,
+        "DrawG": 0,
+        "TotalKg": 0.008318,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 6,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 50,
+        "failure": 6,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "lost_at_fill": {
+      "scans": 74,
+      "trip_scan": 70,
+      "failure": 7,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 20,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          70,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 70,
+        "CupG": 55,
+        "DrawG": 0,
+        "TotalKg": 0.055453333333333334,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 7,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 73,
+        "CupG": 64,
+        "DrawG": 0,
+        "TotalKg": 0.06377133333333333,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 7,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 70,
+        "failure": 7,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 1,
+      "first_change": 70
+    },
+    "high_during_dose": {
+      "scans": 78,
+      "trip_scan": 74,
+      "failure": 7,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 24,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          74,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 74,
+        "CupG": 67,
+        "DrawG": 0,
+        "TotalKg": 0.066544,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 7,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 77,
+        "CupG": 75,
+        "DrawG": 0,
+        "TotalKg": 0.074862,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 7,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 74,
+        "failure": 7,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "production_lost": {
+      "scans": 80,
+      "trip_scan": 76,
+      "failure": 7,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 26,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          76,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 76,
+        "CupG": 72,
+        "DrawG": 0,
+        "TotalKg": 0.07208933333333334,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 7,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 79,
+        "CupG": 80,
+        "DrawG": 0,
+        "TotalKg": 0.08040733333333334,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 7,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 76,
+        "failure": 7,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "totalizer_reversal": {
+      "scans": 84,
+      "trip_scan": 80,
+      "failure": 19,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 30,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          80,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 80,
+        "CupG": 83,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 19,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 83,
+        "CupG": 91,
+        "DrawG": 0,
+        "TotalKg": 0.09149800000000001,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 19,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 80,
+        "failure": 7,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 4,
+      "first_change": 80
+    },
+    "mass_limit": {
+      "scans": 94,
+      "trip_scan": 90,
+      "failure": 7,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 40,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          90,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 90,
+        "CupG": 300,
+        "DrawG": 0,
+        "TotalKg": 0.3,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 7,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 93,
+        "CupG": 300,
+        "DrawG": 0,
+        "TotalKg": 0.11922466666666667,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 7,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 90,
+        "failure": 7,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "dose_no_flow": {
+      "scans": 204,
+      "trip_scan": 200,
+      "failure": 7,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 150,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          200,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 200,
+        "CupG": 0,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 7,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 203,
+        "CupG": 0,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 7,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 200,
+        "failure": 7,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": [
+          200
+        ]
+      },
+      "changed_scans": 1,
+      "first_change": 200
+    },
+    "low_stuck_true": {
+      "scans": 144,
+      "trip_scan": 140,
+      "failure": 8,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 140,
+        "CupG": 250,
+        "DrawG": 0,
+        "TotalKg": 0.24954,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 8,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 143,
+        "CupG": 252,
+        "DrawG": 0,
+        "TotalKg": 0.25186575,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 4,
+        "Phase": 9,
+        "Failure": 8,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 140,
+        "failure": 8,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "lost_tail_position": {
+      "scans": 159,
+      "trip_scan": 155,
+      "failure": 8,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          155,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 155,
+        "CupG": 256,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 8,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 158,
+        "CupG": 256,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 8,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 155,
+        "failure": 8,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": [
+          155
+        ]
+      },
+      "changed_scans": 1,
+      "first_change": 155
+    },
+    "no_tail_clear": {
+      "scans": 244,
+      "trip_scan": 240,
+      "failure": 9,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          240,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 240,
+        "CupG": 256,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 4,
+        "Phase": 9,
+        "Failure": 9,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 243,
+        "CupG": 256,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 9,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 240,
+        "failure": 9,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "discharging_on_return": {
+      "scans": 210,
+      "trip_scan": 206,
+      "failure": 10,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          206,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 206,
+        "CupG": 256,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": false,
+        "HeadState": 4,
+        "Phase": 9,
+        "Failure": 10,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 209,
+        "CupG": 256,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 10,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 206,
+        "failure": 10,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 1,
+      "first_change": 206
+    },
+    "missing_return": {
+      "scans": 264,
+      "trip_scan": 260,
+      "failure": 11,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          260,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 260,
+        "CupG": 256,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 11,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 263,
+        "CupG": 251,
+        "DrawG": 5,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 11,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 260,
+        "failure": 11,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "drain_lost_home": {
+      "scans": 251,
+      "trip_scan": 247,
+      "failure": 12,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 17,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          247,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 247,
+        "CupG": 213,
+        "DrawG": 42,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 12,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 250,
+        "CupG": 208,
+        "DrawG": 48,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 12,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 247,
+        "failure": 12,
+        "drain_scans": 17,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "drain_head_busy": {
+      "scans": 248,
+      "trip_scan": 244,
+      "failure": 12,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 14,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          244,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 244,
+        "CupG": 221,
+        "DrawG": 35,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 12,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 247,
+        "CupG": 216,
+        "DrawG": 40,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 12,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 244,
+        "failure": 12,
+        "drain_scans": 14,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 1,
+      "first_change": 244
+    },
+    "low_stuck_false": {
+      "scans": 374,
+      "trip_scan": 325,
+      "failure": 24,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 24,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 373,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 24,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 370,
+        "failure": 14,
+        "drain_scans": 140,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 49,
+      "first_change": 325
+    },
+    "refill_after_permit": {
+      "scans": 336,
+      "trip_scan": 332,
+      "failure": 21,
+      "first_permit": 325,
+      "permit_scans": 7,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ],
+        [
+          332,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 332,
+        "CupG": 25,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 335,
+        "CupG": 22,
+        "DrawG": 238,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 332,
+        "failure": 15,
+        "drain_scans": 95,
+        "first_permit": 325,
+        "permit_scans": 7,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 4,
+      "first_change": 332
+    },
+    "both_levels_after_permit": {
+      "scans": 336,
+      "trip_scan": 332,
+      "failure": 15,
+      "first_permit": 325,
+      "permit_scans": 7,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ],
+        [
+          332,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 332,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 15,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 335,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 15,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 332,
+        "failure": 15,
+        "drain_scans": 95,
+        "first_permit": 325,
+        "permit_scans": 7,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "lost_home_after_permit": {
+      "scans": 343,
+      "trip_scan": 339,
+      "failure": 15,
+      "first_permit": 325,
+      "permit_scans": 14,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ],
+        [
+          339,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 339,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 15,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 342,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 15,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 339,
+        "failure": 15,
+        "drain_scans": 95,
+        "first_permit": 325,
+        "permit_scans": 14,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "low_before_any_draw": {
+      "scans": 235,
+      "trip_scan": 231,
+      "failure": 23,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          7
+        ],
+        [
+          231,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 231,
+        "CupG": 256,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 23,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 234,
+        "CupG": 256,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 23,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": 231,
+        "failure": 13,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 4,
+      "first_change": 231
+    },
+    "full_receiver": {
+      "scans": 380,
+      "trip_scan": null,
+      "failure": 0,
+      "first_permit": 375,
+      "permit_scans": 5,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          7
+        ],
+        [
+          280,
+          5
+        ],
+        [
+          375,
+          6
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": null,
+      "permit_image": {
+        "scan": 375,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 379,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "v1": {
+        "trip_scan": null,
+        "failure": 0,
+        "drain_scans": 95,
+        "first_permit": 375,
+        "permit_scans": 5,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "pump_failure": {
+      "scans": 340,
+      "trip_scan": null,
+      "failure": 0,
+      "first_permit": 335,
+      "permit_scans": 5,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          250,
+          7
+        ],
+        [
+          260,
+          5
+        ],
+        [
+          335,
+          6
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": null,
+      "permit_image": {
+        "scan": 335,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 339,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "v1": {
+        "trip_scan": null,
+        "failure": 0,
+        "drain_scans": 95,
+        "first_permit": 335,
+        "permit_scans": 5,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "held_drain": {
+      "scans": 335,
+      "trip_scan": null,
+      "failure": 0,
+      "first_permit": 330,
+      "permit_scans": 5,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          270,
+          7
+        ],
+        [
+          275,
+          5
+        ],
+        [
+          330,
+          6
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": null,
+      "permit_image": {
+        "scan": 330,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 334,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "v1": {
+        "trip_scan": null,
+        "failure": 0,
+        "drain_scans": 95,
+        "first_permit": 330,
+        "permit_scans": 5,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "both_levels_inhibit": {
+      "scans": 51,
+      "trip_scan": null,
+      "failure": 0,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 1,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": null,
+      "permit_image": null,
+      "final_image": {
+        "scan": 50,
+        "CupG": 0,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 2,
+        "Failure": 0,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": null,
+        "failure": 0,
+        "drain_scans": 0,
+        "first_permit": null,
+        "permit_scans": 0,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "held_permit": {
+      "scans": 338,
+      "trip_scan": null,
+      "failure": 0,
+      "first_permit": 325,
+      "permit_scans": 8,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": null,
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 337,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "v1": {
+        "trip_scan": null,
+        "failure": 0,
+        "drain_scans": 95,
+        "first_permit": 325,
+        "permit_scans": 8,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "premature_low": {
+      "scans": 237,
+      "trip_scan": 231,
+      "failure": 21,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 1,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          231,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 231,
+        "CupG": 256,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 236,
+        "CupG": 256,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": null,
+        "failure": 0,
+        "drain_scans": 1,
+        "first_permit": 231,
+        "permit_scans": 6,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 6,
+      "first_change": 231
+    },
+    "head_not_ready_after_permit": {
+      "scans": 332,
+      "trip_scan": null,
+      "failure": 0,
+      "first_permit": 325,
+      "permit_scans": 7,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": null,
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 331,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "v1": {
+        "trip_scan": null,
+        "failure": 0,
+        "drain_scans": 95,
+        "first_permit": 325,
+        "permit_scans": 7,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 0,
+      "first_change": null
+    },
+    "meter_moves_on_quiet_return": {
+      "scans": 333,
+      "trip_scan": 210,
+      "failure": 20,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          210,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 210,
+        "CupG": 256,
+        "DrawG": 0,
+        "TotalKg": 0.275742,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 20,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 332,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.275742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 20,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "v1": {
+        "trip_scan": null,
+        "failure": 0,
+        "drain_scans": 95,
+        "first_permit": 325,
+        "permit_scans": 8,
+        "quiet_destination_scans": []
+      },
+      "changed_scans": 123,
+      "first_change": 210
+    },
+    "cup_out_of_range": {
+      "scans": 64,
+      "trip_scan": 60,
+      "failure": 17,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 10,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          60,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 60,
+        "CupG": 351,
+        "DrawG": 0,
+        "TotalKg": 0.027726666666666667,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 17,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 63,
+        "CupG": 36,
+        "DrawG": 0,
+        "TotalKg": 0.03604466666666667,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 17,
+        "Destination": 1,
+        "Permit": 0
+      }
+    },
+    "draw_out_of_range": {
+      "scans": 262,
+      "trip_scan": 258,
+      "failure": 17,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 28,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          258,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 258,
+        "CupG": 186,
+        "DrawG": 65535,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 17,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 261,
+        "CupG": 178,
+        "DrawG": 78,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 17,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "gram_residual_at_entry": {
+      "scans": 4,
+      "trip_scan": 0,
+      "failure": 18,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 0,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 0,
+        "CupG": 1,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 18,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 3,
+        "CupG": 0,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 18,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "draw_before_filling": {
+      "scans": 14,
+      "trip_scan": 10,
+      "failure": 18,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 0,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          10,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 10,
+        "CupG": 0,
+        "DrawG": 1,
+        "TotalKg": 0.0,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 18,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 13,
+        "CupG": 0,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 18,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "head_before_filling": {
+      "scans": 23,
+      "trip_scan": 19,
+      "failure": 18,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 0,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          19,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 19,
+        "CupG": 0,
+        "DrawG": 0,
+        "TotalKg": 0.001,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 18,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 22,
+        "CupG": 0,
+        "DrawG": 0,
+        "TotalKg": 0.0,
+        "CupLow": true,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 18,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "fill_mass_disagreement": {
+      "scans": 104,
+      "trip_scan": 100,
+      "failure": 19,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 50,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          100,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 100,
+        "CupG": 140,
+        "DrawG": 0,
+        "TotalKg": 0.13863333333333333,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 19,
+        "Destination": 1,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 103,
+        "CupG": 147,
+        "DrawG": 0,
+        "TotalKg": 0.14695133333333335,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 9,
+        "Failure": 19,
+        "Destination": 1,
+        "Permit": 0
+      }
+    },
+    "draw_during_tail": {
+      "scans": 184,
+      "trip_scan": 180,
+      "failure": 19,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 0,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          180,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 180,
+        "CupG": 256,
+        "DrawG": 1,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 19,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 183,
+        "CupG": 256,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": false,
+        "AtFill": true,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 19,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "quiet_meter_during_drain": {
+      "scans": 259,
+      "trip_scan": 255,
+      "failure": 20,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 25,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          255,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 255,
+        "CupG": 193,
+        "DrawG": 62,
+        "TotalKg": 0.256742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 20,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 258,
+        "CupG": 186,
+        "DrawG": 70,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 20,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "no_measured_extraction": {
+      "scans": 235,
+      "trip_scan": 231,
+      "failure": 21,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 1,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          231,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 231,
+        "CupG": 256,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 234,
+        "CupG": 246,
+        "DrawG": 10,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "low_after_one_stroke": {
+      "scans": 235,
+      "trip_scan": 231,
+      "failure": 23,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 1,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          231,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 231,
+        "CupG": 253,
+        "DrawG": 2,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 23,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 234,
+        "CupG": 246,
+        "DrawG": 10,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 23,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "cup_stagnant": {
+      "scans": 236,
+      "trip_scan": 232,
+      "failure": 21,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 2,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          232,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 232,
+        "CupG": 256,
+        "DrawG": 5,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 235,
+        "CupG": 243,
+        "DrawG": 12,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "pump_meter_stagnant": {
+      "scans": 236,
+      "trip_scan": 232,
+      "failure": 21,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 2,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          232,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 232,
+        "CupG": 251,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 235,
+        "CupG": 243,
+        "DrawG": 12,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "offsetting_meter_errors": {
+      "scans": 236,
+      "trip_scan": 232,
+      "failure": 21,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 2,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          232,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 232,
+        "CupG": 249,
+        "DrawG": 7,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 235,
+        "CupG": 243,
+        "DrawG": 12,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "meter_moves_while_off": {
+      "scans": 236,
+      "trip_scan": 232,
+      "failure": 22,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 1,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          231,
+          7
+        ],
+        [
+          232,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 232,
+        "CupG": 253,
+        "DrawG": 3,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 22,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 235,
+        "CupG": 253,
+        "DrawG": 3,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 22,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "low_one_scan_early": {
+      "scans": 328,
+      "trip_scan": 324,
+      "failure": 23,
+      "first_permit": null,
+      "permit_scans": 0,
+      "dose_scans": 90,
+      "drain_scans": 94,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          324,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 324,
+        "CupG": 21,
+        "DrawG": 235,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 23,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": null,
+      "final_image": {
+        "scan": 327,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 23,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "low_lost_on_permit": {
+      "scans": 333,
+      "trip_scan": 329,
+      "failure": 24,
+      "first_permit": 325,
+      "permit_scans": 4,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ],
+        [
+          329,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 329,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": false,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 24,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 332,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 24,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "cup_refills_switch_still_low": {
+      "scans": 341,
+      "trip_scan": 337,
+      "failure": 21,
+      "first_permit": 325,
+      "permit_scans": 12,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ],
+        [
+          337,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 337,
+        "CupG": 25,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 340,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "meter_increases_after_drain": {
+      "scans": 341,
+      "trip_scan": 337,
+      "failure": 21,
+      "first_permit": 325,
+      "permit_scans": 12,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ],
+        [
+          337,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 337,
+        "CupG": 20,
+        "DrawG": 237,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 340,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "meter_resets_after_drain": {
+      "scans": 341,
+      "trip_scan": 337,
+      "failure": 21,
+      "first_permit": 325,
+      "permit_scans": 12,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ],
+        [
+          337,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 337,
+        "CupG": 20,
+        "DrawG": 0,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 340,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 21,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "head_below_initial_total": {
+      "scans": 342,
+      "trip_scan": 338,
+      "failure": 17,
+      "first_permit": 325,
+      "permit_scans": 13,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ],
+        [
+          338,
+          9
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": {
+        "scan": 338,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": -0.002,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 17,
+        "Destination": 0,
+        "Permit": 0
+      },
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 341,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 9,
+        "Failure": 17,
+        "Destination": 0,
+        "Permit": 0
+      }
+    },
+    "next_package": {
+      "scans": 350,
+      "trip_scan": null,
+      "failure": 0,
+      "first_permit": 325,
+      "permit_scans": 25,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": null,
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 349,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.305742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": false,
+        "HeadState": 2,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      }
+    },
+    "pump_fault_after_drain": {
+      "scans": 350,
+      "trip_scan": null,
+      "failure": 0,
+      "first_permit": 325,
+      "permit_scans": 25,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": null,
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 349,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      }
+    },
+    "waste_full_after_drain": {
+      "scans": 350,
+      "trip_scan": null,
+      "failure": 0,
+      "first_permit": 325,
+      "permit_scans": 25,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": null,
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 349,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      }
+    },
+    "head_active_after_drain": {
+      "scans": 350,
+      "trip_scan": null,
+      "failure": 0,
+      "first_permit": 325,
+      "permit_scans": 25,
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ]
+      ],
+      "quiet_destination_scans": [],
+      "fault_image": null,
+      "permit_image": {
+        "scan": 325,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": true,
+        "HeadState": 1,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      },
+      "final_image": {
+        "scan": 349,
+        "CupG": 20,
+        "DrawG": 236,
+        "TotalKg": 0.255742,
+        "CupLow": true,
+        "AtHome": true,
+        "AtFill": false,
+        "HeadQuiet": false,
+        "HeadState": 4,
+        "Phase": 6,
+        "Failure": 0,
+        "Destination": 0,
+        "Permit": 1
+      }
+    }
+  },
+  "scans": 12862,
+  "errors": {},
+  "checks_passed": true,
+  "failure_codes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    15,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "whole_testbed_qualified": false,
+  "physical_qualification": false,
+  "customer_release": false
+}

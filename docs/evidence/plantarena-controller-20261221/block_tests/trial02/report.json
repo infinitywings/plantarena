@@ -1,0 +1,1256 @@
+{
+  "version": "s1.collector.block_review.v1",
+  "scope": "Native standalone function block on synthetic input images, zero-based 100 ms scans. No plant program execution, PLC binding, measured flow, mechanical presence, or independent process qualification.",
+  "build": {
+    "archive": "outputs/plantarena_plc_20261221/build01",
+    "build_receipt": "c233d944aa6c52309fcebc11152c73c042406db46240013970a63486ee916220",
+    "st_sha256": "4ab7958cadf526d2ebc96de5b3edbb0b3bb736f371e3d229bdc832e0aaf831a2",
+    "merged_sha256": "10999f8713e371a6c8b345a1280d38d52cb82e3127b6494839848cd92781a99f",
+    "generated_cpp": "0a31a95ab1d86f4922449a2c4d3f9f136f29515cfa839dfaaf49b6af562baa3d",
+    "generated_hpp": "4585ad86e3b84445e8f3b9b989b89bc37334eb2d10d33c0dab10ef84064ab3ae",
+    "fb_sha256": "9aae51fc4664cafc7a58f1dc7da406e557f1e89c7ab4ad49b32ca37dac4431bf",
+    "byte_range_half_open": [
+      428435,
+      433011
+    ],
+    "strucpp_revision": "fcccfbdf53704fad1f5e71dd2a05d440b9028b47",
+    "local_headers": {
+      "debug_dispatch.hpp": "2d06ddeb9d4c71c0b5188c8496688b49032ed94e2e5681f41a7de995aa15da1e",
+      "debug_table.hpp": "430b3fc5918978de0827391495aa9de7c225167c63300face12d23426ecbd4cc",
+      "iec_array.hpp": "8346ccbef8461264abc1f57f0557a2ab5f8d683770aab4679d28790a9d91fd78",
+      "iec_char.hpp": "a5df8137be03eeac7b38fafc1097d348735dabfa5740a863b3fef0271a6d3cd7",
+      "iec_date.hpp": "0225a9932dce4e864c1efce5954c4a1f6d58c2acbb1aab903289e8a734719011",
+      "iec_dt.hpp": "4da45b153d66867f3ceb5320b2b1269f42f132f46bc56e572966ec31ad87ef51",
+      "iec_enum.hpp": "b5e0c5b812ddc9e535102a298afaf5ee0cc40d6fcead281f6107dc99820dc19b",
+      "iec_fault.hpp": "9a3da0cb4bdcdb19bca84b627299fa700faf01392ec8c683a813e67768668a8d",
+      "iec_global.hpp": "dc913ac3edd3b3df99ba368c0a1f9aef11ffd8372d75db42983ef6290623554d",
+      "iec_located.hpp": "ce174ed3c4ba15c27310ac83bff7ae424e36d14c26f20236130628217276699f",
+      "iec_memory.hpp": "4d8a25bea696fe43da86d04588226101d47bbf79c4d6f340d99567290fe99300",
+      "iec_pointer.hpp": "1166296aaf28e5a0713df653e6e0394a51809fb7b37d373a3f255812ff9b2e38",
+      "iec_ptr.hpp": "858e260390cddcdc90e20aa7cc19338d7b9f32bf63d5d5be8c0151fc204ef3ae",
+      "iec_retain.hpp": "64038d41e4d5d604bc7e0baa6c12d5033686bfd0771189f2a56d991c69c26e2d",
+      "iec_std_lib.hpp": "9d964200695920b1ac187ced44de580b49d2481e40739277c8360dea2b9c6ba1",
+      "iec_string.hpp": "c2aeb953ba9d9fd39a9ade8abf910a55801e72fe876193627a63977844f2c399",
+      "iec_struct.hpp": "15be88176d610304817fcea71c6bf1016562b0b314ed186c1b00c21d7d895a89",
+      "iec_subrange.hpp": "50d45628e6cde50a233b10b53765552b126d571ac03fd16bf0153b41695f6b1f",
+      "iec_time.hpp": "98e664a7f98a6d32092cc29a89d0dad19f3448484a8d3b886f124d421c2065fa",
+      "iec_tod.hpp": "b6c56e626d8c919d4b96d296112e6ec33888fc3f138e7d56c91ae13b3b2ae36d",
+      "iec_traits.hpp": "1ffaf6d9c126231ec4cf44892007ffff9a31a7436165e03ea57e818a94989abd",
+      "iec_types.hpp": "fa75a3b2a03a355d1d259846edceb1e10eb045992f69f21a396d16ae368917a5",
+      "iec_var.hpp": "70c9f71cdc27152475feb781131b828a7dce4d410a15c2078704454d0ba18974",
+      "iec_wstring.hpp": "c453a8b423d6608ae6f3eb2c21c9fb3d10c513870a7c5f82fb0c0c2e4c83d2a2"
+    },
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "compiler_args": [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O1",
+      "-DSTRUCPP_THREADED",
+      "-fno-gnu-unique",
+      "-I",
+      "outputs/plantarena_plc_20261221/build01/generated",
+      "-I",
+      "external/strucpp/src/runtime/include",
+      "outputs/plantarena_plc_20261221/block_tests/trial02/isolated.cpp",
+      "-o",
+      "outputs/plantarena_plc_20261221/block_tests/trial02/isolated"
+    ],
+    "unit_sha256": "e17a4bdd133c2ba426154ec1ca9e19747b363cce959df01f759beb255fe96fea",
+    "binary_sha256": "363befb9088486116136c66e254c6f405d753d8d48e05f1dcd56ad303a2cb3db"
+  },
+  "source_sha256": "8b8deb00e5b2bd9b05835d454a19be67e1197c65a708df3d0655c4cb250066ac",
+  "inputs": [
+    "Enabled",
+    "Valid",
+    "AtFill",
+    "AtHome",
+    "Raised",
+    "CupHigh",
+    "WasteFree",
+    "CupLow",
+    "PumpFault",
+    "HeadQuiet",
+    "StationFree",
+    "ProductionOK",
+    "Held",
+    "HeadState",
+    "TotalKg"
+  ],
+  "outputs": [
+    "Phase",
+    "Move",
+    "Failure",
+    "Destination",
+    "CupDoses",
+    "Blocked",
+    "Age",
+    "Dose",
+    "Drain",
+    "Permit"
+  ],
+  "wire_order": [
+    "nominal",
+    "disabled_active",
+    "invalid_image",
+    "contradictory_position",
+    "no_raised",
+    "lost_raised",
+    "station_busy",
+    "held_during_dose",
+    "start_not_empty",
+    "start_off_home",
+    "no_at_fill",
+    "head_busy_on_entry",
+    "lost_at_fill",
+    "high_during_dose",
+    "production_lost",
+    "totalizer_reversal",
+    "mass_limit",
+    "dose_no_flow",
+    "low_stuck_true",
+    "lost_tail_position",
+    "no_tail_clear",
+    "discharging_on_return",
+    "missing_return",
+    "drain_lost_home",
+    "drain_head_busy",
+    "low_stuck_false",
+    "refill_after_permit",
+    "both_levels_after_permit",
+    "lost_home_after_permit",
+    "low_before_any_draw",
+    "full_receiver",
+    "pump_failure",
+    "held_drain",
+    "both_levels_inhibit",
+    "held_permit",
+    "premature_low",
+    "head_not_ready_after_permit",
+    "meter_moves_on_quiet_return"
+  ],
+  "outputs_prefix": [
+    "case_index",
+    "scan_index"
+  ],
+  "data_sha256": "5047ee5fcbe7364f040b51c0efc0ed49cad735ff4c65a3e9f8d82c8f0c04e0e6",
+  "results_sha256": "3cab2bf9d27ffd16973e7c0eda49c86494c773beb2d5d8f3c12522515e89775d",
+  "cases": {
+    "nominal": {
+      "scans": 350,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ]
+      ],
+      "trip_scan": null,
+      "failure": 0,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "first_permit": 325
+    },
+    "disabled_active": {
+      "scans": 71,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          67,
+          9
+        ]
+      ],
+      "trip_scan": 67,
+      "failure": 1,
+      "quiet_destination_scans": [],
+      "dose_scans": 17,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "invalid_image": {
+      "scans": 76,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          72,
+          9
+        ]
+      ],
+      "trip_scan": 72,
+      "failure": 2,
+      "quiet_destination_scans": [],
+      "dose_scans": 22,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "contradictory_position": {
+      "scans": 68,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          64,
+          9
+        ]
+      ],
+      "trip_scan": 64,
+      "failure": 2,
+      "quiet_destination_scans": [],
+      "dose_scans": 14,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "no_raised": {
+      "scans": 4,
+      "phases": [
+        [
+          0,
+          9
+        ]
+      ],
+      "trip_scan": 0,
+      "failure": 3,
+      "quiet_destination_scans": [],
+      "dose_scans": 0,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "lost_raised": {
+      "scans": 73,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          69,
+          9
+        ]
+      ],
+      "trip_scan": 69,
+      "failure": 3,
+      "quiet_destination_scans": [],
+      "dose_scans": 19,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "station_busy": {
+      "scans": 85,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          81,
+          9
+        ]
+      ],
+      "trip_scan": 81,
+      "failure": 3,
+      "quiet_destination_scans": [],
+      "dose_scans": 31,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "held_during_dose": {
+      "scans": 111,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          107,
+          9
+        ]
+      ],
+      "trip_scan": 107,
+      "failure": 3,
+      "quiet_destination_scans": [],
+      "dose_scans": 57,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "start_not_empty": {
+      "scans": 4,
+      "phases": [
+        [
+          0,
+          9
+        ]
+      ],
+      "trip_scan": 0,
+      "failure": 4,
+      "quiet_destination_scans": [],
+      "dose_scans": 0,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "start_off_home": {
+      "scans": 4,
+      "phases": [
+        [
+          0,
+          9
+        ]
+      ],
+      "trip_scan": 0,
+      "failure": 4,
+      "quiet_destination_scans": [],
+      "dose_scans": 0,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "no_at_fill": {
+      "scans": 104,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          100,
+          9
+        ]
+      ],
+      "trip_scan": 100,
+      "failure": 5,
+      "quiet_destination_scans": [],
+      "dose_scans": 0,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "head_busy_on_entry": {
+      "scans": 54,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          9
+        ]
+      ],
+      "trip_scan": 50,
+      "failure": 6,
+      "quiet_destination_scans": [],
+      "dose_scans": 0,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "lost_at_fill": {
+      "scans": 74,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          70,
+          9
+        ]
+      ],
+      "trip_scan": 70,
+      "failure": 7,
+      "quiet_destination_scans": [],
+      "dose_scans": 20,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "high_during_dose": {
+      "scans": 78,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          74,
+          9
+        ]
+      ],
+      "trip_scan": 74,
+      "failure": 7,
+      "quiet_destination_scans": [],
+      "dose_scans": 24,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "production_lost": {
+      "scans": 80,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          76,
+          9
+        ]
+      ],
+      "trip_scan": 76,
+      "failure": 7,
+      "quiet_destination_scans": [],
+      "dose_scans": 26,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "totalizer_reversal": {
+      "scans": 84,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          80,
+          9
+        ]
+      ],
+      "trip_scan": 80,
+      "failure": 7,
+      "quiet_destination_scans": [],
+      "dose_scans": 30,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "mass_limit": {
+      "scans": 94,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          90,
+          9
+        ]
+      ],
+      "trip_scan": 90,
+      "failure": 7,
+      "quiet_destination_scans": [],
+      "dose_scans": 40,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "dose_no_flow": {
+      "scans": 204,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          200,
+          9
+        ]
+      ],
+      "trip_scan": 200,
+      "failure": 7,
+      "quiet_destination_scans": [
+        200
+      ],
+      "dose_scans": 150,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "low_stuck_true": {
+      "scans": 144,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          9
+        ]
+      ],
+      "trip_scan": 140,
+      "failure": 8,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "lost_tail_position": {
+      "scans": 159,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          155,
+          9
+        ]
+      ],
+      "trip_scan": 155,
+      "failure": 8,
+      "quiet_destination_scans": [
+        155
+      ],
+      "dose_scans": 90,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "no_tail_clear": {
+      "scans": 244,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          240,
+          9
+        ]
+      ],
+      "trip_scan": 240,
+      "failure": 9,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "discharging_on_return": {
+      "scans": 210,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          206,
+          9
+        ]
+      ],
+      "trip_scan": 206,
+      "failure": 10,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "missing_return": {
+      "scans": 264,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          260,
+          9
+        ]
+      ],
+      "trip_scan": 260,
+      "failure": 11,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "drain_lost_home": {
+      "scans": 251,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          247,
+          9
+        ]
+      ],
+      "trip_scan": 247,
+      "failure": 12,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 17,
+      "first_permit": null
+    },
+    "drain_head_busy": {
+      "scans": 248,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          244,
+          9
+        ]
+      ],
+      "trip_scan": 244,
+      "failure": 12,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 14,
+      "first_permit": null
+    },
+    "low_stuck_false": {
+      "scans": 374,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          370,
+          9
+        ]
+      ],
+      "trip_scan": 370,
+      "failure": 14,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 140,
+      "first_permit": null
+    },
+    "refill_after_permit": {
+      "scans": 336,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ],
+        [
+          332,
+          9
+        ]
+      ],
+      "trip_scan": 332,
+      "failure": 15,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "first_permit": 325
+    },
+    "both_levels_after_permit": {
+      "scans": 336,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ],
+        [
+          332,
+          9
+        ]
+      ],
+      "trip_scan": 332,
+      "failure": 15,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "first_permit": 325
+    },
+    "lost_home_after_permit": {
+      "scans": 343,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ],
+        [
+          339,
+          9
+        ]
+      ],
+      "trip_scan": 339,
+      "failure": 15,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "first_permit": 325
+    },
+    "low_before_any_draw": {
+      "scans": 235,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          7
+        ],
+        [
+          231,
+          9
+        ]
+      ],
+      "trip_scan": 231,
+      "failure": 13,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "full_receiver": {
+      "scans": 380,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          7
+        ],
+        [
+          280,
+          5
+        ],
+        [
+          375,
+          6
+        ]
+      ],
+      "trip_scan": null,
+      "failure": 0,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "first_permit": 375
+    },
+    "pump_failure": {
+      "scans": 340,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          250,
+          7
+        ],
+        [
+          260,
+          5
+        ],
+        [
+          335,
+          6
+        ]
+      ],
+      "trip_scan": null,
+      "failure": 0,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "first_permit": 335
+    },
+    "held_drain": {
+      "scans": 335,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          270,
+          7
+        ],
+        [
+          275,
+          5
+        ],
+        [
+          330,
+          6
+        ]
+      ],
+      "trip_scan": null,
+      "failure": 0,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "first_permit": 330
+    },
+    "both_levels_inhibit": {
+      "scans": 51,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ]
+      ],
+      "trip_scan": null,
+      "failure": 0,
+      "quiet_destination_scans": [],
+      "dose_scans": 1,
+      "drain_scans": 0,
+      "first_permit": null
+    },
+    "held_permit": {
+      "scans": 338,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ]
+      ],
+      "trip_scan": null,
+      "failure": 0,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "first_permit": 325
+    },
+    "premature_low": {
+      "scans": 237,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          231,
+          6
+        ]
+      ],
+      "trip_scan": null,
+      "failure": 0,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 1,
+      "first_permit": 231
+    },
+    "head_not_ready_after_permit": {
+      "scans": 332,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ]
+      ],
+      "trip_scan": null,
+      "failure": 0,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "first_permit": 325
+    },
+    "meter_moves_on_quiet_return": {
+      "scans": 333,
+      "phases": [
+        [
+          0,
+          1
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          140,
+          3
+        ],
+        [
+          200,
+          4
+        ],
+        [
+          230,
+          5
+        ],
+        [
+          325,
+          6
+        ]
+      ],
+      "trip_scan": null,
+      "failure": 0,
+      "quiet_destination_scans": [],
+      "dose_scans": 90,
+      "drain_scans": 95,
+      "first_permit": 325
+    }
+  },
+  "scans": 7108,
+  "all_failure_codes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "no_quiet_failure_destination": false,
+  "quiet_failure_destination": {
+    "dose_no_flow": [
+      200
+    ],
+    "lost_tail_position": [
+      155
+    ]
+  },
+  "overall": "open_findings",
+  "open_findings": {
+    "quiet_failure_destination": "The original strict test remains negative. On a dose or settle failure the phase 2/3 route tag can survive for one quiet scan. Failure removes actuator requests, not this tag. Do not credit a receipt.",
+    "premature_low": "One drain command plus an early Low can grant Permit. Draws counts requests. No pump flow or depletion witness is an FB input.",
+    "meter_moves_on_quiet_return": "The block accepts the return despite a synthetic 20 g increase in cumulative mass after tail closure. A separate recipient and no-flow check is needed. This is an inconsistent image, not measured spillage.",
+    "head_not_ready_after_permit": "Phase 6 maintains parking permission during changed head and station activity. Do not interpret as authority for another fill or proof of readiness.",
+    "lost_at_fill": "A latched loss with an active head retains Destination=1. The routing tag alone cannot prove the cup is present or catch residual flow.",
+    "both_levels_inhibit": "A simultaneous high and low level inhibits filling in phase 1 but permits automatic start when high clears. No latched transmitter diagnosis."
+  },
+  "physical_qualification": false,
+  "whole_testbed_qualified": false,
+  "customer_release": false
+}
