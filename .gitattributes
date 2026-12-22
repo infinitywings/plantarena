@@ -18,6 +18,8 @@ models/**/ProjectSettings.bin binary
 
 # Curated experiment evidence must retain the exact bytes in its SHA-256 manifest.
 docs/evidence/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve the terminal blank line in the two byte-pinned Isaac exports.
+docs/evidence/plantarena-diagnostic-20261221/**/scene.usda -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 # This generated C excerpt retains the original blank-line spaces for its hash.
 docs/evidence/wet-transient-20261029/fmi_interface_inspection_v1/event_indicators.c.txt -whitespace
 # Generated diagnostics/plot paths retain exact source bytes for their manifests.

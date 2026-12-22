@@ -1,0 +1,1392 @@
+{
+  "scope": "Selected historical intervals in the original S1 campaign. No solver identification, physical clock certification, new simulation or re-adjudication.",
+  "archive": "outputs/s1_speed_20261213/optimized/campaign/run02/attempt_1",
+  "whole_testbed_qualified": false,
+  "formal_rank": null,
+  "method": "Inclusive frame endpoints. Right and trapezoid integrate velocity components in the recorded coordinates using manager time. Residuals are norms of vector differences. Q502 uses child minus parent on the joint axis. Time in seconds.",
+  "evidence": {
+    "reader_sha256": "64e82a2491ae56e7d90405da3742f68505222273ba326a5faf2ab6261434f508",
+    "whole_file_sha256": {
+      "manifest.json": "225c607fa2065d4e0e66d221e3e54bde02de3bae7204f8d3ca25e373c23301a0",
+      "packaging.usda": "50c31f630166cfa47c6da0cbd57b0e4a9dedf46d6314c6d17d157be88825eebe",
+      "clock_driver_checks.json": "88354a0688096f312eec506e755e54e57b77c06e09a67c4212f6ca4349c8c6c0",
+      "q502_hardware.json": "1170cec9d120d34cb710e2e5cca16412686411d69074686084740b6cd0af4cd5",
+      "inspection_history.json": "33817642cf490cbd25aadbdc69f32c2b5c9f827df73d55e7dd1cb8c9676353b0",
+      "retainer_events.json": "92aab1a9f0b52e8cc2f65766af75c0b2fa615c11a0252a6574e6b052b0f2c14d",
+      "lid_events.json": "11e0f90fcce2354d0b63adc66dcea6f5d60f18a5f87bc87b912d270b91ed991f",
+      "robot_motion_events.json": "4307fa9d014621c6b1d58cda626bd2d9bc2ae4f025e69cc6bbe2b83e0601d95c",
+      "result.json": "39be3004e6afe3f6be3cb70d72391457eec5b3ce8c0dead22f674d8c6b030f23"
+    },
+    "archived_source_sha256": {
+      "sim/materialflow/native_robot_cycle.py": "c7ef8eb9712b785ce6b02bda83920753fba906390ef261e08ee0a00b6f261c8a",
+      "sim/materialflow/native_robot_loading.py": "253ba0c65500e5466ca2791339e263f9ca2c2e23d63e9f90b6d824ea121e4a55",
+      "sim/materialflow/native_q502.py": "a4fabf887e37d555af9c8d581a4000349e6560311563c3939132b0972f2ea25c",
+      "sim/materialflow/cell_plc.py": "1919bed6acefd1e06bd836d2ba6d389f19503e42494faaad5ca05911a51bde86",
+      "sim/materialflow/frame_fastpath.py": "c5ad7290dc0ca390dc2fe5d2f36666cf02cf1cb83862db91f7dacd1b67cd8d41",
+      "sim/materialflow/capping.py": "491d71a463a2ec80dae9c826a8703cf21f58d99466b952ee62f6a45fdcaa0f64",
+      "sim/materialflow/joint_encoder.py": "5b1b1c8eea9db8580c286b6cc242c25508a7f8f6f64b6dd0600fd67bd9784b14",
+      "sim/materialflow/s1_fast_read.py": "3ae61aa4407df62b191a118c580fe387f27303f7ab72c53c83def513976d7f54",
+      "sim/materialflow/s1_delta.py": "fc219484d4dfd0bb84474c51777ec744e95c6617ae41c5131acfaef2d58820da",
+      "plc/robot_cell/RobotCellControl.st": "69eddd9272594e5e242d6a1ce9b1f6b235eb32ec75ea77497384201c1cba2b84"
+    },
+    "decompressed_prefixes": {
+      "q502_physics_witnesses.jsonl.gz": {
+        "first_line": 1,
+        "last_line": 48930,
+        "sha256": "96c0f694f1496c53f533e37849921a1935cce059769e68e1d97ded8925c03486"
+      },
+      "capper_physics_witnesses.jsonl.gz": {
+        "first_line": 1,
+        "last_line": 26156,
+        "sha256": "d18b24fa54b258b0ae74a05c296df248d30e1d67c678ae19649deb4da690d268"
+      },
+      "handling_physics_witnesses.delta.jsonl.gz": {
+        "first_line": 1,
+        "last_line": 24852,
+        "sha256": "136bad060dd410ab878c74cd50ed9c58c8f107d91f980e2d2f09cc0a25f7a3bc"
+      },
+      "trace.delta.jsonl.gz": {
+        "first_line": 1,
+        "last_line": 100,
+        "sha256": "9d75a1a1582b217ab1ecfe6d9de85aaa383a8ffebffb1d5ea99cc7528601cc0c"
+      }
+    }
+  },
+  "gates": {
+    "manager": "native_robot_cycle.py:499,663-667,726-732,967-970,1171-1177 creates a fresh stage and checks manager time, render count and wet alignment. No raw callback dt.",
+    "belt": "native_robot_cycle.py:908,934 uses dt-scaled contacts and solver body speed for stopped indications. The static tare and 10 Hz travel comparisons are diagnostics.",
+    "cap": "frame_fastpath.py:135-136 and capping.py:110-124 use solver relative speed <20 mm/s at armed, seated unload. The preceding 49 intervals are a comparison window only.",
+    "robot": "native_robot_loading.py:257-275 uses encoder difference plus pose and dwell for motion completion. Flange and carrier integrals are diagnostic. Body speed is separate for pickup and Q502 stop indications at lines 320,330,342.",
+    "proof": "native_q502.py:337,343-375,408 and cell_plc.py:274-280 bind FineZ encoder rate to damping and the PLC. RobotCellControl.st:610-651 uses position for travel and a 600 tick proof hold with 2 +/- 0.15 N pull, |FineVel| <=1 mm/s and body speed <=10 mm/s. Other checks include identity, support, displacement and gap. The solver rate comparison is hypothetical. No replacement of the actual PLC input."
+  },
+  "clock": {
+    "authored_hz": 120,
+    "physics_callback_dt_s": null,
+    "registered_scene_dt_s": null,
+    "solver_type": null,
+    "driver_checks": [
+      {
+        "manual_dt_s": 0.008333333333333304,
+        "manual_steps": 1,
+        "render_extra_steps": 0
+      },
+      {
+        "manual_dt_s": 0.008333333333333304,
+        "manual_steps": 1,
+        "render_extra_steps": 0
+      },
+      {
+        "manual_dt_s": 0.008333333333333304,
+        "manual_steps": 1,
+        "render_extra_steps": 0
+      }
+    ]
+  },
+  "interpretation": "Contact support and transport in the opening interval are coarse time checks only. Solver velocity and pose may disagree by different amounts across joints. This does not identify the physical step duration.",
+  "belt": {
+    "A008": {
+      "seconds": [
+        0.1,
+        10
+      ],
+      "samples": 100,
+      "tare_kg": 0.11206080000000002,
+      "support_over_mg": [
+        0.9999717243846794,
+        1.0000001897447348,
+        1.000023558449847
+      ]
+    },
+    "A000": {
+      "frames": [
+        60,
+        600
+      ],
+      "seconds": [
+        0.5,
+        5.0
+      ],
+      "intervals": 45,
+      "unit": "mm",
+      "pose_delta": [
+        -181.3955307006836
+      ],
+      "right": [
+        -179.99998070299625
+      ],
+      "trapezoid": [
+        -179.99998033046722
+      ],
+      "pose_norm": 181.3955307006836,
+      "trapezoid_norm": 179.99998033046722,
+      "right_residual_norm": 1.3955499976873398,
+      "trapezoid_residual_norm": 1.3955503702163696
+    },
+    "B008": {
+      "seconds": [
+        0.1,
+        10
+      ],
+      "samples": 100,
+      "tare_kg": 0.11206080000000002,
+      "support_over_mg": [
+        0.99999601482526,
+        1.0000000270855345,
+        1.0000026296327396
+      ]
+    },
+    "B000": {
+      "frames": [
+        60,
+        600
+      ],
+      "seconds": [
+        0.5,
+        5.0
+      ],
+      "intervals": 45,
+      "unit": "mm",
+      "pose_delta": [
+        -181.3955307006836
+      ],
+      "right": [
+        -179.99998107552528
+      ],
+      "trapezoid": [
+        -179.99998088926077
+      ],
+      "pose_norm": 181.3955307006836,
+      "trapezoid_norm": 179.99998088926077,
+      "right_residual_norm": 1.39554962515831,
+      "trapezoid_residual_norm": 1.3955498114228249
+    }
+  },
+  "cap": {
+    "transit": {
+      "frames": [
+        11612,
+        11814
+      ],
+      "seconds": [
+        96.76666666666667,
+        98.45
+      ],
+      "intervals": 202,
+      "unit": "mm",
+      "pose_delta": [
+        -0.0019073486328125,
+        -126.8618106842041,
+        5.9604644775390625e-05
+      ],
+      "right": [
+        0.02918942591290848,
+        -114.99381540677405,
+        -0.18872068096792796
+      ],
+      "trapezoid": [
+        0.029623632659436794,
+        -115.29661000526328,
+        -0.18865009359861534
+      ],
+      "pose_norm": 126.86181069855645,
+      "trapezoid_norm": 115.29676814691382,
+      "right_residual_norm": 11.869537350323526,
+      "trapezoid_residual_norm": 11.566783143863539
+    },
+    "pre_engagement": {
+      "frames": [
+        13029,
+        13078
+      ],
+      "seconds": [
+        108.575,
+        108.98333333333333
+      ],
+      "intervals": 49,
+      "unit": "mm",
+      "pose_delta": [
+        -0.0002384185791015625,
+        -0.0002086162567138672,
+        0.0010132789611816406
+      ],
+      "right": [
+        -0.8414336528706675,
+        0.23739731356423968,
+        -0.30699504234992975
+      ],
+      "trapezoid": [
+        -0.8314306018291973,
+        0.2346155898218664,
+        -0.30731283980761265
+      ],
+      "pose_norm": 0.0010616489130590484,
+      "trapezoid_norm": 0.916931023663254,
+      "right_residual_norm": 0.9267875301695698,
+      "trapezoid_residual_norm": 0.9171084171304529
+    },
+    "relative_speed_mm_s": {
+      "strict_limit": 20,
+      "intervals": 49,
+      "max_pose": 0.4727185719068042,
+      "max_solver": 14.02190368684534,
+      "at_engagement_pose": 0.4727185719068042,
+      "at_engagement_solver": 2.8679232461543154,
+      "disagreements": 0
+    }
+  },
+  "robot": {
+    "segments": {
+      "PICK_HOVER:A000": {
+        "joints": {
+          "frames": [
+            19614,
+            20280
+          ],
+          "seconds": [
+            163.45,
+            169.0
+          ],
+          "intervals": 666,
+          "unit": "mrad",
+          "pose_delta": [
+            -1840.79110622406,
+            -96.50397300720215,
+            -212.882399559021,
+            309.4104528427124,
+            -0.0133514404296875,
+            -1840.7894224168037
+          ],
+          "right": [
+            -1865.1073594946258,
+            -62.15159149336008,
+            -207.47121702879667,
+            314.9503818436642,
+            10.215817968747842,
+            -1844.0501624233245
+          ],
+          "trapezoid": [
+            -1865.0986732216552,
+            -62.160612210088104,
+            -207.4742146639134,
+            314.9511749647597,
+            10.222429185173118,
+            -1844.0593120443132
+          ],
+          "pose_norm": 2631.9924687943094,
+          "trapezoid_norm": 2650.5388205648665,
+          "right_residual_norm": 44.12036186041122,
+          "trapezoid_residual_norm": 44.11049413539027
+        },
+        "flange": {
+          "frames": [
+            19614,
+            20280
+          ],
+          "seconds": [
+            163.45,
+            169.0
+          ],
+          "intervals": 666,
+          "unit": "mm",
+          "pose_delta": [
+            486.0617518424988,
+            -1037.994772195816,
+            -177.0954132080078
+          ],
+          "right": [
+            479.8851820732428,
+            -1053.7729238528602,
+            -150.1637846717434
+          ],
+          "trapezoid": [
+            479.91591639341397,
+            -1053.779513365589,
+            -150.1731190947794
+          ],
+          "pose_norm": 1159.763751412053,
+          "trapezoid_norm": 1167.6140266780812,
+          "right_residual_norm": 31.81843332790766,
+          "trapezoid_residual_norm": 31.807849148962102
+        },
+        "carrier": {
+          "frames": [
+            19614,
+            20280
+          ],
+          "seconds": [
+            163.45,
+            169.0
+          ],
+          "intervals": 666,
+          "unit": "mm",
+          "pose_delta": [
+            486.06356978416443,
+            -1037.9958152770996,
+            -177.0954132080078
+          ],
+          "right": [
+            481.33160101642716,
+            -1052.7266159420833,
+            -150.16343051505223
+          ],
+          "trapezoid": [
+            481.3573797439555,
+            -1052.731076713341,
+            -150.1727651573371
+          ],
+          "pose_norm": 1159.7654468828648,
+          "trapezoid_norm": 1167.2615415180085,
+          "right_residual_norm": 31.059937353832254,
+          "trapezoid_residual_norm": 31.05004238884755
+        }
+      },
+      "PICK_LOW:A000": {
+        "joints": {
+          "frames": [
+            20280,
+            21210
+          ],
+          "seconds": [
+            169.0,
+            176.75
+          ],
+          "intervals": 930,
+          "unit": "mrad",
+          "pose_delta": [
+            -0.0030994415283203125,
+            -110.30375957489014,
+            -161.18741035461426,
+            271.49683237075806,
+            -0.0002384185791015625,
+            0.0
+          ],
+          "right": [
+            -54.85719485053172,
+            -34.092008931444674,
+            -148.70115482090114,
+            291.8453796747296,
+            34.43521929184499,
+            -14.182000735308975
+          ],
+          "trapezoid": [
+            -54.84848979588909,
+            -34.08053176993538,
+            -148.69568702849088,
+            291.8240767796912,
+            34.41368841777148,
+            -14.11255443575404
+          ],
+          "pose_norm": 334.45303202423037,
+          "trapezoid_norm": 335.89433569356737,
+          "right_residual_norm": 103.79837458504164,
+          "trapezoid_residual_norm": 103.78207875180073
+        },
+        "flange": {
+          "frames": [
+            20280,
+            21210
+          ],
+          "seconds": [
+            169.0,
+            176.75
+          ],
+          "intervals": 930,
+          "unit": "mm",
+          "pose_delta": [
+            -0.00011920928955078125,
+            -0.0020563602447509766,
+            -149.99616146087646
+          ],
+          "right": [
+            -30.858669662848115,
+            -29.134471625244867,
+            -85.00948547164928
+          ],
+          "trapezoid": [
+            -30.864987023718033,
+            -29.12828093588663,
+            -85.00000551005844
+          ],
+          "pose_norm": 149.9961614750196,
+          "trapezoid_norm": 95.00581619545292,
+          "right_residual_norm": 77.61582191406613,
+          "trapezoid_residual_norm": 77.62394805481054
+        },
+        "carrier": {
+          "frames": [
+            20280,
+            21210
+          ],
+          "seconds": [
+            169.0,
+            176.75
+          ],
+          "intervals": 930,
+          "unit": "mm",
+          "pose_delta": [
+            0.0007152557373046875,
+            -0.0023245811462402344,
+            -149.99616146087646
+          ],
+          "right": [
+            -24.40968400527102,
+            -28.90384044731036,
+            -85.00859356681758
+          ],
+          "trapezoid": [
+            -24.41656256948287,
+            -28.898754942929372,
+            -84.99911365761363
+          ],
+          "pose_norm": 149.99616148059454,
+          "trapezoid_norm": 93.03846455923957,
+          "right_residual_norm": 75.19673657964742,
+          "trapezoid_residual_norm": 75.2052083780572
+        }
+      },
+      "PICK_CONTACT:A000": {
+        "joints": {
+          "frames": [
+            21210,
+            21780
+          ],
+          "seconds": [
+            176.75,
+            181.5
+          ],
+          "intervals": 570,
+          "unit": "mrad",
+          "pose_delta": [
+            0.001430511474609375,
+            11.334419250488281,
+            10.682463645935059,
+            -22.02695608139038,
+            -0.00035762786865234375,
+            0.0
+          ],
+          "right": [
+            -30.380406696349382,
+            42.98398518003523,
+            13.180546361157516,
+            -19.631145097810077,
+            18.23371959423336,
+            8.234588976483792
+          ],
+          "trapezoid": [
+            -30.39402092496554,
+            42.99277976194086,
+            13.181328738088876,
+            -19.5978526455292,
+            18.261496345318545,
+            8.132293046219274
+          ],
+          "pose_norm": 26.97722902149746,
+          "trapezoid_norm": 61.070576501479884,
+          "right_residual_norm": 48.342749310789124,
+          "trapezoid_residual_norm": 48.35193511408399
+        },
+        "flange": {
+          "frames": [
+            21210,
+            21780
+          ],
+          "seconds": [
+            176.75,
+            181.5
+          ],
+          "intervals": 570,
+          "unit": "mm",
+          "pose_delta": [
+            0.0007152557373046875,
+            0.000476837158203125,
+            11.993646621704102
+          ],
+          "right": [
+            -15.058592430432327,
+            -16.777261598811794,
+            36.540603164273
+          ],
+          "trapezoid": [
+            -15.060790852294303,
+            -16.784163491684012,
+            36.551248825465635
+          ],
+          "pose_norm": 11.993646652510597,
+          "trapezoid_norm": 42.94798430559033,
+          "right_residual_norm": 33.32909135448068,
+          "trapezoid_residual_norm": 33.34139983877496
+        },
+        "carrier": {
+          "frames": [
+            21210,
+            21780
+          ],
+          "seconds": [
+            176.75,
+            181.5
+          ],
+          "intervals": 570,
+          "unit": "mm",
+          "pose_delta": [
+            -0.0008344650268554688,
+            0.0008642673492431641,
+            11.993646621704102
+          ],
+          "right": [
+            -12.797300439948836,
+            -16.335772061332438,
+            36.54085019176515
+          ],
+          "trapezoid": [
+            -12.796749258995987,
+            -16.341808974781692,
+            36.55149636227482
+          ],
+          "pose_norm": 11.993646681873038,
+          "trapezoid_norm": 42.03359844799466,
+          "right_residual_norm": 32.14343527211981,
+          "trapezoid_residual_norm": 32.154414751228636
+        }
+      },
+      "PICK_CLEAR:A000": {
+        "joints": {
+          "frames": [
+            21780,
+            22446
+          ],
+          "seconds": [
+            181.5,
+            187.05
+          ],
+          "intervals": 666,
+          "unit": "mrad",
+          "pose_delta": [
+            0.001430511474609375,
+            98.96361827850342,
+            150.50339698791504,
+            -249.47035312652588,
+            -0.00011920928955078125,
+            0.0
+          ],
+          "right": [
+            -26.025610820700724,
+            124.7412149910815,
+            146.2574615778673,
+            -226.89064435447412,
+            36.38043777900748,
+            37.31777740564818
+          ],
+          "trapezoid": [
+            -26.03075894488332,
+            124.74620348463456,
+            146.26511151436716,
+            -226.93431174799724,
+            36.357241361596,
+            37.319761012137555
+          ],
+          "pose_norm": 307.7020106187306,
+          "trapezoid_norm": 303.06186489123365,
+          "right_residual_norm": 67.71945086750395,
+          "trapezoid_residual_norm": 67.6969352501102
+        },
+        "flange": {
+          "frames": [
+            21780,
+            22446
+          ],
+          "seconds": [
+            181.5,
+            187.05
+          ],
+          "intervals": 666,
+          "unit": "mm",
+          "pose_delta": [
+            0.0007152557373046875,
+            0.0011920928955078125,
+            137.99762725830078
+          ],
+          "right": [
+            -14.218892422892774,
+            -12.021555547835305,
+            156.3863828603644
+          ],
+          "trapezoid": [
+            -14.22190482650573,
+            -12.026785649747277,
+            156.38995884898273
+          ],
+          "pose_norm": 137.99762726530335,
+          "trapezoid_norm": 157.49515985815458,
+          "right_residual_norm": 26.170403817275723,
+          "trapezoid_residual_norm": 26.17695612409759
+        },
+        "carrier": {
+          "frames": [
+            21780,
+            22446
+          ],
+          "seconds": [
+            181.5,
+            187.05
+          ],
+          "intervals": 666,
+          "unit": "mm",
+          "pose_delta": [
+            0.0002384185791015625,
+            0.0012814998626708984,
+            137.99762725830078
+          ],
+          "right": [
+            -11.27247629823008,
+            -10.707107921674227,
+            156.3866786833387
+          ],
+          "trapezoid": [
+            -11.277525360734824,
+            -10.71313243204107,
+            156.39025423830995
+          ],
+          "pose_norm": 137.99762726445698,
+          "trapezoid_norm": 157.16190825225968,
+          "right_residual_norm": 24.081131896207417,
+          "trapezoid_residual_norm": 24.0889051015595
+        }
+      },
+      "Q_HOVER:A000": {
+        "joints": {
+          "frames": [
+            22446,
+            23232
+          ],
+          "seconds": [
+            187.05,
+            193.6
+          ],
+          "intervals": 786,
+          "unit": "mrad",
+          "pose_delta": [
+            874.8106956481934,
+            68.95613670349121,
+            -73.75383377075195,
+            4.788994789123535,
+            0.0019073486328125,
+            874.8127222061157
+          ],
+          "right": [
+            845.6104541629126,
+            102.35064090714634,
+            -77.64414750805979,
+            14.140654797726407,
+            19.654893156196824,
+            908.4971948728102
+          ],
+          "trapezoid": [
+            845.6131696143226,
+            102.34486166834054,
+            -77.65050783370195,
+            14.201306289821028,
+            19.685623953834387,
+            908.5189335157338
+          ],
+          "pose_norm": 1241.2931013317657,
+          "trapezoid_norm": 1248.0230599429162,
+          "right_residual_norm": 59.927611746868735,
+          "trapezoid_residual_norm": 59.955279484449555
+        },
+        "flange": {
+          "frames": [
+            22446,
+            23232
+          ],
+          "seconds": [
+            187.05,
+            193.6
+          ],
+          "intervals": 786,
+          "unit": "mm",
+          "pose_delta": [
+            -0.0024437904357910156,
+            599.9961495399475,
+            0.0011920928955078125
+          ],
+          "right": [
+            -10.79004946641362,
+            579.2679530381671,
+            20.80624039808754
+          ],
+          "trapezoid": [
+            -10.795414377753332,
+            579.2793597208704,
+            20.80586153024342
+          ],
+          "pose_norm": 599.9961495461085,
+          "trapezoid_norm": 579.7533970958899,
+          "right_residual_norm": 31.287067638533735,
+          "trapezoid_residual_norm": 31.281110352796578
+        },
+        "carrier": {
+          "frames": [
+            22446,
+            23232
+          ],
+          "seconds": [
+            187.05,
+            193.6
+          ],
+          "intervals": 786,
+          "unit": "mm",
+          "pose_delta": [
+            -0.0021457672119140625,
+            599.9968349933624,
+            0.0011920928955078125
+          ],
+          "right": [
+            -8.581739714585032,
+            580.1875723033542,
+            20.80645857398243
+          ],
+          "trapezoid": [
+            -8.583621869972074,
+            580.2000149116793,
+            20.806080139785383
+          ],
+          "pose_norm": 599.9968349983836,
+          "trapezoid_norm": 580.6363998568319,
+          "right_residual_norm": 29.98125137436051,
+          "trapezoid_residual_norm": 29.973307860367974
+        }
+      },
+      "Q_LOW:A000": {
+        "joints": {
+          "frames": [
+            23232,
+            24186
+          ],
+          "seconds": [
+            193.6,
+            201.55
+          ],
+          "intervals": 954,
+          "unit": "mrad",
+          "pose_delta": [
+            -0.0021457672119140625,
+            -117.52617359161377,
+            -167.2666072845459,
+            284.80398654937744,
+            0.000476837158203125,
+            0.0002384185791015625
+          ],
+          "right": [
+            -48.70170242114303,
+            -68.28069687532359,
+            -162.25036128659363,
+            247.59284424435464,
+            27.948916979827725,
+            -2.181257890500395
+          ],
+          "trapezoid": [
+            -48.688874298629045,
+            -68.28917797211034,
+            -162.25669482410012,
+            247.55958533763382,
+            27.954434477942414,
+            -2.1730741684071595
+          ],
+          "pose_norm": 350.57642554923046,
+          "trapezoid_norm": 308.92260240176597,
+          "right_residual_norm": 83.62098937118398,
+          "trapezoid_residual_norm": 83.62458342253836
+        },
+        "flange": {
+          "frames": [
+            23232,
+            24186
+          ],
+          "seconds": [
+            193.6,
+            201.55
+          ],
+          "intervals": 954,
+          "unit": "mm",
+          "pose_delta": [
+            0.0007152557373046875,
+            -0.001043081283569336,
+            -151.99285745620728
+          ],
+          "right": [
+            -0.22666201111860573,
+            -37.09471224574372,
+            -120.00042698709876
+          ],
+          "trapezoid": [
+            -0.2362033526878804,
+            -37.09013374561133,
+            -120.013814393072
+          ],
+          "pose_norm": 151.99285746146938,
+          "trapezoid_norm": 125.61468647600842,
+          "right_residual_norm": 48.984769059623495,
+          "trapezoid_residual_norm": 48.97260430044132
+        },
+        "carrier": {
+          "frames": [
+            23232,
+            24186
+          ],
+          "seconds": [
+            193.6,
+            201.55
+          ],
+          "intervals": 954,
+          "unit": "mm",
+          "pose_delta": [
+            0.002086162567138672,
+            -2.9802322387695312e-05,
+            -151.99285745620728
+          ],
+          "right": [
+            -0.3312777174869552,
+            -35.24998356588185,
+            -120.00023718852997
+          ],
+          "trapezoid": [
+            -0.3432278341885346,
+            -35.24669113491351,
+            -120.01362490785445
+          ],
+          "pose_norm": 151.9928574705269,
+          "trapezoid_norm": 125.08284136854796,
+          "right_residual_norm": 47.60460191411542,
+          "trapezoid_residual_norm": 47.59325258093166
+        }
+      },
+      "Q_RETRACT:A000": {
+        "joints": {
+          "frames": [
+            24186,
+            24852
+          ],
+          "seconds": [
+            201.55,
+            207.1
+          ],
+          "intervals": 666,
+          "unit": "mrad",
+          "pose_delta": [
+            0.0019073486328125,
+            117.53153800964355,
+            167.2685146331787,
+            -284.80350971221924,
+            0.0,
+            -5.9604644775390625e-05
+          ],
+          "right": [
+            -42.53289140372848,
+            163.38939549944675,
+            174.67430344355913,
+            -273.20693524670787,
+            11.055241319991183,
+            -5.677018741456171
+          ],
+          "trapezoid": [
+            -42.534764388498544,
+            163.3836674853228,
+            174.67406728343727,
+            -273.2021933363285,
+            11.046679716431148,
+            -5.6742646828449015
+          ],
+          "pose_norm": 350.57874659274756,
+          "trapezoid_norm": 365.7979273042801,
+          "right_residual_norm": 65.23744838190215,
+          "trapezoid_residual_norm": 65.23376968766307
+        },
+        "flange": {
+          "frames": [
+            24186,
+            24852
+          ],
+          "seconds": [
+            201.55,
+            207.1
+          ],
+          "intervals": 666,
+          "unit": "mm",
+          "pose_delta": [
+            -0.0017881393432617188,
+            0.0002980232238769531,
+            151.99774503707886
+          ],
+          "right": [
+            2.482712339625929,
+            -32.03962432453409,
+            189.0454463660717
+          ],
+          "trapezoid": [
+            2.490065842213577,
+            -32.037043216405436,
+            189.0415812008238
+          ],
+          "pose_norm": 151.99774504788908,
+          "trapezoid_norm": 191.7532059415332,
+          "right_residual_norm": 49.043465828208106,
+          "trapezoid_residual_norm": 49.03923294359559
+        },
+        "carrier": {
+          "frames": [
+            24186,
+            24852
+          ],
+          "seconds": [
+            201.55,
+            207.1
+          ],
+          "intervals": 666,
+          "unit": "mm",
+          "pose_delta": [
+            -0.002205371856689453,
+            -2.9802322387695312e-05,
+            151.99774503707886
+          ],
+          "right": [
+            5.138860735799729,
+            -29.445829583952825,
+            189.045835515329
+          ],
+          "trapezoid": [
+            5.146432214708814,
+            -29.443685149696346,
+            189.0419703326188
+          ],
+          "pose_norm": 151.9977450530809,
+          "trapezoid_norm": 191.39039397779024,
+          "right_residual_norm": 47.60301139200933,
+          "trapezoid_residual_norm": 47.59949513345136
+        }
+      }
+    },
+    "settlement_limit_rad_s": 0.02,
+    "encoder_intervals": 5238
+  },
+  "proof": {
+    "A000": {
+      "recorded_verdict": "REJECT",
+      "recorded_reason": "lid_relative_separation",
+      "phases": {
+        "CLAMP": {
+          "axis": "ClampPlus",
+          "frames": [
+            25614,
+            25806
+          ],
+          "seconds": [
+            213.45,
+            215.05
+          ],
+          "intervals": 192,
+          "unit": "mm",
+          "pose_delta": [
+            -30.651569366455078
+          ],
+          "right": [
+            -20.632698976502677
+          ],
+          "trapezoid": [
+            -20.631933401273272
+          ],
+          "pose_norm": 30.651569366455078,
+          "trapezoid_norm": 20.631933401273272,
+          "right_residual_norm": 10.0188703899524,
+          "trapezoid_residual_norm": 10.019635965181806
+        },
+        "DOCK": {
+          "axis": "GantryY",
+          "frames": [
+            25806,
+            26226
+          ],
+          "seconds": [
+            215.05,
+            218.55
+          ],
+          "intervals": 420,
+          "unit": "mm",
+          "pose_delta": [
+            -348.7095534801483
+          ],
+          "right": [
+            -328.05423508398235
+          ],
+          "trapezoid": [
+            -327.9336460633202
+          ],
+          "pose_norm": 348.7095534801483,
+          "trapezoid_norm": 327.9336460633202,
+          "right_residual_norm": 20.655318396165967,
+          "trapezoid_residual_norm": 20.77590741682809
+        },
+        "LOWER": {
+          "axis": "CoarseZ",
+          "frames": [
+            26226,
+            27156
+          ],
+          "seconds": [
+            218.55,
+            226.3
+          ],
+          "intervals": 930,
+          "unit": "mm",
+          "pose_delta": [
+            -619.0706491470337
+          ],
+          "right": [
+            -314.1079605380039
+          ],
+          "trapezoid": [
+            -313.9593917235348
+          ],
+          "pose_norm": 619.0706491470337,
+          "trapezoid_norm": 313.9593917235348,
+          "right_residual_norm": 304.9626886090298,
+          "trapezoid_residual_norm": 305.1112574234989
+        },
+        "HOOK": {
+          "axis": "HookMinus",
+          "frames": [
+            27156,
+            27240
+          ],
+          "seconds": [
+            226.3,
+            227.0
+          ],
+          "intervals": 84,
+          "unit": "mm",
+          "pose_delta": [
+            13.876929879188538
+          ],
+          "right": [
+            10.469436792016158
+          ],
+          "trapezoid": [
+            10.406465511479604
+          ],
+          "pose_norm": 13.876929879188538,
+          "trapezoid_norm": 10.406465511479604,
+          "right_residual_norm": 3.40749308717238,
+          "trapezoid_residual_norm": 3.4704643677089333
+        },
+        "SEEK": {
+          "axis": "FineZ",
+          "frames": [
+            27240,
+            27618
+          ],
+          "seconds": [
+            227.0,
+            230.15
+          ],
+          "intervals": 378,
+          "unit": "mm",
+          "pose_delta": [
+            2.611696720123291
+          ],
+          "right": [
+            81.70934740201984
+          ],
+          "trapezoid": [
+            81.59001221214112
+          ],
+          "pose_norm": 2.611696720123291,
+          "trapezoid_norm": 81.59001221214112,
+          "right_residual_norm": 79.09765068189655,
+          "trapezoid_residual_norm": 78.97831549201783
+        },
+        "PROOF": {
+          "axis": "FineZ",
+          "frames": [
+            27618,
+            27666
+          ],
+          "seconds": [
+            230.15,
+            230.55
+          ],
+          "intervals": 48,
+          "unit": "mm",
+          "pose_delta": [
+            0.6574392318725586
+          ],
+          "right": [
+            0.5950284718246229
+          ],
+          "trapezoid": [
+            0.6646802175421535
+          ],
+          "pose_norm": 0.6574392318725586,
+          "trapezoid_norm": 0.6646802175421535,
+          "right_residual_norm": 0.062410760047935665,
+          "trapezoid_residual_norm": 0.007240985669594857
+        },
+        "SCRAP_LIFT": {
+          "axis": "CoarseZ",
+          "frames": [
+            27666,
+            28602
+          ],
+          "seconds": [
+            230.55,
+            238.35
+          ],
+          "intervals": 936,
+          "unit": "mm",
+          "pose_delta": [
+            619.0332174301147
+          ],
+          "right": [
+            823.8582804631153
+          ],
+          "trapezoid": [
+            823.7269952354025
+          ],
+          "pose_norm": 619.0332174301147,
+          "trapezoid_norm": 823.7269952354025,
+          "right_residual_norm": 204.82506303300056,
+          "trapezoid_residual_norm": 204.6937778052877
+        }
+      }
+    },
+    "B000": {
+      "recorded_verdict": "PASS",
+      "recorded_reason": "measured_contact_proof",
+      "phases": {
+        "CLAMP": {
+          "axis": "ClampPlus",
+          "frames": [
+            44724,
+            44910
+          ],
+          "seconds": [
+            372.7,
+            374.25
+          ],
+          "intervals": 186,
+          "unit": "mm",
+          "pose_delta": [
+            -31.001031398773193
+          ],
+          "right": [
+            -20.762491518780735
+          ],
+          "trapezoid": [
+            -20.761569496031978
+          ],
+          "pose_norm": 31.001031398773193,
+          "trapezoid_norm": 20.761569496031978,
+          "right_residual_norm": 10.238539879992459,
+          "trapezoid_residual_norm": 10.239461902741215
+        },
+        "DOCK": {
+          "axis": "GantryY",
+          "frames": [
+            44910,
+            45336
+          ],
+          "seconds": [
+            374.25,
+            377.8
+          ],
+          "intervals": 426,
+          "unit": "mm",
+          "pose_delta": [
+            -351.58926248550415
+          ],
+          "right": [
+            -330.5973011631674
+          ],
+          "trapezoid": [
+            -330.65607588209787
+          ],
+          "pose_norm": 351.58926248550415,
+          "trapezoid_norm": 330.65607588209787,
+          "right_residual_norm": 20.99196132233675,
+          "trapezoid_residual_norm": 20.933186603406284
+        },
+        "LOWER": {
+          "axis": "CoarseZ",
+          "frames": [
+            45336,
+            46266
+          ],
+          "seconds": [
+            377.8,
+            385.55
+          ],
+          "intervals": 930,
+          "unit": "mm",
+          "pose_delta": [
+            -619.070291519165
+          ],
+          "right": [
+            -314.10673659065503
+          ],
+          "trapezoid": [
+            -313.9580518946842
+          ],
+          "pose_norm": 619.070291519165,
+          "trapezoid_norm": 313.9580518946842,
+          "right_residual_norm": 304.96355492851,
+          "trapezoid_residual_norm": 305.1122396244808
+        },
+        "HOOK": {
+          "axis": "HookMinus",
+          "frames": [
+            46266,
+            46350
+          ],
+          "seconds": [
+            385.55,
+            386.25
+          ],
+          "intervals": 84,
+          "unit": "mm",
+          "pose_delta": [
+            13.876751065254211
+          ],
+          "right": [
+            10.472877834966457
+          ],
+          "trapezoid": [
+            10.409886490176712
+          ],
+          "pose_norm": 13.876751065254211,
+          "trapezoid_norm": 10.409886490176712,
+          "right_residual_norm": 3.403873230287754,
+          "trapezoid_residual_norm": 3.4668645750774996
+        },
+        "SEEK": {
+          "axis": "FineZ",
+          "frames": [
+            46350,
+            46728
+          ],
+          "seconds": [
+            386.25,
+            389.4
+          ],
+          "intervals": 378,
+          "unit": "mm",
+          "pose_delta": [
+            2.611517906188965
+          ],
+          "right": [
+            81.70948616511392
+          ],
+          "trapezoid": [
+            81.5897740649166
+          ],
+          "pose_norm": 2.611517906188965,
+          "trapezoid_norm": 81.5897740649166,
+          "right_residual_norm": 79.09796825892495,
+          "trapezoid_residual_norm": 78.97825615872763
+        },
+        "PROOF": {
+          "axis": "FineZ",
+          "frames": [
+            46728,
+            47076
+          ],
+          "seconds": [
+            389.4,
+            392.3
+          ],
+          "intervals": 348,
+          "unit": "mm",
+          "pose_delta": [
+            0.037610530853271484
+          ],
+          "right": [
+            -17.338303655769135
+          ],
+          "trapezoid": [
+            -17.17895902062099
+          ],
+          "pose_norm": 0.037610530853271484,
+          "trapezoid_norm": 17.17895902062099,
+          "right_residual_norm": 17.375914186622406,
+          "trapezoid_residual_norm": 17.21656955147426
+        },
+        "RAISE": {
+          "axis": "CoarseZ",
+          "frames": [
+            47394,
+            48330
+          ],
+          "seconds": [
+            394.95,
+            402.75
+          ],
+          "intervals": 936,
+          "unit": "mm",
+          "pose_delta": [
+            619.0447807312012
+          ],
+          "right": [
+            853.1540082274745
+          ],
+          "trapezoid": [
+            853.0191155438335
+          ],
+          "pose_norm": 619.0447807312012,
+          "trapezoid_norm": 853.0191155438335,
+          "right_residual_norm": 234.10922749627332,
+          "trapezoid_residual_norm": 233.97433481263238
+        }
+      },
+      "qualified_hold": {
+        "fine_z": {
+          "frames": [
+            46956,
+            47076
+          ],
+          "seconds": [
+            391.3,
+            392.3
+          ],
+          "intervals": 120,
+          "unit": "mm",
+          "pose_delta": [
+            0.00476837158203125
+          ],
+          "right": [
+            -9.506158970788784
+          ],
+          "trapezoid": [
+            -9.50325003460792
+          ],
+          "pose_norm": 0.00476837158203125,
+          "trapezoid_norm": 9.50325003460792,
+          "right_residual_norm": 9.510927342370815,
+          "trapezoid_residual_norm": 9.50801840618995
+        },
+        "physics_samples": 121,
+        "force_range_N": [
+          1.8536429405212402,
+          2.021308660507202
+        ],
+        "pulls_inside_band": 121,
+        "plc_images": 21,
+        "plc_force_range_N": [
+          1.8536429405212402,
+          2.0052263140678406
+        ],
+        "speed_limit_mm_s": 1,
+        "max_encoder_mm_s": 0.3504753112792969,
+        "max_solver_mm_s": 9.73377633272321,
+        "encoder_inside_speed_limit_at_scans": 21,
+        "solver_inside_speed_limit_at_scans": 0
+      }
+    }
+  }
+}

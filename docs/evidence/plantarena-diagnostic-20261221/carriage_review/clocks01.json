@@ -1,0 +1,457 @@
+{
+  "verified": true,
+  "reader": "934ecc3543380b007f37b5dabb5db4da10f6a105701a4376314e43a2fc4d57b5",
+  "runs": {
+    "import_PGS_position": {
+      "hashes": {
+        "result.json": "6a32ca00e88ad9fffa5f45d869398717629c999fa519cbdd421d0838c887e93d",
+        "scene.usda": "ed00ed9e1a48582e5bd67425d4686d12d9cc355c5df87dcb4bf1afb71637fa7e",
+        "frames.jsonl": "33cb8d058ef0967a1d89e233eb4b06767e499fe1fb6a515ba657ab9f812913b3",
+        "clock.json": "935a394598279ba1fcea035df0987acf38106a8462367d1ba0e3df3878bff1df",
+        "protocol.json": "759706f9f326931d72e63f1342fb7e77d1a4f2dc5c8ab82e934b90e51423ae6d"
+      },
+      "clock": {
+        "registered_scenes": 0,
+        "manager_hz": 60.0,
+        "callback_s": 0.01666666753590107,
+        "callback_elapsed_s": 48.00000250339508,
+        "clock_consistent": false
+      },
+      "command": {
+        "shared_trace_sha256": "23994b14b53413b0dbdf3fc8f96a85d5fed58b9a816bbc871f9a8893b04464f3",
+        "frames": 2881,
+        "nonzero_rate_targets": 0,
+        "readback_pairs": 2881
+      },
+      "timing": {
+        "legs": {
+          "outbound": {
+            "frames": [
+              0,
+              240
+            ],
+            "displacement_m": 0.2699999213218689,
+            "right_integral_m": 0.13500023660911703,
+            "trapezoid_integral_m": 0.13500022983586318,
+            "integral_error_m": 0.13499968471275187,
+            "trapezoid_error_m": 0.1349996914860057,
+            "max_speed_gap_m_s": 0.14056174457073212,
+            "peak_gap_frame": 110,
+            "pose_speed_per_reported_speed_fit": 2.00000007982601,
+            "max_fit_residual_m_s": 7.074013672994303e-06
+          },
+          "loaded_return": {
+            "frames": [
+              2400,
+              2760
+            ],
+            "displacement_m": -0.2699999213218689,
+            "right_integral_m": -0.13500000658667544,
+            "trapezoid_integral_m": -0.1349999998134216,
+            "integral_error_m": 0.13499991473519346,
+            "trapezoid_error_m": 0.1349999215084473,
+            "max_speed_gap_m_s": 0.0973370373249054,
+            "peak_gap_frame": 2557,
+            "pose_speed_per_reported_speed_fit": 1.999999518104803,
+            "max_fit_residual_m_s": 7.131200748050626e-06
+          }
+        },
+        "observed": {
+          "max_integral_error_m": 0.13499991473519346,
+          "max_trapezoid_error_m": 0.1349999215084473,
+          "max_speed_gap_m_s": 0.14056174457073212
+        },
+        "rejected_metrics": [
+          "max_integral_error_m",
+          "max_trapezoid_error_m",
+          "max_speed_gap_m_s"
+        ],
+        "velocity_passed": false,
+        "maximum_gap_frame": 110
+      },
+      "admissible_component": false,
+      "motion": {
+        "max_mass_error_kg": 4.1109463444488625e-08,
+        "max_stopped_error_m": 1.1369341873896803e-07,
+        "max_speed_m_s": 0.14056237041950326,
+        "max_moving_target_error_m": 0.0028112567753521556,
+        "peak_shift_m": 0.0,
+        "peak_inertial_demand_N": 0.08707555713272086,
+        "pose_peak_speed_m_s": 0.2811241149902344,
+        "freeboard": {
+          "min_density_kg_m3": 990,
+          "capacity_at_rim_kg": 0.45163007999999993,
+          "rated_limit_kg": 0.35,
+          "peak_load_kg": 0.2557421358991368,
+          "reserved_kg": 0.09425786410086318,
+          "level_margin_m": 0.020819298211583764,
+          "quasi_static_margin_m": 0.019543649447069718,
+          "hypothetical_rated_margin_same_acceleration_m": 0.009525766057102793
+        },
+        "gaps_m": {
+          "cup/Beam": 0.5579999833104637,
+          "cup/Bracket": 0.03400001907348595,
+          "cup/Foot_A": 0.7890000166890648,
+          "cup/Foot_B": 0.7890000166890648,
+          "cup/Guide": 0.02699990463256574,
+          "cup/JawMinus_B": 0.05500001668906485,
+          "cup/JawPlus_B": 0.0550000166890653,
+          "cup/Nozzle_B": 0.014999983310463816,
+          "cup/Post_A": 0.5880000596046446,
+          "cup/Post_B": 0.078000019073486,
+          "plate/Beam": 0.5669999833105713,
+          "plate/Bracket": 0.060000019073485976,
+          "plate/Foot_A": 0.7980000166891754,
+          "plate/Foot_B": 0.7980000166891754,
+          "plate/JawMinus_B": 0.06400001668917545,
+          "plate/JawPlus_B": 0.07500005960464462,
+          "plate/Nozzle_B": 0.04200009536742977,
+          "plate/Post_A": 0.6140000596046447,
+          "plate/Post_B": 0.10400001907348602
+        },
+        "final_measured_mass_kg": 0.3757421374320984,
+        "loaded_peak_either_acceleration_m_s2": 0.23174285888671875
+      }
+    },
+    "fresh_PGS_position": {
+      "hashes": {
+        "result.json": "18316bb026307a5a5632f9e82be26646382bede8ce62b2362fc951d958ee7779",
+        "scene.usda": "ed00ed9e1a48582e5bd67425d4686d12d9cc355c5df87dcb4bf1afb71637fa7e",
+        "frames.jsonl": "a126eec6861158c78df1611f2025239eac8e99ba68831e0980434b7f6fdca866",
+        "clock.json": "ba633b26e2f4d632aa717b7d79b31b226d2c8001d59880d9d0e4ddf52af45003",
+        "protocol.json": "2aaa04e20239ef46d5cf4e0c53af5afe4e9762e25e1e99b2f00770d618de4bdf"
+      },
+      "clock": {
+        "registered_scenes": 1,
+        "manager_hz": 120.0,
+        "callback_s": 0.008333333767950535,
+        "callback_elapsed_s": 24.00000125169754,
+        "clock_consistent": true
+      },
+      "command": {
+        "shared_trace_sha256": "23994b14b53413b0dbdf3fc8f96a85d5fed58b9a816bbc871f9a8893b04464f3",
+        "frames": 2881,
+        "nonzero_rate_targets": 0,
+        "readback_pairs": 2881
+      },
+      "timing": {
+        "legs": {
+          "outbound": {
+            "frames": [
+              0,
+              240
+            ],
+            "displacement_m": 0.2699999213218689,
+            "right_integral_m": 0.26999952263565585,
+            "trapezoid_integral_m": 0.26999951387026805,
+            "integral_error_m": 3.986862130433977e-07,
+            "trapezoid_error_m": 4.0745160084787457e-07,
+            "max_speed_gap_m_s": 7.040798664093018e-06,
+            "peak_gap_frame": 17,
+            "pose_speed_per_reported_speed_fit": 1.0000005757661379,
+            "max_fit_residual_m_s": 7.030869618739749e-06
+          },
+          "loaded_return": {
+            "frames": [
+              2400,
+              2760
+            ],
+            "displacement_m": -0.26999980211257935,
+            "right_integral_m": -0.27000097902253134,
+            "trapezoid_integral_m": -0.27000095272636787,
+            "integral_error_m": 1.176909951994265e-06,
+            "trapezoid_error_m": 1.1506137885253231e-06,
+            "max_speed_gap_m_s": 7.115304470062256e-06,
+            "peak_gap_frame": 2669,
+            "pose_speed_per_reported_speed_fit": 0.9999996743851582,
+            "max_fit_residual_m_s": 7.131288263954871e-06
+          }
+        },
+        "observed": {
+          "max_integral_error_m": 1.176909951994265e-06,
+          "max_trapezoid_error_m": 1.1506137885253231e-06,
+          "max_speed_gap_m_s": 7.115304470062256e-06
+        },
+        "rejected_metrics": [],
+        "velocity_passed": true,
+        "maximum_gap_frame": 2669
+      },
+      "admissible_component": true,
+      "motion": {
+        "max_mass_error_kg": 4.1109463444488625e-08,
+        "max_stopped_error_m": 1.688064154451555e-07,
+        "max_speed_m_s": 0.28088557720184526,
+        "max_moving_target_error_m": 0.005617795739481263,
+        "peak_shift_m": 0.0,
+        "peak_inertial_demand_N": 0.08707555713272086,
+        "pose_peak_speed_m_s": 0.28088808059692383,
+        "freeboard": {
+          "min_density_kg_m3": 990,
+          "capacity_at_rim_kg": 0.45163007999999993,
+          "rated_limit_kg": 0.35,
+          "peak_load_kg": 0.2557421358991368,
+          "reserved_kg": 0.09425786410086318,
+          "level_margin_m": 0.020819298211583764,
+          "quasi_static_margin_m": 0.019543649447069718,
+          "hypothetical_rated_margin_same_acceleration_m": 0.009525766057102793
+        },
+        "gaps_m": {
+          "cup/Beam": 0.5579999833104643,
+          "cup/Bracket": 0.034000019073486175,
+          "cup/Foot_A": 0.7890000166890654,
+          "cup/Foot_B": 0.7890000166890654,
+          "cup/Guide": 0.026999904632566185,
+          "cup/JawMinus_B": 0.05500001668906541,
+          "cup/JawPlus_B": 0.055000016689078286,
+          "cup/Nozzle_B": 0.014999983310464371,
+          "cup/Post_A": 0.5880000596046446,
+          "cup/Post_B": 0.07800001907348622,
+          "plate/Beam": 0.5669999833105736,
+          "plate/Bracket": 0.0600000190734862,
+          "plate/Foot_A": 0.7980000166891744,
+          "plate/Foot_B": 0.7980000166891744,
+          "plate/JawMinus_B": 0.06400001668917445,
+          "plate/JawPlus_B": 0.07500005960464462,
+          "plate/Nozzle_B": 0.04200009536742977,
+          "plate/Post_A": 0.6140000596046447,
+          "plate/Post_B": 0.10400001907348624
+        },
+        "final_measured_mass_kg": 0.3757421374320984,
+        "loaded_peak_either_acceleration_m_s2": 0.23174285888671875
+      }
+    },
+    "fresh_TGS_position": {
+      "hashes": {
+        "result.json": "28546c2417020eacee2437781bddfd14920182a5770bfeea74395c56667ebdc5",
+        "scene.usda": "39c3b81a5e4c8c5fa70b520911702e879125d70a76a2f73d65f298de3d52ccc6",
+        "frames.jsonl": "128927e36c0d17a3bebd61fddbeae4d0faf51350ab88564e83bbada97eaaf340",
+        "clock.json": "ba633b26e2f4d632aa717b7d79b31b226d2c8001d59880d9d0e4ddf52af45003",
+        "protocol.json": "01514f6013542a0f4b8de2944a424d5737cf48a1a3c1e92c4b1d4182dc80bb64"
+      },
+      "clock": {
+        "registered_scenes": 1,
+        "manager_hz": 120.0,
+        "callback_s": 0.008333333767950535,
+        "callback_elapsed_s": 24.00000125169754,
+        "clock_consistent": true
+      },
+      "command": {
+        "shared_trace_sha256": "23994b14b53413b0dbdf3fc8f96a85d5fed58b9a816bbc871f9a8893b04464f3",
+        "frames": 2881,
+        "nonzero_rate_targets": 0,
+        "readback_pairs": 2881
+      },
+      "timing": {
+        "legs": {
+          "outbound": {
+            "frames": [
+              0,
+              240
+            ],
+            "displacement_m": 0.2699992060661316,
+            "right_integral_m": 0.23369130708532188,
+            "trapezoid_integral_m": 0.23369119328648746,
+            "integral_error_m": 0.036307898980809716,
+            "trapezoid_error_m": 0.03630801277964413,
+            "max_speed_gap_m_s": 0.03779175877571106,
+            "peak_gap_frame": 111,
+            "pose_speed_per_reported_speed_fit": 1.1553707365151316,
+            "max_fit_residual_m_s": 0.0005584553921845203
+          },
+          "loaded_return": {
+            "frames": [
+              2400,
+              2760
+            ],
+            "displacement_m": -0.26999789476394653,
+            "right_integral_m": -0.2518888274769646,
+            "trapezoid_integral_m": -0.2518884960194574,
+            "integral_error_m": 0.018109067286981917,
+            "trapezoid_error_m": 0.018109398744489136,
+            "max_speed_gap_m_s": 0.013094425201416016,
+            "peak_gap_frame": 2560,
+            "pose_speed_per_reported_speed_fit": 1.071955155547947,
+            "max_fit_residual_m_s": 0.0006076695879462385
+          }
+        },
+        "observed": {
+          "max_integral_error_m": 0.036307898980809716,
+          "max_trapezoid_error_m": 0.03630801277964413,
+          "max_speed_gap_m_s": 0.03779175877571106
+        },
+        "rejected_metrics": [
+          "max_integral_error_m",
+          "max_trapezoid_error_m",
+          "max_speed_gap_m_s"
+        ],
+        "velocity_passed": false,
+        "maximum_gap_frame": 111
+      },
+      "admissible_component": false,
+      "motion": {
+        "max_mass_error_kg": 4.1109463444488625e-08,
+        "max_stopped_error_m": 1.3338938889022173e-06,
+        "max_speed_m_s": 0.24320320785045796,
+        "max_moving_target_error_m": 0.00455832851836363,
+        "peak_shift_m": 0.0,
+        "peak_inertial_demand_N": 0.0877205612596299,
+        "pose_peak_speed_m_s": 0.28098106384277344,
+        "freeboard": {
+          "min_density_kg_m3": 990,
+          "capacity_at_rim_kg": 0.45163007999999993,
+          "rated_limit_kg": 0.35,
+          "peak_load_kg": 0.2557421358991368,
+          "reserved_kg": 0.09425786410086318,
+          "level_margin_m": 0.020819298211583764,
+          "quasi_static_margin_m": 0.019534200196962205,
+          "hypothetical_rated_margin_same_acceleration_m": 0.00951631680699528
+        },
+        "gaps_m": {
+          "cup/Beam": 0.5579999833102777,
+          "cup/Bracket": 0.03400001907348595,
+          "cup/Foot_A": 0.7890000166888788,
+          "cup/Foot_B": 0.7890000166888788,
+          "cup/Guide": 0.026999904632568406,
+          "cup/JawMinus_B": 0.05500001668887878,
+          "cup/JawPlus_B": 0.055000016689241156,
+          "cup/Nozzle_B": 0.01499998331041652,
+          "cup/Post_A": 0.588000774860382,
+          "cup/Post_B": 0.078000019073486,
+          "plate/Beam": 0.5669999833104734,
+          "plate/Bracket": 0.060000019073485976,
+          "plate/Foot_A": 0.7980000166890745,
+          "plate/Foot_B": 0.7980000166890745,
+          "plate/JawMinus_B": 0.06400001668907453,
+          "plate/JawPlus_B": 0.07500077486038204,
+          "plate/Nozzle_B": 0.0420000953674311,
+          "plate/Post_A": 0.6140007748603821,
+          "plate/Post_B": 0.10400001907348602
+        },
+        "final_measured_mass_kg": 0.3757421374320984,
+        "loaded_peak_either_acceleration_m_s2": 0.23345947265625
+      }
+    },
+    "fresh_TGS_feedforward": {
+      "hashes": {
+        "result.json": "00719bfbf2f3f8aba373c3a7122ca138f164eb6b8747b533ab0e8561d0be3c33",
+        "scene.usda": "39c3b81a5e4c8c5fa70b520911702e879125d70a76a2f73d65f298de3d52ccc6",
+        "frames.jsonl": "7b47061291daa8ac24eab6956afbc852ce601c094a1494e6f36be9eeb28a3e16",
+        "clock.json": "ba633b26e2f4d632aa717b7d79b31b226d2c8001d59880d9d0e4ddf52af45003",
+        "protocol.json": "6ea75a4e8b9ecc0bc1c925a89aa47d4b9a75e33853ec3b0bb3fceb52b27c8c3b"
+      },
+      "clock": {
+        "registered_scenes": 1,
+        "manager_hz": 120.0,
+        "callback_s": 0.008333333767950535,
+        "callback_elapsed_s": 24.00000125169754,
+        "clock_consistent": true
+      },
+      "command": {
+        "shared_trace_sha256": "23994b14b53413b0dbdf3fc8f96a85d5fed58b9a816bbc871f9a8893b04464f3",
+        "frames": 2881,
+        "nonzero_rate_targets": 526,
+        "readback_pairs": 2881
+      },
+      "timing": {
+        "legs": {
+          "outbound": {
+            "frames": [
+              0,
+              240
+            ],
+            "displacement_m": 0.2699998617172241,
+            "right_integral_m": 0.23368700060925013,
+            "trapezoid_integral_m": 0.2336869831017348,
+            "integral_error_m": 0.03631286110797399,
+            "trapezoid_error_m": 0.03631287861548932,
+            "max_speed_gap_m_s": 0.037836894392967224,
+            "peak_gap_frame": 108,
+            "pose_speed_per_reported_speed_fit": 1.1553766034496524,
+            "max_fit_residual_m_s": 0.0005474001652920335
+          },
+          "loaded_return": {
+            "frames": [
+              2400,
+              2760
+            ],
+            "displacement_m": -0.26999974250793457,
+            "right_integral_m": -0.25187451393079435,
+            "trapezoid_integral_m": -0.2518744760499383,
+            "integral_error_m": 0.018125228577140218,
+            "trapezoid_error_m": 0.01812526645799628,
+            "max_speed_gap_m_s": 0.013102278113365173,
+            "peak_gap_frame": 2559,
+            "pose_speed_per_reported_speed_fit": 1.0719531494982908,
+            "max_fit_residual_m_s": 0.0006005760277996153
+          }
+        },
+        "observed": {
+          "max_integral_error_m": 0.03631286110797399,
+          "max_trapezoid_error_m": 0.03631287861548932,
+          "max_speed_gap_m_s": 0.037836894392967224
+        },
+        "rejected_metrics": [
+          "max_integral_error_m",
+          "max_trapezoid_error_m",
+          "max_speed_gap_m_s"
+        ],
+        "velocity_passed": false,
+        "maximum_gap_frame": 108
+      },
+      "admissible_component": false,
+      "motion": {
+        "max_mass_error_kg": 4.1109463444488625e-08,
+        "max_stopped_error_m": 1.688064154451555e-07,
+        "max_speed_m_s": 0.24345172941684895,
+        "max_moving_target_error_m": 0.0010621643066406339,
+        "peak_shift_m": 0.0,
+        "peak_inertial_demand_N": 0.08804306332308443,
+        "pose_peak_speed_m_s": 0.28128862380981445,
+        "freeboard": {
+          "min_density_kg_m3": 990,
+          "capacity_at_rim_kg": 0.45163007999999993,
+          "rated_limit_kg": 0.35,
+          "peak_load_kg": 0.2557421358991368,
+          "reserved_kg": 0.09425786410086318,
+          "level_margin_m": 0.020819298211583764,
+          "quasi_static_margin_m": 0.01952947557190845,
+          "hypothetical_rated_margin_same_acceleration_m": 0.009511592181941524
+        },
+        "gaps_m": {
+          "cup/Beam": 0.557999983310323,
+          "cup/Bracket": 0.034000019073486175,
+          "cup/Foot_A": 0.789000016688924,
+          "cup/Foot_B": 0.789000016688924,
+          "cup/Guide": 0.026999904632568406,
+          "cup/JawMinus_B": 0.055000016688924076,
+          "cup/JawPlus_B": 0.05500001668921806,
+          "cup/Nozzle_B": 0.01499998331039365,
+          "cup/Post_A": 0.5880001192092887,
+          "cup/Post_B": 0.07800001907348622,
+          "plate/Beam": 0.5669999833104977,
+          "plate/Bracket": 0.0600000190734862,
+          "plate/Foot_A": 0.7980000166890988,
+          "plate/Foot_B": 0.7980000166890988,
+          "plate/JawMinus_B": 0.06400001668909884,
+          "plate/JawPlus_B": 0.07500011920928895,
+          "plate/Nozzle_B": 0.0420000953674311,
+          "plate/Post_A": 0.614000119209289,
+          "plate/Post_B": 0.10400001907348624
+        },
+        "final_measured_mass_kg": 0.3757421374320984,
+        "loaded_peak_either_acceleration_m_s2": 0.23431777954101562
+      }
+    }
+  },
+  "accepted": [
+    "fresh_PGS_position"
+  ],
+  "rejected": [
+    "import_PGS_position",
+    "fresh_TGS_position",
+    "fresh_TGS_feedforward"
+  ],
+  "scope": "Isolated prismatic drive with archived wet transfers. No live plant or global solver change.",
+  "whole_testbed_qualified": false,
+  "formal_rank": null
+}

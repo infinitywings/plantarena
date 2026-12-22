@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "whole_testbed_qualified": false,
+  "customer_release": false,
+  "live_wet": false,
+  "closed_loop": false,
+  "physics_engine": "physx",
+  "frames": 2881,
+  "contents": [
+    0.2557421358990462,
+    2.600718896763944e-07,
+    35555.77379207185
+  ],
+  "max_speed_m_s": 0.24320320785045796,
+  "max_stopped_error_m": 1.3338938889022173e-06,
+  "peak_shift_m": 0.0,
+  "frames_sha256": "df3cff5062d8c477762097ec8d4dcd76513cb3455120df19c0192ccd2d7a86e3",
+  "scene_sha256": "bacc5a4aacaa271e19233a50e1ec46967ac56cc3083e9704552130b1cb65e3a3"
+}
