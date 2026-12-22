@@ -1,0 +1,26 @@
+{
+  "arm": "joint",
+  "status": "complete",
+  "registration": "f29ece4809e9b78e6915ca6a3ddfb55b449a11a556ac2112073182fc9acff9f1",
+  "whole_testbed_qualified": false,
+  "customer_release": false,
+  "live_wet": false,
+  "formal_rank": null,
+  "rigid_api": "f9d5863e2cf4b9f4746831e0f26e4f346046a107fa6f96bc8dbe16e058cd50eb",
+  "physics_engine": "physx",
+  "solver_attribute": "TGS",
+  "frames": 2881,
+  "contents": [
+    0.2557421358990462,
+    2.600718896763944e-07,
+    35555.77379207185
+  ],
+  "maximum": {
+    "speed": 0.24320320785045796,
+    "stopped_error": 1.3338938889022173e-06,
+    "mirror_shift": 0.0
+  },
+  "frames_sha256": "128927e36c0d17a3bebd61fddbeae4d0faf51350ab88564e83bbada97eaaf340",
+  "scene_sha256": "39c3b81a5e4c8c5fa70b520911702e879125d70a76a2f73d65f298de3d52ccc6",
+  "clock_sha256": "ba633b26e2f4d632aa717b7d79b31b226d2c8001d59880d9d0e4ddf52af45003"
+}

@@ -1,5 +1,6 @@
 param([Parameter(Mandatory)][ValidateSet('prepare','run')][string]$Step,
-      [Parameter(Mandatory)][ValidatePattern('^plant[0-9]{2,3}$')][string]$Trial)
+      [Parameter(Mandatory)][ValidatePattern('^plant[0-9]{2,3}$')][string]$Trial,
+      [switch]$ForceRail)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 Set-Location $root
@@ -19,6 +20,7 @@ if ((Get-FileHash -LiteralPath $archive).Hash -ne '59e442c9cc8a7bb2d1631e351b73a
 $common[[Array]::IndexOf($common,'--plan')+1]="$folder/rehearsal.json"
 $common[[Array]::IndexOf($common,'--cell-plc-build')+1]="$pool/build03"
 $common+='--s1-collector-v3'
+if ($ForceRail) { $common+='--s1-rail-force' }
 function Invoke-CollectorTrial([string[]]$Options,[string]$LogPath) {
     if (Test-Path -LiteralPath $LogPath) {throw "Existing log $LogPath"}
     $ErrorActionPreference='Continue'
@@ -40,6 +42,8 @@ if ($Step -eq 'prepare') {
     Get-Content -LiteralPath "$folder/approval.log" -Tail 3
 } else {
     if (Test-Path -LiteralPath $series) {throw 'Keep every existing attempt'}
+    $manifest=Get-Content -Raw -LiteralPath "$folder/preflight/manifest.json" | ConvertFrom-Json
+    if ([bool]$manifest.s1_collector.rail -ne [bool]$ForceRail) {throw 'Preflight and launch drive differ'}
     . (Join-Path $PSScriptRoot 'runtime_lock.ps1')
     $lock=Enter-RuntimeLock 'S1-collector-V3'
     try {

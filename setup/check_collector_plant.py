@@ -26,6 +26,20 @@ def check(folder):
     require(actual['s1_collector']['version'] == 3 and actual['s1_collector']['forced_sensors'] is False,
             'Unknown variant')
     versions = actual['source_sha256']
+    if 'rail' in actual['s1_collector']:
+        prior=BUILD.parent/'plant01/short/preflight/manifest.json'
+        require(sha(prior)=='76fea51b6e27a55b4ef2fa03499a9f8bf33c5498b98fee135747e0a52f2087b6',
+                'Unrecognized baseline')
+        historical=json.loads(prior.read_bytes())
+        require({k:v for k,v in actual['s1_collector'].items() if k!='rail'}==historical['s1_collector']
+                and actual['s1_collector']['rail']['actuator']=='sampled_force_at_com' and
+                versions['sim/materialflow/collector_force.py']=='1aaa28573f925e3200b8cc57ea2858e16db43d1149e40688f76d957ee56074bd',
+                'Actuator definition drift')
+        delta={k for k,v in historical['source_sha256'].items() if v!=versions.get(k)}
+        require(delta=={'setup/check_collector_plant.py','setup/launch_collector_plant.ps1',
+                'sim/materialflow/collector_station.py','sim/materialflow/native_robot_cycle.py',
+                'outputs/plantarena_plc_20261221/plant01/short/rehearsal.json'},
+                'Unmatched V3 production changes '+repr(delta))
     changed = {k for k, v in base['source_sha256'].items() if versions.get(k) != v}
     expected_edits = {'sim/materialflow/native_robot_cycle.py', 'sim/materialflow/native_line_bridge.py',
                       'setup/own_dry_plc.py', (old/'rehearsal.json').relative_to(ROOT).as_posix()}

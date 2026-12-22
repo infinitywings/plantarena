@@ -51,6 +51,7 @@ parser.add_argument('--s1-speed-mode', choices=['baseline','optimized'], help='p
 parser.add_argument('--s1-clock-guard',action='store_true',help='Require observed JTC state and applied-target evidence at each step of the S1 short rehearsal')
 parser.add_argument('--s1-quality-hold',action='store_true',help='Development-only external QA segregation on the guarded S1 short profile')
 parser.add_argument('--s1-collector-v3',action='store_true',help='Shared wet and dry V3 PLC with the physical startup collector')
+parser.add_argument('--s1-rail-force',action='store_true',help='Use the registered discrete force rail in a V3 development rehearsal')
 parser.add_argument('--weak-body',choices=['A000'],help='S1 mixed commissioning case, only the specified original package has weak retention')
 parser.add_argument('--inspection-profile',type=Path,default=ROOT/'configs/design/q502_retention_v7.json',help='Optional actual-contact Q502 fixture profile; no payload-force boundary')
 parser.add_argument('--fixture-preflight',action='store_true',help='Only qualify idle fixture encoders/contact readback; never a loading/proof result')
@@ -399,6 +400,8 @@ if args.boundary_supply:
         'lid_pool_ids':{L:bsup.lid_pool_ids(L,cap_plan['lids_per_lane'],supply_profile['lid_refill']['pool_per_lane'][L]) for L in plan['lanes']},
         'lid_capacity_per_lane':cap_plan['lids_per_lane'],'transfer_id_prefix':'supply_'}
     manifest['boundary_supply']=supply
+if args.s1_rail_force and not args.s1_collector_v3:
+    raise ValueError('The force-driven rail requires the V3 startup collector')
 if args.s1_collector_v3:
     from sim.materialflow import collector_station
     collector_station.declare(args,manifest,sources,sha)
@@ -691,7 +694,7 @@ def main():
         bodies=RigidPrim(body_paths,contact_filter_paths=belt_paths+[v['contact_path'] for v in mechanisms.values()]+robot.contact_paths,max_contact_count=16384)
         write('mechanisms.json',mechanisms)
         if args.s1_collector_v3:
-            collector=collector_station.Station(stage,args.output)
+            collector=collector_station.Station(stage,args.output,force=args.s1_rail_force)
         SimulationManager.setup_simulation(dt=dt,device='cpu')
         for prim in stage.Traverse():
             if prim.IsA(UsdPhysics.Scene):

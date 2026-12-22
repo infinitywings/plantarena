@@ -55,6 +55,18 @@ def declare(args, manifest, sources, sha):
     manifest['s1_collector'] = dict(version=3, join_tick=JOIN, parts=PARTS, initial_waste_kg=0,
         pump_substeps=10, motion_delay_frames=12, forced_sensors=False, fresh_native=True,
         customer_release=False, whole_testbed_qualified=False, formal_rank=None)
+    if args.s1_rail_force:
+        archive = ROOT/'docs/evidence/plantarena-controller-20261221/rail01'
+        review = archive/'review02.json'
+        require(sha(review) == 'd769e06b9d2fbf2d84388b6797cb14de8a6126d9ef43c6a27d5d6ddc5dd54c2c'
+                and json.loads(review.read_bytes())['component_candidate'], 'Rail evidence changed')
+        for f in (review, archive/'protocol.json', ROOT/'sim/materialflow/collector_force.py',
+                  ROOT/'docs/scenarios/S1_INTEGRATED_FORCE_PLAN_20261222_EN.md'):
+            sources.append(f)
+            manifest['source_sha256'][f.relative_to(ROOT).as_posix()] = sha(f)
+        manifest['s1_collector']['rail'] = dict(actuator='sampled_force_at_com', revision=1,
+            rate_hz=120, force_limit_N=15., stiffness_N_m=5000., damping_N_s_m=100.,
+            max_integral_error_m=.002, max_speed_gap_m_s=.005, component_review=sha(review))
 
 
 class SharedDry(DryPLCLoop):
@@ -110,7 +122,7 @@ def vector(array):
 
 
 class Station:
-    def __init__(self, stage, out):
+    def __init__(self, stage, out, *, force=False):
         from pxr import Sdf, UsdPhysics
         from isaacsim.core.experimental.prims import RigidPrim
         self.cfg = json.loads(CONFIG.read_bytes())
@@ -125,6 +137,10 @@ class Station:
         require(self.target.Get() == 0. and drive.GetMaxForceAttr().Get() == self.cfg['force_limit_N'],
                 'Unexpected carriage drive')
         self.body = RigidPrim(['/World/Catch_B'])
+        self.drive = None
+        if force:
+            from sim.materialflow.collector_force import ForceDrive
+            self.drive = ForceDrive(stage, out, self.body)
         self.router = ReceiptRouter(JOIN)
         self.departure = self.returning = self.permission = self.waste = None
         self.contents = [0., 0., 0.]
@@ -136,7 +152,6 @@ class Station:
         self.drain = self.log('drain')
         self.pre, self.post = [], []
         self.last = self.signals = None
-        self.log_pose = None
 
     def log(self, name):
         return (self.out/('collector_'+name+'.jsonl')).open('x', buffering=1, encoding='utf8')
@@ -161,6 +176,8 @@ class Station:
         self.pre.clear()
         self.post.clear()
         self.target.Set(trajectory(self.cfg, frame, self.departure, self.returning))
+        if self.drive:
+            self.drive.before(frame, self.target.Get())
 
     def weight(self):
         return float(self.body.get_masses().numpy().reshape(-1)[0])
@@ -299,6 +316,8 @@ class Station:
         return [math.fsum(values) for values in zip(*parts, strict=True)]
 
     def close(self):
+        if self.drive:
+            self.drive.close()
         for handle in (self.frames, self.signals_log, self.routes, self.drain):
             handle.close()
         receipt = dict(frame=self.frame, departure=self.departure, returning=self.returning,
