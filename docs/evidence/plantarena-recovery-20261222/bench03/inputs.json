@@ -1,0 +1,14 @@
+{
+  "spec": "12f4540682dcd154d997172266e1eb830e9ccfbd09c716ba99f31520e94509ea",
+  "compiler": "OpenModelica 1.27.1",
+  "sources": {
+    "CPSProcess.mo": "f1fabee387715e600de92665256181f6e57e23c1dbc6a4d3001b02117665e8c5",
+    "CPSWetRecovery.mo": "3966c94ba135880e5ae8bac7b5122ef1ecd6fd679a4884d10ede6cc50260f865",
+    "CPSWetRecoveryBench.mo": "4f86c44fc6830ab0524fd225f0c7cc26bbcab3b0d0f82a94ba6959d3eddf15d4",
+    "recovery_gate_v1.json": "12f4540682dcd154d997172266e1eb830e9ccfbd09c716ba99f31520e94509ea",
+    "run_recovery_bench.py": "408b8b46d3e0bbc15d264a814ff8cfa73f143b03836db184429e65e2a9b455cc",
+    "Complex.mo": "24c264827084586c4b97ee9c4c5fb738fedb087033256d3f02360a054db7dea0"
+  },
+  "started": "2026-12-22T10:11:15.168223+00:00",
+  "script": "7baa47d906a7efee8da0972d17c666147a0a06745353c67b3d70fb0e93d8475d"
+}

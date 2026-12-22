@@ -1,0 +1,8 @@
+{
+  "command": [
+    "omc",
+    "build.mos"
+  ],
+  "status": 0,
+  "elapsed_s": 21.96571375313215
+}

@@ -1,0 +1,8 @@
+{
+  "equations": 2116,
+  "binary": "2b6ed0385dffdc91d34355644e2d60de77dcb53773e2bf9db3b104269c85c5de",
+  "init": "029c4873c98285e6aea48924aba2c441036adc04362bac1e422e6858538baa2f",
+  "jacobian": "96480ab86c7ad8c023bb31f8e9dfdcc0d4a2775b5c0c2ce31ec46ed4ae792378",
+  "inputs": "c92c44f879bfc6090d5b2363a9c7d4d894c30adc8c473d8ac1c695dcdb728c6d",
+  "compile_log": "c7b1fdd4bd04d91eb473e68bc8e7b524c2055b02a64bc457d5d9f521832b1f68"
+}

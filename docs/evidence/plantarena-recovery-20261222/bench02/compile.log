@@ -1,0 +1,26 @@
+true
+true
+true
+true
+true
+true
+true
+true
+"Warning: This version of ModelicaServices does not appear to be patched for use with OpenModelica, consider using a version distributed by OpenModelica instead to avoid compatibility issues.
+Notification: Automatically loaded package Modelica 4.1.0 due to uses annotation from ModelicaServices.
+"
+"Check of CPSWetRecoveryBench.Bench completed successfully.
+Class CPSWetRecoveryBench.Bench has 2112 equation(s) and 2112 variable(s).
+1008 of these are trivial equation(s)."
+"[/opt/cps-modelica/libraries/Modelica 4.1.0/Fluid/Machines.mo:328:5-329:76:writable] Warning: The following equation is INCONSISTENT due to specified unit information: hot.pump.delta_head_init = CPSWetRecoveryBench.Bench.hot.pump.flowCharacteristic(hot.pump.V_flow_single_init * 1.1, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0}) - CPSWetRecoveryBench.Bench.hot.pump.flowCharacteristic(hot.pump.V_flow_single_init, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0})
+Warning: The units of following sub-expressions need to be equal:
+- sub-expression \"hot.pump.V_flow_single_init * 1.1\" has unit \"m\"
+- sub-expression \"CPSWetRecoveryBench.Bench.hot.pump.flowCharacteristic().V_flow\" has unit \"m3/s\"
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Fluid/Machines.mo:328:5-329:76:writable] Warning: The following equation is INCONSISTENT due to specified unit information: cold.pump.delta_head_init = CPSWetRecoveryBench.Bench.cold.pump.flowCharacteristic(cold.pump.V_flow_single_init * 1.1, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0}) - CPSWetRecoveryBench.Bench.cold.pump.flowCharacteristic(cold.pump.V_flow_single_init, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0})
+Warning: The units of following sub-expressions need to be equal:
+- sub-expression \"cold.pump.V_flow_single_init * 1.1\" has unit \"m\"
+- sub-expression \"CPSWetRecoveryBench.Bench.cold.pump.flowCharacteristic().V_flow\" has unit \"m3/s\"
+"
+{"/mnt/d/CPS/outputs/plantarena_recovery_20261222/bench02/recover", "recover_init.xml"}
+"Warning: The model contains alias variables with redundant start and/or conflicting nominal values. It is recommended to resolve the conflicts, because otherwise the system could be hard to solve. To print the conflicting alias sets and the chosen candidates please use -d=aliasConflicts.
+"

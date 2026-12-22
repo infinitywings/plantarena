@@ -1,0 +1,20 @@
+{
+  "source": "d92eac0585b5ed679361c6d1355a93d4f7d3709fb6b2d243409deb5556049044",
+  "origin": "16868615e8e555b0a5072f48d2648d27f1005877f4ca0c23c04546accf910db8",
+  "dependencies": {
+    "setup/build_processnet.py": "b27ed07cb8ec5b6321bbe2b65c0d2262da37479fd418779c9813bfa705f30b0a",
+    "models/materialflow/CPSWetRecovery.mo": "278a1214c4e479312f4e1c333d0fc845e129a4416ef7838e26cfcaced3e61f46",
+    "models/materialflow/CPSRecoveredPlant.mo": "eff95b9b4c35f71a9e991c90f45204d17292e77f763af979323c11a07063dd74",
+    "sim/materialflow/line_channels.py": "dad38cf125504c6fb6d80cc62c1dee65c1928659c67dbab9bdff7102d17d969a",
+    "sim/processnet/native_io.py": "92f90848ed095b4be03ee26526973f7d8d374bb90e9a34eef02f9ee454b38fe7"
+  },
+  "artifacts": {
+    "manifest.json": "d06dbf79d044300853151c600c8a94c71784ce10c477eafcad75fbc5ad4f5ee0",
+    "contract.json": "7911b32811d0a6aa2c623e021117497bf15546c02d2385af0aa4c2fc315d8988",
+    "registry.json": "ce97593df4cebf75ddacc114adca4ac809b48cf5c8c913da1df13e3ac7566020",
+    "build.mos": "ae6ac777ae757bb73c56a4438a307ae32ba0bc8096f2313dddbc7433d4a7eef8",
+    "compiler.log": "cf2dc4b545b33202cc708560a55e48aa218730712765c606af2e6ad25d96ad16"
+  },
+  "live_admission": false,
+  "whole_testbed_qualified": false
+}

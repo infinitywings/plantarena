@@ -1,0 +1,69 @@
+{
+  "id": "wet-recovery-coupled-dev1",
+  "build": "a4f8c4bf1d6ddebe4befe321669c4a3d5dea040117747324743855f232a2db46",
+  "bridge": "2e0b45fc2943e25f4cc3d11838b8a9a9511e806cc8b8ef33d877c74a57307f5b",
+  "phase_policy": "559e5c3d746f366e12ac74a946959fd7bfda3f97f085253fe6dd453ebc264bc5",
+  "origin_overlay": "16868615e8e555b0a5072f48d2648d27f1005877f4ca0c23c04546accf910db8",
+  "base_config": "bc3cd88045d9b1c901be61a2fc1373e60063954b556b5a729bbd06c6cbb8bfa6",
+  "clock": {
+    "wet_s": 0.1,
+    "recovery_s": 0.2,
+    "controller_inputs": 20,
+    "actuators": 28,
+    "native_read_channels": 618
+  },
+  "stages": {
+    "connection": 300,
+    "shared": 1200,
+    "production": 11500
+  },
+  "max_wall_s": {
+    "connection": 1800,
+    "shared": 4500,
+    "production": 36000
+  },
+  "program": [
+    {
+      "start_s": 2,
+      "sequence": "R1,CIP,R2",
+      "second_charge_not_before_s": 6000
+    },
+    {
+      "start_s": 60,
+      "sequence": "R2,CIP,R1",
+      "second_charge_not_before_s": 6060
+    }
+  ],
+  "metrology": {
+    "role": "Wet test receivers, no dry cell, no customer release",
+    "priming_lane": "B",
+    "prime_close_kg": 0.25,
+    "package_close_kg": 0.997,
+    "capacity_each_kg": 40,
+    "pots_per_lane": 38,
+    "prime_capacity_kg": 0.35,
+    "earliest_cycle_s": 65
+  },
+  "rationale": "Keep W3b release hold. After physical rinsing, defer the second charge by scheduling new ingredient requests at 6000/6060 s. This gives both original vacuum cycles an opportunity to reach S102 before later draws. No receipt trigger or origin signal goes to either recipe. Preserve late or absent recovery. Full measurement pots are never silently replaced or purged.",
+  "gates": {
+    "clock_s": 1e-7,
+    "mass_kg": 0.000001,
+    "marker_kg": 1e-11,
+    "energy_J": 2,
+    "utility_water_kg": 0.00001,
+    "origin_kg": 1e-7,
+    "origin_witness_kg": 0.000001,
+    "reverse_kg": 1e-8,
+    "phase_ppm": [
+      1.95,
+      2.1
+    ],
+    "return_K": 309.15,
+    "pump_temperature_error_K": 0.05,
+    "dual_stock_draw_kg": 1,
+    "stages": "300 s requires two stock draws, exact receipts, phase feed and plateau above 1.5 kg. 1200 s adds concurrent measured heat flow in reactor and evaporator branches, vapor and condensing. 11500 s requires two accepted phase returns, two rinsed recipe sequences, later recovered source measurement at both stock meters and both active heads. Preserve all material tails and measured failures. No simulated package-custody credit."
+  },
+  "admitted": false,
+  "whole_testbed_qualified": false,
+  "formal_rank": null
+}

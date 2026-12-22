@@ -1,0 +1,304 @@
+{
+  "scope": "One bench04 recording, pure-water IF97, equilibrium drums and printed liquid states only. Vapour volume is capacity less observed liquid volume. Receiver-medium mapping is a projection at bench pressure, not an observation of a connected stock tank. No continuous-time bounds, mixture, vacuum startup, cavitation, calibration, control, conservation, cross-arm, production or plant qualification.",
+  "prefix": true,
+  "observed_checks_passed": true,
+  "full_record_verified": false,
+  "whole_plant_qualified": false,
+  "admitted": false,
+  "formal_rank": null,
+  "arm": "normal",
+  "acquisition": "bench04",
+  "through_requested_s": 4450.0,
+  "receipt_sha256": null,
+  "expected_prefix_sha256": null,
+  "build_sha256": "0cdd185197ee3559b6d1caa1b0ded378dd3fe51e30aa2bd6241863ca5a5dbd02",
+  "plan_sha256": "5e90daf91488c8407730e64e75ca2e4db7b404e044e56d2fd3bd2f413dc10f5d",
+  "control_sha256": "559e5c3d746f366e12ac74a946959fd7bfda3f97f085253fe6dd453ebc264bc5",
+  "header_sha256": "46cce9764f180dd999d3e7a2de0b5f6878de8d625e0afb04d83a324da143c3a0",
+  "gate_sha256": "12f4540682dcd154d997172266e1eb830e9ccfbd09c716ba99f31520e94509ea",
+  "reader_sha256": "e9c57519c5eb77d6c7af15a615b016cdd88bab0c964f50c1fb9cb60e41987602",
+  "trace": {
+    "sha256": "81b1f0808a904aad06e298ea2f72cb615a957da1eba6cf0db02066602f385720",
+    "through_s": 4450.0,
+    "last_raw_s": 4450.0,
+    "next_grid_witness_s": 4450.2,
+    "raw_rows": 22509,
+    "unique_grid": 22251,
+    "extra_same_clock_rows": 258,
+    "sample_multiplicities": {
+      "2": 258,
+      "1": 21993
+    }
+  },
+  "accepted_raw_rows": 793,
+  "max_abs": {
+    "evap_saturation_K": 4.547473508864641e-13,
+    "evap_liquid_kg": 3.552713678800501e-15,
+    "evap_vapour_kg": 1.5537159232803521e-15,
+    "evap_total_kg": 4.440892098500626e-15,
+    "evap_stored_J": 5.7768484111875296e-05,
+    "evap_exit_J_kg": 3.055902197957039e-09,
+    "evap_lift_J_kg": 1.7053025658242404e-13,
+    "cond_saturation_K": 3.410605131648481e-13,
+    "cond_liquid_kg": 1.7763568394002505e-15,
+    "cond_vapour_kg": 1.2211640119247358e-15,
+    "cond_total_kg": 1.7763568394002505e-15,
+    "cond_stored_J": 7.238832768052816e-05,
+    "cond_lift_J_kg": 1.9895196601282805e-13,
+    "drums_stored_J": 0.00011472310870885849,
+    "drums_total_kg": 3.9968028886505635e-15,
+    "opening_J_kg": 1.3096723705530167e-10,
+    "buffer_J_kg": 1.4551915228366852e-10,
+    "stock_Pa": 5.820766091346741e-11,
+    "receiving_Pa": 0.0,
+    "return_lift_J_kg": 9.769962616701378e-14,
+    "b_backward_K": 2.8421709430404007e-13,
+    "out_backward_K": 2.8421709430404007e-13,
+    "accepted_bridge_K": 0.02263276797287972
+  },
+  "peak_at_s": {
+    "evap_saturation_K": 1747.6,
+    "evap_liquid_kg": 345.4,
+    "evap_vapour_kg": 1208.2,
+    "evap_total_kg": 628.0,
+    "evap_stored_J": 2634.8,
+    "evap_exit_J_kg": 209.8,
+    "evap_lift_J_kg": 2.4,
+    "cond_saturation_K": 10.4,
+    "cond_liquid_kg": 1032.0,
+    "cond_vapour_kg": 2729.2,
+    "cond_total_kg": 691.4,
+    "cond_stored_J": 0.0,
+    "cond_lift_J_kg": 597.8,
+    "drums_stored_J": 0.0,
+    "drums_total_kg": 628.0,
+    "opening_J_kg": 0.0,
+    "buffer_J_kg": 2550.8,
+    "stock_Pa": 3443.2,
+    "receiving_Pa": 0.0,
+    "return_lift_J_kg": 2630.4,
+    "b_backward_K": 15.39999999999998,
+    "out_backward_K": 2608.8,
+    "accepted_bridge_K": 4325.4
+  },
+  "ranges": {
+    "evap_pressure_Pa": [
+      5108.114291934363,
+      23631.5790166858
+    ],
+    "evap_liquid_m3": [
+      0.0003437954452924463,
+      0.003079947730338531
+    ],
+    "evap_vapour_m3": [
+      0.0019200522696614692,
+      0.004656204554707554
+    ],
+    "evap_liquid_kg": [
+      0.3374716574349699,
+      3.0274295050654683
+    ],
+    "evap_vapour_kg": [
+      7.106217515473511e-05,
+      0.0007117475877112015
+    ],
+    "evap_fluid_internal_J": [
+      90685.32755303293,
+      788482.4563784304
+    ],
+    "evap_metal_J": [
+      33256.79005910303,
+      63710.44960933614
+    ],
+    "evap_saturation_K": [
+      306.406790059103,
+      336.8604496093361
+    ],
+    "evap_liquid_h_J_kg": [
+      139358.8734786428,
+      266681.1873324681
+    ],
+    "cond_pressure_Pa": [
+      2511.671786612185,
+      15000.0
+    ],
+    "cond_liquid_m3": [
+      0.0009891255225880499,
+      0.001167953416033333
+    ],
+    "cond_vapour_m3": [
+      0.008832046583966666,
+      0.00901087447741195
+    ],
+    "cond_liquid_kg": [
+      0.9861644879831212,
+      1.1604182746380043
+    ],
+    "cond_vapour_kg": [
+      0.0001655773416739016,
+      0.0008981710741673391
+    ],
+    "cond_fluid_internal_J": [
+      91073.2057630302,
+      224992.91351418837
+    ],
+    "cond_metal_J": [
+      21153.483464209785,
+      53970.266921189024
+    ],
+    "cond_saturation_K": [
+      294.30348346420976,
+      327.120266921189
+    ],
+    "cond_liquid_h_J_kg": [
+      88747.04704504779,
+      225935.12135565645
+    ],
+    "b_logged_minus_iterative_K": [
+      0.014887704714055872,
+      0.02296031376732799
+    ],
+    "out_logged_minus_iterative_K": [
+      0.020217943629290858,
+      0.022955906935919757
+    ],
+    "projected_receiving_Pa": [
+      105791.7716799658,
+      106540.0
+    ],
+    "projected_IF97_backward_K": [
+      298.169567863453,
+      305.4885927400167
+    ],
+    "projected_IF97_iterative_K": [
+      298.14662247027474,
+      305.468383596136
+    ],
+    "projected_linear_K": [
+      298.1466225527663,
+      305.46595997204383
+    ],
+    "projected_pressure_shift_K": [
+      -0.0014588938362294357,
+      -0.001264673903392577
+    ],
+    "projected_linear_minus_backward_K": [
+      -0.02294594823257512,
+      -0.022494581704108896
+    ],
+    "projected_linear_minus_iterative_K": [
+      -0.002423624092159571,
+      8.249156735473662e-08
+    ],
+    "accepted_receiving_Pa": [
+      105791.8270700861,
+      106184.0147199665
+    ],
+    "accepted_IF97_backward_K": [
+      302.08523510174257,
+      305.4885927400167
+    ],
+    "accepted_IF97_iterative_K": [
+      302.0635016075501,
+      305.468383596136
+    ],
+    "accepted_linear_K": [
+      302.0627336097099,
+      305.46595997204383
+    ],
+    "accepted_pressure_shift_K": [
+      -0.0013634270000011384,
+      -0.001264673903392577
+    ],
+    "accepted_linear_minus_backward_K": [
+      -0.02263276797287972,
+      -0.022494581704108896
+    ],
+    "accepted_linear_minus_iterative_K": [
+      -0.002423624092159571,
+      -0.000767997840227963
+    ]
+  },
+  "reference": {
+    "versions": {
+      "iapws": "1.5.5",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    },
+    "tables": {
+      "table35_max_relative_pressure_error": 1.7516852474095862e-09,
+      "table36_max_temperature_error_K": 3.914665853699262e-07
+    },
+    "source": "https://iapws.org/technical-guidance/release/IF97-Rev.download",
+    "linear_medium": {
+      "h_298K15_100kPa_J_kg": 104928.0675998129,
+      "cp_J_kg_K": 4181.8855029488595,
+      "dh_dp_J_kg_Pa": 0.0009260700016020565,
+      "maximum_fixture_error_K": 5.684341886080802e-14,
+      "points": 15
+    },
+    "input_sha256": {
+      "configs/modelica/phase_reference.in": "3b13b1502882f4377f213c203caf487c1bbdb832bbc878e4f8a6472e2cd1dd69",
+      "configs/modelica/phase_reference.lock": "6589e7da2ba6c101de8f8c4f1f1347e57705f39461b68c9d257ba21c4b446398",
+      "outputs/processnet_phase_qualification_v1/audit_v2.json": "b7b309188e30138363f6f2ba5360135569c69c3e1031550bf0e83c6c183d7c7b",
+      "outputs/materialflow_upstream_20261027/caloric_reference_v2_readback.json": "680de1fc2fd73040e1df47d272953613bf2939e7e069a5246ae0b36a5e088d9e",
+      "configs/scenarios/concentration_qualification_v1.json": "afe58e99063839bed8ce9934d73bba4533f4f060fea332b7b64bb6f73da0432a"
+    },
+    "criteria": {
+      "factory_relative_mass_max": 1e-06,
+      "factory_relative_energy_max": 1e-05,
+      "phase_mass_residual_kg_max": 5e-05,
+      "phase_energy_residual_j_max": 100,
+      "tracer_residual_kg_max": 1e-12,
+      "property_temperature_k_max": 1e-05,
+      "property_mass_kg_max": 1e-06,
+      "property_energy_j_max": 0.1,
+      "collector_mass_residual_kg_max": 5e-05,
+      "product_mass_kg_min": 1.0,
+      "product_mass_kg_max": 1.4,
+      "product_tracer_fraction_min": 1.95e-06,
+      "product_tracer_fraction_max": 2.2e-06,
+      "condensate_gain_kg_min": 1.4,
+      "pressure_domain_pa": [
+        700,
+        50000
+      ],
+      "volume_margin_m3": 1e-05,
+      "refinement_product_kg_max": 0.02,
+      "refinement_phase_event_s_max": 2.0,
+      "prefix_abs_max": 1e-09,
+      "shared_B_heat_delay_s_min": 10,
+      "shared_cold_temperature_delta_k_min": 2,
+      "cooling_loss_cond_pressure_delta_pa_min": 1000,
+      "zero_heat_product_kg_max": 1e-08,
+      "zero_heat_steam_kg_max": 0.01
+    }
+  },
+  "limits": {
+    "accepted_bridge_K": 0.05,
+    "stock_Pa": 1e-06,
+    "receiving_Pa": 1e-06,
+    "b_backward_K": 1e-05,
+    "out_backward_K": 1e-05,
+    "opening_J_kg": 0.001,
+    "buffer_J_kg": 0.001,
+    "evap_exit_J_kg": 0.001,
+    "return_lift_J_kg": 0.001,
+    "evap_lift_J_kg": 0.001,
+    "cond_lift_J_kg": 0.001,
+    "evap_stored_J": 0.1,
+    "evap_total_kg": 1e-06,
+    "evap_saturation_K": 1e-05,
+    "evap_liquid_kg": 1e-06,
+    "evap_vapour_kg": 1e-06,
+    "cond_stored_J": 0.1,
+    "cond_total_kg": 1e-06,
+    "cond_saturation_K": 1e-05,
+    "cond_liquid_kg": 1e-06,
+    "cond_vapour_kg": 1e-06,
+    "drums_stored_J": 0.1,
+    "drums_total_kg": 1e-06
+  },
+  "failures": [],
+  "accepted_bridge_passed": true
+}
