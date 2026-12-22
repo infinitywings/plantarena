@@ -1,0 +1,18 @@
+{
+  "zip_sha256": "fb5f76cc0023b2e01707aab57d5e012ab66255127bb3bbe8b2af10aa168f4ca6",
+  "input_pin": "c833dc7118ca292c16d9792f632154cce8114886ca4321c4e01a71214f704d5a",
+  "service_sha256": "9cd3c059927608f4e3276a0a4c72a57692bee94491352ca752dd840d0d5dcd55",
+  "dependency_free_checked": true,
+  "dual_review": true,
+  "checked_files": 86,
+  "rejected_wrong_hash": true,
+  "coverage_cells_identical": true,
+  "report_bytes_identical": false,
+  "original_python": "3.12.14",
+  "second_python": "3.12.13",
+  "different_fields": [
+    "python"
+  ],
+  "external_node_missing": true,
+  "new_simulation": false
+}

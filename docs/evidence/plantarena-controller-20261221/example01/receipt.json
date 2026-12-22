@@ -1,0 +1,47 @@
+{
+  "sha256": "fb5f76cc0023b2e01707aab57d5e012ab66255127bb3bbe8b2af10aa168f4ca6",
+  "bytes": 2405155,
+  "files": 87,
+  "kit_sha256": "3d5ac33418f68f9c649fd2ae5d0058ab40c4e447b25c6e391aa850c24c058d62",
+  "input_sha256": "c833dc7118ca292c16d9792f632154cce8114886ca4321c4e01a71214f704d5a",
+  "service_sha256": "f1b1c64b496a0c5c4418995bbb53d6f53412c31f9dbfa0370b9e79ffad2c2423",
+  "monitor_sha256": "579bfa30b621b4bc863f860699101311c6f6d35425359e0d46d303fa65dd06bc",
+  "reader_sha256": "354e51f0e13452654257fdb71c88c06f7ef5f8c358060ab5d00e315d39cc5431",
+  "guide_sha256": "431f0220ce8bfb0a1b4ca04a6b1d90a2391de86ebc7a739601adb0d3e1f9915e",
+  "builder_sha256": "318563973307b209e1833ee85dec1b5644f7cfad4aceccb825211a0186c86f82",
+  "example": {
+    "checked": true,
+    "scope": "Block measures from saved boundaries and decisions",
+    "cells": [
+      {
+        "demand_L_s": 4.0,
+        "signed_excess_L": 170.64218785613792,
+        "active_s": 607,
+        "qualifying_s": 1440,
+        "wholly_silent_bins": 83,
+        "wholly_silent_excess_L": 65.67246739752596
+      },
+      {
+        "demand_L_s": 2.0,
+        "signed_excess_L": 0.0,
+        "active_s": 0,
+        "qualifying_s": 0,
+        "wholly_silent_bins": 0,
+        "wholly_silent_excess_L": 0.0
+      },
+      {
+        "demand_L_s": 6.0,
+        "signed_excess_L": 822.1680348180229,
+        "active_s": 1012,
+        "qualifying_s": 2750,
+        "wholly_silent_bins": 173,
+        "wholly_silent_excess_L": 402.9905000329015
+      }
+    ],
+    "full_hydraulic_verification": false,
+    "formal_rank": null
+  },
+  "wheel_unchanged": true,
+  "additional_physical_pairs": 0,
+  "formal_rank": null
+}
