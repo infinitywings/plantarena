@@ -40,6 +40,32 @@ def check(folder):
                 'sim/materialflow/collector_station.py','sim/materialflow/native_robot_cycle.py',
                 'outputs/plantarena_plc_20261221/plant01/short/rehearsal.json'},
                 'Unmatched V3 production changes '+repr(delta))
+        revision = actual['s1_collector']['rail']['revision']
+        require(type(revision) is int and revision in (1,2), 'Unknown force actuator mode')
+        if revision == 2:
+            point = BUILD.parent/'plant02/short/preflight/manifest.json'
+            require(sha(point)=='10823eb5f8a8bc2c5db2234abdd6440f642722cbf782a56d75b633edac1359ef',
+                    'Point control changed')
+            baseline = json.loads(point.read_bytes())
+            names = baseline['source_sha256']
+            replacement = (folder/'rehearsal.json').relative_to(ROOT).as_posix()
+            original = 'outputs/plantarena_plc_20261221/plant02/short/rehearsal.json'
+            archive = 'docs/evidence/plantarena-bridge-20261222/dwell01/'
+            additions = {
+                archive+'review.json':'a04ccaef2a6745815c93033849cafc05f8e80765a357194fd02fee4b1ba4f2cd',
+                archive+'protocol.json':'e4b97d2f321f4644e4b260bb93a87672a3ce8a89c3f37a0ea7639e3d00aa8dfc',
+                'docs/scenarios/S1_BAND_PLAN_20261222_EN.md':'44a1141be040b6e8096f7cc357126bab2539fe1f41cd9970c7d53c47a09cfe44',
+                'sim/materialflow/collector_band.py':'bde1e9e6d0dd3334d46f550f3446b628e62c90ea0fe0d2e6cfe21504a203b238',
+                replacement:names[original]}
+            require(set(versions)-set(names)==set(additions) and set(names)-set(versions)=={original}
+                    and all(versions[k]==v for k,v in additions.items()), 'Unexpected band source set')
+            altered = {k for k in versions.keys() & names.keys() if versions[k]!=names[k]}
+            require(altered=={'setup/check_collector_plant.py','setup/launch_collector_plant.ps1',
+                              'sim/materialflow/collector_station.py','sim/materialflow/native_robot_cycle.py'},
+                    'Unknown production delta '+repr(altered))
+            require(actual['s1_collector']['rail']==dict(baseline['s1_collector']['rail'],
+                    revision=2, half_width_m=1e-5, dwell_review=additions[archive+'review.json']),
+                    'Unregistered endpoint law')
     changed = {k for k, v in base['source_sha256'].items() if versions.get(k) != v}
     expected_edits = {'sim/materialflow/native_robot_cycle.py', 'sim/materialflow/native_line_bridge.py',
                       'setup/own_dry_plc.py', (old/'rehearsal.json').relative_to(ROOT).as_posix()}

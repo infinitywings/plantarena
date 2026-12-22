@@ -106,6 +106,9 @@ $study.sensitivity_scope
 3. Compare `physical.reference`, `candidate` and `excess` in m³. The service view gives litres and seconds. The initial warning can be early yet leave many affected seconds silent. Check `active_s`, `qualifying_s`, `wholly_silent_excess_L` and `recovery_state` under `service`. An undefined recovery does not imply a zero recovery time.
 4. Look at `eligible` and `reasons` separately. Alarm occupancy, false starts or no qualifying event can exclude a verified result. `comparison_available` checks recorded consistency, including scores on identical public prefixes. It supplies no proof of isolation or fairness beyond the checks performed.
 5. `structural_contrasts` compare upstream minus downstream for matching completions. `parameter_contrasts` report changes within each selected layout. Check `sensitivity_scope` before using the additional `sensitivity` report, which covers downstream water or a handoff only. A single completion provides no evidence about variation across alternatives.
+6. In version 1.1, `inactive_case_decision_change` flags different decisions when neither reserve delivered any water. Check the raw stock difference and the detector's distance to its threshold before attributing these changes to the pipe layout.
+
+The Chinese 4.137 L/s example explores a known numerical limit. The 8 m³ upstream standby can record a one-second reverse flow. Both checks withhold the entire pair, keep its hydraulic evidence and report exit 5. In that case use the returned receipt to verify the partial study. No comparison or detector score is available for that pair.
 
 验证时要使用最外层 `receipt.json` 的原始摘要。先区分记录完整、结果可比较和检测器具备评分资格三件事。检查参考组是否已存在缺水，再看新增缺水量、报警覆盖时长、恢复状态和误报。对比上游和下游时只比较相同的参数补全，并注意差值的方向。
 

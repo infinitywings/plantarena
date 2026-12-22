@@ -1,0 +1,32 @@
+{
+  "ordered": 2,
+  "simulator": false,
+  "actuator": {
+    "actuator": "sampled_force_at_com",
+    "revision": 2,
+    "rate_hz": 120,
+    "force_limit_N": 15.0,
+    "stiffness_N_m": 5000.0,
+    "damping_N_s_m": 100.0,
+    "max_integral_error_m": 0.002,
+    "max_speed_gap_m_s": 0.005,
+    "component_review": "d769e06b9d2fbf2d84388b6797cb14de8a6126d9ef43c6a27d5d6ddc5dd54c2c",
+    "half_width_m": 1e-05,
+    "dwell_review": "a04ccaef2a6745815c93033849cafc05f8e80765a357194fd02fee4b1ba4f2cd"
+  },
+  "changed_or_selected": {
+    "docs/evidence/plantarena-bridge-20261222/dwell01/protocol.json": "e4b97d2f321f4644e4b260bb93a87672a3ce8a89c3f37a0ea7639e3d00aa8dfc",
+    "docs/evidence/plantarena-bridge-20261222/dwell01/review.json": "a04ccaef2a6745815c93033849cafc05f8e80765a357194fd02fee4b1ba4f2cd",
+    "docs/scenarios/S1_BAND_PLAN_20261222_EN.md": "44a1141be040b6e8096f7cc357126bab2539fe1f41cd9970c7d53c47a09cfe44",
+    "outputs/plantarena_plc_20261221/plant02/short/rehearsal.json": null,
+    "outputs/plantarena_plc_20261221/plant03/short/rehearsal.json": "4b4cc34d786ee2aec465f4b6a6ae7edb4eb70073f3783f399954b216044adb8a",
+    "setup/check_collector_plant.py": "37af5cafb79ca8bd1c3103cfe74862ba87b19b8d5e59aa395895813aadb85eb7",
+    "setup/launch_collector_plant.ps1": "957779c458f204c2fa8227c605f0fbfa259012eac14b5e4d929932b6458f1c93",
+    "sim/materialflow/collector_band.py": "bde1e9e6d0dd3334d46f550f3446b628e62c90ea0fe0d2e6cfe21504a203b238",
+    "sim/materialflow/collector_station.py": "9c5f150fab875899fcc61bb027b65c55e6dfc04d30370dd60e2d74a1d175b010",
+    "sim/materialflow/native_robot_cycle.py": "c70c9d18b595cfc8fab3d85a449799a4da38d40ddb31bfa436f116f9b6ac6ee9"
+  },
+  "manifest": "c5f20e8539bd237e91e58875a99c798ffed6bdfef52d13c35833e6422f1d2318",
+  "qualification": false,
+  "formal_rank": null
+}

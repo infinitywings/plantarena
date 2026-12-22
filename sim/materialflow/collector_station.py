@@ -67,6 +67,23 @@ def declare(args, manifest, sources, sha):
         manifest['s1_collector']['rail'] = dict(actuator='sampled_force_at_com', revision=1,
             rate_hz=120, force_limit_N=15., stiffness_N_m=5000., damping_N_s_m=100.,
             max_integral_error_m=.002, max_speed_gap_m_s=.005, component_review=sha(review))
+        if args.s1_rail_band:
+            from sim.materialflow import collector_band
+            dwell = ROOT/'docs/evidence/plantarena-bridge-20261222/dwell01'
+            plan = ROOT/'docs/scenarios/S1_BAND_PLAN_20261222_EN.md'
+            require(sha(dwell/'review.json') == collector_band.DWELL and
+                    sha(dwell/'protocol.json') == collector_band.PROTOCOL and
+                    sha(plan) == '44a1141be040b6e8096f7cc357126bab2539fe1f41cd9970c7d53c47a09cfe44',
+                    'Band experiment or fixed design changed')
+            proof = json.loads((dwell/'review.json').read_bytes())
+            require(proof['verified'] and proof['baseline_dwell_failure_reproduced'] and
+                    proof['component_candidate'] and not proof['production_substitution'],
+                    'No isolated band control evidence')
+            for f in (dwell/'review.json', dwell/'protocol.json', plan, ROOT/'sim/materialflow/collector_band.py'):
+                sources.append(f)
+                manifest['source_sha256'][f.relative_to(ROOT).as_posix()] = sha(f)
+            manifest['s1_collector']['rail'].update(revision=2, half_width_m=collector_band.HALF_WIDTH,
+                                                  dwell_review=collector_band.DWELL)
 
 
 class SharedDry(DryPLCLoop):
@@ -122,7 +139,8 @@ def vector(array):
 
 
 class Station:
-    def __init__(self, stage, out, *, force=False):
+    def __init__(self, stage, out, *, force=False, band=False):
+        require(not band or force, 'Endpoint damping requires the force rail')
         from pxr import Sdf, UsdPhysics
         from isaacsim.core.experimental.prims import RigidPrim
         self.cfg = json.loads(CONFIG.read_bytes())
@@ -138,7 +156,10 @@ class Station:
                 'Unexpected carriage drive')
         self.body = RigidPrim(['/World/Catch_B'])
         self.drive = None
-        if force:
+        if band:
+            from sim.materialflow.collector_band import BandDrive
+            self.drive = BandDrive(stage, out, self.body)
+        elif force:
             from sim.materialflow.collector_force import ForceDrive
             self.drive = ForceDrive(stage, out, self.body)
         self.router = ReceiptRouter(JOIN)

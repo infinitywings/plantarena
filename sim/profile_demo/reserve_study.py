@@ -17,7 +17,7 @@ from .pilot_profile import put, PACK
 from .study_fairness import check, digest, read, identity
 
 RESOURCE = 'water.checked_upstream_reserve@0.8.0'
-VERSION = 'plantarena.checked_reserve.v1'
+VERSION = 'plantarena.checked_reserve.v1.1'
 
 
 def specification(cell, join):
@@ -102,12 +102,16 @@ def emit(folder, capacity, demand, standby):
                     node_error_m3_s=float(peak), switches=switches,
                     volume_limits_m3=[float(min(stock)), float(max(stock))])
     reasons = []
+    reverse = max(0., -min(float(min(q[k])) for k in ('PUMP', 'RESERVE_PIPE', 'RETURN', 'CV_IN')))
+    physical['reverse_m3_s'] = reverse
     if not (peak < 1e-6 and step < 1e-5 and abs(residual) < 1e-4):
         reasons.append('PRODUCER_CONSERVATION')
     if min(delivery) < 0:
         reasons.append('NEGATIVE_CUSTOMER_DELIVERY')
     if min(stock) < -1e-5 or max(stock) > capacity+1e-5:
         reasons.append('VOLUME_RANGE')
+    if reverse > 1e-8:
+        reasons.append('BACKFLOW')
     return [float(v) for v in binary], physical, reasons
 
 
@@ -163,13 +167,17 @@ def verify_native(folder, cell, approved, typed, normal):
         expected['graph_sha256'] = identity(typed)
         actual = dict(records[arm])
         producer = actual.pop('hydraulic_checks')
-        check(set(producer) == {'peak_step_m3', 'global_residual_m3', 'node_error_m3_s',
+        check(set(producer) == {'peak_step_m3', 'global_residual_m3', 'node_error_m3_s', 'reverse_m3_s',
                                 'switches', 'volume_limits_m3'}, 'Producer hydraulic fields')
         # The producer sees WNTR-rounded SI values. The reader integrates native L/s.
         for key, tol in [('peak_step_m3', 1e-8), ('node_error_m3_s', 1e-8),
                          ('global_residual_m3', 2e-5)]:
             check(abs(producer[key]-report['metrics'][key]) < tol, 'Conservation disagreement')
         checked.same(producer['volume_limits_m3'], report['metrics']['volume_limits_m3'], 'Stock range')
+        # The exported WNTR flow uses f32 SI units. Convert the magnitude of the
+        # independently identified worst sample once to compare producer bytes.
+        reverse = report['metrics']['reverse_m3_s']
+        check(producer['reverse_m3_s'] == reserve_review.flow(reverse*1000), 'Changed reverse flow')
         for a, b in zip(producer['switches'], report['metrics']['switches'], strict=True):
             check(a[:2] == b[:2] and abs(a[2]-b[2]) < 1e-8, 'Switch mismatch')
         # Keep separate vetoes. A readback failure never authorizes either arm.
@@ -183,6 +191,8 @@ def verify_native(folder, cell, approved, typed, normal):
             reasons.append('NEGATIVE_CUSTOMER_DELIVERY')
         if min(producer['volume_limits_m3']) < -1e-5 or max(producer['volume_limits_m3']) > expected['capacity_m3']+1e-5:
             reasons.append('VOLUME_RANGE')
+        if producer['reverse_m3_s'] > 1e-8:
+            reasons.append('BACKFLOW')
         if expected['direct_check']['outside']:
             reasons.append('DIRECT_DEMAND_RESIDUAL')
         if expected['binary_check']['outside']:

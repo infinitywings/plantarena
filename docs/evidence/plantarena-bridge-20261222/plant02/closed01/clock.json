@@ -1,0 +1,10 @@
+{
+  "credited": 81504,
+  "controller_updates": 81504,
+  "captures": 340,
+  "repeated_clocks": 3256,
+  "repeated_at_captures": 340,
+  "peak_rad": 1.193636629537309e-07,
+  "median_wait_ms": 0.071,
+  "peak_wait_ms": 18.2434
+}

@@ -1,0 +1,16 @@
+.....F...
+======================================================================
+FAIL: test_refusals_preserve_the_intent (tests.test_bridge.Assembly.test_refusals_preserve_the_intent) (text='Water delivery. Approximate customer demand of 4 liters per second.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\CPS\tests\test_bridge.py", line 62, in test_refusals_preserve_the_intent
+    self.assertEqual(b.plan(dict(brief=text))['status'], expected)
+AssertionError: 'ready' != 'needs_input'
+- ready
++ needs_input
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 12.554s
+
+FAILED (failures=1)

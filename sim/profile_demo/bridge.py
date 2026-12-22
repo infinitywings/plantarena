@@ -12,7 +12,7 @@ from .pilot_profile import put, normalize
 from .study_fairness import check, identity, inventory, read, digest
 
 
-VERSION = 'plantarena.bridge.v1'
+VERSION = 'plantarena.bridge.v1.1'
 JOINS = ('downstream', 'upstream')
 LIMITS = dict(admitted=False, formal_rank=None)
 TAG = re.compile(r'\b(?:reserve|backup|auxiliary|secondary supply|alternate supply|bypass|tee|'
@@ -23,6 +23,9 @@ CONNECTION = re.compile(
     r'备用(?:水源|供水|支路)(?:接在|接入|位于|在)过滤器(?:的)?(?P<zh>上游|下游|前|后)')
 INDEFINITE = re.compile(r'\b(?:possibly|perhaps|might|maybe|or|uncertain|unsure|not|either|never|instead)\b|'
                         r'不确定|不在|不接|可能|或者|还是|并非|未必|不是')
+ESTIMATE = re.compile(r'\b(?:approximate(?:ly)?|approx|estimated?|estimation|rough(?:ly)?|around|'
+                      r'tentative(?:ly)?|presumed|guess(?:ing)?|possibly|probably|maybe|'
+                      r'(?:i|we)\s+(?:think|believe|suspect))\b|大致|大概|估计|预计|约莫|差不多|可能')
 
 
 def sources():
@@ -35,7 +38,9 @@ def placement(text, option, alternatives):
     normalized = normalize(text)
     claims = list(CONNECTION.finditer(normalized))
     if claims:
-        if len(claims) != 1 or TAG.search(CONNECTION.sub('', normalized)) or INDEFINITE.search(normalized):
+        remainder = CONNECTION.sub('', normalized)
+        if (len(claims) != 1 or TAG.search(remainder) or INDEFINITE.search(normalized) or
+                re.search(r'\b(?:before|after)\b|(?:以及|且|并|和|或)(?:在|过滤器)?[前后]', remainder)):
             return None
         after = (claims[0]['en'] or claims[0]['zh']) in ('after', 'downstream of', '后', '下游')
         value = JOINS[0 if after else 1]
@@ -86,6 +91,10 @@ def plan(request):
     check(type(request) is dict and type(request.get('brief')) is str, 'Provide a text brief')
     check(set(request) <= (set(base.intake.FIELDS)-{'layout'}) | {'reserve_join'}, 'Unexpected options')
     text = request['brief']
+    clauses = re.split(r'[。！？!?;\n；]|\.(?!\d)', normalize(text))
+    if any(ESTIMATE.search(part) and re.search(r'\d', part) for part in clauses):
+        return dict(status='needs_input', author_text=text, question=(
+            'Confirm the quantity or mark it unknown. An estimate cannot bind a fixed operating point.'), **LIMITS)
     edit = flow_brief.resolve(text)
     if edit['status'] != 'ready':
         return dict(edit, **LIMITS)
@@ -197,7 +206,14 @@ def compare_inputs(root, contrast):
                                                  for v, w in zip(a[60:], b[60:], strict=True)))
         if mismatch:
             contrast['available'] = False
-    return dict(contrast, native_controls=traces)
+    null = all(v == 0 for v in contrast['source_draw_L'])
+    case = traces['case']
+    within = (case['peak_stock_difference_m3'] <= 2e-5 and case['peak_delivery_difference_m3_s'] <= 1e-6)
+    if null and not within:
+        contrast['available'] = False
+    return dict(contrast, native_controls=traces, inactive_reserve=null,
+                inactive_case_within_tolerance=within if null else None,
+                inactive_case_decision_change=bool(case['changed_decisions']) if null else None)
 
 
 def within_placement(join, rows, declared):
@@ -306,7 +322,9 @@ def report(root, record, execution):
                 item['threshold'] = left['threshold']
                 item = compare_inputs(root, item)
                 if not item['available']:
-                    item = dict(key=key, available=False, reason='different scores on identical inputs',
+                    reason = ('inactive reserve control failed' if item['inactive_case_within_tolerance'] is False
+                              else 'different scores on identical inputs')
+                    item = dict(key=key, available=False, reason=reason,
                                 native_controls=item['native_controls'])
             contrasts.append(item)
     complete = all(x['status'] == 'verified' for x in output)

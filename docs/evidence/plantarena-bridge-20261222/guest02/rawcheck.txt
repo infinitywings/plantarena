@@ -1,0 +1,6 @@
+downstream 8 L ref,case,extra 0.0 172.29281800054042 172.29281800054042 warning first,last,count 365 1804 1440 affected first,last,count 970 2439 1470 active overlap 835 L in wholly silent bins 54.332255139202
+downstream 12 L ref,case,extra 0.0 99.99771482124952 99.99771482124952 warning first,last,count 365 1804 1440 affected first,last,count 1250 2579 1330 active overlap 555 L in wholly silent bins 51.487993561476614
+downstream 16 L ref,case,extra 0.0 32.54102584831435 32.54102584831435 warning first,last,count 365 1804 1440 affected first,last,count 1530 2349 820 active overlap 275 L in wholly silent bins 20.384817339107496
+upstream 8 L ref,case,extra 0.0 181.9540669064972 181.9540669064972 warning first,last,count 365 1804 1440 affected first,last,count 970 2499 1530 active overlap 835 L in wholly silent bins 63.278839697688944
+upstream 12 L ref,case,extra 0.0 107.0777452368292 107.0777452368292 warning first,last,count 365 1804 1440 affected first,last,count 1250 2639 1390 active overlap 555 L in wholly silent bins 58.531750126928245
+upstream 16 L ref,case,extra 0.0 32.5410277109595 32.5410277109595 warning first,last,count 365 1804 1440 affected first,last,count 1530 2349 820 active overlap 275 L in wholly silent bins 20.384817804768783

@@ -1,7 +1,9 @@
 param([Parameter(Mandatory)][ValidateSet('prepare','run')][string]$Step,
       [Parameter(Mandatory)][ValidatePattern('^plant[0-9]{2,3}$')][string]$Trial,
-      [switch]$ForceRail)
+      [switch]$ForceRail,
+      [switch]$BandRail)
 $ErrorActionPreference='Stop'
+if ($BandRail -and -not $ForceRail) {throw 'BandRail requires ForceRail'}
 $root=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 Set-Location $root
 $env:PYTHONPATH=$root
@@ -21,6 +23,7 @@ $common[[Array]::IndexOf($common,'--plan')+1]="$folder/rehearsal.json"
 $common[[Array]::IndexOf($common,'--cell-plc-build')+1]="$pool/build03"
 $common+='--s1-collector-v3'
 if ($ForceRail) { $common+='--s1-rail-force' }
+if ($BandRail) { $common+='--s1-rail-band' }
 function Invoke-CollectorTrial([string[]]$Options,[string]$LogPath) {
     if (Test-Path -LiteralPath $LogPath) {throw "Existing log $LogPath"}
     $ErrorActionPreference='Continue'
@@ -44,6 +47,7 @@ if ($Step -eq 'prepare') {
     if (Test-Path -LiteralPath $series) {throw 'Keep every existing attempt'}
     $manifest=Get-Content -Raw -LiteralPath "$folder/preflight/manifest.json" | ConvertFrom-Json
     if ([bool]$manifest.s1_collector.rail -ne [bool]$ForceRail) {throw 'Preflight and launch drive differ'}
+    if (($manifest.s1_collector.rail.revision -eq 2) -ne [bool]$BandRail) {throw 'Preflight and launch endpoint mode differ'}
     . (Join-Path $PSScriptRoot 'runtime_lock.ps1')
     $lock=Enter-RuntimeLock 'S1-collector-V3'
     try {

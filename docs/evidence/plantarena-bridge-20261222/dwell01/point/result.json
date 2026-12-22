@@ -1,0 +1,14 @@
+{
+  "arm": "point",
+  "complete": true,
+  "registration": "e4b97d2f321f4644e4b260bb93a87672a3ce8a89c3f37a0ea7639e3d00aa8dfc",
+  "whole_testbed_qualified": false,
+  "live_wet": false,
+  "customer_release": false,
+  "files": {
+    "forces.jsonl": "9378f021bac6bcba00920d480e04a816448a3f03b3d058b928fb4f1bf20795ab",
+    "frames.jsonl": "b5955e95733b6a5772620822aa3f3bbcf76497145c51fcadf4a885f481632966",
+    "clock.json": "553d1441a1510e593d4f6a9226f2a4db7cf0da413c00ecf92cc10120f74e0467",
+    "scene.usda": "767e2f6daed18cbc826470a902ff33a677a604787b71c76a08915ae7df64972d"
+  }
+}

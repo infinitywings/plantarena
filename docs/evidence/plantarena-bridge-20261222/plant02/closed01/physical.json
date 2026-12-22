@@ -1,0 +1,297 @@
+{
+  "scope": "closed interval",
+  "intervals": 6792,
+  "manifest_sha256": "10823eb5f8a8bc2c5db2234abdd6440f642722cbf782a56d75b633edac1359ef",
+  "scope_includes_stopped_restart": true,
+  "physical_motion_accepted": true,
+  "native": {
+    "end_tick": 36110,
+    "samples": 36111,
+    "applied_values": 1011052,
+    "max_absolute": {
+      "global": [
+        2.762340045592282e-08,
+        1.0929481603604019e-13,
+        0.46382925659418106,
+        0.0
+      ],
+      "A": [
+        6.25897023098787e-09,
+        1.0503208545953324e-18,
+        0.10066884322441183
+      ],
+      "B": [
+        3.1038434045171925e-09,
+        2.049819732355407e-18,
+        0.05000995096634142
+      ]
+    },
+    "peak_at_tick": {
+      "global": [
+        33286,
+        7084,
+        33286,
+        0
+      ],
+      "A": [
+        24452,
+        34228,
+        24452
+      ],
+      "B": [
+        25806,
+        33941,
+        25806
+      ]
+    },
+    "global_limits_kg_kg_J_kg": [
+      1e-06,
+      1e-11,
+      2,
+      1e-05
+    ]
+  },
+  "receipts": {
+    "physical_steps": 81504,
+    "clearance_frame": 3552,
+    "motion": {
+      "legs": {
+        "index": {
+          "frames": [
+            12,
+            252
+          ],
+          "displacement_m": 0.26999855041503906,
+          "right_integral_m": 0.2699915233866098,
+          "trapezoid_integral_m": 0.2699913086345987,
+          "integral_error_m": 7.027028429251736e-06,
+          "trapezoid_error_m": 7.24178044037016e-06,
+          "max_speed_gap_m_s": 0.00022449088282883167,
+          "peak_gap_frame": 15,
+          "pose_speed_per_reported_speed_fit": 1.0000286131436067,
+          "max_fit_residual_m_s": 0.00022448420816101916
+        },
+        "retract": {
+          "frames": [
+            2052,
+            2412
+          ],
+          "displacement_m": -0.269994854927063,
+          "right_integral_m": -0.2700555316084471,
+          "trapezoid_integral_m": -0.27005477340230755,
+          "integral_error_m": 6.067668138409754e-05,
+          "trapezoid_error_m": 5.991847524455807e-05,
+          "max_speed_gap_m_s": 0.00021915137767791748,
+          "peak_gap_frame": 2335,
+          "pose_speed_per_reported_speed_fit": 0.9999743264793759,
+          "max_fit_residual_m_s": 0.0002184758642014631
+        }
+      },
+      "dwell": {
+        "filling": {
+          "frames": [
+            252,
+            2052
+          ],
+          "displacement_m": 0.0,
+          "right_integral_m": 0.0007731072400929406,
+          "trapezoid_integral_m": 0.0007731072400929406,
+          "integral_error_m": 0.0007731072400929406,
+          "trapezoid_error_m": 0.0007731072400929406,
+          "max_speed_gap_m_s": 5.154048267286271e-05,
+          "peak_gap_frame": 253,
+          "pose_speed_per_reported_speed_fit": 0.0,
+          "max_fit_residual_m_s": 0.0
+        },
+        "draining": {
+          "frames": [
+            2412,
+            3552
+          ],
+          "displacement_m": 0.0,
+          "right_integral_m": -0.001239075412740931,
+          "trapezoid_integral_m": -0.001239075412740931,
+          "integral_error_m": 0.001239075412740931,
+          "trapezoid_error_m": 0.001239075412740931,
+          "max_speed_gap_m_s": 0.00013042899081483483,
+          "peak_gap_frame": 2413,
+          "pose_speed_per_reported_speed_fit": 0.0,
+          "max_fit_residual_m_s": 0.0
+        }
+      },
+      "velocity_consistent": true
+    },
+    "coupled_wet_images": "c4a5c63bd978eda099ee7554b7076f3317a2f6e82e514884321f8007a1443b95",
+    "coupled_dry_images": "971d4ab0045bc41760fec581f7a1f98989d5af6aeddf0d862b06010b4c046594",
+    "first_b": {
+      "dispatch_frame": 3552,
+      "motion_frame": 3564,
+      "max_shift_before_dispatch_m": 0.0,
+      "min_support_before_dispatch_N": 1.0993120670318604
+    },
+    "body_observations": 407520,
+    "mass_com_inertia_max": [
+      8.939266171736904e-08,
+      9.312539177297463e-10,
+      3.48470775238946e-10
+    ],
+    "opening_cup": [
+      0.25574213488916236,
+      2.6007188795525717e-07,
+      35555.77358616919
+    ],
+    "cup": [
+      0.01999999999999999,
+      2.0338603028239453e-08,
+      2780.595665362605
+    ],
+    "line": [
+      0.01,
+      1.0169301514119733e-08,
+      1390.2978326813031
+    ],
+    "waste": [
+      0.22574213488916237,
+      2.2956398341289798e-07,
+      31384.880088125283
+    ],
+    "strokes": 95,
+    "unassigned": [
+      1.0946799022797016e-13,
+      1.7420926626179195e-17,
+      1.1240408639423475e-06
+    ],
+    "first": {
+      "A": "A000",
+      "B": "B000"
+    },
+    "grants": 13,
+    "measured_after_station_exit": {
+      "A000": {
+        "kg": 1.0065223793228923,
+        "marker_kg": 5.715769042806511e-07,
+        "enthalpy_J": 145012.2381420638,
+        "share": 0.28393651051512747,
+        "inside_candidate_limits": true,
+        "grant_frame": 4428,
+        "station_exit_frame": 10224,
+        "after_grant_kg": 0.006278383179240121
+      },
+      "A001": {
+        "kg": 1.0044995789180544,
+        "marker_kg": 5.910282446949586e-07,
+        "enthalpy_J": 146140.82021095345,
+        "share": 0.2941903894731119,
+        "inside_candidate_limits": true,
+        "grant_frame": 12780,
+        "station_exit_frame": 18600,
+        "after_grant_kg": 0.006215323096592673
+      },
+      "A002": {
+        "kg": 1.0051103211791843,
+        "marker_kg": 5.913875937117219e-07,
+        "enthalpy_J": 146229.66292442434,
+        "share": 0.2941903894778001,
+        "inside_candidate_limits": true,
+        "grant_frame": 21168,
+        "station_exit_frame": 27048,
+        "after_grant_kg": 0.006151548939320239
+      },
+      "A003": {
+        "kg": 1.0053564857241417,
+        "marker_kg": 5.915324322039286e-07,
+        "enthalpy_J": 146265.46409670287,
+        "share": 0.2941903894805321,
+        "inside_candidate_limits": true,
+        "grant_frame": 29616,
+        "station_exit_frame": 35544,
+        "after_grant_kg": 0.006087060974299341
+      },
+      "A004": {
+        "kg": 1.005234068111796,
+        "marker_kg": 5.914604040302252e-07,
+        "enthalpy_J": 146247.64108942205,
+        "share": 0.2941903894787451,
+        "inside_candidate_limits": true,
+        "grant_frame": 38100,
+        "station_exit_frame": 44064,
+        "after_grant_kg": 0.006021856546132298
+      },
+      "A005": {
+        "kg": 1.0047390820942468,
+        "marker_kg": 5.911691637965786e-07,
+        "enthalpy_J": 146175.61390311248,
+        "share": 0.2941903894911523,
+        "inside_candidate_limits": true,
+        "grant_frame": 46632,
+        "station_exit_frame": 52656,
+        "after_grant_kg": 0.005955939781355113
+      },
+      "B000": {
+        "kg": 1.0056352616284576,
+        "marker_kg": 1.1852487827688705e-06,
+        "enthalpy_J": 145265.5889077673,
+        "share": 0.5893035119162184,
+        "inside_candidate_limits": true,
+        "grant_frame": 7968,
+        "station_exit_frame": 13860,
+        "after_grant_kg": 0.006138026160232624
+      },
+      "B001": {
+        "kg": 1.0057937301291506,
+        "marker_kg": 1.185435709495737e-06,
+        "enthalpy_J": 145288.47262061902,
+        "share": 0.5893035887902777,
+        "inside_candidate_limits": true,
+        "grant_frame": 16416,
+        "station_exit_frame": 22344,
+        "after_grant_kg": 0.006073353775118306
+      },
+      "B002": {
+        "kg": 1.005582600917292,
+        "marker_kg": 1.1851868711119634e-06,
+        "enthalpy_J": 145257.96159752447,
+        "share": 0.5893035888005801,
+        "inside_candidate_limits": true,
+        "grant_frame": 24912,
+        "station_exit_frame": 30900,
+        "after_grant_kg": 0.006007968653562568
+      },
+      "B003": {
+        "kg": 1.0049978709809904,
+        "marker_kg": 1.1844977042341711e-06,
+        "enthalpy_J": 145173.48272066377,
+        "share": 0.5893035888115707,
+        "inside_candidate_limits": true,
+        "grant_frame": 33468,
+        "station_exit_frame": 39492,
+        "after_grant_kg": 0.005941867856402716
+      },
+      "B004": {
+        "kg": 1.0040355557666931,
+        "marker_kg": 1.1833635126391933e-06,
+        "enthalpy_J": 145034.46033913444,
+        "share": 0.5893035888233875,
+        "inside_candidate_limits": true,
+        "grant_frame": 42060,
+        "station_exit_frame": 48132,
+        "after_grant_kg": 0.005875051948148524
+      },
+      "B005": {
+        "kg": 1.0026916760022813,
+        "marker_kg": 1.1817796063288599e-06,
+        "enthalpy_J": 144840.3195451605,
+        "share": 0.5893035888363011,
+        "inside_candidate_limits": true,
+        "grant_frame": 50700,
+        "station_exit_frame": 56832,
+        "after_grant_kg": 0.005807522238171714
+      }
+    },
+    "released_to_customer": false
+  },
+  "reader_sha256": "9de4e302b94bfb94799bdba5fa6e5f4ef8842098905f96d3dd9c4581eadb64a3",
+  "whole_testbed_qualified": false,
+  "production_ranking": false,
+  "physical_pairs_added": 0
+}

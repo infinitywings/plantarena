@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "plan_sha256": "1d7d9e2a24104619c588c4576a341a9493a0b2dbe5e473367028212d70e48a50",
+  "manifests": {
+    "plant01": "76fea51b6e27a55b4ef2fa03499a9f8bf33c5498b98fee135747e0a52f2087b6",
+    "plant02": "10823eb5f8a8bc2c5db2234abdd6440f642722cbf782a56d75b633edac1359ef"
+  },
+  "dependencies": {
+    "docs/scenarios/S1_W5_PLANNED_STOP_20261204_EN.md": "3947df6b2a8a535b131b1ee6bb5668c061f912043196d8847b7a55b45a7b6eec",
+    "docs/scenarios/S1_INTEGRATED_FORCE_PLAN_20261222_EN.md": "8fce8cdf1fc77ffa57f5fb70bbe3ff9b9d337277e70f7ca5a59c7db123a7c2ab",
+    "configs/design/s1_quality_release_v1.json": "220606d6836b7b68f4fc9e1d67d9fd8856ce8dfc3d536b4ad0d25d5e4ec82beb",
+    "configs/design/s1_wet_startup_prime_v1.json": "4a99ae26a066077c40a72ee1c30d1cae2e184d39bed260b40364b64dd05f7059",
+    "setup/audit_collector_plant.py": "9de4e302b94bfb94799bdba5fa6e5f4ef8842098905f96d3dd9c4581eadb64a3",
+    "setup/audit_s1_startup_prime.py": "c5ebea0e2ebdb9374b70bf5a284493b3c033766927f1e19810b94ad313a7c132",
+    "setup/audit_s1_quality_release.py": "a92d067fe003c6ebffd90781a7a60c61e7757cd8e1ac5436ad51c80fef1ea5e6",
+    "setup/audit_collector_qa.py": "19e633a721e3688d64f2a079967ec804dcf02069c8091aa6460c1f76f3e60847",
+    "setup/audit_collector_plc.py": "beaa8e04051c83edcf71210aa642157399399c929112e277b1a9a31319b3d09d",
+    "setup/audit_capping.py": "05d1c79b0561885d143248ebe08caebac59f5564563b59cf78de4cb027684a6b"
+  },
+  "stop_tick": 240000,
+  "hold_ticks": 6000,
+  "first_checkpoint_after_ticks": 300,
+  "periods": {
+    "dry": 30,
+    "wet": 60,
+    "physics": 5
+  },
+  "design_only": false,
+  "whole_testbed_qualified": false,
+  "physical_admission": false,
+  "scope": "Read-only diagnostic. An interrupted or censored stage is never counted as passed."
+}

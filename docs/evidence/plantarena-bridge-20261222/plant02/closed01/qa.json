@@ -1,0 +1,261 @@
+{
+  "passed": true,
+  "scope": "Two-order V3 QA and controller restart only. Custody ends at the dock. No customer release, assay or motion qualification.",
+  "samples": 6792,
+  "dry_transactions": 33960,
+  "wet_join_tick": 29318,
+  "stop_ticks": [
+    [
+      240000,
+      1
+    ],
+    [
+      400830,
+      2
+    ],
+    [
+      406830,
+      3
+    ],
+    [
+      406890,
+      0
+    ]
+  ],
+  "controller_restart": {
+    "frame": 80232,
+    "tick": 401160,
+    "re_driven": {
+      "dry": 33430,
+      "wet": 36003
+    },
+    "last_sequence": {
+      "dry": 33430,
+      "wet": 36003
+    },
+    "image_digest": "dfc8f222eb8a3fef7d031b8f3c11ca0984f56fee38181307f411d083becc45c3",
+    "physical_events_issued": 0,
+    "observed_clocks_unchanged": true,
+    "runtimes": [
+      {
+        "pid": 13,
+        "exit_code": 0,
+        "diagnostic_lines": 6809
+      },
+      {
+        "pid": 50,
+        "exit_code": 0,
+        "diagnostic_lines": 822
+      }
+    ]
+  },
+  "first_per_batch": [
+    "A000",
+    "B000"
+  ],
+  "physical_grants": 13,
+  "priming_tick": 29338,
+  "completed_heads": {
+    "A": 7,
+    "B": 7
+  },
+  "ledger": {
+    "package_rows": 13434,
+    "collector_rows": 150,
+    "collected": [
+      0.25574213488916236,
+      2.6007188795525717e-07,
+      35555.77358616919
+    ]
+  },
+  "previous_commissioning": {
+    "receipt_sha256": "93e31138b0ac0d59fbd9d222c11d288fc6d540eb998cafa5a547020e742237de",
+    "B000": {
+      "kg": 1.0056797143251133,
+      "share": 0.5687464562087451,
+      "inside_candidate_limits": false
+    },
+    "disposition": "QA",
+    "customer_released": []
+  },
+  "movement": {
+    "velocity_consistent": true,
+    "windows": {
+      "index": {
+        "frames": [
+          12,
+          252
+        ],
+        "displacement_m": 0.26999855041503906,
+        "right_integral_m": 0.2699915233866098,
+        "trapezoid_integral_m": 0.2699913086345987,
+        "integral_error_m": 7.027028429251736e-06,
+        "trapezoid_error_m": 7.24178044037016e-06,
+        "max_speed_gap_m_s": 0.00022449088282883167,
+        "peak_gap_frame": 15,
+        "pose_speed_per_reported_speed_fit": 1.0000286131436067,
+        "max_fit_residual_m_s": 0.00022448420816101916
+      },
+      "filling": {
+        "frames": [
+          252,
+          2052
+        ],
+        "displacement_m": 0.0,
+        "right_integral_m": 0.0007731072400929406,
+        "trapezoid_integral_m": 0.0007731072400929406,
+        "integral_error_m": 0.0007731072400929406,
+        "trapezoid_error_m": 0.0007731072400929406,
+        "max_speed_gap_m_s": 5.154048267286271e-05,
+        "peak_gap_frame": 253,
+        "pose_speed_per_reported_speed_fit": 0.0,
+        "max_fit_residual_m_s": 0.0
+      },
+      "retract": {
+        "frames": [
+          2052,
+          2412
+        ],
+        "displacement_m": -0.269994854927063,
+        "right_integral_m": -0.2700555316084471,
+        "trapezoid_integral_m": -0.27005477340230755,
+        "integral_error_m": 6.067668138409754e-05,
+        "trapezoid_error_m": 5.991847524455807e-05,
+        "max_speed_gap_m_s": 0.00021915137767791748,
+        "peak_gap_frame": 2335,
+        "pose_speed_per_reported_speed_fit": 0.9999743264793759,
+        "max_fit_residual_m_s": 0.0002184758642014631
+      },
+      "draining": {
+        "frames": [
+          2412,
+          3552
+        ],
+        "displacement_m": 0.0,
+        "right_integral_m": -0.001239075412740931,
+        "trapezoid_integral_m": -0.001239075412740931,
+        "integral_error_m": 0.001239075412740931,
+        "trapezoid_error_m": 0.001239075412740931,
+        "max_speed_gap_m_s": 0.00013042899081483483,
+        "peak_gap_frame": 2413,
+        "pose_speed_per_reported_speed_fit": 0.0,
+        "max_fit_residual_m_s": 0.0
+      }
+    },
+    "qualified": false,
+    "caveat": "A custody receipt cannot resolve a velocity versus displacement discrepancy."
+  },
+  "evaluator_only_packet_grades": {
+    "A000": {
+      "kg": 1.0065223793228923,
+      "share": 0.28393651051512747,
+      "inside_candidate_limits": true
+    },
+    "B000": {
+      "kg": 1.0056352616284576,
+      "share": 0.5893035119162184,
+      "inside_candidate_limits": true
+    }
+  },
+  "physical": {
+    "mechanical": {
+      "A000": {
+        "start_tick": 256140,
+        "removal_tick": 292140,
+        "receipt_tick": 292170
+      },
+      "B000": {
+        "start_tick": 344970,
+        "removal_tick": 386970,
+        "receipt_tick": 387000
+      }
+    },
+    "support_minimum_fraction": {
+      "A000": 1.0001384403715756,
+      "B000": 1.0123238809598065
+    },
+    "hold_scan_endpoints": {
+      "A000": 1,
+      "B000": 201
+    },
+    "hold_frame_endpoints": {
+      "A000": 1,
+      "B000": 1201
+    },
+    "physics_frames": 81504
+  },
+  "mechanical_exits": 2,
+  "receipts": {
+    "A000": {
+      "removed_tick": 292140,
+      "received_tick": 292170,
+      "route": "REJECT",
+      "requested_tick": 292140,
+      "destination": "REJECT",
+      "slot": null
+    },
+    "B000": {
+      "removed_tick": 386970,
+      "received_tick": 387000,
+      "route": "GOOD",
+      "requested_tick": 380970,
+      "destination": "QA",
+      "slot": 1
+    }
+  },
+  "quarantine_stock": {
+    "1": "B000"
+  },
+  "reject_stock": [
+    "A000"
+  ],
+  "customer_released": [],
+  "assay_performed": false,
+  "grade_certified": false,
+  "physical_pairs_added": 0,
+  "whole_testbed_qualified": false,
+  "formal_rank": null,
+  "input_sha256": {
+    "manifest.json": "10823eb5f8a8bc2c5db2234abdd6440f642722cbf782a56d75b633edac1359ef",
+    "result.json": "50d716b421436df97db87e31a0ef6301cd5e286199f0d8ac9dac888f0ed7e3db",
+    "native_line/join.json": "057fd015e5eef80312a2c55b56bac996ad5ad247abb98ca3ef557c1ed29860d5",
+    "native_line/result.json": "cc95f87c1c9551359fbeb707d300e6ad3cdae713cd7b7e8c8fec26fbd822df54",
+    "native_line/line_res.csv": "a667f36a4c6ba762b031fd5113fc11a32d4d008e252b79448ea49fb530bf6839",
+    "dry_plc_trace.jsonl.gz": "c6d630a2c6b57a3ca2e5071030286f8aaa80ee5aa58fef5239494ad06a08d72e",
+    "dry_plc_journal.jsonl": "d5cade8a9ad4f31b9037481434b933807db97095db10222d60d4933f2e582bde",
+    "native_line/wet_plc_trace.jsonl": "853cd9dad7a44442d087cae43b1034ececbf6b6905066a5a2fb1122bc965e9b9",
+    "wet_transactions.jsonl": "e8c4517d1684f367190d7867de42a51a3e7f5f4ed9fa29bc0f7285178df36541",
+    "boundary_removals.json": "629bfca3fd96bc4a91dbc5b50d3c4931967e15a08a2debfba73d2587b66fbd2b",
+    "outbound_control_events.json": "ce47d5e6f76c4bf3eb1971d727f2ececd45167d3a5f20bffee987fd22d41e306",
+    "physical_events.json": "39022f85b457f5ed2bbdb1d00d9536fced17154392dbe89c3b91b77d13690d0a",
+    "closure_formation.json": "2d544461a918c59bff8389db038c8b47a4ee885a89484269e03b3b9da30ea845",
+    "liquid_transfer_events.json": "55d4056f5251ce962a302a05fd42d0772cb58b278f613f4bffd783afaf5221df",
+    "outbound_physics_witnesses.jsonl.gz": "ab0c1cd7ed3699976038d558a665c67932e9895de00d45f14a53adfd0b960daf",
+    "capper_physics_witnesses.jsonl.gz": "7f96778703eb70a3f2f6ff251a6e8d47dcdbed27876626a4b6253051cb79bb4e",
+    "quality_summary.json": "e5b82542c597f01b924585f960ef37d69c977bfd93853c883c18acc97fd5a4f0",
+    "quality_events.jsonl": "2da553885fc1b4bbfca660c4843326d125a263b5cc51319adb43ece42b0e3df1",
+    "planned_stop_restart.json": "58d60766c2310fafa77e21d23196ef1ca8eb231e4a7abeeb73e53ead93ef1f85",
+    "dry_plc_summary.json": "58ee9fce67669a97e11dc73ebfbddd10ba0df353d6838df62fae49ccb38ea7fa",
+    "dry_plc_ready.json": "55587cb921bc53385abcfa04351e4416416c3e09daae40d10701b846a43a6a9a",
+    "collector_routes.jsonl": "4988b473cc53ca4a261355b03cb1d893bcc786c11d493111cb550df1e174d3c2",
+    "collector_frames.jsonl": "11bcfa269ad9c08800236dcf200156395c9cf5f729995cd8185e4e8a99c4215a",
+    "collector_signals.jsonl": "8368ccffd032a9e06af83815d073e54c494f65b629312e5666e305165a63e597",
+    "collector_summary.json": "7ca16c7df8dfbc91f09d6577474ccfae3f7a74e2664359123966379013b26411",
+    "dry_plc_runtime/ready.json": "c778ecb1beaffd65e1b2be1abb026e32e5d1fe96a07a11fad111e56acdb7df28",
+    "dry_plc_runtime/exit.json": "85226b00804b78a9efaa8db6d27d25e2cd44a1b2ab01d2335297429c99f6ebf3",
+    "dry_plc_runtime/runtime.log": "61c9d3f6e0013b15a126f9bfe2509c59c19412b28dfc32237c9c1a3d7b72da11",
+    "dry_plc_runtime/build_receipt.json": "b172fe9abffc9d5763ab039a8a76fbb5eba47f518765dfe9b4fb9de03d120e55",
+    "dry_plc_runtime/plugins.conf": "15a52e0eeedd01e3211f2b5fb27d6abcc01dc45029c30bd7a7fcaa96ed1b4f24",
+    "dry_plc_runtime/build/cps_modbus.so": "e0df0296a0e5fb09ddb800c7ea3907b944b47e4502418f348314aeb3994185f5",
+    "dry_plc_runtime/build/cps_wet.so": "2e18bdba6882eb396a85e5f8b8601dcfcc3f4c8f1ffc516fa67471b2fabc50c3",
+    "dry_plc_runtime/build/libplc_plant.so": "d1b8ae0bb2ca5fc0df94682b78f9751665c6b2b5df58c2b368e870ab852bb9d4",
+    "dry_plc_restart/ready.json": "b527f31be817003c7450ddf02a0c306c01cf788692451f5f6a3e6f864cb01227",
+    "dry_plc_restart/exit.json": "85226b00804b78a9efaa8db6d27d25e2cd44a1b2ab01d2335297429c99f6ebf3",
+    "dry_plc_restart/runtime.log": "12c8ff673e3df10f3a6426b0b45c7e3f7f0aea76bfa97d0c86dad614fe442691",
+    "dry_plc_restart/build_receipt.json": "b172fe9abffc9d5763ab039a8a76fbb5eba47f518765dfe9b4fb9de03d120e55",
+    "dry_plc_restart/plugins.conf": "15a52e0eeedd01e3211f2b5fb27d6abcc01dc45029c30bd7a7fcaa96ed1b4f24",
+    "dry_plc_restart/build/cps_modbus.so": "e0df0296a0e5fb09ddb800c7ea3907b944b47e4502418f348314aeb3994185f5",
+    "dry_plc_restart/build/cps_wet.so": "2e18bdba6882eb396a85e5f8b8601dcfcc3f4c8f1ffc516fa67471b2fabc50c3",
+    "dry_plc_restart/build/libplc_plant.so": "d1b8ae0bb2ca5fc0df94682b78f9751665c6b2b5df58c2b368e870ab852bb9d4"
+  }
+}

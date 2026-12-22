@@ -1,0 +1,4 @@
+{
+  "status": "interrupted",
+  "cause": "PermissionError WinError 5 on returning to D:/CPS after first solve in managed sandbox. Retry of this output path was refused. No scoring."
+}

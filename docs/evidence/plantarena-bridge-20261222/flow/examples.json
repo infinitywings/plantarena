@@ -1,0 +1,192 @@
+{
+  "version": "plantarena.flow_brief.v1",
+  "source_sha256": "8b170992c9ca774aae29fba6917dde6a5c59705be7252ca627dca575ac0241a6",
+  "checked_sha256": "e7d535f1c39038db6ee4c1a4d754acbc5a95f59bf7a1514e0f46cc4c0e9d4f63",
+  "original_evidence_sha256": "95db7c5103beb927e2e68b4deff69af9dc520274a7a10f1764009ff807c0ab2c",
+  "test_sha256": "3b76ee941dce87073c2b940ab52ac14e5f940d297c9270b05f0babc783193d04",
+  "test_logs": {
+    "tests01.log": "568b26f74cd048e626154590e741369d475ba065d3ffaec438717aa41f0aae61",
+    "tests02.log": "c6d73fb502b885fb4d14eb500c77e31338917d7667e272c699f27aca29c8a54f",
+    "tests03.log": "ef5aeae9bfd89ef9d2decfa8abee47c180a7d610187c2a180a52a9106ad8409b"
+  },
+  "tests_passed": 8,
+  "acquisitions": 0,
+  "examples": [
+    {
+      "result": {
+        "version": "plantarena.flow_brief.v1",
+        "status": "ready",
+        "original": "我想监测供水系统的水量是否异常。有一个水泵和储水罐。用户需求为每秒 4.137 升。水箱容积未知。",
+        "normalized": "我想监测供水系统的水量是否异常。有一个水泵和储水罐。用户需求为4.137 L/s。水箱容积未知。",
+        "rewrites": [
+          {
+            "field": "demand_lps",
+            "grammar": "zh_prefix",
+            "original": "每秒 4.137 升",
+            "replacement": "4.137 L/s",
+            "start": 31,
+            "end": 41,
+            "normalized_start": 31,
+            "normalized_end": 40,
+            "proof": {
+              "amount": "4.137",
+              "volume_unit": "L",
+              "litres_per_unit": 1,
+              "time_unit": "s",
+              "seconds_per_unit": 1,
+              "lps": {
+                "num": 4137,
+                "den": 1000
+              },
+              "m3_s": {
+                "num": 4137,
+                "den": 1000000
+              },
+              "decimal_lps": "4.137",
+              "decimal_m3_s": "0.004137"
+            }
+          }
+        ]
+      },
+      "checked_plan": "1c55b1109b186343d3aada209562156c3143ec306515453db929f22b7ad31309",
+      "expected_demand_lps": "4.137",
+      "profile_ids": [
+        "water.checked_guard.hcf9e7eefb4a2b0fb0f89d1e4@0.7.0",
+        "water.checked_guard.h7921ecbb1231600972cee79e@0.7.0",
+        "water.checked_guard.h68ae39843c69b50f1fcd5ad8@0.7.0"
+      ]
+    },
+    {
+      "result": {
+        "version": "plantarena.flow_brief.v1",
+        "status": "ready",
+        "original": "我想监测供水系统的水量是否异常。有一个水泵和储水罐。用户需求为每分钟 248.22 升。水箱容积未知。",
+        "normalized": "我想监测供水系统的水量是否异常。有一个水泵和储水罐。用户需求为4.137 L/s。水箱容积未知。",
+        "rewrites": [
+          {
+            "field": "demand_lps",
+            "grammar": "zh_prefix",
+            "original": "每分钟 248.22 升",
+            "replacement": "4.137 L/s",
+            "start": 31,
+            "end": 43,
+            "normalized_start": 31,
+            "normalized_end": 40,
+            "proof": {
+              "amount": "248.22",
+              "volume_unit": "L",
+              "litres_per_unit": 1,
+              "time_unit": "min",
+              "seconds_per_unit": 60,
+              "lps": {
+                "num": 4137,
+                "den": 1000
+              },
+              "m3_s": {
+                "num": 4137,
+                "den": 1000000
+              },
+              "decimal_lps": "4.137",
+              "decimal_m3_s": "0.004137"
+            }
+          }
+        ]
+      },
+      "checked_plan": "1c55b1109b186343d3aada209562156c3143ec306515453db929f22b7ad31309",
+      "expected_demand_lps": "4.137",
+      "profile_ids": [
+        "water.checked_guard.hcf9e7eefb4a2b0fb0f89d1e4@0.7.0",
+        "water.checked_guard.h7921ecbb1231600972cee79e@0.7.0",
+        "water.checked_guard.h68ae39843c69b50f1fcd5ad8@0.7.0"
+      ]
+    },
+    {
+      "result": {
+        "version": "plantarena.flow_brief.v1",
+        "status": "ready",
+        "original": "我想监测供水系统的水量是否异常。有一个水泵和储水罐。用户需求为每小时 14.8932 立方米。水箱容积未知。",
+        "normalized": "我想监测供水系统的水量是否异常。有一个水泵和储水罐。用户需求为4.137 L/s。水箱容积未知。",
+        "rewrites": [
+          {
+            "field": "demand_lps",
+            "grammar": "zh_prefix",
+            "original": "每小时 14.8932 立方米",
+            "replacement": "4.137 L/s",
+            "start": 31,
+            "end": 46,
+            "normalized_start": 31,
+            "normalized_end": 40,
+            "proof": {
+              "amount": "14.8932",
+              "volume_unit": "m3",
+              "litres_per_unit": 1000,
+              "time_unit": "h",
+              "seconds_per_unit": 3600,
+              "lps": {
+                "num": 4137,
+                "den": 1000
+              },
+              "m3_s": {
+                "num": 4137,
+                "den": 1000000
+              },
+              "decimal_lps": "4.137",
+              "decimal_m3_s": "0.004137"
+            }
+          }
+        ]
+      },
+      "checked_plan": "1c55b1109b186343d3aada209562156c3143ec306515453db929f22b7ad31309",
+      "expected_demand_lps": "4.137",
+      "profile_ids": [
+        "water.checked_guard.hcf9e7eefb4a2b0fb0f89d1e4@0.7.0",
+        "water.checked_guard.h7921ecbb1231600972cee79e@0.7.0",
+        "water.checked_guard.h68ae39843c69b50f1fcd5ad8@0.7.0"
+      ]
+    },
+    {
+      "result": {
+        "version": "plantarena.flow_brief.v1",
+        "status": "ready",
+        "original": "Water delivery, customer demand of 3.77 liters per second.",
+        "normalized": "Water delivery, customer demand of 3.77 L/s.",
+        "rewrites": [
+          {
+            "field": "demand_lps",
+            "grammar": "en_per",
+            "original": "3.77 liters per second",
+            "replacement": "3.77 L/s",
+            "start": 35,
+            "end": 57,
+            "normalized_start": 35,
+            "normalized_end": 43,
+            "proof": {
+              "amount": "3.77",
+              "volume_unit": "L",
+              "litres_per_unit": 1,
+              "time_unit": "s",
+              "seconds_per_unit": 1,
+              "lps": {
+                "num": 377,
+                "den": 100
+              },
+              "m3_s": {
+                "num": 377,
+                "den": 100000
+              },
+              "decimal_lps": "3.77",
+              "decimal_m3_s": "0.00377"
+            }
+          }
+        ]
+      },
+      "checked_plan": "739c9d33095c64df257ac8fc782ddd2d33ce6f2820eda1a1a5186669f67f252f",
+      "expected_demand_lps": "3.77",
+      "profile_ids": [
+        "water.checked_guard.hc996522f2a2987663b3868b0@0.7.0",
+        "water.checked_guard.h098a9533bf7f121eb5a18f8d@0.7.0",
+        "water.checked_guard.h8178196358ce35be71bc067c@0.7.0"
+      ]
+    }
+  ]
+}
