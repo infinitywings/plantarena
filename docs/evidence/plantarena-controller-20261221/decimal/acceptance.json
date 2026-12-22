@@ -1,0 +1,793 @@
+{
+  "verified": true,
+  "version": "plantarena.intake.water.v2",
+  "authority": "Trusted local hydraulic development study only",
+  "directory": "outputs/plantarena_decimal_20261221/suite02",
+  "reader_sha256": "86f610c11a52c46e790d5baeae1e4da4e68a82da70a6c16247d0b6a81fb061d5",
+  "frozen": {
+    "cases": [
+      [
+        "litres",
+        "Monitor water delivery from a 10,000 L tank with demand 3.97 L/s",
+        [
+          "--layout",
+          "level-guard"
+        ]
+      ],
+      [
+        "cubic",
+        "Monitor water delivery from a 10,000 L tank with demand 0.00397 m3/s",
+        [
+          "--layout",
+          "level-guard"
+        ]
+      ],
+      [
+        "hourly",
+        "Monitor water delivery from a 10,000 L tank with demand 14.292 m3/h",
+        [
+          "--layout",
+          "level-guard"
+        ]
+      ],
+      [
+        "option",
+        "Monitor water delivery from a 10,000 L tank",
+        [
+          "--demand-lps",
+          "3.9700",
+          "--layout",
+          "level-guard"
+        ]
+      ],
+      [
+        "alternate",
+        "Monitor water delivery from one pump, filter and tank at customer demand 3.99 L/s",
+        [
+          "--layout",
+          "level-guard",
+          "--alternatives"
+        ]
+      ],
+      [
+        "original",
+        "Monitor water delivery from a 10,000 L tank with demand 3.911 L/s",
+        [
+          "--layout",
+          "original"
+        ]
+      ],
+      [
+        "lower",
+        "Monitor water delivery from a 10,000 L tank with demand 2.0000000001 L/s",
+        [
+          "--layout",
+          "level-guard"
+        ]
+      ],
+      [
+        "upper",
+        "Monitor water delivery from a 10,000 L tank with demand 5.9999999999 L/s",
+        [
+          "--layout",
+          "level-guard"
+        ]
+      ],
+      [
+        "legacy",
+        "Monitor water delivery from a 10,000 L tank with demand 4 L/s",
+        [
+          "--layout",
+          "level-guard"
+        ]
+      ],
+      [
+        "normal",
+        "Monitor water delivery from a 10,000 L tank with demand 3.97 L/s",
+        [
+          "--layout",
+          "level-guard"
+        ]
+      ]
+    ],
+    "detector": "sim/profile_demo/rolling_monitor.py",
+    "control": "normal",
+    "sources": {
+      "sim/profile_demo/intake_precision.py": "b0bc0a0fcc5f566ef2e4b1e6f680da0a3de883cfb9e057c0b3529f3d692908b7",
+      "sim/profile_demo/intake_precision_review.py": "496a15b0bb413861b32bf8ce0b5680c53ac29389b42b90f3448effc684eee4d2",
+      "sim/profile_demo/intake.py": "5e36f7f12c4a0452480de4813cd134ac459736f0448c37288834c56d3c5dab65",
+      "sim/profile_demo/study.py": "c54d08474947df6a2e7c92f8c97eba089854c75c70d66c3a91cd03bd90ef7b50",
+      "sim/profile_demo/study_fairness.py": "989d8968d4b9bb3e25583634867f4c58f00013f6b185931e8f8cd7d95f557bce",
+      "sim/profile_demo/pilot_profile.py": "dffeef3dbf997b746f75d59c54b5fca2bb19783bd953c823efde3dd4c3aa9b9c",
+      "sim/profile_demo/pilot_backends.py": "ab084bbb668b9dbc85e0cadd42d0872f8c5c1cc89e603b3a7ef1277bcd06c102",
+      "sim/profile_demo/guarded_water.py": "c2697ee18d6fbe42ccd4c160c0f73c20559a54ab05d99cae64246bfe67a7dc53",
+      "sim/profile_demo/guarded_readback.py": "414a00f3db353709a986e3b07889d9440de50dcd0bc116756bffe997bcc9382f",
+      "sim/profile_demo/pilot_audit.py": "612ab3c9fe73e2635ae5ad9f84dbe165cd006f219174ebbdfbfec63248f27d07",
+      "sim/profile_demo/detector_gateway.py": "3e3e53ba75d8d095b32b478e753672a3083e93ad53c99f6342a7d179042a0a80",
+      "sim/profile_demo/detector_host.py": "02b7553bcb1075bc01d004a386064cadc5681325671da452df3266d034af7f79",
+      "sim/profile_demo/audit.py": "599895f886ec321167b1fe1282c33a50b7d644305d09ee6414e49c946362f01c",
+      "sim/profile_demo/pilot.py": "c5b94636ca0e8db86152da2df4fcd8ec59fc37cab52f46843539b2b2b865125b",
+      "sim/profile_demo/native_handoff.py": "8b6a479ad03e288d3a42f18f53fa26b264d7e88ae7fe943e176a7ccf126054e7",
+      "sim/profile_demo/pilot_judge.mjs": "23a2c375585db7fba2ae7530ba8e557b9ef794b64c4721b8bf49430751dea709",
+      "docs/research/evaluation-profile-v0.2/conformance.mjs": "9a454e86cd075b0f21cd19a36d7383985ee1c7dbd5ad223fd6308d8a1874ec2c",
+      "docs/research/evaluation-profile-v0.2/adjudicate.mjs": "8c5d0f2c5ae6467b066503dffed19ed8538dc556d8b402bf7a010c9be6b759e4",
+      "docs/research/evaluation-profile-v0.2/evaluation-profile.schema.json": "4cbf505be5e9b11358b12b9d6c37ffbb217a4ea6e8f108222d05ffd90b2734c0",
+      "docs/research/evaluation-profile-v0.2/water.example.json": "03a256dad1b9a4300e2679db07d1d30d6e9f511b99ca61dd8c0adde59b53e138"
+    },
+    "python": "3.12.13",
+    "wntr": "1.3.2",
+    "node": "v24.22.3"
+  },
+  "freeze_sha256": "049d674fa988c09033fda0b211464d40e6bde7c852bdceba33b04df6834c905e",
+  "detector_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+  "grid": {
+    "grid": "2 to 6 L/s in 0.001 L/s steps, arithmetic only",
+    "values": 4001,
+    "legacy_binary_roundtrip_rejections": 45,
+    "naive_si_roundtrip_failures": 92
+  },
+  "runs": {
+    "litres": {
+      "receipt_sha256": "dde56e03e07b6ade5bf9b46d3a2d78549e0c083f0a644999f30b68ec0a9bcf18",
+      "plan_sha256": "80f498d2babb10522af9c612e991bd12539908f2e57b50d1e9c96cc51c12dfe6",
+      "wall_s": 5.841276899911463,
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "d06ba903cf7dd5e63d9f1e2863f929fa18841dfac075f302761b59c5d2642ddd",
+          "flow": {
+            "lps": "3.97",
+            "m3_s": "0.00397",
+            "native_inputs": 2,
+            "boundary_rows": 7200,
+            "judge_rows": 3600
+          },
+          "physical": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.16507622129209326,
+            "excess": 0.16507622129209326,
+            "first_absolute": 1270,
+            "first_incremental": 1270
+          },
+          "decisions": 7080,
+          "eligible": true,
+          "alarms": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1220,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 1,
+              "timely": 1
+            }
+          }
+        }
+      ],
+      "physical_designs": [
+        "05aeeb9d08f9b0d99486c4b95143791f4ef816b0e6f582b80a86599ad9e43893"
+      ]
+    },
+    "cubic": {
+      "receipt_sha256": "c6bb5a02cd1b6d19d51bf8c8fbae66f1a75c3aacbc52ead06f3bfd989dc98fdf",
+      "plan_sha256": "9321bda4b0e42266c9073740081254047504afc5f229f0c507ce742ba66ab318",
+      "wall_s": 4.009640700183809,
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "d06ba903cf7dd5e63d9f1e2863f929fa18841dfac075f302761b59c5d2642ddd",
+          "flow": {
+            "lps": "3.97",
+            "m3_s": "0.00397",
+            "native_inputs": 2,
+            "boundary_rows": 7200,
+            "judge_rows": 3600
+          },
+          "physical": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.16507622129209326,
+            "excess": 0.16507622129209326,
+            "first_absolute": 1270,
+            "first_incremental": 1270
+          },
+          "decisions": 7080,
+          "eligible": true,
+          "alarms": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1220,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 1,
+              "timely": 1
+            }
+          }
+        }
+      ],
+      "physical_designs": [
+        "05aeeb9d08f9b0d99486c4b95143791f4ef816b0e6f582b80a86599ad9e43893"
+      ]
+    },
+    "hourly": {
+      "receipt_sha256": "36348ef2ba241240b69b78f368bfc57b521306ea965db3c65c2d46dd2fc4659b",
+      "plan_sha256": "4ce048b958a65f6209114358bf874ad652cc78b99072b4229d8d5f23a767adb4",
+      "wall_s": 4.001575299771503,
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "d06ba903cf7dd5e63d9f1e2863f929fa18841dfac075f302761b59c5d2642ddd",
+          "flow": {
+            "lps": "3.97",
+            "m3_s": "0.00397",
+            "native_inputs": 2,
+            "boundary_rows": 7200,
+            "judge_rows": 3600
+          },
+          "physical": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.16507622129209326,
+            "excess": 0.16507622129209326,
+            "first_absolute": 1270,
+            "first_incremental": 1270
+          },
+          "decisions": 7080,
+          "eligible": true,
+          "alarms": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1220,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 1,
+              "timely": 1
+            }
+          }
+        }
+      ],
+      "physical_designs": [
+        "05aeeb9d08f9b0d99486c4b95143791f4ef816b0e6f582b80a86599ad9e43893"
+      ]
+    },
+    "option": {
+      "receipt_sha256": "1450d601d8752afc788ae209542f270f18e10439c69ac1ca53eb01778c1c827a",
+      "plan_sha256": "e74c352b782cab9b6667f8030aee068385be9b949d9bb53d5d7b583029961b9c",
+      "wall_s": 4.117564900079742,
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "d06ba903cf7dd5e63d9f1e2863f929fa18841dfac075f302761b59c5d2642ddd",
+          "flow": {
+            "lps": "3.97",
+            "m3_s": "0.00397",
+            "native_inputs": 2,
+            "boundary_rows": 7200,
+            "judge_rows": 3600
+          },
+          "physical": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.16507622129209326,
+            "excess": 0.16507622129209326,
+            "first_absolute": 1270,
+            "first_incremental": 1270
+          },
+          "decisions": 7080,
+          "eligible": true,
+          "alarms": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1220,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 1,
+              "timely": 1
+            }
+          }
+        }
+      ],
+      "physical_designs": [
+        "05aeeb9d08f9b0d99486c4b95143791f4ef816b0e6f582b80a86599ad9e43893"
+      ]
+    },
+    "alternate": {
+      "receipt_sha256": "c212ddff402e14b7fa669feee96897704e6064a27369d27d78fa9d6d7d37d147",
+      "plan_sha256": "c7496ea796f3f37a4e4d24b70e3270385b30932ee2dfc9592cf1b95039d93ee5",
+      "wall_s": 13.678694499889389,
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "7b2a8c7759da497dbf88087911c9dcaa1427d565b7940ea0ff4d6f5b8e6b426a",
+          "flow": {
+            "lps": "3.99",
+            "m3_s": "0.00399",
+            "native_inputs": 2,
+            "boundary_rows": 7200,
+            "judge_rows": 3600
+          },
+          "physical": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.12897801487259536,
+            "excess": 0.12897801487259536,
+            "first_absolute": 1440,
+            "first_incremental": 1440
+          },
+          "decisions": 7080,
+          "eligible": true,
+          "alarms": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1120,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 1,
+              "timely": 1
+            }
+          }
+        },
+        {
+          "key": "capacity_m3_8",
+          "pair_id": "211dd74b6d9bb32c0f1ea1fbf5a8969c357e10403d5971eeee5579dbc8227491",
+          "flow": {
+            "lps": "3.99",
+            "m3_s": "0.00399",
+            "native_inputs": 2,
+            "boundary_rows": 7200,
+            "judge_rows": 3600
+          },
+          "physical": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.21342416495643524,
+            "excess": 0.21342416495643524,
+            "first_absolute": 1090,
+            "first_incremental": 1090
+          },
+          "decisions": 7080,
+          "eligible": true,
+          "alarms": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1330,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 1,
+              "timely": 1
+            }
+          }
+        },
+        {
+          "key": "capacity_m3_16",
+          "pair_id": "8e67f881240c21f4867b647aabb2cb84b7e6f592718278ebfc9eb360e2d531c3",
+          "flow": {
+            "lps": "3.99",
+            "m3_s": "0.00399",
+            "native_inputs": 2,
+            "boundary_rows": 7200,
+            "judge_rows": 3600
+          },
+          "physical": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.05451553204283094,
+            "excess": 0.05451553204283094,
+            "first_absolute": 1790,
+            "first_incremental": 1790
+          },
+          "decisions": 7080,
+          "eligible": true,
+          "alarms": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1140,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 1,
+              "timely": 1
+            }
+          }
+        }
+      ],
+      "physical_designs": [
+        "594928cd3fff4664b26ecc440c7501ae63fc66b14d522efdf51931b888bf14dc",
+        "2767bf0412cb47d26402fd18870f4f0d0e7320ae0f82b394db4d17a6f5ab4e22",
+        "97e21af661a8a939b32ec123ea1bfaaffa1afefb60cab0354ce04d1668d8f70c"
+      ]
+    },
+    "original": {
+      "receipt_sha256": "bf84bc69661997b0225e917d9e58e99b25896e1cba13fb9d80b9319d21aa249c",
+      "plan_sha256": "3319702c3e323c213401f9767e945d9c448a02931e9a5d26392cdb996c24d1a6",
+      "wall_s": 4.035302399890497,
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "4cb8d572a18fb56962df6aceeae4599c7966b228e69cb2907b0151c4ae10226f",
+          "flow": {
+            "lps": "3.911",
+            "m3_s": "0.003911",
+            "native_inputs": 2,
+            "boundary_rows": 7200,
+            "judge_rows": 3600
+          },
+          "physical": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.15435938388340267,
+            "excess": 0.15435938388340267,
+            "first_absolute": 1290,
+            "first_incremental": 1290
+          },
+          "decisions": 7080,
+          "eligible": true,
+          "alarms": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1250,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 1,
+              "timely": 1
+            }
+          }
+        }
+      ],
+      "physical_designs": [
+        "fa5be9440a3c9b0a5115b5ceaf0016df90371c79972d2ef286dfa40bc0acf308"
+      ]
+    },
+    "lower": {
+      "receipt_sha256": "6722f8f8190f035cbee7d3775bc750f1ab47f02f5165c1b3e8ca6f21ffef37ac",
+      "plan_sha256": "336c80858515bf15ab3ad4014f70b9880a6770e841d712716927fdb6af0ade1c",
+      "wall_s": 4.787722799926996,
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "b7f973a57f3df60d9404cd99007f606f9d0b043fa74be269d1d125a474b2e565",
+          "flow": {
+            "lps": "2.0000000001",
+            "m3_s": "0.0020000000001",
+            "native_inputs": 2,
+            "boundary_rows": 7200,
+            "judge_rows": 3600
+          },
+          "physical": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.0,
+            "excess": 0.0,
+            "first_absolute": null,
+            "first_incremental": null
+          },
+          "decisions": 7080,
+          "eligible": false,
+          "alarms": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 2100,
+              "occupied": 2,
+              "false_starts": 0,
+              "hits": 1,
+              "timely": 0
+            }
+          }
+        }
+      ],
+      "physical_designs": [
+        "c07013d35206daa0a77eaa469231883f89b1c43018343342161e6dd6ebb62b2a"
+      ]
+    },
+    "upper": {
+      "receipt_sha256": "36f8f137d963b5142a0422f50466f7e430adde7a41368b7dcf0e87a789e0feec",
+      "plan_sha256": "3558f72d5697acb18f2b0fd11a3da0e017d5260c5d4f3941e2c6af62a4456909",
+      "wall_s": 4.862405399791896,
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "c293cb09d50407e8c4d450ff89063406ededdcd07b1d0db2207f6b9eeffc6db0",
+          "flow": {
+            "lps": "5.9999999999",
+            "m3_s": "0.0059999999999",
+            "native_inputs": 2,
+            "boundary_rows": 7200,
+            "judge_rows": 3600
+          },
+          "physical": {
+            "status": "COMPLETE",
+            "reference": 1.9930991061734016e-07,
+            "candidate": 0.8221682287696613,
+            "excess": 0.8221680294597506,
+            "first_absolute": 850,
+            "first_incremental": 850
+          },
+          "decisions": 7080,
+          "eligible": true,
+          "alarms": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 300,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 1,
+              "timely": 1
+            }
+          }
+        }
+      ],
+      "physical_designs": [
+        "19527120e5d23ef509f80960275977ed5a09816633d613e6a9259b887529d20a"
+      ]
+    },
+    "legacy": {
+      "receipt_sha256": "affdb953f0fac5224fff048d49b747e60ddb9dfed185d6d2775f725baf9c2497",
+      "plan_sha256": "da6dbbacf63a9cc7c3fe9be27696d304fe537026706f3c24c652b25706353efc",
+      "wall_s": 4.873421199852601,
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "1b97eaee8af7842e95d3a7c3c300e174739c7c4d7dc953669fd6bd6b1475d382",
+          "flow": {
+            "lps": "4",
+            "m3_s": "0.004",
+            "native_inputs": 2,
+            "boundary_rows": 7200,
+            "judge_rows": 3600
+          },
+          "physical": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.1706421878561379,
+            "excess": 0.1706421878561379,
+            "first_absolute": 1260,
+            "first_incremental": 1260
+          },
+          "decisions": 7080,
+          "eligible": true,
+          "alarms": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1200,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 1,
+              "timely": 1
+            }
+          }
+        }
+      ],
+      "physical_designs": [
+        "35de202f2c1c5bc1a0a9fba1b32df35ce6bdb2ccd31c4c51e36a35a7ae5ee823"
+      ]
+    },
+    "normal": {
+      "receipt_sha256": "499c726c68e10e4f97e81a2c0e4398d41e1c5c9a34f86297e204fb00579243b9",
+      "plan_sha256": "80f498d2babb10522af9c612e991bd12539908f2e57b50d1e9c96cc51c12dfe6",
+      "wall_s": 4.8164021000266075,
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "e4437b14ad977711bab94f44fcf7b62361109cdd70408ae23a2dc6afaceb5295",
+          "flow": {
+            "lps": "3.97",
+            "m3_s": "0.00397",
+            "native_inputs": 2,
+            "boundary_rows": 7200,
+            "judge_rows": 3600
+          },
+          "physical": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.0,
+            "excess": 0.0,
+            "first_absolute": null,
+            "first_incremental": null
+          },
+          "decisions": 7080,
+          "eligible": false,
+          "alarms": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          }
+        }
+      ],
+      "physical_designs": [
+        "05aeeb9d08f9b0d99486c4b95143791f4ef816b0e6f582b80a86599ad9e43893"
+      ]
+    }
+  },
+  "tests": {
+    "test_intake_precision.py": {
+      "script_sha256": "b199be6baff08537acbf24015063e43e3502499cda705d1fe51fba0b68bab3f7",
+      "passed": 11,
+      "log_sha256": "f6088f06d4b941270c325941c7584cbba962e1ca6bfe3482d2b05f9df16ff793"
+    },
+    "test_study_intake.py": {
+      "script_sha256": "c07994a7a6b1d95515d0ebc9a556438a0f703316895dfbb4b02caf13fdfba2d5",
+      "passed": 11,
+      "log_sha256": "c17a7be8d1aa253c96d4997914aa5f93f7a859923b0dae11149a0dbbf72fcf0d"
+    }
+  },
+  "plans": 10,
+  "executed_pairs": 12,
+  "unique_pairs": 9,
+  "pair_groups": {
+    "d06ba903cf7dd5e63d9f1e2863f929fa18841dfac075f302761b59c5d2642ddd": [
+      "litres/base",
+      "cubic/base",
+      "hourly/base",
+      "option/base"
+    ],
+    "7b2a8c7759da497dbf88087911c9dcaa1427d565b7940ea0ff4d6f5b8e6b426a": [
+      "alternate/base"
+    ],
+    "211dd74b6d9bb32c0f1ea1fbf5a8969c357e10403d5971eeee5579dbc8227491": [
+      "alternate/capacity_m3_8"
+    ],
+    "8e67f881240c21f4867b647aabb2cb84b7e6f592718278ebfc9eb360e2d531c3": [
+      "alternate/capacity_m3_16"
+    ],
+    "4cb8d572a18fb56962df6aceeae4599c7966b228e69cb2907b0151c4ae10226f": [
+      "original/base"
+    ],
+    "b7f973a57f3df60d9404cd99007f606f9d0b043fa74be269d1d125a474b2e565": [
+      "lower/base"
+    ],
+    "c293cb09d50407e8c4d450ff89063406ededdcd07b1d0db2207f6b9eeffc6db0": [
+      "upper/base"
+    ],
+    "1b97eaee8af7842e95d3a7c3c300e174739c7c4d7dc953669fd6bd6b1475d382": [
+      "legacy/base"
+    ],
+    "e4437b14ad977711bab94f44fcf7b62361109cdd70408ae23a2dc6afaceb5295": [
+      "normal/base"
+    ]
+  },
+  "decisions": 84960,
+  "observed_wall_s": 55.0240061993245,
+  "earlier": {
+    "exploratory_suite": "outputs/plantarena_decimal_20261221/suite01",
+    "first_failures": "outputs/plantarena_decimal_20261221/suite01/source/initial-failures.log",
+    "first_failure_sha256": "34d6069af500031b18911d479dc08ce9e1df6a6e27950c7dc902a7f311743f5a",
+    "failure_scope": [
+      "explicit customer demand after pump with",
+      "sub-ULP JSON fixture crossed a float boundary"
+    ],
+    "retained_sources_sha256": {
+      "intake_precision.py": "2e1d592e64263e8c6a6fd42c6ac2d2c1de830d40c60b2560339b8e77d67ce896",
+      "intake_precision_review.py": "496a15b0bb413861b32bf8ce0b5680c53ac29389b42b90f3448effc684eee4d2",
+      "test_intake_precision.py": "ae9dc0aa1fd7f888209b38a9118b1150585308109bf9dfa4a285835249fd6f97"
+    },
+    "note": "Repeated study cell results match. The first suite and probe are excluded from coverage."
+  },
+  "frozen_4_lps_receipt_sha256": "1f31c00d834dc57a0cc18086a4ebb3a3ce6bdc5364f9b34392ab03435c3b4c2d",
+  "legacy_compatibility": true,
+  "formal_rank": null,
+  "admitted": false
+}
