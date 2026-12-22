@@ -1,0 +1,38 @@
+{
+  "version": "plantarena.local_demand_pilot.v1",
+  "freeze_sha256": "d083b9123c9a9c0c5c630d64e23b516957eb39ad2a1830bb483bb1faca7d47d8",
+  "planned": 3,
+  "acquired": 0,
+  "outcomes": {
+    "base": {
+      "status": "failed",
+      "cell": "base",
+      "detail": "name 'Fraction' is not defined",
+      "error": "NameError",
+      "admitted": false,
+      "formal_rank": null
+    },
+    "capacity_m3_8": {
+      "status": "failed",
+      "cell": "capacity_m3_8",
+      "detail": "name 'Fraction' is not defined",
+      "error": "NameError",
+      "admitted": false,
+      "formal_rank": null
+    },
+    "capacity_m3_16": {
+      "status": "failed",
+      "cell": "capacity_m3_16",
+      "detail": "name 'Fraction' is not defined",
+      "error": "NameError",
+      "admitted": false,
+      "formal_rank": null
+    }
+  },
+  "backend": "water.epanet23_local_limit@0.6.0",
+  "scope": "Local modified EPANET 2.3 diagnostic, 1e-5 cfs demand convergence. No physical release.",
+  "external_review_pending": true,
+  "physical_service_validity_established": false,
+  "admitted": false,
+  "formal_rank": null
+}

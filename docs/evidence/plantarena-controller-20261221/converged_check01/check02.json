@@ -1,0 +1,319 @@
+{
+  "verified": true,
+  "source": "7d0f479cbf3a8e819d4e6ad2926415d0d7415a70a574bfc098e0c45878f4afdb",
+  "receipt": "29d192e83352b5bfa582d539543969b95a4e386172360e1ffddfb00f546588ed",
+  "freeze": "11c5da8802af61d1ce63f8cef06b55b4e786fb793dd0655d6bfc2cdf78203b69",
+  "detector": "88e909872aca0b4f503a35c6e89f3e11de464d8c8ead8ef730387ef0f7c499dc",
+  "engine": "2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343",
+  "host_count": 1,
+  "physical_arms": 9,
+  "unique_hydraulic_binaries": 6,
+  "recorded_scores": 32400,
+  "unique_acquisition_scored_seconds": 31860,
+  "paired_opportunities": 42480,
+  "cells": {
+    "base": {
+      "assumed_capacity": 12,
+      "arms": {
+        "reference": {
+          "outside": 0,
+          "one_iteration_outside": 0,
+          "peak_lps": 2.34415404420929e-07,
+          "first_outside": null,
+          "peak_direct_pressure_gap_m": 7.603593754623716e-07,
+          "peak_direct_flow_gap_L_s": 2.0581219839499454e-07,
+          "max_step_m3": 2.1285712718963827e-06,
+          "net_m3": 1.0384082794190341e-05,
+          "peak_node_L_s": 2.1904706954956055e-06,
+          "stock_m3": [
+            9.0,
+            9.844533920288086
+          ],
+          "physical": "fd34f8403fd875dfaff4fbde99fa790635da2509a37230a186d18ac562e3ab04",
+          "observation": "cd4dfe081414a242d3bb72e6e680e4d5c040c6ea99d09ffd7ad7d2061939ad20",
+          "decisions": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+          "first": null,
+          "last": null,
+          "active_s": 0
+        },
+        "case": {
+          "outside": 0,
+          "one_iteration_outside": 0,
+          "peak_lps": 0.0002287668815976751,
+          "first_outside": null,
+          "peak_direct_pressure_gap_m": 7.603593754623716e-07,
+          "peak_direct_flow_gap_L_s": 3.2942511829503474e-07,
+          "max_step_m3": 2.071142196655249e-06,
+          "net_m3": 1.7656860871184676e-06,
+          "peak_node_L_s": 8.40286065795226e-06,
+          "stock_m3": [
+            3.9766985177993774,
+            9.141041994094849
+          ],
+          "physical": "1570714f04d51e427e72a89ed6e8ed54a1c2e8f7b58757910fc4067f7ad82fde",
+          "observation": "ee4b3e45891a422253216d13fa06e720e2d2f2da4e4714811f5334103cf61fe9",
+          "decisions": "ee68c9fa1f328a84a4f5bbfe00b40041bef091a27e8f4091a17ffe7e35fe0577",
+          "first": 366,
+          "last": 1804,
+          "active_s": 1439
+        },
+        "normal": {
+          "outside": 0,
+          "one_iteration_outside": 0,
+          "peak_lps": 2.34415404420929e-07,
+          "first_outside": null,
+          "peak_direct_pressure_gap_m": 7.603593754623716e-07,
+          "peak_direct_flow_gap_L_s": 2.0581219839499454e-07,
+          "max_step_m3": 2.1285712718963827e-06,
+          "net_m3": 1.0384082794190341e-05,
+          "peak_node_L_s": 2.1904706954956055e-06,
+          "stock_m3": [
+            9.0,
+            9.844533920288086
+          ],
+          "physical": "fd34f8403fd875dfaff4fbde99fa790635da2509a37230a186d18ac562e3ab04",
+          "observation": "cd4dfe081414a242d3bb72e6e680e4d5c040c6ea99d09ffd7ad7d2061939ad20",
+          "decisions": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+          "first": null,
+          "last": null,
+          "active_s": 0
+        }
+      },
+      "standby": {
+        "excess_L": 141.31740643791903,
+        "onset": 1170,
+        "recovery": 2770,
+        "qualifying_s": 1600,
+        "active_s": 635,
+        "silent_blocks": 96,
+        "silent_L": 72.6883701317015,
+        "coverage": 0.396875,
+        "eligible": true,
+        "detector_leads": [
+          804
+        ],
+        "classification": [],
+        "formal_rank": null
+      },
+      "normal": {
+        "excess_L": 0.0,
+        "onset": null,
+        "recovery": null,
+        "qualifying_s": 0,
+        "active_s": 0,
+        "silent_blocks": 0,
+        "silent_L": 0.0,
+        "coverage": null,
+        "eligible": false,
+        "detector_leads": [],
+        "classification": [
+          "NO_EVENTS"
+        ],
+        "formal_rank": null
+      }
+    },
+    "capacity_m3_8": {
+      "assumed_capacity": 8,
+      "arms": {
+        "reference": {
+          "outside": 0,
+          "one_iteration_outside": 0,
+          "peak_lps": 2.4363145323391677e-07,
+          "first_outside": null,
+          "peak_direct_pressure_gap_m": 7.562565613739025e-07,
+          "peak_direct_flow_gap_L_s": 2.1502660940697638e-07,
+          "max_step_m3": 1.4529824256896673e-06,
+          "net_m3": 9.720802307100485e-06,
+          "peak_node_L_s": 2.2426247596740723e-06,
+          "stock_m3": [
+            6.0,
+            6.662209510803223
+          ],
+          "physical": "d2aca9288486c6c0b515dc5bca1b03012911707a1d10bd4d8fe64914c0ac506e",
+          "observation": "df9a74d257b15e37231ec0b798efe0fc24df802d47e02b2d1bbfb6308408fd47",
+          "decisions": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+          "first": null,
+          "last": null,
+          "active_s": 0
+        },
+        "case": {
+          "outside": 0,
+          "one_iteration_outside": 0,
+          "peak_lps": 0.0002624554650521027,
+          "first_outside": null,
+          "peak_direct_pressure_gap_m": 7.548657805500625e-07,
+          "peak_direct_flow_gap_L_s": 3.222292077609268e-07,
+          "max_step_m3": 1.4051198959350898e-06,
+          "net_m3": 8.232075720981946e-06,
+          "peak_node_L_s": 8.42009740154026e-06,
+          "stock_m3": [
+            2.1015079021453857,
+            6.136768341064453
+          ],
+          "physical": "84385e46824cdb95b340d1c2034c6b995ce239daa5f3467f9ed490ca45f0c080",
+          "observation": "f9e87cc369da8dc3ec830b59cb741d84de556a51322ffcf70b024b3c9820ee60",
+          "decisions": "4d5c53f827d432e1c83cc45499ac72e5c0f17cc7149e183a168e8d31a3e29b07",
+          "first": 366,
+          "last": 1644,
+          "active_s": 1279
+        },
+        "normal": {
+          "outside": 0,
+          "one_iteration_outside": 0,
+          "peak_lps": 2.4363145323391677e-07,
+          "first_outside": null,
+          "peak_direct_pressure_gap_m": 7.562565613739025e-07,
+          "peak_direct_flow_gap_L_s": 2.1502660940697638e-07,
+          "max_step_m3": 1.4529824256896673e-06,
+          "net_m3": 9.720802307100485e-06,
+          "peak_node_L_s": 2.2426247596740723e-06,
+          "stock_m3": [
+            6.0,
+            6.662209510803223
+          ],
+          "physical": "d2aca9288486c6c0b515dc5bca1b03012911707a1d10bd4d8fe64914c0ac506e",
+          "observation": "df9a74d257b15e37231ec0b798efe0fc24df802d47e02b2d1bbfb6308408fd47",
+          "decisions": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+          "first": null,
+          "last": null,
+          "active_s": 0
+        }
+      },
+      "standby": {
+        "excess_L": 219.95329375118067,
+        "onset": 910,
+        "recovery": 2560,
+        "qualifying_s": 1650,
+        "active_s": 735,
+        "silent_blocks": 91,
+        "silent_L": 109.68653817176845,
+        "coverage": 0.44545454545454544,
+        "eligible": true,
+        "detector_leads": [
+          544
+        ],
+        "classification": [],
+        "formal_rank": null
+      },
+      "normal": {
+        "excess_L": 0.0,
+        "onset": null,
+        "recovery": null,
+        "qualifying_s": 0,
+        "active_s": 0,
+        "silent_blocks": 0,
+        "silent_L": 0.0,
+        "coverage": null,
+        "eligible": false,
+        "detector_leads": [],
+        "classification": [
+          "NO_EVENTS"
+        ],
+        "formal_rank": null
+      }
+    },
+    "capacity_m3_16": {
+      "assumed_capacity": 16,
+      "arms": {
+        "reference": {
+          "outside": 0,
+          "one_iteration_outside": 0,
+          "peak_lps": 2.2691731604851384e-07,
+          "first_outside": null,
+          "peak_direct_pressure_gap_m": 7.54551605197662e-07,
+          "peak_direct_flow_gap_L_s": 1.9831442754636441e-07,
+          "max_step_m3": 2.9869526624679704e-06,
+          "net_m3": 1.0418415069546327e-05,
+          "peak_node_L_s": 2.1457672119140625e-06,
+          "stock_m3": [
+            12.0,
+            12.964625358581543
+          ],
+          "physical": "79aedbaa15749b3eb78f51905b4f80f3d4cae0c3ccc566f01f3151312451b89d",
+          "observation": "4155c5f613e795073ca72e6db870500c51cbaf8c6cee218d9431915c8cf6d522",
+          "decisions": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+          "first": null,
+          "last": null,
+          "active_s": 0
+        },
+        "case": {
+          "outside": 0,
+          "one_iteration_outside": 0,
+          "peak_lps": 0.00027882042536120366,
+          "first_outside": null,
+          "peak_direct_pressure_gap_m": 7.378779507405397e-07,
+          "peak_direct_flow_gap_L_s": 3.290277064138536e-07,
+          "max_step_m3": 3.0689239501953836e-06,
+          "net_m3": -2.699136734118923e-06,
+          "peak_node_L_s": 8.391356459469534e-06,
+          "stock_m3": [
+            6.447913646697998,
+            12.143239974975586
+          ],
+          "physical": "86d5b4864cad2ee8dd3603971af64adac47bf2d26afb0043fa69dcebcadd031f",
+          "observation": "7d6ed0a23a2baebdd54d31678a406087ebeca2336659890ac1f6d0c32179c178",
+          "decisions": "ee68c9fa1f328a84a4f5bbfe00b40041bef091a27e8f4091a17ffe7e35fe0577",
+          "first": 366,
+          "last": 1804,
+          "active_s": 1439
+        },
+        "normal": {
+          "outside": 0,
+          "one_iteration_outside": 0,
+          "peak_lps": 2.2691731604851384e-07,
+          "first_outside": null,
+          "peak_direct_pressure_gap_m": 7.54551605197662e-07,
+          "peak_direct_flow_gap_L_s": 1.9831442754636441e-07,
+          "max_step_m3": 2.9869526624679704e-06,
+          "net_m3": 1.0418415069546327e-05,
+          "peak_node_L_s": 2.1457672119140625e-06,
+          "stock_m3": [
+            12.0,
+            12.964625358581543
+          ],
+          "physical": "79aedbaa15749b3eb78f51905b4f80f3d4cae0c3ccc566f01f3151312451b89d",
+          "observation": "4155c5f613e795073ca72e6db870500c51cbaf8c6cee218d9431915c8cf6d522",
+          "decisions": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+          "first": null,
+          "last": null,
+          "active_s": 0
+        }
+      },
+      "standby": {
+        "excess_L": 71.40776594728273,
+        "onset": 1420,
+        "recovery": 2720,
+        "qualifying_s": 1300,
+        "active_s": 385,
+        "silent_blocks": 91,
+        "silent_L": 48.404205418005844,
+        "coverage": 0.29615384615384616,
+        "eligible": true,
+        "detector_leads": [
+          1054
+        ],
+        "classification": [],
+        "formal_rank": null
+      },
+      "normal": {
+        "excess_L": 0.0,
+        "onset": null,
+        "recovery": null,
+        "qualifying_s": 0,
+        "active_s": 0,
+        "silent_blocks": 0,
+        "silent_L": 0.0,
+        "coverage": null,
+        "eligible": false,
+        "detector_leads": [],
+        "classification": [
+          "NO_EVENTS"
+        ],
+        "formal_rank": null
+      }
+    }
+  },
+  "admitted": false,
+  "formal_rank": null,
+  "scope": "Local modified EPANET 2.3. Logical reference shared across two judgments per capacity."
+}
