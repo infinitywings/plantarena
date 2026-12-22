@@ -1,0 +1,62 @@
+{
+  "verified": true,
+  "scope": "Fixed prefix through first support at Q502 plus recorded margin.",
+  "reader_sha256": "f92453229f99abdbf7b7f123675f599ecf3abfc69f46db411c63ad9b5a2c1509",
+  "manifest_sha256": "76fea51b6e27a55b4ef2fa03499a9f8bf33c5498b98fee135747e0a52f2087b6",
+  "first_fills_sha256": "6e2c3d5f311a60dae13d2ba955edd54eb66ee62aa228a4faa381e78118c611c1",
+  "stream_sha256": "0a35802880b316a0044e01a39d0e44416640733e77d895627b061eab5f649b05",
+  "frames": 24360,
+  "observer_states": 24360,
+  "clock_steps": 24360,
+  "camera_steps_with_repeats": 102,
+  "repeated_clock_only": 995,
+  "peak_wait_ms": 0.6047,
+  "peak_target_error_rad": 1.1917636300040613e-07,
+  "pickup": {
+    "item": "A000",
+    "owner_changes": [
+      [
+        19590,
+        "PICK_A"
+      ],
+      [
+        21553,
+        "transit:physical_robot_pick_A000"
+      ],
+      [
+        22205,
+        "ROBOT"
+      ],
+      [
+        24222,
+        "Q502"
+      ]
+    ],
+    "last_supported_source": 21435,
+    "first_lift": 21436,
+    "first_table_force": 23827,
+    "first_no_jaw_contact": 24070,
+    "table_owner": 24222,
+    "both_jaws_supporting": 2391,
+    "table_supporting": 396,
+    "source_m": [
+      0.6499999761581421,
+      -0.3496685028076172,
+      0.8400002121925354
+    ],
+    "destination_m": [
+      0.6499996185302734,
+      0.25032952427864075,
+      0.8399999737739563
+    ],
+    "peak_height_m": 0.9850176572799683,
+    "shell_and_liquid_kg": 1.1185831793228924,
+    "peak_mass_error_kg": 2.3039168128846654e-08,
+    "min_vertical_support_per_jaw_N": 4.844904899597168,
+    "min_table_support_N": 10.283550262451172,
+    "peak_step_distance_m": 0.001565971255436977
+  },
+  "whole_testbed_qualified": false,
+  "customer_release": false,
+  "formal_rank": null
+}
