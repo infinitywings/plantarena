@@ -1,0 +1,11 @@
+{
+  "build": "5f016b4717e7033545ebde75d0e21912040f34abf77eee32749a844140859f90",
+  "failures": {
+    "sealed": "ValueError('Inspect simulation.log')",
+    "unlabelled": "ValueError('Inspect simulation.log')",
+    "labelled": "ValueError('Inspect simulation.log')"
+  },
+  "receipts": {},
+  "production_admission": false,
+  "formal_rank": null
+}

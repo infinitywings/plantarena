@@ -1,0 +1,2069 @@
+{
+  "admitted": false,
+  "archive_bytes": 3447434,
+  "archive_members": 29,
+  "archive_sha256": "459aac585d42120ab161100a11646f9fa64d0e61d747d0fca075216ac708699f",
+  "arms": {
+    "labelled": {
+      "commit_samples": [
+        2,
+        21,
+        234,
+        601,
+        904,
+        1054,
+        1217,
+        2362,
+        2656,
+        3856,
+        3882,
+        6539,
+        6552,
+        6932,
+        12857,
+        13550,
+        13738,
+        14434,
+        14492,
+        15902,
+        22541,
+        22686,
+        24691,
+        24842,
+        25995,
+        26195,
+        26355,
+        26998,
+        27013,
+        27799,
+        27922,
+        28000,
+        28024,
+        28160,
+        28419,
+        28507,
+        28802,
+        28967,
+        29019,
+        29318,
+        29339,
+        29429,
+        29687,
+        29696,
+        29980,
+        29982,
+        30036,
+        30183,
+        30225,
+        30339,
+        30343
+      ],
+      "crossed_witness_at_tick": {
+        "f1_1": 1220,
+        "f1_2": 1325,
+        "f2_1": 1144,
+        "f2_2": 1324,
+        "head1A_1": 29696,
+        "head1A_2": 29697,
+        "head2B_1": 29347,
+        "head2B_2": 29347,
+        "m1_1": 1220,
+        "m1_2": 1325,
+        "m2_1": 1144,
+        "m2_2": 1324
+      },
+      "elapsed_s": 144.7433492189739,
+      "interval_accounts": {
+        "1A/A000/grant": {
+          "absolute": {
+            "marker_kg": 5.680537820299099e-07,
+            "mass_kg": 1.000245604268389,
+            "origin1_kg": 0.0002834002648334009,
+            "origin2_kg": 0.0002496972836249022
+          },
+          "first_left_tick": 29686,
+          "intervals": 349,
+          "last_left_tick": 30034,
+          "max_abs_interval": {
+            "marker_kg": 1.7014275299528308e-09,
+            "mass_kg": 0.002897467504183543,
+            "origin1_kg": 8.488369021334666e-07,
+            "origin2_kg": 7.478901575053287e-07
+          },
+          "signed": {
+            "marker_kg": 5.680537820299099e-07,
+            "mass_kg": 1.000245604268389,
+            "origin1_kg": 0.0002834002648334009,
+            "origin2_kg": 0.0002496972836249022
+          }
+        },
+        "1A/A000/tail": {
+          "absolute": {
+            "marker_kg": 3.695191064546755e-09,
+            "mass_kg": 0.0062783919381681486,
+            "origin1_kg": 1.8435193276251905e-06,
+            "origin2_kg": 1.6242813629282734e-06
+          },
+          "first_left_tick": 30035,
+          "intervals": 35,
+          "last_left_tick": 30069,
+          "max_abs_interval": {
+            "marker_kg": 1.4452134349803258e-09,
+            "mass_kg": 0.0024555202209071147,
+            "origin1_kg": 7.210124871459968e-07,
+            "origin2_kg": 6.352670827807741e-07
+          },
+          "signed": {
+            "marker_kg": 3.695191064546755e-09,
+            "mass_kg": 0.0062783919381681486,
+            "origin1_kg": 1.8435193276251905e-06,
+            "origin2_kg": 1.6242813629282734e-06
+          }
+        },
+        "1A/absent": {
+          "absolute": {
+            "marker_kg": 1.12125986392788e-19,
+            "mass_kg": 8.881784197001252e-16,
+            "origin1_kg": 5.57822017743792e-17,
+            "origin2_kg": 4.9168568522217626e-17
+          },
+          "first_left_tick": 29318,
+          "intervals": 589,
+          "last_left_tick": 30347,
+          "max_abs_interval": {
+            "marker_kg": 3.9069394692104603e-20,
+            "mass_kg": 8.881784197001252e-16,
+            "origin1_kg": 1.951563910473908e-17,
+            "origin2_kg": 1.7076184216646695e-17
+          },
+          "signed": {
+            "marker_kg": 1.070437887092622e-19,
+            "mass_kg": 8.881784197001252e-16,
+            "origin1_kg": 5.318011656041399e-17,
+            "origin2_kg": 4.6891743959998067e-17
+          }
+        },
+        "1A/idle": {
+          "absolute": {
+            "marker_kg": 9.414559450494735e-17,
+            "mass_kg": 1.5527601426867932e-10,
+            "origin1_kg": 4.696877652435316e-14,
+            "origin2_kg": 4.138302114181647e-14
+          },
+          "first_left_tick": 30070,
+          "intervals": 23,
+          "last_left_tick": 30092,
+          "max_abs_interval": {
+            "marker_kg": 4.0508609548608066e-17,
+            "mass_kg": 6.882694414400703e-11,
+            "origin1_kg": 2.0209582705238427e-14,
+            "origin2_kg": 1.780623174948981e-14
+          },
+          "signed": {
+            "marker_kg": 9.414559450494735e-17,
+            "mass_kg": 1.5527601426867932e-10,
+            "origin1_kg": 4.696877652435316e-14,
+            "origin2_kg": 4.138302114181647e-14
+          }
+        },
+        "1A/pregrant": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29652,
+          "intervals": 66,
+          "last_left_tick": 30379,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1A/prejoin": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 29318,
+          "last_left_tick": 29317,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1B/unused": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 30380,
+          "last_left_tick": 30379,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2A/unused": {
+          "absolute": {
+            "marker_kg": 2.4059411866866217e-63,
+            "mass_kg": 2.5642969504517197e-19,
+            "origin1_kg": 1.0630323311319216e-60,
+            "origin2_kg": 9.543206930283217e-61
+          },
+          "first_left_tick": 0,
+          "intervals": 30380,
+          "last_left_tick": 30379,
+          "max_abs_interval": {
+            "marker_kg": 1.7468060015784813e-64,
+            "mass_kg": 4.023994377672367e-20,
+            "origin1_kg": 7.718031142200803e-62,
+            "origin2_kg": 6.928729250454251e-62
+          },
+          "signed": {
+            "marker_kg": 2.327400620068139e-63,
+            "mass_kg": -1.71115097148132e-22,
+            "origin1_kg": 1.028330232324867e-60,
+            "origin2_kg": 9.231674436609266e-61
+          }
+        },
+        "2B/B000/grant": {
+          "absolute": {
+            "marker_kg": 1.1781221945977853e-06,
+            "mass_kg": 0.9994986321489823,
+            "origin1_kg": 0.0005205357343582558,
+            "origin2_kg": 0.00046730756105488997
+          },
+          "first_left_tick": 29981,
+          "intervals": 357,
+          "last_left_tick": 30337,
+          "max_abs_interval": {
+            "marker_kg": 3.33461609310023e-09,
+            "mass_kg": 0.0028290320335673247,
+            "origin1_kg": 1.4733504256044048e-06,
+            "origin2_kg": 1.3226907367219147e-06
+          },
+          "signed": {
+            "marker_kg": 1.1781221945977853e-06,
+            "mass_kg": 0.9994986321489823,
+            "origin1_kg": 0.0005205357343582558,
+            "origin2_kg": 0.00046730756105488997
+          }
+        },
+        "2B/B000/tail": {
+          "absolute": {
+            "marker_kg": 7.234982749170955e-09,
+            "mass_kg": 0.00613803427438997,
+            "origin1_kg": 3.1966693061872024e-06,
+            "origin2_kg": 2.8697890238326687e-06
+          },
+          "first_left_tick": 30338,
+          "intervals": 35,
+          "last_left_tick": 30372,
+          "max_abs_interval": {
+            "marker_kg": 2.8299765821489084e-09,
+            "mass_kg": 0.0024009032031100386,
+            "origin1_kg": 1.2503829782344695e-06,
+            "origin2_kg": 1.1225231648382674e-06
+          },
+          "signed": {
+            "marker_kg": 7.234982749170955e-09,
+            "mass_kg": 0.00613803427438997,
+            "origin1_kg": 3.1966693061872024e-06,
+            "origin2_kg": 2.8697890238326687e-06
+          }
+        },
+        "2B/CUP_B/grant": {
+          "absolute": {
+            "marker_kg": 2.527854223241962e-07,
+            "mass_kg": 0.2495405010688572,
+            "origin1_kg": 0.0001116894716422094,
+            "origin2_kg": 0.0001002684948286541
+          },
+          "first_left_tick": 29338,
+          "intervals": 90,
+          "last_left_tick": 29427,
+          "max_abs_interval": {
+            "marker_kg": 3.3381564693574037e-09,
+            "mass_kg": 0.002838759571510488,
+            "origin1_kg": 1.4749146880921885e-06,
+            "origin2_kg": 1.3240950431695587e-06
+          },
+          "signed": {
+            "marker_kg": 2.527854223241962e-07,
+            "mass_kg": 0.2495405010688572,
+            "origin1_kg": 0.0001116894716422094,
+            "origin2_kg": 0.0001002684948286541
+          }
+        },
+        "2B/CUP_B/tail": {
+          "absolute": {
+            "marker_kg": 7.310308103226988e-09,
+            "mass_kg": 0.006201990945534391,
+            "origin1_kg": 3.229950691318196e-06,
+            "origin2_kg": 2.8996671703015087e-06
+          },
+          "first_left_tick": 29428,
+          "intervals": 35,
+          "last_left_tick": 29462,
+          "max_abs_interval": {
+            "marker_kg": 2.859286032174617e-09,
+            "mass_kg": 0.002425791220467294,
+            "origin1_kg": 1.2633329219353994e-06,
+            "origin2_kg": 1.1341488923482048e-06
+          },
+          "signed": {
+            "marker_kg": 7.310308103226988e-09,
+            "mass_kg": 0.006201990945534391,
+            "origin1_kg": 3.229950691318196e-06,
+            "origin2_kg": 2.8996671703015087e-06
+          }
+        },
+        "2B/absent": {
+          "absolute": {
+            "marker_kg": 3.1763735522036263e-22,
+            "mass_kg": 5.551115124311601e-17,
+            "origin1_kg": 2.0328790734103208e-19,
+            "origin2_kg": 1.0842021724855044e-19
+          },
+          "first_left_tick": 29318,
+          "intervals": 475,
+          "last_left_tick": 29946,
+          "max_abs_interval": {
+            "marker_kg": 1.0587911840678754e-22,
+            "mass_kg": 5.551115123125783e-17,
+            "origin1_kg": 1.0842021724855044e-19,
+            "origin2_kg": 1.0842021724855044e-19
+          },
+          "signed": {
+            "marker_kg": 3.1763735522036263e-22,
+            "mass_kg": 5.55111512326364e-17,
+            "origin1_kg": 2.0328790734103208e-19,
+            "origin2_kg": 1.0842021724855044e-19
+          }
+        },
+        "2B/idle": {
+          "absolute": {
+            "marker_kg": 3.7843674489956586e-16,
+            "mass_kg": 3.2105956782046974e-10,
+            "origin1_kg": 1.6720620114180074e-13,
+            "origin2_kg": 1.5010838709181296e-13
+          },
+          "first_left_tick": 29463,
+          "intervals": 32,
+          "last_left_tick": 30379,
+          "max_abs_interval": {
+            "marker_kg": 8.028771197139337e-17,
+            "mass_kg": 6.81152911852223e-11,
+            "origin1_kg": 3.547390246133597e-14,
+            "origin2_kg": 3.1846500805378375e-14
+          },
+          "signed": {
+            "marker_kg": 3.7843674489956586e-16,
+            "mass_kg": 3.2105956782046974e-10,
+            "origin1_kg": 1.6720620114180074e-13,
+            "origin2_kg": 1.5010838709181296e-13
+          }
+        },
+        "2B/pregrant": {
+          "absolute": {
+            "marker_kg": 5.823351512373315e-22,
+            "mass_kg": 4.996003610813268e-16,
+            "origin1_kg": 1.8973538018496328e-19,
+            "origin2_kg": 1.8973538018496328e-19
+          },
+          "first_left_tick": 29336,
+          "intervals": 38,
+          "last_left_tick": 29980,
+          "max_abs_interval": {
+            "marker_kg": 3.1763735522036263e-22,
+            "mass_kg": 2.7755575615628914e-16,
+            "origin1_kg": 9.486769009248164e-20,
+            "origin2_kg": 9.486769009248164e-20
+          },
+          "signed": {
+            "marker_kg": 5.823351512373315e-22,
+            "mass_kg": 4.996003610813248e-16,
+            "origin1_kg": 1.8973538018496328e-19,
+            "origin2_kg": 1.8973538018496328e-19
+          }
+        },
+        "2B/prejoin": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 29318,
+          "last_left_tick": 29317,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        }
+      },
+      "largest_abs_reported": 1.63142e-12,
+      "last_checked_tick": 30380,
+      "max_abs": {
+        "admission_kg": {
+          "checked": 121524,
+          "field": "sourceB",
+          "peak": 5.63882274207117e-13,
+          "signed": 5.63882274207117e-13,
+          "tick": 1302
+        },
+        "clock_s": {
+          "checked": 30381,
+          "field": "plant.consumedAt",
+          "peak": 6.461959856096655e-10,
+          "signed": 6.461959856096655e-10,
+          "tick": 30343
+        },
+        "marker_kg": {
+          "checked": 30381,
+          "field": "admitted",
+          "peak": 1.0284038770851274e-18,
+          "signed": -1.0284038770851274e-18,
+          "tick": 1302
+        },
+        "origin_kg": {
+          "checked": 303810,
+          "field": "reported[1]",
+          "peak": 3.750517951761623e-11,
+          "signed": -3.750517951761623e-11,
+          "tick": 29058
+        },
+        "reverse_kg": {
+          "checked": 30381,
+          "field": "reverse",
+          "peak": 0.0,
+          "signed": 0.0,
+          "tick": 0
+        }
+      },
+      "negative_credited": {
+        "absolute": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        },
+        "first_left_tick": null,
+        "intervals": 0,
+        "last_left_tick": null,
+        "max_abs_interval": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        },
+        "signed": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        }
+      },
+      "origin_balance": [
+        {
+          "admitted_kg": 0.1000000000000496,
+          "exported_kg": 0.0009238956103732253,
+          "heads_kg": {
+            "1A": 0.0002852437842080481,
+            "1B": 0.0,
+            "2A": 1.028330232324867e-60,
+            "2B": 0.0006386518261651771
+          },
+          "origin": 1,
+          "other_retained_kg": 0.01715547118574751,
+          "raw_kg": 0.08101030284709555,
+          "residual_kg": -2.0801319000618435e-11,
+          "retained_kg": 0.09907610436887505,
+          "retained_mix_kg": [
+            6.860219441537993e-05,
+            8.512247453722969e-05
+          ],
+          "transferred_to_lines_kg": [
+            0.006927089466488467,
+            0.0113011501450013
+          ],
+          "waste_kg": [
+            0.0007566056670793814,
+            0.0
+          ]
+        },
+        {
+          "admitted_kg": 0.0999999999999814,
+          "exported_kg": 0.0008246670772570474,
+          "heads_kg": {
+            "1A": 0.0002513215650292604,
+            "1B": 0.0,
+            "2A": 9.231674436609266e-61,
+            "2B": 0.0005733455122277869
+          },
+          "origin": 2,
+          "other_retained_kg": 0.015395966143027889,
+          "raw_kg": 0.08297828319371962,
+          "residual_kg": -1.9589080357818034e-11,
+          "retained_kg": 0.09917533290313527,
+          "retained_mix_kg": [
+            6.018249181981569e-05,
+            7.607843038526162e-05
+          ],
+          "transferred_to_lines_kg": [
+            0.006100930521184226,
+            0.01014083068477094
+          ],
+          "waste_kg": [
+            0.0006648226441826758,
+            0.0
+          ]
+        }
+      ],
+      "raw_advisories": 127,
+      "receipt_sha256": "c17f0b9549fee83c477945439b9c10627590c34d0a136f852ab981180e1741d2",
+      "trace": {
+        "observations": 30381,
+        "observed_sha256": "27314d94f6dd9c1b66522adfd55f1c8fe3c3ebd5c9557c856c38e7dfa5a67780"
+      },
+      "trace_sha256": "27314d94f6dd9c1b66522adfd55f1c8fe3c3ebd5c9557c856c38e7dfa5a67780",
+      "unmatched": {
+        "absolute": {
+          "marker_kg": 4.726953653634125e-16,
+          "mass_kg": 4.763370256355106e-10,
+          "origin1_kg": 2.142311528912158e-13,
+          "origin2_kg": 1.9154087495774907e-13
+        },
+        "first_left_tick": 0,
+        "intervals": 120619,
+        "last_left_tick": 30379,
+        "max_abs_interval": {
+          "marker_kg": 8.028771197139337e-17,
+          "mass_kg": 6.882694414400703e-11,
+          "origin1_kg": 3.547390246133597e-14,
+          "origin2_kg": 3.1846500805378375e-14
+        },
+        "signed": {
+          "marker_kg": 4.726902831657289e-16,
+          "mass_kg": 4.763370253789098e-10,
+          "origin1_kg": 2.1422855080600184e-13,
+          "origin2_kg": 1.9153859813318685e-13
+        }
+      },
+      "windows": {
+        "A000": {
+          "absolute": {
+            "marker_kg": 5.717489730944566e-07,
+            "mass_kg": 1.006523996206557,
+            "origin1_kg": 0.0002852437841610261,
+            "origin2_kg": 0.0002513215649878305
+          },
+          "first_left_tick": 29686,
+          "intervals": 384,
+          "last_left_tick": 30069,
+          "marker_ppm": 0.5680430623107801,
+          "max_abs_interval": {
+            "marker_kg": 1.7014275299528308e-09,
+            "mass_kg": 0.002897467504183543,
+            "origin1_kg": 8.488369021334666e-07,
+            "origin2_kg": 7.478901575053287e-07
+          },
+          "origin_mass_fractions": [
+            0.00028339491679887273,
+            0.0002496925715979202
+          ],
+          "signed": {
+            "marker_kg": 5.717489730944566e-07,
+            "mass_kg": 1.006523996206557,
+            "origin1_kg": 0.0002852437841610261,
+            "origin2_kg": 0.0002513215649878305
+          },
+          "stock_equivalent_fraction": 0.28402153115539003
+        },
+        "B000": {
+          "absolute": {
+            "marker_kg": 1.1853571773469562e-06,
+            "mass_kg": 1.0056366664233722,
+            "origin1_kg": 0.000523732403664443,
+            "origin2_kg": 0.00047017735007872264
+          },
+          "first_left_tick": 29981,
+          "intervals": 392,
+          "last_left_tick": 30372,
+          "marker_ppm": 1.1787131644302256,
+          "max_abs_interval": {
+            "marker_kg": 3.33461609310023e-09,
+            "mass_kg": 0.0028290320335673247,
+            "origin1_kg": 1.4733504256044048e-06,
+            "origin2_kg": 1.3226907367219147e-06
+          },
+          "origin_mass_fractions": [
+            0.0005207968455716113,
+            0.0004675419719439489
+          ],
+          "signed": {
+            "marker_kg": 1.1853571773469562e-06,
+            "mass_kg": 1.0056366664233722,
+            "origin1_kg": 0.000523732403664443,
+            "origin2_kg": 0.00047017735007872264
+          },
+          "stock_equivalent_fraction": 0.5893565822151128
+        },
+        "CUP_B": {
+          "absolute": {
+            "marker_kg": 2.600957304274232e-07,
+            "mass_kg": 0.2557424920143916,
+            "origin1_kg": 0.0001149194223335276,
+            "origin2_kg": 0.0001031681619989556
+          },
+          "first_left_tick": 29338,
+          "intervals": 125,
+          "last_left_tick": 29462,
+          "marker_ppm": 1.0170219597797092,
+          "max_abs_interval": {
+            "marker_kg": 3.3381564693574037e-09,
+            "mass_kg": 0.002838759571510488,
+            "origin1_kg": 1.4749146880921885e-06,
+            "origin2_kg": 1.3240950431695587e-06
+          },
+          "origin_mass_fractions": [
+            0.00044935599644919645,
+            0.00040340641551717555
+          ],
+          "signed": {
+            "marker_kg": 2.600957304274232e-07,
+            "mass_kg": 0.2557424920143916,
+            "origin1_kg": 0.0001149194223335276,
+            "origin2_kg": 0.0001031681619989556
+          },
+          "stock_equivalent_fraction": 0.5085109798898546
+        }
+      }
+    },
+    "sealed": {
+      "commit_samples": [
+        2,
+        21,
+        234,
+        601,
+        904,
+        1054,
+        1217,
+        2362,
+        2656,
+        3856,
+        3882,
+        6539,
+        6552,
+        6932,
+        12857,
+        13550,
+        13738,
+        14434,
+        14492,
+        15902,
+        22541,
+        22686,
+        24691,
+        24842,
+        25995,
+        26195,
+        26355,
+        26998,
+        27013,
+        27799,
+        27922,
+        28000,
+        28024,
+        28160,
+        28419,
+        28507,
+        28802,
+        28967,
+        29019,
+        29318,
+        29339,
+        29429,
+        29687,
+        29696,
+        29980,
+        29982,
+        30036,
+        30183,
+        30225,
+        30339,
+        30343
+      ],
+      "crossed_witness_at_tick": {},
+      "elapsed_s": 137.19719450804405,
+      "interval_accounts": {
+        "1A/A000/grant": {
+          "absolute": {
+            "marker_kg": 5.678828240355687e-07,
+            "mass_kg": 1.000243995881116,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29686,
+          "intervals": 349,
+          "last_left_tick": 30034,
+          "max_abs_interval": {
+            "marker_kg": 1.7009155763422401e-09,
+            "mass_kg": 0.0028974628296531205,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 5.678828240355687e-07,
+            "mass_kg": 1.000243995881116,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1A/A000/tail": {
+          "absolute": {
+            "marker_kg": 3.694079461639602e-09,
+            "mass_kg": 0.0062783822900609465,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 30035,
+          "intervals": 35,
+          "last_left_tick": 30069,
+          "max_abs_interval": {
+            "marker_kg": 1.4447786824638815e-09,
+            "mass_kg": 0.002455516451997042,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 3.694079461639602e-09,
+            "mass_kg": 0.0062783822900609465,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1A/absent": {
+          "absolute": {
+            "marker_kg": 1.6502319394881906e-18,
+            "mass_kg": 1.9984014443252818e-14,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29318,
+          "intervals": 589,
+          "last_left_tick": 30347,
+          "max_abs_interval": {
+            "marker_kg": 9.193483851261362e-19,
+            "mass_kg": 7.993605777301127e-15,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 1.6502319394881906e-18,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1A/idle": {
+          "absolute": {
+            "marker_kg": 9.586655369553127e-17,
+            "mass_kg": 1.5389711727209487e-10,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 30070,
+          "intervals": 23,
+          "last_left_tick": 30092,
+          "max_abs_interval": {
+            "marker_kg": 3.561445317937272e-17,
+            "mass_kg": 6.053002543637831e-11,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 9.586655369553127e-17,
+            "mass_kg": 1.5387313645476297e-10,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1A/pregrant": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29652,
+          "intervals": 66,
+          "last_left_tick": 30379,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1A/prejoin": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 29318,
+          "last_left_tick": 29317,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1B/unused": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 30380,
+          "last_left_tick": 30379,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2A/unused": {
+          "absolute": {
+            "marker_kg": 9.249530450834811e-59,
+            "mass_kg": 1.0927674157598798e-17,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 30380,
+          "last_left_tick": 30379,
+          "max_abs_interval": {
+            "marker_kg": 7.836028933566471e-59,
+            "mass_kg": 5.086883130070139e-18,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 9.247191817775106e-59,
+            "mass_kg": -9.736525466715258e-22,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/B000/grant": {
+          "absolute": {
+            "marker_kg": 1.1780144644278329e-06,
+            "mass_kg": 0.9994972353729863,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29981,
+          "intervals": 357,
+          "last_left_tick": 30337,
+          "max_abs_interval": {
+            "marker_kg": 3.334311114591208e-09,
+            "mass_kg": 0.002829028032708958,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 1.1780144644278329e-06,
+            "mass_kg": 0.9994972353729863,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/B000/tail": {
+          "absolute": {
+            "marker_kg": 7.234320591606026e-09,
+            "mass_kg": 0.006138025210791875,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 30338,
+          "intervals": 35,
+          "last_left_tick": 30372,
+          "max_abs_interval": {
+            "marker_kg": 2.8297166097889796e-09,
+            "mass_kg": 0.0024008988363630746,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 7.234320591606026e-09,
+            "mass_kg": 0.006138025210791875,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/CUP_B/grant": {
+          "absolute": {
+            "marker_kg": 2.527622499230469e-07,
+            "mass_kg": 0.2495401532726792,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29338,
+          "intervals": 90,
+          "last_left_tick": 29427,
+          "max_abs_interval": {
+            "marker_kg": 3.337851341596015e-09,
+            "mass_kg": 0.002838755619016642,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 2.527622499230469e-07,
+            "mass_kg": 0.2495401532726792,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/CUP_B/tail": {
+          "absolute": {
+            "marker_kg": 7.309639326499005e-09,
+            "mass_kg": 0.006201981929269407,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29428,
+          "intervals": 35,
+          "last_left_tick": 29462,
+          "max_abs_interval": {
+            "marker_kg": 2.8590238942278927e-09,
+            "mass_kg": 0.0024257872161818073,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 7.309639326499005e-09,
+            "mass_kg": 0.006201981929269407,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/absent": {
+          "absolute": {
+            "marker_kg": 1.2864312886424686e-20,
+            "mass_kg": 3.330669074129618e-16,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29318,
+          "intervals": 475,
+          "last_left_tick": 29946,
+          "max_abs_interval": {
+            "marker_kg": 1.4293680984916318e-21,
+            "mass_kg": 2.220446049250313e-16,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 1.2652554649611111e-20,
+            "mass_kg": 3.3306690736543164e-16,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/idle": {
+          "absolute": {
+            "marker_kg": 3.616730629008968e-16,
+            "mass_kg": 3.068045817400389e-10,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29463,
+          "intervals": 32,
+          "last_left_tick": 30379,
+          "max_abs_interval": {
+            "marker_kg": 7.476267487513118e-17,
+            "mass_kg": 6.343370273498294e-11,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 3.616730629008968e-16,
+            "mass_kg": 3.068045817400389e-10,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/pregrant": {
+          "absolute": {
+            "marker_kg": 1.4293680984916318e-21,
+            "mass_kg": 3.8857805865853463e-16,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29336,
+          "intervals": 38,
+          "last_left_tick": 29980,
+          "max_abs_interval": {
+            "marker_kg": 8.999725064576941e-22,
+            "mass_kg": 2.7755575615628914e-16,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 1.4293680984916318e-21,
+            "mass_kg": 3.8857805865853463e-16,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/prejoin": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 29318,
+          "last_left_tick": 29317,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        }
+      },
+      "largest_abs_reported": 1.63142e-12,
+      "last_checked_tick": 30380,
+      "max_abs": {
+        "admission_kg": {
+          "checked": 121524,
+          "field": "sourceA",
+          "peak": 0.0,
+          "signed": 0.0,
+          "tick": 0
+        },
+        "clock_s": {
+          "checked": 30381,
+          "field": "plant.consumedAt",
+          "peak": 6.371010385919362e-10,
+          "signed": 6.371010385919362e-10,
+          "tick": 30225
+        },
+        "marker_kg": {
+          "checked": 30381,
+          "field": "admitted",
+          "peak": 0.0,
+          "signed": 0.0,
+          "tick": 0
+        },
+        "origin_kg": {
+          "checked": 303810,
+          "field": "admitted",
+          "peak": 0.0,
+          "signed": 0.0,
+          "tick": 0
+        },
+        "reverse_kg": {
+          "checked": 30381,
+          "field": "reverse",
+          "peak": 0.0,
+          "signed": 0.0,
+          "tick": 0
+        }
+      },
+      "negative_credited": {
+        "absolute": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        },
+        "first_left_tick": null,
+        "intervals": 0,
+        "last_left_tick": null,
+        "max_abs_interval": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        },
+        "signed": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        }
+      },
+      "origin_balance": [
+        {
+          "admitted_kg": 0.0,
+          "exported_kg": 0.0,
+          "heads_kg": {
+            "1A": 0.0,
+            "1B": 0.0,
+            "2A": 0.0,
+            "2B": 0.0
+          },
+          "origin": 1,
+          "other_retained_kg": 0.0,
+          "raw_kg": 0.0,
+          "residual_kg": 0.0,
+          "retained_kg": 0.0,
+          "retained_mix_kg": [
+            0.0,
+            0.0
+          ],
+          "transferred_to_lines_kg": [
+            0.0,
+            0.0
+          ],
+          "waste_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "admitted_kg": 0.0,
+          "exported_kg": 0.0,
+          "heads_kg": {
+            "1A": 0.0,
+            "1B": 0.0,
+            "2A": 0.0,
+            "2B": 0.0
+          },
+          "origin": 2,
+          "other_retained_kg": 0.0,
+          "raw_kg": 0.0,
+          "residual_kg": 0.0,
+          "retained_kg": 0.0,
+          "retained_mix_kg": [
+            0.0,
+            0.0
+          ],
+          "transferred_to_lines_kg": [
+            0.0,
+            0.0
+          ],
+          "waste_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "raw_advisories": 88,
+      "receipt_sha256": "a6acfb34034af7d2028240f22c4036cec00ac7dec7e5ad89700bbcd86afb3f8d",
+      "trace": {
+        "observations": 30381,
+        "observed_sha256": "d49f53f5a12bd0fd7465348bda9078b76875240d376aa2714a03f059ee67c62b"
+      },
+      "trace_sha256": "d49f53f5a12bd0fd7465348bda9078b76875240d376aa2714a03f059ee67c62b",
+      "unmatched": {
+        "absolute": {
+          "marker_kg": 4.592041422169012e-16,
+          "mass_kg": 4.607224155992175e-10,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        },
+        "first_left_tick": 0,
+        "intervals": 120619,
+        "last_left_tick": 30379,
+        "max_abs_interval": {
+          "marker_kg": 7.476267487513118e-17,
+          "mass_kg": 6.343370273498294e-11,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        },
+        "signed": {
+          "marker_kg": 4.592039304586644e-16,
+          "mass_kg": 4.6067843983879406e-10,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        }
+      },
+      "windows": {
+        "A000": {
+          "absolute": {
+            "marker_kg": 5.715769034972083e-07,
+            "mass_kg": 1.006522378171177,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29686,
+          "intervals": 384,
+          "last_left_tick": 30069,
+          "marker_ppm": 0.5678730209016788,
+          "max_abs_interval": {
+            "marker_kg": 1.7009155763422401e-09,
+            "mass_kg": 0.0028974628296531205,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "origin_mass_fractions": [
+            0.0,
+            0.0
+          ],
+          "signed": {
+            "marker_kg": 5.715769034972083e-07,
+            "mass_kg": 1.006522378171177,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "stock_equivalent_fraction": 0.2839365104508394
+        },
+        "B000": {
+          "absolute": {
+            "marker_kg": 1.185248785019439e-06,
+            "mass_kg": 1.0056352605837782,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29981,
+          "intervals": 392,
+          "last_left_tick": 30372,
+          "marker_ppm": 1.1786070272947606,
+          "max_abs_interval": {
+            "marker_kg": 3.334311114591208e-09,
+            "mass_kg": 0.002829028032708958,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "origin_mass_fractions": [
+            0.0,
+            0.0
+          ],
+          "signed": {
+            "marker_kg": 1.185248785019439e-06,
+            "mass_kg": 1.0056352605837782,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "stock_equivalent_fraction": 0.5893035136473804
+        },
+        "CUP_B": {
+          "absolute": {
+            "marker_kg": 2.600718892495459e-07,
+            "mass_kg": 0.2557421352019486,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29338,
+          "intervals": 125,
+          "last_left_tick": 29462,
+          "marker_ppm": 1.0169301552291266,
+          "max_abs_interval": {
+            "marker_kg": 3.337851341596015e-09,
+            "mass_kg": 0.002838755619016642,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "origin_mass_fractions": [
+            0.0,
+            0.0
+          ],
+          "signed": {
+            "marker_kg": 2.600718892495459e-07,
+            "mass_kg": 0.2557421352019486,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "stock_equivalent_fraction": 0.5084650776145634
+        }
+      }
+    },
+    "unlabelled": {
+      "commit_samples": [
+        2,
+        21,
+        234,
+        601,
+        904,
+        1054,
+        1217,
+        2362,
+        2656,
+        3856,
+        3882,
+        6539,
+        6552,
+        6932,
+        12857,
+        13550,
+        13738,
+        14434,
+        14492,
+        15902,
+        22541,
+        22686,
+        24691,
+        24842,
+        25995,
+        26195,
+        26355,
+        26998,
+        27013,
+        27799,
+        27922,
+        28000,
+        28024,
+        28160,
+        28419,
+        28507,
+        28802,
+        28967,
+        29019,
+        29318,
+        29339,
+        29429,
+        29687,
+        29696,
+        29980,
+        29982,
+        30036,
+        30183,
+        30225,
+        30339,
+        30343
+      ],
+      "crossed_witness_at_tick": {},
+      "elapsed_s": 141.7082448960282,
+      "interval_accounts": {
+        "1A/A000/grant": {
+          "absolute": {
+            "marker_kg": 5.680537862059388e-07,
+            "mass_kg": 1.00024560464739,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29686,
+          "intervals": 349,
+          "last_left_tick": 30034,
+          "max_abs_interval": {
+            "marker_kg": 1.7014275504334125e-09,
+            "mass_kg": 0.002897467504393368,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 5.680537862059388e-07,
+            "mass_kg": 1.00024560464739,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1A/A000/tail": {
+          "absolute": {
+            "marker_kg": 3.695191107545112e-09,
+            "mass_kg": 0.0062783919675371,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 30035,
+          "intervals": 35,
+          "last_left_tick": 30069,
+          "max_abs_interval": {
+            "marker_kg": 1.4452134455305447e-09,
+            "mass_kg": 0.0024555202217459993,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 3.695191107545112e-09,
+            "mass_kg": 0.0062783919675371,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1A/absent": {
+          "absolute": {
+            "marker_kg": 5.748389096541309e-18,
+            "mass_kg": 2.1005419625907962e-13,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29318,
+          "intervals": 589,
+          "last_left_tick": 30347,
+          "max_abs_interval": {
+            "marker_kg": 6.8884954435455975e-19,
+            "mass_kg": 9.103828801926284e-15,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 5.745636239462733e-18,
+            "mass_kg": -2.708944180085382e-14,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1A/idle": {
+          "absolute": {
+            "marker_kg": 8.223091143151314e-17,
+            "mass_kg": 1.3970491430370657e-10,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 30070,
+          "intervals": 23,
+          "last_left_tick": 30092,
+          "max_abs_interval": {
+            "marker_kg": 3.560555933342655e-17,
+            "mass_kg": 6.049694079024448e-11,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 8.223091143151314e-17,
+            "mass_kg": 1.3970491430370657e-10,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1A/pregrant": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29652,
+          "intervals": 66,
+          "last_left_tick": 30379,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1A/prejoin": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 29318,
+          "last_left_tick": 29317,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1B/unused": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 30380,
+          "last_left_tick": 30379,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2A/unused": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 30380,
+          "last_left_tick": 30379,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/B000/grant": {
+          "absolute": {
+            "marker_kg": 1.1781221903942812e-06,
+            "mass_kg": 0.9994986311836592,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29981,
+          "intervals": 357,
+          "last_left_tick": 30337,
+          "max_abs_interval": {
+            "marker_kg": 3.334616079291528e-09,
+            "mass_kg": 0.002829032031993639,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 1.1781221903942812e-06,
+            "mass_kg": 0.9994986311836592,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/B000/tail": {
+          "absolute": {
+            "marker_kg": 7.234981730830041e-09,
+            "mass_kg": 0.006138033424309963,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 30338,
+          "intervals": 35,
+          "last_left_tick": 30372,
+          "max_abs_interval": {
+            "marker_kg": 2.8299753916551124e-09,
+            "mass_kg": 0.0024009021985429424,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 7.234981730830041e-09,
+            "mass_kg": 0.006138033424309963,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/CUP_B/grant": {
+          "absolute": {
+            "marker_kg": 2.527854217494061e-07,
+            "mass_kg": 0.2495405005914049,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29338,
+          "intervals": 90,
+          "last_left_tick": 29427,
+          "max_abs_interval": {
+            "marker_kg": 3.3381563011767885e-09,
+            "mass_kg": 0.002838759508072268,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 2.527854217494061e-07,
+            "mass_kg": 0.2495405005914049,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/CUP_B/tail": {
+          "absolute": {
+            "marker_kg": 7.310307418358234e-09,
+            "mass_kg": 0.006201990510525418,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29428,
+          "intervals": 35,
+          "last_left_tick": 29462,
+          "max_abs_interval": {
+            "marker_kg": 2.8592855421419167e-09,
+            "mass_kg": 0.002425790866979277,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 7.310307418358234e-09,
+            "mass_kg": 0.006201990510525418,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/absent": {
+          "absolute": {
+            "marker_kg": 2.6469779601696886e-22,
+            "mass_kg": 4.440892098500626e-16,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29318,
+          "intervals": 475,
+          "last_left_tick": 29946,
+          "max_abs_interval": {
+            "marker_kg": 1.5881867761018131e-22,
+            "mass_kg": 2.220446049250313e-16,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 2.6469779601696886e-22,
+            "mass_kg": 4.440892098500626e-16,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/idle": {
+          "absolute": {
+            "marker_kg": 3.597247283035343e-16,
+            "mass_kg": 3.0518559901437925e-10,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29463,
+          "intervals": 32,
+          "last_left_tick": 30379,
+          "max_abs_interval": {
+            "marker_kg": 7.224518707677299e-17,
+            "mass_kg": 6.129197149817855e-11,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 3.597247283035343e-16,
+            "mass_kg": 3.0518559901437925e-10,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/pregrant": {
+          "absolute": {
+            "marker_kg": 6.352747104407253e-22,
+            "mass_kg": 4.996003610813204e-16,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29336,
+          "intervals": 38,
+          "last_left_tick": 29980,
+          "max_abs_interval": {
+            "marker_kg": 4.235164736271502e-22,
+            "mass_kg": 4.440892098500626e-16,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 6.352747104407253e-22,
+            "mass_kg": 4.996003610813204e-16,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/prejoin": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 29318,
+          "last_left_tick": 29317,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        }
+      },
+      "largest_abs_reported": 1.63142e-12,
+      "last_checked_tick": 30380,
+      "max_abs": {
+        "admission_kg": {
+          "checked": 121524,
+          "field": "sourceB",
+          "peak": 5.331013408493845e-13,
+          "signed": 5.331013408493845e-13,
+          "tick": 1301
+        },
+        "clock_s": {
+          "checked": 30381,
+          "field": "plant.consumedAt",
+          "peak": 6.39829522697255e-10,
+          "signed": 6.39829522697255e-10,
+          "tick": 30225
+        },
+        "marker_kg": {
+          "checked": 30381,
+          "field": "admitted",
+          "peak": 9.54209084861571e-19,
+          "signed": -9.54209084861571e-19,
+          "tick": 1301
+        },
+        "origin_kg": {
+          "checked": 303810,
+          "field": "admitted",
+          "peak": 0.0,
+          "signed": 0.0,
+          "tick": 0
+        },
+        "reverse_kg": {
+          "checked": 30381,
+          "field": "reverse",
+          "peak": 0.0,
+          "signed": 0.0,
+          "tick": 0
+        }
+      },
+      "negative_credited": {
+        "absolute": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        },
+        "first_left_tick": null,
+        "intervals": 0,
+        "last_left_tick": null,
+        "max_abs_interval": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        },
+        "signed": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        }
+      },
+      "origin_balance": [
+        {
+          "admitted_kg": 0.0,
+          "exported_kg": 0.0,
+          "heads_kg": {
+            "1A": 0.0,
+            "1B": 0.0,
+            "2A": 0.0,
+            "2B": 0.0
+          },
+          "origin": 1,
+          "other_retained_kg": 0.0,
+          "raw_kg": 0.0,
+          "residual_kg": 0.0,
+          "retained_kg": 0.0,
+          "retained_mix_kg": [
+            0.0,
+            0.0
+          ],
+          "transferred_to_lines_kg": [
+            0.0,
+            0.0
+          ],
+          "waste_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "admitted_kg": 0.0,
+          "exported_kg": 0.0,
+          "heads_kg": {
+            "1A": 0.0,
+            "1B": 0.0,
+            "2A": 0.0,
+            "2B": 0.0
+          },
+          "origin": 2,
+          "other_retained_kg": 0.0,
+          "raw_kg": 0.0,
+          "residual_kg": 0.0,
+          "retained_kg": 0.0,
+          "retained_mix_kg": [
+            0.0,
+            0.0
+          ],
+          "transferred_to_lines_kg": [
+            0.0,
+            0.0
+          ],
+          "waste_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "raw_advisories": 97,
+      "receipt_sha256": "f642918b1a307ba04323fda08b29d50b0d7a59dd73fb3261f248db2463ba9fc2",
+      "trace": {
+        "observations": 30381,
+        "observed_sha256": "dbdb1721c3091cb6a9fefb9f3cce543034bc34421aa3cf05dbb191c5f4f61317"
+      },
+      "trace_sha256": "dbdb1721c3091cb6a9fefb9f3cce543034bc34421aa3cf05dbb191c5f4f61317",
+      "unmatched": {
+        "absolute": {
+          "marker_kg": 4.477049288040952e-16,
+          "mass_kg": 4.4510151120391583e-10,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        },
+        "first_left_tick": 0,
+        "intervals": 120619,
+        "last_left_tick": 30379,
+        "max_abs_interval": {
+          "marker_kg": 7.224518707677299e-17,
+          "mass_kg": 6.129197149817855e-11,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        },
+        "signed": {
+          "marker_kg": 4.477021759470166e-16,
+          "mass_kg": 4.448643675658559e-10,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        }
+      },
+      "windows": {
+        "A000": {
+          "absolute": {
+            "marker_kg": 5.717489773134839e-07,
+            "mass_kg": 1.006523996614927,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29686,
+          "intervals": 384,
+          "last_left_tick": 30069,
+          "marker_ppm": 0.5680430662719925,
+          "max_abs_interval": {
+            "marker_kg": 1.7014275504334125e-09,
+            "mass_kg": 0.002897467504393368,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "origin_mass_fractions": [
+            0.0,
+            0.0
+          ],
+          "signed": {
+            "marker_kg": 5.717489773134839e-07,
+            "mass_kg": 1.006523996614927,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "stock_equivalent_fraction": 0.2840215331359963
+        },
+        "B000": {
+          "absolute": {
+            "marker_kg": 1.1853571721251112e-06,
+            "mass_kg": 1.0056366646079693,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29981,
+          "intervals": 392,
+          "last_left_tick": 30372,
+          "marker_ppm": 1.1787131613654949,
+          "max_abs_interval": {
+            "marker_kg": 3.334616079291528e-09,
+            "mass_kg": 0.002829032031993639,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "origin_mass_fractions": [
+            0.0,
+            0.0
+          ],
+          "signed": {
+            "marker_kg": 1.1853571721251112e-06,
+            "mass_kg": 1.0056366646079693,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "stock_equivalent_fraction": 0.5893565806827473
+        },
+        "CUP_B": {
+          "absolute": {
+            "marker_kg": 2.600957291677643e-07,
+            "mass_kg": 0.2557424911019303,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 29338,
+          "intervals": 125,
+          "last_left_tick": 29462,
+          "marker_ppm": 1.0170219584828355,
+          "max_abs_interval": {
+            "marker_kg": 3.3381563011767885e-09,
+            "mass_kg": 0.002838759508072268,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "origin_mass_fractions": [
+            0.0,
+            0.0
+          ],
+          "signed": {
+            "marker_kg": 2.600957291677643e-07,
+            "mass_kg": 0.2557424911019303,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "stock_equivalent_fraction": 0.5085109792414177
+        }
+      }
+    }
+  },
+  "build": "486ad5ec9d08c3a34a481838ea83c167910e396688a92b170b3d6492c415da9b",
+  "contrasts": {
+    "paired_marker_kg": {
+      "checked": 182286,
+      "field": "plant.stock.raw.tracerMass",
+      "peak": 8.400720982564003e-14,
+      "signed": -8.400720982564003e-14,
+      "tick": 1531
+    },
+    "paired_mass_kg": {
+      "checked": 182286,
+      "field": "plant.stock.raw.mass",
+      "peak": 4.2003819089586614e-08,
+      "signed": -4.2003819089586614e-08,
+      "tick": 1531
+    },
+    "reference_marker_kg": {
+      "checked": 42,
+      "field": "stock.raw.tracerMass",
+      "peak": 1.1992802042247452e-13,
+      "signed": -1.1992802042247452e-13,
+      "tick": 29338
+    },
+    "reference_mass_kg": {
+      "checked": 42,
+      "field": "stock.raw.mass",
+      "peak": 6.010367314956966e-08,
+      "signed": -6.010367314956966e-08,
+      "tick": 29318
+    }
+  },
+  "customer_release": false,
+  "formal_rank": null,
+  "full_scope": true,
+  "historical": {
+    "checkpoints": 14,
+    "commands_checked": 850668,
+    "custody_changes": 18,
+    "epochs": 51,
+    "owners_sha256": "4988b473cc53ca4a261355b03cb1d893bcc786c11d493111cb550df1e174d3c2",
+    "post_join_intervals": 1062,
+    "projection_sha256": "67a5dde553be1dd05ec819858571e40399ef06891ab943ec355b066cdd78b57b",
+    "wet_sha256": "a667f36a4c6ba762b031fd5113fc11a32d4d008e252b79448ea49fb530bf6839"
+  },
+  "nozzle_gate": true,
+  "originals": "Full historical raw files independently hashed and projected locally",
+  "package_delivery": false,
+  "phase_recovery": false,
+  "physical_acquisitions": 0,
+  "protocol": "610c2a79225eec4f8901d5bae18365e968e2d4d842bbf906e3c9f3c27f9fe5c3",
+  "reader": "829d149854009dfdcc59846ddf6c7cb0ff951bdab3e4ca2ad5678ba5f84ba84e",
+  "scope": "Two same-grade wet pulses. Original ownership and aperture windows only. Valid flow requires a grant or tail together with the same physical aperture. Unmatched amounts are retained with signs and absolute magnitudes. No volume conversion.",
+  "series": "191066a4a6017f113f73eac3b34a803b35113436b55c7c4f73d59b2093f10fe4",
+  "through_tick": 30380,
+  "verified": true,
+  "whole_testbed_qualified": false
+}

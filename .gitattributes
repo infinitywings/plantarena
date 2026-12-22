@@ -25,3 +25,6 @@ docs/evidence/wet-transient-20261029/fmi_interface_inspection_v1/event_indicator
 # Generated diagnostics/plot paths retain exact source bytes for their manifests.
 docs/evidence/wet-native-line-20261029/line_numeric_profile_v1/nls.log -whitespace
 docs/evidence/wet-native-line-20261029/startup_plot_v1/partial_startup.svg -whitespace
+# Preserve native Windows JSON snapshots used by the origin and nozzle commissioning receipts.
+configs/design/recovery_origin_fixture_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+configs/design/recovery_outlet_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

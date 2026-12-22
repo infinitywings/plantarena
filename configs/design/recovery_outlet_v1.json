@@ -1,0 +1,1144 @@
+{
+  "version": "origin-outlet-v1",
+  "parent": "4185d80e09bc340bfc81ad6fabb38916aeb1242f47bdc58f53de5e5bfeb4e7a2",
+  "stock_fixture": "018733fa9e757cbb3948a66c5273da186c96cdc145247adb62735b213ad8373c",
+  "origin": "16868615e8e555b0a5072f48d2648d27f1005877f4ca0c23c04546accf910db8",
+  "historical": {
+    "source": "plant03",
+    "wet": "a667f36a4c6ba762b031fd5113fc11a32d4d008e252b79448ea49fb530bf6839",
+    "owners": "4988b473cc53ca4a261355b03cb1d893bcc786c11d493111cb550df1e174d3c2",
+    "checkpoints": {
+      "0": {
+        "stock.raw.mass": 100.0,
+        "stock.raw.tracerMass": 0.00019999999999999996,
+        "line[1].fillA.transferredMass": 0.0,
+        "line[2].fillB.transferredMass": 0.0,
+        "line[1].fillA.transferredTracer": 0.0,
+        "line[2].fillB.transferredTracer": 0.0
+      },
+      "1600": {
+        "stock.raw.mass": 92.89705263449713,
+        "stock.raw.tracerMass": 0.00018579410526900077,
+        "line[1].fillA.transferredMass": 0.0,
+        "line[2].fillB.transferredMass": 0.0,
+        "line[1].fillA.transferredTracer": 0.0,
+        "line[2].fillB.transferredTracer": 0.0
+      },
+      "29318": {
+        "stock.raw.mass": 80.22000008513929,
+        "stock.raw.tracerMass": 0.00016044000017027322,
+        "line[1].fillA.transferredMass": 0.0,
+        "line[2].fillB.transferredMass": 0.0,
+        "line[1].fillA.transferredTracer": 0.0,
+        "line[2].fillB.transferredTracer": 0.0
+      },
+      "29338": {
+        "stock.raw.mass": 80.22000008567719,
+        "stock.raw.tracerMass": 0.00016044000017135103,
+        "line[1].fillA.transferredMass": 0.0,
+        "line[2].fillB.transferredMass": -7.026339474676034e-26,
+        "line[1].fillA.transferredTracer": 0.0,
+        "line[2].fillB.transferredTracer": -4.1510479371985494e-80
+      },
+      "29428": {
+        "stock.raw.mass": 80.22000008809951,
+        "stock.raw.tracerMass": 0.00016044000017619673,
+        "line[1].fillA.transferredMass": 0.0,
+        "line[2].fillB.transferredMass": 0.24954015277001804,
+        "line[1].fillA.transferredTracer": 0.0,
+        "line[2].fillB.transferredTracer": 2.5276224837513977e-07
+      },
+      "29488": {
+        "stock.raw.mass": 80.22000008971482,
+        "stock.raw.tracerMass": 0.0001604400001794282,
+        "line[1].fillA.transferredMass": 0.0,
+        "line[2].fillB.transferredMass": 0.25574213488916236,
+        "line[1].fillA.transferredTracer": 0.0,
+        "line[2].fillB.transferredTracer": 2.6007188795525717e-07
+      },
+      "29686": {
+        "stock.raw.mass": 80.22000009504586,
+        "stock.raw.tracerMass": 0.00016044000019009035,
+        "line[1].fillA.transferredMass": 0.0,
+        "line[2].fillB.transferredMass": 0.2557421348891659,
+        "line[1].fillA.transferredTracer": 0.0,
+        "line[2].fillB.transferredTracer": 2.600718879553425e-07
+      },
+      "29981": {
+        "stock.raw.mass": 80.22000010298889,
+        "stock.raw.tracerMass": 0.00016044000020597332,
+        "line[1].fillA.transferredMass": 0.8452790758375058,
+        "line[2].fillB.transferredMass": 0.2557421348891659,
+        "line[1].fillA.transferredTracer": 4.7670444377677553e-07,
+        "line[2].fillB.transferredTracer": 2.600718879553425e-07
+      },
+      "30035": {
+        "stock.raw.mass": 80.22000010444232,
+        "stock.raw.tracerMass": 0.0001604400002088806,
+        "line[1].fillA.transferredMass": 1.0002439961436522,
+        "line[2].fillB.transferredMass": 0.40281798491261966,
+        "line[1].fillA.transferredTracer": 5.678828242951505e-07,
+        "line[2].fillB.transferredTracer": 4.334163858947214e-07
+      },
+      "30070": {
+        "stock.raw.mass": 80.22000010538498,
+        "stock.raw.tracerMass": 0.00016044000021076581,
+        "line[1].fillA.transferredMass": 1.0065223791773859,
+        "line[2].fillB.transferredMass": 0.5016839121387475,
+        "line[1].fillA.transferredTracer": 5.715769041950366e-07,
+        "line[2].fillB.transferredTracer": 5.499404772872515e-07
+      },
+      "30093": {
+        "stock.raw.mass": 80.2200001060042,
+        "stock.raw.tracerMass": 0.0001604400002120042,
+        "line[1].fillA.transferredMass": 1.0065223793228923,
+        "line[2].fillB.transferredMass": 0.5665958610876459,
+        "line[1].fillA.transferredTracer": 5.715769042806531e-07,
+        "line[2].fillB.transferredTracer": 6.264461662274208e-07
+      },
+      "30338": {
+        "stock.raw.mass": 80.22000011259917,
+        "stock.raw.tracerMass": 0.00016044000022519763,
+        "line[1].fillA.transferredMass": 1.0065223793228988,
+        "line[2].fillB.transferredMass": 1.255239370357391,
+        "line[1].fillA.transferredTracer": 5.715769042807183e-07,
+        "line[2].fillB.transferredTracer": 1.4380863490356486e-06
+      },
+      "30373": {
+        "stock.raw.mass": 80.22000011354125,
+        "stock.raw.tracerMass": 0.0001604400002270807,
+        "line[1].fillA.transferredMass": 1.0065223793228988,
+        "line[2].fillB.transferredMass": 1.2613773963652992,
+        "line[1].fillA.transferredTracer": 5.715769042807183e-07,
+        "line[2].fillB.transferredTracer": 1.4453206705446839e-06
+      },
+      "30380": {
+        "stock.raw.mass": 80.22000011372972,
+        "stock.raw.tracerMass": 0.00016044000022745768,
+        "line[1].fillA.transferredMass": 1.0065223793228988,
+        "line[2].fillB.transferredMass": 1.2613773965130173,
+        "line[1].fillA.transferredTracer": 5.715769042807183e-07,
+        "line[2].fillB.transferredTracer": 1.4453206707187854e-06
+      }
+    }
+  },
+  "samples": 30381,
+  "interval_s": 0.1,
+  "tolerance": 1e-09,
+  "arms": {
+    "sealed": 0,
+    "unlabelled": 1,
+    "labelled": 2
+  },
+  "events": [
+    {
+      "epoch": 0,
+      "tick": 0,
+      "nonzero": {}
+    },
+    {
+      "epoch": 1,
+      "tick": 1,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "16": 0.8,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 2,
+      "tick": 20,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "3": 1.0,
+        "16": 0.8,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 3,
+      "tick": 233,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "3": 1.0,
+        "5": 1.0,
+        "16": 0.8,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 4,
+      "tick": 600,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "3": 1.0,
+        "5": 1.0,
+        "9": 1.0,
+        "16": 0.8,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 5,
+      "tick": 903,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "3": 1.0,
+        "5": 1.0,
+        "9": 1.0,
+        "11": 1.0,
+        "16": 0.8,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 6,
+      "tick": 1053,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "11": 1.0,
+        "16": 0.8,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 7,
+      "tick": 1216,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "4": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "11": 1.0,
+        "16": 0.8,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 8,
+      "tick": 2361,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "5": 1.0,
+        "10": 1.0,
+        "11": 1.0,
+        "16": 0.8,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 9,
+      "tick": 2655,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "5": 1.0,
+        "11": 1.0,
+        "16": 0.8,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 10,
+      "tick": 3855,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "5": 1.0,
+        "12": 1.0,
+        "16": 0.8,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 11,
+      "tick": 3881,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "6": 1.0,
+        "12": 1.0,
+        "16": 0.8,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 12,
+      "tick": 6538,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "6": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0
+      }
+    },
+    {
+      "epoch": 13,
+      "tick": 6551,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "6": 1.0,
+        "15": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0
+      }
+    },
+    {
+      "epoch": 14,
+      "tick": 6931,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "15": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "19": 1.0,
+        "21": 1.0
+      }
+    },
+    {
+      "epoch": 15,
+      "tick": 12856,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "15": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0
+      }
+    },
+    {
+      "epoch": 16,
+      "tick": 13549,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0
+      }
+    },
+    {
+      "epoch": 17,
+      "tick": 13737,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "16": 0.8,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 18,
+      "tick": 14433,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "16": 0.8,
+        "18": 0.8,
+        "20": 1.0
+      }
+    },
+    {
+      "epoch": 19,
+      "tick": 14491,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8,
+        "20": 1.0
+      }
+    },
+    {
+      "epoch": 20,
+      "tick": 15901,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8,
+        "20": 1.0,
+        "22": 1.0
+      }
+    },
+    {
+      "epoch": 21,
+      "tick": 22540,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "7": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8,
+        "22": 1.0
+      }
+    },
+    {
+      "epoch": 22,
+      "tick": 22685,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "7": 1.0,
+        "8": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8,
+        "22": 1.0
+      }
+    },
+    {
+      "epoch": 23,
+      "tick": 24690,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "7": 1.0,
+        "8": 1.0,
+        "13": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 24,
+      "tick": 24841,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "7": 1.0,
+        "8": 1.0,
+        "13": 1.0,
+        "14": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 25,
+      "tick": 25994,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "3": 1.0,
+        "8": 1.0,
+        "13": 1.0,
+        "14": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 26,
+      "tick": 26194,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "3": 1.0,
+        "5": 1.0,
+        "8": 1.0,
+        "13": 1.0,
+        "14": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 27,
+      "tick": 26354,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "6": 1.0,
+        "8": 1.0,
+        "13": 1.0,
+        "14": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 28,
+      "tick": 26997,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "8": 1.0,
+        "13": 1.0,
+        "14": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8,
+        "19": 1.0
+      }
+    },
+    {
+      "epoch": 29,
+      "tick": 27012,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "8": 1.0,
+        "13": 1.0,
+        "14": 1.0,
+        "15": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8,
+        "19": 1.0
+      }
+    },
+    {
+      "epoch": 30,
+      "tick": 27798,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "8": 1.0,
+        "9": 1.0,
+        "14": 1.0,
+        "15": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8,
+        "19": 1.0
+      }
+    },
+    {
+      "epoch": 31,
+      "tick": 27921,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "8": 1.0,
+        "9": 1.0,
+        "14": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8,
+        "19": 1.0
+      }
+    },
+    {
+      "epoch": 32,
+      "tick": 27999,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "8": 1.0,
+        "9": 1.0,
+        "11": 1.0,
+        "14": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8,
+        "19": 1.0
+      }
+    },
+    {
+      "epoch": 33,
+      "tick": 28023,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "9": 1.0,
+        "11": 1.0,
+        "14": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8,
+        "19": 1.0
+      }
+    },
+    {
+      "epoch": 34,
+      "tick": 28159,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "12": 1.0,
+        "14": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8,
+        "19": 1.0
+      }
+    },
+    {
+      "epoch": 35,
+      "tick": 28418,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "12": 1.0,
+        "14": 1.0,
+        "16": 0.8,
+        "17": 1.0,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 36,
+      "tick": 28506,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "12": 1.0,
+        "14": 1.0,
+        "16": 0.8,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 37,
+      "tick": 28801,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "14": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0
+      }
+    },
+    {
+      "epoch": 38,
+      "tick": 28966,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "14": 1.0,
+        "15": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0
+      }
+    },
+    {
+      "epoch": 39,
+      "tick": 29018,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "14": 1.0,
+        "15": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0,
+        "23": 1.0
+      }
+    },
+    {
+      "epoch": 40,
+      "tick": 29317,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "15": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0,
+        "23": 1.0
+      }
+    },
+    {
+      "epoch": 41,
+      "tick": 29338,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "15": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0,
+        "23": 1.0,
+        "28": 1.0
+      }
+    },
+    {
+      "epoch": 42,
+      "tick": 29428,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "15": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0,
+        "23": 1.0
+      }
+    },
+    {
+      "epoch": 43,
+      "tick": 29686,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "15": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0,
+        "23": 1.0,
+        "25": 1.0
+      }
+    },
+    {
+      "epoch": 44,
+      "tick": 29695,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0,
+        "23": 1.0,
+        "25": 1.0
+      }
+    },
+    {
+      "epoch": 45,
+      "tick": 29979,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "3": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0,
+        "25": 1.0
+      }
+    },
+    {
+      "epoch": 46,
+      "tick": 29981,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "3": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0,
+        "25": 1.0,
+        "28": 1.0
+      }
+    },
+    {
+      "epoch": 47,
+      "tick": 30035,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "3": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0,
+        "28": 1.0
+      }
+    },
+    {
+      "epoch": 48,
+      "tick": 30182,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "3": 1.0,
+        "5": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "21": 1.0,
+        "28": 1.0
+      }
+    },
+    {
+      "epoch": 49,
+      "tick": 30224,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "3": 1.0,
+        "5": 1.0,
+        "16": 0.8,
+        "18": 0.8,
+        "28": 1.0
+      }
+    },
+    {
+      "epoch": 50,
+      "tick": 30338,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "3": 1.0,
+        "5": 1.0,
+        "16": 0.8,
+        "18": 0.8
+      }
+    },
+    {
+      "epoch": 51,
+      "tick": 30342,
+      "nonzero": {
+        "1": 0.8,
+        "2": 0.8,
+        "6": 1.0,
+        "16": 0.8,
+        "18": 0.8
+      }
+    }
+  ],
+  "routes": [
+    {
+      "tick": 29318,
+      "A": {
+        "owner": null,
+        "aperture": null,
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      },
+      "B": {
+        "owner": null,
+        "aperture": null,
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      }
+    },
+    {
+      "tick": 29336,
+      "A": {
+        "owner": null,
+        "aperture": null,
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      },
+      "B": {
+        "owner": null,
+        "aperture": "CUP_B",
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      }
+    },
+    {
+      "tick": 29338,
+      "A": {
+        "owner": null,
+        "aperture": null,
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      },
+      "B": {
+        "owner": "CUP_B",
+        "aperture": "CUP_B",
+        "collector_grant": true,
+        "package_grant": false,
+        "tail": false
+      }
+    },
+    {
+      "tick": 29428,
+      "A": {
+        "owner": null,
+        "aperture": null,
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      },
+      "B": {
+        "owner": "CUP_B",
+        "aperture": "CUP_B",
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": true
+      }
+    },
+    {
+      "tick": 29463,
+      "A": {
+        "owner": null,
+        "aperture": null,
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      },
+      "B": {
+        "owner": "CUP_B",
+        "aperture": "CUP_B",
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      }
+    },
+    {
+      "tick": 29488,
+      "A": {
+        "owner": null,
+        "aperture": null,
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      },
+      "B": {
+        "owner": null,
+        "aperture": "CUP_B",
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      }
+    },
+    {
+      "tick": 29490,
+      "A": {
+        "owner": null,
+        "aperture": null,
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      },
+      "B": {
+        "owner": null,
+        "aperture": null,
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      }
+    },
+    {
+      "tick": 29652,
+      "A": {
+        "owner": null,
+        "aperture": "A000",
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      },
+      "B": {
+        "owner": null,
+        "aperture": null,
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      }
+    },
+    {
+      "tick": 29686,
+      "A": {
+        "owner": "A000",
+        "aperture": "A000",
+        "collector_grant": false,
+        "package_grant": true,
+        "tail": false
+      },
+      "B": {
+        "owner": null,
+        "aperture": null,
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      }
+    },
+    {
+      "tick": 29947,
+      "A": {
+        "owner": "A000",
+        "aperture": "A000",
+        "collector_grant": false,
+        "package_grant": true,
+        "tail": false
+      },
+      "B": {
+        "owner": null,
+        "aperture": "B000",
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      }
+    },
+    {
+      "tick": 29981,
+      "A": {
+        "owner": "A000",
+        "aperture": "A000",
+        "collector_grant": false,
+        "package_grant": true,
+        "tail": false
+      },
+      "B": {
+        "owner": "B000",
+        "aperture": "B000",
+        "collector_grant": false,
+        "package_grant": true,
+        "tail": false
+      }
+    },
+    {
+      "tick": 30035,
+      "A": {
+        "owner": "A000",
+        "aperture": "A000",
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": true
+      },
+      "B": {
+        "owner": "B000",
+        "aperture": "B000",
+        "collector_grant": false,
+        "package_grant": true,
+        "tail": false
+      }
+    },
+    {
+      "tick": 30070,
+      "A": {
+        "owner": "A000",
+        "aperture": "A000",
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      },
+      "B": {
+        "owner": "B000",
+        "aperture": "B000",
+        "collector_grant": false,
+        "package_grant": true,
+        "tail": false
+      }
+    },
+    {
+      "tick": 30093,
+      "A": {
+        "owner": "A000",
+        "aperture": null,
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      },
+      "B": {
+        "owner": "B000",
+        "aperture": "B000",
+        "collector_grant": false,
+        "package_grant": true,
+        "tail": false
+      }
+    },
+    {
+      "tick": 30170,
+      "A": {
+        "owner": null,
+        "aperture": null,
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      },
+      "B": {
+        "owner": "B000",
+        "aperture": "B000",
+        "collector_grant": false,
+        "package_grant": true,
+        "tail": false
+      }
+    },
+    {
+      "tick": 30338,
+      "A": {
+        "owner": null,
+        "aperture": null,
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      },
+      "B": {
+        "owner": "B000",
+        "aperture": "B000",
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": true
+      }
+    },
+    {
+      "tick": 30348,
+      "A": {
+        "owner": null,
+        "aperture": "A001",
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      },
+      "B": {
+        "owner": "B000",
+        "aperture": "B000",
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": true
+      }
+    },
+    {
+      "tick": 30373,
+      "A": {
+        "owner": null,
+        "aperture": "A001",
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      },
+      "B": {
+        "owner": "B000",
+        "aperture": "B000",
+        "collector_grant": false,
+        "package_grant": false,
+        "tail": false
+      }
+    }
+  ],
+  "credits": "Measured native wet transport only. Intervals [k,k+1] are classified using the prior dry aperture at k. No loaded dry simulation, no delivery or release. The recorded dry windows provide attribution boundaries only. Exclude absent aperture, inactive heads, and all pre-charge and residual mass from package credit.",
+  "provenance": "Meter the same two 0.1 kg pulses at 2 ppm from the 160 s commissioning protocol. Disclose the retained stock, waste and two unselected outlets, plus every retired custody window. Require both origins in each selected package window and track forbidden pre-arrival, tail and idle movement separately.",
+  "criteria": {
+    "clock_s": 1e-07,
+    "marker_kg": 1e-10,
+    "origin_kg": 1e-07,
+    "reference_mass_kg": 0.0002,
+    "reference_marker_kg": 1e-09,
+    "paired_mass_kg": 1e-05,
+    "paired_marker_kg": 1e-10,
+    "admission_kg": 1e-07,
+    "minimum_window_each_origin_kg": 1e-06,
+    "required_interval_mass_kg": [
+      0.98,
+      1.02
+    ],
+    "max_unassigned_kg": 1e-07,
+    "reverse_kg": 1e-08
+  },
+  "gates": "Use prior tight commissioning tolerances, per-head measured history at 14 checkpoints, all paired meter and origin endpoints, two synthetic package acceptance windows and a separate priming cup. No metrics may be inferred from an interrupted run.",
+  "formal_rank": null,
+  "admitted": false
+}

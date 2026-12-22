@@ -1,0 +1,292 @@
+{
+  "admitted": false,
+  "arms": {
+    "labelled": {
+      "commit_samples": [
+        2,
+        21,
+        234,
+        601,
+        904,
+        1054,
+        1217
+      ],
+      "crossed_witness_at_tick": {
+        "f1_1": 1220,
+        "f1_2": 1325,
+        "f2_1": 1144,
+        "f2_2": 1324,
+        "m1_1": 1220,
+        "m1_2": 1325,
+        "m2_1": 1144,
+        "m2_2": 1324
+      },
+      "interval_accounts": {
+        "1A/prejoin": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 1600,
+          "last_left_tick": 1599,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "1B/unused": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 1600,
+          "last_left_tick": 1599,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2A/unused": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 1600,
+          "last_left_tick": 1599,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        },
+        "2B/prejoin": {
+          "absolute": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "first_left_tick": 0,
+          "intervals": 1600,
+          "last_left_tick": 1599,
+          "max_abs_interval": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          },
+          "signed": {
+            "marker_kg": 0.0,
+            "mass_kg": 0.0,
+            "origin1_kg": 0.0,
+            "origin2_kg": 0.0
+          }
+        }
+      },
+      "last_checked_tick": 1600,
+      "max_abs": {
+        "admission_kg": {
+          "checked": 6404,
+          "field": "sourceB",
+          "peak": 5.63882274207117e-13,
+          "signed": 5.63882274207117e-13,
+          "tick": 1302
+        },
+        "clock_s": {
+          "checked": 1601,
+          "field": "plant.consumedAt",
+          "peak": 2.530953224777477e-11,
+          "signed": 2.530953224777477e-11,
+          "tick": 1217
+        },
+        "marker_kg": {
+          "checked": 1601,
+          "field": "admitted",
+          "peak": 1.0284038770851274e-18,
+          "signed": -1.0284038770851274e-18,
+          "tick": 1302
+        },
+        "origin_kg": {
+          "checked": 16010,
+          "field": "admitted",
+          "peak": 5.639247749322784e-13,
+          "signed": -5.639247749322784e-13,
+          "tick": 1302
+        },
+        "reverse_kg": {
+          "checked": 1601,
+          "field": "reverse",
+          "peak": 0.0,
+          "signed": 0.0,
+          "tick": 0
+        }
+      },
+      "negative_credited": {
+        "absolute": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        },
+        "first_left_tick": null,
+        "intervals": 0,
+        "last_left_tick": null,
+        "max_abs_interval": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        },
+        "signed": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        }
+      },
+      "origin_balance": [
+        {
+          "admitted_kg": 0.1000000000000496,
+          "exported_kg": 0.0,
+          "heads_kg": {
+            "1A": 0.0,
+            "1B": 0.0,
+            "2A": 0.0,
+            "2B": 0.0
+          },
+          "origin": 1,
+          "other_retained_kg": 0.0008938716217745191,
+          "raw_kg": 0.09378808286236875,
+          "residual_kg": -2.781108676686017e-14,
+          "retained_kg": 0.1000000000000218,
+          "retained_mix_kg": [
+            0.002358013630864001,
+            0.002960031885014519
+          ],
+          "transferred_to_lines_kg": [
+            0.002386918830217392,
+            0.00306512293458656
+          ],
+          "waste_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "admitted_kg": 0.0999999999999814,
+          "exported_kg": 0.0,
+          "heads_kg": {
+            "1A": 0.0,
+            "1B": 0.0,
+            "2A": 0.0,
+            "2B": 0.0
+          },
+          "origin": 2,
+          "other_retained_kg": 0.0008204748124563304,
+          "raw_kg": 0.09606937982571774,
+          "residual_kg": -7.299716386910404e-15,
+          "retained_kg": 0.0999999999999741,
+          "retained_mix_kg": [
+            0.001438786573594353,
+            0.001671358788205672
+          ],
+          "transferred_to_lines_kg": [
+            0.001450642707874075,
+            0.001704931795633345
+          ],
+          "waste_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "trace": {
+        "observations": 1601,
+        "observed_sha256": "ddafe7e5140f0c659d75520a248d538a0251a486447ffc81e8566cd54f6b9baf"
+      },
+      "unmatched": {
+        "absolute": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        },
+        "first_left_tick": 0,
+        "intervals": 6400,
+        "last_left_tick": 1599,
+        "max_abs_interval": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        },
+        "signed": {
+          "marker_kg": 0.0,
+          "mass_kg": 0.0,
+          "origin1_kg": 0.0,
+          "origin2_kg": 0.0
+        }
+      },
+      "windows": {}
+    }
+  },
+  "build": "486ad5ec9d08c3a34a481838ea83c167910e396688a92b170b3d6492c415da9b",
+  "contrasts": {},
+  "customer_release": false,
+  "formal_rank": null,
+  "full_scope": false,
+  "historical": {
+    "checkpoints": 14,
+    "commands_checked": 850668,
+    "custody_changes": 18,
+    "epochs": 51,
+    "owners_sha256": "4988b473cc53ca4a261355b03cb1d893bcc786c11d493111cb550df1e174d3c2",
+    "post_join_intervals": 1062,
+    "projection_sha256": "67a5dde553be1dd05ec819858571e40399ef06891ab943ec355b066cdd78b57b",
+    "wet_sha256": "a667f36a4c6ba762b031fd5113fc11a32d4d008e252b79448ea49fb530bf6839"
+  },
+  "nozzle_gate": false,
+  "originals": "Full historical raw files independently hashed and projected locally",
+  "package_delivery": false,
+  "phase_recovery": false,
+  "physical_acquisitions": 0,
+  "protocol": "610c2a79225eec4f8901d5bae18365e968e2d4d842bbf906e3c9f3c27f9fe5c3",
+  "reader": "829d149854009dfdcc59846ddf6c7cb0ff951bdab3e4ca2ad5678ba5f84ba84e",
+  "scope": "Two same-grade wet pulses. Original ownership and aperture windows only. Valid flow requires a grant or tail together with the same physical aperture. Unmatched amounts are retained with signs and absolute magnitudes. No volume conversion.",
+  "series": null,
+  "through_tick": 1600,
+  "verified": true,
+  "whole_testbed_qualified": false
+}

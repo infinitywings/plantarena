@@ -1,0 +1,70 @@
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+"Warning: This version of ModelicaServices does not appear to be patched for use with OpenModelica, consider using a version distributed by OpenModelica instead to avoid compatibility issues.
+Notification: Automatically loaded package Modelica 4.1.0 due to uses annotation from ModelicaServices.
+"
+"Check of CPSOriginHFix.ClosedDual completed successfully.
+Class CPSOriginHFix.ClosedDual has 11869 equation(s) and 11869 variable(s).
+6722 of these are trivial equation(s)."
+"[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation latch.requestedEpoch == pre(latch.consumedEpoch) + 1.0, == on Real operands is deprecated in non-function contexts.
+[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation latch.requestedEpoch == pre(latch.consumedEpoch), == on Real operands is deprecated in non-function contexts.
+[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation latch.requested[i] == pre(latch.applied[i]), == on Real operands is deprecated in non-function contexts.
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Fluid/Machines.mo:328:5-329:76:writable] Warning: The following equation is INCONSISTENT due to specified unit information: hot.pump.delta_head_init = CPSOriginHFix.ClosedDual.hot.pump.flowCharacteristic(hot.pump.V_flow_single_init * 1.1, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0}) - CPSOriginHFix.ClosedDual.hot.pump.flowCharacteristic(hot.pump.V_flow_single_init, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0})
+Warning: The units of following sub-expressions need to be equal:
+- sub-expression \"hot.pump.V_flow_single_init * 1.1\" has unit \"m\"
+- sub-expression \"CPSOriginHFix.ClosedDual.hot.pump.flowCharacteristic().V_flow\" has unit \"m3/s\"
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Fluid/Machines.mo:328:5-329:76:writable] Warning: The following equation is INCONSISTENT due to specified unit information: cold.pump.delta_head_init = CPSOriginHFix.ClosedDual.cold.pump.flowCharacteristic(cold.pump.V_flow_single_init * 1.1, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0}) - CPSOriginHFix.ClosedDual.cold.pump.flowCharacteristic(cold.pump.V_flow_single_init, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0})
+Warning: The units of following sub-expressions need to be equal:
+- sub-expression \"cold.pump.V_flow_single_init * 1.1\" has unit \"m\"
+- sub-expression \"CPSOriginHFix.ClosedDual.cold.pump.flowCharacteristic().V_flow\" has unit \"m3/s\"
+"
+"Check of CPSOriginHFix.OpenDual completed successfully.
+Class CPSOriginHFix.OpenDual has 11851 equation(s) and 11851 variable(s).
+6710 of these are trivial equation(s)."
+"[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation latch.requestedEpoch == pre(latch.consumedEpoch) + 1.0, == on Real operands is deprecated in non-function contexts.
+[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation latch.requestedEpoch == pre(latch.consumedEpoch), == on Real operands is deprecated in non-function contexts.
+[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation latch.requested[i] == pre(latch.applied[i]), == on Real operands is deprecated in non-function contexts.
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Fluid/Machines.mo:328:5-329:76:writable] Warning: The following equation is INCONSISTENT due to specified unit information: hot.pump.delta_head_init = CPSOriginHFix.OpenDual.hot.pump.flowCharacteristic(hot.pump.V_flow_single_init * 1.1, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0}) - CPSOriginHFix.OpenDual.hot.pump.flowCharacteristic(hot.pump.V_flow_single_init, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0})
+Warning: The units of following sub-expressions need to be equal:
+- sub-expression \"hot.pump.V_flow_single_init * 1.1\" has unit \"m\"
+- sub-expression \"CPSOriginHFix.OpenDual.hot.pump.flowCharacteristic().V_flow\" has unit \"m3/s\"
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Fluid/Machines.mo:328:5-329:76:writable] Warning: The following equation is INCONSISTENT due to specified unit information: cold.pump.delta_head_init = CPSOriginHFix.OpenDual.cold.pump.flowCharacteristic(cold.pump.V_flow_single_init * 1.1, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0}) - CPSOriginHFix.OpenDual.cold.pump.flowCharacteristic(cold.pump.V_flow_single_init, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0})
+Warning: The units of following sub-expressions need to be equal:
+- sub-expression \"cold.pump.V_flow_single_init * 1.1\" has unit \"m\"
+- sub-expression \"CPSOriginHFix.OpenDual.cold.pump.flowCharacteristic().V_flow\" has unit \"m3/s\"
+"
+"Check of CPSOriginHFix.RecoveryDual completed successfully.
+Class CPSOriginHFix.RecoveryDual has 12213 equation(s) and 12213 variable(s).
+6886 of these are trivial equation(s)."
+"[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation latch.requestedEpoch == pre(latch.consumedEpoch) + 1.0, == on Real operands is deprecated in non-function contexts.
+[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation latch.requestedEpoch == pre(latch.consumedEpoch), == on Real operands is deprecated in non-function contexts.
+[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation latch.requested[i] == pre(latch.applied[i]), == on Real operands is deprecated in non-function contexts.
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Fluid/Machines.mo:328:5-329:76:writable] Warning: The following equation is INCONSISTENT due to specified unit information: hot.pump.delta_head_init = CPSOriginHFix.RecoveryDual.hot.pump.flowCharacteristic(hot.pump.V_flow_single_init * 1.1, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0}) - CPSOriginHFix.RecoveryDual.hot.pump.flowCharacteristic(hot.pump.V_flow_single_init, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0})
+Warning: The units of following sub-expressions need to be equal:
+- sub-expression \"hot.pump.V_flow_single_init * 1.1\" has unit \"m\"
+- sub-expression \"CPSOriginHFix.RecoveryDual.hot.pump.flowCharacteristic().V_flow\" has unit \"m3/s\"
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Fluid/Machines.mo:328:5-329:76:writable] Warning: The following equation is INCONSISTENT due to specified unit information: cold.pump.delta_head_init = CPSOriginHFix.RecoveryDual.cold.pump.flowCharacteristic(cold.pump.V_flow_single_init * 1.1, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0}) - CPSOriginHFix.RecoveryDual.cold.pump.flowCharacteristic(cold.pump.V_flow_single_init, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0})
+Warning: The units of following sub-expressions need to be equal:
+- sub-expression \"cold.pump.V_flow_single_init * 1.1\" has unit \"m\"
+- sub-expression \"CPSOriginHFix.RecoveryDual.cold.pump.flowCharacteristic().V_flow\" has unit \"m3/s\"
+"

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "../pulse",
+    "-f=../pulse_init.xml",
+    "-s=dassl",
+    "-noEventEmit",
+    "-r=trace.csv",
+    "-maxStepSize=0.1",
+    "-override=arm=1"
+  ],
+  "status": 1,
+  "elapsed_s": 1.1248101158998907
+}

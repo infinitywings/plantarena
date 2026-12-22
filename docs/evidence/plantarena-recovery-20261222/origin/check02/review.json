@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "CPSOriginHFix.ClosedDual": [
+      11869,
+      11869
+    ],
+    "CPSOriginHFix.OpenDual": [
+      11851,
+      11851
+    ],
+    "CPSOriginHFix.RecoveryDual": [
+      12213,
+      12213
+    ],
+    "CPSRecoveredPlant.Coupled": [
+      12584,
+      12584
+    ]
+  },
+  "structural_check": true,
+  "inputs": "b526756ce4bcf2635ff27a81ce7ae5fec91175896e789a3b6fe56a421070d91b",
+  "log": "7ac80fc5ca10e9bebc60c56cefdca5ebd20ce1230913efd7fb17e26ac370eccf",
+  "warnings": 29,
+  "whole_testbed_qualified": false
+}

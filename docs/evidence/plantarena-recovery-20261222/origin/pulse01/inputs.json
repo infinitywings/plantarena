@@ -1,0 +1,9 @@
+{
+  "CPSOriginBench.mo": "b6389efdb00674f5b3bd4e3efbab9924d4cfbdb9354415094c3723510604620c",
+  "build.mos": "147a95e1e266d8a4367a1d1daa693cd4a3e34d08e7c5dc7ce9f790204fd897b8",
+  "check_origin_dual.py": "3b0669cde4279fff08047fcb7ff4fac8416d723d8af95343bcca54956a0d9c88",
+  "origin_manifest.json": "16868615e8e555b0a5072f48d2648d27f1005877f4ca0c23c04546accf910db8",
+  "recovery_origin_fixture_v1.json": "018733fa9e757cbb3948a66c5273da186c96cdc145247adb62735b213ad8373c",
+  "run_origin_fixture.py": "ea85adf82e74a762a623374832f8ad6703fe8c330b3641e6d0fd1bbb600cf9f0",
+  "run_recovery_bench.py": "e0ecd6be2fac93807a14818f3a9a2a6d07cd510bfd4a2226c225f715280e8cc9"
+}

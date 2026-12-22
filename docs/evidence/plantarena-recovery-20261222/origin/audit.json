@@ -1,0 +1,226 @@
+{
+  "version": "origin-commissioning-1",
+  "series": "4185d80e09bc340bfc81ad6fabb38916aeb1242f47bdc58f53de5e5bfeb4e7a2",
+  "protocol": "018733fa9e757cbb3948a66c5273da186c96cdc145247adb62735b213ad8373c",
+  "traces": "05623a846a49b0e397e702c8e52054df08d5e4b534e28a846d0f47218f709458",
+  "arms": {
+    "sealed": {
+      "max_abs": {
+        "clock": 2.4911628315749113e-11,
+        "inlet": 0.0,
+        "reverse": 0.0,
+        "marker": 0.0,
+        "origin": 0.0
+      },
+      "witness": {
+        "1": {
+          "f1": {
+            "first_s": null,
+            "end_kg": 0.0
+          },
+          "f2": {
+            "first_s": null,
+            "end_kg": 0.0
+          },
+          "m1": {
+            "first_s": null,
+            "end_kg": 0.0
+          },
+          "m2": {
+            "first_s": null,
+            "end_kg": 0.0
+          }
+        },
+        "2": {
+          "f1": {
+            "first_s": null,
+            "end_kg": 0.0
+          },
+          "f2": {
+            "first_s": null,
+            "end_kg": 0.0
+          },
+          "m1": {
+            "first_s": null,
+            "end_kg": 0.0
+          },
+          "m2": {
+            "first_s": null,
+            "end_kg": 0.0
+          }
+        }
+      },
+      "commit_observed_at_samples": [
+        2,
+        21,
+        234,
+        601,
+        904,
+        1054,
+        1217
+      ],
+      "final_raw_origins_kg": [
+        0.0,
+        0.0
+      ],
+      "raw_advisories": 98,
+      "largest_abs_reported": 4.6612e-13
+    },
+    "unlabelled": {
+      "max_abs": {
+        "clock": 2.5409008230781183e-11,
+        "inlet": 5.239975120474583e-13,
+        "reverse": 0.0,
+        "marker": 9.953166525830063e-19,
+        "origin": 0.0
+      },
+      "witness": {
+        "1": {
+          "f1": {
+            "first_s": null,
+            "end_kg": 0.0
+          },
+          "f2": {
+            "first_s": null,
+            "end_kg": 0.0
+          },
+          "m1": {
+            "first_s": null,
+            "end_kg": 0.0
+          },
+          "m2": {
+            "first_s": null,
+            "end_kg": 0.0
+          }
+        },
+        "2": {
+          "f1": {
+            "first_s": null,
+            "end_kg": 0.0
+          },
+          "f2": {
+            "first_s": null,
+            "end_kg": 0.0
+          },
+          "m1": {
+            "first_s": null,
+            "end_kg": 0.0
+          },
+          "m2": {
+            "first_s": null,
+            "end_kg": 0.0
+          }
+        }
+      },
+      "commit_observed_at_samples": [
+        2,
+        21,
+        234,
+        601,
+        904,
+        1054,
+        1217
+      ],
+      "final_raw_origins_kg": [
+        0.0,
+        0.0
+      ],
+      "raw_advisories": 98,
+      "largest_abs_reported": 4.6612e-13
+    },
+    "labelled": {
+      "max_abs": {
+        "clock": 2.6702196009864565e-11,
+        "inlet": 5.53709855743989e-13,
+        "reverse": 0.0,
+        "marker": 1.107389699416591e-18,
+        "origin": 5.478720775664581e-13
+      },
+      "witness": {
+        "1": {
+          "f1": {
+            "first_s": 122.0,
+            "end_kg": 0.002386918823711313
+          },
+          "f2": {
+            "first_s": 114.4,
+            "end_kg": 0.003065122935256596
+          },
+          "m1": {
+            "first_s": 122.0,
+            "end_kg": 0.002358013623086605
+          },
+          "m2": {
+            "first_s": 114.4,
+            "end_kg": 0.00296003188106945
+          }
+        },
+        "2": {
+          "f1": {
+            "first_s": 132.5,
+            "end_kg": 0.00145064271485681
+          },
+          "f2": {
+            "first_s": 132.4,
+            "end_kg": 0.001704931796072411
+          },
+          "m1": {
+            "first_s": 132.5,
+            "end_kg": 0.001438786578598318
+          },
+          "m2": {
+            "first_s": 132.4,
+            "end_kg": 0.001671358780765798
+          }
+        }
+      },
+      "commit_observed_at_samples": [
+        2,
+        21,
+        234,
+        601,
+        904,
+        1054,
+        1217
+      ],
+      "final_raw_origins_kg": [
+        0.09378808285217735,
+        0.09606937979269958
+      ],
+      "raw_advisories": 120,
+      "largest_abs_reported": 4.6612e-13
+    }
+  },
+  "comparison": {
+    "reference_kg": {
+      "peak": 3.736580687085933e-07,
+      "sample": 900,
+      "name": "line[2].mix2.mass",
+      "checked": 90
+    },
+    "paired_kg": {
+      "peak": 1.1532151056314888e-07,
+      "sample": 1597,
+      "name": "line[1].mix2.mass",
+      "checked": 16010
+    },
+    "reference_marker_kg": {
+      "peak": 1.0409893975472928e-13,
+      "sample": 1600,
+      "name": "stock.raw.tracerMass",
+      "checked": 81
+    },
+    "paired_marker_kg": {
+      "peak": 9.166528806484183e-14,
+      "sample": 1597,
+      "name": "line[1].mix2.tracerMass",
+      "checked": 14409
+    }
+  },
+  "passed": true,
+  "scope": "S102 commissioning pulses to meters and mixers only",
+  "phase_recovery": false,
+  "package_delivery": false,
+  "whole_testbed_qualified": false,
+  "formal_rank": null
+}
