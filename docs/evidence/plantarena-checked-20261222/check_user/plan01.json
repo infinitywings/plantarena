@@ -1,0 +1,20 @@
+{
+  "version": "plantarena.intake.water.v3",
+  "status": "needs_input",
+  "brief": "我想监测供水系统的水量是否异常。有一个水泵和储水罐。用户需求为每秒 4.137 升。水箱容积未知。",
+  "question": "Provide one definite value per quantity, without a range or qualifier.",
+  "choices": [
+    {
+      "service": "delivery",
+      "description": "Water quantity and unmet demand. One pump, filter resistance, tank and reserve.",
+      "supported": true
+    },
+    {
+      "service": "quality",
+      "description": "Unsupported. Chemical or microbial quality needs a constituent model.",
+      "supported": false
+    }
+  ],
+  "formal_rank": null,
+  "admitted": false
+}

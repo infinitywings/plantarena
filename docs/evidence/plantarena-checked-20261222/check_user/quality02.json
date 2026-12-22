@@ -1,0 +1,20 @@
+{
+  "version": "plantarena.intake.water.v3",
+  "status": "unsupported",
+  "brief": "我想监测水处理系统的水质，尤其是储水罐里的余氯浓度。设备有水泵和储水罐。",
+  "question": "Unsupported. Chemical or microbial quality needs a constituent model.",
+  "choices": [
+    {
+      "service": "delivery",
+      "description": "Water quantity and unmet demand. One pump, filter resistance, tank and reserve.",
+      "supported": true
+    },
+    {
+      "service": "quality",
+      "description": "Unsupported. Chemical or microbial quality needs a constituent model.",
+      "supported": false
+    }
+  ],
+  "formal_rank": null,
+  "admitted": false
+}

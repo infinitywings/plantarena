@@ -1,0 +1,104 @@
+{
+  "verified": true,
+  "reader": "d9ef9cb1e90d81f78da6041ab4d95de7834022e3ab005b600265afaf71890891",
+  "prior_reader": "1588c66a29ef4b2b4c3adcdffc4d09422556029010a42110ab28ed91f91905b8",
+  "parent": "9a152b535b410038fecb455dab71ae8ed018a55641e51798d19ce5b8966c19f7",
+  "end": 47076,
+  "scope": "Second proof feedback only, no shipment credit",
+  "plant01": {
+    "result": "PASS",
+    "reason": "measured_contact_proof",
+    "baseline": {
+      "frame": 44910,
+      "lid_z_m": 0.03909993175331091,
+      "gap_m": 1.4615962969761163e-07,
+      "contact_pull_N": 0.0,
+      "support_N": 10.930571556091309,
+      "body": [
+        0.6499977111816406,
+        0.2501170039176941,
+        0.8400000333786011
+      ]
+    },
+    "proof_frame": 47076,
+    "prefix_sha256": "2111501ccaad00995d8dc93d6e0df629ee97fc8252768664f1016d59f13f0ff1",
+    "feedback": {
+      "start_frame": 46956,
+      "end_frame": 47076,
+      "physical_endpoints": 121,
+      "plc_endpoints": 21,
+      "peak_gap_m": 4.962757544456299e-05,
+      "max_relative_motion_m": 4.1246165625168085e-05,
+      "pull_range_N": [
+        1.8539119674385347,
+        2.0242941507248133
+      ],
+      "max_encoder_speed_m_s": 0.00030040740966796875,
+      "max_solver_speed_m_s": 0.009758557345776353,
+      "holding_encoder_samples": 21,
+      "holding_solver_samples": 0,
+      "raw_force_in_range": 121,
+      "observations_sha256": "7c28f072cd84644453f410e88efce1b1b3b63934c7c76c2d41e025e119a181df"
+    }
+  },
+  "plant02": {
+    "result": "PASS",
+    "reason": "measured_contact_proof",
+    "baseline": {
+      "frame": 44910,
+      "lid_z_m": 0.03909993175331091,
+      "gap_m": 1.4615962969761163e-07,
+      "contact_pull_N": 0.0,
+      "support_N": 10.930571556091309,
+      "body": [
+        0.6499977111816406,
+        0.2501170039176941,
+        0.8400000333786011
+      ]
+    },
+    "proof_frame": 47076,
+    "prefix_sha256": "2111501ccaad00995d8dc93d6e0df629ee97fc8252768664f1016d59f13f0ff1",
+    "feedback": {
+      "start_frame": 46956,
+      "end_frame": 47076,
+      "physical_endpoints": 121,
+      "plc_endpoints": 21,
+      "peak_gap_m": 4.962757544456299e-05,
+      "max_relative_motion_m": 4.1246165625168085e-05,
+      "pull_range_N": [
+        1.8539119674385347,
+        2.0242941507248133
+      ],
+      "max_encoder_speed_m_s": 0.00030040740966796875,
+      "max_solver_speed_m_s": 0.009758557345776353,
+      "holding_encoder_samples": 21,
+      "holding_solver_samples": 0,
+      "raw_force_in_range": 121,
+      "observations_sha256": "7c28f072cd84644453f410e88efce1b1b3b63934c7c76c2d41e025e119a181df"
+    }
+  },
+  "command_replay_after_handoff": "separate pending check",
+  "additional_grants": [
+    {
+      "event": "grant",
+      "tick": 233160,
+      "item_id": "A005",
+      "lane": "A",
+      "batch": 1,
+      "first": false,
+      "wet_tick": 33203,
+      "recipe": "R1"
+    },
+    {
+      "event": "grant",
+      "tick": 233160,
+      "item_id": "A005",
+      "lane": "A",
+      "batch": 1,
+      "first": false,
+      "wet_tick": 33203,
+      "recipe": "R1"
+    }
+  ],
+  "same_feedback": true
+}

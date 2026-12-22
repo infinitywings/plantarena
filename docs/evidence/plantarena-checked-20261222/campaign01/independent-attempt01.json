@@ -1,0 +1,6 @@
+{
+  "result": "failed before report",
+  "reader": "be5d9906c4ca21c9de37a3c716957a3399649c5b974e4e5e3957bd1e7df1e78e",
+  "error": "ValueError: Silence",
+  "reason": "The first independent implementation used 0.001 m3 per 10-second block. The contract compares 0.0001 m3 per block, already aggregated. Scoring protocol and evidence unchanged."
+}

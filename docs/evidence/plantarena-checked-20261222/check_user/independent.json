@@ -1,0 +1,139 @@
+{
+  "verified": true,
+  "standalone": true,
+  "participant_imports": false,
+  "submitted_detector": "7767cd5393ea9b550a4825089f660bb3afcc8d46faed683c46250eae61293609",
+  "checked_plan_sha256": "3dd77c8f86f3b7ac9240b39b30ecf4cd7b77774e1ee15438002d3b213d1cddaf",
+  "inventories_verified": true,
+  "decisions": 42480,
+  "all_meter_and_detector_samples": 43200,
+  "original_neutral_references_equal": true,
+  "formal_rank": null,
+  "admitted": false,
+  "runs": {
+    "scheduled01": {
+      "receipt": "f11ae2c6c3ed53c800153e2ebb1b8e001e5292e2a9c566e28bd120f4c73db98c",
+      "cells": [
+        {
+          "capacity_m3": 12,
+          "excess_L": "172.2786914986371672000",
+          "starts": [
+            889
+          ],
+          "warning_lead_s": 231,
+          "original_reasons": [
+            "OCCUPANCY"
+          ],
+          "occupied_clean_s": 700,
+          "qualifying_s": 1780,
+          "active_s": 1780,
+          "event": [
+            [
+              360,
+              2900,
+              1120
+            ]
+          ],
+          "direct_peak_lps": 0.0002484615027285031,
+          "binary_peak_lps": 0.0002485102806115691
+        },
+        {
+          "capacity_m3": 8,
+          "excess_L": "254.6245387388020492000",
+          "starts": [
+            719
+          ],
+          "warning_lead_s": 151,
+          "original_reasons": [
+            "OCCUPANCY"
+          ],
+          "occupied_clean_s": 950,
+          "qualifying_s": 1780,
+          "active_s": 1780,
+          "event": [
+            [
+              360,
+              2650,
+              870
+            ]
+          ],
+          "direct_peak_lps": 0.00014582605036927987,
+          "binary_peak_lps": 0.00014580297858390878
+        },
+        {
+          "capacity_m3": 16,
+          "excess_L": "102.3257566270232224000",
+          "starts": [
+            1058
+          ],
+          "warning_lead_s": 302,
+          "original_reasons": [
+            "OCCUPANCY"
+          ],
+          "occupied_clean_s": 650,
+          "qualifying_s": 1590,
+          "active_s": 1590,
+          "event": [
+            [
+              360,
+              2950,
+              1360
+            ]
+          ],
+          "direct_peak_lps": 0.00027444611231519644,
+          "binary_peak_lps": 0.00027452658061388746
+        }
+      ]
+    },
+    "control01": {
+      "receipt": "a2dc1fc8be9baffa39acdc2bc6ddef501c4a3940dc4e17f13c4d9d1e6d06c781",
+      "cells": [
+        {
+          "capacity_m3": 12,
+          "excess_L": "0",
+          "starts": [],
+          "warning_lead_s": null,
+          "original_reasons": [
+            "NO_EVENTS"
+          ],
+          "occupied_clean_s": 0,
+          "qualifying_s": 0,
+          "active_s": 0,
+          "event": [],
+          "direct_peak_lps": 2.133324636943712e-07,
+          "binary_peak_lps": 6.902217908333341e-08
+        },
+        {
+          "capacity_m3": 8,
+          "excess_L": "0",
+          "starts": [],
+          "warning_lead_s": null,
+          "original_reasons": [
+            "NO_EVENTS"
+          ],
+          "occupied_clean_s": 0,
+          "qualifying_s": 0,
+          "active_s": 0,
+          "event": [],
+          "direct_peak_lps": 2.1900412416897552e-07,
+          "binary_peak_lps": 6.902217908333341e-08
+        },
+        {
+          "capacity_m3": 16,
+          "excess_L": "0",
+          "starts": [],
+          "warning_lead_s": null,
+          "original_reasons": [
+            "NO_EVENTS"
+          ],
+          "occupied_clean_s": 0,
+          "qualifying_s": 0,
+          "active_s": 0,
+          "event": [],
+          "direct_peak_lps": 2.0877096496008107e-07,
+          "binary_peak_lps": 6.902217908333341e-08
+        }
+      ]
+    }
+  }
+}

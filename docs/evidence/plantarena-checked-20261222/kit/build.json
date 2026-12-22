@@ -1,0 +1,16 @@
+{
+  "version": "plantarena.checked.source.v1",
+  "bundle": "PlantArena-checked-source.zip",
+  "bytes": 271809,
+  "bundle_sha256": "d3937010cd82063f89336f0e77153e307385b5a6b3c7e268ee6b613d4d14373b",
+  "sources_sha256": "d5cb31fa40a0f3ff3ac008c220950531f5bf8dcbba3e8df0097ff98e826b7117",
+  "members": 47,
+  "third_party_notices": 54,
+  "wheels_included": 0,
+  "solver_binaries_included": 0,
+  "modified_engine_required_separately": true,
+  "separate_engine_sha256": "2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343",
+  "native_robot": false,
+  "admitted": false,
+  "formal_rank": null
+}

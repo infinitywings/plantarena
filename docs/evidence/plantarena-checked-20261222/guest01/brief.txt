@@ -1,0 +1,1 @@
+I'd like anomaly detection on water delivery. We have a pump and a tank. Customer demand is 3.77 L/s. I'm unsure of storage capacity.

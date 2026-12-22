@@ -1,0 +1,240 @@
+{
+  "joint_and_plc": {
+    "robot.token": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "robot.target": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "robot.reference": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "robot_hash": [
+      "935bef077288c300cb67702b3adb471b5c9b8c987f885e58ac4537fc07e8509e",
+      "935bef077288c300cb67702b3adb471b5c9b8c987f885e58ac4537fc07e8509e"
+    ],
+    "dry.written": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "dry.qw": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "dry.ql": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "dry.decoded": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "dry_hash": [
+      "cce0dcb5fc84e5698f2302ae09616d768425c35c8c5280ef326ae38b3bb4720f",
+      "cce0dcb5fc84e5698f2302ae09616d768425c35c8c5280ef326ae38b3bb4720f"
+    ],
+    "wet.written": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "wet.qw": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "wet.ql": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "wet.req": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "wet.dose": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "wet_hash": [
+      "0263b62ea379b9d5f408aff62e782ff750d6e66ad042153744669403b66b88c2",
+      "0263b62ea379b9d5f408aff62e782ff750d6e66ad042153744669403b66b88c2"
+    ]
+  },
+  "first_grants": [
+    [
+      "A000",
+      22140,
+      1,
+      true,
+      "R1"
+    ],
+    [
+      "B000",
+      39840,
+      1,
+      true,
+      "R2"
+    ],
+    [
+      "A001",
+      63900,
+      1,
+      false,
+      "R1"
+    ],
+    [
+      "B001",
+      82080,
+      1,
+      false,
+      "R2"
+    ],
+    [
+      "A002",
+      105840,
+      1,
+      false,
+      "R1"
+    ],
+    [
+      "B002",
+      124560,
+      1,
+      false,
+      "R2"
+    ],
+    [
+      "A003",
+      148080,
+      1,
+      false,
+      "R1"
+    ],
+    [
+      "B003",
+      167340,
+      1,
+      false,
+      "R2"
+    ],
+    [
+      "A004",
+      190500,
+      1,
+      false,
+      "R1"
+    ],
+    [
+      "B004",
+      210300,
+      1,
+      false,
+      "R2"
+    ]
+  ],
+  "stop": [
+    [
+      [
+        6,
+        0
+      ],
+      [
+        48000,
+        1
+      ]
+    ],
+    [
+      [
+        6,
+        0
+      ],
+      [
+        48000,
+        1
+      ]
+    ]
+  ],
+  "governors": [
+    {
+      "confirmed": 48000,
+      "peak_target_error_rad": 1.193636629537309e-07,
+      "phases": [
+        [
+          43326,
+          [
+            "Q_RETRACT",
+            "B000",
+            "Q502"
+          ]
+        ],
+        [
+          43932,
+          [
+            "Q_SAFE",
+            "B000",
+            "Q502"
+          ]
+        ],
+        [
+          44718,
+          [
+            "WAIT_PROOF",
+            "B000",
+            "Q502"
+          ]
+        ]
+      ],
+      "camera_repeats": 1884
+    },
+    {
+      "confirmed": 48000,
+      "peak_target_error_rad": 1.193636629537309e-07,
+      "phases": [
+        [
+          43326,
+          [
+            "Q_RETRACT",
+            "B000",
+            "Q502"
+          ]
+        ],
+        [
+          43932,
+          [
+            "Q_SAFE",
+            "B000",
+            "Q502"
+          ]
+        ],
+        [
+          44718,
+          [
+            "WAIT_PROOF",
+            "B000",
+            "Q502"
+          ]
+        ]
+      ],
+      "camera_repeats": 1990
+    }
+  ],
+  "complete": true,
+  "through": 48000,
+  "customer_release": false,
+  "whole_testbed_qualified": false,
+  "scope": "Fixed command and handling prefix only",
+  "reader": "c9ebc066bd1791bcd0d96e9fc49df401d1c4b132ea8c82211d13124f60b30514"
+}
