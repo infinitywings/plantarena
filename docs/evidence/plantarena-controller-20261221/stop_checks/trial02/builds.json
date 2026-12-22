@@ -1,0 +1,120 @@
+{
+  "input_sha256": "d4ecd9a8380b2cbc3e08fcb141f7b4d1a09b1696091006e6bb690af22967831f",
+  "driver_sha256": "abe1ba0b9e8fcf54b2f6ebb009409aec7ec4424b40cfd55c82dfd9d327768e71",
+  "cases": [
+    "idle",
+    "clamp",
+    "lower",
+    "fill",
+    "tail",
+    "raise_nozzle",
+    "unclamp",
+    "done",
+    "home_lost",
+    "stale_echo",
+    "wrong_grams",
+    "receiver_wait",
+    "blocked_feed"
+  ],
+  "sources": {
+    "outputs/s1_release_20261221/trial01/short/run01/attempt_1/dry_plc_trace.jsonl.gz": "d0d55371e293669e1efa1d09992fcc8df89c2d749908a790b603780ff215bc18",
+    "outputs/s1_release_20261221/trial01/short/run01/attempt_1/native_line/wet_plc_trace.jsonl": "3af046145967508566c66d8f2ea0a660b2804e4f0e9a89cca9ccb1f350391d43",
+    "outputs/plantarena_plc_20261221/v2_matched01/native_line/wet_plc_trace.jsonl": "ec61ddc9425015f74984f9c708183ed5731ce76127c8970244d1726eb2f50269",
+    "outputs/s1_release_20261221/trial01/short/run01/attempt_1/native_line/join.json": "057fd015e5eef80312a2c55b56bac996ad5ad247abb98ca3ef557c1ed29860d5",
+    "outputs/s1_release_20261221/trial01/short/run01/attempt_1/filler_events.json": "9bc0bdd601c265bf80bd03d6b20c7197764aaa92ef26e5b23a75fb01becaf3bf",
+    "outputs/s1_release_20261221/trial01/short/run01/attempt_1/dry_plc_summary.json": "baaad1f9ddeada51165b3af38f501be2c403dc9e3dfbe4d3fcf95751245aafb9",
+    "outputs/s1_release_20261221/trial01/short/run01/attempt_1/planned_stop_restart.json": "446c73be6e935567d117d5f974dbf5a92373db2f8fe0758eb89f1b89b00a1e71",
+    "outputs/s1_release_20261221/trial01/short/run01/attempt_1/liquid_transfer_events.json": "5f24ef06a8a68585cf355e7aa7604ffa6d29ba6d1a99e74a9d2b7f4b2763879d"
+  },
+  "headers": "8e7b58d6d945a5de51c1508c90065ce2d7fcda1f32a804f730df7c2d222fb073",
+  "2": {
+    "files": {
+      "outputs/plantarena_plc_20261221/build02/build_receipt.json": "d6bbb9d63158fa3e33dff32f25e72cbb53f4249722d5143ef696fc3166fe7895",
+      "plc/collector/StartupCollectorV2.st": "67ec1ef871b408299376703bf867406c3c3b1f9666192990cfa65a988f0ae1d9",
+      "outputs/plantarena_plc_20261221/build02/plant_gc/PlantControl.st": "c42fda5fe60c0a325a9052a238576184af3c4cea8f032f1995e30b1a1b3800c4",
+      "outputs/plantarena_plc_20261221/build02/plant_gc/plan_constants.json": "07d11b8a2ac9e88f452e3bc58fcc29f1a2f762ebab7acd15bee17c0be1d3757f",
+      "outputs/plantarena_plc_20261221/build02/generated/compile_receipt.json": "d9420f6c4181b4384263231415db0bfa4727b089e68e809d1762e9da3854af61",
+      "outputs/plantarena_plc_20261221/build02/generated/generated.cpp": "dcff1e6ac52a4d9e7d2e796ef13e1d834be17d996652a883557cff7f8325c9eb",
+      "outputs/plantarena_plc_20261221/build02/generated/generated.hpp": "6ae1e68c6b28c850f09bd5cce820e68de62154acd0e8662b777d2f74b8b9cc92"
+    },
+    "compile": [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O1",
+      "-DSTRUCPP_THREADED",
+      "-fno-gnu-unique",
+      "-I",
+      "outputs/plantarena_plc_20261221/build02/generated",
+      "-I",
+      "external/strucpp/src/runtime/include",
+      "outputs/plantarena_plc_20261221/build02/generated/generated.cpp",
+      "outputs/plantarena_plc_20261221/stop_checks/trial02/driver.cpp",
+      "-o",
+      "outputs/plantarena_plc_20261221/stop_checks/trial02/v2/isolated"
+    ],
+    "argv": [
+      "outputs/plantarena_plc_20261221/stop_checks/trial02/v2/isolated",
+      "3900",
+      "3914",
+      "3921",
+      "4000",
+      "4310",
+      "4329",
+      "4335",
+      "4340",
+      "-1",
+      "-2",
+      "-3",
+      "-4",
+      "-5"
+    ],
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "binary_sha256": "1a934f7209d0b4cd0bf64f34f3fff9677b7b4fe3eea7d25ee7ef2689eb832fbc",
+    "output_sha256": "61a2132a20f33a522f4b6d788c256ce42b7a74ecd354a66774109cd904d157e9"
+  },
+  "3": {
+    "files": {
+      "outputs/plantarena_plc_20261221/build03/build_receipt.json": "b172fe9abffc9d5763ab039a8a76fbb5eba47f518765dfe9b4fb9de03d120e55",
+      "plc/collector/StartupCollectorV3.st": "50bf6c8856a40a8d7b774634bd0088e02211eb1520185345e509556c8f39e63c",
+      "outputs/plantarena_plc_20261221/build03/plant_gc/PlantControl.st": "358ac252dbe9050dbe1947088955505867974047f1434c450f4ced9c6fcd2077",
+      "outputs/plantarena_plc_20261221/build03/plant_gc/plan_constants.json": "e1931954ffa53af79afda0fca744ed192e41e2c1ec33ece6347c6f99d3324d23",
+      "outputs/plantarena_plc_20261221/build03/generated/compile_receipt.json": "0370fd0ec24d38f89910e0e4b7ba7845b5d8281aa5551344263cf2c4c51d6463",
+      "outputs/plantarena_plc_20261221/build03/generated/generated.cpp": "2f022816a513d952df714defbe10317df230466204bd254782c634cd53606a9c",
+      "outputs/plantarena_plc_20261221/build03/generated/generated.hpp": "6ae1e68c6b28c850f09bd5cce820e68de62154acd0e8662b777d2f74b8b9cc92"
+    },
+    "compile": [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O1",
+      "-DSTRUCPP_THREADED",
+      "-fno-gnu-unique",
+      "-I",
+      "outputs/plantarena_plc_20261221/build03/generated",
+      "-I",
+      "external/strucpp/src/runtime/include",
+      "outputs/plantarena_plc_20261221/build03/generated/generated.cpp",
+      "outputs/plantarena_plc_20261221/stop_checks/trial02/driver.cpp",
+      "-o",
+      "outputs/plantarena_plc_20261221/stop_checks/trial02/v3/isolated"
+    ],
+    "argv": [
+      "outputs/plantarena_plc_20261221/stop_checks/trial02/v3/isolated",
+      "3900",
+      "3914",
+      "3921",
+      "4000",
+      "4310",
+      "4329",
+      "4335",
+      "4340",
+      "-1",
+      "-2",
+      "-3",
+      "-4",
+      "-5"
+    ],
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "binary_sha256": "f1f79be48d227cad24554245446008354b375a19bc20ad21a5625767e5cefa12",
+    "output_sha256": "2d66a63423496cf3fa82d753a171c1098dc68e0921fce0e9bfa7e7c79c2e141e"
+  }
+}
