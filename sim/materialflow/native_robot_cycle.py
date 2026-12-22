@@ -50,6 +50,7 @@ parser.add_argument('--case',choices=['nominal','weak_closure'],required=True)
 parser.add_argument('--s1-speed-mode', choices=['baseline','optimized'], help='paired S1 development trial only')
 parser.add_argument('--s1-clock-guard',action='store_true',help='Require observed JTC state and applied-target evidence at each step of the S1 short rehearsal')
 parser.add_argument('--s1-quality-hold',action='store_true',help='Development-only external QA segregation on the guarded S1 short profile')
+parser.add_argument('--s1-collector-v3',action='store_true',help='Shared wet and dry V3 PLC with the physical startup collector')
 parser.add_argument('--weak-body',choices=['A000'],help='S1 mixed commissioning case, only the specified original package has weak retention')
 parser.add_argument('--inspection-profile',type=Path,default=ROOT/'configs/design/q502_retention_v7.json',help='Optional actual-contact Q502 fixture profile; no payload-force boundary')
 parser.add_argument('--fixture-preflight',action='store_true',help='Only qualify idle fixture encoders/contact readback; never a loading/proof result')
@@ -398,6 +399,9 @@ if args.boundary_supply:
         'lid_pool_ids':{L:bsup.lid_pool_ids(L,cap_plan['lids_per_lane'],supply_profile['lid_refill']['pool_per_lane'][L]) for L in plan['lanes']},
         'lid_capacity_per_lane':cap_plan['lids_per_lane'],'transfer_id_prefix':'supply_'}
     manifest['boundary_supply']=supply
+if args.s1_collector_v3:
+    from sim.materialflow import collector_station
+    collector_station.declare(args,manifest,sources,sha)
 write('manifest.json',manifest)
 write('runtime_identity.json',{'pid':os.getpid(),'executable':sys.executable,
     'started_utc':datetime.now(timezone.utc).isoformat(),'case':args.case,'output':str(args.output.resolve())})
@@ -444,6 +448,7 @@ if proof_plan:
 
 
 def main():
+    collector=None
     timeline=omni.timeline.get_timeline_interface();result={'component_expectation_met':False,'case':args.case,'whole_testbed_qualified':False,'development_unadmitted':args.development_unadmitted}
     observer=None;controller=None;stream=None;wet=None;contents=None;fillers={};fault_events=[];cappers={};cap_controls={};weighers={};cap_stream=None
     robot=None;handling=None;handling_observer=None;handling_stream=None;handling_images={};handling_command=None
@@ -685,6 +690,8 @@ def main():
             robot.record_contact_points=True
         bodies=RigidPrim(body_paths,contact_filter_paths=belt_paths+[v['contact_path'] for v in mechanisms.values()]+robot.contact_paths,max_contact_count=16384)
         write('mechanisms.json',mechanisms)
+        if args.s1_collector_v3:
+            collector=collector_station.Station(stage,args.output)
         SimulationManager.setup_simulation(dt=dt,device='cpu')
         for prim in stage.Traverse():
             if prim.IsA(UsdPhysics.Scene):
@@ -705,12 +712,14 @@ def main():
             if c3 and c3['segment']==2:
                 c3_dry=dict(journal=True,redrive={'attempt':args.c3_resume,'frame':c3['checkpoint_frame']},
                     replay={'journal':args.c3_resume/'dry_plc_journal.jsonl','until_frame':c3['checkpoint_frame']})
-            dry_loop=DryPLCLoop(args.cell_plc_build,args.output,json.loads((args.output/'manifest.json').read_text()),plant=True,**c3_dry)
+            dry_type=collector_station.SharedDry if collector else DryPLCLoop
+            dry_loop=dry_type(args.cell_plc_build,args.output,json.loads((args.output/'manifest.json').read_text()),plant=True,**c3_dry)
             write('dry_plc_ready.json',dry_loop.start())
             wet_resume=None
             if c3 and c3['segment']==2:
                 wet_resume={'journal':args.c3_resume/'wet_transactions.jsonl','until_step':c3['checkpoint_frame']//12,'checkpoint':c3['checkpoint']['wet']}
-            wet=NativeLineBridge(plan,args.output,wet_plc_port=15206,dose_grant=args.dose_coupling,resume=wet_resume,
+            wet_type=collector_station.SharedWet if collector else NativeLineBridge
+            wet=wet_type(plan,args.output,wet_plc_port=15206,dose_grant=args.dose_coupling,resume=wet_resume,
                                  report_grants=args.s1_quality_hold)
             if args.s1_quality_hold:
                 quality_log=(args.output/'quality_events.jsonl').open('x',encoding='utf8',buffering=1)
@@ -985,6 +994,8 @@ def main():
             profile=section_profile.SectionProfile(args.output/'profile_sections.json');lap=profile.lap
         else:lap=section_profile.no_lap
         # M1e-a revision 15c: setup objects leave the collector's generations; generation 2 is collected 10x less often
+        if collector:
+            collector.start(SimulationManager,wet,mechanisms,mechanics,instrument_image(snapshot(),0))
         gc.collect();gc.freeze();gc.set_threshold(700,10,100)
         while app.is_running() and time.monotonic()<deadline:
             if profile:lap('loop_tail');profile.frame(frames,frames*dt)
@@ -1004,11 +1015,13 @@ def main():
             robot.before_physics(frames+1)
             if proof_scene:proof_scene.before_physics(dt)
             if rest_surfaces:rest_surfaces.apply()
+            if collector:collector.before(frames+1)
             if credit:pre_target=credit.target()
             lap('pre_physics');SimulationManager.step();lap('physics_step')
             if credit:post_target=credit.target()
             app.update();lap('app_update')
             frames+=1;now=SimulationManager.get_simulation_time()-origin;tick=round(now*600)
+            if collector:collector.measure(frames)
             if dry_trace:dry_trace.frame=frames
             if abs(now-frames*dt)>1e-7:raise ValueError('Manual physics frame/time mismatch')
             items=snapshot();lap('snapshot')
@@ -1215,8 +1228,12 @@ def main():
                     else:falls.append(item)
             lap('falls')
             if frames%scan_frames:continue
-            wet_now=wet.step(feed_commands);wet_sample_s=now;lap('wet_step')
-            if quality:quality.grant(tick,wet.last_grant,dry_loop.fill_requests)
+            if collector:
+                wet_now=collector.advance(wet,dry_loop,feed_commands,frames,tick)
+            else:
+                wet_now=wet.step(feed_commands)
+                if quality:quality.grant(tick,wet.last_grant,dry_loop.fill_requests)
+            wet_sample_s=now;lap('wet_step')
             if scheduled:
                 from sim.materialflow import planned_stop as ps
                 if wet_now['planned_stop']['hold']!=int(ps.wet_hold(dry_loop.last_stop_state)):
@@ -1224,6 +1241,7 @@ def main():
             if abs(wet_now['time']-now)>1e-7:raise ValueError('Wet/native clocks diverged')
             mp,_=mechanics.get_world_poses();positions=mp.numpy()
             actual_mechanics={key:positions[j].astype(float).tolist() for j,key in enumerate(mechanisms)}
+            recipients={};packets={}
             for L in plan['lanes']:
                 packet=[wet_now[L][n]-wet_previous[L][n] for n in ('outletMass','outletTracer','outletEnergy')]
                 tip=np.array(actual_mechanics['Nozzle_'+L])-[0,0,.02];receiver_id=None
@@ -1235,6 +1253,13 @@ def main():
                             and sz/2<=local[2]<sz/2+.15 and 1-2*(q[1]**2+q[2]**2)>.999):
                         if receiver_id is not None:raise ValueError('Ambiguous physical liquid recipient')
                         receiver_id=item
+                recipients[L]=receiver_id
+                packets[L]=packet
+            prime=collector and collector.receive(wet,dry_loop,quality,recipients,packets,tick)
+            for L in plan['lanes']:
+                if prime and L=='B':continue  # separate physical cup, line and waste inventory
+                packet=packets[L];receiver_id=recipients[L]
+                if receiver_id=='CUP_B':receiver_id=None  # residual roundoff outside a grant
                 classification=contents.receive(f'{tick}:{L}',packet,receiver_id,tick)
                 if classification=='physical' and packet[0]>1e-10 and receiver_id:
                     i=item_ids.index(receiver_id);m,com,inertia=body_properties([sx,sy,sz],thickness,mass,contents.items[receiver_id][0],wet_now[L]['nozzleDensity'])
@@ -1247,10 +1272,12 @@ def main():
                     if change>1e-6:raise ValueError('Mass-property coupling moved body pose')
             wet_previous=wet_now;lap('liquid_recipients')
             ledger_total=contents.totals()
+            if collector:ledger_total=[a+b for a,b in zip(ledger_total,collector.inventory(),strict=True)]
             for j,(stock,inflow,extra) in enumerate([('storedMass','inletMass',None),('storedTracer','inletTracer',None),('storedEnergy','inletEnergy','mechanicalExchange')]):
                 residual=ledger_total[j]+sum(wet_now[L][stock]-wet_now[L][inflow]-wet.initial[L][stock]-(wet_now[L][extra] if extra else 0.) for L in plan['lanes'])
                 maximum_balance[j]=max(maximum_balance[j],abs(residual))
             image=instrument_image(items,tick);permits={};station_images={};station_commands={};dry_weigh={};dry_fill={}
+            if collector:collector.latch(wet_now,image)
             all_lids={lid:v for raw in cap_raw.values() for lid,v in raw['lids'].items()}
             for L,cap in cappers.items():
                 ci=cap_images[L];permits['CAP_'+L]=cap_commands[L]['departure']
@@ -1456,6 +1483,7 @@ def main():
                 frame=at_fault(lambda:frames),tick=at_fault(lambda:tick),sim_s=at_fault(lambda:now)))
         except Exception as part:(args.output/'partial_result_error.txt').write_text(repr(part)+chr(10)+traceback.format_exc(),encoding='utf-8')
     finally:
+        if collector:collector.close()
         if quality_log:quality_log.close()
         if quality:write('quality_summary.json',quality.summary())
         if credit:credit.close()

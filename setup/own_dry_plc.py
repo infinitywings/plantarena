@@ -12,6 +12,7 @@ equal RUN's record. READY then carries the re-drive report.
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 import json
 from pathlib import Path
 import sys
@@ -19,6 +20,23 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from sim.materialflow.dry_plc import DryPLCRuntime, PlantPLCRuntime  # noqa: E402
+
+
+def redrive(a):
+    from sim.materialflow import dry_plc, wet_plc
+    from sim.materialflow.plc_restart import redrive_run
+    manifest = json.loads((a.redrive_from / 'manifest.json').read_text())
+    plan = manifest['plan']
+    options = {}
+    if 's1_collector' in manifest:
+        if not a.plant or a.retain or manifest['s1_collector']['version'] != 3:
+            raise ValueError('Expected S1 V3 simulator plant without retention')
+        from sim.materialflow.collector_redrive import redrive_run
+        options['build'] = a.build
+    with closing(dry_plc.DryPLCClient()) as dry, closing(wet_plc.WetPLCClient(
+            port=15206, release_hold=bool(plan['native_line'].get('release_hold')),
+            planned_stop=bool(plan.get('planned_stop')))) as wet:
+        return redrive_run(a.redrive_from, a.redrive_frame, dry, wet, **options)
 
 
 def main():
@@ -38,20 +56,11 @@ def main():
     else:
         runtime = (PlantPLCRuntime if a.plant else DryPLCRuntime)(a.build, a.run_dir)
         receipt = runtime.start()
-    ready = {'pid': runtime.process.pid, 'runtime_revision': receipt['runtime_revision'], 'run_dir': str(a.run_dir)}
-    if a.redrive_from:
-        from sim.materialflow import dry_plc, wet_plc
-        from sim.materialflow.plc_restart import redrive_run
-        plan=json.loads((a.redrive_from/'manifest.json').read_text())['plan']
-        dry, wet = dry_plc.DryPLCClient(), wet_plc.WetPLCClient(port=15206,
-            release_hold=bool(plan['native_line'].get('release_hold')),planned_stop=bool(plan.get('planned_stop')))
-        try:
-            ready['redrive'] = redrive_run(a.redrive_from, a.redrive_frame, dry, wet)
-        finally:
-            dry.close()
-            wet.close()
-    print('READY ' + json.dumps(ready), flush=True)
     try:
+        ready = {'pid': runtime.process.pid, 'runtime_revision': receipt['runtime_revision'], 'run_dir': str(a.run_dir)}
+        if a.redrive_from:
+            ready['redrive'] = redrive(a)
+        print('READY ' + json.dumps(ready), flush=True)
         for line in sys.stdin:
             if a.retain and line.startswith('CHECKPOINT '):
                 print('CHECKPOINTED ' + json.dumps(runtime.checkpoint(Path(line.split(' ', 1)[1].strip()))), flush=True)
