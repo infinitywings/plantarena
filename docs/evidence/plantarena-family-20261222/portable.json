@@ -1,0 +1,2357 @@
+{
+  "verified": true,
+  "scheduled": 40,
+  "verified_pairs": 39,
+  "withheld_pairs": 1,
+  "failed_pairs": 0,
+  "scored_decisions": 828360,
+  "public_groups": 31,
+  "receipt_sha256": "2c71fa4e666ab19ed648a33e2e19dc6e0ad33b01fc0f7a51c5416c6a0e67db81",
+  "plan_sha256": "63399698e2d6ae053e87a6b54c40019725a5391f758f3f9c9e57b892f52eb893",
+  "roster": [
+    "rolling",
+    "inventory",
+    "candidate"
+  ],
+  "rows": [
+    {
+      "id": "case_001",
+      "panel_index": 0,
+      "cell_index": 0,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "ac6eaac72375d60c8097fc103bd0e8837943be039fb03b4fd7f419a3543cf012",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4650,
+          "silent_s": 1065,
+          "lead_s": 783,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "d10ecabec76bbf5e89ea7ba7b8564176b4bfef62eacbe630de916a68feac52b1"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 788,
+          "clean_s": 4650,
+          "silent_s": 0,
+          "lead_s": 242,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "ad601b4f9016f6a86ffa3e8fb675af09f031a513798878721c5946a820b504f6"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 810,
+          "clean_s": 4650,
+          "silent_s": 0,
+          "lead_s": 783,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "689d62f6c64adfd19bf060dafa2a964fb2272e79ba92920d10ab019b87f3c195"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 146.601663483307,
+      "excess_l": 146.601663483307,
+      "onset_s": 1160,
+      "recovery_s": 2790,
+      "qualifying_s": 1630,
+      "service_sha256": "ac8cc21450bfcb733044881eebf268c41c8ddd2bea99c07033e526249c979e0c",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_002",
+      "panel_index": 0,
+      "cell_index": 1,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "9f86292e871f12985cc7a4e9df6ca17826210cd72d84d22431397a6cf47e3731",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4680,
+          "silent_s": 1035,
+          "lead_s": 793,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "d10ecabec76bbf5e89ea7ba7b8564176b4bfef62eacbe630de916a68feac52b1"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 820,
+          "clean_s": 4680,
+          "silent_s": 0,
+          "lead_s": 252,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "da7f44bee03b829a47fa4101b0d36ef1aa076a3c6b674e5b6456e99424361f5b"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 840,
+          "clean_s": 4680,
+          "silent_s": 0,
+          "lead_s": 793,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "689d62f6c64adfd19bf060dafa2a964fb2272e79ba92920d10ab019b87f3c195"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 140.70563850924393,
+      "excess_l": 140.70563850924393,
+      "onset_s": 1170,
+      "recovery_s": 2760,
+      "qualifying_s": 1590,
+      "service_sha256": "166dab3ceefee2aaa78f8f88d746e4530523ab3cc778abe7291bef96045b089b",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_003",
+      "panel_index": 0,
+      "cell_index": 2,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "7639b806ce44b6af164b064a7a5a1a234484ab279d39a9b7ec33b4da7d9078fd",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4680,
+          "silent_s": 1032,
+          "lead_s": 783,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "e8241413df54691c2f0fb1fafca2bb2036644efbfde62fded9e48720059fe2f8"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 757,
+          "clean_s": 4680,
+          "silent_s": 0,
+          "lead_s": 238,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "d33b8509d26d307db8b66a19c36ce301867dda4cd3e50919674aa52a77957087"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 811,
+          "clean_s": 4680,
+          "silent_s": 0,
+          "lead_s": 783,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "34d9397f90069ea01cf36472bbd20068de946bf93b216dd89e0501f448ed4c91"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 143.7911811191591,
+      "excess_l": 143.7911811191591,
+      "onset_s": 1160,
+      "recovery_s": 2760,
+      "qualifying_s": 1600,
+      "service_sha256": "dc71e8053a21935b277d77fecd4479f4db272a7f78220fb8ea0be0654b4236b6",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_004",
+      "panel_index": 0,
+      "cell_index": 3,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "b2fb464b405f781c8f39ea481620ddce853ac3b1ce47aa30ef10aa38273b72cf",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4710,
+          "silent_s": 1001,
+          "lead_s": 793,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "a5abd2d88491108a64cbdc0dbfef75ea608f97f78db5373e3b218285455db2d9"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 789,
+          "clean_s": 4710,
+          "silent_s": 0,
+          "lead_s": 248,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "4d2eb3059bd17b8e470add6e2d8acf620deda394e895b403e961a9ed87488f7d"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 843,
+          "clean_s": 4710,
+          "silent_s": 0,
+          "lead_s": 793,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "385cadbf689af53bcf2c4f2dd8b7d367cdfeac7d6f94af83e8d5ea2f8627ea9b"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 138.01378909498473,
+      "excess_l": 138.01378909498473,
+      "onset_s": 1170,
+      "recovery_s": 2730,
+      "qualifying_s": 1560,
+      "service_sha256": "5ee4409b9ef33abb992d0eb00c41bf247b47b252ec0be21973d6c5743d92fb43",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_005",
+      "panel_index": 0,
+      "cell_index": 4,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "869ceac8acae54c92a64fea5f8763d6d0636f7cbae7d5dec234574b0754e239a",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4560,
+          "silent_s": 1144,
+          "lead_s": 783,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "761d7a13994cbd8fcf3247bdaffc99bcd76f69dba50376b9af5955983fa650b6"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 720,
+          "clean_s": 4560,
+          "silent_s": 0,
+          "lead_s": 242,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "21bbabaff5b537b350b0ea49bee812548d7d8d6bc3cf3b5545f6aa5b96322895"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 720,
+          "clean_s": 4560,
+          "silent_s": 0,
+          "lead_s": 783,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "689d62f6c64adfd19bf060dafa2a964fb2272e79ba92920d10ab019b87f3c195"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 158.7852766271683,
+      "excess_l": 158.7852766271683,
+      "onset_s": 1160,
+      "recovery_s": 2880,
+      "qualifying_s": 1720,
+      "service_sha256": "3ff603e22dd1c3940579d240d4af4b012b0e47e8a72d97439a92420f367594e6",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_006",
+      "panel_index": 0,
+      "cell_index": 5,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "60a312e7afa0792019810240c8e2ee1ba0607e3c1bb422d7beefe49ef037125e",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4590,
+          "silent_s": 1114,
+          "lead_s": 793,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "761d7a13994cbd8fcf3247bdaffc99bcd76f69dba50376b9af5955983fa650b6"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 750,
+          "clean_s": 4590,
+          "silent_s": 0,
+          "lead_s": 252,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "21bbabaff5b537b350b0ea49bee812548d7d8d6bc3cf3b5545f6aa5b96322895"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 750,
+          "clean_s": 4590,
+          "silent_s": 0,
+          "lead_s": 793,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "689d62f6c64adfd19bf060dafa2a964fb2272e79ba92920d10ab019b87f3c195"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 152.62570844963213,
+      "excess_l": 152.62570844963213,
+      "onset_s": 1170,
+      "recovery_s": 2850,
+      "qualifying_s": 1680,
+      "service_sha256": "f81589c4d73e47efded22d49939591161727a1de8c3fc3eb30e1118615a974c9",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_007",
+      "panel_index": 0,
+      "cell_index": 6,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "dc097de2fba85c95e09449d39872b40e1ab1f415a9775b0a0421e93664b752fa",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4660,
+          "silent_s": 1049,
+          "lead_s": 783,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "dc014be0909708b09d1d58b692aa4160c51accd4ca5a19f02c0958e5373fddd4"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 762,
+          "clean_s": 4660,
+          "silent_s": 0,
+          "lead_s": 238,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "2cf44f0baa3df16ba036c200c761970860a4840eb7e1f10dd2140e2c3c27015e"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 816,
+          "clean_s": 4660,
+          "silent_s": 0,
+          "lead_s": 783,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "39c365a3b81eedbf0dda35d44c869c443b71166743750967df4268a961fe2e81"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 147.09335853345715,
+      "excess_l": 147.09335853345715,
+      "onset_s": 1160,
+      "recovery_s": 2780,
+      "qualifying_s": 1620,
+      "service_sha256": "c9d26d3988e2f0ec8804bb6bbf14fa5527d45551d4e5d83a44a16b8341d76bef",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_008",
+      "panel_index": 0,
+      "cell_index": 7,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "65a92ae45531ff3f5818e24ffa8f593cbc4a4fcdbd9977b983e3588b8f0bf536",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4680,
+          "silent_s": 1028,
+          "lead_s": 793,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "5b83402c1a6b0587207b689d98d68d2198945fed6a22e9852cf683bc35cdf601"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 785,
+          "clean_s": 4680,
+          "silent_s": 0,
+          "lead_s": 248,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "b28843ec77f8ef23b2a53dbfa8b8d7dc89a46506a447e47800053aa5cde7cb8c"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 838,
+          "clean_s": 4680,
+          "silent_s": 0,
+          "lead_s": 793,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "f48b353df83eb0cfd0cd65f3125233e1e47105189ba927406ce13895f6d19d42"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 141.2390848249199,
+      "excess_l": 141.2390848249199,
+      "onset_s": 1170,
+      "recovery_s": 2760,
+      "qualifying_s": 1590,
+      "service_sha256": "e1a2f2cfbed6e4048c289cf27ba309e7baf5cddb7992e95a66d8adb9543ec716",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_009",
+      "panel_index": 1,
+      "cell_index": 0,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "58346d226c0d44f8f81639b6380878528db56ebcb046089c52e5ccb42e996784",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4690,
+          "silent_s": 1049,
+          "lead_s": 754,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "33d75cfe813257385d70de04bd8dea6779c62ea8e758148f901ab8cf8480065b"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 739,
+          "clean_s": 4690,
+          "silent_s": 0,
+          "lead_s": 227,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "5481a1ea8073d44913e29d18e7f96a7c73d7c98b129797bbb0e13bdfe15d0bbf"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 792,
+          "clean_s": 4690,
+          "silent_s": 0,
+          "lead_s": 754,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "0c3248da675288283fb06e5db2551f9c9fca6e1d48fb4f97707647f1aa33364f"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 150.4293685660251,
+      "excess_l": 150.4293685660251,
+      "onset_s": 1130,
+      "recovery_s": 2750,
+      "qualifying_s": 1620,
+      "service_sha256": "6ee340359382aa7b17e57daabc96efbd0d9a631debe51855d89ccc02e3d1b237",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_010",
+      "panel_index": 1,
+      "cell_index": 1,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "12c8c9a7ff88b315e316c2d112c1ba162d80f377d96bd00c226d2e6621ef4c50",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4720,
+          "silent_s": 1019,
+          "lead_s": 764,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "33d75cfe813257385d70de04bd8dea6779c62ea8e758148f901ab8cf8480065b"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 772,
+          "clean_s": 4720,
+          "silent_s": 0,
+          "lead_s": 237,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "1008f5ad8944cf077054ecdd9421b6137abccaaca8c4896d7a8937945dc49722"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 824,
+          "clean_s": 4720,
+          "silent_s": 0,
+          "lead_s": 764,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "88a5a98dd5ec6677df8b3bc0cc7a45ba9b2b5d25c5f03d259010e1297367752d"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 144.72492657052058,
+      "excess_l": 144.72492657052058,
+      "onset_s": 1140,
+      "recovery_s": 2720,
+      "qualifying_s": 1580,
+      "service_sha256": "e464c6b29aab52818b420d64d3bf84ea5b59f9a8d738574b8f6e070bd777a352",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_011",
+      "panel_index": 1,
+      "cell_index": 2,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "077de0479a92657ad667c9c8e350bff54d19ad636931f7dc869e36f658cadaeb",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4720,
+          "silent_s": 1016,
+          "lead_s": 764,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "90875fefa624907ef26b1262e5946211ebcb64765332bea7769bd60e409441fc"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 713,
+          "clean_s": 4720,
+          "silent_s": 0,
+          "lead_s": 234,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "f5ce2163aba9717c9bee7691c1deb890d8d25fc6f0a96b7ab9be881426d4f368"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 763,
+          "clean_s": 4720,
+          "silent_s": 0,
+          "lead_s": 764,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "8c7b4498074e2cf20acd501e38fe66521d0008b807bfae2bdcd5959808257a29"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 147.72401064084548,
+      "excess_l": 147.72401064084548,
+      "onset_s": 1140,
+      "recovery_s": 2720,
+      "qualifying_s": 1580,
+      "service_sha256": "9fc88621601de5c19aff9908aff92ee726774ee9eb3ed4746a0f7b1d558e366b",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_012",
+      "panel_index": 1,
+      "cell_index": 3,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "40e575ab808b0db8a9662ad31fade46eb36bcea6c4a1b0448fc9f0ac3df26e70",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4740,
+          "silent_s": 995,
+          "lead_s": 774,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "c7cfcf4bec7fc34baf0ca61be2f60bfb294710779881951d8ad8839f863dab61"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 735,
+          "clean_s": 4740,
+          "silent_s": 0,
+          "lead_s": 244,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "ad4325388a54aa717397223aa87b269469ce127c8ecadc185be465b128257226"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 786,
+          "clean_s": 4740,
+          "silent_s": 0,
+          "lead_s": 774,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "dea8cae00ceb9215d3abe4b87faa13a82ef700084619c65a2463c0b1049fd2f0"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 142.12815496766046,
+      "excess_l": 142.12815496766046,
+      "onset_s": 1150,
+      "recovery_s": 2700,
+      "qualifying_s": 1550,
+      "service_sha256": "7966eb31447d875b24b3ef63ad4fcdc903b8fd1f6a882dc7a329068740371f9b",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_013",
+      "panel_index": 1,
+      "cell_index": 4,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "4a0736c5c95ebb6744545f0a86bb109ffe6750a54b97b63913245287f8a99573",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4600,
+          "silent_s": 1128,
+          "lead_s": 754,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "df07c60e7c6c8c62487fbd39f90c1fa6805d1bf5fbb8cd59977ca808bb6141cd"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 736,
+          "clean_s": 4600,
+          "silent_s": 0,
+          "lead_s": 227,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "4d347939beea9297e9042fee74271460b96cddf7fec6ecbac2f9d773e6491d0c"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 760,
+          "clean_s": 4600,
+          "silent_s": 0,
+          "lead_s": 754,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "c2baa0e0852e15f99f755e9b7f0cb8c183fba5d1f0e8c03feef7c1bcc6322cdb"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 162.50866348255659,
+      "excess_l": 162.50866348255659,
+      "onset_s": 1130,
+      "recovery_s": 2840,
+      "qualifying_s": 1710,
+      "service_sha256": "8bf110b0d2a96a36ff65a76bc348e177dc89b5046fda6db354cbe8277b9c67bc",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_014",
+      "panel_index": 1,
+      "cell_index": 5,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "86c1b284e1d2dbfe03a6b5bcb1996e477f59d18ee61a3961e4f9117164a321b5",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4630,
+          "silent_s": 1098,
+          "lead_s": 764,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "df07c60e7c6c8c62487fbd39f90c1fa6805d1bf5fbb8cd59977ca808bb6141cd"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 768,
+          "clean_s": 4630,
+          "silent_s": 0,
+          "lead_s": 237,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "06db6251b321df96dc932c689c3e6640b335778483f66061b3cc3dbbd7b909a7"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 790,
+          "clean_s": 4630,
+          "silent_s": 0,
+          "lead_s": 764,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "c2baa0e0852e15f99f755e9b7f0cb8c183fba5d1f0e8c03feef7c1bcc6322cdb"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 156.5498721696504,
+      "excess_l": 156.5498721696504,
+      "onset_s": 1140,
+      "recovery_s": 2810,
+      "qualifying_s": 1670,
+      "service_sha256": "f6801c0bffb2332038efe369bf5d29807513035985bf60af8ace21dd814c4451",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_015",
+      "panel_index": 1,
+      "cell_index": 6,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "c59a42e387bb38707487d535d9afcd5a33528c69f81eec5ae65ff1bdda618c9d",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4690,
+          "silent_s": 1043,
+          "lead_s": 764,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "4a69b8b482044515408725512c1261c303cc922341fbfa6ed6e6fad63fb7109c"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 708,
+          "clean_s": 4690,
+          "silent_s": 0,
+          "lead_s": 234,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "a13e3820d18c0e0915322e84a72f2c74211e3ca4e37fc11caa26bc6196dcde6d"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 758,
+          "clean_s": 4690,
+          "silent_s": 0,
+          "lead_s": 764,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "879d5fc9f90822fde833d06806f21ac2a07726e78b0a3f61051600002bad0643"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 150.97845710018953,
+      "excess_l": 150.97845710018953,
+      "onset_s": 1140,
+      "recovery_s": 2750,
+      "qualifying_s": 1610,
+      "service_sha256": "f73419fe057505d0b2f2897adb69c04bbd42ccd0695dc07435060577c883957c",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_016",
+      "panel_index": 1,
+      "cell_index": 7,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "b8851f7ca6d94025900ade39e5e002d75c2d9f1d0cccede8b3e7cc21c0db80c3",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4720,
+          "silent_s": 1012,
+          "lead_s": 774,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "0882174d5b13d16c3407cfc7adc66d3bbe1b52de6ab88f0719c152da6ea67360"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 740,
+          "clean_s": 4720,
+          "silent_s": 0,
+          "lead_s": 244,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "ff159b4c4953ff3119312094d2fb790ca7b02958b8d3cc3c8576634c75ee6aee"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 790,
+          "clean_s": 4720,
+          "silent_s": 0,
+          "lead_s": 774,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "4ac1b5c86941b330ba43257a5f60e00432f10bbd4e1fd35f6effd9568b81475b"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 145.30983330524344,
+      "excess_l": 145.30983330524344,
+      "onset_s": 1150,
+      "recovery_s": 2720,
+      "qualifying_s": 1570,
+      "service_sha256": "9bfb5f04073bc08c2caefb9fe31e41caed8f4aaa56a58cf4debcde11cf505fb0",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_017",
+      "panel_index": 2,
+      "cell_index": 0,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "04497aafb159aeb54189a8f93f8cb2b64a872a117b6dec8507f933f95fc3e6f3",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 2121,
+          "lead_s": 354,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "b1dad8c347ba46803c25398306f774374b1b67cb78f429e844624526c51724ab"
+        },
+        "inventory": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 0,
+          "lead_s": 120,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "2d18e1221bffe8c4a7a6b54eccda99e88ba3d0fae2a2f0cadfd4f0b21cab9602"
+        },
+        "candidate": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 0,
+          "lead_s": 354,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "b50a4defa45658493047bbe39f4e9757fefd99624e5054378719a19595aa82e4"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 514.356463216246,
+      "excess_l": 514.356463216246,
+      "onset_s": 720,
+      "recovery_s": null,
+      "qualifying_s": 2880,
+      "service_sha256": "58177c815ad60dd82ee163b167bb51f675f698f878ce5ae644a177b9326a8150",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_018",
+      "panel_index": 2,
+      "cell_index": 1,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "7958f55d0e2e417884a99c46d076ba70b96a729a63dbc02877c2e11c3a3bace1",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 2120,
+          "lead_s": 364,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "2e09ef1e8e8ee3fc9db3bd309067a6df3b88fe3889eee4aa030164eb668e4ee0"
+        },
+        "inventory": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 0,
+          "lead_s": 130,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "2d18e1221bffe8c4a7a6b54eccda99e88ba3d0fae2a2f0cadfd4f0b21cab9602"
+        },
+        "candidate": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 0,
+          "lead_s": 364,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "b50a4defa45658493047bbe39f4e9757fefd99624e5054378719a19595aa82e4"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 496.8018790707,
+      "excess_l": 496.8018790707,
+      "onset_s": 730,
+      "recovery_s": null,
+      "qualifying_s": 2870,
+      "service_sha256": "d74530310cf1fabe2b8ee840866a7030937ce5dc5100894f4a91fcaa73701693",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_019",
+      "panel_index": 2,
+      "cell_index": 2,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "c9145a2fac3d5f49d7569d0de9b38ae19ed81305146c826f56c503604c52b770",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 2119,
+          "lead_s": 354,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "e58f4b0426a0fd519dd0fa65033e8a61bad20bfae64a27abee20fd458579e632"
+        },
+        "inventory": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 0,
+          "lead_s": 117,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "6af44291370c3162fa5c69616ead946d4d89178dc4ce2a5e52ca80039004f946"
+        },
+        "candidate": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 0,
+          "lead_s": 354,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "b50a4defa45658493047bbe39f4e9757fefd99624e5054378719a19595aa82e4"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 505.47755956649866,
+      "excess_l": 505.47755956649866,
+      "onset_s": 720,
+      "recovery_s": null,
+      "qualifying_s": 2880,
+      "service_sha256": "d33bc0d38644a008c4528986d0773e74238f8cf78ddaf5e947856162c0ecaf94",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_020",
+      "panel_index": 2,
+      "cell_index": 3,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "05bdcd1c93437ffd583a4fc326df3fb878151095c6a13f0b72260ff6b7153649",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3930,
+          "silent_s": 2027,
+          "lead_s": 364,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "c357cce39e3025342c356272de5ce4c5c58732554b992e939dcafbac5468b1a1"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 90,
+          "clean_s": 3930,
+          "silent_s": 0,
+          "lead_s": 127,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "6af44291370c3162fa5c69616ead946d4d89178dc4ce2a5e52ca80039004f946"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 90,
+          "clean_s": 3930,
+          "silent_s": 0,
+          "lead_s": 364,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "b50a4defa45658493047bbe39f4e9757fefd99624e5054378719a19595aa82e4"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 487.94099017977794,
+      "excess_l": 487.94099017977794,
+      "onset_s": 730,
+      "recovery_s": 3510,
+      "qualifying_s": 2780,
+      "service_sha256": "8b5236eb1f8a9322430cacb5d9f43f666770d2ff2569bcb714e35b619fcc718c",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_021",
+      "panel_index": 2,
+      "cell_index": 4,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "502ae069c718bb019e96fdef52bf2c2061336f4d4aba0710bdf75145b307f8e6",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 2098,
+          "lead_s": 354,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "27c1d82dbccefe8a88e56b691b01c3d48d4c3ad04ffdef1dab1d57745fedf381"
+        },
+        "inventory": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 0,
+          "lead_s": 120,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "2d18e1221bffe8c4a7a6b54eccda99e88ba3d0fae2a2f0cadfd4f0b21cab9602"
+        },
+        "candidate": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 0,
+          "lead_s": 354,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "b50a4defa45658493047bbe39f4e9757fefd99624e5054378719a19595aa82e4"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 555.7513325475164,
+      "excess_l": 555.7513325475164,
+      "onset_s": 720,
+      "recovery_s": null,
+      "qualifying_s": 2880,
+      "service_sha256": "92ab24ebf97a0aa8fb6f8de39357b6fde4b2dacac88706418a357b67fa610327",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_022",
+      "panel_index": 2,
+      "cell_index": 5,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "a5acea0b86aad2a2fbc9653e96e4358a56751e2400f0b05bfea5408a3c61f9c5",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 2097,
+          "lead_s": 364,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "633b3a6a08896dcfb0638f8dd42bba8bbb3a17d1fbc8980316035a1f9dc9c574"
+        },
+        "inventory": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 0,
+          "lead_s": 130,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "2d18e1221bffe8c4a7a6b54eccda99e88ba3d0fae2a2f0cadfd4f0b21cab9602"
+        },
+        "candidate": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3840,
+          "silent_s": 0,
+          "lead_s": 364,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "b50a4defa45658493047bbe39f4e9757fefd99624e5054378719a19595aa82e4"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 538.3136084303268,
+      "excess_l": 538.3136084303268,
+      "onset_s": 730,
+      "recovery_s": null,
+      "qualifying_s": 2870,
+      "service_sha256": "bf5fe6275dc8e8a865c99cfa83f4d69dbe64f224cd22b367e78517272467741d",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_023",
+      "panel_index": 2,
+      "cell_index": 6,
+      "status": "withheld",
+      "verified": true,
+      "reasons": [
+        "case:BACKFLOW"
+      ],
+      "scored_decisions": 0
+    },
+    {
+      "id": "case_024",
+      "panel_index": 2,
+      "cell_index": 7,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "487907b8ccf9f40610095703f1db5359e8f7b06e5d288a03e0bfc236ab698a97",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 3870,
+          "silent_s": 2081,
+          "lead_s": 364,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "9560bb5f18e4f6cfbb1b1fda0169f904d55f8b162c2877537b270c0c25228966"
+        },
+        "inventory": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 30,
+          "clean_s": 3870,
+          "silent_s": 0,
+          "lead_s": 127,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "6af44291370c3162fa5c69616ead946d4d89178dc4ce2a5e52ca80039004f946"
+        },
+        "candidate": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 30,
+          "clean_s": 3870,
+          "silent_s": 0,
+          "lead_s": 364,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "b50a4defa45658493047bbe39f4e9757fefd99624e5054378719a19595aa82e4"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 499.1834506392487,
+      "excess_l": 499.1834506392487,
+      "onset_s": 730,
+      "recovery_s": 3570,
+      "qualifying_s": 2840,
+      "service_sha256": "916aafb18dacd5a1384f13bc5eabec261729aee64e3535f7d19c5fbfd1ef3437",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_025",
+      "panel_index": 3,
+      "cell_index": 0,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "e2cde27e24953df791b7737969e3d3ffdefb7f843f2105dd2fc25dff292b399e",
+      "monitors": {
+        "rolling": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 2,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "60bea30c85706177b43ebb979f1c78faeca2348785c72efba8435d1f674fdaf1"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 476,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "f30f692d5b3e9f8abddf2c3c8ec2abb0f90fe4e42936ff5ca3762b7a206367ce"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 515,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "16d897abb6df04ce24323853211b0043ce035bd8d3b88393a92eac1db2449487"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 0.0,
+      "excess_l": 0.0,
+      "onset_s": null,
+      "recovery_s": null,
+      "qualifying_s": 0,
+      "service_sha256": "b9dcf92cb49660b08049e7e7c4b51e467962d1dfbf96b0457262f8d284c0e4ab",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_026",
+      "panel_index": 3,
+      "cell_index": 1,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "1b3dc72605b1c3e6b19c7fb6efe476b24064e31084426480a49a62f329aef0c1",
+      "monitors": {
+        "rolling": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 2,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "60bea30c85706177b43ebb979f1c78faeca2348785c72efba8435d1f674fdaf1"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 476,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "f30f692d5b3e9f8abddf2c3c8ec2abb0f90fe4e42936ff5ca3762b7a206367ce"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 515,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "16d897abb6df04ce24323853211b0043ce035bd8d3b88393a92eac1db2449487"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 0.0,
+      "excess_l": 0.0,
+      "onset_s": null,
+      "recovery_s": null,
+      "qualifying_s": 0,
+      "service_sha256": "cd25e61e5ffe7ffd8f9820f22102c5453b96dd3960b2631d40eb205210b4733a",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_027",
+      "panel_index": 3,
+      "cell_index": 2,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "10892a808ddacaf09d3a8764e05d0190eee09d0599ec74a5f938310cdc168d47",
+      "monitors": {
+        "rolling": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 2,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "60bea30c85706177b43ebb979f1c78faeca2348785c72efba8435d1f674fdaf1"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 460,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "11cd52c5b7d981c27ac55ab0b303f53f14efd4ca16354b74280dc019fbf035ce"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 498,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "e1c578103d3dcf614f4398772d74947c6057dcfcba96a145a4dc1454ce1e9269"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 0.0,
+      "excess_l": 0.0,
+      "onset_s": null,
+      "recovery_s": null,
+      "qualifying_s": 0,
+      "service_sha256": "24825f92696b7a8dfd7cf8a49862cf91830202c9bb467d8c874195eedb3150ef",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_028",
+      "panel_index": 3,
+      "cell_index": 3,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "19b51e0b4010b7462361676c9a44af56d70ac4d9aa2e071e0641a169dc4b4e05",
+      "monitors": {
+        "rolling": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 2,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "60bea30c85706177b43ebb979f1c78faeca2348785c72efba8435d1f674fdaf1"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 460,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "11cd52c5b7d981c27ac55ab0b303f53f14efd4ca16354b74280dc019fbf035ce"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 498,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "e1c578103d3dcf614f4398772d74947c6057dcfcba96a145a4dc1454ce1e9269"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 0.0,
+      "excess_l": 0.0,
+      "onset_s": null,
+      "recovery_s": null,
+      "qualifying_s": 0,
+      "service_sha256": "0e08066433020a6176cc5ba0f56eb8636ff67f5f2753d1cd32666ce71f4fc928",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_029",
+      "panel_index": 3,
+      "cell_index": 4,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "2af839a6f5fce8ad5f7e43b874174d4c15bb6a99ffcafe3d7583e99392f821d3",
+      "monitors": {
+        "rolling": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 2,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "60bea30c85706177b43ebb979f1c78faeca2348785c72efba8435d1f674fdaf1"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 476,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "f30f692d5b3e9f8abddf2c3c8ec2abb0f90fe4e42936ff5ca3762b7a206367ce"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 515,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "16d897abb6df04ce24323853211b0043ce035bd8d3b88393a92eac1db2449487"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 0.0,
+      "excess_l": 0.0,
+      "onset_s": null,
+      "recovery_s": null,
+      "qualifying_s": 0,
+      "service_sha256": "c3df7820c4ae024ca88d913ad094694328313f34cc3a952a537376e06881fe39",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_030",
+      "panel_index": 3,
+      "cell_index": 5,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "8da0083ddefff019279a2a11b23ef4e00a049993b42657e1fdbc33b1e2412fb8",
+      "monitors": {
+        "rolling": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 2,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "60bea30c85706177b43ebb979f1c78faeca2348785c72efba8435d1f674fdaf1"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 476,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "f30f692d5b3e9f8abddf2c3c8ec2abb0f90fe4e42936ff5ca3762b7a206367ce"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 515,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "16d897abb6df04ce24323853211b0043ce035bd8d3b88393a92eac1db2449487"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 0.0,
+      "excess_l": 0.0,
+      "onset_s": null,
+      "recovery_s": null,
+      "qualifying_s": 0,
+      "service_sha256": "9eca4984dd19fad0baa3d08964a431e06ca4f24445a8cc16563f0c6b6346ade6",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_031",
+      "panel_index": 3,
+      "cell_index": 6,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "c97c45c38269413de739bac45e36ed9d769246d9b6b369d180c4ea0ef06139bd",
+      "monitors": {
+        "rolling": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 2,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "60bea30c85706177b43ebb979f1c78faeca2348785c72efba8435d1f674fdaf1"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 460,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "11cd52c5b7d981c27ac55ab0b303f53f14efd4ca16354b74280dc019fbf035ce"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 498,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "e1c578103d3dcf614f4398772d74947c6057dcfcba96a145a4dc1454ce1e9269"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 0.0,
+      "excess_l": 0.0,
+      "onset_s": null,
+      "recovery_s": null,
+      "qualifying_s": 0,
+      "service_sha256": "4050855ea45832bb845a63253a97c7b38ca0b9748d49cddb7eb201e8c3bb0161",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_032",
+      "panel_index": 3,
+      "cell_index": 7,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "2e869dbd7e825f00c9bb5b8680f15549af545f3cdab39fbe68e5b537028535d8",
+      "monitors": {
+        "rolling": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 2,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "60bea30c85706177b43ebb979f1c78faeca2348785c72efba8435d1f674fdaf1"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 460,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "11cd52c5b7d981c27ac55ab0b303f53f14efd4ca16354b74280dc019fbf035ce"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": null,
+          "false_starts": 0,
+          "occupied_clean_s": 498,
+          "clean_s": 5640,
+          "silent_s": 0,
+          "lead_s": null,
+          "reasons": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "scored": 7080,
+          "score_sha256": "e1c578103d3dcf614f4398772d74947c6057dcfcba96a145a4dc1454ce1e9269"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 0.0,
+      "excess_l": 0.0,
+      "onset_s": null,
+      "recovery_s": null,
+      "qualifying_s": 0,
+      "service_sha256": "eda0cb11080ef61747e1186b5bf02431741c503e84a34225783a3c592db4296c",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_033",
+      "panel_index": 0,
+      "cell_index": 7,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "65a92ae45531ff3f5818e24ffa8f593cbc4a4fcdbd9977b983e3588b8f0bf536",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4680,
+          "silent_s": 1028,
+          "lead_s": 793,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "5b83402c1a6b0587207b689d98d68d2198945fed6a22e9852cf683bc35cdf601"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 785,
+          "clean_s": 4680,
+          "silent_s": 0,
+          "lead_s": 248,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "b28843ec77f8ef23b2a53dbfa8b8d7dc89a46506a447e47800053aa5cde7cb8c"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 838,
+          "clean_s": 4680,
+          "silent_s": 0,
+          "lead_s": 793,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "f48b353df83eb0cfd0cd65f3125233e1e47105189ba927406ce13895f6d19d42"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 141.2390848249199,
+      "excess_l": 141.2390848249199,
+      "onset_s": 1170,
+      "recovery_s": 2760,
+      "qualifying_s": 1590,
+      "service_sha256": "e1a2f2cfbed6e4048c289cf27ba309e7baf5cddb7992e95a66d8adb9543ec716",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_034",
+      "panel_index": 0,
+      "cell_index": 6,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "dc097de2fba85c95e09449d39872b40e1ab1f415a9775b0a0421e93664b752fa",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4660,
+          "silent_s": 1049,
+          "lead_s": 783,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "dc014be0909708b09d1d58b692aa4160c51accd4ca5a19f02c0958e5373fddd4"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 762,
+          "clean_s": 4660,
+          "silent_s": 0,
+          "lead_s": 238,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "2cf44f0baa3df16ba036c200c761970860a4840eb7e1f10dd2140e2c3c27015e"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 816,
+          "clean_s": 4660,
+          "silent_s": 0,
+          "lead_s": 783,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "39c365a3b81eedbf0dda35d44c869c443b71166743750967df4268a961fe2e81"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 147.09335853345715,
+      "excess_l": 147.09335853345715,
+      "onset_s": 1160,
+      "recovery_s": 2780,
+      "qualifying_s": 1620,
+      "service_sha256": "c9d26d3988e2f0ec8804bb6bbf14fa5527d45551d4e5d83a44a16b8341d76bef",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_035",
+      "panel_index": 0,
+      "cell_index": 5,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "60a312e7afa0792019810240c8e2ee1ba0607e3c1bb422d7beefe49ef037125e",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4590,
+          "silent_s": 1114,
+          "lead_s": 793,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "761d7a13994cbd8fcf3247bdaffc99bcd76f69dba50376b9af5955983fa650b6"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 750,
+          "clean_s": 4590,
+          "silent_s": 0,
+          "lead_s": 252,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "21bbabaff5b537b350b0ea49bee812548d7d8d6bc3cf3b5545f6aa5b96322895"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 750,
+          "clean_s": 4590,
+          "silent_s": 0,
+          "lead_s": 793,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "689d62f6c64adfd19bf060dafa2a964fb2272e79ba92920d10ab019b87f3c195"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 152.62570844963213,
+      "excess_l": 152.62570844963213,
+      "onset_s": 1170,
+      "recovery_s": 2850,
+      "qualifying_s": 1680,
+      "service_sha256": "f81589c4d73e47efded22d49939591161727a1de8c3fc3eb30e1118615a974c9",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_036",
+      "panel_index": 0,
+      "cell_index": 4,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "869ceac8acae54c92a64fea5f8763d6d0636f7cbae7d5dec234574b0754e239a",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4560,
+          "silent_s": 1144,
+          "lead_s": 783,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "761d7a13994cbd8fcf3247bdaffc99bcd76f69dba50376b9af5955983fa650b6"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 720,
+          "clean_s": 4560,
+          "silent_s": 0,
+          "lead_s": 242,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "21bbabaff5b537b350b0ea49bee812548d7d8d6bc3cf3b5545f6aa5b96322895"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 720,
+          "clean_s": 4560,
+          "silent_s": 0,
+          "lead_s": 783,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "689d62f6c64adfd19bf060dafa2a964fb2272e79ba92920d10ab019b87f3c195"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 158.7852766271683,
+      "excess_l": 158.7852766271683,
+      "onset_s": 1160,
+      "recovery_s": 2880,
+      "qualifying_s": 1720,
+      "service_sha256": "3ff603e22dd1c3940579d240d4af4b012b0e47e8a72d97439a92420f367594e6",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_037",
+      "panel_index": 0,
+      "cell_index": 3,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "b2fb464b405f781c8f39ea481620ddce853ac3b1ce47aa30ef10aa38273b72cf",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4710,
+          "silent_s": 1001,
+          "lead_s": 793,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "a5abd2d88491108a64cbdc0dbfef75ea608f97f78db5373e3b218285455db2d9"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 789,
+          "clean_s": 4710,
+          "silent_s": 0,
+          "lead_s": 248,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "4d2eb3059bd17b8e470add6e2d8acf620deda394e895b403e961a9ed87488f7d"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 843,
+          "clean_s": 4710,
+          "silent_s": 0,
+          "lead_s": 793,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "385cadbf689af53bcf2c4f2dd8b7d367cdfeac7d6f94af83e8d5ea2f8627ea9b"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 138.01378909498473,
+      "excess_l": 138.01378909498473,
+      "onset_s": 1170,
+      "recovery_s": 2730,
+      "qualifying_s": 1560,
+      "service_sha256": "5ee4409b9ef33abb992d0eb00c41bf247b47b252ec0be21973d6c5743d92fb43",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_038",
+      "panel_index": 0,
+      "cell_index": 2,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "7639b806ce44b6af164b064a7a5a1a234484ab279d39a9b7ec33b4da7d9078fd",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4680,
+          "silent_s": 1032,
+          "lead_s": 783,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "e8241413df54691c2f0fb1fafca2bb2036644efbfde62fded9e48720059fe2f8"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 757,
+          "clean_s": 4680,
+          "silent_s": 0,
+          "lead_s": 238,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "d33b8509d26d307db8b66a19c36ce301867dda4cd3e50919674aa52a77957087"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 811,
+          "clean_s": 4680,
+          "silent_s": 0,
+          "lead_s": 783,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "34d9397f90069ea01cf36472bbd20068de946bf93b216dd89e0501f448ed4c91"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 143.7911811191591,
+      "excess_l": 143.7911811191591,
+      "onset_s": 1160,
+      "recovery_s": 2760,
+      "qualifying_s": 1600,
+      "service_sha256": "dc71e8053a21935b277d77fecd4479f4db272a7f78220fb8ea0be0654b4236b6",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_039",
+      "panel_index": 0,
+      "cell_index": 1,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "9f86292e871f12985cc7a4e9df6ca17826210cd72d84d22431397a6cf47e3731",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4680,
+          "silent_s": 1035,
+          "lead_s": 793,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "d10ecabec76bbf5e89ea7ba7b8564176b4bfef62eacbe630de916a68feac52b1"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 820,
+          "clean_s": 4680,
+          "silent_s": 0,
+          "lead_s": 252,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "da7f44bee03b829a47fa4101b0d36ef1aa076a3c6b674e5b6456e99424361f5b"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 840,
+          "clean_s": 4680,
+          "silent_s": 0,
+          "lead_s": 793,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "689d62f6c64adfd19bf060dafa2a964fb2272e79ba92920d10ab019b87f3c195"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 140.70563850924393,
+      "excess_l": 140.70563850924393,
+      "onset_s": 1170,
+      "recovery_s": 2760,
+      "qualifying_s": 1590,
+      "service_sha256": "166dab3ceefee2aaa78f8f88d746e4530523ab3cc778abe7291bef96045b089b",
+      "scored_decisions": 21240
+    },
+    {
+      "id": "case_040",
+      "panel_index": 0,
+      "cell_index": 0,
+      "status": "verified",
+      "verified": true,
+      "reasons": [],
+      "public_group": "ac6eaac72375d60c8097fc103bd0e8837943be039fb03b4fd7f419a3543cf012",
+      "monitors": {
+        "rolling": {
+          "eligible": true,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 0,
+          "clean_s": 4650,
+          "silent_s": 1065,
+          "lead_s": 783,
+          "reasons": [],
+          "scored": 7080,
+          "score_sha256": "d10ecabec76bbf5e89ea7ba7b8564176b4bfef62eacbe630de916a68feac52b1"
+        },
+        "inventory": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 788,
+          "clean_s": 4650,
+          "silent_s": 0,
+          "lead_s": 242,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "ad601b4f9016f6a86ffa3e8fb675af09f031a513798878721c5946a820b504f6"
+        },
+        "candidate": {
+          "eligible": false,
+          "timely": true,
+          "false_starts": 0,
+          "occupied_clean_s": 810,
+          "clean_s": 4650,
+          "silent_s": 0,
+          "lead_s": 783,
+          "reasons": [
+            "OCCUPANCY"
+          ],
+          "scored": 7080,
+          "score_sha256": "689d62f6c64adfd19bf060dafa2a964fb2272e79ba92920d10ab019b87f3c195"
+        }
+      },
+      "reference_l": 0.0,
+      "case_l": 146.601663483307,
+      "excess_l": 146.601663483307,
+      "onset_s": 1160,
+      "recovery_s": 2790,
+      "qualifying_s": 1630,
+      "service_sha256": "ac8cc21450bfcb733044881eebf268c41c8ddd2bea99c07033e526249c979e0c",
+      "scored_decisions": 21240
+    }
+  ],
+  "primary": {
+    "scheduled": 32,
+    "verified_pairs": 31,
+    "failed_pairs": 0,
+    "withheld_pairs": 1,
+    "scored_decisions": 658440,
+    "public_groups": 31
+  },
+  "repeat": {
+    "scheduled": 8,
+    "verified_pairs": 8,
+    "failed_pairs": 0,
+    "withheld_pairs": 0,
+    "scored_decisions": 169920,
+    "public_groups": 8
+  },
+  "scope": "Paired hydraulic, service and recorded alarm evidence only. Failed slots remain unverified. No controller, simulator, executable detector or planner was run.",
+  "admitted": false,
+  "formal_rank": null
+}

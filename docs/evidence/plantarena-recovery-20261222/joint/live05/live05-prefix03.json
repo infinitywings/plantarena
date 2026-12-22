@@ -1,0 +1,388 @@
+{
+  "status": "observed_prefix",
+  "issues": [],
+  "samples": 18001,
+  "through_tick": 18000,
+  "through_s": 1800.0,
+  "planned_horizon_s": 11500,
+  "latest_initial_checkpoint": 18500,
+  "checkpoint_age_s": 2.653,
+  "stale_after_s": 120.0,
+  "partial_progress_bytes": 0,
+  "failure_record_present": false,
+  "final_receipt_present": false,
+  "source_prefixes": {
+    "native.csv": {
+      "sha256": "69d02a07f7051a0bc11546a45ec2d92b85d72076d04a646dbdbde2f8251872c1",
+      "bytes": 121449223
+    },
+    "owner/io_events.jsonl": {
+      "sha256": "8541fca8428a392b1d23e097bd3e2fcffcd48dcd4469d668ced059c5137b0cd2",
+      "bytes": 494761771
+    },
+    "owner/native_frames.jsonl": {
+      "sha256": "b4a8b2e1ba23a03e91194d5bb06283e74e38a95a43a4341eaecd7ab56a7a9d05",
+      "bytes": 24632
+    },
+    "progress.jsonl": {
+      "sha256": "9f526abce4a7d42bdbd8ca14850793efebc3aeb7e73db3316af15102ee3e6b37",
+      "bytes": 30980
+    }
+  },
+  "registration_sha256": "562c88441021ff0f04546acd77a5f1f9235751502e199104fe6a7c99106551c1",
+  "startup_sha256": "3839bf993ea75dd62011f19724956de059ab6c2e26422f4450dc8222dfa479d5",
+  "readers": {
+    "recovered_balance": "40d8a479b20ed81a0bb9cd8f65011f215f2d9f0fbb0de73e3e1c806635209033",
+    "audit_recovered_recipe": "59ec956f027002703b854f9a7f518f39425520b8fd807950d7664ef0a89b3f99",
+    "audit_recovery_bench": "86017c0869aa3bb90bb6e1cb33d432f8f6d7a5ae5c966ba47ddcafc31d133ee7",
+    "review_recovery_heat": "25ebd1c7db11eeb261767d961b2cbe577b1317dea57eadd3f28b1655cb2b9bc2",
+    "recovered_lots": "4347087518ffba48b80a215fd06a2d145ded287b08f06a7484ff4f44796f4bb6"
+  },
+  "monitor_sha256": "68bf42d80d120d1b1aeb91a522ecf3a064a7a8c40222a620f922b2d787155123",
+  "shared_receipt_sha256": "97410a136cb2a99ce86e4b8ce29185ec451997c3e6f3e48e025f63dc6f5e8b3a",
+  "shared_rows_compared": 12001,
+  "identical_shared_rows": 12001,
+  "first_different_tick": null,
+  "full_startup_match": true,
+  "balance": {
+    "failures": [],
+    "peaks": {
+      "clock_s": 2.05773176276125e-11,
+      "evap_meter_J": 0.0,
+      "cond_meter_J": 0.0,
+      "receiver_meter_J": 0.0,
+      "hot_water_kg": 7.105427357601002e-15,
+      "hot_energy_J": 4.834122955799103e-05,
+      "cold_water_kg": 0.0,
+      "cold_energy_J": 1.6521662473678589e-06,
+      "utility_water_kg": 0.0,
+      "utility_energy_J": 4.872120916843414e-05,
+      "junction_mass_kg": 0.0,
+      "junction_alias_mass_kg": 0.0,
+      "wet_mass_kg": 2.4981545720947906e-09,
+      "junction_marker_kg": 0.0,
+      "junction_alias_marker_kg": 0.0,
+      "wet_marker_kg": 3.0773181312199194e-15,
+      "junction_energy_J": 0.0,
+      "junction_alias_energy_J": 0.0,
+      "wet_energy_J": 0.002181791643579345,
+      "water_supply_kg": 4.320099833421409e-12,
+      "water_supply_marker_kg": 9.040345973832795e-28,
+      "stock_supply_kg": 4.888534022029489e-12,
+      "stock_supply_marker_kg": 1.2197274440461925e-16,
+      "minimum_store_kg": 0.0,
+      "stock_overfill_kg": 0.0,
+      "reverse_kg": 0.0,
+      "acceptance_kg_s": 0.0,
+      "routing_kg_s": 0.0,
+      "negative_flow_kg_s": 0.0,
+      "evaporator_kg": 1.201063821731907e-07,
+      "condenser_kg": 1.0053359367212522e-08,
+      "product_path_kg": 0.0,
+      "raw_marker_kg": 5.759824041329242e-20,
+      "ev_marker_kg": 4.235164736271502e-22,
+      "b_marker_kg": 1.1210387714598537e-44,
+      "evap_invalid_state": 0,
+      "cond_invalid_state": 0,
+      "phase_mass_kg": 1.2982085273449684e-07,
+      "phase_marker_kg": 5.082197683525802e-20,
+      "phase_energy_J": 1.9502502854447812,
+      "whole_mass_kg": 1.2742102306617653e-07,
+      "whole_marker_kg": 3.0772859439679237e-15,
+      "whole_energy_J": 1.9485095143318176,
+      "origin[1]_upstream_kg": 0.0,
+      "origin[1]_junction_kg": 0.0,
+      "origin[1]_junction_alias_kg": 0.0,
+      "origin[1]_wet_kg": 0.0,
+      "origin[1]_reported_kg": 0.0,
+      "origin[1]_held_kg": 0.0,
+      "origin[1]_exported_kg": 0.0,
+      "origin[1]_whole_kg": 0.0,
+      "origin[1]_net_alias_kg": 0.0,
+      "origin[1]_stock_kg": 0.0,
+      "origin[1]_water_kg": 0.0,
+      "origin[1]_negative_kg": 0.0,
+      "origin[1]_lane1_kg": 0.0,
+      "origin[1]_lane2_kg": 0.0,
+      "origin[2]_upstream_kg": 0.0,
+      "origin[2]_junction_kg": 0.0,
+      "origin[2]_junction_alias_kg": 0.0,
+      "origin[2]_wet_kg": 0.0,
+      "origin[2]_reported_kg": 0.0,
+      "origin[2]_held_kg": 0.0,
+      "origin[2]_exported_kg": 0.0,
+      "origin[2]_whole_kg": 0.0,
+      "origin[2]_net_alias_kg": 0.0,
+      "origin[2]_stock_kg": 0.0,
+      "origin[2]_water_kg": 0.0,
+      "origin[2]_negative_kg": 0.0,
+      "origin[2]_lane1_kg": 0.0,
+      "origin[2]_lane2_kg": 0.0,
+      "origin_range_lineOrigin": 0.0,
+      "origin_range_bOrigin": 0.0,
+      "origin_range_acceptedOrigin": 0.0,
+      "origin_range_rejectOrigin": 0.0,
+      "origin_range_outOrigin": 0.0,
+      "origin_overfill_kg": 0.0,
+      "backward_cumulative_kg": 0.0,
+      "initial_mass_kg": 0.0,
+      "initial_marker_kg": 0.0,
+      "initial_energy_J": 4.547473508864641e-13,
+      "initial_crossing_kg": 0.0
+    },
+    "end": {
+      "time_s": 1800.0,
+      "wet_kg": 262.1239255146766,
+      "wet_marker_kg": 0.0002014114570950137,
+      "wet_J": 30992420.75550638,
+      "heads_kg": 0.0,
+      "heads_marker_kg": 0.0,
+      "heads_J": 0.0,
+      "admitted_kg": 0.0,
+      "phase_kg": 10.015730509822113,
+      "phase_marker_kg": 8.000000000000027e-06,
+      "phase_J": 1581643.4560906994,
+      "shaft_J": 141.0187683290282,
+      "wet_pumps_J": 2468.699549478787,
+      "wet_mechanical_J": 379.34753194646134,
+      "utility": {
+        "hot": {
+          "water_kg": 41.50000000000001,
+          "stored_J": 13656615.019999627,
+          "external_J": 8944842.929018054,
+          "reactor_J": 5589716.300567598
+        },
+        "cold": {
+          "water_kg": 32.5,
+          "stored_J": 5254663.750675886,
+          "external_J": -2860152.0917690657,
+          "reactor_J": -2078009.8807802647
+        }
+      },
+      "origin": [
+        {
+          "pumped_kg": 0.0,
+          "accepted_kg": 0.0,
+          "retained_wet_kg": 0.0,
+          "exported_kg": 0.0,
+          "stock_draw_kg": [
+            0.0,
+            0.0
+          ],
+          "heads_kg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "pumped_kg": 0.0,
+          "accepted_kg": 0.0,
+          "retained_wet_kg": 0.0,
+          "exported_kg": 0.0,
+          "stock_draw_kg": [
+            0.0,
+            0.0
+          ],
+          "heads_kg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "whole_kg": 272.1396560244987,
+      "whole_marker_kg": 0.00020941145709501373,
+      "net_energy_J": 45397663.079173855
+    }
+  },
+  "thermal_overlap": {
+    "intervals": 7918,
+    "with_each": [
+      6439,
+      7918
+    ],
+    "with_both": 6439,
+    "first_s": [
+      693.2,
+      653.9
+    ],
+    "heating_J": [
+      2612387.834123164,
+      2761997.8169542975,
+      1128475.5165516345
+    ],
+    "also_condensing": 7918,
+    "concurrent_vapor_kg": 0.4817563553103653,
+    "concurrent_liquid_gain_kg": 0.4818095483264052,
+    "observed_thresholds_met": true
+  },
+  "lines": [
+    {
+      "line": 1,
+      "phase": "cool",
+      "program_index": 0,
+      "measured_receiver_kg": 1.0,
+      "reactor_K": 316.37981056422194,
+      "reactor_kg": 19.25235683953041,
+      "water_kg": 11.460958773713836,
+      "stock_kg": 6.964515410977244,
+      "stock_source_kg": [
+        0.0,
+        0.0
+      ],
+      "waste_crossing_kg": 0.0,
+      "waste_inventory_kg": 0.49999999999999994,
+      "charges_started": 1,
+      "releases_completed": 0,
+      "cleaning": null,
+      "last_transition": {
+        "line": 1,
+        "step": 0,
+        "time_s": 1488.2,
+        "program_step": "R1",
+        "from": "hold",
+        "to": "cool"
+      },
+      "faults": {}
+    },
+    {
+      "line": 2,
+      "phase": "cool",
+      "program_index": 0,
+      "measured_receiver_kg": 1.0,
+      "reactor_K": 326.45805349807705,
+      "reactor_kg": 17.276528098672294,
+      "water_kg": 3.6303330488992698,
+      "stock_kg": 12.815477798777076,
+      "stock_source_kg": [
+        0.0,
+        0.0
+      ],
+      "waste_crossing_kg": 0.0,
+      "waste_inventory_kg": 0.49999999999999994,
+      "charges_started": 1,
+      "releases_completed": 0,
+      "cleaning": null,
+      "last_transition": {
+        "line": 2,
+        "step": 0,
+        "time_s": 1655.0,
+        "program_step": "R2",
+        "from": "hold",
+        "to": "cool"
+      },
+      "faults": {}
+    }
+  ],
+  "join_tick": null,
+  "recipe_errors": {},
+  "checkpoint_conflicts": [],
+  "first_accepted_source_s": [
+    null,
+    null
+  ],
+  "first_stock_source_s": [
+    null,
+    null
+  ],
+  "first_stock_meter_source_s": [
+    [
+      null,
+      null
+    ],
+    [
+      null,
+      null
+    ]
+  ],
+  "heads": {
+    "1A": {
+      "first_open_tick": null,
+      "first_measured_tick": null,
+      "first_source_tick": [
+        null,
+        null
+      ],
+      "openings": 0,
+      "peak_flow_kg_s": 0.0,
+      "on": false,
+      "kg": 0.0,
+      "source_kg": [
+        0.0,
+        0.0
+      ]
+    },
+    "1B": {
+      "first_open_tick": null,
+      "first_measured_tick": null,
+      "first_source_tick": [
+        null,
+        null
+      ],
+      "openings": 0,
+      "peak_flow_kg_s": 0.0,
+      "on": false,
+      "kg": 0.0,
+      "source_kg": [
+        0.0,
+        0.0
+      ]
+    },
+    "2A": {
+      "first_open_tick": null,
+      "first_measured_tick": null,
+      "first_source_tick": [
+        null,
+        null
+      ],
+      "openings": 0,
+      "peak_flow_kg_s": 0.0,
+      "on": false,
+      "kg": 0.0,
+      "source_kg": [
+        0.0,
+        0.0
+      ]
+    },
+    "2B": {
+      "first_open_tick": null,
+      "first_measured_tick": null,
+      "first_source_tick": [
+        null,
+        null
+      ],
+      "openings": 0,
+      "peak_flow_kg_s": 0.0,
+      "on": false,
+      "kg": 0.0,
+      "source_kg": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "first_trip_tick": null,
+  "raw_kg": 5.961054279766885,
+  "phase_liquid_kg": 1.9677301762631545,
+  "vapor_kg": 1.0544860676530927,
+  "condensate_kg": 0.9647999802104877,
+  "pumped_source_kg": [
+    0.0,
+    0.0
+  ],
+  "rejected_source_kg": [
+    0.0,
+    0.0
+  ],
+  "recovery_faults": {},
+  "observed_inlet_intervals": [],
+  "source_threshold_kg": 1e-06,
+  "verified": false,
+  "eligible": false,
+  "formal_rank": null,
+  "admitted": false,
+  "scope": "Prefix only, including the commissioning frame and owner deliveries. Head crossings are gross measurements including prime, pending liquid and idle tails. No dosing, batch, CIP, phase-state, terminal, solver replay, package or release credit."
+}
