@@ -1,0 +1,8 @@
+{
+  "public_s": 11500.0,
+  "requested": true,
+  "predicted_s": 11500.000000006774,
+  "observed_s": 11500.000000006774,
+  "controller_invocations": 0,
+  "scored": false
+}

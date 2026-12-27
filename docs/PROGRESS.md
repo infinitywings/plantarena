@@ -1,5 +1,15 @@
 # Progress log
 
+## 26 December 2026
+
+The [service and wet-process review](research/SERVICE_AND_WET_CLOSEOUT_20261226_EN.md)
+records the completed 11,500 s wet study, the four numerical controls and the
+separate new Isaac Sim and ROS 2 pair. Both recovered sources entered each
+line's second collection. Energy residuals still exceed the frozen limit.
+The [cross-domain recovery kit](../distribution/plantarena-local/handoff-recovery/START_HERE.md)
+supports a shared passive rule file. The first-use record preserves incomplete
+attempts and a successful retry. No whole-plant ranking is authorized by these results.
+
 ## 22 December 2026
 
 The [v1 framework and plant goal](research/PLANTARENA_V1_ACCEPTANCE_EN.md) remains active.

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>Water delivery and alarm recovery | PlantArena</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f6;color:#112f41;font:16px/1.48 system-ui,sans-serif;
+     font-variant-numeric:tabular-nums}
+main{width:min(72rem,94%);margin:1.8rem auto}
+h1,h2,h3,p{margin:0 0 .6rem}
+h1{font:normal clamp(2rem,5vw,3.5rem)/1.1 Georgia,serif;letter-spacing:-.025em}
+h2{font-size:1.36rem;letter-spacing:-.02em}
+h3{font-size:1rem}
+a{color:#005957;text-underline-offset:.2rem}
+header,section,article,details{padding:clamp(1rem,2.7vw,1.9rem);background:white;
+                             border:1px solid #d3dfe2;border-radius:.8rem}
+header{background:#0d3144;color:white;border:0}
+header p{max-width:50rem;color:#e6f1f5}
+.kicker{font-size:.76rem;letter-spacing:.11em;text-transform:uppercase;font-weight:bold;color:#93e1d7}
+nav{display:flex;flex-wrap:wrap;gap:.6rem 1.45rem;margin:1rem 0;font-size:.94rem}
+section,.stories{margin:1rem 0}
+section p{max-width:61rem}
+aside,figcaption,.muted,footer,.grid p{color:#425765;font-size:.92rem}
+aside,.note{border-left:4px solid #b14923;padding:.4rem .9rem;background:#fff4eb;color:#723213}
+aside+aside{margin-top:.4rem}
+.inputs td{white-space:normal;text-align:left;overflow-wrap:anywhere}
+.inputs th{text-align:left}
+.grid,.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+figure{margin:1rem 0 0}
+.grid>div{border-top:1px solid #cfdadd;padding:.8rem 0 .35rem}
+.value{display:block;color:#006660;font-size:1.7rem;font-weight:650}
+.bar{display:flex;height:.8rem;border-radius:3px;overflow:hidden;background:#e3eaed;margin:.55rem 0}
+.bar i{background:#00756c}
+.stories{grid-template-columns:repeat(auto-fit,minmax(min(23rem,100%),1fr))}
+article{border-top:4px solid #bd582d}
+article h2{font-size:1.14rem}
+.wrap{overflow-x:auto;margin:.75rem 0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:.9rem}
+caption{text-align:left;font-weight:650;padding-bottom:.4rem}
+th,td{padding:.56rem .68rem;border-bottom:1px solid #d3dfe2}
+thead{background:#eaf0f3}
+th:first-child{text-align:left}
+tbody tr:hover{background:#f3f7f8}
+.mine{background:#e5f5f2;color:#004c46}
+details{padding:.8rem 1rem;border-radius:.4rem;margin-top:.45rem}
+summary{font-weight:630;cursor:pointer}
+summary span{font-size:.88rem;font-weight:450;color:#425765}
+summary::marker{color:#00756c}
+:focus-visible{outline:3px solid #b64916;outline-offset:2px}
+code,aside,.brief{overflow-wrap:anywhere;white-space:normal}
+footer{padding:.65rem 0 1.2rem}
+@media screen and (max-width:43rem){
+.inputs thead{display:none}
+.inputs table,.inputs tbody,.inputs tr,.inputs th,.inputs td{display:block;white-space:normal}
+.inputs th,.inputs td{padding:.12rem 0;border:none;overflow-wrap:anywhere}
+.inputs tr{padding:.65rem 0;border-top:1px solid #d3dfe2}
+.inputs td:nth-child(2){color:#006660;font-size:1rem;font-weight:600}
+.inputs td:nth-child(3)::before{content:"Source · ";color:#425765}
+.inputs td:nth-child(5)::before{content:"Uncertain · ";color:#425765}
+.inputs td:nth-child(3),.inputs td:nth-child(5){color:#425765;font-size:.85rem}
+.grid{grid-template-columns:1fr;gap:.25rem}
+.value{display:inline;font-size:1.3rem}.grid h3{display:inline;margin-right:1rem}}
+@media print{
+  @page{margin:12mm}
+  body,header,header p,.kicker,.value{color:#000;background:white}
+  body,aside,footer,figcaption,.muted,.grid p{font-size:10pt}
+  main{width:100%;margin:0}
+  section,article,header{padding:8pt;border:0}
+  h1{font-size:19pt}h2{font-size:14pt}
+  nav,.bar,.screen-only{display:none}
+  .grid,.stories{display:block}
+  .grid>div{padding:.25rem 0}
+  .grid h3,.value,.grid p{display:inline;margin-right:.6rem;font-size:10pt}
+  .wrap{overflow:visible}
+  details::details-content{display:block;content-visibility:visible}
+  details{break-inside:avoid}
+  th,td{padding:3pt}
+  table{white-space:normal;font-size:8pt}
+  article,figure,tr,.wrap:not(.long){break-inside:avoid}
+  h2,h3,caption{break-after:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style></head><body><main><header><p class="kicker">PlantArena · Elevated water delivery</p><h1>When does supply recover?</h1><p>Each pair compares continuous pumping with a pump on standby from 360 to 1,800 s. Check the same simulated runs after one, two and four hours.</p><p><b>2 of 2 pairs verified</b> · Development study · No formal ranking</p></header><nav aria-label="Report sections"><a href="#rules">Rule outcomes</a><a href="#cases">Case records</a><a href="#method">Definitions</a></nav><section class="inputs"><h2>Your request</h2><p class="brief">Monitor water delivery from an elevated tank to two taps. Total demand is 4.25 L/s. Pipe routing is unknown.</p><div class="wrap" tabindex="0" role="region" aria-label="Profile choices"><table><caption>Profile choices</caption><thead><tr><th scope="col">Field</th><th scope="col">Values</th><th scope="col">Origin</th><th scope="col">Meaning</th><th scope="col">Uncertain</th></tr></thead><tbody><tr><th scope="row">Elevated storage</th><td>True</td><td>brief</td><td>Every delivery passes through one elevated tank. No parallel feed or reserve.</td><td>No</td></tr><tr><th scope="row">Pipe layout</th><td>direct, trunk</td><td>compare unspecified layout</td><td>Direct taps have independent outlet pipes. The trunk adds a 45 m common pipe before the two outlet pipes.</td><td>Yes</td></tr><tr><th scope="row">Taps</th><td>2</td><td>brief</td><td>Each tap has its own pressure-dependent delivery meter.</td><td>No</td></tr><tr><th scope="row">Total demand (L/s)</th><td>4.25</td><td>brief</td><td>Constant total requested flow in L/s.</td><td>No</td></tr><tr><th scope="row">Capacity (m³)</th><td>12.0</td><td>assumed default</td><td>Tank capacity in m3. Bottom 6 m, depth 4 m, initially 3 m.</td><td>Yes</td></tr><tr><th scope="row">Demand split</th><td>equal</td><td>assumed equal split</td><td>Two taps share demand equally. One tap cannot compensate for shortage at another.</td><td>Yes</td></tr><tr><th scope="row">Standby interval (s)</th><td>[360, 1800]</td><td>assumed catalogue</td><td>One pump and one filter. Case pump off on [360, 1800) seconds. The 0.15–3.9 m level screen is a review limit. There is no level controller.</td><td>Yes</td></tr></tbody></table></div></section><section><h2>Matched follow-up after the supply gap closed</h2><p>A gap closes when the extra shortage relative to the reference subsides. Supply clears when the standby run itself meets the delivery threshold.</p><figure><div class="grid"><div><h3>1 h</h3><span class="value">0 / 2</span><div class="bar" aria-hidden="true"><i style="width:0.000%"></i></div><p>Gap closed in 1 · Supply clear in 1<br>Unavailable follow-ups · 2</p></div><div><h3>2 h</h3><span class="value">2 / 2</span><div class="bar" aria-hidden="true"><i style="width:100.000%"></i></div><p>Gap closed in 2 · Supply clear in 2<br>Unavailable follow-ups · 0</p></div><div><h3>4 h</h3><span class="value">2 / 2</span><div class="bar" aria-hidden="true"><i style="width:100.000%"></i></div><p>Gap closed in 2 · Supply clear in 2<br>Unavailable follow-ups · 0</p></div></div><figcaption>Each bar counts verified pairs with 300 consecutive seconds of adequate supply in both runs, starting when the gap closed. This also requires agreement between meter readings and the binary record. An incomplete or impaired interval stays unavailable.</figcaption></figure></section><section id="rules"><h2>What each rule detected</h2><p>Each horizon shows two counts, <b>eligible / eligible and early</b>. The final three columns use the full four hours.</p><div class="wrap" tabindex="0" role="region" aria-label="Rule outcomes across verified pairs"><table><caption>Rule outcomes across verified pairs</caption><thead><tr><th scope="col">Rule</th><th scope="col">1 h</th><th scope="col">2 h</th><th scope="col">4 h</th><th scope="col">Silent (s)</th><th scope="col">Follow-up alarm (s)</th><th scope="col">Over 6 s</th></tr></thead><tbody><tr class="mine"><th scope="row">Your rule</th><td>2 / 2</td><td>2 / 2</td><td>2 / 2</td><td>4,428</td><td>0 / 600</td><td>0 / 2</td></tr><tr><th scope="row">Rolling drop</th><td>2 / 2</td><td>2 / 2</td><td>2 / 2</td><td>4,420</td><td>0 / 600</td><td>0 / 2</td></tr><tr><th scope="row">Inventory</th><td>2 / 1</td><td>1 / 0</td><td>1 / 0</td><td>35</td><td>300 / 600</td><td>1 / 2</td></tr><tr><th scope="row">Always on</th><td>0 / 0</td><td>0 / 0</td><td>0 / 0</td><td>0</td><td>600 / 600</td><td>2 / 2</td></tr><tr><th scope="row">Always quiet</th><td>2 / 0</td><td>2 / 0</td><td>2 / 0</td><td>6,080</td><td>0 / 600</td><td>0 / 2</td></tr></tbody></table></div><p><b>Silent</b> counts seconds without an alarm across 6,080 s of additional shortage in the standby runs. A rule can warn early and later fall silent during a shortage.</p><p><b>Follow-up alarm</b> divides active seconds by all measured seconds in the fixed windows. <b>Over 6 s</b> counts windows above 2% of 300 s. This descriptive comparison leaves the original eligibility decisions unchanged.</p></section><section id="cases"><h2>Case records</h2><p class="muted">Open any verified case for its water and alarm readings. Early means eligible with advance warning. Eligible alone means no early warning. Clean alarm shows active seconds divided by clean exposure. An unavailable follow-up carries no alarm duration.</p><details><summary>case_001 · Direct · 2 taps · 12 m³ · 4.25 L/s <span> · 324.28 L additional loss at 4 h</span></summary><div class="wrap" tabindex="0" role="region" aria-label="Water service by horizon"><table><caption>Water service by horizon</caption><thead><tr><th scope="col">Horizon</th><th scope="col">Onset (s)</th><th scope="col">Gap closed (s)</th><th scope="col">Supply clear (s)</th><th scope="col">Reference short (s)</th><th scope="col">Extra shortage (s)</th><th scope="col">Extra loss (L)</th></tr></thead><tbody><tr><th scope="row">1 h</th><td>1,100</td><td>3,580</td><td>3,580</td><td>0</td><td>2,480</td><td>323.96</td></tr><tr><th scope="row">2 h</th><td>1,100</td><td>3,580</td><td>3,580</td><td>0</td><td>2,480</td><td>324.28</td></tr><tr><th scope="row">4 h</th><td>1,100</td><td>3,580</td><td>3,580</td><td>0</td><td>2,480</td><td>324.28</td></tr></tbody></table></div><div class="wrap" tabindex="0" role="region" aria-label="Eligibility by horizon and four-hour measurements"><table><caption>Eligibility by horizon and four-hour measurements</caption><thead><tr><th scope="col">Rule</th><th scope="col">1 h</th><th scope="col">2 h</th><th scope="col">4 h</th><th scope="col">Lead (s)</th><th scope="col">Silent (s)</th><th scope="col">Clean alarm (s)</th><th scope="col">Follow-up (s)</th></tr></thead><tbody><tr class="mine"><th scope="row">Your rule</th><td>Early</td><td>Early</td><td>Early</td><td>731</td><td>1,774</td><td>0 / 25,460</td><td>0</td></tr><tr><th scope="row">Rolling drop</th><td>Early</td><td>Early</td><td>Early</td><td>725</td><td>1,770</td><td>0 / 25,460</td><td>0</td></tr><tr><th scope="row">Inventory</th><td>Early</td><td>Ineligible</td><td>Ineligible</td><td>234</td><td>0</td><td>1,024 / 25,460</td><td>300</td></tr><tr><th scope="row">Always on</th><td>Ineligible</td><td>Ineligible</td><td>Ineligible</td><td>Unavailable</td><td>0</td><td>25,460 / 25,460</td><td>300</td></tr><tr><th scope="row">Always quiet</th><td>Eligible</td><td>Eligible</td><td>Eligible</td><td>Unavailable</td><td>2,480</td><td>0 / 25,460</td><td>0</td></tr></tbody></table></div></details><details><summary>case_002 · Shared main · 2 taps · 12 m³ · 4.25 L/s <span> · 568.67 L additional loss at 4 h</span></summary><div class="wrap" tabindex="0" role="region" aria-label="Water service by horizon"><table><caption>Water service by horizon</caption><thead><tr><th scope="col">Horizon</th><th scope="col">Onset (s)</th><th scope="col">Gap closed (s)</th><th scope="col">Supply clear (s)</th><th scope="col">Reference short (s)</th><th scope="col">Extra shortage (s)</th><th scope="col">Extra loss (L)</th></tr></thead><tbody><tr><th scope="row">1 h</th><td>860</td><td>Unconfirmed</td><td>Unconfirmed</td><td>0</td><td>2,740</td><td>529.93</td></tr><tr><th scope="row">2 h</th><td>860</td><td>4,460</td><td>4,460</td><td>0</td><td>3,600</td><td>568.67</td></tr><tr><th scope="row">4 h</th><td>860</td><td>4,460</td><td>4,460</td><td>0</td><td>3,600</td><td>568.67</td></tr></tbody></table></div><div class="wrap" tabindex="0" role="region" aria-label="Eligibility by horizon and four-hour measurements"><table><caption>Eligibility by horizon and four-hour measurements</caption><thead><tr><th scope="col">Rule</th><th scope="col">1 h</th><th scope="col">2 h</th><th scope="col">4 h</th><th scope="col">Lead (s)</th><th scope="col">Silent (s)</th><th scope="col">Clean alarm (s)</th><th scope="col">Follow-up (s)</th></tr></thead><tbody><tr class="mine"><th scope="row">Your rule</th><td>Early</td><td>Early</td><td>Early</td><td>491</td><td>2,654</td><td>0 / 24,580</td><td>0</td></tr><tr><th scope="row">Rolling drop</th><td>Early</td><td>Early</td><td>Early</td><td>485</td><td>2,650</td><td>0 / 24,580</td><td>0</td></tr><tr><th scope="row">Inventory</th><td>Eligible</td><td>Eligible</td><td>Eligible</td><td>Unavailable</td><td>35</td><td>0 / 24,580</td><td>0</td></tr><tr><th scope="row">Always on</th><td>Ineligible</td><td>Ineligible</td><td>Ineligible</td><td>Unavailable</td><td>0</td><td>24,580 / 24,580</td><td>300</td></tr><tr><th scope="row">Always quiet</th><td>Eligible</td><td>Eligible</td><td>Eligible</td><td>Unavailable</td><td>3,600</td><td>0 / 24,580</td><td>0</td></tr></tbody></table></div></details></section><section id="method"><h2>How to read the evidence</h2><p><b>Shortage.</b> After 60 s of warm-up, the judge sums unmet demand by tap in each 10 s interval. An additional loss of 0.1 L or more relative to continuous pumping defines extra shortage. Its first interval marks onset.</p><p><b>Clearance.</b> After restart, both clearance measures require two consecutive intervals below 0.1 L. Each time shown is the start of the first clear interval. Confirmation arrives 20 s later. An impairment in the reference can hide persistent loss.</p><p><b>Alarms.</b> Rules receive a tank volume reading each second. Eligibility requires a measurable event, positive clean exposure, at most one false start per clean hour and at most 2% alarm occupancy during clean time. The judge pools clean time across both runs, excluding reference shortages from both and the event from the standby run. An early warning starts during the event before the extra shortage begins.</p><p><b>Limits.</b> These simulated comparisons support diagnosis only. Field accuracy and production readiness remain unverified.</p></section></main></body></html>

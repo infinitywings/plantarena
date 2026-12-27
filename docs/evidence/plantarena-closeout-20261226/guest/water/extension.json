@@ -1,0 +1,147 @@
+{
+  "version": "plantarena.extended_delivery.v1.1",
+  "seconds": 14400,
+  "windows": [
+    3600,
+    7200,
+    14400
+  ],
+  "intake": {
+    "version": "plantarena.service_intake.v1",
+    "original": {
+      "brief": "Monitor water delivery from an elevated tank to two taps. Total demand is 4.25 L/s. Pipe routing is unknown.",
+      "alternatives": true
+    },
+    "effective": {
+      "brief": "monitor water delivery from an elevated tank to two taps. total demand is 4.25 l/s.",
+      "alternatives": true
+    },
+    "uncertainty": {
+      "field": "layout",
+      "normalized": "monitor water delivery from an elevated tank to two taps. total demand is 4.25 l/s. pipe routing is unknown.",
+      "clause": "pipe routing is unknown",
+      "clause_span": [
+        84,
+        107
+      ],
+      "original_outlet_span": [
+        48,
+        56
+      ],
+      "repeated_outlets": null,
+      "action": "compare both layouts",
+      "inferred_alternatives": false
+    }
+  },
+  "assignment": "39245a75df64332fb23372c9f3ffaf43cddcf5e16e590a699f8e540b43ae79ef",
+  "rules": {
+    "rolling": {
+      "version": "plantarena.passive_rules.v1",
+      "rules": {
+        "stored_volume": {
+          "op": "drop_fraction",
+          "lag": 30,
+          "fraction": 0.005
+        },
+        "inspection_fixture_occupancy": {
+          "op": "occupied_for",
+          "samples": 10
+        }
+      }
+    },
+    "inventory": {
+      "version": "plantarena.passive_rules.v1",
+      "rules": {
+        "stored_volume": {
+          "op": "below_fraction",
+          "fraction": 0.575
+        },
+        "inspection_fixture_occupancy": {
+          "op": "occupied_for",
+          "samples": 20
+        }
+      }
+    },
+    "candidate": {
+      "version": "plantarena.passive_rules.v1",
+      "rules": {
+        "stored_volume": {
+          "op": "all",
+          "args": [
+            {
+              "op": "drop_fraction",
+              "lag": 18,
+              "fraction": 0.003
+            },
+            {
+              "op": "below_fraction",
+              "fraction": 0.86
+            }
+          ]
+        },
+        "inspection_fixture_occupancy": {
+          "op": "occupied_for",
+          "samples": 15
+        }
+      }
+    },
+    "always": {
+      "version": "plantarena.passive_rules.v1",
+      "rules": {
+        "stored_volume": {
+          "op": "constant",
+          "value": 1
+        },
+        "inspection_fixture_occupancy": {
+          "op": "constant",
+          "value": 1
+        }
+      }
+    },
+    "quiet": {
+      "version": "plantarena.passive_rules.v1",
+      "rules": {
+        "stored_volume": {
+          "op": "constant",
+          "value": 0
+        },
+        "inspection_fixture_occupancy": {
+          "op": "constant",
+          "value": 0
+        }
+      }
+    }
+  },
+  "engine": "2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343",
+  "budget": {
+    "wall_s": 300,
+    "arms": 2,
+    "model_calls": 0,
+    "feedback": "none",
+    "scored_per_arm": 14340
+  },
+  "design_sha256": "2e22bd0dacef6e11905eec7b1acec23e775aa628a4fd76f817166d5d17f7b8f2",
+  "scope": "Run the one-hour plan, then a separate matched pair of four-hour arms for each physically valid layout.",
+  "maximum_native_seconds_per_layout": 36000,
+  "field_calibrated": false,
+  "sources": {
+    "sim/profile_demo/gravity_duration.py": "1a21613704f4c6bb9fc168e5c22c351cf68d9166e8a00484ef4fc8124d9ee4ae",
+    "sim/profile_demo/gravity_duration_physics.py": "ac07d62bca63005a4422e80f3fa5ff765026daed39739237db3efd8f703a067c",
+    "sim/profile_demo/gravity_duration_witness.py": "824a52f5e0c77dcefb294861419389285d0c56262d5b9feadeb8676ab17af604",
+    "sim/profile_demo/service_recovery.py": "7d7c738aeb0f89c7f47d17e0fe8bef94b90cc445da22be987fbc25fab731f666",
+    "sim/profile_demo/passive_readback.py": "368c03ebc417eb1e6c5b3e1a039f871cd3e404695b780941490cfe4fc697149b",
+    "sim/profile_demo/boundary_worker.py": "7f504195adafa8e39b2116d411724fe6b092b797afae78b6ce0ecc5b4b3d20e5",
+    "sim/profile_demo/gravity_review.py": "4faa4b853a1faddcba0c5c02e847b5994579bbce9e3b6ffbbfbbe249122f1ad2",
+    "sim/profile_demo/checked_hydraulic_review.py": "45335333322a15d861b34cadfae453922f8e7b65a5c752bd44741410889a7e77",
+    "sim/profile_demo/study_fairness.py": "989d8968d4b9bb3e25583634867f4c58f00013f6b185931e8f8cd7d95f557bce",
+    "setup/observe_duration.py": "54ae373cf9a4078ab2dff6c838322b426724400219639467e0fef828648e029d",
+    "setup/evaluate_service.py": "2c8cb53c2e22b647e9f39513cf9604b95815cd04efc1a2a6a0ffa6567aa19b4c",
+    "sim/profile_demo/layout_request.py": "43cd57f9bd1fcb56a844e4c0aebd784edbd6a266ead7685435add5784b88ae9d",
+    "setup/extend_gravity_reference.py": "431aaa0f31f1665355c4c03291b8578a9aa0b108fb9019a713832fe3640b9b18",
+    "sim/profile_demo/gravity_reference.py": "30f22a9c2ef4ac7bd7596aeb3fdc3ddcdf45de8d429490c805b83d37acffd5df",
+    "sim/profile_demo/recovery_report.py": "cd004f09a8c6069dc7b680fb511be8e36adc18c7f06bab8f90b6a7b932304e93",
+    "sim/profile_demo/passive_rules.py": "2c6959c2dc3489d69f28809681064f725c09fb76459965d5cc18dd4f864e93d5"
+  },
+  "admitted": false,
+  "formal_rank": null
+}

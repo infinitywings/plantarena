@@ -1,0 +1,21 @@
+{
+  "python": "[environment python]",
+  "arguments": [
+    "-I",
+    "-B",
+    "setup/recovery_study.py",
+    "plan",
+    "--brief",
+    "Monitor robot handoff at the inspection station. First due at 75 s. Cadence 75 s.",
+    "--candidate",
+    "../visitor/mine.json",
+    "--record",
+    "../record",
+    "--record-sha256",
+    "69c4ef72da3ce73323502ab778ac0d45f24295d948a95dff576545b355fb7628",
+    "--output",
+    "../visitor/robot-plan2.json"
+  ],
+  "cwd": "../clean",
+  "dll": null
+}

@@ -1,0 +1,19 @@
+{
+  "arguments": [
+    "-I",
+    "-B",
+    "setup/recovery_study.py",
+    "run",
+    "--plan",
+    "../visitor/robot-plan2.json",
+    "--plan-sha256",
+    "14b60ba9471743da3bb193bbab843ec6e12100f4c3381be9d1db493e00df72d1",
+    "--record",
+    "../record",
+    "--output",
+    "../visitor/robot"
+  ],
+  "dll": null,
+  "cwd": "../clean",
+  "python": "[environment python]"
+}

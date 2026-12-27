@@ -1,0 +1,75 @@
+{
+  "version": "plantarena.publication.20261226",
+  "archives": {
+    "kit/robot": {
+      "files": 83,
+      "sha256": "4ef2cb40f9d5cf1ebc0607483170548d21c5e53ecd48455338bada371b522228",
+      "receipt": "df18d02c1b573272eaa9b848cd29a20b2e9d4cd1f6fae0e2bd5022e90b9bf683"
+    },
+    "guest/robot": {
+      "files": 83,
+      "sha256": "4478cb3d419fad29b335129ea42841713188e878bc0b00c9ba08e5371f95174e",
+      "receipt": "9898324a770283f0ef24ea67f5f92e8f1b0a983d02f0265fb6c93cc8feac9902"
+    },
+    "kit/water": {
+      "files": 94,
+      "sha256": "b1df7df912c1a3789ca45e0f009e0442cb3e398182293755b1130890f1181bc1",
+      "receipt": "1bda5e10e5ebc5379150e8f922c5e284239cf100abce8e6c55abc844e38e4444"
+    },
+    "guest/water": {
+      "files": 94,
+      "sha256": "e5ff98f39298af62ad003ff1a9a84a6eb5deb71ca0e3f2915e28d595e3e5b388",
+      "receipt": "5659adbcb9c17903a21b691408915f118ed7d317f0b5034e5293924c86127703"
+    },
+    "failed_water": {
+      "receipt": "6a2c6d01f62b58a4eedb1a9d69f777c593ffc59a1150841b27e2e555c98312a6",
+      "original_error": "6b3faf10b1b95d6c698539fc1877d861913cc58c63b5ef11312b74da45b7bb44"
+    },
+    "native": {
+      "files": 29,
+      "sha256": "3daf2f94710c47e39e6adc501b322d51d8c766b6ae51aee4d22a2f5b2e1ba868",
+      "record": "a630472a2cca74561ce6b89ef94c9b65d441a93bba05fadc0e1f5ee606b12f60"
+    },
+    "review": {
+      "files": 10,
+      "sha256": "06bd12838c75b775057ede3722ac5b9e1d4d6bb3561736f316e9eecebceb150d"
+    },
+    "prior_overlay": {
+      "files": 10,
+      "sha256": "0728bef19e01ce852d065b9b992f9623791e120b2a44cd784af2c900984a2ca3"
+    },
+    "screen/unchanged": {
+      "files": 6,
+      "sha256": "1603a7f565b4c969a76ac2f017cee89b96d738febab0676881d4260ac219cbc1"
+    },
+    "screen/tolerance": {
+      "files": 6,
+      "sha256": "bc56893bcd91d371fcb798d20f8be82e1bfcc9ee118a16c5d18f35d9565474a6"
+    },
+    "screen/scales": {
+      "files": 6,
+      "sha256": "d41af2692fe86c77fe1ba20809b258d3e1d31bb606bf1ab2f145683e07fccf95"
+    },
+    "screen/combined": {
+      "files": 6,
+      "sha256": "a9fe4ced11fa6ad5217905756223ad998bbeab2a8eb02e01f45b8d99c8205591"
+    },
+    "wet/rows76001-95500.zip": {
+      "rows": 19500,
+      "sha256": "ef5dbbcd150c726e607188b56b8b18bd27965910eb54009350d9bfeaf5bd9707",
+      "unpacked_sha256": "4224cf86be81020a3a8737dddeef528adf1427beecb8d9a3858b0568b8962577"
+    },
+    "wet/rows95501-115000.zip": {
+      "rows": 19500,
+      "sha256": "099704bb253bd6e9c1b3d6af4b24b14a7b95291a8573d5061b48344ae2fe8813",
+      "unpacked_sha256": "17135174e355c3bbbc5543166fc0a591086e99e8dd57ed47a9987e7c9aa2edb9"
+    }
+  },
+  "exclusions": [
+    "Raw host logs and runtime images",
+    "Private site checkout and keys",
+    "Local unredacted first-use failure"
+  ],
+  "whole_testbed_qualified": false,
+  "formal_rank": null
+}

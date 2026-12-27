@@ -1,6 +1,6 @@
 # PlantArena v1 delivery and acceptance
 
-22 December 2026 · Active programme · Local research release
+26 December 2026 · Research prototype · Whole-plant qualification pending
 
 A new researcher can describe a CPS incompletely, inspect a justified completion, run an appropriate simulator with a detector they own and independently reproduce the evaluation. The report tells them whether the conclusion changes across plausible completions, which assumptions matter, how much evidence is missing and what the result cost.
 
@@ -19,11 +19,11 @@ Status is conservative. Partial evidence is never a pass. Every row needs an own
 | ID | Required release evidence | Current basis and remaining gap |
 |---|---|---|
 | F1 Intake and completion | Ambiguous briefs, incompatible constraints, explicit units and alternatives survive round-trip. Show the cost of clarification and every assumption that changes an outcome. | The duration kit preserves explicit routing uncertainty and compares both layouts. Three failed guest calls, a manual clarification and the verbatim retry are archived. Broader equipment coverage and prospective first use remain open. |
-| F2 Executable generation | Generate real networks and cells from typed structure, check units, material reachability, schedules, clocks and instrumentation. Unsupported configurations get explicit reasons. | Split storage and elevated delivery differ in whether removing storage interrupts all service. The new family has 24 verified pairs. Unseen networks and fresh robot execution through the shared entry remain open. |
+| F2 Executable generation | Generate real networks and cells from typed structure, check units, material reachability, schedules, clocks and instrumentation. Unsupported configurations get explicit reasons. | The elevated family has 24 verified pairs. The guided launcher acquired a new robot pair and the recovery reader checked it. Unseen networks and fresh robot acquisition via the combined recovery command remain open. |
 | F3 Replaceability | Versioned interfaces cover plant, controller, detector, knowledge, threat scope, objective and judge. Test replacements through the same admission process. | Passive detector ABI exists. Existing profile and runner paths still need integration. |
 | F4 Defensive evaluation | A matched fixed exam and separately budgeted interactive diagnostics over reviewed simulation scenarios. Enforce observation, allowed operations and knowledge independently. | The larger local study assigned 33 fixed pairs and 19 separate diagnostic pairs, including one and two physical vetoes respectively. Elevated delivery is separate. Isolation, fresh confirmation, hidden assignments, clean calibration splits and side-channel tests remain open. |
 | F5 Independent evidence | Rebuild metric and eligibility results from native records. Detect mutated signals, identities, duplicated receipts, late results, missing steps, stale clocks and omitted failures. | Several independent readers exist. Connect their scope to one auditable report. |
-| G0–G2 Physics and custody | Full material-chain review, finite ingress, utilities, concentration and condensation, CIP, mass, species, energy and continuous body/lid custody through supported export. | The live05 ledger traces both recovered origins into both reactors. The 7,600 s archive verifies second thermal holds. Second release, filling and dry custody remain open. Three energy bounds have failed. |
+| G0–G2 Physics and custody | Full material-chain review, finite ingress, utilities, concentration and condensation, CIP, mass, species, energy and continuous body/lid custody through supported export. | The completed 11,500 s wet study traces both origins into both lines' second-batch collections. Three energy bounds failed. Dry custody and shipment are beyond this wet study. |
 | G3 Control and timing | Same causal clock, fresh controller updates, applied targets, bounded interlocks and restart. Include stationary, moving and loaded cases with matched budgets. | Stale ROS2 timing reproduced locally. Keep original deviations. Production hold and downstream quiet need separate evidence. |
 | G4–G5 Sustained operation and recovery | Meet all original sustained production, changeover, capacity, blockage, protection, paired fault and recovery gates. Freeze new claims before collecting data. | Native acquisition reached 56 deliveries with 54 conforming. Full independent verdict remains negative. |
 | G6–G7 Interfaces and reproducibility | Complete original gates, pinned dependencies, tested replacements, native normal and abnormal recordings, English walkthrough and report, RKA provenance and hash readback. | Existing recordings and checks are scoped to their original experiments. Assemble the release from eligible evidence only. |
@@ -43,6 +43,8 @@ The [stage review](EVALUATION_FRAMEWORK_STAGE_REVIEW_20261210_EN.md) and [valida
 At each milestone record the supporting evidence and remaining gaps here or in the linked evidence index. Move to the next unresolved dependency under the same goal. Failure of one simulator does not stop work on independent contracts, tests and offline validation. Never promote a result by changing its original threshold or relabelling captured data as fresh. A genuine authorization or missing external reference should be isolated to the dependent work.
 
 ## Evidence index
+
+- [December closeout](SERVICE_AND_WET_CLOSEOUT_20261226_EN.md) includes the cross-domain kit, 34 archived robot comparisons, first-use failures, a separate fresh robot pair, the terminal wet ledger and the four short numerical controls. Earlier checkpoint entries below retain their original observation horizons.
 
 - [User-facing pilot](../../sim/profile_demo/USER_GUIDE.md) and [design validation](evaluation-profile-v0.2/VALIDATION_AND_PROTOTYPE.md).
 - [Preserved S1 campaign verdict and diagnostic results](../scenarios/S1_DIAGNOSTICS_V2_20261220_EN.md).
