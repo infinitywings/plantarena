@@ -102,6 +102,13 @@ class Loading(unittest.TestCase):
 class RecordedCarriage(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        import sys
+        sys.path.insert(0, str(ROOT/'setup'))
+        try:
+            from replay_carriage_archive import historical_inputs
+        finally:
+            sys.path.pop(0)
+        cls.enterClassContext(historical_inputs(reader))
         cfg = reader.read(ROOT/reader.CONFIG)
         cls.packets, cls.wet = reader.source(cfg)
         cls.fixed = reader.station(cfg)

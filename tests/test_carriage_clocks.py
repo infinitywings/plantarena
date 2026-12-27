@@ -50,6 +50,8 @@ class CallbackEvidence(unittest.TestCase):
 
     @unittest.skipUnless((ROOT/'outputs/plantarena_diag_20261221/clocks01').is_dir(),'Local evidence host')
     def test_full_readback(self):
+        from replay_carriage_archive import historical_inputs
+        self.enterContext(historical_inputs(audit.baseline))
         report = audit.audit(ROOT/'outputs/plantarena_diag_20261221/clocks01')
         self.assertEqual(report,audit.read(ROOT/'docs/evidence/plantarena-diagnostic-20261221/carriage_review/clocks01.json'))
 

@@ -88,6 +88,11 @@ class Integration(unittest.TestCase):
                      and (POOL/'priming01/prime/native_line/line_res.csv').is_file(),
                      'requires four native carriage variants and wet evidence')
 class NativeEvidence(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from replay_carriage_archive import historical_inputs
+        cls.enterClassContext(historical_inputs(reader.baseline))
+
     def test_solver_or_scene_change(self):
         original = (POOL/'carriage01/scene.usda').read_text(encoding='utf8')
         variant = (POOL/'variants01/TGS_position/scene.usda').read_text(encoding='utf8')

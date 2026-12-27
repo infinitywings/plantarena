@@ -125,6 +125,8 @@ def complete(name):
 class Native(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        from replay_carriage_archive import historical_inputs
+        cls.enterClassContext(historical_inputs(audit.rigid))
         folder = POOL/'live01'
         cls.frames = list(audit.lines(folder/'frames.jsonl'))
         cls.receipts = list(audit.lines(folder/'receipts.jsonl'))
