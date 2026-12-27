@@ -1,0 +1,64 @@
+{
+  "verified": true,
+  "scope": "Same DryTwin recomputed from archived register inputs, no new simulation.",
+  "through_s_scans": 1156,
+  "prefix_only": true,
+  "dry_transactions": 5780,
+  "coupled_wet_transactions": 1156,
+  "prejoin_sha256": "9e66816baa3f676f352608e1648abfd3a13b713167f34abadf258fc8923d645a",
+  "wet_trace_sha256_chain": "367bf7bc3ac4152cbfbf14929b682ca389432ee98b5b77fbdba6e9db1b1ac487",
+  "dry_trace_sha256_chain": "524585a5f047b9ad94bbd5cb00fab2e79de4380a68ac7a6ac6a6b6d884174559",
+  "dry_source": "journal",
+  "reader_sha256": "1d869ffee5bec4bf2be1dacef630762bcebb1befb1785a6601e2d7160380821b",
+  "manifest_sha256": "76fea51b6e27a55b4ef2fa03499a9f8bf33c5498b98fee135747e0a52f2087b6",
+  "program_sha256": "358ac252dbe9050dbe1947088955505867974047f1434c450f4ced9c6fcd2077",
+  "collector_phase_changes": [
+    [
+      0,
+      1
+    ],
+    [
+      20,
+      2
+    ],
+    [
+      110,
+      3
+    ],
+    [
+      170,
+      4
+    ],
+    [
+      200,
+      5
+    ],
+    [
+      295,
+      6
+    ]
+  ],
+  "pump_strokes": 95,
+  "clearance_dry_tick": 17760,
+  "first_ext_b_dry_tick": 17760,
+  "b_package_grants": [
+    {
+      "item": "B000",
+      "wet_tick": 29981,
+      "dry_tick": 39780
+    }
+  ],
+  "stop_transitions": [
+    {
+      "tick": 30,
+      "state": 0,
+      "filler": "IDLE",
+      "item": null
+    }
+  ],
+  "stop_events": [],
+  "formal_rank": null,
+  "customer_release": false,
+  "actual_new_physical_pairs": 0,
+  "whole_testbed_qualified": false
+}

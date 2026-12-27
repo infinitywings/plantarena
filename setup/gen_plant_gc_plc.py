@@ -98,7 +98,17 @@ def main():
     p.add_argument('--manifest', type=Path)
     p.add_argument('--plan', type=Path)
     p.add_argument('--order-count', type=int)
+    p.add_argument('--source-dir',type=Path,help='Fresh isolated plant_gc directory below outputs')
     a = p.parse_args()
+    out=OUTPUT
+    constants_path=CONSTANTS
+    if a.source_dir:
+        directory=a.source_dir.resolve()
+        if directory.name!='plant_gc' or not directory.is_relative_to((ROOT/'outputs').resolve()):
+            raise ValueError('Use an isolated plant_gc directory below outputs')
+        directory.mkdir(parents=True,exist_ok=False)
+        out=directory/'PlantControl.st'
+        constants_path=directory/'plan_constants.json'
     if a.manifest:
         m, src = json.loads(a.manifest.read_text()), a.manifest.absolute()  # S1 W4: absolute(), not resolve(): a junctioned outputs dir stays inside ROOT
         # Goal 2 M1e-a (docs/scenarios/S1_M1EA_SMOKE_20261204_EN.md): S1 W4 removed the order count baked into the dry
@@ -122,8 +132,8 @@ def main():
     left = re.findall(r'\{\{\w+\}\}|\$[a-zA-Z0-9_]+\$', text)
     if left:
         raise ValueError(f'unresolved placeholders: {left[:5]}')
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(text, encoding='utf-8', newline='\n')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text, encoding='utf-8', newline='\n')
     strip = lambda plan: {k: v for k, v in plan.items() if k not in ('maximum_simulation_s', 'maximum_wall_s')}
     h = lambda x: hashlib.sha256(json.dumps(x, sort_keys=True).encode()).hexdigest()
     keys = json.loads((ROOT / 'plc/plant/plan_constants.json').read_text())['plan_sha256']
@@ -139,7 +149,7 @@ def main():
                                             'appended_words': {n: f'%{k}{a + c1.OFFSETS[k]}' for n, k, a in c1.RELEASE_HOLD_WORDS}},
               'w5_planned_stop': pstop and {**pstop, 'head_quiet': list(HEAD_QUIET),
                                             'appended_words': {n: f'%{k}{a + c1.OFFSETS[k]}' for n, k, a in c1.PSTOP_WORDS}}}
-    CONSTANTS.write_text(json.dumps(record, indent=2), encoding='utf-8')
+    constants_path.write_text(json.dumps(record, indent=2), encoding='utf-8')
     print(json.dumps({k: record[k] for k in ('program_sha256', 'base_program_sha256', 'order_count')}, indent=2))
 
 

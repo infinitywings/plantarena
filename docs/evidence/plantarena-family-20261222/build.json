@@ -1,0 +1,20 @@
+{
+  "admitted": false,
+  "bundle": "PlantArena-family-source.zip",
+  "bundle_sha256": "ed341597acf94503c7a4c1099c43bbe0adca9b9315c10f5f7d66fa718df6e735",
+  "bytes": 397332,
+  "formal_rank": null,
+  "lock_sha256": "aaec4bdd24f7dac7ec5ccefe7877b9cf79c41981325dec45e55c779e3f18f459",
+  "members": 70,
+  "native_robot": false,
+  "parent_bundle_sha256": "d3937010cd82063f89336f0e77153e307385b5a6b3c7e268ee6b613d4d14373b",
+  "registered_plan_sha256": "63399698e2d6ae053e87a6b54c40019725a5391f758f3f9c9e57b892f52eb893",
+  "registered_sources": 52,
+  "separate_engine_sha256": "2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343",
+  "solver_binaries_included": 0,
+  "sources_sha256": "399279e00724d8d414566b2ff0ff7c2a2c68f2fd7a89cca6a74bcb663d006b2b",
+  "studies_included": 0,
+  "third_party_notices": 54,
+  "version": "plantarena.water_family.source.v1",
+  "wheels_included": 0
+}

@@ -1,0 +1,43 @@
+{
+  "version": "s1.prime_carriage.v1",
+  "scope": "isolated_isaac_wet_replay",
+  "physics_hz": 120,
+  "end_frame": 2880,
+  "clock_tolerance_s": 0.000001,
+  "base_m": [
+    3.15,
+    -1.02,
+    0.92
+  ],
+  "stroke_m": 0.27,
+  "outer_m": [
+    0.092,
+    0.112,
+    0.05
+  ],
+  "wall_m": 0.002,
+  "tare_kg": 0.12,
+  "capacity_kg": 0.35,
+  "minimum_density_kg_m3": 990,
+  "arrival_frame": 216,
+  "return_start_frame": 2400,
+  "return_end_frame": 2712,
+  "parked_deadline_frame": 2760,
+  "position_tolerance_m": 0.002,
+  "stationary_m_s": 0.005,
+  "speed_limit_m_s": 0.35,
+  "mirror_tolerance_m": 0.000001,
+  "mass_tolerance_kg": 0.000002,
+  "stiffness_N_m": 5000,
+  "damping_N_s_m": 100,
+  "force_limit_N": 15,
+  "join_tick": 29318,
+  "first_cup_tick": 29368,
+  "clearance_tick": 29518,
+  "source": "outputs/plantarena_diag_20261221/priming01",
+  "audit_sha256": "ad80551cab5e2b444d60af2daf2041b884a4cf55eed0b7dc881d7cff472351ad",
+  "ledger_sha256": "053d614e998739806d6818f50d5b2f58a6e04f339a9486980c2ce27b74311946",
+  "geometry": "outputs/s1_release_20261221/trial01/short/run01/attempt_1/mechanisms.json",
+  "geometry_sha256": "44cb2fd54f1a609a0ece1331dbf571230b6f4660f738b57f9d97dd09266a0ad0",
+  "basis": "Hollow vessel driven by a world-fixed prismatic joint using the S1 station force limit and gains. Fixed raised nozzle and open side rollers. Outer dimensions and tare are development assumptions. Recorded wet increments update rigid mass properties every 12 steps. The minimum density gives a conservative liquid height. No actual dry station, moving hoses, PLC, plumbing, certified freeboard or slosh dynamics."
+}

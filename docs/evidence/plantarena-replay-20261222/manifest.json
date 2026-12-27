@@ -1,0 +1,41 @@
+{
+  "version": "plantarena.checkout.v1",
+  "source": {
+    "README.md": "d23b126ef61e4d623f6e80839e5f5aff3ab9fe1a00f403a1b1f987d9cda57664",
+    "docs/research/CHECKOUT_REPLAY_20261222_EN.md": "e38f26bb20dbb9cc97c60f7940a00cf89670d571f556678dc523ff87511dbc8a",
+    "tests/test_water_checkout_replay.py": "6744ccb9525df14400aaf44bccf6e8a2fc9a98cad370f7aed7557fe3e6aa0c55",
+    "distribution/plantarena-local/exam/REPLAY.md": "7ea1a407e1515ca8cee1ad1730b77da3e7b7e3244b9b7d2adb6543056c68d67c",
+    "distribution/plantarena-local/exam/replay_water.py": "6099d513a0f43824e3fc9f395196f592712c3ce57e27a87bd316a6face411ec3",
+    "distribution/plantarena-local/exam/replay-py312.txt": "741dab30b282b365c6186def4c50800480a9dfa709d49ba76fb7a489c0ea51af"
+  },
+  "files": {
+    "alternative.json": "72b92c1b095c20cafa82bea2910dd1f8848ed422f9d0c74c1dbadf5309a4799f",
+    "crlf.json": "0b133be650bb9bce8e81762f09e2bf48346459c55576abd4d3c656cbb2f62dba",
+    "lf.json": "c3c8f7420677c3f115c47fc0456cd01f09a1d53df124d80b04c10517fcfabc8a",
+    "original-receipt.json": "5975f2a96f9fd26da3258cdb65431ce97c97876a335fc809b2baa78d9751bbd2",
+    "water-pairs.zip": "ff00d3e4e42c695778b7b44ce6fca8662c0b410caac9b334057e6914fb947c30",
+    "candidate_crlf/plan.json": "56516c5fd9d4f04df9f144d486458c6c47cfc6b861dcc2a1e4c8b2cccd69aaa7",
+    "candidate_crlf/receipt.json": "b818b8a301e282d4ab1248754f4878358fb062eb6b0df6383f5174132dd40672",
+    "candidate_crlf/replay.json": "b747fa561cc75ec2dcc33b5c5ee4cecec1acf3bdc5c9a242d47c5d58190f5d80",
+    "candidate_crlf/report.json": "5c04d1b20cc990b61c9ff518071bf9aa23c75273b0c3db902916bd70bc462a75",
+    "default_crlf/plan.json": "2ee32c2f11b3c4b3cbf311763a1a9202d033d256b3373106536a64fa9441ef59",
+    "default_crlf/receipt.json": "e17be0863ee08bc81d529e8596eae20389d2d35cb64e34326c5f3b929c2b146b",
+    "default_crlf/replay.json": "8251f83a9c91b4f42985724e823e6b0faf210fb5161241b4f2f0a6f74c69a6ff",
+    "default_crlf/report.json": "87c86dfa6d10a93a606198cc46c9b4ad33af82f9b138b7c941a413ab4c2a8836",
+    "default_lf/plan.json": "2ee32c2f11b3c4b3cbf311763a1a9202d033d256b3373106536a64fa9441ef59",
+    "default_lf/receipt.json": "dc786f627909c2fbacf1a5a012c983b6151cd6501727bfc6c7d8574d714b7960",
+    "default_lf/replay.json": "7eb95e77eefa111a0a013f44246d6bf6242af9669f4d83f82a8299c9dd975262",
+    "default_lf/report.json": "87c86dfa6d10a93a606198cc46c9b4ad33af82f9b138b7c941a413ab4c2a8836"
+  },
+  "original_source": "4b99e7a6d26543415ab3e2a8232e3c619a2f46b1",
+  "original_matches_per_default": 38,
+  "physical_acquisitions": 0,
+  "admitted": false,
+  "formal_rank": null,
+  "host_count": 1,
+  "inputs": "Existing paired water simulations only",
+  "procedural_failures": [
+    "No site packages: jsonschema missing at freeze",
+    "Temporary pip target refused in first Windows sandbox attempt"
+  ]
+}

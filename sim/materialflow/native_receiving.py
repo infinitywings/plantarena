@@ -9,6 +9,7 @@ import numpy as np
 from pxr import Gf,UsdGeom,UsdPhysics,UsdShade,PhysxSchema
 from .dry_chain import BeltDrive,ZoneReading
 from .receiving import topology,EntryReading
+from .zone_visibility import overlaps_zone
 
 
 class OutboundScene:
@@ -61,12 +62,13 @@ class OutboundScene:
                 lo,hi=b['aabb_min_world_m'],b['aabb_max_world_m'];pos=b['position_world_m']
                 lane=(lo[0]>=zone.y-zone.width/2 and hi[0]<=zone.y+zone.width/2 and abs(lo[2]-zone.deck_z)<.005)
                 if not lane:continue
-                if hi[1]>y0 and lo[1]<y1:present.append(uid)
+                local=overlaps_zone(lo[1],hi[1],y0,y1)
+                if local:present.append(uid)
                 load=sum(b[group].get('OUTBOUND:'+zone.id,[0,0,0])[2] for group in ('handling_contact_forces_N','friction_forces_N'))/p['gravity_m_s2'];loads[uid]=load
                 if lo[1]>y0+.015 and hi[1]<y1-.015 and load>.1:full.append(uid)
                 if abs(pos[1]-(-zone.stop_x-p['encoder_anchor_distance_m']))<=.006:approach.append(uid)
                 if uid in full and abs(pos[1]+zone.stop_x)<=.015:seated.append(uid)
-                if math.sqrt(sum(v*v for v in b['velocity'][:3]))<=p['minimum_stationary_speed_m_s']:stopped.append(uid)
+                if local and math.sqrt(sum(v*v for v in b['velocity'][:3]))<=p['minimum_stationary_speed_m_s']:stopped.append(uid)
             drive=self.drives[zone.id]
             images[zone.id]=ZoneReading(tuple(present),tuple(full),tuple(approach),tuple(seated),tuple(stopped),drive.encoder,drive.speed,True)
             if zone.id==self.paths[zone.lane][0]:

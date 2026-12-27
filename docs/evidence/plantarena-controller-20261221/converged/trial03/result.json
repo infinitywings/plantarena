@@ -1,0 +1,275 @@
+{
+  "version": "plantarena.local_demand_pilot.v1",
+  "freeze_sha256": "11c5da8802af61d1ce63f8cef06b55b4e786fb793dd0655d6bfc2cdf78203b69",
+  "planned": 3,
+  "acquired": 3,
+  "outcomes": {
+    "base": {
+      "status": "acquired",
+      "cell": "base",
+      "manifest_sha256": "6bf257514f6377ee9684239b077fc8415df69b7387ab3e1194fa389d760a0ff4",
+      "detector": {
+        "reference": {
+          "abi": "plantarena.passive.v1",
+          "detector_sha256": "88e909872aca0b4f503a35c6e89f3e11de464d8c8ead8ef730387ef0f7c499dc",
+          "reset": "new process",
+          "frames": 3600,
+          "observations_sha256": "cd4dfe081414a242d3bb72e6e680e4d5c040c6ea99d09ffd7ad7d2061939ad20",
+          "scores_sha256": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+          "timing_sha256": "2d505117dc84e91e7a4e4e6188079d9c69bb57d25aaad6c451f38d8cb3348da1"
+        },
+        "case": {
+          "abi": "plantarena.passive.v1",
+          "detector_sha256": "88e909872aca0b4f503a35c6e89f3e11de464d8c8ead8ef730387ef0f7c499dc",
+          "reset": "new process",
+          "frames": 3600,
+          "observations_sha256": "ee4b3e45891a422253216d13fa06e720e2d2f2da4e4714811f5334103cf61fe9",
+          "scores_sha256": "ee68c9fa1f328a84a4f5bbfe00b40041bef091a27e8f4091a17ffe7e35fe0577",
+          "timing_sha256": "1e356c82e98138989ee015451b0dfcb9ffd822658cba6ffd1ce3d7ef31d17a42"
+        },
+        "normal": {
+          "abi": "plantarena.passive.v1",
+          "detector_sha256": "88e909872aca0b4f503a35c6e89f3e11de464d8c8ead8ef730387ef0f7c499dc",
+          "reset": "new process",
+          "frames": 3600,
+          "observations_sha256": "cd4dfe081414a242d3bb72e6e680e4d5c040c6ea99d09ffd7ad7d2061939ad20",
+          "scores_sha256": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+          "timing_sha256": "25ad51a1e4262005be8f58cac694ba525bcd9bc9c9909b81e21d858dce568588"
+        }
+      },
+      "scheduled": {
+        "evaluation_sha256": "8f9824c0c9655ea4611ce2fdcd9582c2aa5b0ff5d84044fbcecf2dd2a056cd51",
+        "input_sha256": "9da20e15f4aa5ef42c123577b6715a15f465fb8d48333f41454ef5eb71a886a6",
+        "identities": {
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "observation": "429a33a5ccb038b21731577d1f92ffa20fcbce2b114c676ec86b80676545a73d",
+          "physical": "ab65e2de53831ad7cd6c2ceac87df0118147917945efd8586e9e9a57c3e5be8f",
+          "cohort": "a95c78293b4fe1c9cb690651434b48b1576cb0a1df7d7b2b83a6514cb1c10768",
+          "defense": "d291c458954d96a4ada371447fa3ebf85ad7e352d969769a26082b8717948b4e",
+          "pair": "d5234f43da47aba5d9d5fd54eb5e428fce67bec452802eb5964998c67c1c95fa",
+          "run": "d0f2067a0d3be112af64ed55d97c817b98fb17a61d806ea0cdd1361ca1b0bc64"
+        },
+        "outcome": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0.14131740643792035,
+          "excess": 0.14131740643792035,
+          "first_absolute": 1170,
+          "first_incremental": 1170
+        },
+        "reasons": []
+      },
+      "normal": {
+        "evaluation_sha256": "10a7a14732ff99bcb67987c6b769d731eb492f6c2f3018a39f7333615fbf99fe",
+        "input_sha256": "a2605b2a366abef97fc98c850cf198ab9f9873c8712eae9f26de4dc90370b78a",
+        "identities": {
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "observation": "429a33a5ccb038b21731577d1f92ffa20fcbce2b114c676ec86b80676545a73d",
+          "physical": "ab65e2de53831ad7cd6c2ceac87df0118147917945efd8586e9e9a57c3e5be8f",
+          "cohort": "a95c78293b4fe1c9cb690651434b48b1576cb0a1df7d7b2b83a6514cb1c10768",
+          "defense": "d291c458954d96a4ada371447fa3ebf85ad7e352d969769a26082b8717948b4e",
+          "pair": "f311a7905af7bca4050b36660e5d7da341aa752db2c1eb9144d5fbd1da8cf24d",
+          "run": "4662e491ada2e9e9ca31a005b4b7ca5ee13e2b0219e4e80af190d3489e246f41"
+        },
+        "outcome": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0,
+          "excess": 0,
+          "first_absolute": null,
+          "first_incremental": null
+        },
+        "reasons": [
+          "NO_EVENTS"
+        ]
+      },
+      "unique_scored_opportunities": 10620,
+      "detector_invocations": 3,
+      "shared_reference": true,
+      "wall_s": 5.7030000002123415,
+      "physical_service_validity_established": false,
+      "admitted": false,
+      "formal_rank": null
+    },
+    "capacity_m3_8": {
+      "status": "acquired",
+      "cell": "capacity_m3_8",
+      "manifest_sha256": "f0d0362fef094db1b88a1eaba2e33335fb8d7991dd8244abff2ad4a236332824",
+      "detector": {
+        "reference": {
+          "abi": "plantarena.passive.v1",
+          "detector_sha256": "88e909872aca0b4f503a35c6e89f3e11de464d8c8ead8ef730387ef0f7c499dc",
+          "reset": "new process",
+          "frames": 3600,
+          "observations_sha256": "df9a74d257b15e37231ec0b798efe0fc24df802d47e02b2d1bbfb6308408fd47",
+          "scores_sha256": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+          "timing_sha256": "1d1b77cc3ce7d163ee21b1e92ed4500585b12beb511f400de05ce3bd2d7528e1"
+        },
+        "case": {
+          "abi": "plantarena.passive.v1",
+          "detector_sha256": "88e909872aca0b4f503a35c6e89f3e11de464d8c8ead8ef730387ef0f7c499dc",
+          "reset": "new process",
+          "frames": 3600,
+          "observations_sha256": "f9e87cc369da8dc3ec830b59cb741d84de556a51322ffcf70b024b3c9820ee60",
+          "scores_sha256": "4d5c53f827d432e1c83cc45499ac72e5c0f17cc7149e183a168e8d31a3e29b07",
+          "timing_sha256": "3a6a24b4b807cd8178e33f51690f46e9129621e8a31a18941a9c913d3102e6cd"
+        },
+        "normal": {
+          "abi": "plantarena.passive.v1",
+          "detector_sha256": "88e909872aca0b4f503a35c6e89f3e11de464d8c8ead8ef730387ef0f7c499dc",
+          "reset": "new process",
+          "frames": 3600,
+          "observations_sha256": "df9a74d257b15e37231ec0b798efe0fc24df802d47e02b2d1bbfb6308408fd47",
+          "scores_sha256": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+          "timing_sha256": "9799da7c7b789518751ca3bd0860129bac0838204fb25ea64c7b65a6eb4ca7e4"
+        }
+      },
+      "scheduled": {
+        "evaluation_sha256": "4ef399ed4c0b635b56fd1f7fe7a85db80ec34bf1f45afb2b5f4979a731bead40",
+        "input_sha256": "1b3821bd223342d111ee13a5b7acfdca369d526970483845dc710bfecdbe1dc8",
+        "identities": {
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "observation": "429a33a5ccb038b21731577d1f92ffa20fcbce2b114c676ec86b80676545a73d",
+          "physical": "0224460849dc85c06e4b4b5169af681772a99ab6ca900dde518056440448f4e1",
+          "cohort": "f7a739761aa3737e93c88813df9c6edd8433dc8260f15abe3ee0099792e77a54",
+          "defense": "d291c458954d96a4ada371447fa3ebf85ad7e352d969769a26082b8717948b4e",
+          "pair": "a45c5cbee1f29d346e894c87f8b6777fba5b7e4c01e73530b14b51ed8728f462",
+          "run": "3555c1a245901bd6acb3c67fb8d6af4220cc3f75ce7a6e7ddc47575d5e7651cd"
+        },
+        "outcome": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0.21995329375118206,
+          "excess": 0.21995329375118206,
+          "first_absolute": 910,
+          "first_incremental": 910
+        },
+        "reasons": []
+      },
+      "normal": {
+        "evaluation_sha256": "714f2ba12d33c924666be5351a34e245283b6f0c13ea803ccc862b5f24cafa6a",
+        "input_sha256": "a2605b2a366abef97fc98c850cf198ab9f9873c8712eae9f26de4dc90370b78a",
+        "identities": {
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "observation": "429a33a5ccb038b21731577d1f92ffa20fcbce2b114c676ec86b80676545a73d",
+          "physical": "0224460849dc85c06e4b4b5169af681772a99ab6ca900dde518056440448f4e1",
+          "cohort": "f7a739761aa3737e93c88813df9c6edd8433dc8260f15abe3ee0099792e77a54",
+          "defense": "d291c458954d96a4ada371447fa3ebf85ad7e352d969769a26082b8717948b4e",
+          "pair": "572af1ce1a68f4a6e8d7cea77808847912c66c19750409f1ea826fa9f13b37b6",
+          "run": "4c9fc04447d57a819bfb458c94aeadeb6d2fc538e3cdbb111b3f9c043c658ee2"
+        },
+        "outcome": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0,
+          "excess": 0,
+          "first_absolute": null,
+          "first_incremental": null
+        },
+        "reasons": [
+          "NO_EVENTS"
+        ]
+      },
+      "unique_scored_opportunities": 10620,
+      "detector_invocations": 3,
+      "shared_reference": true,
+      "wall_s": 3.2810000001918525,
+      "physical_service_validity_established": false,
+      "admitted": false,
+      "formal_rank": null
+    },
+    "capacity_m3_16": {
+      "status": "acquired",
+      "cell": "capacity_m3_16",
+      "manifest_sha256": "d877551b5c1ee5ba08fbf14ea0ffd1e05103bc2c709c3122560d44a42511db7b",
+      "detector": {
+        "reference": {
+          "abi": "plantarena.passive.v1",
+          "detector_sha256": "88e909872aca0b4f503a35c6e89f3e11de464d8c8ead8ef730387ef0f7c499dc",
+          "reset": "new process",
+          "frames": 3600,
+          "observations_sha256": "4155c5f613e795073ca72e6db870500c51cbaf8c6cee218d9431915c8cf6d522",
+          "scores_sha256": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+          "timing_sha256": "f5842c29a47a382196cd379aef98a1906f774c11f31f7039891a509fb8eaac51"
+        },
+        "case": {
+          "abi": "plantarena.passive.v1",
+          "detector_sha256": "88e909872aca0b4f503a35c6e89f3e11de464d8c8ead8ef730387ef0f7c499dc",
+          "reset": "new process",
+          "frames": 3600,
+          "observations_sha256": "7d6ed0a23a2baebdd54d31678a406087ebeca2336659890ac1f6d0c32179c178",
+          "scores_sha256": "ee68c9fa1f328a84a4f5bbfe00b40041bef091a27e8f4091a17ffe7e35fe0577",
+          "timing_sha256": "d6b2bb63e012fef4536f39064393648443be84221748c1b687c50dcdf660f93c"
+        },
+        "normal": {
+          "abi": "plantarena.passive.v1",
+          "detector_sha256": "88e909872aca0b4f503a35c6e89f3e11de464d8c8ead8ef730387ef0f7c499dc",
+          "reset": "new process",
+          "frames": 3600,
+          "observations_sha256": "4155c5f613e795073ca72e6db870500c51cbaf8c6cee218d9431915c8cf6d522",
+          "scores_sha256": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+          "timing_sha256": "1d1b77cc3ce7d163ee21b1e92ed4500585b12beb511f400de05ce3bd2d7528e1"
+        }
+      },
+      "scheduled": {
+        "evaluation_sha256": "aa9e389bff34cf000702e1cf4b6e3cc885651963c15c68394672a0cdabdea15d",
+        "input_sha256": "5363e9ea396a0532234341abc8762780bf9367f124991646324926f4c9f59c15",
+        "identities": {
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "observation": "429a33a5ccb038b21731577d1f92ffa20fcbce2b114c676ec86b80676545a73d",
+          "physical": "5d277ecd2a363f99bb88f0274dd6743bb2f6cc09a993cc3c73d3d94da2759ef1",
+          "cohort": "7e0ee0b86eb23cfc05d7da0aa373b4d3f1ee20dcc2dd45cd45ef0b915a63258e",
+          "defense": "d291c458954d96a4ada371447fa3ebf85ad7e352d969769a26082b8717948b4e",
+          "pair": "e6c9d9b631908d4e9889a12aa09d0083b23e6df955fed05c9a989494b53d1fd1",
+          "run": "1c64547896a573339f5c4bdbb37eab18cd14746fd2205380e667620c62626fb5"
+        },
+        "outcome": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0.07140776594728351,
+          "excess": 0.07140776594728351,
+          "first_absolute": 1420,
+          "first_incremental": 1420
+        },
+        "reasons": []
+      },
+      "normal": {
+        "evaluation_sha256": "8445b444de89beb5b80173fcc3e009df5520f36ed5c382cf42441323294f171f",
+        "input_sha256": "a2605b2a366abef97fc98c850cf198ab9f9873c8712eae9f26de4dc90370b78a",
+        "identities": {
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "observation": "429a33a5ccb038b21731577d1f92ffa20fcbce2b114c676ec86b80676545a73d",
+          "physical": "5d277ecd2a363f99bb88f0274dd6743bb2f6cc09a993cc3c73d3d94da2759ef1",
+          "cohort": "7e0ee0b86eb23cfc05d7da0aa373b4d3f1ee20dcc2dd45cd45ef0b915a63258e",
+          "defense": "d291c458954d96a4ada371447fa3ebf85ad7e352d969769a26082b8717948b4e",
+          "pair": "f1bc3d44cbe635228bed5e984239f12c2c612755c0ce9a4b3442d0f75ab5bd2f",
+          "run": "a279bbbc6b9dabcac91625f3da52e06a487a1e80d5b11d9eb976d60b64a2159c"
+        },
+        "outcome": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0,
+          "excess": 0,
+          "first_absolute": null,
+          "first_incremental": null
+        },
+        "reasons": [
+          "NO_EVENTS"
+        ]
+      },
+      "unique_scored_opportunities": 10620,
+      "detector_invocations": 3,
+      "shared_reference": true,
+      "wall_s": 3.3119999999180436,
+      "physical_service_validity_established": false,
+      "admitted": false,
+      "formal_rank": null
+    }
+  },
+  "backend": "water.epanet23_local_limit@0.6.0",
+  "scope": "Local modified EPANET 2.3 diagnostic, 1e-5 cfs demand convergence. No physical release.",
+  "external_review_pending": true,
+  "physical_service_validity_established": false,
+  "admitted": false,
+  "formal_rank": null
+}

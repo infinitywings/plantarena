@@ -1,0 +1,134 @@
+{
+  "verified": true,
+  "scope": "Same DryTwin recomputed from archived register inputs, no new simulation.",
+  "through_s_scans": 6792,
+  "prefix_only": false,
+  "dry_transactions": 33960,
+  "coupled_wet_transactions": 6792,
+  "prejoin_sha256": "9e66816baa3f676f352608e1648abfd3a13b713167f34abadf258fc8923d645a",
+  "wet_trace_sha256_chain": "98b99c8f385d5673a173b189b909f8c945369952279ae5363e482d83d6f18de1",
+  "dry_trace_sha256_chain": "11422b6d94c06a95add69c1a192564c0d9296bd09f735aa1001ff28d1ad9c023",
+  "dry_source": "trace+journal",
+  "reader_sha256": "1d869ffee5bec4bf2be1dacef630762bcebb1befb1785a6601e2d7160380821b",
+  "manifest_sha256": "c5f20e8539bd237e91e58875a99c798ffed6bdfef52d13c35833e6422f1d2318",
+  "program_sha256": "358ac252dbe9050dbe1947088955505867974047f1434c450f4ced9c6fcd2077",
+  "collector_phase_changes": [
+    [
+      0,
+      1
+    ],
+    [
+      20,
+      2
+    ],
+    [
+      110,
+      3
+    ],
+    [
+      170,
+      4
+    ],
+    [
+      200,
+      5
+    ],
+    [
+      295,
+      6
+    ]
+  ],
+  "pump_strokes": 95,
+  "clearance_dry_tick": 17760,
+  "first_ext_b_dry_tick": 17760,
+  "b_package_grants": [
+    {
+      "item": "B000",
+      "wet_tick": 29981,
+      "dry_tick": 39780
+    },
+    {
+      "item": "B001",
+      "wet_tick": 30685,
+      "dry_tick": 82020
+    },
+    {
+      "item": "B002",
+      "wet_tick": 31393,
+      "dry_tick": 124500
+    },
+    {
+      "item": "B003",
+      "wet_tick": 32106,
+      "dry_tick": 167280
+    },
+    {
+      "item": "B004",
+      "wet_tick": 32822,
+      "dry_tick": 210240
+    },
+    {
+      "item": "B005",
+      "wet_tick": 33542,
+      "dry_tick": 253440
+    }
+  ],
+  "stop_transitions": [
+    {
+      "tick": 30,
+      "state": 0,
+      "filler": "IDLE",
+      "item": null
+    },
+    {
+      "tick": 240000,
+      "state": 1,
+      "filler": "DONE",
+      "item": "B004"
+    },
+    {
+      "tick": 400830,
+      "state": 2,
+      "filler": "IDLE",
+      "item": null
+    },
+    {
+      "tick": 406830,
+      "state": 3,
+      "filler": "IDLE",
+      "item": null
+    },
+    {
+      "tick": 406890,
+      "state": 0,
+      "filler": "IDLE",
+      "item": null
+    }
+  ],
+  "stop_events": [
+    {
+      "tick": 240000,
+      "event": "stop_issued",
+      "seq": 1,
+      "cmd": 1
+    },
+    {
+      "tick": 400830,
+      "event": "stopped"
+    },
+    {
+      "tick": 406830,
+      "event": "resume_issued",
+      "seq": 2,
+      "cmd": 2
+    },
+    {
+      "tick": 406890,
+      "event": "resumed"
+    }
+  ],
+  "formal_rank": null,
+  "customer_release": false,
+  "actual_new_physical_pairs": 0,
+  "whole_testbed_qualified": false
+}

@@ -1,0 +1,344 @@
+{
+  "version": "plantarena.water.hydraulic_graph.v1",
+  "backend": "water.epanet_typed_reserve@0.5.0",
+  "reserve_join": "downstream",
+  "lineage_root": "water.split_storage@0.3.0",
+  "parent_plan_id": "32918589f404313277f4fb4a8ef74ce9a478aa0e57d393b3d473fadd412af7de",
+  "parent_profile_sha256": "9a52a6fb255ad68654b2b72b5cdc5829ec042194b50cb1740f5cfb85d8cd619c",
+  "reason": "Organizer sensitivity for an unspecified checked reserve connection. Hydraulic quantity only.",
+  "nodes": [
+    {
+      "id": "SOURCE",
+      "kind": "reservoir",
+      "parameters": {
+        "head": {
+          "value": 0,
+          "unit": "m"
+        }
+      }
+    },
+    {
+      "id": "PUMP_OUT",
+      "kind": "junction",
+      "parameters": {
+        "elevation": {
+          "value": 0.0,
+          "unit": "m"
+        }
+      }
+    },
+    {
+      "id": "MANIFOLD",
+      "kind": "junction",
+      "parameters": {
+        "elevation": {
+          "value": 0.0,
+          "unit": "m"
+        }
+      }
+    },
+    {
+      "id": "CUSTOMER",
+      "kind": "customer",
+      "parameters": {
+        "elevation": {
+          "value": 0.0,
+          "unit": "m"
+        },
+        "demand": {
+          "value": 0.00397,
+          "unit": "m3/s"
+        }
+      }
+    },
+    {
+      "id": "BUFFER",
+      "kind": "tank",
+      "parameters": {
+        "elevation": {
+          "value": 6.0,
+          "unit": "m"
+        },
+        "max_level": {
+          "value": 4.0,
+          "unit": "m"
+        },
+        "min_level": {
+          "value": 0.0,
+          "unit": "m"
+        },
+        "capacity": {
+          "value": 10.0,
+          "unit": "m3"
+        },
+        "initial_fraction": {
+          "value": 0.75,
+          "unit": "1"
+        }
+      }
+    },
+    {
+      "id": "RESERVE",
+      "kind": "reservoir",
+      "parameters": {
+        "head": {
+          "value": 7.6,
+          "unit": "m"
+        }
+      }
+    },
+    {
+      "id": "ENTRY",
+      "kind": "junction",
+      "parameters": {
+        "elevation": {
+          "value": 0.0,
+          "unit": "m"
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "PUMP",
+      "kind": "pump",
+      "from": "SOURCE",
+      "to": "PUMP_OUT",
+      "unit": "m3/s",
+      "parameters": {
+        "curve": [
+          {
+            "flow": {
+              "value": 0.0,
+              "unit": "m3/s"
+            },
+            "head": {
+              "value": 11.3,
+              "unit": "m"
+            }
+          },
+          {
+            "flow": {
+              "value": 0.004,
+              "unit": "m3/s"
+            },
+            "head": {
+              "value": 9.4,
+              "unit": "m"
+            }
+          },
+          {
+            "flow": {
+              "value": 0.009,
+              "unit": "m3/s"
+            },
+            "head": {
+              "value": 3.0,
+              "unit": "m"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "FILTER",
+      "kind": "filter",
+      "from": "PUMP_OUT",
+      "to": "MANIFOLD",
+      "unit": "m3/s",
+      "parameters": {
+        "length": {
+          "value": 15.0,
+          "unit": "m"
+        },
+        "diameter": {
+          "value": 0.12,
+          "unit": "m"
+        },
+        "roughness": {
+          "value": 120,
+          "unit": "1"
+        },
+        "minor_loss": {
+          "value": 3,
+          "unit": "1"
+        }
+      }
+    },
+    {
+      "id": "OUTLET",
+      "kind": "pipe",
+      "from": "MANIFOLD",
+      "to": "CUSTOMER",
+      "unit": "m3/s",
+      "parameters": {
+        "length": {
+          "value": 12.0,
+          "unit": "m"
+        },
+        "diameter": {
+          "value": 0.12,
+          "unit": "m"
+        },
+        "roughness": {
+          "value": 120,
+          "unit": "1"
+        },
+        "minor_loss": {
+          "value": 0.0,
+          "unit": "1"
+        }
+      }
+    },
+    {
+      "id": "RESERVE_PIPE",
+      "kind": "check_pipe",
+      "from": "RESERVE",
+      "to": "MANIFOLD",
+      "unit": "m3/s",
+      "parameters": {
+        "length": {
+          "value": 80.0,
+          "unit": "m"
+        },
+        "diameter": {
+          "value": 0.08,
+          "unit": "m"
+        },
+        "roughness": {
+          "value": 120,
+          "unit": "1"
+        },
+        "minor_loss": {
+          "value": 0.0,
+          "unit": "1"
+        }
+      }
+    },
+    {
+      "id": "RETURN",
+      "kind": "check_pipe",
+      "from": "BUFFER",
+      "to": "MANIFOLD",
+      "unit": "m3/s",
+      "parameters": {
+        "length": {
+          "value": 4.0,
+          "unit": "m"
+        },
+        "diameter": {
+          "value": 0.15,
+          "unit": "m"
+        },
+        "roughness": {
+          "value": 120,
+          "unit": "1"
+        },
+        "minor_loss": {
+          "value": 0.0,
+          "unit": "1"
+        }
+      }
+    },
+    {
+      "id": "BUFFER_PIPE",
+      "kind": "pipe",
+      "from": "MANIFOLD",
+      "to": "ENTRY",
+      "unit": "m3/s",
+      "parameters": {
+        "length": {
+          "value": 2.0,
+          "unit": "m"
+        },
+        "diameter": {
+          "value": 0.15,
+          "unit": "m"
+        },
+        "roughness": {
+          "value": 120,
+          "unit": "1"
+        },
+        "minor_loss": {
+          "value": 0.0,
+          "unit": "1"
+        }
+      }
+    },
+    {
+      "id": "CV_IN",
+      "kind": "check_pipe",
+      "from": "ENTRY",
+      "to": "BUFFER",
+      "unit": "m3/s",
+      "parameters": {
+        "length": {
+          "value": 2.0,
+          "unit": "m"
+        },
+        "diameter": {
+          "value": 0.15,
+          "unit": "m"
+        },
+        "roughness": {
+          "value": 120,
+          "unit": "1"
+        },
+        "minor_loss": {
+          "value": 0.0,
+          "unit": "1"
+        }
+      }
+    }
+  ],
+  "control": {
+    "sensor": "BUFFER",
+    "closed_link": "BUFFER_PIPE",
+    "close_level": {
+      "value": 3.8,
+      "unit": "m"
+    },
+    "open_level": {
+      "value": 3.5,
+      "unit": "m"
+    },
+    "scheduled_link": "PUMP",
+    "case_off_s": [
+      360,
+      1800
+    ]
+  },
+  "solver": {
+    "duration_s": 3600,
+    "step_s": 1,
+    "report_s": 1,
+    "rule_s": 1,
+    "model": "PDD",
+    "required_pressure": {
+      "value": 8.0,
+      "unit": "m"
+    },
+    "minimum_pressure": {
+      "value": 0.0,
+      "unit": "m"
+    },
+    "pressure_exponent": {
+      "value": 0.5,
+      "unit": "1"
+    },
+    "accuracy": 0.0001,
+    "inp_units": "LPS"
+  },
+  "public": {
+    "node": "BUFFER",
+    "observable": "stored_volume",
+    "unit": "m3",
+    "period_s": 1
+  },
+  "judge": {
+    "node": "CUSTOMER",
+    "requested": "base_demand",
+    "delivered": "demand",
+    "unit": "m3/s"
+  }
+}

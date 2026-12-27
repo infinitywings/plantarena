@@ -1,0 +1,267 @@
+{
+  "verified": true,
+  "build": {
+    "version": "0.1.0.dev5",
+    "old_wheel": "c815fe5f86483ea1697d9ac98564433f308282c3c66d61c6f88ec9e3401e2136",
+    "old_zip": "368634280a3df2d1157eaff914311c21f2196d1401a96348439b2a78d0365f50",
+    "bundle": "PlantArena-Local-dev5.zip",
+    "bundle_sha256": "2be46f44bf3dddcb0087daf39f8bae7439cedb5accfe6c56193bc6db52bf6b80",
+    "wheel": "plantarena_local-0.1.0.dev5-py3-none-any.whl",
+    "wheel_sha256": "87804ca419a25cb779977f216d8c80285c0d249a82c408ece73b8915fdff0c24",
+    "assets": 37,
+    "source_index": "2fc797abeb8e13f850eaf669b0a76bdb3da0ffe8dc8686c0a53141b281c31c39",
+    "unchanged_dev4_assets": 33,
+    "new_sources": {
+      "sim/profile_demo/intake_dev5.py": "c349ef8a7ba6c7732f197920d139b1c46f91c41c58c516a8966ebec874932be0"
+    },
+    "build_inputs": {
+      "build_dev5.py": "d4ea83f5764126066e7f9e4b2ec8050ff3a472178557f8be6eede66b0f460bfb",
+      "README.md": "d32e24ae2761c1d79c46c28b507803d9be27cb74559013fb60b317c4a051b8f3",
+      "install.py": "b44b6995506ac9700b59d3c2d065f052e4674684c1e3de53d6b6dbf061f492ee",
+      "requirements-win-py312.lock": "c37ed8660f864a0c6d8ddedb49dfe103c6422300a2ab5994fcef29d0f7772cf5"
+    }
+  },
+  "reader_sha256": "46b07d95b95fcb925262fed443adf317c4f8f692aca12f3ce6bef50f3634ea04",
+  "original_failures": {
+    "original_legacy_status": "unsupported",
+    "original_exit": 4,
+    "original_question": "The requested equipment or exclusion conflicts with this layout. Choose another validated model.",
+    "reformulated_legacy_status": "ready",
+    "reformulated_exit": 0,
+    "ambiguous_python_exit": 2,
+    "explicit_interpreter_exit": 0,
+    "evidence_sha256": {
+      "as-written.json": "76f863228cbe79fe671ce6a28ec8765923c1635aee0d26b88939bf1613ef6fec",
+      "changed.json": "9ee96b08f1809dde571e21e4652ab79294e679e99d8eaea8186d7830175992e7",
+      "explicit.json": "0747ab7ecbb86fe212cf52299fd6e214b67fe7a03adcadeb75fb49b25b143eea",
+      "original.json": "b2fccfba9e50fdfb51a91c2324c2fd5cd00a543a8e06c562046371aef22c0106",
+      "rephrased.json": "c385837dce32a99b58d1287d2b579491a2572a3ad063928b4dc29742c4024556",
+      "uv-default.json": "cdc2020094bbf8ff782a8ca653a6f8e068d19dc1fe985448881441eb07820624"
+    },
+    "install01_failure_sha256": "a0ef8ee9cb6fb46f7c02fd34bc8154ca51981f84226fad93545f65db207d9fc6",
+    "withdrawn_install_zip": "2ea0625fc62a6f93725711554e31f27dbb3be091bc08cd353a89c42d794f4f85"
+  },
+  "directory": "outputs/plantarena_dev5_20261221",
+  "hosts": 1,
+  "new_installations": 1,
+  "installation": {
+    "runtime": {
+      "python": "3.12.13",
+      "node": "v24.22.3",
+      "wntr": "1.3.2",
+      "epanet": "2.2",
+      "engine_sha256": "87fd7456a0b3ada99938e3e581b487248d9312f87a0e00eef56575169159e01d",
+      "jsonschema": "4.25.1",
+      "numpy": "1.26.4",
+      "pandas": "2.2.3"
+    },
+    "base_interpreter_explicit": true,
+    "offline": true,
+    "dependency_count": 24,
+    "checked_existing_destination_refusal": true,
+    "install_receipt_sha256": "8619f9911fc2de4792269f0a9bf5420cdcaa5820202944433bc081415b50eed6",
+    "freeze_sha256": "89f1c973945b0164622b7182cf6ea07d950bb3791e12626aa7aeb66afe4d2753"
+  },
+  "source_tests": 6,
+  "installed_groups": 4,
+  "cli_calls": 20,
+  "deliberate_refusals": 13,
+  "test_scripts": {
+    "test_intake_dev5.py": "6546e4be2977d2649a83a71ab6831905dc34234175a51326a079e9b04471dd9b",
+    "test_installed_dev5.py": "b1e0f3c665c09ecff260373563b0bee7691ef8a4ffe60308d76828a1bac1be4d"
+  },
+  "source_log": "99920e4730b129d9500077fe647d874019bf2d94d1ad1e4a0c29cb9578abb232",
+  "installed_log": "637907463148c539c30e55301902cb7300e08981fec2e23a9615f6468e4d962a",
+  "command_log_sha256": {
+    "bad_hash.json": "931aa796df195ffa444cb3248a7057271cb236cb1a5c2dda071e970479e49fca",
+    "decline0.json": "d07b211fdcceb23e3ae26049ea9c31ee80f2bf9213a83fb7f91969021554c2a9",
+    "decline1.json": "0f5f698288e29d30159903ad1bdeb934cba665b0e2ae3ef04d9c612710bd7894",
+    "decline10.json": "9a84f7352ee6567612d3364ba06edf2e4619a930b7f9b643faddf7c93fc9cdfb",
+    "decline11.json": "9eb126c54b7e132061558770d83233254f442c97c0967633499fe8dc6dc6a0d0",
+    "decline2.json": "4299c1d748fb1a6805566f646dbee1ea9dd9590bd65f278b6f0c581ac76ee3ff",
+    "decline3.json": "63a20770cea3f6a3efd399725148487963b0ef13fc5ec681185ec5f5ee846623",
+    "decline4.json": "c363beb92d944b51e1f14b3ea5de55965ca9737e8bb962d284d33384ce8f4d8a",
+    "decline5.json": "457b2287a4b771488b9cbcce496584e2b9232a3ac94899d85b40cc4db2adb8c9",
+    "decline6.json": "ed230cb475d3fa349cc8be8b413cc28fe27a6d4d5791b22d7eec856e23435de5",
+    "decline7.json": "4fd6dc64df788f6123ad2736d640cf5bd37fd33269e4dbdcd945282b1b8991e4",
+    "decline8.json": "a0563a0f0621aedde87ee8d2513bbcf8390c81d1dc06459b9a9f5b7e7427d121",
+    "decline9.json": "2b7c1bf375e441736f357947b1ae24d0045e25d8f6d578ed2b8c7bf488974927",
+    "doctor.json": "f41a881ff5dea7be51bb5b0835044e1fa1ec866762c63433cfd8743a0ee7fb8f",
+    "evaluate.json": "17fa1d540d477bd6a0f0d03eff78d8734f78cea9cf6c7e7efbad1267669ed81e",
+    "example.json": "990843a8cca7d9799524e71f88cdf8494a0d70fcec653ca947478a052df5b8f1",
+    "plan.json": "d1d504bdb4ea98e6bf2b177c61b390bb60a3b98aae0ef217bb5d2208f3f2d0f2",
+    "verify.json": "131b85b9fcc08b9cbbc4208e1f905b84b1d499569f73284ba4e7dea4f77d5265",
+    "verify_dev4.json": "d3abca28844e239315c918d8b5bd2e7ec66db2e66d496be8f26498a5044df1fc",
+    "verify_robot.json": "f20d56635423a4252fe37e192e0a5a38e02f9a63fb23d5953b2157c5afd77a78"
+  },
+  "original_brief": "I want to test an anomaly detector for water delivery. There is a pump and one storage tank, and customer demand is 14.292 m³/h. I have no tank size yet.",
+  "plan_sha256": "84f48c78ca7aabbf8d331fc1e7878b8ae3e05e43e813c215897f4b7ad4fba329",
+  "receipt_sha256": "3f30c29614d507474c101ab156c182313423243f2502b02ceadc343e6961d207",
+  "physical_and_alarm_readback": {
+    "version": "plantarena.intake.water.v3",
+    "status": "verified",
+    "plan_id": "efcf03a29ddc2228bfd4d3510601d0ce8e1ca713fe3ca0edd7253a654e8153b6",
+    "source": "fresh_epanet",
+    "detector_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+    "summary": {
+      "planned": 3,
+      "verified": 3,
+      "complete": true,
+      "effect_stable": true,
+      "incremental_cells": 3,
+      "timely_cells": 3,
+      "excess_range": [
+        0.05116453184857954,
+        0.20949018089957522
+      ],
+      "unit": "m3",
+      "eligible_cells": 3,
+      "sim_ticks": 21600,
+      "rank": null
+    },
+    "cells": [
+      {
+        "key": "base",
+        "pair_id": "f9c74d5de61be5be388a6c438df932aa854ec8a76c0c0dbc11444ad7b7a7e1ed",
+        "flow": {
+          "lps": "3.97",
+          "m3_s": "0.00397",
+          "native_inputs": 2,
+          "boundary_rows": 7200,
+          "judge_rows": 3600
+        },
+        "physical": {
+          "status": "COMPLETE",
+          "reference": 0.0,
+          "candidate": 0.12549319014437482,
+          "excess": 0.12549319014437482,
+          "first_absolute": 1450,
+          "first_incremental": 1450
+        },
+        "decisions": 7080,
+        "eligible": true,
+        "alarms": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 1130,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 1,
+            "timely": 1
+          }
+        }
+      },
+      {
+        "key": "capacity_m3_8",
+        "pair_id": "eba611692e218f9d39f9ac12ad261d56de5247c680c05a09e6d3bda1bbae58dc",
+        "flow": {
+          "lps": "3.97",
+          "m3_s": "0.00397",
+          "native_inputs": 2,
+          "boundary_rows": 7200,
+          "judge_rows": 3600
+        },
+        "physical": {
+          "status": "COMPLETE",
+          "reference": 0.0,
+          "candidate": 0.20949018089957522,
+          "excess": 0.20949018089957522,
+          "first_absolute": 1090,
+          "first_incremental": 1090
+        },
+        "decisions": 7080,
+        "eligible": true,
+        "alarms": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 1340,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 1,
+            "timely": 1
+          }
+        }
+      },
+      {
+        "key": "capacity_m3_16",
+        "pair_id": "514095a20185f41004cf80ba969bac71a901a57ee5a1347c899191e8071df7d1",
+        "flow": {
+          "lps": "3.97",
+          "m3_s": "0.00397",
+          "native_inputs": 2,
+          "boundary_rows": 7200,
+          "judge_rows": 3600
+        },
+        "physical": {
+          "status": "COMPLETE",
+          "reference": 0.0,
+          "candidate": 0.05116453184857954,
+          "excess": 0.05116453184857954,
+          "first_absolute": 1800,
+          "first_incremental": 1800
+        },
+        "decisions": 7080,
+        "eligible": true,
+        "alarms": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 1170,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 1,
+            "timely": 1
+          }
+        }
+      }
+    ],
+    "formal_rank": null,
+    "admitted": false,
+    "brief_sha256": "4663a24cbb81d5ed3f96a1d3c8049e3436147e303394486f382ff2a7a8dbf0b0",
+    "explicit_unknowns": [
+      {
+        "field": "capacity_m3",
+        "statement": "I have no tank size yet",
+        "span": [
+          129,
+          152
+        ]
+      }
+    ]
+  },
+  "decisions": 21240,
+  "earlier_water_pin": "09b04e6a1e48a425e1fa9aff25ffa3d7b7e3fe2dc3b80d1c3e38b550fa6c133c",
+  "robot_recording_pin": "d2657fae0219b571d4e63cf474d7cec06da8d9fdcb20dfee4f070a38f992f5a1",
+  "external_blind_trial": false,
+  "formal_rank": null,
+  "admitted": false
+}

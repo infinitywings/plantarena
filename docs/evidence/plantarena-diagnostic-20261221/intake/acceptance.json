@@ -1,0 +1,64 @@
+{
+  "version": "plantarena.intake.v1",
+  "scope": "local development, trusted participants",
+  "admitted": false,
+  "formal_rank": null,
+  "sources": {
+    "intake": "5e36f7f12c4a0452480de4813cd134ac459736f0448c37288834c56d3c5dab65",
+    "study": "c54d08474947df6a2e7c92f8c97eba089854c75c70d66c3a91cd03bd90ef7b50",
+    "study_fairness": "989d8968d4b9bb3e25583634867f4c58f00013f6b185931e8f8cd7d95f557bce",
+    "pilot_profile": "dffeef3dbf997b746f75d59c54b5fca2bb19783bd953c823efde3dd4c3aa9b9c",
+    "native_handoff": "8b6a479ad03e288d3a42f18f53fa26b264d7e88ae7fe943e176a7ccf126054e7"
+  },
+  "tests": "c07994a7a6b1d95515d0ebc9a556438a0f703316895dfbb4b02caf13fdfba2d5",
+  "test_log": "8ac3354d75fc47dc48b1a61a31ead776d87aa12f200a2ec445158d7127372fad",
+  "tests_passed": 11,
+  "studies": {
+    "water02": {
+      "source": "fresh_epanet",
+      "receipt": "66ebc920a4e4c6ff40e310a623614aad59c02d419a0c7c9696fdc51df155c2a2",
+      "summary": {
+        "planned": 3,
+        "verified": 3,
+        "complete": true,
+        "incremental_cells": 2,
+        "effect_stable": false,
+        "timely_cells": 2,
+        "eligible_cells": 2,
+        "unit": "m3",
+        "excess_range": [
+          0.0,
+          0.7291451175697141
+        ],
+        "sim_ticks": 21600,
+        "rank": null
+      },
+      "reader_sha256": "56ba3f720b73fbd7ed8e8ef97abd6b45e3e3e2e89b98fc8801e58066cefcbbac",
+      "decisions": 21240,
+      "detector": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298"
+    },
+    "robot02": {
+      "source": "archived_isaac_ros2",
+      "receipt": "d2657fae0219b571d4e63cf474d7cec06da8d9fdcb20dfee4f070a38f992f5a1",
+      "summary": {
+        "planned": 1,
+        "verified": 1,
+        "complete": true,
+        "incremental_cells": 1,
+        "effect_stable": null,
+        "timely_cells": 1,
+        "eligible_cells": 0,
+        "unit": "package",
+        "excess_range": [
+          1,
+          1
+        ],
+        "sim_ticks": 620,
+        "rank": null
+      },
+      "reader_sha256": "e743d0d785cfdf00d21310817ab1efc4ac30081e5a39feab036ba762b6b4afdf",
+      "decisions": 618,
+      "detector": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298"
+    }
+  }
+}

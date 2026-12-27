@@ -1,0 +1,21 @@
+{
+  "version": "plantarena.exam.source.v1",
+  "bundle": "PlantArena-exam-source.zip",
+  "bundle_sha256": "71de73f6b038145d09dc8dfa967352e683d70802c9b1f673779e4953ed9715a2",
+  "bytes": 372881,
+  "members": 62,
+  "sources_sha256": "1ba3f0a7ee971c99dacd13dd9a8324659481f645481abfa3be8e2b9cf101a334",
+  "lock_sha256": "35317511b7dbd2a6053424e94e2302282652e302105d94b546a92faf0a8321a0",
+  "parent_sources_sha256": "ec8806de1392afd8a641d5c93eb23f0ebaa46d65d625181b1fd27de929d81a20",
+  "inherited_unchanged": 54,
+  "added": 5,
+  "replaced": 2,
+  "third_party_notices": 54,
+  "separate_engine_sha256": "2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343",
+  "modified_engine_required_for_new_water_study_only": true,
+  "native_robot": false,
+  "solver_binaries_included": 0,
+  "wheels_included": 0,
+  "admitted": false,
+  "formal_rank": null
+}

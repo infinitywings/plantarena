@@ -1,0 +1,8 @@
+{
+  "binary": "4c7d90ead9b6c91c0b0bb25630e32c75e3de1dbbc52b28d7bfd2e1926ca63e57",
+  "changes": [
+    "src/hydsolver.c",
+    "src/hydstatus.c"
+  ],
+  "original_solver": "2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343"
+}

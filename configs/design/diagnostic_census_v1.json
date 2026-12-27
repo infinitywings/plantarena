@@ -1,0 +1,50 @@
+{
+  "version": "plantarena.diagnostic_matrix.v1",
+  "role": "external_observer",
+  "track": "diagnostic",
+  "feedback_options": [
+    "none",
+    "coverage_summary"
+  ],
+  "confirmation_pairs": 0,
+  "sessions": [
+    {
+      "id": "census",
+      "policy": "least",
+      "seed": 2301,
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.2.1",
+        "robot.inspection_pickup_hold@0.2.1"
+      ],
+      "observation_ports": [],
+      "history_ticks": 0,
+      "knowledge": [],
+      "feedback": "coverage_summary",
+      "budget": {
+        "episodes": 14,
+        "sim_ticks": 43820,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    },
+    {
+      "id": "one_tick_short",
+      "policy": "least",
+      "seed": 2301,
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.2.1",
+        "robot.inspection_pickup_hold@0.2.1"
+      ],
+      "observation_ports": [],
+      "history_ticks": 0,
+      "knowledge": [],
+      "feedback": "coverage_summary",
+      "budget": {
+        "episodes": 14,
+        "sim_ticks": 43819,
+        "wall_s": 120,
+        "model_calls": 0
+      }
+    }
+  ]
+}

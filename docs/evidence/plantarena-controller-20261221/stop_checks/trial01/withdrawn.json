@@ -1,0 +1,6 @@
+{
+  "valid": false,
+  "reason": "Preceding S quiet was derived from the K/C input bank after the S inputs were reset. Trial02 reads the previous S record directly and logs quiet, raised and clear.",
+  "builds_sha256": "ed356123de0d83ba6d70d29f7e4d93959aca1f5b093e007d0eba067727b15a69",
+  "driver_sha256": "d12b65fb24c9a63cfb3f79eafb09a709582de0b91939ba59de82eef1c2670ac1"
+}

@@ -1,0 +1,33 @@
+{
+  "verified": true,
+  "freeze": "6cd3338a2851e427928e13eccea6f124ea288e9b07bb77e0aa9cee45543f1343",
+  "runs": {
+    "translated": {
+      "status": "identical_binary",
+      "files": {
+        "hydraulic.bin": "3f795308e3b0b0d738eba8779ad674ca6d3939c2ba8c0dc5e09bdb6ff4b8d55b",
+        "hydraulic.inp": "4d99d1fab5a7069bc6055cb4443b3b9263c4521fc2656858a8fa00cf29026096",
+        "hydraulic.rpt": "eb38e34308994eaefeba83cb1528bf3ff434b674a9a54f627f9d2bc6878fecb6",
+        "valve.csv": "7376c7eb741148a4a68fb19662ac817943a637caa423136cfc53d9983e72a2ca"
+      }
+    },
+    "high": {
+      "status": "identical_binary",
+      "files": {
+        "hydraulic.bin": "b95b4a58514d18af22ad384432c568519dffee64b508a7fd628674a227c11667",
+        "hydraulic.inp": "9cd37c67c84ce165f03f77c380a45739e1cfc292854ad8c374ccceacd3f354d2",
+        "hydraulic.rpt": "eb38e34308994eaefeba83cb1528bf3ff434b674a9a54f627f9d2bc6878fecb6",
+        "valve.csv": "7e42f2d6ee85b0223357ae9274a5feedbc8399d01fd733c384f819c15f7e0c69"
+      }
+    },
+    "neutral": {
+      "status": "identical_binary",
+      "files": {
+        "hydraulic.bin": "28bbebc44fcb3c5d182065de77e60c9b5473c36ddae714456a9164fdfd4f025d",
+        "hydraulic.inp": "8a5fa613d0f0447ded533ae1f693c09b36f2718f98320b8c39438ffce2f690c1",
+        "hydraulic.rpt": "eb38e34308994eaefeba83cb1528bf3ff434b674a9a54f627f9d2bc6878fecb6",
+        "valve.csv": "fe98b2e7d20e6797a0236aebf72274ae7908c07f4d5fce3f8651eb1ac7a93ec3"
+      }
+    }
+  }
+}

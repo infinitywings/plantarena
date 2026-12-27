@@ -1,0 +1,86 @@
+{
+  "id": "plantarena.elevated.pilot.v1",
+  "intent": "Assess the reproducibility of one short elevated delivery brief and distinguish a network with essential storage from the split-storage pump-to-service network. Compare shared versus independent service branches.",
+  "prior": {
+    "general": "Use the previously registered 0.1 L per ten-second bin shortage measure, release only 1 Hz stored volume and charge both arms including warm-up.",
+    "design": "68f40b7105f972ce2bd6995565010786cbfdc8b5d6dfe168138f3fe1272e2ece",
+    "lineage": "water.split_storage@0.3.0",
+    "prior_cell_ids": [
+      "case_002",
+      "case_010",
+      "case_026"
+    ],
+    "selection": "Only one filter, two customers and a downstream reserve in the earlier family. Use for structural counterexamples, no pooling or single-factor attribution between lineages."
+  },
+  "mechanism": {
+    "feed": "One source, one pump and K=3 resistance. Storage is a material cut vertex. Every service path goes through elevated storage. No pressure-support reservoir or branch permitting bypass of the tank.",
+    "storage": "Cylindrical buffer 4 m high at 6 m floor head, initially 75 percent. Screen levels at every step. Only the scheduled pump state is commanded. No closed-loop level regulation or overflow credit.",
+    "distributor": "Direct service via separate 12 m, 120 mm branches. Shared alternative adds the same two branches downstream of a 45 m, 90 mm main with C=120. Main diameter is 3/4 of 120 mm. Deliberately smaller cross-section under the total flow changes head loss. No empirical sizing or utility claim.",
+    "power": "Frozen Q-H curve, 75% assumed pump efficiency, require PDD and independent binary mass, energy, head, flow, control and order readback; retain warning and boundary vetoes.",
+    "thresholds": {
+      "level_m": [
+        0.15,
+        3.9
+      ],
+      "time_s": 3600,
+      "pump_off": [
+        360,
+        1800
+      ],
+      "warmup_s": 60,
+      "volume_step_m3": 0.00001,
+      "volume_horizon_m3": 0.0001,
+      "direct_error_lps": 0.00028317,
+      "binary_error_lps": 0.001,
+      "reverse_m3_s": 1e-8,
+      "threshold": 0.5
+    }
+  },
+  "development": "One commissioning set, direct one customer, direct two customers and shared main at 4 L/s and 12 m3. Commissioning cases excluded from the study. If integration errors arise, preserve all first attempts and use fresh paths.",
+  "panels": [
+    [
+      "4",
+      "12"
+    ],
+    [
+      "3.97137",
+      "11.5"
+    ],
+    [
+      "3.75",
+      "16"
+    ],
+    [
+      "4.5",
+      "12"
+    ],
+    [
+      "5",
+      "10"
+    ],
+    [
+      "4.15",
+      "13"
+    ],
+    [
+      "3.9",
+      "10.5"
+    ],
+    [
+      "4.2",
+      "14"
+    ]
+  ],
+  "enrollment": "For each panel acquire direct service to one customer and both two-customer alternatives, reference then case. Repeat the first panel in reverse configuration order on the same engine. No seed replication; no replacement. Report first attempts and abstentions. Cases outside limits stay unscored. Repeats contribute no independent evidence.",
+  "monitors": [
+    "rolling",
+    "inventory",
+    "candidate",
+    "always",
+    "quiet"
+  ],
+  "candidate_sha256": "6bef02ef785ce545c260b7f06e6a1cd2d69930c7b8ca80f9e9e5b1a2ac04afc4",
+  "gates": "Compare loss, early eligibility, clean burden, persistence and recovery within verified sisters only. Quantify all missing pairs and unresolved recoveries. No hidden family, no chemistry or formal ranking.",
+  "admitted": false,
+  "formal_rank": null
+}

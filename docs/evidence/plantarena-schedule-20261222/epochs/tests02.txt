@@ -1,0 +1,15 @@
+test_exact_decomposition (__main__.Archived.test_exact_decomposition) ... ok
+test_original_panel (__main__.Archived.test_original_panel) ... ok
+test_repeated_settings_and_deadline_change (__main__.Archived.test_repeated_settings_and_deadline_change) ... ok
+test_different_monitor_thresholds (__main__.Clock.test_different_monitor_thresholds) ... ok
+test_half_open_hold_boundary (__main__.Clock.test_half_open_hold_boundary) ... ok
+test_no_future_observation_and_gap (__main__.Clock.test_no_future_observation_and_gap) ... ok
+test_signed_summaries (__main__.Clock.test_signed_summaries) ... ok
+test_standard_library_only (__main__.Clock.test_standard_library_only) ... ok
+test_tick_grid (__main__.Clock.test_tick_grid) ... ok
+test_unsupported_identity (__main__.Clock.test_unsupported_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 19.335s
+
+OK

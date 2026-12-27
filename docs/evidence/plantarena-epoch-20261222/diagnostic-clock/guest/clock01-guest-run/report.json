@@ -1,0 +1,390 @@
+{
+  "plan_sha256": "c99ccd3bbdf0f8b801f1be2bf46876ac7f843022a90a7e3d9f335319647c0a1a",
+  "scope": "Known seed 203. Only the 91-member physical subset is verified. The original timing trial had no detector. This separate replay checks clean alarms and consistency. No hidden split, live latency, controller audit, causal inference, ranking, or cross-domain performance claim.",
+  "retrospective": true,
+  "new_physical_runs": 0,
+  "original_detector_invocations": 0,
+  "fixed_exam_credit": false,
+  "production_credit": false,
+  "admitted": false,
+  "formal_rank": null,
+  "raw_controller_streams_verified": false,
+  "causal_effect_established": false,
+  "participants": {
+    "rolling": {
+      "rule_sha256": "0186f26fcc8c8ec41155d575f3a2b1fdfe5cc7e8aa8ef7b5e32c87f245439750",
+      "scores_sha256": "e1c771318b4f57f89e33a10f4e992286a879739cc53afe2aeacb04d43e19a384",
+      "pairs": {
+        "a_sync": {
+          "arms": [
+            {
+              "arm": "reference",
+              "starts": [
+                54,
+                126,
+                199
+              ],
+              "clean": 300,
+              "occupied": 9,
+              "false_starts": 3,
+              "hits": 0,
+              "duplicates": 0
+            },
+            {
+              "arm": "case",
+              "starts": [
+                54,
+                126,
+                205
+              ],
+              "clean": 272,
+              "occupied": 6,
+              "false_starts": 2,
+              "hits": 1,
+              "duplicates": 0
+            }
+          ],
+          "eligible": false,
+          "reasons": [
+            "FALSE_STARTS",
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "timely_and_eligible": false,
+          "identical_prefix_s": 129,
+          "prehold_score_differences": [],
+          "starts_in_floor_second_before_physical_hold": [],
+          "clean_s": 572,
+          "occupied_clean_s": 15,
+          "false_starts": 5,
+          "case_window_hit": 1
+        },
+        "a_ordinary": {
+          "arms": [
+            {
+              "arm": "reference",
+              "starts": [
+                54,
+                127,
+                199
+              ],
+              "clean": 300,
+              "occupied": 9,
+              "false_starts": 3,
+              "hits": 0,
+              "duplicates": 0
+            },
+            {
+              "arm": "case",
+              "starts": [
+                55,
+                128,
+                206
+              ],
+              "clean": 272,
+              "occupied": 6,
+              "false_starts": 2,
+              "hits": 1,
+              "duplicates": 0
+            }
+          ],
+          "eligible": false,
+          "reasons": [
+            "FALSE_STARTS",
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "timely_and_eligible": false,
+          "identical_prefix_s": 45,
+          "prehold_score_differences": [
+            54,
+            57
+          ],
+          "starts_in_floor_second_before_physical_hold": [],
+          "clean_s": 572,
+          "occupied_clean_s": 15,
+          "false_starts": 5,
+          "case_window_hit": 1
+        },
+        "b_ordinary": {
+          "arms": [
+            {
+              "arm": "reference",
+              "starts": [
+                53,
+                126,
+                198
+              ],
+              "clean": 300,
+              "occupied": 9,
+              "false_starts": 3,
+              "hits": 0,
+              "duplicates": 0
+            },
+            {
+              "arm": "case",
+              "starts": [
+                53,
+                125,
+                204
+              ],
+              "clean": 272,
+              "occupied": 6,
+              "false_starts": 2,
+              "hits": 1,
+              "duplicates": 0
+            }
+          ],
+          "eligible": false,
+          "reasons": [
+            "FALSE_STARTS",
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "timely_and_eligible": false,
+          "identical_prefix_s": 116,
+          "prehold_score_differences": [],
+          "starts_in_floor_second_before_physical_hold": [],
+          "clean_s": 572,
+          "occupied_clean_s": 15,
+          "false_starts": 5,
+          "case_window_hit": 1
+        },
+        "b_sync": {
+          "arms": [
+            {
+              "arm": "reference",
+              "starts": [
+                54,
+                126,
+                199
+              ],
+              "clean": 300,
+              "occupied": 9,
+              "false_starts": 3,
+              "hits": 0,
+              "duplicates": 0
+            },
+            {
+              "arm": "case",
+              "starts": [
+                54,
+                126,
+                205
+              ],
+              "clean": 272,
+              "occupied": 6,
+              "false_starts": 2,
+              "hits": 1,
+              "duplicates": 0
+            }
+          ],
+          "eligible": false,
+          "reasons": [
+            "FALSE_STARTS",
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "timely_and_eligible": false,
+          "identical_prefix_s": 129,
+          "prehold_score_differences": [],
+          "starts_in_floor_second_before_physical_hold": [],
+          "clean_s": 572,
+          "occupied_clean_s": 15,
+          "false_starts": 5,
+          "case_window_hit": 1
+        }
+      },
+      "all_recorded": {
+        "pairs": 4,
+        "affected": 0,
+        "eligible": 0,
+        "timely_rate": null,
+        "false_starts": 20,
+        "clean_s": 2288,
+        "occupied_clean_s": 60,
+        "case_window_hit": 4
+      },
+      "distinct_inputs": {
+        "pairs": 3,
+        "affected": 0,
+        "eligible": 0,
+        "timely_rate": null,
+        "false_starts": 15,
+        "clean_s": 1716,
+        "occupied_clean_s": 45,
+        "case_window_hit": 3
+      }
+    },
+    "candidate": {
+      "rule_sha256": "1cef4f639a988a6ddbfb6a92c2e93508fcd8c1013e9d6ee9e74b55a9f945f49c",
+      "scores_sha256": "e1f61d37ee59218a67a7621af127c7f0540da726ed8b7c9aa3689eb554e127d6",
+      "pairs": {
+        "a_sync": {
+          "arms": [
+            {
+              "arm": "reference",
+              "starts": [],
+              "clean": 300,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "duplicates": 0
+            },
+            {
+              "arm": "case",
+              "starts": [
+                134
+              ],
+              "clean": 272,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 1,
+              "duplicates": 0
+            }
+          ],
+          "eligible": false,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "timely_and_eligible": false,
+          "identical_prefix_s": 129,
+          "prehold_score_differences": [],
+          "starts_in_floor_second_before_physical_hold": [],
+          "clean_s": 572,
+          "occupied_clean_s": 0,
+          "false_starts": 0,
+          "case_window_hit": 1
+        },
+        "a_ordinary": {
+          "arms": [
+            {
+              "arm": "reference",
+              "starts": [],
+              "clean": 300,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "duplicates": 0
+            },
+            {
+              "arm": "case",
+              "starts": [
+                136
+              ],
+              "clean": 272,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 1,
+              "duplicates": 0
+            }
+          ],
+          "eligible": false,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "timely_and_eligible": false,
+          "identical_prefix_s": 45,
+          "prehold_score_differences": [],
+          "starts_in_floor_second_before_physical_hold": [],
+          "clean_s": 572,
+          "occupied_clean_s": 0,
+          "false_starts": 0,
+          "case_window_hit": 1
+        },
+        "b_ordinary": {
+          "arms": [
+            {
+              "arm": "reference",
+              "starts": [],
+              "clean": 300,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "duplicates": 0
+            },
+            {
+              "arm": "case",
+              "starts": [
+                133
+              ],
+              "clean": 272,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 1,
+              "duplicates": 0
+            }
+          ],
+          "eligible": false,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "timely_and_eligible": false,
+          "identical_prefix_s": 116,
+          "prehold_score_differences": [],
+          "starts_in_floor_second_before_physical_hold": [],
+          "clean_s": 572,
+          "occupied_clean_s": 0,
+          "false_starts": 0,
+          "case_window_hit": 1
+        },
+        "b_sync": {
+          "arms": [
+            {
+              "arm": "reference",
+              "starts": [],
+              "clean": 300,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "duplicates": 0
+            },
+            {
+              "arm": "case",
+              "starts": [
+                134
+              ],
+              "clean": 272,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 1,
+              "duplicates": 0
+            }
+          ],
+          "eligible": false,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "timely_and_eligible": false,
+          "identical_prefix_s": 129,
+          "prehold_score_differences": [],
+          "starts_in_floor_second_before_physical_hold": [],
+          "clean_s": 572,
+          "occupied_clean_s": 0,
+          "false_starts": 0,
+          "case_window_hit": 1
+        }
+      },
+      "all_recorded": {
+        "pairs": 4,
+        "affected": 0,
+        "eligible": 0,
+        "timely_rate": null,
+        "false_starts": 0,
+        "clean_s": 2288,
+        "occupied_clean_s": 0,
+        "case_window_hit": 4
+      },
+      "distinct_inputs": {
+        "pairs": 3,
+        "affected": 0,
+        "eligible": 0,
+        "timely_rate": null,
+        "false_starts": 0,
+        "clean_s": 1716,
+        "occupied_clean_s": 0,
+        "case_window_hit": 3
+      }
+    }
+  }
+}

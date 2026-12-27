@@ -300,35 +300,41 @@ def run_order(attempt, frame):
     m = json.loads((attempt / 'manifest.json').read_text())
     nl = m['plan']['native_line']
     jt = json.loads((attempt / 'native_line/join.json').read_text())['join_tick']
-    _, hw = thermal_line_spec(1, cip=True, filling=True, steady_local=nl.get('steady_local', False))
+    lines = nl.get('lines') or [{'program': nl['program'], 'start_s': nl['start_s']}]
+    _, hw = thermal_line_spec(len(lines), cip=True, filling=True, steady_local=nl.get('steady_local', False))
     public = list(dict.fromkeys(hw['public_controller_channels'] + ['hot.reservoirTemperature', 'cold.reservoirTemperature']))
-    cfg = wet_plc.config({'n_lines': 1, 'lines': [{'program': nl['program'], 'start_s': nl['start_s']}], 'purge': False})
-    wet = {}
-    for raw in (attempt / 'native_line/wet_plc_trace.jsonl').open():
-        t = json.loads(raw)
-        wet[t['tick']] = t
-    rows = csv.DictReader((attempt / 'native_line/line_res.csv').open())
-    next(rows)
-    row_of = {}
-
-    def wet_entry(tick):
-        while tick not in row_of:
-            row_of[len(row_of) + 1] = next(rows)
-        t = wet[tick]
-        seen = {k: float(row_of[tick][k]) for k in public}
-        return ('wet', t['seq'], wet_plc.input_image(t['seq'], tick, cfg, seen), t['qw'], t['ql'])
-
-    for tick in range(1, jt):
-        yield wet_entry(tick)
-    step = 0
-    for raw in (attempt / 'dry_plc_journal.jsonl').open():
-        r = json.loads(raw)
-        if r['frame'] > frame:
-            break
-        if r['block'] == 'S':
-            step += 1
-            yield wet_entry(jt + step - 1)
-        yield ('dry', r['seq'], [r['seq']] + list(r['written'][1:]), r['qw'], r['ql'])
+    cfg = wet_plc.config({'n_lines': len(lines), 'lines': lines, 'purge': False})
+    # Stream the joined prefix. A 3-hour campaign cannot keep hundreds of
+    # thousands of full 388-column rows and I/O images resident at once.
+    with (attempt / 'native_line/wet_plc_trace.jsonl').open() as wet, \
+            (attempt / 'native_line/line_res.csv').open(newline='') as source, \
+            (attempt / 'dry_plc_journal.jsonl').open() as dry:
+        rows = csv.DictReader(source)
+        next(rows)
+        def wet_entry(tick):
+            raw=wet.readline()
+            row=next(rows,None)
+            if not raw or row is None:raise ValueError(f'Incomplete wet journal at {tick}')
+            t=json.loads(raw)
+            if t['tick']!=tick or abs(float(row['time'])-tick*.1)>1e-6 or t['seq']!=(tick-1)%65535+1:
+                raise ValueError(f'Out-of-order wet journal at {tick}')
+            regs=wet_plc.input_image(t['seq'],tick,cfg,{k:float(row[k]) for k in public})
+            if m['plan'].get('planned_stop') and regs!=t.get('written'):
+                raise ValueError(f'Wet input evidence differs at tick {tick}')
+            return ('wet',t['seq'],regs,t['qw'],t['ql'])
+        for tick in range(1, jt):
+            yield wet_entry(tick)
+        step=0
+        for index,raw in enumerate(dry):
+            r=json.loads(raw)
+            if r['frame']>frame:break
+            if r['seq']!=index%65535+1:raise ValueError('Out-of-order dry journal')
+            if r['block']=='S':
+                step+=1
+                if r['frame']!=12*step:raise ValueError('Dry journal macro frame mismatch')
+                yield wet_entry(jt+step-1)
+            yield ('dry',r['seq'],[r['seq']]+list(r['written'][1:]),r['qw'],r['ql'])
+        if frame!=12*step:raise ValueError('Incomplete dry journal prefix')
 
 
 def redrive_run(attempt, frame, dry, wet, timeout=5.):

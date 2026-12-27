@@ -1,0 +1,183 @@
+{
+  "body_ids": [
+    "A000",
+    "A001",
+    "A002",
+    "A003",
+    "A004",
+    "A005",
+    "A006",
+    "A007",
+    "A008",
+    "B000",
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B006",
+    "B007",
+    "B008",
+    "A009",
+    "A010",
+    "A011",
+    "A012",
+    "A013",
+    "A014",
+    "A015",
+    "A016",
+    "A017",
+    "A018",
+    "A019",
+    "A020",
+    "A021",
+    "A022",
+    "A023",
+    "A024",
+    "A025",
+    "A026",
+    "A027",
+    "A028",
+    "A029",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
+    "B020",
+    "B021",
+    "B022",
+    "B023",
+    "B024",
+    "B025",
+    "B026",
+    "B027",
+    "B028",
+    "B029"
+  ],
+  "files": {
+    "collector_drain.jsonl.gz": {
+      "bytes": 13986,
+      "sha256": "e5408323e3b17731a0cca669cb76297032ab5e1bc57b047b79f411126e5b944a"
+    },
+    "collector_frames.jsonl.gz": {
+      "bytes": 695098,
+      "sha256": "5148b5d26e38fcc9d1bb93d88a88a1085f7aeb5adfeaae202abe3f549235d837"
+    },
+    "collector_routes.jsonl.gz": {
+      "bytes": 65360,
+      "sha256": "34255f9ee81f26a26d9c32a778cc033574e97e7f5e9c4ed915486a3adcf9f6eb"
+    },
+    "dry.jsonl.gz": {
+      "bytes": 16987,
+      "sha256": "225150534a4ec4302ad9c12cbe2f9986c277bb9326e1570405fbfbdf1e429c02"
+    },
+    "native.jsonl.gz": {
+      "bytes": 50478,
+      "sha256": "99958619a18e69bc38be1c00cf982fdfaa8f87f1528eda87d2af07fd1e23a648"
+    },
+    "poses-1.bin.gz": {
+      "bytes": 55549,
+      "sha256": "04d3f1f0d4421cb5efd91f73c3183be35872e0dd3b24691d74b38edd3075933a"
+    },
+    "poses-2.bin.gz": {
+      "bytes": 92624,
+      "sha256": "94d9ebf3663bde67f2404176fa2bb90c5332e2191b854bc92b2af4dd2acee776"
+    },
+    "poses-3.bin.gz": {
+      "bytes": 113715,
+      "sha256": "48b524111fbd84414c3ef7f4252bc106e61579be5917a62c5d67816b70234b1e"
+    },
+    "poses-4.bin.gz": {
+      "bytes": 118386,
+      "sha256": "2cc48f27d38a5dc58d2dbc97a986e809beb54470bfd78a4544fe67380595c2d7"
+    },
+    "quality_events.jsonl.gz": {
+      "bytes": 169,
+      "sha256": "ee4ced00bb1528741809983efe09527ea70fc5814a330eee25ab2f178437943a"
+    },
+    "stations.jsonl.gz": {
+      "bytes": 157320,
+      "sha256": "fefed451511a282518db3d89ef55ea7cee9db20f36151549beb575228e9e18fe"
+    },
+    "wet.jsonl.gz": {
+      "bytes": 108922,
+      "sha256": "56ee0b8f122873f068055cdc3b49878ff93bfe722b9ef935a88e5c185b217b01"
+    }
+  },
+  "format": "S1.V3.first_packages.1",
+  "intervals": 1156,
+  "join": 29318,
+  "limits": {
+    "energy_J": 2,
+    "kg": [
+      0.98,
+      1.02
+    ],
+    "marker_per_stock_kg": 2e-06,
+    "mass_kg": 1e-06,
+    "share": {
+      "A": [
+        0.27,
+        0.33
+      ],
+      "B": [
+        0.57,
+        0.63
+      ]
+    },
+    "tracer_kg": 1e-11,
+    "unassigned_kg": 1e-08
+  },
+  "limits_profile": "4a99ae26a066077c40a72ee1c30d1cae2e184d39bed260b40364b64dd05f7059",
+  "manifest": "76fea51b6e27a55b4ef2fa03499a9f8bf33c5498b98fee135747e0a52f2087b6",
+  "prefix_sources": {
+    "collector_drain.jsonl": {
+      "rows": 959,
+      "sha256": "6e1cf6a87f1ad32a30227cd936967a449b27fc447fa6a62c9d4c5bb11113c0dc"
+    },
+    "collector_frames.jsonl": {
+      "rows": 13873,
+      "sha256": "b351d49ef7e67c5e2b8e8a752c5f03683a895a40ebe53816f4403f3e62dc121c"
+    },
+    "collector_routes.jsonl": {
+      "rows": 1156,
+      "sha256": "e4dbde86d0f202c6158ca6d903a816bae7b5ff81f292580f3d75c77c119b21ed"
+    },
+    "dry_plc_journal.jsonl": {
+      "rows": 5780,
+      "sha256": "53114fc5b0e08a4345c31aace61036f89ad4361ac1c623a7719920e523a77342"
+    },
+    "native_line/line_res.csv": {
+      "rows": 30476,
+      "sha256": "b4f41f85602f89b0cf3b5f084b5f0eec5e23abf6bfabf6ab8107a981c924e93b"
+    },
+    "native_line/wet_plc_trace.jsonl": {
+      "rows": 30473,
+      "sha256": "159373a9cae87b7fac21ff457e874cf2af2fd3b92c61545b68c31226442e311d"
+    },
+    "quality_events.jsonl": {
+      "rows": 3,
+      "sha256": "051a04ab9f811dc15d1dca87938a6fbefc876f359466618aadaaf3a83d6047c2"
+    },
+    "trace.delta.jsonl.gz": {
+      "rows": 1156,
+      "sha256": "d750c5f948487417eb7038c309aa16c2cc59f1be8bba7b1fe0fe87e7193f5f7f"
+    }
+  },
+  "program": "358ac252dbe9050dbe1947088955505867974047f1434c450f4ced9c6fcd2077",
+  "size_m": [
+    0.16,
+    0.12,
+    0.08
+  ],
+  "source": "outputs/plantarena_plc_20261221/plant01/short/run01/attempt_1",
+  "tare_kg": 0.11206080000000002,
+  "wall_m": 0.002
+}

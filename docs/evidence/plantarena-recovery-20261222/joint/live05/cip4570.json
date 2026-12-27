@@ -1,0 +1,121 @@
+{
+  "rows": 45701,
+  "native_sha256": "27c2999fa00d3ec8a8c1f44b06b60436c64ea5c5d1daffa94d34296d099ec8df",
+  "balance_passed": false,
+  "failures": [
+    {
+      "sample": 28787,
+      "time_s": 2878.7,
+      "check": "phase_energy_J",
+      "residual": 2.00038720946759,
+      "limit": 2
+    },
+    {
+      "sample": 28791,
+      "time_s": 2879.1,
+      "check": "whole_energy_J",
+      "residual": 2.000570885837078,
+      "limit": 2
+    },
+    {
+      "sample": 34199,
+      "time_s": 3419.9,
+      "check": "wet_energy_J",
+      "residual": -2.0009640199132264,
+      "limit": 2
+    }
+  ],
+  "join_tick": 39028,
+  "lines": [
+    {
+      "start_s": 3699.8,
+      "end_s": 4555.1,
+      "hot_s": 60.0,
+      "rinses": [
+        {
+          "start_s": 3699.8,
+          "end_s": 4120.2,
+          "water": 4.040090668531434,
+          "reactor_in": 4.051928263976002,
+          "drain": 4.443151724812165
+        },
+        {
+          "start_s": 4120.2,
+          "end_s": 4329.7,
+          "water": 4.039409883773713,
+          "reactor_in": 4.035954941022965,
+          "drain": 4.032880075115787
+        },
+        {
+          "start_s": 4329.7,
+          "end_s": 4555.1,
+          "water": 4.042698403765868,
+          "reactor_in": 4.042144215472085,
+          "drain": 4.042368582633415
+        }
+      ],
+      "rinse_water_kg": 12.122198956071015,
+      "waste_kg": 12.518400382561367,
+      "residual_drain_to_checkpoint_kg": 0.007621860882492726,
+      "remaining_reactor_kg": 0.5917277907324247,
+      "reactor_marker_ratio": 0.025203151626884548,
+      "buffer_tail_kg": 0.009672997432868868,
+      "buffer_after_first_rinse_flow_kg": 1.0819146467611063e-08,
+      "first_rinse_flow_s": 3748.8,
+      "first_head_flow_s": 3902.8,
+      "received_during_cleaning_kg": 4.564613425025279,
+      "gross_discharge_during_cleaning_kg": 10.09977060933618,
+      "simultaneous_drain_and_discharge_s": 197.6,
+      "minimum_receiver_and_hoses_kg": 9.747536471322077,
+      "peak_receiver_and_hoses_mass_error_kg": 3.4007285876214155e-10
+    },
+    {
+      "start_s": 3709.7,
+      "end_s": 4568.6,
+      "hot_s": 60.0,
+      "rinses": [
+        {
+          "start_s": 3709.7,
+          "end_s": 4132.0,
+          "water": 4.066008918449393,
+          "reactor_in": 4.073883510100288,
+          "drain": 4.466570866737102
+        },
+        {
+          "start_s": 4132.0,
+          "end_s": 4342.3,
+          "water": 4.05753810596405,
+          "reactor_in": 4.05757614790668,
+          "drain": 4.054693972325359
+        },
+        {
+          "start_s": 4342.3,
+          "end_s": 4568.6,
+          "water": 4.062471476701452,
+          "reactor_in": 4.06353203642723,
+          "drain": 4.060212312286673
+        }
+      ],
+      "rinse_water_kg": 12.186018501114894,
+      "waste_kg": 12.581477151349134,
+      "residual_drain_to_checkpoint_kg": 0.007588549012563561,
+      "remaining_reactor_kg": 0.5942524033343639,
+      "reactor_marker_ratio": 0.021819947582669745,
+      "buffer_tail_kg": 0.009966923830461383,
+      "buffer_after_first_rinse_flow_kg": 8.801016804227402e-09,
+      "first_rinse_flow_s": 3758.6,
+      "first_head_flow_s": 3902.8,
+      "received_during_cleaning_kg": 4.051502399143848,
+      "gross_discharge_during_cleaning_kg": 9.696296747881966,
+      "simultaneous_drain_and_discharge_s": 198.1,
+      "minimum_receiver_and_hoses_kg": 8.179168474773377,
+      "peak_receiver_and_hoses_mass_error_kg": 4.28375557248728e-10
+    }
+  ],
+  "completed_grid_replay": true,
+  "verified": false,
+  "whole_testbed_qualified": false,
+  "formal_rank": null,
+  "admitted": false,
+  "scope": "Controller-defined rinse boundaries only. Movement means more than 1 mg in a 100 ms meter interval. Gross collection includes prime and tails. No assay, batch, grade, dry custody, recovered-origin receipt at head or terminal production claim."
+}

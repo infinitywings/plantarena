@@ -1,0 +1,76 @@
+{
+  "input": {
+    "version": 1,
+    "reader": "864888309dd1df4049f6851ec1976ced44341c9989ef9ce2f18b023b9d0b58a8",
+    "parent_sha256": "1cd5ede1e286fb536a9ba4621f3c6b3a074a8d9f5273a89e7c6cc0778de2106e",
+    "engine_sha256": "87fd7456a0b3ada99938e3e581b487248d9312f87a0e00eef56575169159e01d",
+    "cases": [
+      "lower_downstream",
+      "lower_upstream",
+      "litres_downstream",
+      "litres_upstream",
+      "upper_downstream",
+      "upper_upstream"
+    ],
+    "arms": [
+      "reference",
+      "case"
+    ],
+    "settings": {
+      "original": null,
+      "text_1e-5": 1e-05,
+      "api_1e-6": 1e-06,
+      "api_1e-8": 1e-08
+    },
+    "pda_screen_lps": 0.001,
+    "standby": [
+      360,
+      1800
+    ],
+    "end_s": 3600,
+    "scoring_start_s": 60,
+    "bins_s": 10,
+    "threshold_L": 0.1,
+    "detector": "rolling volume drop over 30 s greater than 0.005 times 10 m3",
+    "assumptions": "Same demand, geometry, control and timeline. No change to prior outcomes.",
+    "decisions": "Keep warnings and solve errors. No adjusted flow is substituted. Use every mode.",
+    "scope": "Exploratory numerical diagnostic after observed departures. No physical admission."
+  },
+  "solver_commits": {
+    "2.2": "4d8d82ddc260fce216af9321fc3d9a4646ac6827",
+    "2.3": "8a15ba7c7eb216aaa33dcf19b6276149bbc196eb"
+  },
+  "solver_files": {
+    "2.2": {
+      "hydraul.c": "382e465b8947e115e307626db8a33f384e680f77925aa7d0f70d119db9e4d01b",
+      "hydcoeffs.c": "66ca5de7772cf0969f33011fbb49b3481826ba7f21fc39d9dbe949a73de19d2e",
+      "hydsolver.c": "d7bd7063b02c3e7f641b8e6eed7032d864eb1887d33f442c219a0408c6a04bb6"
+    },
+    "2.3": {
+      "hydraul.c": "ecb5ce4b978bd05fd5fc7b2fcbd78e25df9f99509c52de7b74166ba3bad17bb3",
+      "hydcoeffs.c": "08fd29e85fbcd34d1effdd79dd3f6aaee24f3e32022f527a59ddaec4d862ee47",
+      "hydsolver.c": "b4eeb37f3cb38680d71a345e1340919f6fc4b4460833d7313b8929e3e540dff3"
+    }
+  },
+  "parent": "ac62e0c7d4e80865ce76151153bc92890658e67a8b7adb4cfcc062bf34d77613",
+  "script": "19c0ceb3e14089da6307531ccf0cf341bf81d0fd0ae75e8a03155a444adc5089",
+  "engines": [
+    "original_22",
+    "min_two_22",
+    "original_23"
+  ],
+  "accuracy": [
+    "1e-4",
+    "1e-5"
+  ],
+  "limits": {
+    "pda_lps": 0.001,
+    "tank_step_m3": 1e-05,
+    "junction_lps": 0.001,
+    "stock_m3": 0.0001
+  },
+  "modified_only": "For the diagnostic copy of v2.2 require at least two iterations before success.",
+  "decision": "Preserve all runs. Keep a numerical gate separate from scoring. No original score changes.",
+  "installed": false,
+  "ranking": false
+}

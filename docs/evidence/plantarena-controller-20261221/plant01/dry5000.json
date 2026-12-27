@@ -1,0 +1,102 @@
+{
+  "verified": true,
+  "scope": "Same DryTwin recomputed from archived register inputs, no new simulation.",
+  "through_s_scans": 5000,
+  "prefix_only": true,
+  "dry_transactions": 25000,
+  "coupled_wet_transactions": 5000,
+  "prejoin_sha256": "9e66816baa3f676f352608e1648abfd3a13b713167f34abadf258fc8923d645a",
+  "wet_trace_sha256_chain": "ea2210d179f465485fa0428dcdda19071bf553e25663a29e61abc59456e6eceb",
+  "dry_trace_sha256_chain": "a4cf87e0b5571d6ab6f9e3b20395fe9e24c0414cac346b458a9b197a5c0247a8",
+  "dry_source": "journal",
+  "reader_sha256": "1d869ffee5bec4bf2be1dacef630762bcebb1befb1785a6601e2d7160380821b",
+  "manifest_sha256": "76fea51b6e27a55b4ef2fa03499a9f8bf33c5498b98fee135747e0a52f2087b6",
+  "program_sha256": "358ac252dbe9050dbe1947088955505867974047f1434c450f4ced9c6fcd2077",
+  "collector_phase_changes": [
+    [
+      0,
+      1
+    ],
+    [
+      20,
+      2
+    ],
+    [
+      110,
+      3
+    ],
+    [
+      170,
+      4
+    ],
+    [
+      200,
+      5
+    ],
+    [
+      295,
+      6
+    ]
+  ],
+  "pump_strokes": 95,
+  "clearance_dry_tick": 17760,
+  "first_ext_b_dry_tick": 17760,
+  "b_package_grants": [
+    {
+      "item": "B000",
+      "wet_tick": 29981,
+      "dry_tick": 39780
+    },
+    {
+      "item": "B001",
+      "wet_tick": 30685,
+      "dry_tick": 82020
+    },
+    {
+      "item": "B002",
+      "wet_tick": 31393,
+      "dry_tick": 124500
+    },
+    {
+      "item": "B003",
+      "wet_tick": 32106,
+      "dry_tick": 167280
+    },
+    {
+      "item": "B004",
+      "wet_tick": 32822,
+      "dry_tick": 210240
+    },
+    {
+      "item": "B005",
+      "wet_tick": 33542,
+      "dry_tick": 253440
+    }
+  ],
+  "stop_transitions": [
+    {
+      "tick": 30,
+      "state": 0,
+      "filler": "IDLE",
+      "item": null
+    },
+    {
+      "tick": 240000,
+      "state": 1,
+      "filler": "DONE",
+      "item": "B004"
+    }
+  ],
+  "stop_events": [
+    {
+      "tick": 240000,
+      "event": "stop_issued",
+      "seq": 1,
+      "cmd": 1
+    }
+  ],
+  "formal_rank": null,
+  "customer_release": false,
+  "actual_new_physical_pairs": 0,
+  "whole_testbed_qualified": false
+}

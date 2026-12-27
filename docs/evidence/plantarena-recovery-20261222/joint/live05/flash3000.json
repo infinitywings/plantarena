@@ -1,0 +1,1064 @@
+{
+  "version": "wet.closed_dwell.flash.v1",
+  "reader_sha256": "f2b4c7a94016facacc2567e4f127a1b898d4503e85b492b74e419238e81cb25d",
+  "start_s": 2870.0,
+  "end_s": 3000.0,
+  "prefix": {
+    "sha256": "4443870977b9f9a9f1ecf35623cd017cc1fa88365d884b32e65720faa650b97e",
+    "bytes": 204041795
+  },
+  "monitor_sha256": "51d4b11fb258766f29b6b2acaa8bc84512a375e9935384a372b86ab8291007eb",
+  "registration_sha256": "562c88441021ff0f04546acd77a5f1f9235751502e199104fe6a7c99106551c1",
+  "model_sha256": "278a1214c4e479312f4e1c333d0fc845e129a4416ef7838e26cfcaced3e61f46",
+  "metal_J_per_K": 1000.0,
+  "reference_K": 273.15,
+  "pressure_bracket_Pa": [
+    700.0000000000001,
+    49999.99999999999
+  ],
+  "liquid_margin_m3": 1e-05,
+  "reference": {
+    "versions": {
+      "iapws": "1.5.5",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    },
+    "lock_sha256": "6589e7da2ba6c101de8f8c4f1f1347e57705f39461b68c9d257ba21c4b446398",
+    "table35_relative": 1.7516852474095862e-09,
+    "table36_K": 3.914665853699262e-07
+  },
+  "closed_dwell": {
+    "ticks": 1301,
+    "intervals": 1300,
+    "constant_meters": {
+      "rec.rawKg": 5.961054279766885,
+      "rec.pumped[1]": 0.6379999826445225,
+      "rec.pumped[2]": 0.0,
+      "rec.vaporKg": 2.045109986363125,
+      "rec.evaporatedJ": 5337193.804954305,
+      "rec.condensateKg": 1.9503999801401932,
+      "rec.condensateJ": 356582.5168194908,
+      "rec.shaftJ": 349.8489656783916,
+      "rec.acceptedKg": 0.0,
+      "rec.rejectKg": 0.0,
+      "rec.since": 2865.0,
+      "rec.acceptedJ": 0.0,
+      "rec.rejectJ": 0.0,
+      "wet.admittedMass": 0.0
+    },
+    "zero_flows": [
+      "rec.feed",
+      "rec.product",
+      "rec.purge",
+      "rec.transfer",
+      "rec.accepted",
+      "rec.rejected"
+    ],
+    "all_sampled_trips_clear": true,
+    "heat_aliases": [
+      "wet.recoveryHeat[1]",
+      "wet.recoveryHeat[2]"
+    ]
+  },
+  "drums": {
+    "evap": {
+      "capacity_m3": 0.005,
+      "opening_kg": 0.33950361122051786,
+      "opening_energy_J": 155303.66267315543,
+      "opening_heat_J": 5138401.621012666,
+      "meter": "wet.recoveryHeat[1]",
+      "bracket_energies_J": [
+        4620.21644428112,
+        199968.44357413132
+      ],
+      "bracket_samples": 65,
+      "signed_absolute_peaks": {
+        "pressure_Pa": {
+          "signed_value": -5.275386502034962e-05,
+          "tick": 29959
+        },
+        "liquid_m3": {
+          "signed_value": -7.816392932208371e-15,
+          "tick": 29959
+        },
+        "temperature_K": {
+          "signed_value": -4.982717882739962e-08,
+          "tick": 29959
+        },
+        "native_inventory_error_J": {
+          "signed_value": 6.646517431363463e-05,
+          "tick": 29959
+        },
+        "native_inventory_error_kg": {
+          "signed_value": -3.419486915845482e-14,
+          "tick": 29973
+        },
+        "numerical_closure_J": {
+          "signed_value": -7.275957614183426e-10,
+          "tick": 28825
+        },
+        "numerical_closure_kg": {
+          "signed_value": -1.1102230246251565e-16,
+          "tick": 28768
+        }
+      },
+      "predicted_points": 1301,
+      "all_predictions_sha256": "d8b240afd079ebd2bffc1560284c3db48553a51145a7aadc7c9c79f36f4fa90b",
+      "selected": [
+        {
+          "tick": 28700,
+          "estimate": {
+            "pressure_Pa": 23418.013763717925,
+            "liquid_m3": 0.00034524169135608315,
+            "temperature_K": 336.6593963616634,
+            "metal_J": 63509.39636166345,
+            "total_J": 155303.6626731554,
+            "fluid_kg": 0.33950361122051786,
+            "numerical_closure_J": -2.9103830456733704e-11,
+            "numerical_closure_kg": 0.0,
+            "heat_J": 0.0,
+            "target_J": 155303.66267315543,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -2.4394776119152084e-05,
+            "liquid_m3": -3.6320230677178156e-15,
+            "temperature_K": -2.305432644789107e-08,
+            "native_inventory_error_J": 0.0,
+            "native_inventory_error_kg": 0.0,
+            "numerical_closure_J": -2.9103830456733704e-11,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 28786,
+          "estimate": {
+            "pressure_Pa": 23429.933766946775,
+            "liquid_m3": 0.0003452434657929691,
+            "temperature_K": 336.6706589661733,
+            "metal_J": 63520.6589661733,
+            "total_J": 155331.64103831493,
+            "fluid_kg": 0.3395036112205179,
+            "numerical_closure_J": -8.731149137020111e-11,
+            "numerical_closure_kg": 5.551115123125783e-17,
+            "heat_J": 27.978365159593523,
+            "target_J": 155331.64103831502,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -2.3891065211500973e-05,
+            "liquid_m3": -3.5455579444620966e-15,
+            "temperature_K": -2.2568656277144328e-08,
+            "native_inventory_error_J": -1.2360978871583939e-06,
+            "native_inventory_error_kg": -1.021405182655144e-14,
+            "numerical_closure_J": -8.731149137020111e-11,
+            "numerical_closure_kg": 5.551115123125783e-17
+          }
+        },
+        {
+          "tick": 28787,
+          "estimate": {
+            "pressure_Pa": 23429.99225687528,
+            "liquid_m3": 0.00034524347449835956,
+            "temperature_K": 336.6707142183302,
+            "metal_J": 63520.71421833023,
+            "total_J": 155331.77829548047,
+            "fluid_kg": 0.33950361122051786,
+            "numerical_closure_J": 1.7462298274040222e-10,
+            "numerical_closure_kg": 0.0,
+            "heat_J": 28.115622324869037,
+            "target_J": 155331.7782954803,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -2.389404471614398e-05,
+            "liquid_m3": -3.5452868939189752e-15,
+            "temperature_K": -2.2571384761249647e-08,
+            "native_inventory_error_J": -1.2295786291360855e-06,
+            "native_inventory_error_kg": -1.0658141036401503e-14,
+            "numerical_closure_J": 1.7462298274040222e-10,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 28790,
+          "estimate": {
+            "pressure_Pa": 23430.161910777704,
+            "liquid_m3": 0.00034524349974883375,
+            "temperature_K": 336.67087448019936,
+            "metal_J": 63520.87448019938,
+            "total_J": 155332.17641735138,
+            "fluid_kg": 0.33950361122051786,
+            "numerical_closure_J": 2.9103830456733704e-11,
+            "numerical_closure_kg": 0.0,
+            "heat_J": 28.51374419592321,
+            "target_J": 155332.17641735135,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -2.3867520212661475e-05,
+            "liquid_m3": -3.5412211357721546e-15,
+            "temperature_K": -2.2546146283275448e-08,
+            "native_inventory_error_J": -1.2927921488881111e-06,
+            "native_inventory_error_kg": -1.0658141036401503e-14,
+            "numerical_closure_J": 2.9103830456733704e-11,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 28791,
+          "estimate": {
+            "pressure_Pa": 23430.216541914135,
+            "liquid_m3": 0.0003452435078798434,
+            "temperature_K": 336.6709260867485,
+            "metal_J": 63520.92608674854,
+            "total_J": 155332.30461813931,
+            "fluid_kg": 0.3395036112205179,
+            "numerical_closure_J": -8.731149137020111e-11,
+            "numerical_closure_kg": 5.551115123125783e-17,
+            "heat_J": 28.6419449839741,
+            "target_J": 155332.3046181394,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -2.387080530752428e-05,
+            "liquid_m3": -3.541275345880779e-15,
+            "temperature_K": -2.254921582789393e-08,
+            "native_inventory_error_J": -1.2852833606302738e-06,
+            "native_inventory_error_kg": -1.1102230246251565e-14,
+            "numerical_closure_J": -8.731149137020111e-11,
+            "numerical_closure_kg": 5.551115123125783e-17
+          }
+        },
+        {
+          "tick": 28800,
+          "estimate": {
+            "pressure_Pa": 23430.66868672216,
+            "liquid_m3": 0.0003452435751741826,
+            "temperature_K": 336.67135319517826,
+            "metal_J": 63521.35319517828,
+            "total_J": 155333.36563947098,
+            "fluid_kg": 0.3395036112205179,
+            "numerical_closure_J": -1.1641532182693481e-10,
+            "numerical_closure_kg": 5.551115123125783e-17,
+            "heat_J": 29.7029663156718,
+            "target_J": 155333.3656394711,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -2.3884316760813817e-05,
+            "liquid_m3": -3.54230533794464e-15,
+            "temperature_K": -2.2561550849786727e-08,
+            "native_inventory_error_J": -1.256295945495367e-06,
+            "native_inventory_error_kg": -1.2434497875801753e-14,
+            "numerical_closure_J": -1.1641532182693481e-10,
+            "numerical_closure_kg": 5.551115123125783e-17
+          }
+        },
+        {
+          "tick": 28900,
+          "estimate": {
+            "pressure_Pa": 23432.917411572063,
+            "liquid_m3": 0.0003452439098466138,
+            "temperature_K": 336.67347729857727,
+            "metal_J": 63523.47729857729,
+            "total_J": 155338.6423362945,
+            "fluid_kg": 0.3395036112205179,
+            "numerical_closure_J": -1.4551915228366852e-10,
+            "numerical_closure_kg": 5.551115123125783e-17,
+            "heat_J": 34.97966313920915,
+            "target_J": 155338.64233629464,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -2.494437649147585e-05,
+            "liquid_m3": -3.687046327971455e-15,
+            "temperature_K": -2.3561142370454036e-08,
+            "native_inventory_error_J": 1.2184609659016132e-06,
+            "native_inventory_error_kg": -2.4868995751603507e-14,
+            "numerical_closure_J": -1.4551915228366852e-10,
+            "numerical_closure_kg": 5.551115123125783e-17
+          }
+        },
+        {
+          "tick": 29000,
+          "estimate": {
+            "pressure_Pa": 23433.341095021406,
+            "liquid_m3": 0.0003452439728999307,
+            "temperature_K": 336.673877482649,
+            "metal_J": 63523.877482649026,
+            "total_J": 155339.63647457564,
+            "fluid_kg": 0.33950361122051786,
+            "numerical_closure_J": 1.4551915228366852e-10,
+            "numerical_closure_kg": 0.0,
+            "heat_J": 35.97380142007023,
+            "target_J": 155339.6364745755,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -2.430228778393939e-05,
+            "liquid_m3": -3.5898476032081295e-15,
+            "temperature_K": -2.2954168343858328e-08,
+            "native_inventory_error_J": -2.902233973145485e-07,
+            "native_inventory_error_kg": -2.6201263381153694e-14,
+            "numerical_closure_J": 1.4551915228366852e-10,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 29100,
+          "estimate": {
+            "pressure_Pa": 23433.4214153127,
+            "liquid_m3": 0.00034524398485324856,
+            "temperature_K": 336.67395334732504,
+            "metal_J": 63523.95334732506,
+            "total_J": 155339.82493783717,
+            "fluid_kg": 0.33950361122051786,
+            "numerical_closure_J": 3.2014213502407074e-10,
+            "numerical_closure_kg": 0.0,
+            "heat_J": 36.16226468142122,
+            "target_J": 155339.82493783685,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -2.2411131794797257e-05,
+            "liquid_m3": -3.3083887192308925e-15,
+            "temperature_K": -2.1167693375900853e-08,
+            "native_inventory_error_J": -4.7280918806791306e-06,
+            "native_inventory_error_kg": -2.6201263381153694e-14,
+            "numerical_closure_J": 3.2014213502407074e-10,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 29200,
+          "estimate": {
+            "pressure_Pa": 23433.43664998212,
+            "liquid_m3": 0.00034524398712047874,
+            "temperature_K": 336.6739677368551,
+            "metal_J": 63523.96773685513,
+            "total_J": 155339.86068435365,
+            "fluid_kg": 0.3395036112205178,
+            "numerical_closure_J": 1.4551915228366852e-10,
+            "numerical_closure_kg": -5.551115123125783e-17,
+            "heat_J": 36.198011198081076,
+            "target_J": 155339.8606843535,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -2.023424895014614e-05,
+            "liquid_m3": -2.9843206898749752e-15,
+            "temperature_K": -1.911183744596201e-08,
+            "native_inventory_error_J": -9.835814125835896e-06,
+            "native_inventory_error_kg": -2.6645352591003757e-14,
+            "numerical_closure_J": 1.4551915228366852e-10,
+            "numerical_closure_kg": -5.551115123125783e-17
+          }
+        },
+        {
+          "tick": 29300,
+          "estimate": {
+            "pressure_Pa": 23433.439543359233,
+            "liquid_m3": 0.00034524398755107235,
+            "temperature_K": 336.673970469722,
+            "metal_J": 63523.97046972203,
+            "total_J": 155339.86747335017,
+            "fluid_kg": 0.33950361122051786,
+            "numerical_closure_J": -3.2014213502407074e-10,
+            "numerical_closure_kg": 0.0,
+            "heat_J": 36.20480019506067,
+            "target_J": 155339.8674733505,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -2.0088275050511584e-05,
+            "liquid_m3": -2.9617150745786525e-15,
+            "temperature_K": -1.897393531180569e-08,
+            "native_inventory_error_J": -1.0178890079259872e-05,
+            "native_inventory_error_kg": -2.7533531010703882e-14,
+            "numerical_closure_J": -3.2014213502407074e-10,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 29400,
+          "estimate": {
+            "pressure_Pa": 23433.440092943543,
+            "liquid_m3": 0.0003452439876328617,
+            "temperature_K": 336.6739709888181,
+            "metal_J": 63523.970988818124,
+            "total_J": 155339.86876289052,
+            "fluid_kg": 0.33950361122051786,
+            "numerical_closure_J": 5.820766091346741e-11,
+            "numerical_closure_kg": 0.0,
+            "heat_J": 36.20608973503113,
+            "target_J": 155339.86876289046,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -2.2605385311180726e-05,
+            "liquid_m3": -3.3365779757155156e-15,
+            "temperature_K": -2.1351240775402403e-08,
+            "native_inventory_error_J": -4.272733349353075e-06,
+            "native_inventory_error_kg": -2.708944180085382e-14,
+            "numerical_closure_J": 5.820766091346741e-11,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 29500,
+          "estimate": {
+            "pressure_Pa": 23433.44019508661,
+            "liquid_m3": 0.00034524398764806263,
+            "temperature_K": 336.67397108529474,
+            "metal_J": 63523.97108529476,
+            "total_J": 155339.86900255815,
+            "fluid_kg": 0.33950361122051786,
+            "numerical_closure_J": 2.0372681319713593e-10,
+            "numerical_closure_kg": 0.0,
+            "heat_J": 36.2063294025138,
+            "target_J": 155339.86900255794,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -2.6839887141250074e-05,
+            "liquid_m3": -3.965957336843351e-15,
+            "temperature_K": -2.5350971100124298e-08,
+            "native_inventory_error_J": 5.6631979532539845e-06,
+            "native_inventory_error_kg": -2.7533531010703882e-14,
+            "numerical_closure_J": 2.0372681319713593e-10,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 29600,
+          "estimate": {
+            "pressure_Pa": 23433.440212210262,
+            "liquid_m3": 0.000345243987650611,
+            "temperature_K": 336.6739711014685,
+            "metal_J": 63523.97110146853,
+            "total_J": 155339.86904273697,
+            "fluid_kg": 0.3395036112205178,
+            "numerical_closure_J": -8.731149137020111e-11,
+            "numerical_closure_kg": -5.551115123125783e-17,
+            "heat_J": 36.206369581632316,
+            "target_J": 155339.86904273706,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -3.0032595532247797e-05,
+            "liquid_m3": -4.439916316545389e-15,
+            "temperature_K": -2.8366457627271302e-08,
+            "native_inventory_error_J": 1.3153650797903538e-05,
+            "native_inventory_error_kg": -2.886579864025407e-14,
+            "numerical_closure_J": -8.731149137020111e-11,
+            "numerical_closure_kg": -5.551115123125783e-17
+          }
+        },
+        {
+          "tick": 29700,
+          "estimate": {
+            "pressure_Pa": 23433.44021594053,
+            "liquid_m3": 0.00034524398765116616,
+            "temperature_K": 336.6739711049919,
+            "metal_J": 63523.97110499191,
+            "total_J": 155339.86905148998,
+            "fluid_kg": 0.3395036112205179,
+            "numerical_closure_J": 3.4924596548080444e-10,
+            "numerical_closure_kg": 5.551115123125783e-17,
+            "heat_J": 36.20637833420187,
+            "target_J": 155339.86905148963,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -2.9949675081297755e-05,
+            "liquid_m3": -4.426255369172072e-15,
+            "temperature_K": -2.828812739608111e-08,
+            "native_inventory_error_J": 1.2959062587469816e-05,
+            "native_inventory_error_kg": -3.019806626980426e-14,
+            "numerical_closure_J": 3.4924596548080444e-10,
+            "numerical_closure_kg": 5.551115123125783e-17
+          }
+        },
+        {
+          "tick": 29800,
+          "estimate": {
+            "pressure_Pa": 23433.44021351704,
+            "liquid_m3": 0.00034524398765080545,
+            "temperature_K": 336.6739711027027,
+            "metal_J": 63523.971102702715,
+            "total_J": 155339.86904580292,
+            "fluid_kg": 0.3395036112205178,
+            "numerical_closure_J": -5.820766091346741e-11,
+            "numerical_closure_kg": -5.551115123125783e-17,
+            "heat_J": 36.20637264754623,
+            "target_J": 155339.86904580297,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -3.6020621337229386e-05,
+            "liquid_m3": -5.32841999689726e-15,
+            "temperature_K": -3.402243464734056e-08,
+            "native_inventory_error_J": 2.720364136621356e-05,
+            "native_inventory_error_kg": -3.1530333899354446e-14,
+            "numerical_closure_J": -5.820766091346741e-11,
+            "numerical_closure_kg": -5.551115123125783e-17
+          }
+        },
+        {
+          "tick": 29900,
+          "estimate": {
+            "pressure_Pa": 23433.44020725464,
+            "liquid_m3": 0.0003452439876498734,
+            "temperature_K": 336.6739710967878,
+            "metal_J": 63523.97109678782,
+            "total_J": 155339.86903110944,
+            "fluid_kg": 0.33950361122051786,
+            "numerical_closure_J": -5.820766091346741e-11,
+            "numerical_closure_kg": 0.0,
+            "heat_J": 36.20635795406997,
+            "target_J": 155339.8690311095,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -4.593049015966244e-05,
+            "liquid_m3": -6.802176009956806e-15,
+            "temperature_K": -4.338255621405551e-08,
+            "native_inventory_error_J": 5.045544821768999e-05,
+            "native_inventory_error_kg": -3.2862601528904634e-14,
+            "numerical_closure_J": -5.820766091346741e-11,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 30000,
+          "estimate": {
+            "pressure_Pa": 23433.44020107483,
+            "liquid_m3": 0.00034524398764895374,
+            "temperature_K": 336.6739710909507,
+            "metal_J": 63523.97109095074,
+            "total_J": 155339.86901660878,
+            "fluid_kg": 0.33950361122051786,
+            "numerical_closure_J": -2.9103830456733704e-11,
+            "numerical_closure_kg": 0.0,
+            "heat_J": 36.206343453377485,
+            "target_J": 155339.8690166088,
+            "opening_mass_kg": 0.33950361122051786
+          },
+          "departures": {
+            "pressure_Pa": -5.091365164844319e-05,
+            "liquid_m3": -7.542686093764406e-15,
+            "temperature_K": -4.8089134452311555e-08,
+            "native_inventory_error_J": 6.214744644239545e-05,
+            "native_inventory_error_kg": -3.375077994860476e-14,
+            "numerical_closure_J": -2.9103830456733704e-11,
+            "numerical_closure_kg": 0.0
+          }
+        }
+      ]
+    },
+    "cond": {
+      "capacity_m3": 0.01,
+      "opening_kg": 1.0817726560177205,
+      "opening_energy_J": 257022.7816028028,
+      "opening_heat_J": -5002824.716097443,
+      "meter": "wet.recoveryHeat[2]",
+      "bracket_energies_J": [
+        10531.711723052045,
+        455456.9731286229
+      ],
+      "bracket_samples": 65,
+      "signed_absolute_peaks": {
+        "pressure_Pa": {
+          "signed_value": -0.11022223823329114,
+          "tick": 30000
+        },
+        "liquid_m3": {
+          "signed_value": -4.200370585204227e-11,
+          "tick": 30000
+        },
+        "temperature_K": {
+          "signed_value": -0.0003098528005693879,
+          "tick": 30000
+        },
+        "native_inventory_error_J": {
+          "signed_value": 1.7129395172814839,
+          "tick": 30000
+        },
+        "native_inventory_error_kg": {
+          "signed_value": -7.505341015345834e-08,
+          "tick": 30000
+        },
+        "numerical_closure_J": {
+          "signed_value": -2.0081643015146255e-09,
+          "tick": 28952
+        },
+        "numerical_closure_kg": {
+          "signed_value": -4.440892098500626e-16,
+          "tick": 28846
+        }
+      },
+      "predicted_points": 1301,
+      "all_predictions_sha256": "31d7f92c452b65a7a323a88bb789167098a616742b90b8a7ef30cbe0c4a5bfd1",
+      "selected": [
+        {
+          "tick": 28700,
+          "estimate": {
+            "pressure_Pa": 10218.567772379574,
+            "liquid_m3": 0.0010924448594241544,
+            "temperature_K": 319.3810890040004,
+            "metal_J": 46231.08900400041,
+            "total_J": 257022.7816028028,
+            "fluid_kg": 1.0817726560177203,
+            "numerical_closure_J": 0.0,
+            "numerical_closure_kg": -2.220446049250313e-16,
+            "heat_J": 0.0,
+            "target_J": 257022.7816028028,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -4.6324548748089e-06,
+            "liquid_m3": -3.918957172666104e-15,
+            "temperature_K": -8.893778158380883e-09,
+            "native_inventory_error_J": 0.0,
+            "native_inventory_error_kg": 0.0,
+            "numerical_closure_J": 0.0,
+            "numerical_closure_kg": -2.220446049250313e-16
+          }
+        },
+        {
+          "tick": 28786,
+          "estimate": {
+            "pressure_Pa": 9656.796046769767,
+            "liquid_m3": 0.0010919621496467869,
+            "temperature_K": 318.27613835254465,
+            "metal_J": 45126.13835254467,
+            "total_J": 250852.53576508944,
+            "fluid_kg": 1.0817726560177205,
+            "numerical_closure_J": 2.3283064365386963e-10,
+            "numerical_closure_kg": 0.0,
+            "heat_J": -6170.245837713592,
+            "target_J": 250852.5357650892,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.002161672889997135,
+            "liquid_m3": -6.582516649811243e-13,
+            "temperature_K": -4.357041234470671e-06,
+            "native_inventory_error_J": 0.02404752845177427,
+            "native_inventory_error_kg": -1.216501122058844e-09,
+            "numerical_closure_J": 2.3283064365386963e-10,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 28787,
+          "estimate": {
+            "pressure_Pa": 9650.819599952194,
+            "liquid_m3": 0.0010919569318140808,
+            "temperature_K": 318.26408909001765,
+            "metal_J": 45114.089090017675,
+            "total_J": 250785.2679040513,
+            "fluid_kg": 1.0817726560177205,
+            "numerical_closure_J": 5.238689482212067e-10,
+            "numerical_closure_kg": 0.0,
+            "heat_J": -6237.513698752038,
+            "target_J": 250785.26790405076,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.0022475408386526396,
+            "liquid_m3": -6.847027285428187e-13,
+            "temperature_K": -4.532529374046135e-06,
+            "native_inventory_error_J": 0.02501799340825528,
+            "native_inventory_error_kg": -1.2651946157404836e-09,
+            "numerical_closure_J": 5.238689482212067e-10,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 28790,
+          "estimate": {
+            "pressure_Pa": 9632.960928787525,
+            "liquid_m3": 0.0010919413293968903,
+            "temperature_K": 318.2280454842762,
+            "metal_J": 45078.045484276234,
+            "total_J": 250584.04815058896,
+            "fluid_kg": 1.0817726560177208,
+            "numerical_closure_J": 1.0186340659856796e-09,
+            "numerical_closure_kg": 2.220446049250313e-16,
+            "heat_J": -6438.733452214859,
+            "target_J": 250584.04815058794,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.002325405244846479,
+            "liquid_m3": -7.088958326600947e-13,
+            "temperature_K": -4.697035251410853e-06,
+            "native_inventory_error_J": 0.025927655980922282,
+            "native_inventory_error_kg": -1.310630715067873e-09,
+            "numerical_closure_J": 1.0186340659856796e-09,
+            "numerical_closure_kg": 2.220446049250313e-16
+          }
+        },
+        {
+          "tick": 28791,
+          "estimate": {
+            "pressure_Pa": 9627.03182956729,
+            "liquid_m3": 0.0010919361458536954,
+            "temperature_K": 318.2160662523718,
+            "metal_J": 45066.0662523718,
+            "total_J": 250517.1727193522,
+            "fluid_kg": 1.0817726560177205,
+            "numerical_closure_J": 1.4551915228366852e-10,
+            "numerical_closure_kg": 0.0,
+            "heat_J": -6505.608883450739,
+            "target_J": 250517.17271935206,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.0024114599564200034,
+            "liquid_m3": -7.354739647164044e-13,
+            "temperature_K": -4.8734364668234775e-06,
+            "native_inventory_error_J": 0.026903167890850455,
+            "native_inventory_error_kg": -1.3595067294147611e-09,
+            "numerical_closure_J": 1.4551915228366852e-10,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 28800,
+          "estimate": {
+            "pressure_Pa": 9574.1946718978,
+            "liquid_m3": 0.0010918898748940706,
+            "temperature_K": 318.1090320559838,
+            "metal_J": 44959.032055983815,
+            "total_J": 249919.65827894685,
+            "fluid_kg": 1.0817726560177203,
+            "numerical_closure_J": -2.9103830456733704e-11,
+            "numerical_closure_kg": -2.220446049250313e-16,
+            "heat_J": -7103.123323855922,
+            "target_J": 249919.65827894688,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.002733316452577128,
+            "liquid_m3": -8.356919756896675e-13,
+            "temperature_K": -5.550113598928874e-06,
+            "native_inventory_error_J": 0.030645014252513647,
+            "native_inventory_error_kg": -1.5461725233478774e-09,
+            "numerical_closure_J": -2.9103830456733704e-11,
+            "numerical_closure_kg": -2.220446049250313e-16
+          }
+        },
+        {
+          "tick": 28900,
+          "estimate": {
+            "pressure_Pa": 9045.504537978346,
+            "liquid_m3": 0.0010914189722042256,
+            "temperature_K": 317.00908189121753,
+            "metal_J": 43859.08189121756,
+            "total_J": 243780.8881723934,
+            "fluid_kg": 1.0817726560177205,
+            "numerical_closure_J": -3.7834979593753815e-10,
+            "numerical_closure_kg": 0.0,
+            "heat_J": -13241.893430409022,
+            "target_J": 243780.88817239378,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.01752307372589712,
+            "liquid_m3": -5.585458094300999e-12,
+            "temperature_K": -3.7364462173172797e-05,
+            "native_inventory_error_J": 0.20656798226991668,
+            "native_inventory_error_kg": -1.0170585706958946e-08,
+            "numerical_closure_J": -3.7834979593753815e-10,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 29000,
+          "estimate": {
+            "pressure_Pa": 8607.589805958029,
+            "liquid_m3": 0.0010910175015152095,
+            "temperature_K": 316.05523982490246,
+            "metal_J": 42905.23982490248,
+            "total_J": 238459.92180479004,
+            "fluid_kg": 1.0817726560177208,
+            "numerical_closure_J": 1.3969838619232178e-09,
+            "numerical_closure_kg": 2.220446049250313e-16,
+            "heat_J": -18562.859798014164,
+            "target_J": 238459.92180478864,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.029928160529379966,
+            "liquid_m3": -9.792226057792064e-12,
+            "temperature_K": -6.660300897465277e-05,
+            "native_inventory_error_J": 0.3682194420835003,
+            "native_inventory_error_kg": -1.785269931886546e-08,
+            "numerical_closure_J": 1.3969838619232178e-09,
+            "numerical_closure_kg": 2.220446049250313e-16
+          }
+        },
+        {
+          "tick": 29100,
+          "estimate": {
+            "pressure_Pa": 8241.377014858752,
+            "liquid_m3": 0.0010906733059094793,
+            "temperature_K": 315.2249079915162,
+            "metal_J": 42074.90799151623,
+            "total_J": 233829.68315204332,
+            "fluid_kg": 1.0817726560177205,
+            "numerical_closure_J": -5.820766091346741e-11,
+            "numerical_closure_kg": 0.0,
+            "heat_J": -23193.098450759426,
+            "target_J": 233829.68315204338,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.039290829741730704,
+            "liquid_m3": -1.3130033518771178e-11,
+            "temperature_K": -9.077805071910916e-05,
+            "native_inventory_error_J": 0.5018568051746115,
+            "native_inventory_error_kg": -2.4017791311337078e-08,
+            "numerical_closure_J": -5.820766091346741e-11,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 29200,
+          "estimate": {
+            "pressure_Pa": 7932.311011567281,
+            "liquid_m3": 0.0010903764940487092,
+            "temperature_K": 314.4990131629499,
+            "metal_J": 41349.013162949916,
+            "total_J": 229783.0985153176,
+            "fluid_kg": 1.0817726560177203,
+            "numerical_closure_J": -2.9103830456733704e-10,
+            "numerical_closure_kg": -2.220446049250313e-16,
+            "heat_J": -27239.68308748491,
+            "target_J": 229783.0985153179,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.05062242855638033,
+            "liquid_m3": -1.737024673403864e-11,
+            "temperature_K": -0.00012087854912579132,
+            "native_inventory_error_J": 0.6682700339588337,
+            "native_inventory_error_kg": -3.1468939010181884e-08,
+            "numerical_closure_J": -2.9103830456733704e-10,
+            "numerical_closure_kg": -2.220446049250313e-16
+          }
+        },
+        {
+          "tick": 29300,
+          "estimate": {
+            "pressure_Pa": 7669.161447669043,
+            "liquid_m3": 0.0010901189958695866,
+            "temperature_K": 313.86146830321786,
+            "metal_J": 40711.46830321789,
+            "total_J": 226229.98128696482,
+            "fluid_kg": 1.0817726560177208,
+            "numerical_closure_J": 3.2014213502407074e-10,
+            "numerical_closure_kg": 2.220446049250313e-16,
+            "heat_J": -30792.800315838307,
+            "target_J": 226229.9812869645,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.06489533945932635,
+            "liquid_m3": -2.289085370907329e-11,
+            "temperature_K": -0.0001595372111182769,
+            "native_inventory_error_J": 0.8820165876531973,
+            "native_inventory_error_kg": -4.08335449897379e-08,
+            "numerical_closure_J": 3.2014213502407074e-10,
+            "numerical_closure_kg": 2.220446049250313e-16
+          }
+        },
+        {
+          "tick": 29400,
+          "estimate": {
+            "pressure_Pa": 7443.1753363125945,
+            "liquid_m3": 0.0010898942081032869,
+            "temperature_K": 313.2987098045039,
+            "metal_J": 40148.70980450394,
+            "total_J": 223094.3756758774,
+            "fluid_kg": 1.0817726560177205,
+            "numerical_closure_J": -2.6193447411060333e-10,
+            "numerical_closure_kg": 0.0,
+            "heat_J": -33928.40592692513,
+            "target_J": 223094.37567587767,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.07804356010547053,
+            "liquid_m3": -2.8151888589386664e-11,
+            "temperature_K": -0.00019687843774818248,
+            "native_inventory_error_J": 1.0884767541429028,
+            "native_inventory_error_kg": -4.967863720395371e-08,
+            "numerical_closure_J": -2.6193447411060333e-10,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 29500,
+          "estimate": {
+            "pressure_Pa": 7247.476064032128,
+            "liquid_m3": 0.0010896967204115015,
+            "temperature_K": 312.7993247061345,
+            "metal_J": 39649.32470613451,
+            "total_J": 220312.42665663402,
+            "fluid_kg": 1.0817726560177205,
+            "numerical_closure_J": -6.402842700481415e-10,
+            "numerical_closure_kg": 0.0,
+            "heat_J": -36710.35494616814,
+            "target_J": 220312.42665663466,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.08781035423453432,
+            "liquid_m3": -3.218046749214887e-11,
+            "temperature_K": -0.0002266725507524825,
+            "native_inventory_error_J": 1.2531929520191625,
+            "native_inventory_error_kg": -5.65924711537491e-08,
+            "numerical_closure_J": -6.402842700481415e-10,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 29600,
+          "estimate": {
+            "pressure_Pa": 7076.6258093672,
+            "liquid_m3": 0.0010895220970736517,
+            "temperature_K": 312.35373453179216,
+            "metal_J": 39203.73453179218,
+            "total_J": 217830.5820008891,
+            "fluid_kg": 1.0817726560177205,
+            "numerical_closure_J": 8.731149137020111e-11,
+            "numerical_closure_kg": 0.0,
+            "heat_J": -39192.1996019138,
+            "target_J": 217830.582000889,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.09510342496378144,
+            "liquid_m3": -3.527165452071879e-11,
+            "temperature_K": -0.00025061022347472317,
+            "native_inventory_error_J": 1.3855194163043052,
+            "native_inventory_error_kg": -6.204376568064163e-08,
+            "numerical_closure_J": 8.731149137020111e-11,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 29700,
+          "estimate": {
+            "pressure_Pa": 6926.280386426383,
+            "liquid_m3": 0.001089366678998288,
+            "temperature_K": 311.9538669243524,
+            "metal_J": 38803.866924352405,
+            "total_J": 215603.73778460314,
+            "fluid_kg": 1.0817726560177208,
+            "numerical_closure_J": -5.820766091346741e-10,
+            "numerical_closure_kg": 2.220446049250313e-16,
+            "heat_J": -41419.043818199076,
+            "target_J": 215603.73778460373,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.10057903697452275,
+            "liquid_m3": -3.765009267894803e-11,
+            "temperature_K": -0.00027000286758038783,
+            "native_inventory_error_J": 1.492711040773429,
+            "native_inventory_error_kg": -6.638438421191495e-08,
+            "numerical_closure_J": -5.820766091346741e-10,
+            "numerical_closure_kg": 2.220446049250313e-16
+          }
+        },
+        {
+          "tick": 29800,
+          "estimate": {
+            "pressure_Pa": 6792.9452973285825,
+            "liquid_m3": 0.0010892274391312582,
+            "temperature_K": 311.5929149646396,
+            "metal_J": 38442.91496463961,
+            "total_J": 213593.88021318105,
+            "fluid_kg": 1.0817726560177203,
+            "numerical_closure_J": 3.7834979593753815e-10,
+            "numerical_closure_kg": -2.220446049250313e-16,
+            "heat_J": -43428.90138962213,
+            "target_J": 213593.88021318067,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.10471149446675554,
+            "liquid_m3": -3.9485467196245794e-11,
+            "temperature_K": -0.0002858587282617009,
+            "native_inventory_error_J": 1.5803450012463145,
+            "native_inventory_error_kg": -6.987730571950124e-08,
+            "numerical_closure_J": 3.7834979593753815e-10,
+            "numerical_closure_kg": -2.220446049250313e-16
+          }
+        },
+        {
+          "tick": 29900,
+          "estimate": {
+            "pressure_Pa": 6673.791948034176,
+            "liquid_m3": 0.0010891018664117094,
+            "temperature_K": 311.26513484666236,
+            "metal_J": 38115.13484666239,
+            "total_J": 211768.94640988007,
+            "fluid_kg": 1.0817726560177205,
+            "numerical_closure_J": -2.3283064365386963e-10,
+            "numerical_closure_kg": 0.0,
+            "heat_J": -45253.8351929225,
+            "target_J": 211768.9464098803,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.10783796069063101,
+            "liquid_m3": -4.0902596414038594e-11,
+            "temperature_K": -0.0002989322151165652,
+            "native_inventory_error_J": 1.6525939944549464,
+            "native_inventory_error_kg": -7.271512503237432e-08,
+            "numerical_closure_J": -2.3283064365386963e-10,
+            "numerical_closure_kg": 0.0
+          }
+        },
+        {
+          "tick": 30000,
+          "estimate": {
+            "pressure_Pa": 6566.518041589636,
+            "liquid_m3": 0.0010889878726259145,
+            "temperature_K": 310.9656767589157,
+            "metal_J": 37815.67675891574,
+            "total_J": 210101.87382734375,
+            "fluid_kg": 1.0817726560177205,
+            "numerical_closure_J": -1.7462298274040222e-10,
+            "numerical_closure_kg": 0.0,
+            "heat_J": -46920.90777545888,
+            "target_J": 210101.87382734392,
+            "opening_mass_kg": 1.0817726560177205
+          },
+          "departures": {
+            "pressure_Pa": -0.11022223823329114,
+            "liquid_m3": -4.200370585204227e-11,
+            "temperature_K": -0.0003098528005693879,
+            "native_inventory_error_J": 1.7129395172814839,
+            "native_inventory_error_kg": -7.505341015345834e-08,
+            "numerical_closure_J": -1.7462298274040222e-10,
+            "numerical_closure_kg": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "diagnostic_completed": true,
+  "conventions": "Pressure, liquid volume and temperature use predicted minus recorded values. Native inventory errors use recorded minus the imposed target. Numerical closure is the solved inventory minus that target.",
+  "scope": "Retrospective inverse consistency of two rigid equilibrium vessels. Opening inventories and subsequent simulator heat meters are shared inputs. Algebraic closure is imposed. Only the differences from native pressure, liquid volume and temperature test the correspondence. No proof of actual process behavior, derivative accuracy, time-step convergence, independent calorimetry or a repaired solver.",
+  "verified": false,
+  "admitted": false,
+  "formal_rank": null,
+  "whole_testbed_qualified": false
+}

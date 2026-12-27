@@ -1,0 +1,757 @@
+{
+  "version": "s1.collector.motion_review.v1",
+  "verified": true,
+  "reader_sha256": "1258cc231b91dd878ebee2005202a9d60f1c04a108b2388d65908f1f2296dd00",
+  "paired": true,
+  "arms": {
+    "recovery": {
+      "arm": "recovery",
+      "folder": "live01",
+      "verified": true,
+      "files": {
+        "clock.json": "ba633b26e2f4d632aa717b7d79b31b226d2c8001d59880d9d0e4ddf52af45003",
+        "native_line/line_res.csv": "bf1d556635c021602b07817736294b94521e59b99cf554b2039032d66136e09e",
+        "native_line/join.json": "057fd015e5eef80312a2c55b56bac996ad5ad247abb98ca3ef557c1ed29860d5",
+        "native_line/result.json": "f6a4b2850173e6e0071b5fbf93b057794841fce472793c0f570e528adda3ff72",
+        "native_line/wet_plc_trace.jsonl": "b2617eb6cf88d1329780acd6a9467b032ff70792a0ad7d95589b0d0f8bf02146",
+        "plc/runtime.log": "d3762ba36f7c7e18b8fa29aa0211191c01b681c4a155bd83f94ef421be7b70f0",
+        "plc/ready.json": "e9d2a75fd561f02ee16a9efb37208b626a7bfb87f41b33e60d27b9c892f101e9",
+        "plc/exit.json": "85226b00804b78a9efaa8db6d27d25e2cd44a1b2ab01d2335297429c99f6ebf3",
+        "wet_transactions.jsonl": "b78648df3bf084fcfe99061a9cfef0727d66d523555caa4dc7f354a77720d420",
+        "rpc_timing.jsonl": "db21d81e15aa4662a2c144d28f1c0149b794b2fb8924ca12f033e08fda07ce3e",
+        "receipts.jsonl": "ca66253d50a06c6cb14e405204550567116d7996d745724e4d932016b5f742bc",
+        "waste.jsonl": "61fcf98f90a4a872a8674b30f49248640ce2df33455b570688294882e1a22d25",
+        "waste_summary.json": "2feb2aa199b860bb22afe2ee88f802e31a3c8797696cee60b0ce7cc3ffbda767",
+        "frames.jsonl": "05ae44b0a7d79c61c0caf01e612b25b8dfdab9c50cb1f19a2f8132798ed11045",
+        "scene.usda": "ed00ed9e1a48582e5bd67425d4686d12d9cc355c5df87dcb4bf1afb71637fa7e",
+        "protocol.json": "2f13362c052b213b5f88b3fd736434ef307ef966e744b5f45f32f9e67d49a5c3",
+        "result": "ca7e2ebfcf2a54aeb1aaf8cd62a27172adc49d2ba108d49fc8d11bb12805cecd",
+        "launch_log": "1c473b3fa894d9c27938ca18dd0fedd4e67b20a4d341559f18db131256b8e855"
+      },
+      "before_waste_sha256": "b479bfd49b3b76976aa68021a37d4b1ae684681f06747ae7d7334c0082896c60",
+      "wet": {
+        "pressure_and_flow_ranges": {
+          "stock.pressure": [
+            122841.6945222453,
+            122841.69458447814
+          ],
+          "water.pressure": [
+            123814.11863158942,
+            123814.1186604413
+          ],
+          "line[2].productDensity": [
+            994.624789676817,
+            994.6248429649683
+          ],
+          "line[2].fillB.massFlow": [
+            -4.78672257031576e-13,
+            0.02838745702454661
+          ]
+        },
+        "delivered": [
+          0.2557421358990462,
+          2.600718896763944e-07,
+          35555.77379207185
+        ],
+        "tail": [
+          0.0062019830037049195,
+          7.30964041798402e-09,
+          895.8821633547122
+        ],
+        "negative_roundoff_rows": 6,
+        "unassigned_absolute": [
+          7.915890166624013e-14,
+          1.7412350417588245e-18,
+          6.226036930566579e-08
+        ],
+        "cutoff": 140,
+        "first_quiet_after_close": 161,
+        "packet_count": 150,
+        "packets_sha256": "8c84f3bc9043489f5bee1b2963c0072a1d98081abe8150836299d4ac01bf37af"
+      },
+      "hardware": {
+        "rigid_body": "Catch_B",
+        "joint": "Rail_B",
+        "axis": "Y",
+        "drive": "force",
+        "physics_hz": 120,
+        "dry_com_m": [
+          0.0,
+          0.0,
+          -0.0077310195227765595
+        ],
+        "dry_diagonal_inertia_kg_m2": [
+          0.00022552580817895634,
+          0.00017235617694251395,
+          0.00033377631236442473
+        ],
+        "massless_plate": true,
+        "filtered_body": "Guide",
+        "fixed_colliders": 10,
+        "moving_colliders": 6
+      },
+      "motion": {
+        "frames": 5041,
+        "steps": 5040,
+        "callback_pairs": 5040,
+        "manager_seconds": 42.0,
+        "callback_seconds": 42.000002190470695,
+        "max_speed_m_s": 0.28088557720184526,
+        "max_pose_speed_m_s": 0.28088808059692383,
+        "max_stopped_error_m": 1.8449346663122423e-07,
+        "max_stopped_speed_m_s": 1.430511474609375e-05,
+        "mirror_shift_m": 5.960464477539063e-08,
+        "mirror_error_kg": 4.1109463444488625e-08,
+        "peak_carried_kg": 0.2557421358991368,
+        "loaded_peak_acceleration_m_s2": 0.23174285888671875,
+        "dock_peak_acceleration_m_s2": 1.0913936421275139e-10,
+        "quasi_static_margin_m": 0.019543649447069718,
+        "rated_margin_same_acceleration_m": 0.009525766057102793,
+        "gaps_m": {
+          "cup/Post_B": 0.07800001907348622,
+          "cup/Post_A": 0.5880000596046446,
+          "cup/Foot_B": 0.7889999570846556,
+          "cup/Foot_A": 0.7890000166890654,
+          "cup/Beam": 0.5579999237060546,
+          "cup/Bracket": 0.034000019073486175,
+          "cup/Guide": 0.026999904632566185,
+          "cup/JawMinus_B": 0.05500001668906541,
+          "cup/JawPlus_B": 0.055000016689078286,
+          "cup/Nozzle_B": 0.014999983310464371,
+          "plate/Post_B": 0.10400001907348624,
+          "plate/Post_A": 0.6140000596046447,
+          "plate/Foot_B": 0.7979999570846557,
+          "plate/Foot_A": 0.7980000166891744,
+          "plate/Beam": 0.5669999237060546,
+          "plate/Bracket": 0.0600000190734862,
+          "plate/JawMinus_B": 0.06400001668917445,
+          "plate/JawPlus_B": 0.07500005960464462,
+          "plate/Nozzle_B": 0.04200009536742977
+        },
+        "velocity": {
+          "legs": {
+            "outbound": {
+              "frames": [
+                0,
+                240
+              ],
+              "displacement_m": 0.2699999213218689,
+              "right_integral_m": 0.26999952263565585,
+              "trapezoid_integral_m": 0.26999951387026805,
+              "integral_error_m": 3.986862130433977e-07,
+              "trapezoid_error_m": 4.0745160084787457e-07,
+              "max_speed_gap_m_s": 7.040798664093018e-06,
+              "peak_gap_frame": 17,
+              "pose_speed_per_reported_speed_fit": 1.0000005757661379,
+              "max_fit_residual_m_s": 7.030869618739749e-06
+            },
+            "loaded_return": {
+              "frames": [
+                2400,
+                2760
+              ],
+              "displacement_m": -0.26999980211257935,
+              "right_integral_m": -0.27000097902253134,
+              "trapezoid_integral_m": -0.27000095272636787,
+              "integral_error_m": 1.176909951994265e-06,
+              "trapezoid_error_m": 1.1506137885253231e-06,
+              "max_speed_gap_m_s": 7.115304470062256e-06,
+              "peak_gap_frame": 2669,
+              "pose_speed_per_reported_speed_fit": 0.9999996743851582,
+              "max_fit_residual_m_s": 7.131288263954871e-06
+            }
+          },
+          "observed": {
+            "max_integral_error_m": 1.176909951994265e-06,
+            "max_trapezoid_error_m": 1.1506137885253231e-06,
+            "max_speed_gap_m_s": 7.115304470062256e-06
+          },
+          "rejected_metrics": [],
+          "velocity_passed": true,
+          "maximum_gap_frame": 2669
+        },
+        "parked_integration": {
+          "frames": [
+            2760,
+            5040
+          ],
+          "displacement_m": 0.0,
+          "right_integral_m": -7.994034590031636e-05,
+          "trapezoid_integral_m": -7.994034589842158e-05,
+          "integral_error_m": 7.994034590031636e-05,
+          "trapezoid_error_m": 7.994034589842158e-05,
+          "max_speed_gap_m_s": 4.207387064525392e-06,
+          "peak_gap_frame": 2881,
+          "pose_speed_per_reported_speed_fit": 0.0,
+          "max_fit_residual_m_s": 0.0
+        },
+        "measured_final_kg": 0.14000000059604645
+      },
+      "waste": {
+        "permit_scan": 388,
+        "permit_after_join_s": 38.8,
+        "readiness_margin_s": -2.0,
+        "ready_by_reference": false,
+        "time_budget": {
+          "reference_scan": 368,
+          "theoretical_draw_scans": 95,
+          "earliest_contiguous_scan": 325,
+          "available_pause_scans": 43,
+          "observed_nonpumping_scans": 63,
+          "late_scans": 20,
+          "margin_if_one_scan_later_s": -2.1
+        },
+        "observability": {
+          "measured_indexed_scans": [
+            [
+              18,
+              202
+            ]
+          ],
+          "measured_parked_scans": [
+            [
+              0,
+              1
+            ],
+            [
+              226,
+              420
+            ]
+          ],
+          "reported_home_scans": [
+            [
+              0,
+              1
+            ],
+            [
+              226,
+              230
+            ],
+            [
+              233,
+              420
+            ]
+          ],
+          "high_inhibition_scans": [
+            [
+              20,
+              50
+            ]
+          ],
+          "quiet_scans": [
+            [
+              0,
+              51
+            ],
+            [
+              161,
+              420
+            ]
+          ],
+          "source": "Ideal waste model switch on the dock. Rigid mass minus tare is a separate measurement.",
+          "dock_low_scans": [
+            [
+              388,
+              420
+            ]
+          ],
+          "first_permit_heel_kg": 0.02,
+          "rigid_mirror_minus_heel_kg": 5.960464517784647e-10,
+          "final_stroke_kg": 0.0007421358990462,
+          "rigid_only_low_scans": [],
+          "rigid_plus_2mg_allowance_low_scans": [
+            [
+              388,
+              420
+            ]
+          ],
+          "rigid_only_disagreements": 32,
+          "rigid_with_allowance_disagreements": 0
+        },
+        "observed_permit_scans": 32,
+        "pump_intervals": [
+          [
+            233,
+            245
+          ],
+          [
+            295,
+            300
+          ],
+          [
+            310,
+            388
+          ]
+        ],
+        "outlet_intervals": [
+          [
+            237,
+            245
+          ],
+          [
+            295,
+            300
+          ],
+          [
+            310,
+            388
+          ]
+        ],
+        "receiver_high_intervals": [
+          [
+            245,
+            295
+          ]
+        ],
+        "suppressed_home_intervals": [
+          [
+            230,
+            233
+          ]
+        ],
+        "pump_unavailable_intervals": [
+          [
+            300,
+            310
+          ]
+        ],
+        "exchange_events": [
+          {
+            "event": "sealed_receiver_exchange",
+            "tick": 29613,
+            "service_since": 29563,
+            "sealed_receiver_id": "WASTE-B-001",
+            "recipient_id": "sealed-storage",
+            "stock": [
+              0.45,
+              2.0338603082525074e-08,
+              45780.59567048485
+            ],
+            "replacement_id": "WASTE-B-002"
+          }
+        ],
+        "pumping_scans": 95,
+        "delivered_to_boundary": [
+          0.2257421358990462,
+          2.2956398505260676e-07,
+          31384.880286344564
+        ],
+        "withdrawn": [
+          0.23574213589904622,
+          2.397332865938693e-07,
+          32775.178121587
+        ],
+        "initial_cup": [
+          0.2557421358990462,
+          2.600718896763944e-07,
+          35555.77379207185
+        ],
+        "initial_total": [
+          0.6857421358990462,
+          2.600718896763944e-07,
+          78555.77379207185
+        ],
+        "final_cup": [
+          0.02,
+          2.0338603082525074e-08,
+          2780.595670484854
+        ],
+        "line_retained": [
+          0.01,
+          1.0169301541262537e-08,
+          1390.297835242427
+        ],
+        "receiver": [
+          0.2057421358990462,
+          2.092253819700817e-07,
+          28604.284615859713
+        ],
+        "previous_receiver_exported": [
+          0.45,
+          2.0338603082525074e-08,
+          45780.59567048485
+        ],
+        "peak_balance_error": [
+          0.0,
+          5.293955920339377e-23,
+          1.4551915228366852e-11
+        ],
+        "residual_height_at_990_kg_m3": 0.0021256334387647524
+      },
+      "commissioned_reference": {
+        "max_abs_position_difference_m": 0.0,
+        "max_abs_velocity_difference_m_s": 0.0,
+        "differing_positions": 0,
+        "differing_velocities": 0,
+        "last_common_frame": 2760,
+        "reference_frames_sha256": "a126eec6861158c78df1611f2025239eac8e99ba68831e0980434b7f6fdca866",
+        "exact_through_park": true
+      }
+    },
+    "matched": {
+      "arm": "matched",
+      "folder": "live02",
+      "verified": true,
+      "files": {
+        "clock.json": "ba633b26e2f4d632aa717b7d79b31b226d2c8001d59880d9d0e4ddf52af45003",
+        "native_line/line_res.csv": "bf1d556635c021602b07817736294b94521e59b99cf554b2039032d66136e09e",
+        "native_line/join.json": "057fd015e5eef80312a2c55b56bac996ad5ad247abb98ca3ef557c1ed29860d5",
+        "native_line/result.json": "76472a695e2dd1ee8037a2589726aaf391ec3fd9bf81142984c4f8e2418549cd",
+        "native_line/wet_plc_trace.jsonl": "d1ca40c4152c1f9c9089f19be9ef787c3ccc2b2a4de5bc252c4932e58994d019",
+        "plc/runtime.log": "749ed22c798f48c62bfd63bf5d0bfdb48ca885087731ce110910725227bebf97",
+        "plc/ready.json": "e9d2a75fd561f02ee16a9efb37208b626a7bfb87f41b33e60d27b9c892f101e9",
+        "plc/exit.json": "85226b00804b78a9efaa8db6d27d25e2cd44a1b2ab01d2335297429c99f6ebf3",
+        "wet_transactions.jsonl": "1093a7a31c6d62dd560a5a575e7911b9664f980b7854878c115d73412a69e56b",
+        "rpc_timing.jsonl": "9c2b573ee81c45c18c3d758a821e0616a414371548c3f31d57d3f00e1aa1a2b6",
+        "receipts.jsonl": "e58e8d0fde1a38d0337952fcdde32838e9a9adbea0d2201553ae02baa470dd50",
+        "waste.jsonl": "663d3c30cf44eaa4ddf97ecdbc3539ac719a7d0458c4603957340faec91dede4",
+        "waste_summary.json": "483cb021829bd590bc2a6399a8839e645151def5d81c08cad9c425f7d7614c53",
+        "frames.jsonl": "ffc18a0bbebc8723e8727f012b9ea6659404f0ddcb881104682b8a0d5c33be1b",
+        "scene.usda": "ed00ed9e1a48582e5bd67425d4686d12d9cc355c5df87dcb4bf1afb71637fa7e",
+        "protocol.json": "94ce5901e2d4893a1b18dbe1ffe7b91bdc7e07ace0d95b4334052810852d1726",
+        "result": "ff824a21d86384db6f4ac068e4c307bdb8aa3bf222f7f0085eefb6ac2a71c384",
+        "launch_log": "f6cd126b9c28c5b96410d5e7f94f63d8c5d96effbf53870c17d64147ad0cbce8"
+      },
+      "before_waste_sha256": "b479bfd49b3b76976aa68021a37d4b1ae684681f06747ae7d7334c0082896c60",
+      "wet": {
+        "pressure_and_flow_ranges": {
+          "stock.pressure": [
+            122841.6945222453,
+            122841.69458447814
+          ],
+          "water.pressure": [
+            123814.11863158942,
+            123814.1186604413
+          ],
+          "line[2].productDensity": [
+            994.624789676817,
+            994.6248429649683
+          ],
+          "line[2].fillB.massFlow": [
+            -4.78672257031576e-13,
+            0.02838745702454661
+          ]
+        },
+        "delivered": [
+          0.2557421358990462,
+          2.600718896763944e-07,
+          35555.77379207185
+        ],
+        "tail": [
+          0.0062019830037049195,
+          7.30964041798402e-09,
+          895.8821633547122
+        ],
+        "negative_roundoff_rows": 6,
+        "unassigned_absolute": [
+          7.915890166624013e-14,
+          1.7412350417588245e-18,
+          6.226036930566579e-08
+        ],
+        "cutoff": 140,
+        "first_quiet_after_close": 161,
+        "packet_count": 150,
+        "packets_sha256": "8c84f3bc9043489f5bee1b2963c0072a1d98081abe8150836299d4ac01bf37af"
+      },
+      "hardware": {
+        "rigid_body": "Catch_B",
+        "joint": "Rail_B",
+        "axis": "Y",
+        "drive": "force",
+        "physics_hz": 120,
+        "dry_com_m": [
+          0.0,
+          0.0,
+          -0.0077310195227765595
+        ],
+        "dry_diagonal_inertia_kg_m2": [
+          0.00022552580817895634,
+          0.00017235617694251395,
+          0.00033377631236442473
+        ],
+        "massless_plate": true,
+        "filtered_body": "Guide",
+        "fixed_colliders": 10,
+        "moving_colliders": 6
+      },
+      "motion": {
+        "frames": 5041,
+        "steps": 5040,
+        "callback_pairs": 5040,
+        "manager_seconds": 42.0,
+        "callback_seconds": 42.000002190470695,
+        "max_speed_m_s": 0.28088557720184526,
+        "max_pose_speed_m_s": 0.28088808059692383,
+        "max_stopped_error_m": 1.8449346663122423e-07,
+        "max_stopped_speed_m_s": 1.430511474609375e-05,
+        "mirror_shift_m": 5.960464477539063e-08,
+        "mirror_error_kg": 4.1109463444488625e-08,
+        "peak_carried_kg": 0.2557421358991368,
+        "loaded_peak_acceleration_m_s2": 0.23174285888671875,
+        "dock_peak_acceleration_m_s2": 1.0913936421275139e-10,
+        "quasi_static_margin_m": 0.019543649447069718,
+        "rated_margin_same_acceleration_m": 0.009525766057102793,
+        "gaps_m": {
+          "cup/Post_B": 0.07800001907348622,
+          "cup/Post_A": 0.5880000596046446,
+          "cup/Foot_B": 0.7889999570846556,
+          "cup/Foot_A": 0.7890000166890654,
+          "cup/Beam": 0.5579999237060546,
+          "cup/Bracket": 0.034000019073486175,
+          "cup/Guide": 0.026999904632566185,
+          "cup/JawMinus_B": 0.05500001668906541,
+          "cup/JawPlus_B": 0.055000016689078286,
+          "cup/Nozzle_B": 0.014999983310464371,
+          "plate/Post_B": 0.10400001907348624,
+          "plate/Post_A": 0.6140000596046447,
+          "plate/Foot_B": 0.7979999570846557,
+          "plate/Foot_A": 0.7980000166891744,
+          "plate/Beam": 0.5669999237060546,
+          "plate/Bracket": 0.0600000190734862,
+          "plate/JawMinus_B": 0.06400001668917445,
+          "plate/JawPlus_B": 0.07500005960464462,
+          "plate/Nozzle_B": 0.04200009536742977
+        },
+        "velocity": {
+          "legs": {
+            "outbound": {
+              "frames": [
+                0,
+                240
+              ],
+              "displacement_m": 0.2699999213218689,
+              "right_integral_m": 0.26999952263565585,
+              "trapezoid_integral_m": 0.26999951387026805,
+              "integral_error_m": 3.986862130433977e-07,
+              "trapezoid_error_m": 4.0745160084787457e-07,
+              "max_speed_gap_m_s": 7.040798664093018e-06,
+              "peak_gap_frame": 17,
+              "pose_speed_per_reported_speed_fit": 1.0000005757661379,
+              "max_fit_residual_m_s": 7.030869618739749e-06
+            },
+            "loaded_return": {
+              "frames": [
+                2400,
+                2760
+              ],
+              "displacement_m": -0.26999980211257935,
+              "right_integral_m": -0.27000097902253134,
+              "trapezoid_integral_m": -0.27000095272636787,
+              "integral_error_m": 1.176909951994265e-06,
+              "trapezoid_error_m": 1.1506137885253231e-06,
+              "max_speed_gap_m_s": 7.115304470062256e-06,
+              "peak_gap_frame": 2669,
+              "pose_speed_per_reported_speed_fit": 0.9999996743851582,
+              "max_fit_residual_m_s": 7.131288263954871e-06
+            }
+          },
+          "observed": {
+            "max_integral_error_m": 1.176909951994265e-06,
+            "max_trapezoid_error_m": 1.1506137885253231e-06,
+            "max_speed_gap_m_s": 7.115304470062256e-06
+          },
+          "rejected_metrics": [],
+          "velocity_passed": true,
+          "maximum_gap_frame": 2669
+        },
+        "parked_integration": {
+          "frames": [
+            2760,
+            5040
+          ],
+          "displacement_m": 0.0,
+          "right_integral_m": -7.994034596852847e-05,
+          "trapezoid_integral_m": -7.994034596663369e-05,
+          "integral_error_m": 7.994034596852847e-05,
+          "trapezoid_error_m": 7.994034596663369e-05,
+          "max_speed_gap_m_s": 4.207387064525392e-06,
+          "peak_gap_frame": 2845,
+          "pose_speed_per_reported_speed_fit": 0.0,
+          "max_fit_residual_m_s": 0.0
+        },
+        "measured_final_kg": 0.14000000059604645
+      },
+      "waste": {
+        "permit_scan": 325,
+        "permit_after_join_s": 32.5,
+        "readiness_margin_s": 4.3,
+        "ready_by_reference": true,
+        "time_budget": {
+          "reference_scan": 368,
+          "theoretical_draw_scans": 95,
+          "earliest_contiguous_scan": 325,
+          "available_pause_scans": 43,
+          "observed_nonpumping_scans": 0,
+          "late_scans": 0,
+          "margin_if_one_scan_later_s": 4.2
+        },
+        "observability": {
+          "measured_indexed_scans": [
+            [
+              18,
+              202
+            ]
+          ],
+          "measured_parked_scans": [
+            [
+              0,
+              1
+            ],
+            [
+              226,
+              420
+            ]
+          ],
+          "reported_home_scans": [
+            [
+              0,
+              1
+            ],
+            [
+              226,
+              420
+            ]
+          ],
+          "high_inhibition_scans": [
+            [
+              20,
+              50
+            ]
+          ],
+          "quiet_scans": [
+            [
+              0,
+              51
+            ],
+            [
+              161,
+              420
+            ]
+          ],
+          "source": "Ideal waste model switch on the dock. Rigid mass minus tare is a separate measurement.",
+          "dock_low_scans": [
+            [
+              325,
+              420
+            ]
+          ],
+          "first_permit_heel_kg": 0.02,
+          "rigid_mirror_minus_heel_kg": 5.960464517784647e-10,
+          "final_stroke_kg": 0.0007421358990462,
+          "rigid_only_low_scans": [],
+          "rigid_plus_2mg_allowance_low_scans": [
+            [
+              325,
+              420
+            ]
+          ],
+          "rigid_only_disagreements": 95,
+          "rigid_with_allowance_disagreements": 0
+        },
+        "observed_permit_scans": 95,
+        "pump_intervals": [
+          [
+            230,
+            325
+          ]
+        ],
+        "outlet_intervals": [
+          [
+            234,
+            325
+          ]
+        ],
+        "receiver_high_intervals": [],
+        "suppressed_home_intervals": [],
+        "pump_unavailable_intervals": [],
+        "exchange_events": [],
+        "pumping_scans": 95,
+        "delivered_to_boundary": [
+          0.2257421358990462,
+          2.2956398505260678e-07,
+          31384.88028634457
+        ],
+        "withdrawn": [
+          0.23574213589904622,
+          2.397332865938693e-07,
+          32775.178121587
+        ],
+        "initial_cup": [
+          0.2557421358990462,
+          2.600718896763944e-07,
+          35555.77379207185
+        ],
+        "initial_total": [
+          0.2557421358990462,
+          2.600718896763944e-07,
+          35555.77379207185
+        ],
+        "final_cup": [
+          0.02,
+          2.0338603082525074e-08,
+          2780.595670484854
+        ],
+        "line_retained": [
+          0.01,
+          1.0169301541262537e-08,
+          1390.297835242427
+        ],
+        "receiver": [
+          0.2257421358990462,
+          2.2956398505260678e-07,
+          31384.88028634457
+        ],
+        "previous_receiver_exported": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "peak_balance_error": [
+          0.0,
+          5.293955920339377e-23,
+          7.275957614183426e-12
+        ],
+        "residual_height_at_990_kg_m3": 0.0021256334387647524
+      },
+      "commissioned_reference": {
+        "max_abs_position_difference_m": 0.0,
+        "max_abs_velocity_difference_m_s": 0.0,
+        "differing_positions": 0,
+        "differing_velocities": 0,
+        "last_common_frame": 2760,
+        "reference_frames_sha256": "a126eec6861158c78df1611f2025239eac8e99ba68831e0980434b7f6fdca866",
+        "exact_through_park": true
+      }
+    }
+  },
+  "contrast": {
+    "same_measured_prefix_through_frame": 2760,
+    "same_150_signed_packets": true,
+    "same_wet_csv": true,
+    "permit_shift_s": 6.3,
+    "recovery_margin_s": -2.0,
+    "matched_margin_s": 4.3,
+    "readiness_changed": true,
+    "attribution": "Composite intervention. Individual effects are unresolved."
+  },
+  "protocol_sha256": "293e87d1f8759591be997772d31be8bb5e10fa0f45637801e76ed67182ee45a9",
+  "common_source_pin": "53c887e805c57deb41ca73f8e098c2a8e6125d5e478fa3d054575c528066ba77",
+  "clock_reader": "934ecc3543380b007f37b5dabb5db4da10f6a105701a4376314e43a2fc4d57b5",
+  "previous_readers": {
+    "audit_prime_carriage": "95a5464fffd4b41c4fe5078d26429d1d1e04942e98ac5bab04be641dfd7759fc",
+    "audit_carriage_variants": "65ec7eda50e8ed30f8e2b0dd874dd4012e245418a27b6d085d2614c3d79ce40c"
+  },
+  "whole_testbed_qualified": false,
+  "customer_release": false,
+  "formal_rank": null,
+  "limitations": [
+    "Station-clear is supplied as true. The raised nozzle is fixed. No package was present.",
+    "Water and stock pressures are upstream. No nozzle pressure sensor is recorded.",
+    "A permit is compared with a historical request at 36.8 s. No actual delivery is scored.",
+    "The pump, held line volume and sealed exchange use constitutive assumptions.",
+    "Low-switch sensitivity reinterprets archived readings. No alternative control was executed.",
+    "Freeboard is a quasi-static estimate. No splash or dynamic fluid model is validated.",
+    "Mass is measured. Shift is a driver reading without an independent post-update pose.",
+    "Callback and scene records support consistency. They do not authenticate execution."
+  ]
+}

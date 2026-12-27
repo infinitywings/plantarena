@@ -1,0 +1,13 @@
+setModelicaPath("/opt/cps-modelica/libraries");
+setCommandLineOptions("--numProcs=2");
+loadFile("/opt/cps-modelica/libraries/Complex.mo");
+loadFile("/opt/cps-modelica/libraries/ModelicaServices 4.1.0/package.mo");
+loadFile("/opt/cps-modelica/libraries/Modelica 4.1.0/package.mo");
+loadFile("CPSProcess.mo");
+loadFile("CPSWetRecovery.mo");
+loadFile("CPSWetRecoveryBench.mo");
+getErrorString();
+checkModel(CPSWetRecoveryBench.Bench);
+getErrorString();
+buildModel(CPSWetRecoveryBench.Bench,stopTime=7200,numberOfIntervals=36000,tolerance=1e-9,outputFormat="csv",fileNamePrefix="recover",variableFilter="time|stock.*|draw.*|levelSignal|hOpening|hotKg|coldKg|hotE|coldE|sourceJ|ambientJ|utilityWork|mechanicalJ|hotSupply|coldSupply|hotMeter|coldMeter|bMeter|rec[.][^.]+");
+getErrorString();

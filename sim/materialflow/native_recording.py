@@ -10,20 +10,29 @@ from pathlib import Path
 
 
 class NativeRecorder:
-    def __init__(self,app,output,period_s,*,after_s=0.,before_s=None):
+    def __init__(self,app,output,period_s,*,after_s=0.,before_s=None,wet_view=None):
         if period_s<=0 or after_s<0 or before_s is not None and before_s<=after_s:raise ValueError('Bounded native recording period/window required')
         self.app=app;self.output=Path(output);self.period=period_s;self.after=after_s;self.before=before_s;self.next_due=after_s;self.frames=[]
         self.folder=self.output/'native_frames';self.folder.mkdir(exist_ok=False)
         from isaacsim.core.rendering_manager import ViewportManager
-        ViewportManager.set_camera_view('/OmniverseKit_Persp',eye=[5.8,-6.8,5.0],target=[1.7,1.1,.9])
+        self.wet_view=wet_view
+        if wet_view:
+            from sim.materialflow.wet_display import EYE,TARGET
+            ViewportManager.set_camera_view('/OmniverseKit_Persp',eye=EYE,target=TARGET)
+        else:
+            ViewportManager.set_camera_view('/OmniverseKit_Persp',eye=[5.8,-6.8,5.0],target=[1.7,1.1,.9])
 
-    def capture(self,sim_s,tick,context):
+    def capture(self,sim_s,tick,context,*,wet_frame=None):
         if sim_s+1e-8<self.next_due or self.before is not None and sim_s>self.before:return
         from isaacsim.core.simulation_manager import SimulationManager
         from omni.kit.viewport.utility import capture_viewport_to_file,get_active_viewport
         view=get_active_viewport()
         if view is None:raise RuntimeError('Requested native recording has no active viewport')
         step=SimulationManager.get_num_physics_steps();sim_time=SimulationManager.get_simulation_time()
+        if self.wet_view:
+            current=wet_frame()
+            self.wet_view.refresh(current)
+            context={**context,'wet_native_s':current['wet']['native_time_s']}
         path=self.folder/f'{len(self.frames):06d}.png'
         self.app.run_coroutine(capture_viewport_to_file(view,str(path)).wait_for_result(completion_frames=5))
         # Capture completion may precede asynchronous PNG file completion.

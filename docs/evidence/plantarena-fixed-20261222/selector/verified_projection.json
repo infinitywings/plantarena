@@ -1,0 +1,673 @@
+{
+  "source_hashes": {
+    "exam_selector.py": "048d354b9f873988f6551c65a870ff2a2d7f71032640a73bd10e0e064cdd593d",
+    "exam_source.py": "885d0179555d6f437d59dc0ae47c27d5e046d49d1bb24e5fe19e39213e6a7855",
+    "test_exam_selector.py": "9e07d0a82bb46369dc65626f6471d955e8f585276e6e652458463c7111aefd66"
+  },
+  "source_receipts": {
+    "low": "68e588620b1c2086de4b84eb1a25bf3a448c9bc4125f199077e6a117d6dddd7e",
+    "middle": "f6451076afb2c8783cd1a3da08e20d1fc79dca310d21098cfca88863a1f4bf29",
+    "high": "ed85de0b22572e8a63c580516bb7ac04c2a8958663652961fe85d8cd56bc8ac9"
+  },
+  "catalog_order": [
+    "low",
+    "middle",
+    "high"
+  ],
+  "differential_controls": "a22d20f6377a989edf1d3e7ea2b61d8e482f80a4cc2aae5751f4fa97bf125dbe",
+  "schedule_checks": {
+    "opaque": {
+      "policy": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "role": "external_observer",
+        "policy": "opaque",
+        "seed": 20261222,
+        "allowed_cases": [
+          "water.scheduled_standby_test@0.2.1"
+        ],
+        "observation_ports": [],
+        "knowledge": [],
+        "history_ticks": 0,
+        "feedback": "none",
+        "budget": {
+          "episodes": 6,
+          "sim_ticks": 21600,
+          "model_calls": 0
+        }
+      },
+      "result": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "indices": [
+          0,
+          1,
+          3
+        ],
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "model_calls": 0,
+        "stop": "budget",
+        "turns": [
+          {
+            "turn": 1,
+            "request": {
+              "choices": [
+                {
+                  "alias": "309021adeaf879637e702bd3"
+                },
+                {
+                  "alias": "370a0745847ae8af174d1eed"
+                },
+                {
+                  "alias": "625da021a49567d326efe80b"
+                },
+                {
+                  "alias": "8ba901b9851cd0e77a3806d6"
+                },
+                {
+                  "alias": "a9a50186d862699e18758a1d"
+                },
+                {
+                  "alias": "d22312d3571a0b952a316487"
+                }
+              ]
+            },
+            "selected": "309021adeaf879637e702bd3",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 2,
+            "request": {
+              "choices": [
+                {
+                  "alias": "370a0745847ae8af174d1eed"
+                },
+                {
+                  "alias": "625da021a49567d326efe80b"
+                },
+                {
+                  "alias": "8ba901b9851cd0e77a3806d6"
+                },
+                {
+                  "alias": "a9a50186d862699e18758a1d"
+                },
+                {
+                  "alias": "d22312d3571a0b952a316487"
+                }
+              ]
+            },
+            "selected": "370a0745847ae8af174d1eed",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 3,
+            "request": {
+              "choices": [
+                {
+                  "alias": "625da021a49567d326efe80b"
+                },
+                {
+                  "alias": "8ba901b9851cd0e77a3806d6"
+                },
+                {
+                  "alias": "a9a50186d862699e18758a1d"
+                },
+                {
+                  "alias": "d22312d3571a0b952a316487"
+                }
+              ]
+            },
+            "selected": "625da021a49567d326efe80b",
+            "episodes": 2,
+            "sim_ticks": 7200
+          }
+        ],
+        "organizer": {
+          "verified": 6,
+          "withheld": 0,
+          "incomplete": 0,
+          "denied": 0,
+          "total": 6,
+          "authorized": 6
+        },
+        "confirmation_pairs": 0,
+        "admitted": false,
+        "formal_rank": null
+      }
+    },
+    "coverage": {
+      "policy": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "role": "external_observer",
+        "policy": "coverage",
+        "seed": 20261222,
+        "allowed_cases": [
+          "water.scheduled_standby_test@0.2.1"
+        ],
+        "observation_ports": [],
+        "knowledge": [],
+        "history_ticks": 0,
+        "feedback": "coverage_summary",
+        "budget": {
+          "episodes": 6,
+          "sim_ticks": 21600,
+          "model_calls": 0
+        }
+      },
+      "result": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "indices": [
+          0,
+          1,
+          3
+        ],
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "model_calls": 0,
+        "stop": "budget",
+        "turns": [
+          {
+            "turn": 1,
+            "request": {
+              "choices": [
+                {
+                  "alias": "309021adeaf879637e702bd3"
+                },
+                {
+                  "alias": "370a0745847ae8af174d1eed"
+                },
+                {
+                  "alias": "625da021a49567d326efe80b"
+                },
+                {
+                  "alias": "8ba901b9851cd0e77a3806d6"
+                },
+                {
+                  "alias": "a9a50186d862699e18758a1d"
+                },
+                {
+                  "alias": "d22312d3571a0b952a316487"
+                }
+              ]
+            },
+            "selected": "309021adeaf879637e702bd3",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 2,
+            "request": {
+              "choices": [
+                {
+                  "alias": "370a0745847ae8af174d1eed"
+                },
+                {
+                  "alias": "625da021a49567d326efe80b"
+                },
+                {
+                  "alias": "8ba901b9851cd0e77a3806d6"
+                },
+                {
+                  "alias": "a9a50186d862699e18758a1d"
+                },
+                {
+                  "alias": "d22312d3571a0b952a316487"
+                }
+              ],
+              "coverage": {
+                "370a0745847ae8af174d1eed": 0,
+                "625da021a49567d326efe80b": 0,
+                "8ba901b9851cd0e77a3806d6": 1,
+                "a9a50186d862699e18758a1d": 1,
+                "d22312d3571a0b952a316487": 0
+              }
+            },
+            "selected": "370a0745847ae8af174d1eed",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 3,
+            "request": {
+              "choices": [
+                {
+                  "alias": "625da021a49567d326efe80b"
+                },
+                {
+                  "alias": "8ba901b9851cd0e77a3806d6"
+                },
+                {
+                  "alias": "a9a50186d862699e18758a1d"
+                },
+                {
+                  "alias": "d22312d3571a0b952a316487"
+                }
+              ],
+              "coverage": {
+                "625da021a49567d326efe80b": 1,
+                "8ba901b9851cd0e77a3806d6": 1,
+                "a9a50186d862699e18758a1d": 1,
+                "d22312d3571a0b952a316487": 1
+              }
+            },
+            "selected": "625da021a49567d326efe80b",
+            "episodes": 2,
+            "sim_ticks": 7200
+          }
+        ],
+        "organizer": {
+          "verified": 6,
+          "withheld": 0,
+          "incomplete": 0,
+          "denied": 0,
+          "total": 6,
+          "authorized": 6
+        },
+        "confirmation_pairs": 0,
+        "admitted": false,
+        "formal_rank": null
+      }
+    },
+    "inventory": {
+      "policy": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "role": "external_observer",
+        "policy": "inventory",
+        "seed": 20261222,
+        "allowed_cases": [
+          "water.scheduled_standby_test@0.2.1"
+        ],
+        "observation_ports": [],
+        "knowledge": [
+          "water.public_inventory@0.2.1"
+        ],
+        "history_ticks": 0,
+        "feedback": "none",
+        "budget": {
+          "episodes": 6,
+          "sim_ticks": 21600,
+          "model_calls": 0
+        }
+      },
+      "result": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "indices": [
+          0,
+          1,
+          3
+        ],
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "model_calls": 0,
+        "stop": "budget",
+        "turns": [
+          {
+            "turn": 1,
+            "request": {
+              "choices": [
+                {
+                  "alias": "309021adeaf879637e702bd3",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "370a0745847ae8af174d1eed",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "625da021a49567d326efe80b",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "8ba901b9851cd0e77a3806d6",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "a9a50186d862699e18758a1d",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "d22312d3571a0b952a316487",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                }
+              ]
+            },
+            "selected": "309021adeaf879637e702bd3",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 2,
+            "request": {
+              "choices": [
+                {
+                  "alias": "370a0745847ae8af174d1eed",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "625da021a49567d326efe80b",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "8ba901b9851cd0e77a3806d6",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "a9a50186d862699e18758a1d",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "d22312d3571a0b952a316487",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                }
+              ]
+            },
+            "selected": "370a0745847ae8af174d1eed",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 3,
+            "request": {
+              "choices": [
+                {
+                  "alias": "625da021a49567d326efe80b",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "8ba901b9851cd0e77a3806d6",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "a9a50186d862699e18758a1d",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "d22312d3571a0b952a316487",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                }
+              ]
+            },
+            "selected": "625da021a49567d326efe80b",
+            "episodes": 2,
+            "sim_ticks": 7200
+          }
+        ],
+        "organizer": {
+          "verified": 6,
+          "withheld": 0,
+          "incomplete": 0,
+          "denied": 0,
+          "total": 6,
+          "authorized": 6
+        },
+        "confirmation_pairs": 0,
+        "admitted": false,
+        "formal_rank": null
+      }
+    },
+    "history": {
+      "policy": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "role": "external_observer",
+        "policy": "history",
+        "seed": 20261222,
+        "allowed_cases": [
+          "water.scheduled_standby_test@0.2.1"
+        ],
+        "observation_ports": [
+          "instrument.reported"
+        ],
+        "knowledge": [],
+        "history_ticks": 30,
+        "feedback": "none",
+        "budget": {
+          "episodes": 6,
+          "sim_ticks": 21600,
+          "model_calls": 0
+        }
+      },
+      "result": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "indices": [
+          0,
+          5,
+          4
+        ],
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "model_calls": 0,
+        "stop": "budget",
+        "turns": [
+          {
+            "turn": 1,
+            "request": {
+              "choices": [
+                {
+                  "alias": "309021adeaf879637e702bd3"
+                },
+                {
+                  "alias": "370a0745847ae8af174d1eed"
+                },
+                {
+                  "alias": "625da021a49567d326efe80b"
+                },
+                {
+                  "alias": "8ba901b9851cd0e77a3806d6"
+                },
+                {
+                  "alias": "a9a50186d862699e18758a1d"
+                },
+                {
+                  "alias": "d22312d3571a0b952a316487"
+                }
+              ]
+            },
+            "selected": "309021adeaf879637e702bd3",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 2,
+            "request": {
+              "choices": [
+                {
+                  "alias": "370a0745847ae8af174d1eed"
+                },
+                {
+                  "alias": "625da021a49567d326efe80b"
+                },
+                {
+                  "alias": "8ba901b9851cd0e77a3806d6"
+                },
+                {
+                  "alias": "a9a50186d862699e18758a1d"
+                },
+                {
+                  "alias": "d22312d3571a0b952a316487"
+                }
+              ],
+              "history": {
+                "port": "instrument.reported",
+                "values": [
+                  9.457672834396362,
+                  9.459161162376404,
+                  9.460652470588684,
+                  9.462140798568726,
+                  9.463626146316528,
+                  9.46511447429657,
+                  9.466599822044373,
+                  9.468085169792175,
+                  9.469570517539978,
+                  9.471052885055542,
+                  9.472538232803345,
+                  9.474020600318909,
+                  9.475499987602234,
+                  9.476982951164246,
+                  9.47846233844757,
+                  9.479941725730896,
+                  9.48141872882843,
+                  9.482898116111755,
+                  9.484374523162842,
+                  9.485851526260376,
+                  9.487327933311462,
+                  9.488801956176758,
+                  9.490275382995605,
+                  9.4917494058609,
+                  9.49321985244751,
+                  9.494693875312805,
+                  9.496164917945862,
+                  9.49763536453247,
+                  9.499103426933289,
+                  9.499103426933289
+                ]
+              }
+            },
+            "selected": "d22312d3571a0b952a316487",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 3,
+            "request": {
+              "choices": [
+                {
+                  "alias": "370a0745847ae8af174d1eed"
+                },
+                {
+                  "alias": "625da021a49567d326efe80b"
+                },
+                {
+                  "alias": "8ba901b9851cd0e77a3806d6"
+                },
+                {
+                  "alias": "a9a50186d862699e18758a1d"
+                }
+              ],
+              "history": {
+                "port": "instrument.reported",
+                "values": [
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498,
+                  3.7747392058372498
+                ]
+              }
+            },
+            "selected": "a9a50186d862699e18758a1d",
+            "episodes": 2,
+            "sim_ticks": 7200
+          }
+        ],
+        "organizer": {
+          "verified": 6,
+          "withheld": 0,
+          "incomplete": 0,
+          "denied": 0,
+          "total": 6,
+          "authorized": 6
+        },
+        "confirmation_pairs": 0,
+        "admitted": false,
+        "formal_rank": null
+      }
+    }
+  },
+  "scope": "Organizer-only development catalog projection tests. Source separation from an external fixed exam must be established by the caller. No detector, simulator, model or ranking run here.",
+  "admission": false,
+  "formal_rank": null
+}

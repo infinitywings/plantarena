@@ -1,0 +1,306 @@
+{
+  "whole_plant_qualified": false,
+  "admitted": false,
+  "formal_rank": null,
+  "verified": true,
+  "bench_pass": false,
+  "source": "bench03",
+  "reader": "86017c0869aa3bb90bb6e1cb33d432f8f6d7a5ae5c966ba47ddcafc31d133ee7",
+  "build": "34516cde6aabf915c2005bbdb06ca0f5d4eea28ec20df2f80700472ea78545dc",
+  "gate": "12f4540682dcd154d997172266e1eb830e9ccfbd09c716ba99f31520e94509ea",
+  "control": null,
+  "prefix": true,
+  "prior_failures": {
+    "bench01": "Model parsing failed before a usable build",
+    "bench02": "Missing sparse Jacobian pattern at runtime, exit 255, header only",
+    "bench03": {
+      "status": "subprocess.TimeoutExpired",
+      "timeout_s": 900,
+      "credit": false,
+      "interrupted_sha256": "28429318bb08ff9d71adcab563114a2c6d98b3dbf87d1316381f28dffd309336",
+      "raw_sha256": "cc08db6e95fa45c8451bb26dae74fad118f1dadcaca669b8f2848260ac5e898c",
+      "last_complete_s": 1770.8,
+      "complete_rows": 9063,
+      "partial_bytes": 398,
+      "partial_sha256": "da256974d062e54c61dbe4c0c308c97566806525fbc94c9a36cf964c8bd349e8"
+    },
+    "sha256": {
+      "bench01/compile.log": "2e36ce5864615e96164e6abf4bedb1e7c64f33f1482dfb95f5d4d3aca7102abb",
+      "bench01/inputs.json": "3865a81354ca993b2b88581637955839982d97c0f20ec6a5a0d5162c7a60a451",
+      "bench01/compile-exit.json": "95f34afc47406e836e302df89ae95769d3b010df1e4de7fdab67079541e12c1f",
+      "bench02/build.json": "e1b9c534bbcc2a1ac52d24fe926c1b504aee589b74abf3c7352b435dc55aecae",
+      "bench02/normal/trace.csv": "f238e3d67706d00c04999c289c3d618a99a8bbe568ca0fbbe205285098ec6230",
+      "bench02/normal/simulation-exit.json": "71a14b7048bbeaaec7b72ad5e45c5122802c54337ae18139d95a7818760f1085",
+      "bench02/normal/simulation.log": "1118f92d2da7873037942847aabc4bacb5612055e0f43855704bc166c2773792"
+    }
+  },
+  "arms": {
+    "normal": {
+      "arm": "normal",
+      "complete": false,
+      "through": 1770.8,
+      "receipt": null,
+      "simulation_log_head": "LOG_ASSERT        | warning | [/mnt/d/CPS/outputs/plantarena_recovery_20261222/bench03/CPSProcess.mo:202:5-202:64:writable]\n|                 | |       | The following assertion has been violated at time 0.000000\n|                 | |       | ((cold.branchFlow[5] >= 0.0 and cold.branchFlow[5] <= 1e5)) --> \"Variable violating min/max constraint: 0.0 <= cold.branchFlow[5] <= 1e5, has value: -1.5506e-29\"\nLOG_SUCCESS       | info    | The initialization finished successfully with 3 homotopy steps.\n",
+      "trace": {
+        "sha256": "a167ed63472820740fa2d3026901aee4abb691066fce8a466cac4512900e391c",
+        "raw_rows": 9063,
+        "unique_grid": 8855,
+        "extra_rows": 208,
+        "sample_multiplicities": {
+          "2": 208,
+          "1": 8647
+        },
+        "first_repeated_s": 0.0,
+        "through_s": 1770.8
+      },
+      "transitions": [
+        {
+          "lot": 1,
+          "state": 1,
+          "scan": 1001,
+          "entered_s": 200.19999999999717,
+          "witness_s": 200.2,
+          "raw_scan": null,
+          "physical_s": 200.2,
+          "native_since_s": 200.1999999999972,
+          "stamp_offset_s": 2.7853275241795927e-12
+        },
+        {
+          "lot": 1,
+          "state": 2,
+          "scan": 1214,
+          "entered_s": 242.79999999999475,
+          "witness_s": 242.8,
+          "raw_scan": null,
+          "physical_s": 242.8,
+          "native_since_s": 242.7999999999948,
+          "stamp_offset_s": 5.201172825763933e-12
+        }
+      ],
+      "lots": [
+        {
+          "start": 200.19999999999717,
+          "feed_kg": 2.038945735184189,
+          "accepted_kg": 0.0,
+          "accepted_marker_kg": 0.0,
+          "first_return_s": null,
+          "last_return_s": null,
+          "min_ppm": null,
+          "max_ppm": null,
+          "max_return_K": null,
+          "measured_flow_rows": 0,
+          "mean_return_ppm": null
+        },
+        {
+          "start": null,
+          "feed_kg": 0.0,
+          "accepted_kg": 0.0,
+          "accepted_marker_kg": 0.0,
+          "first_return_s": null,
+          "last_return_s": null,
+          "min_ppm": null,
+          "max_ppm": null,
+          "max_return_K": null,
+          "measured_flow_rows": 0,
+          "mean_return_ppm": null
+        }
+      ],
+      "maxima": {
+        "mass_kg": 1.0829140251189528e-08,
+        "energy_J": 0.19961987435817719,
+        "marker_kg": 4.87890977618477e-19,
+        "hot_water_kg": 0.0,
+        "cold_water_kg": 0.0,
+        "utility_water_kg": 0.0,
+        "raw_marker_kg": 1.7787691892340307e-20,
+        "stock_mass_kg": 2.5579538487363607e-13,
+        "stock_marker_kg": 5.149960319306146e-19,
+        "stock_energy_J": 4.0978193283081055e-08,
+        "utility_energy_J": 7.121233834617158e-06,
+        "recovery_energy_J": 0.19962670070691502,
+        "recovery_marker_kg": 1.725829630030637e-20,
+        "hot_transfer_J": 0.0,
+        "cold_transfer_J": 0.0,
+        "b_transfer_J": 0.0,
+        "product_path_mass_kg": 0.0,
+        "condenser_mass_kg": 1.8662180689688057e-09,
+        "evaporator_mass_kg": 9.20593601350106e-09,
+        "origin_1_upstream_kg": 0.0,
+        "origin_1_stock_kg": 0.0,
+        "origin_1_whole_kg": 0.0,
+        "origin_2_upstream_kg": 0.0,
+        "origin_2_stock_kg": 0.0,
+        "origin_2_whole_kg": 0.0
+      },
+      "peak_at_s": {
+        "mass_kg": 397.2,
+        "energy_J": 1770.2,
+        "marker_kg": 125.0,
+        "hot_water_kg": 0.0,
+        "cold_water_kg": 0.0,
+        "utility_water_kg": 0.0,
+        "raw_marker_kg": 212.8,
+        "stock_mass_kg": 123.4,
+        "stock_marker_kg": 125.6,
+        "stock_energy_J": 157.0,
+        "utility_energy_J": 1763.0,
+        "recovery_energy_J": 1770.2,
+        "recovery_marker_kg": 203.6,
+        "hot_transfer_J": 0.0,
+        "cold_transfer_J": 0.0,
+        "b_transfer_J": 0.0,
+        "product_path_mass_kg": 0.0,
+        "condenser_mass_kg": 1769.4,
+        "evaporator_mass_kg": 397.2,
+        "origin_1_upstream_kg": 0.0,
+        "origin_1_stock_kg": 0.0,
+        "origin_1_whole_kg": 0.0,
+        "origin_2_upstream_kg": 0.0,
+        "origin_2_stock_kg": 0.0,
+        "origin_2_whole_kg": 0.0
+      },
+      "control_images": {
+        "same_or_indistinguishable": 3222,
+        "previous": 5841
+      },
+      "extraction_edges": [],
+      "control_revision": 1,
+      "opening": {
+        "mass_kg": 110.01573063937936,
+        "energy_J": 28412601.59152286,
+        "marker_kg": 0.00020800000000000001,
+        "hot_water_kg": 41.50000000000001,
+        "cold_water_kg": 32.5
+      },
+      "last_checked_s": 1770.8,
+      "ranges": {
+        "evapP": [
+          5108.114291020258,
+          22514.14992756544
+        ],
+        "condP": [
+          2628.222816695758,
+          15000.0
+        ],
+        "evapVol": [
+          0.0009911147377436413,
+          0.003074923812479708
+        ],
+        "condVol": [
+          0.0009891255120255704,
+          0.001067146934771678
+        ],
+        "stockKg": [
+          93.99999999999847,
+          100.0
+        ],
+        "bKg": [
+          0.025,
+          0.025
+        ],
+        "rawKg": [
+          5.961054264815811,
+          8.0
+        ],
+        "condensateKg": [
+          0.0,
+          1.227921347912875
+        ],
+        "rejectKg": [
+          0.0,
+          0.0
+        ],
+        "hotSupply": [
+          347.5155552711111,
+          349.0287142103589
+        ],
+        "coldSupply": [
+          292.239735748006,
+          293.9355036165247
+        ],
+        "accepted": [
+          0.0,
+          0.0
+        ],
+        "purge": [
+          0.0,
+          0.005360968611834149
+        ],
+        "evPPM": [
+          0.0,
+          1.184089774227408
+        ]
+      },
+      "end": {
+        "time": 1770.8,
+        "state": 2.0,
+        "lot": 1.0,
+        "trip": 0.0,
+        "headroom": 1.0,
+        "stockKg": 93.99999999999847,
+        "stockMarker": 0.0001879999999999976,
+        "drawKg": 6.000000000001401,
+        "rawKg": 5.961054264815811,
+        "condensateKg": 1.227921347912875,
+        "acceptedKg": 0.0,
+        "rejectKg": 0.0,
+        "evapP": 20019.85956795155,
+        "condP": 6046.337653190723,
+        "evapKg": 1.721951983340587,
+        "condKg": 1.058998747298342,
+        "bKg": 0.025,
+        "lineMarker": 0.0,
+        "lineJ": 2098.4,
+        "hotJ": 3365301.807812047,
+        "coldJ": -3290646.992968379,
+        "bColdJ": -2.365578911680775,
+        "shaftJ": 178.9657295861603,
+        "evPPM": 1.184089774227408,
+        "analyzer": 1.183758133071457,
+        "bPPM": 0.0
+      },
+      "accepted_origins_kg": [
+        0.0,
+        0.0
+      ],
+      "pumped_origins_kg": [
+        0.0,
+        0.0
+      ],
+      "drawn_origins_kg": [
+        0.0,
+        0.0
+      ],
+      "retained_origins_kg": {
+        "lineOrigin": [
+          0.0,
+          0.0
+        ],
+        "bOrigin": [
+          0.0,
+          0.0
+        ],
+        "rejectOrigin": [
+          0.0,
+          0.0
+        ],
+        "stockOrigin": [
+          0.0,
+          0.0
+        ]
+      },
+      "exposure": {
+        "condensate_threshold_crossings": 1112,
+        "purge_flow_edges": 1
+      },
+      "first_fill_offset_s": 0.19999999999717488,
+      "checks": {
+        "no_trip": true,
+        "balances": true
+      },
+      "observed_checks_passed": true
+    }
+  },
+  "failures": {},
+  "scope": "Offline printed-sample and meter checks. No independent property solver, between-sample peak bound, downstream package or plant admission."
+}

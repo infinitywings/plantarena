@@ -1,0 +1,321 @@
+{
+  "source": "203de76c466020a802a3a7cb320a2c5603f76771b52a48e537ba913e4c4e3c04",
+  "script": "c88edc6d090b5e60d84352f07a1e0c24269e76c0f36c6279842b0dd7e63fbe09",
+  "production_eligible": false,
+  "customer_release": false,
+  "scope": "Bounded transport and support at 10 Hz only. Robot commands at 120 Hz. No full-run claim.",
+  "start": "2026-12-22T03:00:59.188629",
+  "point": {
+    "clock": {
+      "credited": 13872,
+      "dispatch_sha256": "6d8b66a4ca600d6394bc91a9b96c599b6573bcb67f5234afc182d14da0e81417",
+      "peak_rad": 5.959529891796933e-08,
+      "max_wait_ms": 4.6791,
+      "origin_step": 382,
+      "repeated_at_camera_steps": 577,
+      "command_rows_checked": 13872,
+      "unconfirmed_command_rows": 0
+    },
+    "confirmed_sha256": "fe8947c4a3928117b7516111427665a26f8fd3dda14ca505243f852748e64d26",
+    "prior_pending": 0,
+    "states": {
+      "observations": 1156,
+      "bodies": {
+        "A000": {
+          "active_owners": [
+            [
+              1,
+              "EXT_A"
+            ],
+            [
+              21,
+              "transit:t00001"
+            ],
+            [
+              61,
+              "IN_A"
+            ],
+            [
+              259,
+              "transit:t00004"
+            ],
+            [
+              299,
+              "FILL_A"
+            ],
+            [
+              812,
+              "transit:t00029"
+            ],
+            [
+              852,
+              "CAP_A"
+            ]
+          ],
+          "minimum_support_N": 1.0993118286132812,
+          "unsupported": [],
+          "peak_delta_m": 0.0040621757692080075,
+          "travel_m": 2.059318901668638,
+          "start": [
+            4.549999713897705,
+            -0.3500000238418579,
+            0.8399999141693115
+          ],
+          "end": [
+            2.490936517715454,
+            -0.3498671054840088,
+            0.8400000929832458
+          ],
+          "controller": "CAP_A",
+          "support": [
+            "CAP_A"
+          ],
+          "contents_kg_kg_J": [
+            1.0065223793228923,
+            5.715769042806511e-07,
+            145012.2381420638
+          ]
+        },
+        "B000": {
+          "active_owners": [
+            [
+              1,
+              "EXT_B"
+            ],
+            [
+              316,
+              "transit:t00007"
+            ],
+            [
+              356,
+              "IN_B"
+            ],
+            [
+              554,
+              "transit:t00015"
+            ],
+            [
+              594,
+              "FILL_B"
+            ],
+            [
+              1115,
+              "transit:t00040"
+            ],
+            [
+              1155,
+              "CAP_B"
+            ]
+          ],
+          "minimum_support_N": 1.0887441635131836,
+          "unsupported": [],
+          "peak_delta_m": 0.004062175761664721,
+          "travel_m": 1.7878703292578895,
+          "start": [
+            4.549999713897705,
+            -0.75,
+            0.839999794960022
+          ],
+          "end": [
+            2.762328624725342,
+            -0.7499733567237854,
+            0.8399998545646667
+          ],
+          "controller": "FILL_B",
+          "support": [
+            "CAP_B"
+          ],
+          "contents_kg_kg_J": [
+            1.0056352616284576,
+            1.1852487827688705e-06,
+            145265.5889077673
+          ]
+        }
+      },
+      "tool_max_from_first_observed_m": 8.772937639428402e-06,
+      "action_counts": {
+        "arm_token": {
+          "HOME:startup": 1156
+        },
+        "motion": {
+          "HOME": 85,
+          "None": 1071
+        },
+        "gripper": {
+          "OPEN": 1156
+        },
+        "handling": {
+          "HOME": 85,
+          "IDLE": 1071
+        },
+        "proof": {
+          "IDLE": 1156
+        }
+      },
+      "weigh_claims": {
+        "A": {},
+        "B": {}
+      },
+      "pick_proofs": {}
+    }
+  },
+  "band": {
+    "clock": {
+      "credited": 13872,
+      "dispatch_sha256": "6d8b66a4ca600d6394bc91a9b96c599b6573bcb67f5234afc182d14da0e81417",
+      "peak_rad": 5.959529891796933e-08,
+      "max_wait_ms": 72.8771,
+      "origin_step": 382,
+      "repeated_at_camera_steps": 606,
+      "command_rows_checked": 13872,
+      "unconfirmed_command_rows": 0
+    },
+    "confirmed_sha256": "fe8947c4a3928117b7516111427665a26f8fd3dda14ca505243f852748e64d26",
+    "prior_pending": 2554,
+    "states": {
+      "observations": 1156,
+      "bodies": {
+        "A000": {
+          "active_owners": [
+            [
+              1,
+              "EXT_A"
+            ],
+            [
+              21,
+              "transit:t00001"
+            ],
+            [
+              61,
+              "IN_A"
+            ],
+            [
+              259,
+              "transit:t00004"
+            ],
+            [
+              299,
+              "FILL_A"
+            ],
+            [
+              812,
+              "transit:t00029"
+            ],
+            [
+              852,
+              "CAP_A"
+            ]
+          ],
+          "minimum_support_N": 1.0993118286132812,
+          "unsupported": [],
+          "peak_delta_m": 0.0040621757692080075,
+          "travel_m": 2.059318901668638,
+          "start": [
+            4.549999713897705,
+            -0.3500000238418579,
+            0.8399999141693115
+          ],
+          "end": [
+            2.490936517715454,
+            -0.3498671054840088,
+            0.8400000929832458
+          ],
+          "controller": "CAP_A",
+          "support": [
+            "CAP_A"
+          ],
+          "contents_kg_kg_J": [
+            1.0065223793228923,
+            5.715769042806511e-07,
+            145012.2381420638
+          ]
+        },
+        "B000": {
+          "active_owners": [
+            [
+              1,
+              "EXT_B"
+            ],
+            [
+              316,
+              "transit:t00007"
+            ],
+            [
+              356,
+              "IN_B"
+            ],
+            [
+              554,
+              "transit:t00015"
+            ],
+            [
+              594,
+              "FILL_B"
+            ],
+            [
+              1115,
+              "transit:t00040"
+            ],
+            [
+              1155,
+              "CAP_B"
+            ]
+          ],
+          "minimum_support_N": 1.0887441635131836,
+          "unsupported": [],
+          "peak_delta_m": 0.004062175761664721,
+          "travel_m": 1.7878703292578895,
+          "start": [
+            4.549999713897705,
+            -0.75,
+            0.839999794960022
+          ],
+          "end": [
+            2.762328624725342,
+            -0.7499733567237854,
+            0.8399998545646667
+          ],
+          "controller": "FILL_B",
+          "support": [
+            "CAP_B"
+          ],
+          "contents_kg_kg_J": [
+            1.0056352616284576,
+            1.1852487827688705e-06,
+            145265.5889077673
+          ]
+        }
+      },
+      "tool_max_from_first_observed_m": 8.772937639428402e-06,
+      "action_counts": {
+        "arm_token": {
+          "HOME:startup": 1156
+        },
+        "motion": {
+          "HOME": 85,
+          "None": 1071
+        },
+        "gripper": {
+          "OPEN": 1156
+        },
+        "handling": {
+          "HOME": 85,
+          "IDLE": 1071
+        },
+        "proof": {
+          "IDLE": 1156
+        }
+      },
+      "weigh_claims": {
+        "A": {},
+        "B": {}
+      },
+      "pick_proofs": {}
+    }
+  },
+  "commands_complete": true,
+  "exact_command_match": true,
+  "exact_state_match": true,
+  "prior_process_match": true,
+  "end": "2026-12-22T03:01:32.387725"
+}

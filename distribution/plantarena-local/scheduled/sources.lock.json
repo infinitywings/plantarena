@@ -1,0 +1,14 @@
+{
+  "additional": {
+    "sim/profile_demo/calendar_brief.py": "9fbd8d7616ba7285e883f0334e3a5d1026a9e7063787ff50a5760aff3880ddba",
+    "sim/profile_demo/calendar_review.py": "37e8f75c3b70ac7698d9fa4dc6acae8602aef3e49209cac15c1a3b9db4f33eee",
+    "sim/profile_demo/schedule_metrics.py": "1126ee706642eb32263d139f2e9fd4d7c49c1cbafb8cb7ba640aed113fb2dff8",
+    "sim/profile_demo/scheduled.py": "c11a96403818834230b188fbeaba4085093975376252d72ef58c42691e3b1910"
+  },
+  "launcher": {
+    "START_HERE.md": "5a5ae1fc2531c640a4c2201d29d896c8e324c59b0c268de9b9c44dd66637b4bf",
+    "plantarena.py": "261469502922abbfd59a4a2d9f54c7882c9cc608b0b0f69bc89607f23cdec6de"
+  },
+  "parent_sources_sha256": "3d3efda4809d7bf2ff6267dda5f36e10cbb8e1ca7b0baeb18b012bf46a34879f",
+  "version": "plantarena.scheduled.source.v1"
+}

@@ -1,0 +1,40 @@
+{
+  "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "tests/test_collector_stop.py",
+    "--evidence",
+    "outputs/plantarena_plc_20261221/stop_checks/trial02"
+  ],
+  "result": [
+    "..........",
+    "----------------------------------------------------------------------",
+    "Ran 10 tests in 2.058s",
+    "",
+    "OK"
+  ],
+  "script_sha256": "b710d6355aaac9f58e123402b44c2708f0c08e514021cdbe26ef06b949a34130",
+  "report_sha256": "cf4ce25e09b3d2ba323f7f5849b84947f6d6170a2264ec978fed91c7e9882e68",
+  "prior_withdrawn_sha256": "e29bd40720c31fa55a4757b83a35ffd415291e9173ad3bf84ad17198fcfb3ffe",
+  "documentation_sha256": "541c67865bd53bb6b5059046c2aad1a36f13c5e6d42c88684f93673461a6a122",
+  "prior_comparison": {
+    "v2": {
+      "equal_shared_rows": 57882,
+      "new_fields": [
+        "quiet",
+        "raised",
+        "clear"
+      ]
+    },
+    "v3": {
+      "equal_shared_rows": 57882,
+      "new_fields": [
+        "quiet",
+        "raised",
+        "clear"
+      ]
+    }
+  }
+}

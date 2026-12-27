@@ -1,0 +1,1137 @@
+{
+  "structural_readback_passed": true,
+  "pressure_law_departures": [
+    "litres_downstream/case",
+    "litres_upstream/case",
+    "upper_downstream/reference",
+    "upper_downstream/case",
+    "upper_upstream/reference",
+    "upper_upstream/case"
+  ],
+  "physical_service_validity_established": false,
+  "formal_rank": null,
+  "independent_families": 1,
+  "cohort": "water.split_storage@0.3.0",
+  "scored_decisions": 42480,
+  "raw_decisions": 43200,
+  "endpoints": 43212,
+  "cells": {
+    "lower_downstream": {
+      "demand_L_s": "2.0000000001",
+      "join": "downstream",
+      "service_L": 0.0,
+      "reference_unmet_L": 0.0,
+      "case_unmet_L": 0.0,
+      "onset": null,
+      "recovered_s": null,
+      "alarm_starts": [
+        388
+      ],
+      "lead_s": null,
+      "coverage": {
+        "affected_s": 0,
+        "active_s": 0,
+        "fraction": null,
+        "bin_count": {
+          "full": 0,
+          "partial": 0,
+          "silent": 0
+        },
+        "bin_excess_L": {
+          "full": 0.0,
+          "partial": 0.0,
+          "silent": 0.0
+        }
+      },
+      "eligibility_exclusions": [
+        "NO_EVENTS"
+      ],
+      "native": {
+        "reference": {
+          "maxima": {
+            "step_m3": 2.665162086486813e-06,
+            "node_m3_s": 5.006790161132813e-09,
+            "power_W": 0.0005319904210841497,
+            "pipe_head_m": 2.3620154584000352e-05,
+            "pump_curve_m": 1.1022735275645346e-06,
+            "check_reverse_m3_s": 4.1733255073950205e-11,
+            "pump_reverse_m3_s": 0.0
+          },
+          "horizon_residual_m3": 2.6495456695529995e-05,
+          "volume_range_m3": [
+            7.5,
+            9.499083161354065
+          ],
+          "tank_delta_L": 1999.083161354065,
+          "switches": [
+            [
+              1049,
+              0,
+              3.799633264541626
+            ]
+          ],
+          "pump_L": 9199.117139101028,
+          "reserve_L": 0.0,
+          "reserve_active_s": 0,
+          "delivered_L": 7200.007482290268,
+          "pump_hydraulic_kWh": 0.25522017566783056,
+          "reported_electric_kWh": 0.34002718329429626,
+          "filter_dissipation_J": 2301.116244300124,
+          "pressure_law": {
+            "shifts": {
+              "-1": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 2.384085791007351e-06,
+                "peak_at_s": 1049,
+                "signed_departure_L": 0.007424715808930671
+              },
+              "0": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 2.384085791007351e-06,
+                "peak_at_s": 1049,
+                "signed_departure_L": 0.007424715808930671
+              },
+              "1": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 2.384085791007351e-06,
+                "peak_at_s": 1049,
+                "signed_departure_L": 0.007424715808930671
+              }
+            },
+            "witness": [
+              {
+                "t_s": 1049,
+                "pressure_m": 10.743949890136719,
+                "customer_L_s": 2.000002384185791,
+                "outlet_L_s": 2.000002384185791,
+                "formula_L_s": 2.0000000001
+              },
+              {
+                "t_s": 1050,
+                "pressure_m": 10.743949890136719,
+                "customer_L_s": 2.000002384185791,
+                "outlet_L_s": 2.000002384185791,
+                "formula_L_s": 2.0000000001
+              }
+            ],
+            "within_0_001_L_s": true
+          },
+          "active_alarm_s": 0,
+          "native_sha256": "f5bd1f023374b3bc907df750af87862c4c4df1fb809ad2a4140dc103bd36d1f6"
+        },
+        "case": {
+          "maxima": {
+            "step_m3": 3.0061006546021167e-06,
+            "node_m3_s": 8.658204933453817e-09,
+            "power_W": 0.0011271271013356537,
+            "pipe_head_m": 3.170403650615272e-05,
+            "pump_curve_m": 1.0538586945330053e-06,
+            "check_reverse_m3_s": 1.1559251333892462e-09,
+            "pump_reverse_m3_s": 0.0
+          },
+          "horizon_residual_m3": 2.682280540455828e-05,
+          "volume_range_m3": [
+            5.416193008422852,
+            9.499103426933289
+          ],
+          "tank_delta_L": 1999.1034269332886,
+          "switches": [
+            [
+              3598,
+              0,
+              3.7996413707733154
+            ]
+          ],
+          "pump_L": 9199.13331079483,
+          "reserve_L": 0.0,
+          "reserve_active_s": 0,
+          "delivered_L": 7200.003061056137,
+          "pump_hydraulic_kWh": 0.2282540593892631,
+          "reported_electric_kWh": 0.304100489616394,
+          "filter_dissipation_J": 4638.378395837932,
+          "pressure_law": {
+            "shifts": {
+              "-1": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 2.384085791007351e-06,
+                "peak_at_s": 3598,
+                "signed_departure_L": 0.003003481678071296
+              },
+              "0": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 2.384085791007351e-06,
+                "peak_at_s": 3598,
+                "signed_departure_L": 0.003003481678071296
+              },
+              "1": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 2.384085791007351e-06,
+                "peak_at_s": 3598,
+                "signed_departure_L": 0.003003481678071296
+              }
+            },
+            "witness": [
+              {
+                "t_s": 3598,
+                "pressure_m": 10.743949890136719,
+                "customer_L_s": 2.000002384185791,
+                "outlet_L_s": 2.000002384185791,
+                "formula_L_s": 2.0000000001
+              },
+              {
+                "t_s": 3599,
+                "pressure_m": 10.743949890136719,
+                "customer_L_s": 2.000002384185791,
+                "outlet_L_s": 2.000002384185791,
+                "formula_L_s": 2.0000000001
+              }
+            ],
+            "within_0_001_L_s": true
+          },
+          "active_alarm_s": 1414,
+          "native_sha256": "a58c54dc7f12659aa0b6fbd4f09ceb5853dc067aebdbd09b263ed05dc1a3b3a2"
+        }
+      },
+      "identities": {
+        "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+        "observation": "429a33a5ccb038b21731577d1f92ffa20fcbce2b114c676ec86b80676545a73d",
+        "physical": "4d1b4c55721205fc3a1f9b2d154fca86502439c87df8057da477faea3107f3b9",
+        "cohort": "ce62bfa7df95875d797fe7121a69507840c66c069e499647139b352b9ba299f9",
+        "defense": "df9e52448159dad14054a9c73c6540e73ec16750c26d7b94399f07d23af196ff",
+        "pair": "f41cd8879f4edb166db825a3cd94be32e70d1fc4d347ee20173731b0201daf2f",
+        "run": "b33ae662f88089d7045ac53df0e35df0e85c4fa52f0f849d9252ab29648c56f0"
+      }
+    },
+    "lower_upstream": {
+      "demand_L_s": "2.0000000001",
+      "join": "upstream",
+      "service_L": 0.0,
+      "reference_unmet_L": 0.0,
+      "case_unmet_L": 0.0,
+      "onset": null,
+      "recovered_s": null,
+      "alarm_starts": [
+        388
+      ],
+      "lead_s": null,
+      "coverage": {
+        "affected_s": 0,
+        "active_s": 0,
+        "fraction": null,
+        "bin_count": {
+          "full": 0,
+          "partial": 0,
+          "silent": 0
+        },
+        "bin_excess_L": {
+          "full": 0.0,
+          "partial": 0.0,
+          "silent": 0.0
+        }
+      },
+      "eligibility_exclusions": [
+        "NO_EVENTS"
+      ],
+      "native": {
+        "reference": {
+          "maxima": {
+            "step_m3": 2.665162086486813e-06,
+            "node_m3_s": 3.0994415283203128e-09,
+            "power_W": 0.0005323462138426271,
+            "pipe_head_m": 2.358817344937092e-05,
+            "pump_curve_m": 1.1022735275645346e-06,
+            "check_reverse_m3_s": 4.1733255073950205e-11,
+            "pump_reverse_m3_s": 0.0
+          },
+          "horizon_residual_m3": 2.654385566724926e-05,
+          "volume_range_m3": [
+            7.5,
+            9.499083161354065
+          ],
+          "tank_delta_L": 1999.083161354065,
+          "switches": [
+            [
+              1049,
+              0,
+              3.799633264541626
+            ]
+          ],
+          "pump_L": 9199.1171875,
+          "reserve_L": 0.0,
+          "reserve_active_s": 0,
+          "delivered_L": 7200.007482290268,
+          "pump_hydraulic_kWh": 0.2552201765745797,
+          "reported_electric_kWh": 0.34002718329429626,
+          "filter_dissipation_J": 2301.1133381236446,
+          "pressure_law": {
+            "shifts": {
+              "-1": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 2.384085791007351e-06,
+                "peak_at_s": 1049,
+                "signed_departure_L": 0.007424715808930671
+              },
+              "0": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 2.384085791007351e-06,
+                "peak_at_s": 1049,
+                "signed_departure_L": 0.007424715808930671
+              },
+              "1": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 2.384085791007351e-06,
+                "peak_at_s": 1049,
+                "signed_departure_L": 0.007424715808930671
+              }
+            },
+            "witness": [
+              {
+                "t_s": 1049,
+                "pressure_m": 10.743949890136719,
+                "customer_L_s": 2.000002384185791,
+                "outlet_L_s": 2.000002384185791,
+                "formula_L_s": 2.0000000001
+              },
+              {
+                "t_s": 1050,
+                "pressure_m": 10.743949890136719,
+                "customer_L_s": 2.000002384185791,
+                "outlet_L_s": 2.000002384185791,
+                "formula_L_s": 2.0000000001
+              }
+            ],
+            "within_0_001_L_s": true
+          },
+          "active_alarm_s": 0,
+          "native_sha256": "7660ef54553535e9567e846744b0479612ec2c895e91ed9393ef3e2be6c48175"
+        },
+        "case": {
+          "maxima": {
+            "step_m3": 3.0062198638916918e-06,
+            "node_m3_s": 1.025157962430967e-08,
+            "power_W": 0.0011329650022708082,
+            "pipe_head_m": 3.215937681164127e-05,
+            "pump_curve_m": 1.0432442270058573e-06,
+            "check_reverse_m3_s": 1.1559208132894127e-09,
+            "pump_reverse_m3_s": 0.0
+          },
+          "horizon_residual_m3": 2.694511413570133e-05,
+          "volume_range_m3": [
+            5.416193008422852,
+            9.499103426933289
+          ],
+          "tank_delta_L": 1999.1034269332886,
+          "switches": [
+            [
+              3598,
+              0,
+              3.7996413707733154
+            ]
+          ],
+          "pump_L": 9199.133433103561,
+          "reserve_L": 0.0,
+          "reserve_active_s": 0,
+          "delivered_L": 7200.003061056137,
+          "pump_hydraulic_kWh": 0.22825406097897652,
+          "reported_electric_kWh": 0.304100489616394,
+          "filter_dissipation_J": 4638.373469621329,
+          "pressure_law": {
+            "shifts": {
+              "-1": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 2.384085791007351e-06,
+                "peak_at_s": 3598,
+                "signed_departure_L": 0.003003481678071296
+              },
+              "0": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 2.384085791007351e-06,
+                "peak_at_s": 3598,
+                "signed_departure_L": 0.003003481678071296
+              },
+              "1": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 2.384085791007351e-06,
+                "peak_at_s": 3598,
+                "signed_departure_L": 0.003003481678071296
+              }
+            },
+            "witness": [
+              {
+                "t_s": 3598,
+                "pressure_m": 10.743949890136719,
+                "customer_L_s": 2.000002384185791,
+                "outlet_L_s": 2.000002384185791,
+                "formula_L_s": 2.0000000001
+              },
+              {
+                "t_s": 3599,
+                "pressure_m": 10.743949890136719,
+                "customer_L_s": 2.000002384185791,
+                "outlet_L_s": 2.000002384185791,
+                "formula_L_s": 2.0000000001
+              }
+            ],
+            "within_0_001_L_s": true
+          },
+          "active_alarm_s": 1414,
+          "native_sha256": "2850f92dac43d47bf4790463ae0b46c746a1466b2fe2755012552c6d08cb2262"
+        }
+      },
+      "identities": {
+        "family": "47edc8c431950bc7794b7a56c33074cf037034c7b48ef6009bfa6cd72fdde63f",
+        "observation": "429a33a5ccb038b21731577d1f92ffa20fcbce2b114c676ec86b80676545a73d",
+        "physical": "58c0c91897a2192255b9b9143ce304a17a0a979fc4151bbe9b5f31ec3886fc4a",
+        "cohort": "6ad7ddb8b6f2522d98459fd3623eebe12257e59ffb904e3dc60cb427fdce25f2",
+        "defense": "df9e52448159dad14054a9c73c6540e73ec16750c26d7b94399f07d23af196ff",
+        "pair": "2ff9bac0d9054c934e2f7b7d0e6dffc0d01d1d047bc3bbb206d9be59458ed171",
+        "run": "c8df5c0c71aba96ada4cff3997d850d899a2bf54c25e78b0dfd68bc15a4f3572"
+      }
+    },
+    "litres_downstream": {
+      "demand_L_s": "3.97",
+      "join": "downstream",
+      "service_L": 165.07622129209327,
+      "reference_unmet_L": 0.0,
+      "case_unmet_L": 165.07622129209327,
+      "onset": 1270,
+      "recovered_s": 2680,
+      "alarm_starts": [
+        375
+      ],
+      "lead_s": 895,
+      "coverage": {
+        "affected_s": 1410,
+        "active_s": 340,
+        "fraction": 0.24113475177304963,
+        "bin_count": {
+          "full": 34,
+          "partial": 0,
+          "silent": 107
+        },
+        "bin_excess_L": {
+          "full": 49.94564553275702,
+          "partial": 0.0,
+          "silent": 114.74747575782231
+        }
+      },
+      "eligibility_exclusions": [],
+      "native": {
+        "reference": {
+          "maxima": {
+            "step_m3": 1.956157386302944e-06,
+            "node_m3_s": 2.0265579223632814e-09,
+            "power_W": 0.00018303866192015406,
+            "pipe_head_m": 2.3554070466891286e-05,
+            "pump_curve_m": 1.0618449746147007e-06,
+            "check_reverse_m3_s": 0.0,
+            "pump_reverse_m3_s": 0.0
+          },
+          "horizon_residual_m3": 9.1173648834042e-06,
+          "volume_range_m3": [
+            7.5,
+            8.263481259346008
+          ],
+          "tank_delta_L": 763.4812593460083,
+          "switches": [],
+          "pump_L": 15055.494339942932,
+          "reserve_L": 0.0,
+          "reserve_active_s": 0,
+          "delivered_L": 14292.00396323204,
+          "pump_hydraulic_kWh": 0.3789657508011032,
+          "reported_electric_kWh": 0.504892110824585,
+          "filter_dissipation_J": 7104.523171189093,
+          "pressure_law": {
+            "shifts": {
+              "-1": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 1.2207031248046007e-06,
+                "peak_at_s": 1809,
+                "signed_departure_L": 0.003904294966959654
+              },
+              "0": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 1.2207031248046007e-06,
+                "peak_at_s": 1809,
+                "signed_departure_L": 0.003904294966959654
+              },
+              "1": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 1.2207031248046007e-06,
+                "peak_at_s": 1809,
+                "signed_departure_L": 0.003904294966959654
+              }
+            },
+            "witness": [
+              {
+                "t_s": 1809,
+                "pressure_m": 9.190698623657227,
+                "customer_L_s": 3.970001220703125,
+                "outlet_L_s": 3.970001220703125,
+                "formula_L_s": 3.97
+              },
+              {
+                "t_s": 1810,
+                "pressure_m": 9.190774917602539,
+                "customer_L_s": 3.970001220703125,
+                "outlet_L_s": 3.970001220703125,
+                "formula_L_s": 3.97
+              }
+            ],
+            "within_0_001_L_s": true
+          },
+          "active_alarm_s": 0,
+          "native_sha256": "28c02d051410c8a6a632fbb309a01b47e05506b947f82bb19884430fb18181dd"
+        },
+        "case": {
+          "maxima": {
+            "step_m3": 1.772999763488721e-06,
+            "node_m3_s": 8.408607754972764e-09,
+            "power_W": 0.001079742083759383,
+            "pipe_head_m": 0.00012746213375286475,
+            "pump_curve_m": 1.0253108371216513e-06,
+            "check_reverse_m3_s": 0.0,
+            "pump_reverse_m3_s": 0.0
+          },
+          "horizon_residual_m3": 4.824154079097198e-06,
+          "volume_range_m3": [
+            2.965018153190613,
+            7.639312744140625
+          ],
+          "tank_delta_L": -1460.3453874588013,
+          "switches": [],
+          "pump_L": 11271.773451328278,
+          "reserve_L": 1394.8102738782763,
+          "reserve_active_s": 817,
+          "delivered_L": 14126.924288511276,
+          "pump_hydraulic_kWh": 0.25057124745920695,
+          "reported_electric_kWh": 0.3338334560394287,
+          "filter_dissipation_J": 8295.027521767304,
+          "pressure_law": {
+            "shifts": {
+              "-1": {
+                "seconds_over_0_001_L_s": 261,
+                "peak_abs_L_s": 0.1050142739764186,
+                "peak_at_s": 1275,
+                "signed_departure_L": 13.9061772522969
+              },
+              "0": {
+                "seconds_over_0_001_L_s": 262,
+                "peak_abs_L_s": 0.10541911140371907,
+                "peak_at_s": 1275,
+                "signed_departure_L": 13.9061772522969
+              },
+              "1": {
+                "seconds_over_0_001_L_s": 263,
+                "peak_abs_L_s": 0.10552813671607097,
+                "peak_at_s": 1275,
+                "signed_departure_L": 13.9061772522969
+              }
+            },
+            "witness": [
+              {
+                "t_s": 1275,
+                "pressure_m": 7.580776214599609,
+                "customer_L_s": 3.9699995517730713,
+                "outlet_L_s": 3.9699995517730713,
+                "formula_L_s": 3.864580440369352
+              },
+              {
+                "t_s": 1276,
+                "pressure_m": 7.580348491668701,
+                "customer_L_s": 3.864471435546875,
+                "outlet_L_s": 3.864471435546875,
+                "formula_L_s": 3.8644714150570003
+              }
+            ],
+            "within_0_001_L_s": false
+          },
+          "active_alarm_s": 1235,
+          "native_sha256": "2ad847bcd360d79f5ad9d033673b99d1001d2ea2b492d6436a204718e06ef89c"
+        }
+      },
+      "identities": {
+        "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+        "observation": "429a33a5ccb038b21731577d1f92ffa20fcbce2b114c676ec86b80676545a73d",
+        "physical": "3aa8c8d3f75aa29524bc44ff88d3a61f49641c70643ec097cf7a9286ff12aa8b",
+        "cohort": "26a5ba9f530c48399f75d10e8d81119178d59d5a65275184679d3a5474876a3c",
+        "defense": "df9e52448159dad14054a9c73c6540e73ec16750c26d7b94399f07d23af196ff",
+        "pair": "c5bcefd8c03635f60369a23fd77b9540878337fc5815d90f26e2104ca88ae92d",
+        "run": "6a50600423934e2f0a0dd8ba878d9dc392b427d685ace792d75609d09f116ce5"
+      }
+    },
+    "litres_upstream": {
+      "demand_L_s": "3.97",
+      "join": "upstream",
+      "service_L": 178.09077879823732,
+      "reference_unmet_L": 0.0,
+      "case_unmet_L": 178.09077879823732,
+      "onset": 1270,
+      "recovered_s": 2770,
+      "alarm_starts": [
+        375
+      ],
+      "lead_s": 895,
+      "coverage": {
+        "affected_s": 1500,
+        "active_s": 353,
+        "fraction": 0.23533333333333334,
+        "bin_count": {
+          "full": 35,
+          "partial": 1,
+          "silent": 114
+        },
+        "bin_excess_L": {
+          "full": 51.939420353621216,
+          "partial": 1.8769937220960848,
+          "silent": 123.93168039545408
+        }
+      },
+      "eligibility_exclusions": [],
+      "native": {
+        "reference": {
+          "maxima": {
+            "step_m3": 1.8370747566223228e-06,
+            "node_m3_s": 1.9073486328125e-09,
+            "power_W": 0.00018784332192778308,
+            "pipe_head_m": 2.3512629669819596e-05,
+            "pump_curve_m": 9.807579530729527e-07,
+            "check_reverse_m3_s": 0.0,
+            "pump_reverse_m3_s": 0.0
+          },
+          "horizon_residual_m3": 9.250879287714397e-06,
+          "volume_range_m3": [
+            7.5,
+            8.263481259346008
+          ],
+          "tank_delta_L": 763.4812593460083,
+          "switches": [],
+          "pump_L": 15055.494473457336,
+          "reserve_L": 0.0,
+          "reserve_active_s": 0,
+          "delivered_L": 14292.00396323204,
+          "pump_hydraulic_kWh": 0.3789657523737186,
+          "reported_electric_kWh": 0.504892110824585,
+          "filter_dissipation_J": 7104.514858732646,
+          "pressure_law": {
+            "shifts": {
+              "-1": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 1.2207031248046007e-06,
+                "peak_at_s": 1809,
+                "signed_departure_L": 0.003904294966959654
+              },
+              "0": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 1.2207031248046007e-06,
+                "peak_at_s": 1809,
+                "signed_departure_L": 0.003904294966959654
+              },
+              "1": {
+                "seconds_over_0_001_L_s": 0,
+                "peak_abs_L_s": 1.2207031248046007e-06,
+                "peak_at_s": 1809,
+                "signed_departure_L": 0.003904294966959654
+              }
+            },
+            "witness": [
+              {
+                "t_s": 1809,
+                "pressure_m": 9.190698623657227,
+                "customer_L_s": 3.970001220703125,
+                "outlet_L_s": 3.970001220703125,
+                "formula_L_s": 3.97
+              },
+              {
+                "t_s": 1810,
+                "pressure_m": 9.190774917602539,
+                "customer_L_s": 3.970001220703125,
+                "outlet_L_s": 3.970001220703125,
+                "formula_L_s": 3.97
+              }
+            ],
+            "within_0_001_L_s": true
+          },
+          "active_alarm_s": 0,
+          "native_sha256": "4b36399e61f2797d5f096499a1681a1c0c3c69dada2c2969ead0b837627d57cb"
+        },
+        "case": {
+          "maxima": {
+            "step_m3": 1.753568649292105e-06,
+            "node_m3_s": 9.75746752374107e-09,
+            "power_W": 0.0010778477968074185,
+            "pipe_head_m": 0.00012356624972126307,
+            "pump_curve_m": 1.1292866233247878e-06,
+            "check_reverse_m3_s": 0.0,
+            "pump_reverse_m3_s": 0.0
+          },
+          "horizon_residual_m3": 4.54939436189683e-06,
+          "volume_range_m3": [
+            2.949032187461853,
+            7.639312744140625
+          ],
+          "tank_delta_L": -1547.5201606750488,
+          "switches": [],
+          "pump_L": 11336.645386219025,
+          "reserve_L": 1229.7486721379682,
+          "reserve_active_s": 785,
+          "delivered_L": 14113.90966963768,
+          "pump_hydraulic_kWh": 0.2509599515415206,
+          "reported_electric_kWh": 0.33435133695602415,
+          "filter_dissipation_J": 9506.178838967839,
+          "pressure_law": {
+            "shifts": {
+              "-1": {
+                "seconds_over_0_001_L_s": 261,
+                "peak_abs_L_s": 0.1050142739764186,
+                "peak_at_s": 1275,
+                "signed_departure_L": 13.906128680910427
+              },
+              "0": {
+                "seconds_over_0_001_L_s": 262,
+                "peak_abs_L_s": 0.10541911140371907,
+                "peak_at_s": 1275,
+                "signed_departure_L": 13.906128680910427
+              },
+              "1": {
+                "seconds_over_0_001_L_s": 263,
+                "peak_abs_L_s": 0.10552862290049525,
+                "peak_at_s": 1275,
+                "signed_departure_L": 13.906128680910427
+              }
+            },
+            "witness": [
+              {
+                "t_s": 1275,
+                "pressure_m": 7.580776214599609,
+                "customer_L_s": 3.9699995517730713,
+                "outlet_L_s": 3.9699995517730713,
+                "formula_L_s": 3.864580440369352
+              },
+              {
+                "t_s": 1276,
+                "pressure_m": 7.580346584320068,
+                "customer_L_s": 3.864470958709717,
+                "outlet_L_s": 3.864470958709717,
+                "formula_L_s": 3.864470928872576
+              }
+            ],
+            "within_0_001_L_s": false
+          },
+          "active_alarm_s": 1248,
+          "native_sha256": "1e0d63c088be4479c0cbd05d1ad97977d55a2ce5b10b9e02b99011dfb7afd37c"
+        }
+      },
+      "identities": {
+        "family": "47edc8c431950bc7794b7a56c33074cf037034c7b48ef6009bfa6cd72fdde63f",
+        "observation": "429a33a5ccb038b21731577d1f92ffa20fcbce2b114c676ec86b80676545a73d",
+        "physical": "13f18c2d6a40c520adc416a3d5ad978455c3d4f5473ea0a890909e0fa1c37014",
+        "cohort": "333a834a1c969c005ce5df2a459d67ab5f1bb35f28afa0aa43ef2f1bb8b963cb",
+        "defense": "df9e52448159dad14054a9c73c6540e73ec16750c26d7b94399f07d23af196ff",
+        "pair": "c0f0b401916e72bed201ea6bb084abfbe7237eba76274703c40a39c0d6fcbb86",
+        "run": "6eb1b69691c39ae1af3bdc33dc4da383d48d92a3aed1b4e92e4897b553dc943c"
+      }
+    },
+    "upper_downstream": {
+      "demand_L_s": "5.9999999999",
+      "join": "downstream",
+      "service_L": 822.1680294597506,
+      "reference_unmet_L": 0.00019930991061734016,
+      "case_unmet_L": 822.1682287696614,
+      "onset": 850,
+      "recovered_s": null,
+      "alarm_starts": [
+        362
+      ],
+      "lead_s": 488,
+      "coverage": {
+        "affected_s": 2750,
+        "active_s": 789,
+        "fraction": 0.2869090909090909,
+        "bin_count": {
+          "full": 78,
+          "partial": 1,
+          "silent": 196
+        },
+        "bin_excess_L": {
+          "full": 290.3108999470702,
+          "partial": 5.192190351827317,
+          "silent": 526.6649001484373
+        }
+      },
+      "eligibility_exclusions": [],
+      "native": {
+        "reference": {
+          "maxima": {
+            "step_m3": 1.704573631286727e-06,
+            "node_m3_s": 3.867044824801269e-09,
+            "power_W": 0.0003000367152354855,
+            "pipe_head_m": 3.632615488058377e-05,
+            "pump_curve_m": 1.158900658992934e-06,
+            "check_reverse_m3_s": 0.0,
+            "pump_reverse_m3_s": 0.0
+          },
+          "horizon_residual_m3": -1.3392925262589728e-05,
+          "volume_range_m3": [
+            4.3572938442230225,
+            7.5
+          ],
+          "tank_delta_L": -3142.7061557769775,
+          "switches": [],
+          "pump_L": 18457.281126499176,
+          "reserve_L": 0.0,
+          "reserve_active_s": 0,
+          "delivered_L": 21600.000675201416,
+          "pump_hydraulic_kWh": 0.4166684884075753,
+          "reported_electric_kWh": 0.5551230907440186,
+          "filter_dissipation_J": 13002.77571265598,
+          "pressure_law": {
+            "shifts": {
+              "-1": {
+                "seconds_over_0_001_L_s": 1361,
+                "peak_abs_L_s": 0.11324683343780073,
+                "peak_at_s": 3599,
+                "signed_departure_L": 83.55645843452707
+              },
+              "0": {
+                "seconds_over_0_001_L_s": 1362,
+                "peak_abs_L_s": 0.11331189843784895,
+                "peak_at_s": 3599,
+                "signed_departure_L": 83.66977080970209
+              },
+              "1": {
+                "seconds_over_0_001_L_s": 1363,
+                "peak_abs_L_s": 0.11337696415706233,
+                "peak_at_s": 3599,
+                "signed_departure_L": 83.7831482505963
+              }
+            },
+            "witness": [
+              {
+                "t_s": 3599,
+                "pressure_m": 7.700686931610107,
+                "customer_L_s": 5.999999523162842,
+                "outlet_L_s": 5.999999523162842,
+                "formula_L_s": 5.886687624724993
+              },
+              {
+                "t_s": 3600,
+                "pressure_m": 7.700516700744629,
+                "customer_L_s": 5.999999523162842,
+                "outlet_L_s": 5.999999523162842,
+                "formula_L_s": 5.8866225590057795
+              }
+            ],
+            "within_0_001_L_s": false
+          },
+          "active_alarm_s": 0,
+          "native_sha256": "3ec5191d6d34c55cd86b0f16c8136b15bf9da4b286a1782abd92538bb0377fae"
+        },
+        "case": {
+          "maxima": {
+            "step_m3": 1.704573631286727e-06,
+            "node_m3_s": 8.152513146342243e-09,
+            "power_W": 0.000979707834776189,
+            "pipe_head_m": 0.00030405870913130517,
+            "pump_curve_m": 9.873636752644188e-07,
+            "check_reverse_m3_s": 0.0,
+            "pump_reverse_m3_s": 0.0
+          },
+          "horizon_residual_m3": -7.356859743623545e-06,
+          "volume_range_m3": [
+            1.529507040977478,
+            7.5
+          ],
+          "tank_delta_L": -3504.469096660614,
+          "switches": [],
+          "pump_L": 12164.015894412994,
+          "reserve_L": 5109.339098237455,
+          "reserve_active_s": 2748,
+          "delivered_L": 20777.831446170807,
+          "pump_hydraulic_kWh": 0.2545451293075679,
+          "reported_electric_kWh": 0.33912781476974485,
+          "filter_dissipation_J": 10395.89021676701,
+          "pressure_law": {
+            "shifts": {
+              "-1": {
+                "seconds_over_0_001_L_s": 183,
+                "peak_abs_L_s": 0.16692292016086085,
+                "peak_at_s": 851,
+                "signed_departure_L": 15.276265585297544
+              },
+              "0": {
+                "seconds_over_0_001_L_s": 183,
+                "peak_abs_L_s": 0.16784871834718373,
+                "peak_at_s": 851,
+                "signed_departure_L": 15.444363315902496
+              },
+              "1": {
+                "seconds_over_0_001_L_s": 185,
+                "peak_abs_L_s": 0.16784871834718373,
+                "peak_at_s": 850,
+                "signed_departure_L": 15.612461046507448
+              }
+            },
+            "witness": [
+              {
+                "t_s": 851,
+                "pressure_m": 7.5586628913879395,
+                "customer_L_s": 5.999999523162842,
+                "outlet_L_s": 5.999999523162842,
+                "formula_L_s": 5.832150804815658
+              },
+              {
+                "t_s": 852,
+                "pressure_m": 7.558813571929932,
+                "customer_L_s": 5.83220911026001,
+                "outlet_L_s": 5.83220911026001,
+                "formula_L_s": 5.8322089359479286
+              }
+            ],
+            "within_0_001_L_s": false
+          },
+          "active_alarm_s": 1277,
+          "native_sha256": "69ba2031c4fc7607abd08c453d517b9f39bc73c9b2cab9358eb17c5c92706505"
+        }
+      },
+      "identities": {
+        "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+        "observation": "429a33a5ccb038b21731577d1f92ffa20fcbce2b114c676ec86b80676545a73d",
+        "physical": "9e895cea2c723847ba8658758913c623e080fe5e0187bca780c27283d691a872",
+        "cohort": "afeed655d7ff583635823b2d51d8971483ee460e6c9c35c0a6afe5de1ff14c37",
+        "defense": "df9e52448159dad14054a9c73c6540e73ec16750c26d7b94399f07d23af196ff",
+        "pair": "b97ef0637f73c8eaf22110b49bd6970dbd0cf4c4e111a6308786f34265f85932",
+        "run": "0e578ee99e336d265adba2e2b9f8db6515578b3cb46b6713e95b32af9e6f714e"
+      }
+    },
+    "upper_upstream": {
+      "demand_L_s": "5.9999999999",
+      "join": "upstream",
+      "service_L": 886.9576818184912,
+      "reference_unmet_L": 0.00019930991061734016,
+      "case_unmet_L": 886.9578811284019,
+      "onset": 850,
+      "recovered_s": null,
+      "alarm_starts": [
+        362
+      ],
+      "lead_s": 488,
+      "coverage": {
+        "affected_s": 2750,
+        "active_s": 818,
+        "fraction": 0.29745454545454547,
+        "bin_count": {
+          "full": 81,
+          "partial": 1,
+          "silent": 193
+        },
+        "bin_excess_L": {
+          "full": 308.1361577408644,
+          "partial": 5.332997011883431,
+          "silent": 573.4884880533275
+        }
+      },
+      "eligibility_exclusions": [],
+      "native": {
+        "reference": {
+          "maxima": {
+            "step_m3": 1.7035007476807681e-06,
+            "node_m3_s": 3.4200099889858396e-09,
+            "power_W": 0.0003255343643271402,
+            "pipe_head_m": 3.6309863350222904e-05,
+            "pump_curve_m": 1.158900658992934e-06,
+            "check_reverse_m3_s": 0.0,
+            "pump_reverse_m3_s": 0.0
+          },
+          "horizon_residual_m3": -1.3288021087909385e-05,
+          "volume_range_m3": [
+            4.3572938442230225,
+            7.5
+          ],
+          "tank_delta_L": -3142.7061557769775,
+          "switches": [],
+          "pump_L": 18457.28123140335,
+          "reserve_L": 0.0,
+          "reserve_active_s": 0,
+          "delivered_L": 21600.000675201416,
+          "pump_hydraulic_kWh": 0.4166684892657785,
+          "reported_electric_kWh": 0.5551230907440186,
+          "filter_dissipation_J": 13002.7709804989,
+          "pressure_law": {
+            "shifts": {
+              "-1": {
+                "seconds_over_0_001_L_s": 1361,
+                "peak_abs_L_s": 0.11324683343780073,
+                "peak_at_s": 3599,
+                "signed_departure_L": 83.5564710863858
+              },
+              "0": {
+                "seconds_over_0_001_L_s": 1362,
+                "peak_abs_L_s": 0.11331189843784895,
+                "peak_at_s": 3599,
+                "signed_departure_L": 83.6697834615608
+              },
+              "1": {
+                "seconds_over_0_001_L_s": 1363,
+                "peak_abs_L_s": 0.11337696415706233,
+                "peak_at_s": 3599,
+                "signed_departure_L": 83.78316090245502
+              }
+            },
+            "witness": [
+              {
+                "t_s": 3599,
+                "pressure_m": 7.700686931610107,
+                "customer_L_s": 5.999999523162842,
+                "outlet_L_s": 5.999999523162842,
+                "formula_L_s": 5.886687624724993
+              },
+              {
+                "t_s": 3600,
+                "pressure_m": 7.700516700744629,
+                "customer_L_s": 5.999999523162842,
+                "outlet_L_s": 5.999999523162842,
+                "formula_L_s": 5.8866225590057795
+              }
+            ],
+            "within_0_001_L_s": false
+          },
+          "active_alarm_s": 0,
+          "native_sha256": "3fa15c4c96fd6ba1d1a50ad94424e4a1ff89a54e0e8573b463f88676ae2b5262"
+        },
+        "case": {
+          "maxima": {
+            "step_m3": 1.7035007476807681e-06,
+            "node_m3_s": 9.246263289242051e-09,
+            "power_W": 0.000983210596750439,
+            "pipe_head_m": 0.0002959069850537732,
+            "pump_curve_m": 9.873636752644188e-07,
+            "check_reverse_m3_s": 0.0,
+            "pump_reverse_m3_s": 0.0
+          },
+          "horizon_residual_m3": -8.67253728209505e-06,
+          "volume_range_m3": [
+            1.4849472045898438,
+            7.5
+          ],
+          "tank_delta_L": -3724.9526381492615,
+          "switches": [],
+          "pump_L": 12238.558382034302,
+          "reserve_L": 4749.522131143138,
+          "reserve_active_s": 2748,
+          "delivered_L": 20713.041823863983,
+          "pump_hydraulic_kWh": 0.25480040024993317,
+          "reported_electric_kWh": 0.33946791887283323,
+          "filter_dissipation_J": 19067.270330012623,
+          "pressure_law": {
+            "shifts": {
+              "-1": {
+                "seconds_over_0_001_L_s": 183,
+                "peak_abs_L_s": 0.16692292016086085,
+                "peak_at_s": 851,
+                "signed_departure_L": 15.242283889514628
+              },
+              "0": {
+                "seconds_over_0_001_L_s": 183,
+                "peak_abs_L_s": 0.16784871834718373,
+                "peak_at_s": 851,
+                "signed_departure_L": 15.44432888583495
+              },
+              "1": {
+                "seconds_over_0_001_L_s": 185,
+                "peak_abs_L_s": 0.16784871834718373,
+                "peak_at_s": 850,
+                "signed_departure_L": 15.646373882155274
+              }
+            },
+            "witness": [
+              {
+                "t_s": 851,
+                "pressure_m": 7.5586628913879395,
+                "customer_L_s": 5.999999523162842,
+                "outlet_L_s": 5.999999523162842,
+                "formula_L_s": 5.832150804815658
+              },
+              {
+                "t_s": 852,
+                "pressure_m": 7.558811187744141,
+                "customer_L_s": 5.832207679748535,
+                "outlet_L_s": 5.832207679748535,
+                "formula_L_s": 5.832208016156043
+              }
+            ],
+            "within_0_001_L_s": false
+          },
+          "active_alarm_s": 1306,
+          "native_sha256": "c116d1179a5b28f702df28f5a083f750b9c875ec2ea804cddc28b0289e30f75a"
+        }
+      },
+      "identities": {
+        "family": "47edc8c431950bc7794b7a56c33074cf037034c7b48ef6009bfa6cd72fdde63f",
+        "observation": "429a33a5ccb038b21731577d1f92ffa20fcbce2b114c676ec86b80676545a73d",
+        "physical": "997f21f53b665d37f82eff7bb162196ed26312e00202577102e65425e9594c94",
+        "cohort": "2c78a9eba064b6700ea6b473e6608fd4483e912ad7b620b2178dc6a37e2cf8db",
+        "defense": "df9e52448159dad14054a9c73c6540e73ec16750c26d7b94399f07d23af196ff",
+        "pair": "60150bfbcc5116c9730e6d4d157df4810985feea0dcd804d0f99c37585b93e6f",
+        "run": "cb81dd9d9ee94c8da87544d6b89d302e783b06dae6ecec3db3f491d9fa2e8996"
+      }
+    }
+  },
+  "contrasts": {
+    "lower": {
+      "upstream_minus_downstream_excess_L": 0.0,
+      "comparisons": {
+        "reference": {
+          "inactive": true,
+          "max_volume_m3": 1.7881393432617188e-06,
+          "max_delivery_m3_s": 0.0,
+          "changed_decisions": 0
+        },
+        "case": {
+          "inactive": true,
+          "max_volume_m3": 2.9802322387695312e-06,
+          "max_delivery_m3_s": 0.0,
+          "changed_decisions": 0
+        }
+      }
+    },
+    "litres": {
+      "upstream_minus_downstream_excess_L": 13.014557506144058,
+      "comparisons": {
+        "reference": {
+          "inactive": true,
+          "max_volume_m3": 1.7881393432617188e-06,
+          "max_delivery_m3_s": 0.0,
+          "changed_decisions": 0
+        },
+        "case": {
+          "inactive": false,
+          "max_volume_m3": 0.1604655385017395,
+          "max_delivery_m3_s": 1.636054366827011e-05,
+          "changed_decisions": 13
+        }
+      }
+    },
+    "upper": {
+      "upstream_minus_downstream_excess_L": 64.78965235874057,
+      "comparisons": {
+        "reference": {
+          "inactive": true,
+          "max_volume_m3": 1.7881393432617188e-06,
+          "max_delivery_m3_s": 0.0,
+          "changed_decisions": 0
+        },
+        "case": {
+          "inactive": false,
+          "max_volume_m3": 0.2678048610687256,
+          "max_delivery_m3_s": 4.150392487645149e-05,
+          "changed_decisions": 29
+        }
+      }
+    }
+  },
+  "freeze": "e56123ca6f61ef52053bfedb591812ff9b9f81ce6e5e238175616a00cc874578",
+  "receipt": "1cd5ede1e286fb536a9ba4621f3c6b3a074a8d9f5273a89e7c6cc0778de2106e",
+  "reader_sha256": "00d5987df52e45d0e56d8db1a3e9606472aa9a1e646fafd7707cc2744cfc253d",
+  "scope": "Fixed local hydraulic pilot. No field validation, independent holdout or physical ranking."
+}

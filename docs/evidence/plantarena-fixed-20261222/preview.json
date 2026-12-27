@@ -1,0 +1,63 @@
+{
+  "credited": false,
+  "initial_code_sha256": "2794a9a573d0d55a0dc378e50976a02ddc1030db6d2f089db9291e4271b11037",
+  "failure_records": {
+    "diagnostic_1/always/pair_001/failure.json": {
+      "error": "TypeError",
+      "detail": "cell_result() got an unexpected keyword argument 'independent'",
+      "status": "incomplete",
+      "admitted": false,
+      "formal_rank": null
+    },
+    "diagnostic_1/inventory/pair_001/failure.json": {
+      "error": "TypeError",
+      "detail": "cell_result() got an unexpected keyword argument 'independent'",
+      "status": "incomplete",
+      "admitted": false,
+      "formal_rank": null
+    },
+    "diagnostic_1/quiet/pair_001/failure.json": {
+      "error": "TypeError",
+      "detail": "cell_result() got an unexpected keyword argument 'independent'",
+      "status": "incomplete",
+      "admitted": false,
+      "formal_rank": null
+    },
+    "diagnostic_1/rolling/pair_001/failure.json": {
+      "error": "TypeError",
+      "detail": "cell_result() got an unexpected keyword argument 'independent'",
+      "status": "incomplete",
+      "admitted": false,
+      "formal_rank": null
+    },
+    "fixed/always/pair_001/failure.json": {
+      "error": "TypeError",
+      "detail": "cell_result() got an unexpected keyword argument 'independent'",
+      "status": "incomplete",
+      "admitted": false,
+      "formal_rank": null
+    },
+    "fixed/inventory/pair_001/failure.json": {
+      "error": "TypeError",
+      "detail": "cell_result() got an unexpected keyword argument 'independent'",
+      "status": "incomplete",
+      "admitted": false,
+      "formal_rank": null
+    },
+    "fixed/quiet/pair_001/failure.json": {
+      "error": "TypeError",
+      "detail": "cell_result() got an unexpected keyword argument 'independent'",
+      "status": "incomplete",
+      "admitted": false,
+      "formal_rank": null
+    },
+    "fixed/rolling/pair_001/failure.json": {
+      "error": "TypeError",
+      "detail": "cell_result() got an unexpected keyword argument 'independent'",
+      "status": "incomplete",
+      "admitted": false,
+      "formal_rank": null
+    }
+  },
+  "note": "Preview used an invalid keyword calling the result function. The isolated proof02 fixture then lacked the study index. proof03 corrected the fixture. None of these partial runs is counted as a trial."
+}

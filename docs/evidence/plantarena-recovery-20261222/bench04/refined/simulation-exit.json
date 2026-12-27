@@ -1,0 +1,12 @@
+{
+  "command": [
+    "../recover",
+    "-f=../recover_init.xml",
+    "-s=dassl",
+    "-noEventEmit",
+    "-r=trace.csv",
+    "-maxStepSize=0.05"
+  ],
+  "status": 0,
+  "elapsed_s": 3958.910839335993
+}

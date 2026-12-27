@@ -1,10 +1,9 @@
 # PlantArena roadmap
 
-PlantArena is complete only when all eight gates of the
-[goal](docs/GOAL_TESTBED_CLOSED_LOOP_V1_EN.md) pass. This page is the short, public
-view of the order of work. Each step's preregistered gate, criteria and result is in
-[PLAN_NEXT_STEPS](docs/PLAN_NEXT_STEPS_20261109_EN.md); dated results are in the
-[progress log](docs/PROGRESS.md). Work items are tracked as
+The [v1 acceptance matrix](docs/research/PLANTARENA_V1_ACCEPTANCE_EN.md) governs the framework.
+All eight [factory gates](docs/GOAL_TESTBED_CLOSED_LOOP_V1_EN.md) also remain binding.
+The [original factory plan](docs/PLAN_NEXT_STEPS_20261109_EN.md) and
+[progress log](docs/PROGRESS.md) preserve the earlier studies. Work items are tracked as
 [GitHub milestones](https://github.com/infinitywings/plantarena/milestones) (one per gate)
 and [issues](https://github.com/infinitywings/plantarena/issues); their estimated dates are on the
 [timeline](https://github.com/users/infinitywings/projects/3). A short guide to the project is on the
@@ -12,7 +11,24 @@ and [issues](https://github.com/infinitywings/plantarena/issues); their estimate
 
 Legend: ✅ done · 🚧 in progress · ⬜ not started
 
-## Current goal: qualified whole-plant operation (G1, G2, G4, G5)
+## Current goal
+
+Deliver a reproducible cross-domain evaluation from an incomplete user brief
+through a reviewed profile, an executable testbed, an attached detector and an
+independent measurement of service consequences. Continue both tracks.
+
+- **Framework.** Preserve typed quantities, unknowns and explicit assumptions.
+  Carry the [local numerical checks](docs/research/PDA_NUMERICAL_VALIDATION_20261221_EN.md)
+  through installation and independent review. Extend validated structures,
+  calibrate against independent evidence and test held-out families and users.
+  Separate fixed evaluation and diagnostic budgets, and verify isolation before
+  any external ranking.
+- **Reference plant.** Verify the [matched force trial](docs/scenarios/S1_INTEGRATED_FORCE_PLAN_20261222_EN.md)
+  against the [two-order run](docs/scenarios/S1_V3_CLOSED_TRIAL_20261222_EN.md).
+  Keep unqualified motion, incomplete product release, changeovers, concentration,
+  condensation, sustained operation and failure recovery visible as separate obligations.
+
+## Historical milestone plan from 3 December
 
 **Goal 2, set 3 December 2026** (PI: "设定一个长期一些的goal"). Starting from the frozen
 design ([freeze record](docs/scenarios/G0_DESIGN_FREEZE_20261203_EN.md)), make the
@@ -135,10 +151,10 @@ Concentration and condensation (S0-5) stay in G1 but start after S1, as declared
 | G1 Wet loop | 🚧 | Lines, CIP, filling and switches ✅; mix-low hysteresis ✅ (HF1); isolating recirculation valve and inlet-high hysteresis ✅ (HF2); requalification ✅ (RQ-HFIX, 8/8); STAG-OPEN ⬜; concentration and condensation ⬜ |
 | G2 Discrete loop | 🚧 | Fill to GOOD/REJECT export ✅; external container ingress ⬜; supported dock and boundary sink (S0-1) ✅; filled grip and drop recovery (S0-2) ✅ |
 | G3 Control and clock | ✅ | R1–R4, C1–C3, Gate C (19 November) |
-| G4 Sustained operation | ⬜ | S1 campaigns at 18.5 packages per hour on both lines, with CIP, changeovers, planned stops and restarts |
-| G5 Coupling, faults, recovery | ⬜ | S2 fault matrix with matched references: receiver blockage, utility and CIP interruption, no-container fill, bad closure, jam and drop, false ready, lost receipt, full stocks |
-| G6 Interfaces | ⬜ | Versioned contracts for testbed, controller, detector, evaluator, threat profile and knowledge, with separate privileges |
-| G7 Reproducible evidence | ⬜ | Frozen identities, normal and abnormal native recordings, walkthrough, raw-data audit, RKA hash readback; Linux replication L1–L4 |
+| G4 Sustained operation | 🚧 | S1 campaigns at 18.5 packages per hour on both lines, with CIP, changeovers, planned stops and restarts. Preserve the rejected 56-order result. |
+| G5 Coupling, faults, recovery | 🚧 | S2 matched references for receiver blockage, utility and CIP interruption, no-container fill, bad closure, jam and drop, false ready, lost receipt and full stocks |
+| G6 Interfaces | 🚧 | Versioned contracts for testbed, controller, detector, evaluator, threat profile and knowledge, with separate privileges |
+| G7 Reproducible evidence | 🚧 | Frozen identities, native recordings, walkthrough, raw-data audit, RKA hash readback and Linux replication L1–L4 |
 
 ## Timeline
 

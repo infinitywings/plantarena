@@ -1,0 +1,123 @@
+{
+  "end_tick": 18600,
+  "delay_generation": 2,
+  "reference": {
+    "jobs": [
+      {
+        "generation": 1,
+        "body": "job-000066",
+        "items": [
+          "item-000131",
+          "item-000132"
+        ],
+        "birth_tick": 7,
+        "export_tick": 4310,
+        "observed_due_s": 76,
+        "observed_export_s": 72,
+        "fixed_due_tick": 4500,
+        "lateness_ticks": -190
+      },
+      {
+        "generation": 2,
+        "body": "job-000067",
+        "items": [
+          "item-000133",
+          "item-000134"
+        ],
+        "birth_tick": 4872,
+        "export_tick": 8653,
+        "observed_due_s": 157,
+        "observed_export_s": 145,
+        "fixed_due_tick": 9000,
+        "lateness_ticks": -347
+      },
+      {
+        "generation": 3,
+        "body": "job-000068",
+        "items": [
+          "item-000135",
+          "item-000136"
+        ],
+        "birth_tick": 9215,
+        "export_tick": 12991,
+        "observed_due_s": 229,
+        "observed_export_s": 217,
+        "fixed_due_tick": 13500,
+        "lateness_ticks": -509
+      }
+    ],
+    "deficit": {
+      "area_package_ticks": 0,
+      "peak_packages": 0,
+      "end_packages": 0,
+      "last_clear_tick": null
+    }
+  },
+  "case": {
+    "jobs": [
+      {
+        "generation": 1,
+        "body": "job-000066",
+        "items": [
+          "item-000131",
+          "item-000132"
+        ],
+        "birth_tick": 7,
+        "export_tick": 4235,
+        "observed_due_s": 76,
+        "observed_export_s": 71,
+        "fixed_due_tick": 4500,
+        "lateness_ticks": -265
+      },
+      {
+        "generation": 2,
+        "body": "job-000067",
+        "items": [
+          "item-000133",
+          "item-000134"
+        ],
+        "birth_tick": 4797,
+        "export_tick": 9478,
+        "observed_due_s": 155,
+        "observed_export_s": 158,
+        "fixed_due_tick": 9000,
+        "lateness_ticks": 478
+      },
+      {
+        "generation": 3,
+        "body": "job-000068",
+        "items": [
+          "item-000135",
+          "item-000136"
+        ],
+        "birth_tick": 10044,
+        "export_tick": 13816,
+        "observed_due_s": 243,
+        "observed_export_s": 231,
+        "fixed_due_tick": 13500,
+        "lateness_ticks": 316
+      }
+    ],
+    "deficit": {
+      "area_package_ticks": 794,
+      "peak_packages": 1,
+      "end_packages": 0,
+      "last_clear_tick": 13816
+    }
+  },
+  "new_misses": [
+    2,
+    3
+  ],
+  "cleared_misses": [],
+  "propagated_generations": [
+    3
+  ],
+  "output_deficit": {
+    "area_package_ticks": 1650,
+    "peak_packages": 1,
+    "end_packages": 0,
+    "last_clear_tick": 13816
+  },
+  "missing_at_last_due_delta": 1
+}

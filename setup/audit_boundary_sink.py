@@ -33,9 +33,8 @@ def load(path):
 
 
 def stream(path):
-    with gzip.open(path, 'rt', encoding='utf-8') as f:
-        for line in f:
-            yield json.loads(line)
+    from sim.materialflow.s1_delta import records as read_rows
+    yield from read_rows(path)
 
 
 def inside(row, z):

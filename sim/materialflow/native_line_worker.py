@@ -52,6 +52,7 @@ import time
 import traceback
 
 from sim.materialflow import release_hold as rh
+from sim.materialflow import planned_stop as ps
 from sim.materialflow.line_channels import thermal_line_spec
 from sim.materialflow.recipe_plc import RecipePLC
 from sim.processnet.native_io import NativeIOOwner
@@ -74,6 +75,9 @@ class NativeLine:
         self.public=list(dict.fromkeys(self.hw['public_controller_channels']+['hot.reservoirTemperature','cold.reservoirTemperature']))
         # W3b: the per-batch join and release hold (both or neither), on the PLC dose path or the explicit Python grant.
         self.release_key=rh.check_native_line(cfg);self.release_mode=self.release_key is not None
+        self.stop_key=ps.from_plan(cfg)
+        if self.stop_key and not (self.release_mode and cfg.get('wet_plc_port') and cfg.get('dose_grant')):
+            raise ValueError('Native planned stop requires the dual release-hold PLC and metered dosing')
         self.join_rule=cfg.get('join_rule');self.python_grant=bool(cfg.get('python_grant'))
         if self.python_grant and (cfg.get('wet_plc_port') or not self.release_mode):
             raise ValueError('python_grant is for wet-only release-hold evidence: no wet PLC, release hold declared')
@@ -95,7 +99,7 @@ class NativeLine:
         if cfg.get('wet_plc_port'):
             from sim.materialflow import wet_plc
             self.wp=wet_plc;self.wet_cfg=self.plc_config()
-            self.wet=wet_plc.WetPLCClient(port=cfg['wet_plc_port'],release_hold=self.release_mode);self.wet_chain=hashlib.sha256()
+            self.wet=wet_plc.WetPLCClient(port=cfg['wet_plc_port'],release_hold=self.release_mode,planned_stop=bool(self.stop_key));self.wet_chain=hashlib.sha256()
             self.wet_stats={'transactions':0,'first_tick':None,'last_tick':None,'command_differences':0,'protocol_errors':0,
                 'phase_disagreements':0,'exchange_wall_s':0.,'max_exchange_ms':0.}
             self.wet_log=(self.out/'wet_plc_trace.jsonl').open('x',buffering=1)
@@ -104,6 +108,7 @@ class NativeLine:
                 from sim.materialflow.dose_grant import DoseTwin
                 self.dose=DoseTwin(self.lane_heads);self.wet_stats['dose_differences']=0
             if self.release_mode:self.wet_stats['release_hold_differences']=0
+            if self.stop_key:self.wet_stats['planned_stop_differences']=0
         await self.owner.open()
         self.stream=(self.out/'line_res.csv').open('x',newline='',buffering=1)
         self.writer=csv.DictWriter(self.stream,fieldnames=self.spec['read_channels']);self.writer.writeheader()
@@ -135,7 +140,7 @@ class NativeLine:
         if cfg.get('wet_plc_port'):
             from sim.materialflow import wet_plc
             self.wp=wet_plc;self.wet_cfg=self.plc_config()
-            self.wet=wet_plc.WetPLCClient(port=cfg['wet_plc_port'],release_hold=self.release_mode);self.wet.sequence=state['wet_sequence'];self.wet.transaction=state['wet_transaction']
+            self.wet=wet_plc.WetPLCClient(port=cfg['wet_plc_port'],release_hold=self.release_mode,planned_stop=bool(self.stop_key));self.wet.sequence=state['wet_sequence'];self.wet.transaction=state['wet_transaction']
             ack=self.wet.read(wet_plc.QW_BASE,1)[0]
             if ack!=state['wet_sequence']:raise RuntimeError(f"Restored PLC wet acknowledgement {ack} differs from the checkpoint sequence {state['wet_sequence']}")
             self.wet_stats=state['wet_stats'];self.wet_chain=hashlib.sha256()
@@ -170,6 +175,22 @@ class NativeLine:
         return {'label':label,'folder':str(folder),'tick':self.tick,'native_time_s':record['native_time_s'],
             'owner_epoch':record['owner_epoch'],'wet_sequence':state.get('wet_sequence'),'mat_sha256':record['mat_sha256'],
             'source_output':str(self.out)}
+
+    def plc_connection(self,connect):
+        if not self.stop_key or not self.wet:
+            raise ValueError('No planned-stop PLC connection')
+        if connect:
+            if not getattr(self,'disconnected',False):raise RuntimeError('PLC link is still open')
+            seq=self.wet.sequence
+            self.wet=self.wp.WetPLCClient(port=self.cfg['wet_plc_port'],planned_stop=True)
+            self.wet.sequence=seq
+            if self.wet.read(self.wp.QW_BASE,1)[0]!=seq:raise RuntimeError('Wet PLC sequence changed across restart')
+            self.disconnected=False
+        else:
+            if getattr(self,'disconnected',False):raise RuntimeError('PLC link already suspended')
+            self.wet_log.flush();self.stream.flush()
+            self.wet.close();self.disconnected=True
+        return {'tick':self.tick,'seq':self.wet.sequence,'connected':connect}
 
     def joinable(self):
         if self.join_rule=='first_batch':
@@ -216,6 +237,10 @@ class NativeLine:
         plc={k:cmd[k]/1000 for k in self.payload}
         quantized={k:wp.dequantize(wp.quantize(v)) for k,v in seen.items()}
         if self.release_mode:rh.update(self.plc,self.dose,self.lane_heads,quantized)  # W3b: W_RHold1/2, before the recipe scan
+        if self.stop_key:
+            stop_image=ps.decode(qw)
+            self.stop_image=stop_image
+            ps.set_wet_hold(self.plc,bool(stop_image['hold']))
         scanned=self.plc.scan(self.tick*self.dt,quantized,self.payload);twin=dict(self.payload if scanned is None else scanned)
         diff={k:(plc[k],twin[k]) for k in twin if k not in self.all_heads and plc[k]!=twin[k]}
         if self.dose:diff.update({k:(plc[k],0.) for k in self.all_heads if k not in self.heads.values() and plc[k]!=0.})  # unmapped heads stay closed
@@ -227,6 +252,13 @@ class NativeLine:
         if self.release_mode:
             rq=rh.decode(qw,ql);rdiff=rh.compare(rq,rh.image(self.plc))
             st['release_hold_differences']+=bool(rdiff);diff.update(rdiff);extra['rq']=[rq['hold'],rq['held'],rq['episodes']]
+        if self.stop_key:
+            quiet={i:ps.head_quiet(self.dose.lanes[lane].state,quantized[f'line[{i}].measuredReceiverMass'])
+                   for lane,(i,_) in self.lane_heads.items()}
+            pdiff=ps.compare(stop_image,ps.image(ps.held_codes(self.plc,quiet),bool(stop_image['hold'])))
+            st['planned_stop_differences']+=bool(pdiff);diff.update(pdiff)
+            # The dry state is independently matched to this word in the combined reader.
+            extra.update(planned_stop=stop_image,written=regs)
         plc_phase=wp.PHASES[status['lines'][1]['phase']];twin_phase=self.plc.lines[0].phase
         if self.n_lines>1:
             phases=[wp.PHASES[status['lines'][i]['phase']] for i in range(1,self.n_lines+1)];twins=[x.phase for x in self.plc.lines]
@@ -237,6 +269,11 @@ class NativeLine:
             'plc_phase':plc_phase,'twin_phase':twin_phase,**extra},separators=(',',':'))
         self.wet_chain.update(line.encode());self.wet_log.write(line+'\n')
         if bad or diff:raise RuntimeError(f'Wet PLC divergence at tick {self.tick}: protocol_error={bool(bad)} diff={diff}')
+        if self.cfg.get('report_grants'):
+            self.public_grants={'wet_tick':self.tick,**{
+                lane:{'batch':int(status['lines'][i]['released']),
+                      'granted':bool(status['heads'][str(i)+head]['state']==2)}
+                for lane,(i,head) in self.lane_heads.items()}}
         out=dict(plc)
         if not self.dose:
             for k in self.all_heads:out[k]=self.payload[k]  # C1: the heads follow the dry fillers (set by advance), never the wet program
@@ -260,7 +297,8 @@ class NativeLine:
                 'outletMass':r[h+'transferredMass'],'outletTracer':r[h+'transferredTracer'],'outletEnergy':r[h+'transferredEnthalpy'],
                 'inletMass':0.,'inletTracer':0.,'inletEnergy':0.,'mechanicalExchange':tot['exchange']-self.base['exchange'] if plant else 0.}
             if set(lanes[L])!=set(FIELDS):raise ValueError('Lane snapshot does not match the dosing contract')
-        return {'time':round((self.tick-self.join_tick)*self.dt,10),'native_time_s':r['time'],'dt':self.dt,'solver_events':0,'root_counts':[],**lanes}
+        extra={'planned_stop':self.stop_image} if self.stop_key else {}
+        return {'time':round((self.tick-self.join_tick)*self.dt,10),'native_time_s':r['time'],'dt':self.dt,'solver_events':0,'root_counts':[],**lanes,**extra}
 
     async def step(self,commands):
         if set(commands)!={'A','B'} or any(not 0<=v<=1 for v in commands.values()):raise ValueError('Explicit bounded two-lane valve commands required')
@@ -313,7 +351,10 @@ def main():
                         else:result=loop.run_until_complete(line.open(payload))
                     elif op=='checkpoint':result=loop.run_until_complete(line.checkpoint(payload['folder']))
                     elif not line:raise ValueError('Not initialized')
-                    elif op=='step':loop.run_until_complete(line.step(payload['commands']))
+                    elif op in ('plc_reconnect','plc_disconnect'):result=line.plc_connection(op=='plc_reconnect')
+                    elif op=='step':
+                        loop.run_until_complete(line.step(payload['commands']))
+                        if line.cfg.get('report_grants'):result=line.public_grants
                     elif op=='close':loop.run_until_complete(line.close())
                     else:raise ValueError('Unknown native-line transaction')
                     response={'sequence':seq,'ok':True,'result':result,'snapshot':line.read()}

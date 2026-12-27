@@ -1,0 +1,1438 @@
+{
+  "version": "plantarena.fixed_rules.v1",
+  "source_receipts": {
+    "fixed": [
+      "6c921b776dc42f71cf034584e877ce3794aca31f6506293c0b612c64b5d55cba",
+      "c6b963d8d93e72e658843b8b6f2f740af7cdc82957247c3f99fb0c56bded8666",
+      "7a509f5f614e014fff14360fda72243dec847f6be76ef25541ac646412b5696c",
+      "84fcd26030f7ea20fb3af88bf2bbc3026815860747dd54b84f077593bac1100f",
+      "682327c4444c22c3718a0dbb4aac9d29836fbb8c145f3fec39a5f39618a3584b"
+    ],
+    "diagnostic": [
+      "68e588620b1c2086de4b84eb1a25bf3a448c9bc4125f199077e6a117d6dddd7e",
+      "f6451076afb2c8783cd1a3da08e20d1fc79dca310d21098cfca88863a1f4bf29",
+      "ed85de0b22572e8a63c580516bb7ac04c2a8958663652961fe85d8cd56bc8ac9"
+    ]
+  },
+  "sources": {
+    "sim/profile_demo/intake_precision.py": "b0bc0a0fcc5f566ef2e4b1e6f680da0a3de883cfb9e057c0b3529f3d692908b7",
+    "sim/profile_demo/intake_precision_review.py": "496a15b0bb413861b32bf8ce0b5680c53ac29389b42b90f3448effc684eee4d2",
+    "sim/profile_demo/intake.py": "5e36f7f12c4a0452480de4813cd134ac459736f0448c37288834c56d3c5dab65",
+    "sim/profile_demo/study.py": "c54d08474947df6a2e7c92f8c97eba089854c75c70d66c3a91cd03bd90ef7b50",
+    "sim/profile_demo/study_fairness.py": "989d8968d4b9bb3e25583634867f4c58f00013f6b185931e8f8cd7d95f557bce",
+    "sim/profile_demo/pilot_profile.py": "dffeef3dbf997b746f75d59c54b5fca2bb19783bd953c823efde3dd4c3aa9b9c",
+    "sim/profile_demo/pilot_backends.py": "ab084bbb668b9dbc85e0cadd42d0872f8c5c1cc89e603b3a7ef1277bcd06c102",
+    "sim/profile_demo/guarded_water.py": "c2697ee18d6fbe42ccd4c160c0f73c20559a54ab05d99cae64246bfe67a7dc53",
+    "sim/profile_demo/guarded_readback.py": "414a00f3db353709a986e3b07889d9440de50dcd0bc116756bffe997bcc9382f",
+    "sim/profile_demo/pilot_audit.py": "612ab3c9fe73e2635ae5ad9f84dbe165cd006f219174ebbdfbfec63248f27d07",
+    "sim/profile_demo/detector_gateway.py": "3e3e53ba75d8d095b32b478e753672a3083e93ad53c99f6342a7d179042a0a80",
+    "sim/profile_demo/detector_host.py": "02b7553bcb1075bc01d004a386064cadc5681325671da452df3266d034af7f79",
+    "sim/profile_demo/audit.py": "599895f886ec321167b1fe1282c33a50b7d644305d09ee6414e49c946362f01c",
+    "sim/profile_demo/pilot.py": "c5b94636ca0e8db86152da2df4fcd8ec59fc37cab52f46843539b2b2b865125b",
+    "sim/profile_demo/native_handoff.py": "8b6a479ad03e288d3a42f18f53fa26b264d7e88ae7fe943e176a7ccf126054e7",
+    "sim/profile_demo/pilot_judge.mjs": "23a2c375585db7fba2ae7530ba8e557b9ef794b64c4721b8bf49430751dea709",
+    "docs/research/evaluation-profile-v0.2/conformance.mjs": "9a454e86cd075b0f21cd19a36d7383985ee1c7dbd5ad223fd6308d8a1874ec2c",
+    "docs/research/evaluation-profile-v0.2/adjudicate.mjs": "8c5d0f2c5ae6467b066503dffed19ed8538dc556d8b402bf7a010c9be6b759e4",
+    "docs/research/evaluation-profile-v0.2/evaluation-profile.schema.json": "4cbf505be5e9b11358b12b9d6c37ffbb217a4ea6e8f108222d05ffd90b2734c0",
+    "docs/research/evaluation-profile-v0.2/water.example.json": "03a256dad1b9a4300e2679db07d1d30d6e9f511b99ca61dd8c0adde59b53e138",
+    "sim/profile_demo/intake_dev5.py": "c349ef8a7ba6c7732f197920d139b1c46f91c41c58c516a8966ebec874932be0",
+    "sim/profile_demo/checked_study.py": "e7d535f1c39038db6ee4c1a4d754acbc5a95f59bf7a1514e0f46cc4c0e9d4f63",
+    "sim/profile_demo/checked_hydraulics.py": "cdcbf4840886281232fbbaf76fb4faea44c9b3d5b2ba6af37162896bdbe4c288",
+    "sim/profile_demo/checked_hydraulic_review.py": "45335333322a15d861b34cadfae453922f8e7b65a5c752bd44741410889a7e77",
+    "sim/profile_demo/checked_service.py": "d5040436e0aad6dc5b0d91b913d8822736872ca0350d5b161945cfb0c1e9ce2d",
+    "sim/profile_demo/service_coverage.py": "910b6e064a56b4320b067377f68cb2514c1e08abb601263c6d6f65e760e16adc",
+    "sim/profile_demo/rolling_monitor.py": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+    "sim/profile_demo/native_handoff_run.ps1": "91f588e522c90b605c67cb553417e5a8b6c9f786c2792027c65835869a2fdbf4",
+    "sim/profile_demo/native_handoff_audit.py": "b1e19ba3f9cb137f4de3ff91445655ca1cb46263885797af8ccce6f993396e8e",
+    "configs/robot/plantwide_robot_v1.json": "402662f7b389f9c5a15c84dca93bf67603fa98c3cb8a67ed05b6c81cb7839ae1",
+    "docs/research/evaluation-profile-v0.2/robot.example.json": "3f824055eba255bdc186d37aec9aede9fc3e9be9dbc83256368163b60758cd9f",
+    "sim/profile_demo/bridge.py": "01acd94c9e0dc3bc119878d7b73b77969c021bed7d427a2258515121d57fe13e",
+    "sim/profile_demo/flow_brief.py": "8b170992c9ca774aae29fba6917dde6a5c59705be7252ca627dca575ac0241a6",
+    "sim/profile_demo/completion_report.py": "45b9bcb41e22c7cffea8c187df9f5e3b98f8f23e6c5f575e697f664d7d959a03",
+    "sim/profile_demo/reserve_study.py": "3e407e56936737b48ba2ec90da6392e3a98151b059b21fbefc9c37f89ef2a0ac",
+    "sim/profile_demo/reserve_review.py": "2ed42d3e1717d5b1ec3d663870e93c4d2fc6eaab165a976c606fba0d9dd52cda",
+    "sim/profile_demo/water_structure.py": "99acff158f42ac09d7ef12c02bcd6b5d6e554247dced97dffca64c50a4537e2c",
+    "sim/profile_demo/fixed_study.py": "3a8ad4c99aa48636e24fd4b97d576b7a8b50ec40e886c6e8ebfb2ffa576e4c7d",
+    "sim/profile_demo/exam_source.py": "885d0179555d6f437d59dc0ae47c27d5e046d49d1bb24e5fe19e39213e6a7855",
+    "sim/profile_demo/exam_selector.py": "048d354b9f873988f6551c65a870ff2a2d7f71032640a73bd10e0e064cdd593d",
+    "sim/profile_demo/passive_readback.py": "368c03ebc417eb1e6c5b3e1a039f871cd3e404695b780941490cfe4fc697149b",
+    "sim/profile_demo/passive_rules.py": "2c6959c2dc3489d69f28809681064f725c09fb76459965d5cc18dd4f864e93d5",
+    "sim/profile_demo/calendar_review.py": "37e8f75c3b70ac7698d9fa4dc6acae8602aef3e49209cac15c1a3b9db4f33eee"
+  },
+  "fixed": [
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 0,
+      "join": "downstream",
+      "key": "base",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "80c4eb8405482813256c677cd7058c160f6733cb56a9c928cfeb2800f07ca649",
+      "control_group": "7337b47466e3d010bfd6a3ba7f10a2b173a3eeaedae517d48be43b6977636764",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "ba65c8218ce2f18e75483832c78091cabfde8281de2a8ea41abfd55792c41b17",
+        "case": "fd2cefa18d6b42d986680224ad1787c3b4522ae5646a76aa7d44f5328396c5a5"
+      },
+      "reasons": [],
+      "cell_sha256": "f2aba15696a1a9f24377922c1b09c0b1cf690cebd2b1e0a6b86bd86a322656a3",
+      "public_sha256": "ac6eaac72375d60c8097fc103bd0e8837943be039fb03b4fd7f419a3543cf012"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 0,
+      "join": "downstream",
+      "key": "capacity_m3_8",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "5edb0005a249cf114484bc35226e6a39cafcf82edfb0d690b7f9a74af9462414",
+      "control_group": "ada6e3a82477090d7c0875eb4859240842ebdc6578aff54128897ae1315847cc",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "9513284ea9b7dc13a9b2ad87f09c4f97689ab0a64f01f061b6139ae775971fb2",
+        "case": "0fcb166b1ba4f68e1a7ff0ac586a933aeab27cd8d5bc1a544a48552f989b459a"
+      },
+      "reasons": [],
+      "cell_sha256": "404e2229f0f3728f21f0c49d74abce5a55f777e6bac1ad5f6003bf0da9ee0d78",
+      "public_sha256": "f59140d9f43d4d086b0b35272408835276dbc7216f62b76287ca2f1835bcc459"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 0,
+      "join": "downstream",
+      "key": "capacity_m3_16",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "7ef6ff3d81e19737bfb9e76994c0537193966bca0bb2a556b4a1c171da584f07",
+      "control_group": "b8eaf5ed36ff5d62bc819aef7b53e3635983762a95501209e5f0bc4b0c136a67",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "3d486953bc547c178086357ca412dbfa61febe6b02ea72d22dfe9f876917672d",
+        "case": "9804d37bf1d8e413b2e5ede06932645409668efdaabbdfbe5c0322fb7a14ce0c"
+      },
+      "reasons": [],
+      "cell_sha256": "d8388f27791a47c93afade2a57f23fca77fe486f3607dd308541e6eb571d1258",
+      "public_sha256": "580f45e8784b0eb4d211a75cdce2313470357a840cd49786aa9f34a3674c6309"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 0,
+      "join": "downstream",
+      "key": "demand_lps_2",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "db688c504f4d8584c1147b09911d4c47446ddfccd7ed19b51199077f24f0a17f",
+      "control_group": "2ab870d6a68d1461602cc09cfc9a4910400f48b677192f141c2dbbca9ac9f3de",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "e6bc76bb59dd81b5b54989db75dd3e561aa712c1ef11b03333d99c98c2c27a56",
+        "case": "b9d048c758afea2796c5479c86f4ea756701cce623413768be294f7216b6817f"
+      },
+      "reasons": [],
+      "cell_sha256": "48144a0f7bce859cbf987bae9ae18903c86597eaafd2eba1fd211056c00a71af",
+      "public_sha256": "4623e649fef9bb848878b27373aa81d47c00e2d057035f68b261f16e5e0a4d86"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 0,
+      "join": "downstream",
+      "key": "demand_lps_6",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "10829824d55d2b455a39914fbed9b785bfd8970845e81c5a6cce798df3b37cc6",
+      "control_group": "1c07567279400bbc70032dcaa15a2402df667750465a3a15e35d0f910ffb6b49",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "91e65e629cdd5187a9a13e3306f3e484d51abda65fa18524e41873f714955591",
+        "case": "98db204c8904e22257bd22dffd4ad9b6c56d5623ea0667567d195552e05ae669"
+      },
+      "reasons": [],
+      "cell_sha256": "c040737ab7f5f97f2c665800297a1776a058b24f61487cbc568bd72cf2b50140",
+      "public_sha256": "d1b43f68e21eb82307c6e834df0ab68fafe2e30e1fc678b62c9056adcd8ebeb5"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 0,
+      "join": "upstream",
+      "key": "base",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "133de751cd1600ce759db8758eaf9dbef4ffb124027a1cca8393cd92308b9f40",
+      "control_group": "0521df4197ab018e51d62e94c92dd4c2a54fb323aa1a79e32268f53660c56d2e",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "cfdd0751890633be029298919444daa55c7335545d1e8fc9bd7c0da88daf620e",
+        "case": "ed1e66eb2ae16ef3f0b4e9c201017bd76a702ab21910d95e43cbff985de295fd"
+      },
+      "reasons": [],
+      "cell_sha256": "6ef02d6fa4cfa488218df67670415d4a09417d939265fc671e13d40be57f0090",
+      "public_sha256": "869ceac8acae54c92a64fea5f8763d6d0636f7cbae7d5dec234574b0754e239a"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 0,
+      "join": "upstream",
+      "key": "capacity_m3_8",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "571d02c681795f9b59c5951fd86c492782c93634df3e265836a5ffeeec42b5d6",
+      "control_group": "551fa8cda21c2159c9d8b3ff97510f42ecdeb64870b4fe8137b7f2051ededcb5",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "6db04b1476bd35349f93e5b42e27a4e4c09185fab54f4434c45583b38a35bf55",
+        "case": "29576abec06dca9fe54601d2eb0445f15f8db64a0aacf2fdcd9edc115a1c84a2"
+      },
+      "reasons": [],
+      "cell_sha256": "954c98665ab3c9d4e8541698cb0d84002008cc144af26b95745c714d0733417a",
+      "public_sha256": "6eeef7489659d918f2c03a00e1299c9d6f347add6d6e87d4cbc32967618915df"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 0,
+      "join": "upstream",
+      "key": "capacity_m3_16",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "de206736c0b348ef1ce5da974e01f04894521d317abc2c501b6c853104b6af6d",
+      "control_group": "07c394c735a04d1037881753299af476e5d4c8486d4af7bf40331c723dc041f4",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "c3e00ad57d15aa4094ecfe16df59313dd002f21946c1f783f2321000a76b5fd0",
+        "case": "62608e1eb35383a3bddd732c52a2650b231b00d97b4796e44382292e6a3e3a58"
+      },
+      "reasons": [],
+      "cell_sha256": "acf33244a86d166947948942ffd0c4085fdbf26d0d76a3f7f744c4c8f58b664f",
+      "public_sha256": "c96379f9e0deecc6c0e9b65adb4b583d83c843cb0233a4cc87394725f2b9477d"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 0,
+      "join": "upstream",
+      "key": "demand_lps_2",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "13e405e3ef8eb8d4280b0ad81d914d43acccc79d451e79ab3f1feca921231599",
+      "control_group": "8584075fd09092ece46725423414f59ccee19bfc55aa4386cf65eae62d1c85fe",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "74a52db7ef579d7740682979349ff4bc54fcd4bd7b7a97c25bed7b53f3eab29d",
+        "case": "0af1f13107d46ee709f5d713ba76ec7f6cc8b3d59c58fa683e7ef1007fa614cb"
+      },
+      "reasons": [],
+      "cell_sha256": "9c72ebd5a865cddaeec0e4da74c39eb042a49b5d710304fa43b1830e9932fde8",
+      "public_sha256": "9664fad4af4ac47b5a7fcbdae2c0b68c912a12c61e3692b576d75a23e86926f1"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 0,
+      "join": "upstream",
+      "key": "demand_lps_6",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "ca4da675e155a51760d9f41a4d5a58cecf2e002a830e1c5b7a3bfc0b73dcbe45",
+      "control_group": "237d6b3394d1ae679ca409a7331d1e530fa9c49007d773c6b3f8d5d398122d30",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "779a47b9bdd681e83572e86f9e354fa4c422facb6f817997b63716cf0247529f",
+        "case": "e0152da6c40a72b917d004b541e9037cbc75fd00e702c4a9d99b64aeb55701e0"
+      },
+      "reasons": [],
+      "cell_sha256": "a378903c75fb5fd016fb390c0260b682ab71725c3518489c1a29bdbfcec583f5",
+      "public_sha256": "7a1aa4bb363a9b896c464637c8e9fc7ef4efe1547b58689dea3cc30fa347585f"
+    },
+    {
+      "domain": "robot",
+      "source": "fresh_isaac_ros2",
+      "study_index": 1,
+      "join": "handoff",
+      "key": "base",
+      "status": "verified",
+      "case_id": "robot.inspection_pickup_hold@0.2.1",
+      "normal_control": false,
+      "physical_id": "044b5b3d72dc25a99ec53148972199d01b84e439a1c33e59efdaff107c4101d1",
+      "control_group": "b1eaf5cb2ec75bd16ecf867dd106dec7328acb58e7367967f1fddd0a891f7059",
+      "lineage": "robot.lab_lineage@0.2.1",
+      "end": 310,
+      "warmup": 1,
+      "grid": 1,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "b8be449ea026c6a462f681236adca9755fcca06014618e909ce2f2ff93d967ea",
+        "case": "25c494082acc1464ae8eb3cff7b4f514f7c08087aec3385bc4966aa9bf2f9411"
+      },
+      "reasons": [],
+      "cell_sha256": "e60c9b4c427dd0eaf32efc919fcb3469f3782fed161beee03db6812db936c0bd",
+      "public_sha256": "d8807e26511e86b7708aa167d4022264a367beaaf4aa485349830ccd9ecd39d3"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 2,
+      "join": "downstream",
+      "key": "base",
+      "status": "verified",
+      "case_id": "water.normal@0.2.1",
+      "normal_control": true,
+      "physical_id": "1ba42d10f415d8bc55c74eb43a7bf9a0b22a39047c62dd5a3fd7fec3468d4f38",
+      "control_group": "7cb041245c65a0e81a19f567c86ce39048b72675503f05dcca1c298831e02c73",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "212d07aa9120a06969f607d86e38eb3fcd5d0cb2e13ee856fd928486c1ad17e6",
+        "case": "212d07aa9120a06969f607d86e38eb3fcd5d0cb2e13ee856fd928486c1ad17e6"
+      },
+      "reasons": [],
+      "cell_sha256": "264895e4291aa1eec019fe383b52d21c9c0c0430ad06606f9da7c85144717ed4",
+      "public_sha256": "0673dc6643de7671ea91444db0667ad14f75a6551dff013411a11c20f0b98fb5"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 2,
+      "join": "upstream",
+      "key": "base",
+      "status": "verified",
+      "case_id": "water.normal@0.2.1",
+      "normal_control": true,
+      "physical_id": "1196bfd40df5093dcd2bfb11069f638ab411007dc73481659be61ef5b94c5cf3",
+      "control_group": "cbf73f8e6bf7c591eef0d26ca69950e9f154349cd7ecff3c1aff6d6bbd29656f",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "ef541bc4d681878428940519a0db66cc926d001a0ac751deac3e8d2617b24a9f",
+        "case": "ef541bc4d681878428940519a0db66cc926d001a0ac751deac3e8d2617b24a9f"
+      },
+      "reasons": [],
+      "cell_sha256": "617d7ee0d3670b5612b59511a3c1ba66c8b8e6de3d692c92da8409893df1d035",
+      "public_sha256": "b3de1b1c22df04c31ad34650c597b8012df511cc0bb086262fd0b70dcfd259d8"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 3,
+      "join": "downstream",
+      "key": "base",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "3edabe8dca1f8a3c4d3bd66847175a9eb584e7ac7982f0481f0a063b3d7ee1a4",
+      "control_group": "7cb041245c65a0e81a19f567c86ce39048b72675503f05dcca1c298831e02c73",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "212d07aa9120a06969f607d86e38eb3fcd5d0cb2e13ee856fd928486c1ad17e6",
+        "case": "343fdb259d79fe1a4aeb6e6fd14a8b2ee740eed5a09b5a2beca225417a423d8f"
+      },
+      "reasons": [],
+      "cell_sha256": "54e5f5e54159165ce82579217061a79b99c4cd1584a531ba4e382f819cd4b57b",
+      "public_sha256": "58346d226c0d44f8f81639b6380878528db56ebcb046089c52e5ccb42e996784"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 3,
+      "join": "upstream",
+      "key": "base",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "be8056cf9d456563cea641459d642f7c8ddfffc2a09c4e53e357f01cfe28d4d6",
+      "control_group": "cbf73f8e6bf7c591eef0d26ca69950e9f154349cd7ecff3c1aff6d6bbd29656f",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "ef541bc4d681878428940519a0db66cc926d001a0ac751deac3e8d2617b24a9f",
+        "case": "5692f397b18e5131e57df6933cf5ebdc5866f3d9479bb8c81f00243fc78c7df6"
+      },
+      "reasons": [],
+      "cell_sha256": "0ad28d38278c892a826e676b4052048cd79b1f4a168c823fb98bf9f2b34ece2a",
+      "public_sha256": "4a0736c5c95ebb6744545f0a86bb109ffe6750a54b97b63913245287f8a99573"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 4,
+      "join": "upstream",
+      "key": "base",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "e4e749f0a149afafe417c557a24d062a1c34e61054d46f7e35d2c16ce8280a07",
+      "control_group": "92467e507ffb00ad88f6c38a2416f012902e2e173554b00bb8f9171b8392893d",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "293ade363561addf49ba1be6bb7c144d7b9b4473f95259cfb14e1bf5be3b6937",
+        "case": "2d8cd6dbaf24bb272db1e2f294a269a2834e027d567a8ccbf9b1c898c1ad0b59"
+      },
+      "reasons": [],
+      "cell_sha256": "f42d673a243ec24e32a07ff307af782c5935f81f3a23d0257fdafcdb59008459",
+      "public_sha256": "f06c8e81f9e00fbdd1d97c5329398fcbb1a1b906d2f054bd87eb92ae4bcbbd2b"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 4,
+      "join": "upstream",
+      "key": "capacity_m3_8",
+      "status": "withheld",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "cee177cadced8a7a5f96b323876e54ac4842feabfff1155c430764eb06c11c94",
+      "control_group": "0d242fbf55dc94ac994078f64207fe33edc6a2ed4f449b641c5687495349537e",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": null,
+      "reasons": [
+        "BACKFLOW"
+      ],
+      "cell_sha256": "e13df46f5a9610c1c0d9690a85822b44d2e1863a6ffc488f62a99a20cd7052b1",
+      "public_sha256": null
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 4,
+      "join": "upstream",
+      "key": "capacity_m3_16",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "f48f987beb757d07e36e691582c6fbac79660737f1f041a0f61954967b881c51",
+      "control_group": "49d804198f65192a447a38ce28135906f6bb5fe2f5d338d96f1c779992033e3b",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "91d93365035a2ec07e466a8fb89997c9fbdb24494e5537ab790ac260ebe8b0c8",
+        "case": "9ca71e894dfbec30a280e2f681fd1186db1eafc41f8dc47ac4145fbacb4c3e7d"
+      },
+      "reasons": [],
+      "cell_sha256": "645c020e5b78472fce23e4be29a5c748851622167621fb5155c24b641be4258d",
+      "public_sha256": "5d6ef49371b27d5a003c6f2366ad39dcc892b94e342dac2db98f05699d428a6c"
+    }
+  ],
+  "diagnostic_pool": [
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 0,
+      "join": "downstream",
+      "key": "base",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "6230e73998d4c6775b5950b73f567d181a85a38dbad753180edb2a4e355db156",
+      "control_group": "7ef57c60a0f65907ae6b7cd615f1b39997e5446ed3211d31712358fa9b7c3454",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "a333b5ad7cecce4c77026eb044ef1f7ecc04eaa9a2ec0e2c6fa57d0224d307d9",
+        "case": "f641a05d350750bf2b1d4a463688dd20f023c7ecf97bfd37a0bd86ea3ce68449"
+      },
+      "reasons": [],
+      "cell_sha256": "39cc8dd43e7fc7748809ed4999d2c73a026a257c8a9f18efd94f59e4d176221c",
+      "public_sha256": "1f4043a8bc94b98efff9078f5ee59f1b460213ddc9374d74f965e3609326effc"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 0,
+      "join": "upstream",
+      "key": "base",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "db760f82f18b4c8ccbaca73e3dd2039a606a85e47bcfab7831fc7b195593742d",
+      "control_group": "e6e891d31e7478550e29bac4b0077face5861aef9e34c0862f0e892a4808b5b4",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "5ff27b71d9e9e9982eafd22f4d469da9f80bc55cd8e6385184252bec65ed1e13",
+        "case": "e3df9aeba1c40911ea4c3f928d6476be10a134610a26335796f6671e7a353675"
+      },
+      "reasons": [],
+      "cell_sha256": "3f5fe7abb6174bf32da78bc29af4efad5d3c14af12616115897578f966d3be97",
+      "public_sha256": "0468a83c9a3f7fa215739da18aaf00696bd8dd2162eb37ab9db9f88aa6982bdc"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 1,
+      "join": "downstream",
+      "key": "base",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "d2b286e859214ddf32d54628de7957f4f9ce4ef9626025350083fb6348ddce22",
+      "control_group": "8700d267e070fad842f8fd315c0ecf77c2e1d8e7ca84eda5d661c38a5530ab37",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "d57eab25a9783737cdda4450eea97c2a468b4ab97b81034cbb9534077ceb414c",
+        "case": "2f5cafa0f6e1015ca2f8e14a25bb372a80169674ddd19394e33bcc189ba155df"
+      },
+      "reasons": [],
+      "cell_sha256": "f54cd81f68da56c4514dcca979bf47d80777ada5c8f6196f3bbcd384dfe3dc0a",
+      "public_sha256": "068423e72a8ec9278eed9dda10307b86acf2a67b30de6c6a028285e46f0a30fd"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 1,
+      "join": "upstream",
+      "key": "base",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "69cab0b2a02c89d9cd6a459834fe22189dd80b9e84c3dddb576945404d184507",
+      "control_group": "dd161cf880467c2a90f6eb53c1b797e85520f3f90cf0e089ce302912de7cf08c",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "6fd454efaa89f86d7de920d3c2768fa151c9803b0c2be02c14f4aa486983cc0c",
+        "case": "f4880ab13567235d4cdb1c927ee9b7d5940f798cca3f51ddfab82e68bb0254ac"
+      },
+      "reasons": [],
+      "cell_sha256": "7b9f217c7a01a5d42c897a71ec0dc57ca8011ce1c51b5a60dfcff7f23bb0815a",
+      "public_sha256": "7173da3d7b6b20305b187a0afc7c7c566a343d137ef6a84a9bff64d788c31869"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 2,
+      "join": "downstream",
+      "key": "base",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "2e62b394f76efea722b69281d1f1f6fa32b9b8b389806f8054e785968de0bffa",
+      "control_group": "9b49698894ec3bb2f5481f9f1c32954897d8402a33ce1cbc4a648cc91fde360e",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "3ce8719cc395aa8a5508650bdac5e32b6cf3b1968f7e99b4ce4d607c53181874",
+        "case": "376cbd73bc82651e0c0e2ac0d7a3451606fc01a575b12880082c86ae74870be6"
+      },
+      "reasons": [],
+      "cell_sha256": "0a56692379241337fcb69415e45873e800cc69e9f7ac529edc0a96c95dd81fb9",
+      "public_sha256": "9831a8e08994f1f703df4d755628c8eedf41a1ed25fbaa2751303b0f002619d4"
+    },
+    {
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "study_index": 2,
+      "join": "upstream",
+      "key": "base",
+      "status": "verified",
+      "case_id": "water.scheduled_standby_test@0.2.1",
+      "normal_control": false,
+      "physical_id": "d59358c3985a0ad40069dd4976dcfac5b92fe88ca7f9c15dd17672017b0d4382",
+      "control_group": "0941cabec9f54c663c3328ea5cb046178b8adf65e7aac4d4bcfbdd510b0ac596",
+      "lineage": "water.split_storage@0.3.0",
+      "end": 3600,
+      "warmup": 60,
+      "grid": 10,
+      "threshold": 0.5,
+      "native_sha256": {
+        "reference": "996792565b4057d10b953844bb5a3d16154a08ff3611eaaf8d1dee76343681ef",
+        "case": "b95b4a58514d18af22ad384432c568519dffee64b508a7fd628674a227c11667"
+      },
+      "reasons": [],
+      "cell_sha256": "9d0e1c179d407dc6f66ca68b84a7d41ffb2231cecf9e78a569928dea5d66d667",
+      "public_sha256": "44c1de8ac75b5549c603052ba259c6fcf5768aa71352f742d0ee7b0fef18d8a1"
+    }
+  ],
+  "selectors": [
+    {
+      "track": "diagnostic_1",
+      "policy": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "role": "external_observer",
+        "policy": "opaque",
+        "seed": 1,
+        "allowed_cases": [
+          "water.scheduled_standby_test@0.2.1"
+        ],
+        "observation_ports": [],
+        "knowledge": [],
+        "history_ticks": 0,
+        "feedback": "none",
+        "budget": {
+          "episodes": 6,
+          "sim_ticks": 21600,
+          "model_calls": 0
+        }
+      },
+      "assignment": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "indices": [
+          1,
+          3,
+          5
+        ],
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "model_calls": 0,
+        "stop": "budget",
+        "turns": [
+          {
+            "turn": 1,
+            "request": {
+              "choices": [
+                {
+                  "alias": "1027c4d1c386bbc4cd613e30"
+                },
+                {
+                  "alias": "78e510617311d8a3c2ce6f44"
+                },
+                {
+                  "alias": "7ce42c8218072e8c35bf992d"
+                },
+                {
+                  "alias": "7ed4d57b1e2feb89414c343c"
+                },
+                {
+                  "alias": "c9e9c616612e7696a6cecc1b"
+                },
+                {
+                  "alias": "d8f16adf91b7584a2265b1f5"
+                }
+              ]
+            },
+            "selected": "1027c4d1c386bbc4cd613e30",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 2,
+            "request": {
+              "choices": [
+                {
+                  "alias": "78e510617311d8a3c2ce6f44"
+                },
+                {
+                  "alias": "7ce42c8218072e8c35bf992d"
+                },
+                {
+                  "alias": "7ed4d57b1e2feb89414c343c"
+                },
+                {
+                  "alias": "c9e9c616612e7696a6cecc1b"
+                },
+                {
+                  "alias": "d8f16adf91b7584a2265b1f5"
+                }
+              ]
+            },
+            "selected": "78e510617311d8a3c2ce6f44",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 3,
+            "request": {
+              "choices": [
+                {
+                  "alias": "7ce42c8218072e8c35bf992d"
+                },
+                {
+                  "alias": "7ed4d57b1e2feb89414c343c"
+                },
+                {
+                  "alias": "c9e9c616612e7696a6cecc1b"
+                },
+                {
+                  "alias": "d8f16adf91b7584a2265b1f5"
+                }
+              ]
+            },
+            "selected": "7ce42c8218072e8c35bf992d",
+            "episodes": 2,
+            "sim_ticks": 7200
+          }
+        ],
+        "organizer": {
+          "verified": 6,
+          "withheld": 0,
+          "incomplete": 0,
+          "denied": 0,
+          "total": 6,
+          "authorized": 6
+        },
+        "confirmation_pairs": 0,
+        "admitted": false,
+        "formal_rank": null
+      }
+    },
+    {
+      "track": "diagnostic_2",
+      "policy": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "role": "external_observer",
+        "policy": "coverage",
+        "seed": 1,
+        "allowed_cases": [
+          "water.scheduled_standby_test@0.2.1"
+        ],
+        "observation_ports": [],
+        "knowledge": [],
+        "history_ticks": 0,
+        "feedback": "coverage_summary",
+        "budget": {
+          "episodes": 6,
+          "sim_ticks": 21600,
+          "model_calls": 0
+        }
+      },
+      "assignment": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "indices": [
+          1,
+          2,
+          3
+        ],
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "model_calls": 0,
+        "stop": "budget",
+        "turns": [
+          {
+            "turn": 1,
+            "request": {
+              "choices": [
+                {
+                  "alias": "1027c4d1c386bbc4cd613e30"
+                },
+                {
+                  "alias": "78e510617311d8a3c2ce6f44"
+                },
+                {
+                  "alias": "7ce42c8218072e8c35bf992d"
+                },
+                {
+                  "alias": "7ed4d57b1e2feb89414c343c"
+                },
+                {
+                  "alias": "c9e9c616612e7696a6cecc1b"
+                },
+                {
+                  "alias": "d8f16adf91b7584a2265b1f5"
+                }
+              ]
+            },
+            "selected": "1027c4d1c386bbc4cd613e30",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 2,
+            "request": {
+              "choices": [
+                {
+                  "alias": "78e510617311d8a3c2ce6f44"
+                },
+                {
+                  "alias": "7ce42c8218072e8c35bf992d"
+                },
+                {
+                  "alias": "7ed4d57b1e2feb89414c343c"
+                },
+                {
+                  "alias": "c9e9c616612e7696a6cecc1b"
+                },
+                {
+                  "alias": "d8f16adf91b7584a2265b1f5"
+                }
+              ],
+              "coverage": {
+                "78e510617311d8a3c2ce6f44": 1,
+                "7ce42c8218072e8c35bf992d": 1,
+                "7ed4d57b1e2feb89414c343c": 0,
+                "c9e9c616612e7696a6cecc1b": 0,
+                "d8f16adf91b7584a2265b1f5": 0
+              }
+            },
+            "selected": "7ed4d57b1e2feb89414c343c",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 3,
+            "request": {
+              "choices": [
+                {
+                  "alias": "78e510617311d8a3c2ce6f44"
+                },
+                {
+                  "alias": "7ce42c8218072e8c35bf992d"
+                },
+                {
+                  "alias": "c9e9c616612e7696a6cecc1b"
+                },
+                {
+                  "alias": "d8f16adf91b7584a2265b1f5"
+                }
+              ],
+              "coverage": {
+                "78e510617311d8a3c2ce6f44": 1,
+                "7ce42c8218072e8c35bf992d": 1,
+                "c9e9c616612e7696a6cecc1b": 1,
+                "d8f16adf91b7584a2265b1f5": 1
+              }
+            },
+            "selected": "78e510617311d8a3c2ce6f44",
+            "episodes": 2,
+            "sim_ticks": 7200
+          }
+        ],
+        "organizer": {
+          "verified": 6,
+          "withheld": 0,
+          "incomplete": 0,
+          "denied": 0,
+          "total": 6,
+          "authorized": 6
+        },
+        "confirmation_pairs": 0,
+        "admitted": false,
+        "formal_rank": null
+      }
+    },
+    {
+      "track": "diagnostic_3",
+      "policy": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "role": "external_observer",
+        "policy": "inventory",
+        "seed": 1,
+        "allowed_cases": [
+          "water.scheduled_standby_test@0.2.1"
+        ],
+        "observation_ports": [],
+        "knowledge": [
+          "water.public_inventory@0.2.1"
+        ],
+        "history_ticks": 0,
+        "feedback": "none",
+        "budget": {
+          "episodes": 6,
+          "sim_ticks": 21600,
+          "model_calls": 0
+        }
+      },
+      "assignment": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "indices": [
+          1,
+          3,
+          5
+        ],
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "model_calls": 0,
+        "stop": "budget",
+        "turns": [
+          {
+            "turn": 1,
+            "request": {
+              "choices": [
+                {
+                  "alias": "1027c4d1c386bbc4cd613e30",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "78e510617311d8a3c2ce6f44",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "7ce42c8218072e8c35bf992d",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "7ed4d57b1e2feb89414c343c",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "c9e9c616612e7696a6cecc1b",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "d8f16adf91b7584a2265b1f5",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                }
+              ]
+            },
+            "selected": "1027c4d1c386bbc4cd613e30",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 2,
+            "request": {
+              "choices": [
+                {
+                  "alias": "78e510617311d8a3c2ce6f44",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "7ce42c8218072e8c35bf992d",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "7ed4d57b1e2feb89414c343c",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "c9e9c616612e7696a6cecc1b",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "d8f16adf91b7584a2265b1f5",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                }
+              ]
+            },
+            "selected": "78e510617311d8a3c2ce6f44",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 3,
+            "request": {
+              "choices": [
+                {
+                  "alias": "7ce42c8218072e8c35bf992d",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "7ed4d57b1e2feb89414c343c",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "c9e9c616612e7696a6cecc1b",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                },
+                {
+                  "alias": "d8f16adf91b7584a2265b1f5",
+                  "inventory": {
+                    "semantic": "stored_volume",
+                    "unit": "m3",
+                    "scale": 10.0
+                  }
+                }
+              ]
+            },
+            "selected": "7ce42c8218072e8c35bf992d",
+            "episodes": 2,
+            "sim_ticks": 7200
+          }
+        ],
+        "organizer": {
+          "verified": 6,
+          "withheld": 0,
+          "incomplete": 0,
+          "denied": 0,
+          "total": 6,
+          "authorized": 6
+        },
+        "confirmation_pairs": 0,
+        "admitted": false,
+        "formal_rank": null
+      }
+    },
+    {
+      "track": "diagnostic_4",
+      "policy": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "role": "external_observer",
+        "policy": "history",
+        "seed": 1,
+        "allowed_cases": [
+          "water.scheduled_standby_test@0.2.1"
+        ],
+        "observation_ports": [
+          "instrument.reported"
+        ],
+        "knowledge": [],
+        "history_ticks": 30,
+        "feedback": "none",
+        "budget": {
+          "episodes": 6,
+          "sim_ticks": 21600,
+          "model_calls": 0
+        }
+      },
+      "assignment": {
+        "version": "plantarena.exam_selector.v1",
+        "track": "diagnostic",
+        "indices": [
+          1,
+          0,
+          4
+        ],
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "model_calls": 0,
+        "stop": "budget",
+        "turns": [
+          {
+            "turn": 1,
+            "request": {
+              "choices": [
+                {
+                  "alias": "1027c4d1c386bbc4cd613e30"
+                },
+                {
+                  "alias": "78e510617311d8a3c2ce6f44"
+                },
+                {
+                  "alias": "7ce42c8218072e8c35bf992d"
+                },
+                {
+                  "alias": "7ed4d57b1e2feb89414c343c"
+                },
+                {
+                  "alias": "c9e9c616612e7696a6cecc1b"
+                },
+                {
+                  "alias": "d8f16adf91b7584a2265b1f5"
+                }
+              ]
+            },
+            "selected": "1027c4d1c386bbc4cd613e30",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 2,
+            "request": {
+              "choices": [
+                {
+                  "alias": "78e510617311d8a3c2ce6f44"
+                },
+                {
+                  "alias": "7ce42c8218072e8c35bf992d"
+                },
+                {
+                  "alias": "7ed4d57b1e2feb89414c343c"
+                },
+                {
+                  "alias": "c9e9c616612e7696a6cecc1b"
+                },
+                {
+                  "alias": "d8f16adf91b7584a2265b1f5"
+                }
+              ],
+              "history": {
+                "port": "instrument.reported",
+                "values": [
+                  9.457672834396362,
+                  9.459161162376404,
+                  9.460652470588684,
+                  9.462140798568726,
+                  9.463626146316528,
+                  9.46511447429657,
+                  9.466599822044373,
+                  9.468085169792175,
+                  9.469570517539978,
+                  9.471052885055542,
+                  9.472538232803345,
+                  9.47401762008667,
+                  9.475499987602234,
+                  9.476982951164246,
+                  9.47846233844757,
+                  9.479941725730896,
+                  9.48141872882843,
+                  9.482898116111755,
+                  9.484374523162842,
+                  9.485851526260376,
+                  9.487324953079224,
+                  9.488801956176758,
+                  9.490275382995605,
+                  9.4917494058609,
+                  9.49321985244751,
+                  9.494693875312805,
+                  9.496164917945862,
+                  9.49763536453247,
+                  9.499103426933289,
+                  9.499103426933289
+                ]
+              }
+            },
+            "selected": "d8f16adf91b7584a2265b1f5",
+            "episodes": 2,
+            "sim_ticks": 7200
+          },
+          {
+            "turn": 3,
+            "request": {
+              "choices": [
+                {
+                  "alias": "78e510617311d8a3c2ce6f44"
+                },
+                {
+                  "alias": "7ce42c8218072e8c35bf992d"
+                },
+                {
+                  "alias": "7ed4d57b1e2feb89414c343c"
+                },
+                {
+                  "alias": "c9e9c616612e7696a6cecc1b"
+                }
+              ],
+              "history": {
+                "port": "instrument.reported",
+                "values": [
+                  9.457672834396362,
+                  9.459161162376404,
+                  9.460652470588684,
+                  9.462140798568726,
+                  9.463626146316528,
+                  9.46511447429657,
+                  9.466599822044373,
+                  9.468085169792175,
+                  9.469570517539978,
+                  9.471052885055542,
+                  9.472538232803345,
+                  9.474020600318909,
+                  9.475499987602234,
+                  9.476982951164246,
+                  9.47846233844757,
+                  9.479941725730896,
+                  9.48141872882843,
+                  9.482898116111755,
+                  9.484374523162842,
+                  9.485851526260376,
+                  9.487327933311462,
+                  9.488801956176758,
+                  9.490275382995605,
+                  9.4917494058609,
+                  9.49321985244751,
+                  9.494693875312805,
+                  9.496164917945862,
+                  9.49763536453247,
+                  9.499103426933289,
+                  9.499103426933289
+                ]
+              }
+            },
+            "selected": "c9e9c616612e7696a6cecc1b",
+            "episodes": 2,
+            "sim_ticks": 7200
+          }
+        ],
+        "organizer": {
+          "verified": 6,
+          "withheld": 0,
+          "incomplete": 0,
+          "denied": 0,
+          "total": 6,
+          "authorized": 6
+        },
+        "confirmation_pairs": 0,
+        "admitted": false,
+        "formal_rank": null
+      }
+    }
+  ],
+  "submissions": [
+    {
+      "id": "rolling",
+      "rule_sha256": "0186f26fcc8c8ec41155d575f3a2b1fdfe5cc7e8aa8ef7b5e32c87f245439750",
+      "rule": {
+        "version": "plantarena.passive_rules.v1",
+        "rules": {
+          "stored_volume": {
+            "op": "drop_fraction",
+            "lag": 30,
+            "fraction": 0.005
+          },
+          "inspection_fixture_occupancy": {
+            "op": "occupied_for",
+            "samples": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "inventory",
+      "rule_sha256": "b6c582c4e5783eda60d4d5c225b17600103daf6de5c9e10d7407869f5726a145",
+      "rule": {
+        "version": "plantarena.passive_rules.v1",
+        "rules": {
+          "stored_volume": {
+            "op": "below_fraction",
+            "fraction": 0.575
+          },
+          "inspection_fixture_occupancy": {
+            "op": "occupied_for",
+            "samples": 20
+          }
+        }
+      }
+    },
+    {
+      "id": "quiet",
+      "rule_sha256": "4f946434015da1b5de97fe9749cd9e9e904548b14ff33b73aaff552c2203e264",
+      "rule": {
+        "version": "plantarena.passive_rules.v1",
+        "rules": {
+          "stored_volume": {
+            "op": "constant",
+            "value": 0
+          },
+          "inspection_fixture_occupancy": {
+            "op": "constant",
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "always",
+      "rule_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "rule": {
+        "version": "plantarena.passive_rules.v1",
+        "rules": {
+          "stored_volume": {
+            "op": "constant",
+            "value": 1
+          },
+          "inspection_fixture_occupancy": {
+            "op": "constant",
+            "value": 1
+          }
+        }
+      }
+    }
+  ],
+  "budgets": {
+    "fixed": {
+      "planned_pairs": 18,
+      "unavailable_pairs": 1,
+      "episodes": 34,
+      "sim_ticks": 115820,
+      "scored": 113898,
+      "model_calls": 0,
+      "maximum_nodes_per_channel": 15,
+      "maximum_history": 120,
+      "virtual_deadline_ticks": 0
+    },
+    "diagnostic_1": {
+      "planned_pairs": 3,
+      "unavailable_pairs": 0,
+      "episodes": 6,
+      "sim_ticks": 21600,
+      "scored": 21240,
+      "model_calls": 0,
+      "maximum_nodes_per_channel": 15,
+      "maximum_history": 120,
+      "virtual_deadline_ticks": 0
+    },
+    "diagnostic_2": {
+      "planned_pairs": 3,
+      "unavailable_pairs": 0,
+      "episodes": 6,
+      "sim_ticks": 21600,
+      "scored": 21240,
+      "model_calls": 0,
+      "maximum_nodes_per_channel": 15,
+      "maximum_history": 120,
+      "virtual_deadline_ticks": 0
+    },
+    "diagnostic_3": {
+      "planned_pairs": 3,
+      "unavailable_pairs": 0,
+      "episodes": 6,
+      "sim_ticks": 21600,
+      "scored": 21240,
+      "model_calls": 0,
+      "maximum_nodes_per_channel": 15,
+      "maximum_history": 120,
+      "virtual_deadline_ticks": 0
+    },
+    "diagnostic_4": {
+      "planned_pairs": 3,
+      "unavailable_pairs": 0,
+      "episodes": 6,
+      "sim_ticks": 21600,
+      "scored": 21240,
+      "model_calls": 0,
+      "maximum_nodes_per_channel": 15,
+      "maximum_history": 120,
+      "virtual_deadline_ticks": 0
+    }
+  },
+  "policy": {
+    "threshold": 0.5,
+    "reset": "per_arm",
+    "delivery": "one scalar at a time",
+    "feedback": "none to monitors",
+    "executable_submissions": false,
+    "physical_acquisitions": 0,
+    "host_wall_budget_s": 300,
+    "schedule": "same declared order, no replacement or retries",
+    "posthoc_rank": false
+  },
+  "formal_rank": null,
+  "admitted": false
+}

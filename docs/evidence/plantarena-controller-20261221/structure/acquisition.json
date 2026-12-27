@@ -1,0 +1,190 @@
+{
+  "freeze_sha256": "e56123ca6f61ef52053bfedb591812ff9b9f81ce6e5e238175616a00cc874578",
+  "planned": 6,
+  "acquired": 6,
+  "outcomes": {
+    "lower_downstream": {
+      "status": "acquired",
+      "manifest_sha256": "3702f795679c6aeb4e1a8505e0d8537318f22edc5164bc7b7e704ec02b76cae7",
+      "wall_s": 1.452999999979511,
+      "decimal_receipt": {
+        "lps": "2.0000000001",
+        "m3_s": "0.0020000000001",
+        "native_inputs": 2,
+        "boundary_rows": 7200,
+        "judge_rows": 3600
+      },
+      "matches_prior": {
+        "reference": {
+          "hydraulic.inp": true,
+          "hydraulic.bin": true,
+          "boundary.csv": true,
+          "observations.json": true,
+          "scores.json": true
+        },
+        "case": {
+          "hydraulic.inp": true,
+          "hydraulic.bin": true,
+          "boundary.csv": true,
+          "observations.json": true,
+          "scores.json": true
+        }
+      },
+      "admitted": false,
+      "formal_rank": null
+    },
+    "lower_upstream": {
+      "status": "acquired",
+      "manifest_sha256": "ac7b013dadb02993264d1694eb76f7fe13e0dc96cddd64180df1e5507795494b",
+      "wall_s": 1.6090000001713634,
+      "decimal_receipt": {
+        "lps": "2.0000000001",
+        "m3_s": "0.0020000000001",
+        "native_inputs": 2,
+        "boundary_rows": 7200,
+        "judge_rows": 3600
+      },
+      "matches_prior": {
+        "reference": {
+          "hydraulic.inp": false,
+          "hydraulic.bin": false,
+          "boundary.csv": false,
+          "observations.json": false,
+          "scores.json": true
+        },
+        "case": {
+          "hydraulic.inp": false,
+          "hydraulic.bin": false,
+          "boundary.csv": false,
+          "observations.json": false,
+          "scores.json": true
+        }
+      },
+      "admitted": false,
+      "formal_rank": null
+    },
+    "litres_downstream": {
+      "status": "acquired",
+      "manifest_sha256": "1e4b5697768faeb0df4a04532ee2552f28a8ef082a84ce06802a67e50ca6ac06",
+      "wall_s": 1.5150000001303852,
+      "decimal_receipt": {
+        "lps": "3.97",
+        "m3_s": "0.00397",
+        "native_inputs": 2,
+        "boundary_rows": 7200,
+        "judge_rows": 3600
+      },
+      "matches_prior": {
+        "reference": {
+          "hydraulic.inp": true,
+          "hydraulic.bin": true,
+          "boundary.csv": true,
+          "observations.json": true,
+          "scores.json": true
+        },
+        "case": {
+          "hydraulic.inp": true,
+          "hydraulic.bin": true,
+          "boundary.csv": true,
+          "observations.json": true,
+          "scores.json": true
+        }
+      },
+      "admitted": false,
+      "formal_rank": null
+    },
+    "litres_upstream": {
+      "status": "acquired",
+      "manifest_sha256": "3da95902257b435a6debbf1b4714a7a5a8eb7f211ac3af6280116e12ab8df42a",
+      "wall_s": 1.5309999999590218,
+      "decimal_receipt": {
+        "lps": "3.97",
+        "m3_s": "0.00397",
+        "native_inputs": 2,
+        "boundary_rows": 7200,
+        "judge_rows": 3600
+      },
+      "matches_prior": {
+        "reference": {
+          "hydraulic.inp": false,
+          "hydraulic.bin": false,
+          "boundary.csv": false,
+          "observations.json": false,
+          "scores.json": true
+        },
+        "case": {
+          "hydraulic.inp": false,
+          "hydraulic.bin": false,
+          "boundary.csv": false,
+          "observations.json": false,
+          "scores.json": false
+        }
+      },
+      "admitted": false,
+      "formal_rank": null
+    },
+    "upper_downstream": {
+      "status": "acquired",
+      "manifest_sha256": "13f7077675c55fda8577a695d4db3094601ea6bccc4362c826bdd693cf7a44f4",
+      "wall_s": 1.4689999998081475,
+      "decimal_receipt": {
+        "lps": "5.9999999999",
+        "m3_s": "0.0059999999999",
+        "native_inputs": 2,
+        "boundary_rows": 7200,
+        "judge_rows": 3600
+      },
+      "matches_prior": {
+        "reference": {
+          "hydraulic.inp": true,
+          "hydraulic.bin": true,
+          "boundary.csv": true,
+          "observations.json": true,
+          "scores.json": true
+        },
+        "case": {
+          "hydraulic.inp": true,
+          "hydraulic.bin": true,
+          "boundary.csv": true,
+          "observations.json": true,
+          "scores.json": true
+        }
+      },
+      "admitted": false,
+      "formal_rank": null
+    },
+    "upper_upstream": {
+      "status": "acquired",
+      "manifest_sha256": "c0a4268b2fe218894b77e441fc977ea9973a08446e92f959803f309088fb00a5",
+      "wall_s": 1.468000000109896,
+      "decimal_receipt": {
+        "lps": "5.9999999999",
+        "m3_s": "0.0059999999999",
+        "native_inputs": 2,
+        "boundary_rows": 7200,
+        "judge_rows": 3600
+      },
+      "matches_prior": {
+        "reference": {
+          "hydraulic.inp": false,
+          "hydraulic.bin": false,
+          "boundary.csv": false,
+          "observations.json": false,
+          "scores.json": true
+        },
+        "case": {
+          "hydraulic.inp": false,
+          "hydraulic.bin": false,
+          "boundary.csv": false,
+          "observations.json": false,
+          "scores.json": false
+        }
+      },
+      "admitted": false,
+      "formal_rank": null
+    }
+  },
+  "scope": "Unqualified acquisitions pending independent native checks",
+  "admitted": false,
+  "formal_rank": null
+}

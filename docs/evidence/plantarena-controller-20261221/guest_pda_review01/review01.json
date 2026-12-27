@@ -1,0 +1,10 @@
+{
+  "verified": false,
+  "stage": "reader import before CLI initialization",
+  "error": "ValueError: not enough values to unpack (expected 5, got 4)",
+  "path": "setup/audit_guest_pda.py",
+  "line": 36,
+  "reader_sha256": "209cc9381df96697f1b309cfcef8b5963291feff88dc893abc78ff810107ef13",
+  "reconstructed_from_tool_output": true,
+  "side_effects": "No output file was opened. This failure record was transcribed after correction."
+}

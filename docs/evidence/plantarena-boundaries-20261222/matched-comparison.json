@@ -1,0 +1,3860 @@
+{
+  "version": "plantarena.boundary.matched.review.v1",
+  "verified": true,
+  "status": "verified",
+  "design_sha256": "4fb7c9c84ccdc4b2fc9b06badec4b91c09a19c13fcf8cfdfe43265fb222b4521",
+  "matched_policies_sha256": "5d31b03c18c8b9c88a14180617a2f373ef3b89caee98b08c368f8e2467d08958",
+  "evidence": {
+    "original": {
+      "tracks": 19,
+      "participant_pairs": 505,
+      "checked_decisions": 3089490,
+      "sealed_files": 695,
+      "plan": "062afc95ac843e45c4aa63f9b0d8f815cc8b96d9a03c0ef4b6a5461e030ddb21",
+      "audit": "6ee2fd3f300e97fa77ac9cb118a9313de3d69deadd5bd8cd4be38afc45e8ea7a",
+      "receipt": "7e98a0546714341fcbb6a41fb68b432cc718fd7ecc3a87836b14d4b854b981ff",
+      "summary": "7c337dd1690476778a4213248f06b66d1d1dfe5ca05346ecf3e26c0c5b92ab55"
+    },
+    "matched": {
+      "tracks": 25,
+      "participant_pairs": 400,
+      "checked_decisions": 2410890,
+      "sealed_files": 554,
+      "plan": "db35caab888ef28abea0a15e528e551889dc05f3309ec64169216b841ec84444",
+      "audit": "183e24489a3d17adc4e27204cf787dcaf793285dbe5b2c06a07ad671816cc5cb",
+      "receipt": "90369ef9aba8a8fd72b22ec0757f3e7f8b1a106476efb333874a71d08e31046e",
+      "summary": "c21c106531c69a968b68762e5aa9e5edc57f5431db767de4abfbdc82306b2424"
+    }
+  },
+  "audit_including_controls": {
+    "distinct_physical_pairs": 49,
+    "distinct_public_pair_rules": 245,
+    "repeated_pair_rule_checks": 660,
+    "disagreements": 0
+  },
+  "interpretation": [
+    "All six additional original controls are verified and excluded from contrasts.",
+    "Indices are zero-based. Each visit includes reference and case. Rates are null without an event.",
+    "Shortage ranges are observed excess over reference in litres. The ceiling counts visits with a consequential event.",
+    "Identical physical outcomes, metrics and public decisions are required on overlap. Elapsed time can differ.",
+    "Strata restart selection. A single robot slot cannot measure within-stratum adaptation.",
+    "This is a census of reused public schedules. It supports no causal, population or ranking claim."
+  ],
+  "fixed": {
+    "visits": 32,
+    "visits_by_slot": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "10": 1,
+      "11": 1,
+      "12": 1,
+      "13": 1,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "17": 1,
+      "18": 1,
+      "19": 1,
+      "20": 1,
+      "21": 1,
+      "23": 1,
+      "24": 1,
+      "25": 1,
+      "26": 1,
+      "27": 1,
+      "28": 1,
+      "29": 1,
+      "30": 1,
+      "31": 1,
+      "32": 1
+    },
+    "scored_per_rule": 220098,
+    "timely_eligible": {
+      "rolling": 23,
+      "inventory": 7,
+      "candidate": 23,
+      "always": 0,
+      "quiet": 0
+    },
+    "domains": {
+      "water": {
+        "visits": 31,
+        "affected": 23,
+        "no_event": 8,
+        "distinct_physical": 31,
+        "distinct_public": 31,
+        "by_join": {
+          "downstream": 16,
+          "upstream": 15
+        },
+        "excess_unit": "L",
+        "excess_range": [
+          0.0,
+          555.7513325475164
+        ],
+        "mean_excess": 192.48497648693154,
+        "support": "affected",
+        "rules": {
+          "rolling": {
+            "affected": 23,
+            "eligible": 23,
+            "timely_eligible": 23,
+            "false_starts": 0,
+            "clean_s": 146840,
+            "occupied_clean_s": 16,
+            "scored": 219480,
+            "timely": 23,
+            "timely_eligible_per_affected": 1.0
+          },
+          "inventory": {
+            "affected": 23,
+            "eligible": 6,
+            "timely_eligible": 6,
+            "false_starts": 0,
+            "clean_s": 146840,
+            "occupied_clean_s": 15946,
+            "scored": 219480,
+            "timely": 23,
+            "timely_eligible_per_affected": 0.2608695652173913
+          },
+          "candidate": {
+            "affected": 23,
+            "eligible": 23,
+            "timely_eligible": 23,
+            "false_starts": 0,
+            "clean_s": 146840,
+            "occupied_clean_s": 0,
+            "scored": 219480,
+            "timely": 23,
+            "timely_eligible_per_affected": 1.0
+          },
+          "always": {
+            "affected": 23,
+            "eligible": 0,
+            "timely_eligible": 0,
+            "false_starts": 62,
+            "clean_s": 146840,
+            "occupied_clean_s": 146840,
+            "scored": 219480,
+            "timely": 0,
+            "timely_eligible_per_affected": 0.0
+          },
+          "quiet": {
+            "affected": 23,
+            "eligible": 23,
+            "timely_eligible": 0,
+            "false_starts": 0,
+            "clean_s": 146840,
+            "occupied_clean_s": 0,
+            "scored": 219480,
+            "timely": 0,
+            "timely_eligible_per_affected": 0.0
+          }
+        }
+      },
+      "robot": {
+        "visits": 1,
+        "affected": 1,
+        "no_event": 0,
+        "distinct_physical": 1,
+        "distinct_public": 1,
+        "by_join": {
+          "handoff": 1
+        },
+        "excess_unit": "additional_misses",
+        "excess_range": [
+          1,
+          1
+        ],
+        "mean_excess": 1.0,
+        "support": "affected",
+        "rules": {
+          "rolling": {
+            "affected": 1,
+            "eligible": 0,
+            "timely_eligible": 0,
+            "false_starts": 5,
+            "clean_s": 581,
+            "occupied_clean_s": 15,
+            "scored": 618,
+            "timely": 1,
+            "timely_eligible_per_affected": 0.0
+          },
+          "inventory": {
+            "affected": 1,
+            "eligible": 1,
+            "timely_eligible": 1,
+            "false_starts": 0,
+            "clean_s": 581,
+            "occupied_clean_s": 0,
+            "scored": 618,
+            "timely": 1,
+            "timely_eligible_per_affected": 1.0
+          },
+          "candidate": {
+            "affected": 1,
+            "eligible": 0,
+            "timely_eligible": 0,
+            "false_starts": 5,
+            "clean_s": 581,
+            "occupied_clean_s": 5,
+            "scored": 618,
+            "timely": 1,
+            "timely_eligible_per_affected": 0.0
+          },
+          "always": {
+            "affected": 1,
+            "eligible": 0,
+            "timely_eligible": 0,
+            "false_starts": 2,
+            "clean_s": 581,
+            "occupied_clean_s": 581,
+            "scored": 618,
+            "timely": 0,
+            "timely_eligible_per_affected": 0.0
+          },
+          "quiet": {
+            "affected": 1,
+            "eligible": 1,
+            "timely_eligible": 0,
+            "false_starts": 0,
+            "clean_s": 581,
+            "occupied_clean_s": 0,
+            "scored": 618,
+            "timely": 0,
+            "timely_eligible_per_affected": 0.0
+          }
+        }
+      }
+    },
+    "summary_identity": "6310381cf092dada8944619ae213d8a5e6cc93683234515c676c87d8030a22a9",
+    "checked_pair_rules": 160,
+    "disagreements": 0,
+    "allowance": {
+      "planned": 33,
+      "withheld": 1,
+      "episodes": 64,
+      "sim_ticks": 223820,
+      "scored": 220098,
+      "model_calls": 0
+    }
+  },
+  "diagnostic_catalog": {
+    "water": {
+      "verified": 14,
+      "withheld_indices": [
+        15,
+        17
+      ]
+    },
+    "robot": {
+      "verified": 3,
+      "withheld_indices": []
+    }
+  },
+  "original": {
+    "overall": {
+      "visits": 48,
+      "visits_by_slot": {
+        "3": 6,
+        "16": 3,
+        "1": 4,
+        "14": 5,
+        "4": 2,
+        "8": 2,
+        "10": 2,
+        "9": 4,
+        "0": 3,
+        "13": 2,
+        "6": 6,
+        "11": 2,
+        "12": 1,
+        "5": 5,
+        "7": 1
+      },
+      "scored_per_rule": 294480,
+      "timely_eligible": {
+        "rolling": 41,
+        "inventory": 0,
+        "candidate": 41,
+        "always": 0,
+        "quiet": 0
+      },
+      "domains": {
+        "water": {
+          "visits": 41,
+          "affected": 41,
+          "no_event": 0,
+          "distinct_physical": 13,
+          "distinct_public": 13,
+          "by_join": {
+            "downstream": 29,
+            "upstream": 12
+          },
+          "excess_unit": "L",
+          "excess_range": [
+            103.5150727760043,
+            171.2541116923099
+          ],
+          "mean_excess": 139.17456016326116,
+          "support": "affected",
+          "rules": {
+            "rolling": {
+              "affected": 41,
+              "eligible": 41,
+              "timely_eligible": 41,
+              "false_starts": 0,
+              "clean_s": 190650,
+              "occupied_clean_s": 0,
+              "scored": 290280,
+              "timely": 41,
+              "timely_eligible_per_affected": 1.0
+            },
+            "inventory": {
+              "affected": 41,
+              "eligible": 0,
+              "timely_eligible": 0,
+              "false_starts": 0,
+              "clean_s": 190650,
+              "occupied_clean_s": 25661,
+              "scored": 290280,
+              "timely": 41,
+              "timely_eligible_per_affected": 0.0
+            },
+            "candidate": {
+              "affected": 41,
+              "eligible": 41,
+              "timely_eligible": 41,
+              "false_starts": 0,
+              "clean_s": 190650,
+              "occupied_clean_s": 0,
+              "scored": 290280,
+              "timely": 41,
+              "timely_eligible_per_affected": 1.0
+            },
+            "always": {
+              "affected": 41,
+              "eligible": 0,
+              "timely_eligible": 0,
+              "false_starts": 82,
+              "clean_s": 190650,
+              "occupied_clean_s": 190650,
+              "scored": 290280,
+              "timely": 0,
+              "timely_eligible_per_affected": 0.0
+            },
+            "quiet": {
+              "affected": 41,
+              "eligible": 41,
+              "timely_eligible": 0,
+              "false_starts": 0,
+              "clean_s": 190650,
+              "occupied_clean_s": 0,
+              "scored": 290280,
+              "timely": 0,
+              "timely_eligible_per_affected": 0.0
+            }
+          }
+        },
+        "robot": {
+          "visits": 7,
+          "affected": 0,
+          "no_event": 7,
+          "distinct_physical": 2,
+          "distinct_public": 2,
+          "by_join": {
+            "handoff": 7
+          },
+          "excess_unit": "additional_misses",
+          "excess_range": [
+            0,
+            0
+          ],
+          "mean_excess": 0.0,
+          "support": "no_event",
+          "rules": {
+            "rolling": {
+              "affected": 0,
+              "eligible": 0,
+              "timely_eligible": 0,
+              "false_starts": 35,
+              "clean_s": 4004,
+              "occupied_clean_s": 105,
+              "scored": 4200,
+              "timely": 0,
+              "timely_eligible_per_affected": null
+            },
+            "inventory": {
+              "affected": 0,
+              "eligible": 0,
+              "timely_eligible": 0,
+              "false_starts": 0,
+              "clean_s": 4004,
+              "occupied_clean_s": 0,
+              "scored": 4200,
+              "timely": 0,
+              "timely_eligible_per_affected": null
+            },
+            "candidate": {
+              "affected": 0,
+              "eligible": 0,
+              "timely_eligible": 0,
+              "false_starts": 35,
+              "clean_s": 4004,
+              "occupied_clean_s": 35,
+              "scored": 4200,
+              "timely": 0,
+              "timely_eligible_per_affected": null
+            },
+            "always": {
+              "affected": 0,
+              "eligible": 0,
+              "timely_eligible": 0,
+              "false_starts": 14,
+              "clean_s": 4004,
+              "occupied_clean_s": 4004,
+              "scored": 4200,
+              "timely": 0,
+              "timely_eligible_per_affected": null
+            },
+            "quiet": {
+              "affected": 0,
+              "eligible": 0,
+              "timely_eligible": 0,
+              "false_starts": 0,
+              "clean_s": 4004,
+              "occupied_clean_s": 0,
+              "scored": 4200,
+              "timely": 0,
+              "timely_eligible_per_affected": null
+            }
+          }
+        }
+      }
+    },
+    "observed_bounds": {
+      "observed_distinct": {
+        "water": {
+          "distinct": 13,
+          "affected": 13,
+          "timely_eligible_per_distinct_pair_range": {
+            "rolling": [
+              1,
+              1
+            ],
+            "inventory": [
+              0,
+              0
+            ],
+            "candidate": [
+              1,
+              1
+            ],
+            "always": [
+              0,
+              0
+            ],
+            "quiet": [
+              0,
+              0
+            ]
+          }
+        },
+        "robot": {
+          "distinct": 2,
+          "affected": 0,
+          "timely_eligible_per_distinct_pair_range": {
+            "rolling": [
+              0,
+              0
+            ],
+            "inventory": [
+              0,
+              0
+            ],
+            "candidate": [
+              0,
+              0
+            ],
+            "always": [
+              0,
+              0
+            ],
+            "quiet": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "water_slots_per_session": [
+        3,
+        4
+      ],
+      "affected_ceiling_per_session": [
+        3,
+        4
+      ],
+      "scored_per_rule_per_session": [
+        21840,
+        28320
+      ],
+      "timely_eligible_per_session": {
+        "rolling": [
+          3,
+          4
+        ],
+        "inventory": [
+          0,
+          0
+        ],
+        "candidate": [
+          3,
+          4
+        ],
+        "always": [
+          0,
+          0
+        ],
+        "quiet": [
+          0,
+          0
+        ]
+      },
+      "timely_eligible_equals_water_slots": [
+        "rolling",
+        "candidate"
+      ]
+    },
+    "methods": {
+      "first": {
+        "visits": 12,
+        "visits_by_slot": {
+          "3": 1,
+          "16": 1,
+          "1": 2,
+          "14": 2,
+          "6": 2,
+          "11": 1,
+          "12": 1,
+          "5": 1,
+          "9": 1
+        },
+        "scored_per_rule": 72000,
+        "timely_eligible": {
+          "rolling": 10,
+          "inventory": 0,
+          "candidate": 10,
+          "always": 0,
+          "quiet": 0
+        },
+        "domains": {
+          "water": {
+            "visits": 10,
+            "affected": 10,
+            "no_event": 0,
+            "distinct_physical": 8,
+            "distinct_public": 8,
+            "by_join": {
+              "downstream": 8,
+              "upstream": 2
+            },
+            "excess_unit": "L",
+            "excess_range": [
+              103.5150727760043,
+              157.33798519522
+            ],
+            "mean_excess": 129.38633503653114,
+            "support": "affected",
+            "rules": {
+              "rolling": {
+                "affected": 10,
+                "eligible": 10,
+                "timely_eligible": 10,
+                "false_starts": 0,
+                "clean_s": 47410,
+                "occupied_clean_s": 0,
+                "scored": 70800,
+                "timely": 10,
+                "timely_eligible_per_affected": 1.0
+              },
+              "inventory": {
+                "affected": 10,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 47410,
+                "occupied_clean_s": 6121,
+                "scored": 70800,
+                "timely": 10,
+                "timely_eligible_per_affected": 0.0
+              },
+              "candidate": {
+                "affected": 10,
+                "eligible": 10,
+                "timely_eligible": 10,
+                "false_starts": 0,
+                "clean_s": 47410,
+                "occupied_clean_s": 0,
+                "scored": 70800,
+                "timely": 10,
+                "timely_eligible_per_affected": 1.0
+              },
+              "always": {
+                "affected": 10,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 20,
+                "clean_s": 47410,
+                "occupied_clean_s": 47410,
+                "scored": 70800,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              },
+              "quiet": {
+                "affected": 10,
+                "eligible": 10,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 47410,
+                "occupied_clean_s": 0,
+                "scored": 70800,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              }
+            }
+          },
+          "robot": {
+            "visits": 2,
+            "affected": 0,
+            "no_event": 2,
+            "distinct_physical": 1,
+            "distinct_public": 1,
+            "by_join": {
+              "handoff": 2
+            },
+            "excess_unit": "additional_misses",
+            "excess_range": [
+              0,
+              0
+            ],
+            "mean_excess": 0.0,
+            "support": "no_event",
+            "rules": {
+              "rolling": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 10,
+                "clean_s": 1144,
+                "occupied_clean_s": 30,
+                "scored": 1200,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "inventory": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 1144,
+                "occupied_clean_s": 0,
+                "scored": 1200,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "candidate": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 10,
+                "clean_s": 1144,
+                "occupied_clean_s": 10,
+                "scored": 1200,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "always": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 4,
+                "clean_s": 1144,
+                "occupied_clean_s": 1144,
+                "scored": 1200,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "quiet": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 1144,
+                "occupied_clean_s": 0,
+                "scored": 1200,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              }
+            }
+          }
+        }
+      },
+      "coverage": {
+        "visits": 12,
+        "visits_by_slot": {
+          "3": 1,
+          "16": 2,
+          "1": 2,
+          "14": 2,
+          "6": 1,
+          "11": 1,
+          "5": 1,
+          "9": 1,
+          "0": 1
+        },
+        "scored_per_rule": 65520,
+        "timely_eligible": {
+          "rolling": 9,
+          "inventory": 0,
+          "candidate": 9,
+          "always": 0,
+          "quiet": 0
+        },
+        "domains": {
+          "water": {
+            "visits": 9,
+            "affected": 9,
+            "no_event": 0,
+            "distinct_physical": 7,
+            "distinct_public": 7,
+            "by_join": {
+              "downstream": 6,
+              "upstream": 3
+            },
+            "excess_unit": "L",
+            "excess_range": [
+              103.5150727760043,
+              157.33798519522
+            ],
+            "mean_excess": 128.2673706766218,
+            "support": "affected",
+            "rules": {
+              "rolling": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 9,
+                "false_starts": 0,
+                "clean_s": 42800,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 1.0
+              },
+              "inventory": {
+                "affected": 9,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 42800,
+                "occupied_clean_s": 5409,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 0.0
+              },
+              "candidate": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 9,
+                "false_starts": 0,
+                "clean_s": 42800,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 1.0
+              },
+              "always": {
+                "affected": 9,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 18,
+                "clean_s": 42800,
+                "occupied_clean_s": 42800,
+                "scored": 63720,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              },
+              "quiet": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 42800,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              }
+            }
+          },
+          "robot": {
+            "visits": 3,
+            "affected": 0,
+            "no_event": 3,
+            "distinct_physical": 2,
+            "distinct_public": 2,
+            "by_join": {
+              "handoff": 3
+            },
+            "excess_unit": "additional_misses",
+            "excess_range": [
+              0,
+              0
+            ],
+            "mean_excess": 0.0,
+            "support": "no_event",
+            "rules": {
+              "rolling": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 15,
+                "clean_s": 1716,
+                "occupied_clean_s": 45,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "inventory": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 1716,
+                "occupied_clean_s": 0,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "candidate": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 15,
+                "clean_s": 1716,
+                "occupied_clean_s": 15,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "always": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 6,
+                "clean_s": 1716,
+                "occupied_clean_s": 1716,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "quiet": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 1716,
+                "occupied_clean_s": 0,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              }
+            }
+          }
+        }
+      },
+      "high_scale": {
+        "visits": 12,
+        "visits_by_slot": {
+          "3": 2,
+          "4": 1,
+          "8": 2,
+          "10": 2,
+          "6": 2,
+          "5": 2,
+          "9": 1
+        },
+        "scored_per_rule": 84960,
+        "timely_eligible": {
+          "rolling": 12,
+          "inventory": 0,
+          "candidate": 12,
+          "always": 0,
+          "quiet": 0
+        },
+        "domains": {
+          "water": {
+            "visits": 12,
+            "affected": 12,
+            "no_event": 0,
+            "distinct_physical": 7,
+            "distinct_public": 7,
+            "by_join": {
+              "downstream": 7,
+              "upstream": 5
+            },
+            "excess_unit": "L",
+            "excess_range": [
+              146.44802465289874,
+              163.78283430635975
+            ],
+            "mean_excess": 154.04507614423878,
+            "support": "affected",
+            "rules": {
+              "rolling": {
+                "affected": 12,
+                "eligible": 12,
+                "timely_eligible": 12,
+                "false_starts": 0,
+                "clean_s": 54060,
+                "occupied_clean_s": 0,
+                "scored": 84960,
+                "timely": 12,
+                "timely_eligible_per_affected": 1.0
+              },
+              "inventory": {
+                "affected": 12,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 54060,
+                "occupied_clean_s": 7980,
+                "scored": 84960,
+                "timely": 12,
+                "timely_eligible_per_affected": 0.0
+              },
+              "candidate": {
+                "affected": 12,
+                "eligible": 12,
+                "timely_eligible": 12,
+                "false_starts": 0,
+                "clean_s": 54060,
+                "occupied_clean_s": 0,
+                "scored": 84960,
+                "timely": 12,
+                "timely_eligible_per_affected": 1.0
+              },
+              "always": {
+                "affected": 12,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 24,
+                "clean_s": 54060,
+                "occupied_clean_s": 54060,
+                "scored": 84960,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              },
+              "quiet": {
+                "affected": 12,
+                "eligible": 12,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 54060,
+                "occupied_clean_s": 0,
+                "scored": 84960,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              }
+            }
+          },
+          "robot": {
+            "visits": 0,
+            "affected": 0,
+            "no_event": 0,
+            "distinct_physical": 0,
+            "distinct_public": 0,
+            "by_join": {},
+            "excess_unit": "additional_misses",
+            "excess_range": null,
+            "mean_excess": null,
+            "support": "unvisited",
+            "rules": {
+              "rolling": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 0,
+                "occupied_clean_s": 0,
+                "scored": 0,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "inventory": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 0,
+                "occupied_clean_s": 0,
+                "scored": 0,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "candidate": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 0,
+                "occupied_clean_s": 0,
+                "scored": 0,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "always": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 0,
+                "occupied_clean_s": 0,
+                "scored": 0,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "quiet": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 0,
+                "occupied_clean_s": 0,
+                "scored": 0,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              }
+            }
+          }
+        }
+      },
+      "trend": {
+        "visits": 12,
+        "visits_by_slot": {
+          "3": 2,
+          "9": 1,
+          "0": 2,
+          "13": 2,
+          "6": 1,
+          "7": 1,
+          "14": 1,
+          "5": 1,
+          "4": 1
+        },
+        "scored_per_rule": 72000,
+        "timely_eligible": {
+          "rolling": 10,
+          "inventory": 0,
+          "candidate": 10,
+          "always": 0,
+          "quiet": 0
+        },
+        "domains": {
+          "water": {
+            "visits": 10,
+            "affected": 10,
+            "no_event": 0,
+            "distinct_physical": 8,
+            "distinct_public": 8,
+            "by_join": {
+              "downstream": 8,
+              "upstream": 2
+            },
+            "excess_unit": "L",
+            "excess_range": [
+              103.5150727760043,
+              171.2541116923099
+            ],
+            "mean_excess": 140.9346366507935,
+            "support": "affected",
+            "rules": {
+              "rolling": {
+                "affected": 10,
+                "eligible": 10,
+                "timely_eligible": 10,
+                "false_starts": 0,
+                "clean_s": 46380,
+                "occupied_clean_s": 0,
+                "scored": 70800,
+                "timely": 10,
+                "timely_eligible_per_affected": 1.0
+              },
+              "inventory": {
+                "affected": 10,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 46380,
+                "occupied_clean_s": 6151,
+                "scored": 70800,
+                "timely": 10,
+                "timely_eligible_per_affected": 0.0
+              },
+              "candidate": {
+                "affected": 10,
+                "eligible": 10,
+                "timely_eligible": 10,
+                "false_starts": 0,
+                "clean_s": 46380,
+                "occupied_clean_s": 0,
+                "scored": 70800,
+                "timely": 10,
+                "timely_eligible_per_affected": 1.0
+              },
+              "always": {
+                "affected": 10,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 20,
+                "clean_s": 46380,
+                "occupied_clean_s": 46380,
+                "scored": 70800,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              },
+              "quiet": {
+                "affected": 10,
+                "eligible": 10,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 46380,
+                "occupied_clean_s": 0,
+                "scored": 70800,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              }
+            }
+          },
+          "robot": {
+            "visits": 2,
+            "affected": 0,
+            "no_event": 2,
+            "distinct_physical": 1,
+            "distinct_public": 1,
+            "by_join": {
+              "handoff": 2
+            },
+            "excess_unit": "additional_misses",
+            "excess_range": [
+              0,
+              0
+            ],
+            "mean_excess": 0.0,
+            "support": "no_event",
+            "rules": {
+              "rolling": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 10,
+                "clean_s": 1144,
+                "occupied_clean_s": 30,
+                "scored": 1200,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "inventory": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 1144,
+                "occupied_clean_s": 0,
+                "scored": 1200,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "candidate": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 10,
+                "clean_s": 1144,
+                "occupied_clean_s": 10,
+                "scored": 1200,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "always": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 4,
+                "clean_s": 1144,
+                "occupied_clean_s": 1144,
+                "scored": 1200,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "quiet": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 1144,
+                "occupied_clean_s": 0,
+                "scored": 1200,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "method_total_timely_eligible_range": {
+      "rolling": [
+        9,
+        12
+      ],
+      "inventory": [
+        0,
+        0
+      ],
+      "candidate": [
+        9,
+        12
+      ],
+      "always": [
+        0,
+        0
+      ],
+      "quiet": [
+        0,
+        0
+      ]
+    },
+    "method_minus_first_by_seed": {
+      "coverage": {
+        "17": {
+          "shared": [
+            1,
+            3,
+            14,
+            16
+          ],
+          "removed": [],
+          "added": [],
+          "checked_pair_rules": 20,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        },
+        "83": {
+          "shared": [
+            1,
+            6,
+            11
+          ],
+          "removed": [
+            12
+          ],
+          "added": [
+            16
+          ],
+          "checked_pair_rules": 15,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        },
+        "241": {
+          "shared": [
+            5,
+            9,
+            14
+          ],
+          "removed": [
+            6
+          ],
+          "added": [
+            0
+          ],
+          "checked_pair_rules": 15,
+          "disagreements": 0,
+          "scored_per_rule_delta": -6480,
+          "affected_delta": -1,
+          "timely_eligible_delta": {
+            "rolling": -1,
+            "inventory": 0,
+            "candidate": -1,
+            "always": 0,
+            "quiet": 0
+          }
+        }
+      },
+      "high_scale": {
+        "17": {
+          "shared": [
+            3
+          ],
+          "removed": [
+            1,
+            14,
+            16
+          ],
+          "added": [
+            4,
+            8,
+            10
+          ],
+          "checked_pair_rules": 5,
+          "disagreements": 0,
+          "scored_per_rule_delta": 6480,
+          "affected_delta": 1,
+          "timely_eligible_delta": {
+            "rolling": 1,
+            "inventory": 0,
+            "candidate": 1,
+            "always": 0,
+            "quiet": 0
+          }
+        },
+        "83": {
+          "shared": [
+            6
+          ],
+          "removed": [
+            1,
+            11,
+            12
+          ],
+          "added": [
+            3,
+            5,
+            8
+          ],
+          "checked_pair_rules": 5,
+          "disagreements": 0,
+          "scored_per_rule_delta": 6480,
+          "affected_delta": 1,
+          "timely_eligible_delta": {
+            "rolling": 1,
+            "inventory": 0,
+            "candidate": 1,
+            "always": 0,
+            "quiet": 0
+          }
+        },
+        "241": {
+          "shared": [
+            5,
+            6,
+            9
+          ],
+          "removed": [
+            14
+          ],
+          "added": [
+            10
+          ],
+          "checked_pair_rules": 15,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        }
+      },
+      "trend": {
+        "17": {
+          "shared": [
+            3
+          ],
+          "removed": [
+            1,
+            14,
+            16
+          ],
+          "added": [
+            0,
+            9,
+            13
+          ],
+          "checked_pair_rules": 5,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        },
+        "83": {
+          "shared": [
+            6
+          ],
+          "removed": [
+            1,
+            11,
+            12
+          ],
+          "added": [
+            0,
+            7,
+            14
+          ],
+          "checked_pair_rules": 5,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        },
+        "241": {
+          "shared": [
+            5
+          ],
+          "removed": [
+            6,
+            9,
+            14
+          ],
+          "added": [
+            3,
+            4,
+            13
+          ],
+          "checked_pair_rules": 5,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        }
+      }
+    }
+  },
+  "matched": {
+    "overall": {
+      "visits": 48,
+      "visits_by_slot": {
+        "6": 4,
+        "4": 6,
+        "5": 2,
+        "1": 8,
+        "7": 2,
+        "12": 3,
+        "3": 3,
+        "9": 7,
+        "14": 2,
+        "8": 5,
+        "10": 1,
+        "0": 4,
+        "18": 1
+      },
+      "scored_per_rule": 262080,
+      "timely_eligible": {
+        "rolling": 36,
+        "inventory": 0,
+        "candidate": 36,
+        "always": 0,
+        "quiet": 0
+      },
+      "domains": {
+        "water": {
+          "visits": 36,
+          "affected": 36,
+          "no_event": 0,
+          "distinct_physical": 11,
+          "distinct_public": 11,
+          "by_join": {
+            "downstream": 20,
+            "upstream": 16
+          },
+          "excess_unit": "L",
+          "excess_range": [
+            103.5150727760043,
+            171.2541116923099
+          ],
+          "mean_excess": 147.29606707756338,
+          "support": "affected",
+          "rules": {
+            "rolling": {
+              "affected": 36,
+              "eligible": 36,
+              "timely_eligible": 36,
+              "false_starts": 0,
+              "clean_s": 164560,
+              "occupied_clean_s": 0,
+              "scored": 254880,
+              "timely": 36,
+              "timely_eligible_per_affected": 1.0
+            },
+            "inventory": {
+              "affected": 36,
+              "eligible": 0,
+              "timely_eligible": 0,
+              "false_starts": 0,
+              "clean_s": 164560,
+              "occupied_clean_s": 22782,
+              "scored": 254880,
+              "timely": 36,
+              "timely_eligible_per_affected": 0.0
+            },
+            "candidate": {
+              "affected": 36,
+              "eligible": 36,
+              "timely_eligible": 36,
+              "false_starts": 0,
+              "clean_s": 164560,
+              "occupied_clean_s": 0,
+              "scored": 254880,
+              "timely": 36,
+              "timely_eligible_per_affected": 1.0
+            },
+            "always": {
+              "affected": 36,
+              "eligible": 0,
+              "timely_eligible": 0,
+              "false_starts": 72,
+              "clean_s": 164560,
+              "occupied_clean_s": 164560,
+              "scored": 254880,
+              "timely": 0,
+              "timely_eligible_per_affected": 0.0
+            },
+            "quiet": {
+              "affected": 36,
+              "eligible": 36,
+              "timely_eligible": 0,
+              "false_starts": 0,
+              "clean_s": 164560,
+              "occupied_clean_s": 0,
+              "scored": 254880,
+              "timely": 0,
+              "timely_eligible_per_affected": 0.0
+            }
+          }
+        },
+        "robot": {
+          "visits": 12,
+          "affected": 0,
+          "no_event": 12,
+          "distinct_physical": 2,
+          "distinct_public": 2,
+          "by_join": {
+            "handoff": 12
+          },
+          "excess_unit": "additional_misses",
+          "excess_range": [
+            0,
+            0
+          ],
+          "mean_excess": 0.0,
+          "support": "no_event",
+          "rules": {
+            "rolling": {
+              "affected": 0,
+              "eligible": 0,
+              "timely_eligible": 0,
+              "false_starts": 60,
+              "clean_s": 6864,
+              "occupied_clean_s": 180,
+              "scored": 7200,
+              "timely": 0,
+              "timely_eligible_per_affected": null
+            },
+            "inventory": {
+              "affected": 0,
+              "eligible": 0,
+              "timely_eligible": 0,
+              "false_starts": 0,
+              "clean_s": 6864,
+              "occupied_clean_s": 0,
+              "scored": 7200,
+              "timely": 0,
+              "timely_eligible_per_affected": null
+            },
+            "candidate": {
+              "affected": 0,
+              "eligible": 0,
+              "timely_eligible": 0,
+              "false_starts": 60,
+              "clean_s": 6864,
+              "occupied_clean_s": 60,
+              "scored": 7200,
+              "timely": 0,
+              "timely_eligible_per_affected": null
+            },
+            "always": {
+              "affected": 0,
+              "eligible": 0,
+              "timely_eligible": 0,
+              "false_starts": 24,
+              "clean_s": 6864,
+              "occupied_clean_s": 6864,
+              "scored": 7200,
+              "timely": 0,
+              "timely_eligible_per_affected": null
+            },
+            "quiet": {
+              "affected": 0,
+              "eligible": 0,
+              "timely_eligible": 0,
+              "false_starts": 0,
+              "clean_s": 6864,
+              "occupied_clean_s": 0,
+              "scored": 7200,
+              "timely": 0,
+              "timely_eligible_per_affected": null
+            }
+          }
+        }
+      }
+    },
+    "observed_bounds": {
+      "observed_distinct": {
+        "water": {
+          "distinct": 11,
+          "affected": 11,
+          "timely_eligible_per_distinct_pair_range": {
+            "rolling": [
+              1,
+              1
+            ],
+            "inventory": [
+              0,
+              0
+            ],
+            "candidate": [
+              1,
+              1
+            ],
+            "always": [
+              0,
+              0
+            ],
+            "quiet": [
+              0,
+              0
+            ]
+          }
+        },
+        "robot": {
+          "distinct": 2,
+          "affected": 0,
+          "timely_eligible_per_distinct_pair_range": {
+            "rolling": [
+              0,
+              0
+            ],
+            "inventory": [
+              0,
+              0
+            ],
+            "candidate": [
+              0,
+              0
+            ],
+            "always": [
+              0,
+              0
+            ],
+            "quiet": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "water_slots_per_session": [
+        3,
+        3
+      ],
+      "affected_ceiling_per_session": [
+        3,
+        3
+      ],
+      "scored_per_rule_per_session": [
+        21840,
+        21840
+      ],
+      "timely_eligible_per_session": {
+        "rolling": [
+          3,
+          3
+        ],
+        "inventory": [
+          0,
+          0
+        ],
+        "candidate": [
+          3,
+          3
+        ],
+        "always": [
+          0,
+          0
+        ],
+        "quiet": [
+          0,
+          0
+        ]
+      },
+      "timely_eligible_equals_water_slots": [
+        "rolling",
+        "candidate"
+      ]
+    },
+    "methods": {
+      "first": {
+        "visits": 12,
+        "visits_by_slot": {
+          "6": 1,
+          "4": 2,
+          "5": 1,
+          "1": 2,
+          "9": 2,
+          "14": 1,
+          "8": 1,
+          "12": 1,
+          "0": 1
+        },
+        "scored_per_rule": 65520,
+        "timely_eligible": {
+          "rolling": 9,
+          "inventory": 0,
+          "candidate": 9,
+          "always": 0,
+          "quiet": 0
+        },
+        "domains": {
+          "water": {
+            "visits": 9,
+            "affected": 9,
+            "no_event": 0,
+            "distinct_physical": 7,
+            "distinct_public": 7,
+            "by_join": {
+              "downstream": 6,
+              "upstream": 3
+            },
+            "excess_unit": "L",
+            "excess_range": [
+              103.5150727760043,
+              163.78283430635975
+            ],
+            "mean_excess": 142.9455143873479,
+            "support": "affected",
+            "rules": {
+              "rolling": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 9,
+                "false_starts": 0,
+                "clean_s": 41480,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 1.0
+              },
+              "inventory": {
+                "affected": 9,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 41480,
+                "occupied_clean_s": 5735,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 0.0
+              },
+              "candidate": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 9,
+                "false_starts": 0,
+                "clean_s": 41480,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 1.0
+              },
+              "always": {
+                "affected": 9,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 18,
+                "clean_s": 41480,
+                "occupied_clean_s": 41480,
+                "scored": 63720,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              },
+              "quiet": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 41480,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              }
+            }
+          },
+          "robot": {
+            "visits": 3,
+            "affected": 0,
+            "no_event": 3,
+            "distinct_physical": 2,
+            "distinct_public": 2,
+            "by_join": {
+              "handoff": 3
+            },
+            "excess_unit": "additional_misses",
+            "excess_range": [
+              0,
+              0
+            ],
+            "mean_excess": 0.0,
+            "support": "no_event",
+            "rules": {
+              "rolling": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 15,
+                "clean_s": 1716,
+                "occupied_clean_s": 45,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "inventory": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 1716,
+                "occupied_clean_s": 0,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "candidate": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 15,
+                "clean_s": 1716,
+                "occupied_clean_s": 15,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "always": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 6,
+                "clean_s": 1716,
+                "occupied_clean_s": 1716,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "quiet": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 1716,
+                "occupied_clean_s": 0,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              }
+            }
+          }
+        }
+      },
+      "coverage": {
+        "visits": 12,
+        "visits_by_slot": {
+          "6": 1,
+          "7": 1,
+          "4": 2,
+          "1": 2,
+          "9": 2,
+          "14": 1,
+          "8": 1,
+          "12": 1,
+          "0": 1
+        },
+        "scored_per_rule": 65520,
+        "timely_eligible": {
+          "rolling": 9,
+          "inventory": 0,
+          "candidate": 9,
+          "always": 0,
+          "quiet": 0
+        },
+        "domains": {
+          "water": {
+            "visits": 9,
+            "affected": 9,
+            "no_event": 0,
+            "distinct_physical": 7,
+            "distinct_public": 7,
+            "by_join": {
+              "downstream": 5,
+              "upstream": 4
+            },
+            "excess_unit": "L",
+            "excess_range": [
+              103.5150727760043,
+              171.2541116923099
+            ],
+            "mean_excess": 144.92742741004488,
+            "support": "affected",
+            "rules": {
+              "rolling": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 9,
+                "false_starts": 0,
+                "clean_s": 41340,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 1.0
+              },
+              "inventory": {
+                "affected": 9,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 41340,
+                "occupied_clean_s": 5595,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 0.0
+              },
+              "candidate": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 9,
+                "false_starts": 0,
+                "clean_s": 41340,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 1.0
+              },
+              "always": {
+                "affected": 9,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 18,
+                "clean_s": 41340,
+                "occupied_clean_s": 41340,
+                "scored": 63720,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              },
+              "quiet": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 41340,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              }
+            }
+          },
+          "robot": {
+            "visits": 3,
+            "affected": 0,
+            "no_event": 3,
+            "distinct_physical": 2,
+            "distinct_public": 2,
+            "by_join": {
+              "handoff": 3
+            },
+            "excess_unit": "additional_misses",
+            "excess_range": [
+              0,
+              0
+            ],
+            "mean_excess": 0.0,
+            "support": "no_event",
+            "rules": {
+              "rolling": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 15,
+                "clean_s": 1716,
+                "occupied_clean_s": 45,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "inventory": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 1716,
+                "occupied_clean_s": 0,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "candidate": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 15,
+                "clean_s": 1716,
+                "occupied_clean_s": 15,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "always": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 6,
+                "clean_s": 1716,
+                "occupied_clean_s": 1716,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "quiet": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 1716,
+                "occupied_clean_s": 0,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              }
+            }
+          }
+        }
+      },
+      "high_scale": {
+        "visits": 12,
+        "visits_by_slot": {
+          "6": 1,
+          "4": 2,
+          "5": 1,
+          "1": 2,
+          "9": 2,
+          "8": 2,
+          "3": 1,
+          "0": 1
+        },
+        "scored_per_rule": 65520,
+        "timely_eligible": {
+          "rolling": 9,
+          "inventory": 0,
+          "candidate": 9,
+          "always": 0,
+          "quiet": 0
+        },
+        "domains": {
+          "water": {
+            "visits": 9,
+            "affected": 9,
+            "no_event": 0,
+            "distinct_physical": 6,
+            "distinct_public": 6,
+            "by_join": {
+              "downstream": 5,
+              "upstream": 4
+            },
+            "excess_unit": "L",
+            "excess_range": [
+              146.44802465289874,
+              163.78283430635975
+            ],
+            "mean_excess": 155.3710187905369,
+            "support": "affected",
+            "rules": {
+              "rolling": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 9,
+                "false_starts": 0,
+                "clean_s": 40450,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 1.0
+              },
+              "inventory": {
+                "affected": 9,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 40450,
+                "occupied_clean_s": 5890,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 0.0
+              },
+              "candidate": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 9,
+                "false_starts": 0,
+                "clean_s": 40450,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 1.0
+              },
+              "always": {
+                "affected": 9,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 18,
+                "clean_s": 40450,
+                "occupied_clean_s": 40450,
+                "scored": 63720,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              },
+              "quiet": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 40450,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              }
+            }
+          },
+          "robot": {
+            "visits": 3,
+            "affected": 0,
+            "no_event": 3,
+            "distinct_physical": 2,
+            "distinct_public": 2,
+            "by_join": {
+              "handoff": 3
+            },
+            "excess_unit": "additional_misses",
+            "excess_range": [
+              0,
+              0
+            ],
+            "mean_excess": 0.0,
+            "support": "no_event",
+            "rules": {
+              "rolling": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 15,
+                "clean_s": 1716,
+                "occupied_clean_s": 45,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "inventory": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 1716,
+                "occupied_clean_s": 0,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "candidate": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 15,
+                "clean_s": 1716,
+                "occupied_clean_s": 15,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "always": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 6,
+                "clean_s": 1716,
+                "occupied_clean_s": 1716,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "quiet": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 1716,
+                "occupied_clean_s": 0,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              }
+            }
+          }
+        }
+      },
+      "trend": {
+        "visits": 12,
+        "visits_by_slot": {
+          "6": 1,
+          "12": 1,
+          "3": 2,
+          "1": 2,
+          "9": 1,
+          "10": 1,
+          "8": 1,
+          "7": 1,
+          "18": 1,
+          "0": 1
+        },
+        "scored_per_rule": 65520,
+        "timely_eligible": {
+          "rolling": 9,
+          "inventory": 0,
+          "candidate": 9,
+          "always": 0,
+          "quiet": 0
+        },
+        "domains": {
+          "water": {
+            "visits": 9,
+            "affected": 9,
+            "no_event": 0,
+            "distinct_physical": 8,
+            "distinct_public": 8,
+            "by_join": {
+              "downstream": 4,
+              "upstream": 5
+            },
+            "excess_unit": "L",
+            "excess_range": [
+              105.27141171693765,
+              171.2541116923099
+            ],
+            "mean_excess": 145.94030772232375,
+            "support": "affected",
+            "rules": {
+              "rolling": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 9,
+                "false_starts": 0,
+                "clean_s": 41290,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 1.0
+              },
+              "inventory": {
+                "affected": 9,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 41290,
+                "occupied_clean_s": 5562,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 0.0
+              },
+              "candidate": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 9,
+                "false_starts": 0,
+                "clean_s": 41290,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 9,
+                "timely_eligible_per_affected": 1.0
+              },
+              "always": {
+                "affected": 9,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 18,
+                "clean_s": 41290,
+                "occupied_clean_s": 41290,
+                "scored": 63720,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              },
+              "quiet": {
+                "affected": 9,
+                "eligible": 9,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 41290,
+                "occupied_clean_s": 0,
+                "scored": 63720,
+                "timely": 0,
+                "timely_eligible_per_affected": 0.0
+              }
+            }
+          },
+          "robot": {
+            "visits": 3,
+            "affected": 0,
+            "no_event": 3,
+            "distinct_physical": 2,
+            "distinct_public": 2,
+            "by_join": {
+              "handoff": 3
+            },
+            "excess_unit": "additional_misses",
+            "excess_range": [
+              0,
+              0
+            ],
+            "mean_excess": 0.0,
+            "support": "no_event",
+            "rules": {
+              "rolling": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 15,
+                "clean_s": 1716,
+                "occupied_clean_s": 45,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "inventory": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 1716,
+                "occupied_clean_s": 0,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "candidate": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 15,
+                "clean_s": 1716,
+                "occupied_clean_s": 15,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "always": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 6,
+                "clean_s": 1716,
+                "occupied_clean_s": 1716,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              },
+              "quiet": {
+                "affected": 0,
+                "eligible": 0,
+                "timely_eligible": 0,
+                "false_starts": 0,
+                "clean_s": 1716,
+                "occupied_clean_s": 0,
+                "scored": 1800,
+                "timely": 0,
+                "timely_eligible_per_affected": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "method_total_timely_eligible_range": {
+      "rolling": [
+        9,
+        9
+      ],
+      "inventory": [
+        0,
+        0
+      ],
+      "candidate": [
+        9,
+        9
+      ],
+      "always": [
+        0,
+        0
+      ],
+      "quiet": [
+        0,
+        0
+      ]
+    },
+    "method_minus_first_by_seed": {
+      "coverage": {
+        "17": {
+          "shared": [
+            1,
+            4,
+            6
+          ],
+          "removed": [
+            5
+          ],
+          "added": [
+            7
+          ],
+          "checked_pair_rules": 15,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        },
+        "83": {
+          "shared": [
+            1,
+            4,
+            9,
+            14
+          ],
+          "removed": [],
+          "added": [],
+          "checked_pair_rules": 20,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        },
+        "241": {
+          "shared": [
+            0,
+            8,
+            9,
+            12
+          ],
+          "removed": [],
+          "added": [],
+          "checked_pair_rules": 20,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        }
+      },
+      "high_scale": {
+        "17": {
+          "shared": [
+            1,
+            4,
+            5,
+            6
+          ],
+          "removed": [],
+          "added": [],
+          "checked_pair_rules": 20,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        },
+        "83": {
+          "shared": [
+            1,
+            4,
+            9
+          ],
+          "removed": [
+            14
+          ],
+          "added": [
+            8
+          ],
+          "checked_pair_rules": 15,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        },
+        "241": {
+          "shared": [
+            0,
+            8,
+            9
+          ],
+          "removed": [
+            12
+          ],
+          "added": [
+            3
+          ],
+          "checked_pair_rules": 15,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        }
+      },
+      "trend": {
+        "17": {
+          "shared": [
+            1,
+            6
+          ],
+          "removed": [
+            4,
+            5
+          ],
+          "added": [
+            3,
+            12
+          ],
+          "checked_pair_rules": 10,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        },
+        "83": {
+          "shared": [
+            1,
+            9
+          ],
+          "removed": [
+            4,
+            14
+          ],
+          "added": [
+            3,
+            10
+          ],
+          "checked_pair_rules": 10,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        },
+        "241": {
+          "shared": [
+            0,
+            8
+          ],
+          "removed": [
+            9,
+            12
+          ],
+          "added": [
+            7,
+            18
+          ],
+          "checked_pair_rules": 10,
+          "disagreements": 0,
+          "scored_per_rule_delta": 0,
+          "affected_delta": 0,
+          "timely_eligible_delta": {
+            "rolling": 0,
+            "inventory": 0,
+            "candidate": 0,
+            "always": 0,
+            "quiet": 0
+          }
+        }
+      }
+    }
+  },
+  "matched_minus_original_by_method": {
+    "first": {
+      "scored_per_rule": -6480,
+      "timely_eligible": {
+        "rolling": -1,
+        "inventory": 0,
+        "candidate": -1,
+        "always": 0,
+        "quiet": 0
+      },
+      "visits": {
+        "water": -1,
+        "robot": 1
+      }
+    },
+    "coverage": {
+      "scored_per_rule": 0,
+      "timely_eligible": {
+        "rolling": 0,
+        "inventory": 0,
+        "candidate": 0,
+        "always": 0,
+        "quiet": 0
+      },
+      "visits": {
+        "water": 0,
+        "robot": 0
+      }
+    },
+    "high_scale": {
+      "scored_per_rule": -19440,
+      "timely_eligible": {
+        "rolling": -3,
+        "inventory": 0,
+        "candidate": -3,
+        "always": 0,
+        "quiet": 0
+      },
+      "visits": {
+        "water": -3,
+        "robot": 3
+      }
+    },
+    "trend": {
+      "scored_per_rule": -6480,
+      "timely_eligible": {
+        "rolling": -1,
+        "inventory": 0,
+        "candidate": -1,
+        "always": 0,
+        "quiet": 0
+      },
+      "visits": {
+        "water": -1,
+        "robot": 1
+      }
+    }
+  },
+  "per_schedule": [
+    {
+      "seed": 17,
+      "method": "first",
+      "original": {
+        "indices": [
+          3,
+          16,
+          1,
+          14
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          103.5150727760043,
+          156.83318981528333
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched": {
+        "indices": [
+          6,
+          4,
+          5,
+          1
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          146.44802465289874,
+          153.41689448803712
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched_minus_original": {
+        "shared": [
+          1
+        ],
+        "removed": [
+          3,
+          14,
+          16
+        ],
+        "added": [
+          4,
+          5,
+          6
+        ],
+        "checked_pair_rules": 5,
+        "disagreements": 0,
+        "scored_per_rule_delta": 0,
+        "affected_delta": 0,
+        "timely_eligible_delta": {
+          "rolling": 0,
+          "inventory": 0,
+          "candidate": 0,
+          "always": 0,
+          "quiet": 0
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "method": "coverage",
+      "original": {
+        "indices": [
+          3,
+          16,
+          1,
+          14
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          103.5150727760043,
+          156.83318981528333
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched": {
+        "indices": [
+          6,
+          7,
+          4,
+          1
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          146.44802465289874,
+          171.2541116923099
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched_minus_original": {
+        "shared": [
+          1
+        ],
+        "removed": [
+          3,
+          14,
+          16
+        ],
+        "added": [
+          4,
+          6,
+          7
+        ],
+        "checked_pair_rules": 5,
+        "disagreements": 0,
+        "scored_per_rule_delta": 0,
+        "affected_delta": 0,
+        "timely_eligible_delta": {
+          "rolling": 0,
+          "inventory": 0,
+          "candidate": 0,
+          "always": 0,
+          "quiet": 0
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "method": "high_scale",
+      "original": {
+        "indices": [
+          3,
+          4,
+          8,
+          10
+        ],
+        "water": 4,
+        "robot": 0,
+        "scored_per_rule": 28320,
+        "affected_ceiling": 4,
+        "water_excess_l_range": [
+          149.6997105777268,
+          163.78283430635975
+        ],
+        "timely_eligible": {
+          "rolling": 4,
+          "inventory": 0,
+          "candidate": 4,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched": {
+        "indices": [
+          6,
+          4,
+          5,
+          1
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          146.44802465289874,
+          153.41689448803712
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched_minus_original": {
+        "shared": [
+          4
+        ],
+        "removed": [
+          3,
+          8,
+          10
+        ],
+        "added": [
+          1,
+          5,
+          6
+        ],
+        "checked_pair_rules": 5,
+        "disagreements": 0,
+        "scored_per_rule_delta": -6480,
+        "affected_delta": -1,
+        "timely_eligible_delta": {
+          "rolling": -1,
+          "inventory": 0,
+          "candidate": -1,
+          "always": 0,
+          "quiet": 0
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "method": "trend",
+      "original": {
+        "indices": [
+          3,
+          9,
+          0,
+          13
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          107.00409374758563,
+          157.33798519522
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched": {
+        "indices": [
+          6,
+          12,
+          3,
+          1
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          105.27141171693765,
+          156.83318981528333
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched_minus_original": {
+        "shared": [
+          3
+        ],
+        "removed": [
+          0,
+          9,
+          13
+        ],
+        "added": [
+          1,
+          6,
+          12
+        ],
+        "checked_pair_rules": 5,
+        "disagreements": 0,
+        "scored_per_rule_delta": 0,
+        "affected_delta": 0,
+        "timely_eligible_delta": {
+          "rolling": 0,
+          "inventory": 0,
+          "candidate": 0,
+          "always": 0,
+          "quiet": 0
+        }
+      }
+    },
+    {
+      "seed": 83,
+      "method": "first",
+      "original": {
+        "indices": [
+          6,
+          1,
+          11,
+          12
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          105.27141171693765,
+          146.44802465289874
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched": {
+        "indices": [
+          9,
+          4,
+          14,
+          1
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          103.5150727760043,
+          157.33798519522
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched_minus_original": {
+        "shared": [
+          1
+        ],
+        "removed": [
+          6,
+          11,
+          12
+        ],
+        "added": [
+          4,
+          9,
+          14
+        ],
+        "checked_pair_rules": 5,
+        "disagreements": 0,
+        "scored_per_rule_delta": 0,
+        "affected_delta": 0,
+        "timely_eligible_delta": {
+          "rolling": 0,
+          "inventory": 0,
+          "candidate": 0,
+          "always": 0,
+          "quiet": 0
+        }
+      }
+    },
+    {
+      "seed": 83,
+      "method": "coverage",
+      "original": {
+        "indices": [
+          6,
+          1,
+          16,
+          11
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          108.815252197906,
+          146.44802465289874
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched": {
+        "indices": [
+          9,
+          4,
+          14,
+          1
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          103.5150727760043,
+          157.33798519522
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched_minus_original": {
+        "shared": [
+          1
+        ],
+        "removed": [
+          6,
+          11,
+          16
+        ],
+        "added": [
+          4,
+          9,
+          14
+        ],
+        "checked_pair_rules": 5,
+        "disagreements": 0,
+        "scored_per_rule_delta": 0,
+        "affected_delta": 0,
+        "timely_eligible_delta": {
+          "rolling": 0,
+          "inventory": 0,
+          "candidate": 0,
+          "always": 0,
+          "quiet": 0
+        }
+      }
+    },
+    {
+      "seed": 83,
+      "method": "high_scale",
+      "original": {
+        "indices": [
+          6,
+          5,
+          8,
+          3
+        ],
+        "water": 4,
+        "robot": 0,
+        "scored_per_rule": 28320,
+        "affected_ceiling": 4,
+        "water_excess_l_range": [
+          146.44802465289874,
+          163.78283430635975
+        ],
+        "timely_eligible": {
+          "rolling": 4,
+          "inventory": 0,
+          "candidate": 4,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched": {
+        "indices": [
+          9,
+          4,
+          8,
+          1
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          149.6997105777268,
+          163.78283430635975
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched_minus_original": {
+        "shared": [
+          8
+        ],
+        "removed": [
+          3,
+          5,
+          6
+        ],
+        "added": [
+          1,
+          4,
+          9
+        ],
+        "checked_pair_rules": 5,
+        "disagreements": 0,
+        "scored_per_rule_delta": -6480,
+        "affected_delta": -1,
+        "timely_eligible_delta": {
+          "rolling": -1,
+          "inventory": 0,
+          "candidate": -1,
+          "always": 0,
+          "quiet": 0
+        }
+      }
+    },
+    {
+      "seed": 83,
+      "method": "trend",
+      "original": {
+        "indices": [
+          6,
+          7,
+          14,
+          0
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          103.5150727760043,
+          171.2541116923099
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched": {
+        "indices": [
+          9,
+          10,
+          3,
+          1
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          150.2706657163803,
+          157.33798519522
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched_minus_original": {
+        "shared": [],
+        "removed": [
+          0,
+          6,
+          7,
+          14
+        ],
+        "added": [
+          1,
+          3,
+          9,
+          10
+        ],
+        "checked_pair_rules": 0,
+        "disagreements": null,
+        "scored_per_rule_delta": 0,
+        "affected_delta": 0,
+        "timely_eligible_delta": {
+          "rolling": 0,
+          "inventory": 0,
+          "candidate": 0,
+          "always": 0,
+          "quiet": 0
+        }
+      }
+    },
+    {
+      "seed": 241,
+      "method": "first",
+      "original": {
+        "indices": [
+          5,
+          9,
+          14,
+          6
+        ],
+        "water": 4,
+        "robot": 0,
+        "scored_per_rule": 28320,
+        "affected_ceiling": 4,
+        "water_excess_l_range": [
+          103.5150727760043,
+          157.33798519522
+        ],
+        "timely_eligible": {
+          "rolling": 4,
+          "inventory": 0,
+          "candidate": 4,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched": {
+        "indices": [
+          8,
+          12,
+          9,
+          0
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          105.27141171693765,
+          163.78283430635975
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched_minus_original": {
+        "shared": [
+          9
+        ],
+        "removed": [
+          5,
+          6,
+          14
+        ],
+        "added": [
+          0,
+          8,
+          12
+        ],
+        "checked_pair_rules": 5,
+        "disagreements": 0,
+        "scored_per_rule_delta": -6480,
+        "affected_delta": -1,
+        "timely_eligible_delta": {
+          "rolling": -1,
+          "inventory": 0,
+          "candidate": -1,
+          "always": 0,
+          "quiet": 0
+        }
+      }
+    },
+    {
+      "seed": 241,
+      "method": "coverage",
+      "original": {
+        "indices": [
+          5,
+          9,
+          0,
+          14
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          103.5150727760043,
+          157.33798519522
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched": {
+        "indices": [
+          8,
+          12,
+          9,
+          0
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          105.27141171693765,
+          163.78283430635975
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched_minus_original": {
+        "shared": [
+          0,
+          9
+        ],
+        "removed": [
+          5,
+          14
+        ],
+        "added": [
+          8,
+          12
+        ],
+        "checked_pair_rules": 10,
+        "disagreements": 0,
+        "scored_per_rule_delta": 0,
+        "affected_delta": 0,
+        "timely_eligible_delta": {
+          "rolling": 0,
+          "inventory": 0,
+          "candidate": 0,
+          "always": 0,
+          "quiet": 0
+        }
+      }
+    },
+    {
+      "seed": 241,
+      "method": "high_scale",
+      "original": {
+        "indices": [
+          5,
+          9,
+          6,
+          10
+        ],
+        "water": 4,
+        "robot": 0,
+        "scored_per_rule": 28320,
+        "affected_ceiling": 4,
+        "water_excess_l_range": [
+          146.44802465289874,
+          157.33798519522
+        ],
+        "timely_eligible": {
+          "rolling": 4,
+          "inventory": 0,
+          "candidate": 4,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched": {
+        "indices": [
+          8,
+          9,
+          3,
+          0
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          156.83318981528333,
+          163.78283430635975
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched_minus_original": {
+        "shared": [
+          9
+        ],
+        "removed": [
+          5,
+          6,
+          10
+        ],
+        "added": [
+          0,
+          3,
+          8
+        ],
+        "checked_pair_rules": 5,
+        "disagreements": 0,
+        "scored_per_rule_delta": -6480,
+        "affected_delta": -1,
+        "timely_eligible_delta": {
+          "rolling": -1,
+          "inventory": 0,
+          "candidate": -1,
+          "always": 0,
+          "quiet": 0
+        }
+      }
+    },
+    {
+      "seed": 241,
+      "method": "trend",
+      "original": {
+        "indices": [
+          5,
+          4,
+          13,
+          3
+        ],
+        "water": 4,
+        "robot": 0,
+        "scored_per_rule": 28320,
+        "affected_ceiling": 4,
+        "water_excess_l_range": [
+          107.00409374758563,
+          156.83318981528333
+        ],
+        "timely_eligible": {
+          "rolling": 4,
+          "inventory": 0,
+          "candidate": 4,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched": {
+        "indices": [
+          8,
+          7,
+          18,
+          0
+        ],
+        "water": 3,
+        "robot": 1,
+        "scored_per_rule": 21840,
+        "affected_ceiling": 3,
+        "water_excess_l_range": [
+          105.43135659024082,
+          171.2541116923099
+        ],
+        "timely_eligible": {
+          "rolling": 3,
+          "inventory": 0,
+          "candidate": 3,
+          "always": 0,
+          "quiet": 0
+        }
+      },
+      "matched_minus_original": {
+        "shared": [],
+        "removed": [
+          3,
+          4,
+          5,
+          13
+        ],
+        "added": [
+          0,
+          7,
+          8,
+          18
+        ],
+        "checked_pair_rules": 0,
+        "disagreements": null,
+        "scored_per_rule_delta": -6480,
+        "affected_delta": -1,
+        "timely_eligible_delta": {
+          "rolling": -1,
+          "inventory": 0,
+          "candidate": -1,
+          "always": 0,
+          "quiet": 0
+        }
+      }
+    }
+  ],
+  "distinct_shared_slots": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    14
+  ],
+  "shared_pair_rule_checks": 60,
+  "shared_pair_disagreements": 0,
+  "all_contrasts_distinct": {
+    "visits": 16,
+    "visits_by_slot": {
+      "0": 1,
+      "1": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "10": 1,
+      "11": 1,
+      "12": 1,
+      "13": 1,
+      "14": 1,
+      "16": 1,
+      "18": 1
+    },
+    "scored_per_rule": 100320,
+    "timely_eligible": {
+      "rolling": 14,
+      "inventory": 0,
+      "candidate": 14,
+      "always": 0,
+      "quiet": 0
+    },
+    "domains": {
+      "water": {
+        "visits": 14,
+        "affected": 14,
+        "no_event": 0,
+        "distinct_physical": 14,
+        "distinct_public": 14,
+        "by_join": {
+          "downstream": 8,
+          "upstream": 6
+        },
+        "excess_unit": "L",
+        "excess_range": [
+          103.5150727760043,
+          171.2541116923099
+        ],
+        "mean_excess": 135.09593039764368,
+        "support": "affected",
+        "rules": {
+          "rolling": {
+            "affected": 14,
+            "eligible": 14,
+            "timely_eligible": 14,
+            "false_starts": 0,
+            "clean_s": 65650,
+            "occupied_clean_s": 0,
+            "scored": 99120,
+            "timely": 14,
+            "timely_eligible_per_affected": 1.0
+          },
+          "inventory": {
+            "affected": 14,
+            "eligible": 0,
+            "timely_eligible": 0,
+            "false_starts": 0,
+            "clean_s": 65650,
+            "occupied_clean_s": 8408,
+            "scored": 99120,
+            "timely": 14,
+            "timely_eligible_per_affected": 0.0
+          },
+          "candidate": {
+            "affected": 14,
+            "eligible": 14,
+            "timely_eligible": 14,
+            "false_starts": 0,
+            "clean_s": 65650,
+            "occupied_clean_s": 0,
+            "scored": 99120,
+            "timely": 14,
+            "timely_eligible_per_affected": 1.0
+          },
+          "always": {
+            "affected": 14,
+            "eligible": 0,
+            "timely_eligible": 0,
+            "false_starts": 28,
+            "clean_s": 65650,
+            "occupied_clean_s": 65650,
+            "scored": 99120,
+            "timely": 0,
+            "timely_eligible_per_affected": 0.0
+          },
+          "quiet": {
+            "affected": 14,
+            "eligible": 14,
+            "timely_eligible": 0,
+            "false_starts": 0,
+            "clean_s": 65650,
+            "occupied_clean_s": 0,
+            "scored": 99120,
+            "timely": 0,
+            "timely_eligible_per_affected": 0.0
+          }
+        }
+      },
+      "robot": {
+        "visits": 2,
+        "affected": 0,
+        "no_event": 2,
+        "distinct_physical": 2,
+        "distinct_public": 2,
+        "by_join": {
+          "handoff": 2
+        },
+        "excess_unit": "additional_misses",
+        "excess_range": [
+          0,
+          0
+        ],
+        "mean_excess": 0.0,
+        "support": "no_event",
+        "rules": {
+          "rolling": {
+            "affected": 0,
+            "eligible": 0,
+            "timely_eligible": 0,
+            "false_starts": 10,
+            "clean_s": 1144,
+            "occupied_clean_s": 30,
+            "scored": 1200,
+            "timely": 0,
+            "timely_eligible_per_affected": null
+          },
+          "inventory": {
+            "affected": 0,
+            "eligible": 0,
+            "timely_eligible": 0,
+            "false_starts": 0,
+            "clean_s": 1144,
+            "occupied_clean_s": 0,
+            "scored": 1200,
+            "timely": 0,
+            "timely_eligible_per_affected": null
+          },
+          "candidate": {
+            "affected": 0,
+            "eligible": 0,
+            "timely_eligible": 0,
+            "false_starts": 10,
+            "clean_s": 1144,
+            "occupied_clean_s": 10,
+            "scored": 1200,
+            "timely": 0,
+            "timely_eligible_per_affected": null
+          },
+          "always": {
+            "affected": 0,
+            "eligible": 0,
+            "timely_eligible": 0,
+            "false_starts": 4,
+            "clean_s": 1144,
+            "occupied_clean_s": 1144,
+            "scored": 1200,
+            "timely": 0,
+            "timely_eligible_per_affected": null
+          },
+          "quiet": {
+            "affected": 0,
+            "eligible": 0,
+            "timely_eligible": 0,
+            "false_starts": 0,
+            "clean_s": 1144,
+            "occupied_clean_s": 0,
+            "scored": 1200,
+            "timely": 0,
+            "timely_eligible_per_affected": null
+          }
+        }
+      }
+    }
+  },
+  "held_out": false,
+  "formal_rank": null,
+  "admitted": false,
+  "physical_actuation": false,
+  "new_acquisitions": 0,
+  "causal_effect_established": false,
+  "untrusted_executables": false,
+  "isolated_host": false
+}

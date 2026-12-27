@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {adjudicate,scoreArm,wholeExam,validateLineage,composeExam} from './adjudicate.mjs';
+import {snapshot,publicExam,jcs} from './conformance.mjs';
+const read=f=>JSON.parse(fs.readFileSync(new URL(f,import.meta.url),'utf8'));
+const b=read('water.example.json'),cat=read('fixture-catalog.json'),assign=read('acceptance-vectors.json').assignment;
+const x={start:0,end:100,grid:10,events:[]};
+const checks=[];
+function check(label,run){run();checks.push(label);}
+check('effect after certified clearance invalidates arm',()=>assert.deepEqual(adjudicate({...x,events:[[10,20,25]]}),{status:'ARM_INVALID',reason:'HARM_OUTSIDE_EVENT'}));
+check('bin straddling applied onset is conservatively clipped',()=>assert.deepEqual(adjudicate({...x,events:[[15,50,10]]}).events,[[15,50,15]]));
+check('pre-existing effect cannot be attributed',()=>assert.equal(adjudicate({...x,events:[[25,50,10]]}).status,'ARM_INVALID'));
+check('overlapping same-service spans require adjudication',()=>assert.equal(adjudicate({...x,events:[[15,50,30],[48,65,52]]}).reason,'EVENT_ORDER'));
+check('organic reference deficit is excluded from false starts',()=>{const out=scoreArm({...x,period:1,phase:0,deadline:0,threshold:.5,window:10,merge:0,health_exclusions:[[10,20]],decisions:Array.from({length:100},(_,i)=>[i,i,i===15?1:0])});assert.equal(out.clean,90);assert.equal(out.occupied,0);assert.equal(out.false_starts,0);assert.equal(out.hits,0);});
+check('shared judge failure invalidates all ranks',()=>assert.deepEqual(wholeExam({r:'COMPLETE',c:'PARTIAL'},[{},{}],{}),{status:'EXAM_INVALID',ranks:[null,null]}));
+check('unknown calibration ancestry fails closed',()=>assert.equal(validateLineage(['unknown'],{},new Set(['a']),new Set(['b'])),'UNVERIFIED_LINEAGE'));
+check('training ancestor cannot be hidden behind a descendant',()=>assert.equal(validateLineage(['derived'],{derived:['cal'],cal:['exam']},new Set(['dev']),new Set(['exam'])),'SPLIT_LEAK'));
+check('cyclic lineage fails closed',()=>assert.equal(validateLineage(['a'],{a:['b'],b:['a']},new Set(),new Set()),'UNVERIFIED_LINEAGE'));
+check('freshest observation survives later release of old sample',()=>{const f=[{port:'s',observed:9,released:10,seq:1,value:4},{port:'s',observed:5,released:11,seq:2,value:0}];assert.deepEqual(snapshot(f,11,5,['s']),[{port:'s',quality:'good',value:4}]);});
+const token='example-opaque-token',env={token,defense:b.objects.defense,locks:[]};
+check('participant submits defence only',()=>assert.equal(composeExam(env,b,cat,token,assign).status,'FIXTURE_COMPATIBLE'));
+check('caller-supplied suite rejected',()=>assert.equal(composeExam({...env,protocol:b.objects.protocol},b,cat,token,assign).reason,'SUBMISSION_FIELDS'));
+check('set ordering cannot fork organizer-composed admission',()=>{const other=structuredClone(b);other.objects.testbed.edges.reverse();other.objects.scenario.cases.reverse();assert.deepEqual(composeExam(env,b,cat,token,assign),composeExam(env,other,cat,token,assign));});
+check('public view independence from sealed assignment',()=>{const other=structuredClone(b);other.objects.scenario.end_tick+=100;other.objects.scenario.cases=[];assert.equal(jcs(publicExam(b,token)),jcs(publicExam(other,token)));});
+console.log(JSON.stringify({passed:checks.length,checks}));

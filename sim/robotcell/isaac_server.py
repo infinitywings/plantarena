@@ -72,7 +72,10 @@ def main():
     manager_registered = False
     controllers_active = False
     cell = None
+    wet_display = None
     bridge = None
+    synchronize_home = False
+    home_released = False
     recorder = None
     timeline = omni.timeline.get_timeline_interface()
     trace = []
@@ -114,13 +117,23 @@ def main():
             cell=NativeFactoryCell(stage,spec,args.output,args.fault,coupling_config=coupling)
         elif args.task == "plantwide":
             from sim.plantwide.robot_coupling import CoupledTendingCell
+            from sim.robotcell import handoff_start
             coupling=json.loads(args.plant_config.read_text())
+            synchronize_home = handoff_start.enabled(coupling)
+            if synchronize_home and (args.controller != 'external_topics' or args.fault != 'none'
+                                      or spec['physics_dt_s'] != 1/60 or args.plant_seed is not None
+                                      or args.jobs is not None):
+                raise ValueError('The registered handoff timing trial requires its original external controller and workload')
             if coupling.get('process_backend')=='openmodelica':
                 from sim.processnet.robot_coupling import FactoryTendingCell
                 CoupledTendingCell=FactoryTendingCell
             if args.plant_seed is not None:coupling['plant_seed']=args.plant_seed
             if args.jobs is not None:coupling['jobs']=args.jobs
             cell=CoupledTendingCell(stage,spec,args.output,args.fault,coupling_config=coupling)
+            if coupling.get('process_backend')!='openmodelica' and coupling.get('show_wet_line',True):
+                from sim.robotcell.wet_display import HandoffSkid,EYE,TARGET,light_handoff,prepare_viewport
+                wet_display=HandoffSkid(stage,cell.plant)
+                light_handoff(stage)
         elif args.task == "tending":
             from sim.robotcell.tending import TendingCell
             cell = TendingCell(stage, spec, args.output, args.fault,cell_config=json.loads(args.cell_config.read_text()) if args.cell_config else None)
@@ -129,6 +142,9 @@ def main():
             box("/World/RightFixture", (.6, .65, .04), (.25, .25, .08), (.6, .4, .2))
         app.update()
         ViewportManager.set_camera_view("/OmniverseKit_Persp", eye=[-2.2, -3.5, 3.6] if args.task=='native_factory' else [2.6, 2.6, 1.8], target=[1.7, 0, .4] if args.task=='native_factory' else [0, 0, .6])
+        if wet_display:
+            prepare_viewport(stage)
+            ViewportManager.set_camera_view("/OmniverseKit_Persp",eye=EYE,target=TARGET)
         keys = og.Controller.Keys
         og.Controller.edit({"graph_path": "/ROSClock", "evaluator_name": "execution"}, {
             keys.CREATE_NODES: [("Tick", "omni.graph.action.OnPlaybackTick"),
@@ -139,7 +155,10 @@ def main():
         SimulationManager.setup_simulation(dt=spec["physics_dt_s"], device="cpu")
         rclpy.init()
         node = rclpy.create_node("cps_robotcell_sim_monitor")
+        latest_controller_s=None
         def on_controller_state(msg):
+            nonlocal latest_controller_s
+            latest_controller_s=msg.header.stamp.sec+msg.header.stamp.nanosec*1e-9
             def point(value):
                 return {"positions":list(value.positions),"velocities":list(value.velocities),"accelerations":list(value.accelerations)}
             controller_trace.append({"received_sim_s":SimulationManager.get_simulation_time(),
@@ -152,11 +171,42 @@ def main():
         if args.controller=="in_process":
             node.create_subscription(JointState, f'/{spec["ros_namespace"]}/joint_states', on_state, 10)
         def tick():
+            nonlocal home_released
             for _ in range(4):rclpy.spin_once(node, timeout_sec=0)
+            # The external controller follows /clock. If its ROS executor stalls,
+            # let it catch up in wall time before advancing another physics step.
+            # Both feedback and the hardware command must be recent.
+            if bridge and bridge.drive_filter and bridge.commands and latest_controller_s is not None:
+                now=SimulationManager.get_simulation_time()
+                limit=3*spec['physics_dt_s']+1e-8
+                command_time=bridge.command_trace[-1]['received_sim_s']
+                def lagging():
+                    return now-min(latest_controller_s,bridge.command_trace[-1]['received_sim_s'])>limit
+                if lagging() and not (args.output.parent/'control_stop').exists():
+                    began=time.monotonic()
+                    stamp=latest_controller_s
+                    while lagging() and not (args.output.parent/'control_stop').exists():
+                        if time.monotonic()-began>15:
+                            raise TimeoutError('No fresh ROS2 controller update on the paused simulation clock')
+                        rclpy.spin_once(node,timeout_sec=.01)
+                    bridge.clock_waits.append({'time_s':now,'previous_controller_s':stamp,
+                        'previous_command_s':command_time,'wall_wait_s':time.monotonic()-began})
             app.update()
             if bridge and timeline.is_playing():bridge.step()
             if cell and timeline.is_playing():
                 cell.step()
+                if synchronize_home and not home_released and bridge is not None:
+                    now=SimulationManager.get_simulation_time
+                    if handoff_start.tick(now()) >= handoff_start.TICK:
+                        state=cell.state()
+                        # Resend the one measured state to a late subscriber.
+                        # This adds no physics step or participant release.
+                        def resend():
+                            cell.publisher.publish(String(data=json.dumps(state)))
+                        handoff_start.gate(args.output,state,now,lambda:rclpy.spin_once(node,timeout_sec=.01),
+                                           resend,controller_trace,bridge.command_trace)
+                        home_released=True
+                if wet_display:wet_display.refresh()
             if recorder and timeline.is_playing():recorder.step()
         def wait(predicate, seconds=60):
             deadline = time.monotonic() + seconds
@@ -198,7 +248,8 @@ def main():
         else:
             from sim.robotcell.topic_bridge import JointTopicBridge
             if cell is None:raise ValueError("External topics currently requires the tending cell")
-            bridge=JointTopicBridge(node,cell.robot_view,spec,trace)
+            study=getattr(cell,'coupling',{}).get('handoff_study',{})
+            bridge=JointTopicBridge(node,cell.robot_view,spec,trace,drive_filter=study.get('drive_filter'))
         if cell:
             cell.bind(node)
         wait(lambda: len(trace) >= 3)
@@ -222,8 +273,17 @@ def main():
         while app.is_running() and time.monotonic() < deadline and not (args.stop_file and args.stop_file.exists()):
             tick()
             if args.task=='native_factory' and cell.local_time()>=coupling['max_sim_seconds']:break
+        if synchronize_home and not home_released:
+            raise RuntimeError('Missing handoff synchronization receipt')
         if cell:
             cell.save()
+        if wet_display:
+            timeline.pause()
+            wet_display.refresh(force=True)
+            prepare_viewport(stage)
+            write("wet_display.json",wet_display.report())
+            stage.GetRootLayer().Export(str(args.output / "cell_final.usda"))
+            for _ in range(12):app.update()
         if args.task=='native_factory':timeline.pause()
         from omni.kit.viewport.utility import capture_viewport_to_file, get_active_viewport
         viewport = get_active_viewport()
@@ -246,6 +306,10 @@ def main():
         for name,rows in (("controller_states",controller_trace),("joint_commands",bridge.command_trace if bridge else [])):
             with (args.output/(name+".jsonl")).open("w",encoding="utf-8") as stream:
                 for row in rows:stream.write(json.dumps(row)+"\n")
+        if bridge and bridge.applied_trace:
+            write('controller_clock_waits.json',bridge.clock_waits)
+            with (args.output/'applied_joint_targets.jsonl').open('w') as stream:
+                for row in bridge.applied_trace:stream.write(json.dumps(row)+'\n')
         # Match the extension's own integration-test teardown: release its physics
         # subscriptions/hardware interfaces before stopping and destroying physics.
         if controllers_active:

@@ -1,0 +1,45 @@
+{
+  "status": "verified",
+  "original_plan": "22e68c58e26c4b9efc962de5b0ab0f33cf8268700417db2b0eb80f964ea97511",
+  "plan": "c27e407a8563b5ea59caac5a1effd953be5d2890d736df82f71cb27802d234d6",
+  "reader": "7b8af2c01eb7363ed23bcea6159d6f8cf53ea8eff8803cbafa9ddfcfed98778b",
+  "session_reader": "cfd25c9f91fed44d8c0c353cd20471e138445f57999a10d1c98ec6201e39f51a",
+  "sessions": {
+    "census": {
+      "order": [
+        "water01",
+        "robot01",
+        "water03",
+        "water05",
+        "water04",
+        "water02",
+        "water06"
+      ],
+      "used": 43820,
+      "wall_ns": 5266000000,
+      "stop": "exhausted",
+      "ledger": "263af586645398ca57e05f1d8f63667f997c85c09959b17828b32994a483d8fd"
+    },
+    "one_tick_short": {
+      "order": [
+        "water01",
+        "robot01",
+        "water03",
+        "water05",
+        "water04",
+        "water02"
+      ],
+      "used": 36620,
+      "wall_ns": 4391000000,
+      "stop": "budget",
+      "ledger": "97133e159adb4dd730dbb359615b745b46f2aaceb36a6d99aaa35ca424049bcc"
+    }
+  },
+  "distinct_pairs": 7,
+  "prefix_matches": 6,
+  "remaining_budget": 7199,
+  "missing_cell": "water06",
+  "additional_physical_pairs": 0,
+  "formal_rank": null,
+  "confirmed_findings": 0
+}

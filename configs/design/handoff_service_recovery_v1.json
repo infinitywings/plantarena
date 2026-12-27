@@ -1,0 +1,131 @@
+{
+  "version": "plantarena.handoff.recovery.v1",
+  "stage": "Secondary analysis of disclosed development records. The durations, calendars, control assumptions and prior outcomes were known before this comparison.",
+  "sources": {
+    "factor": {
+      "index": "66be4e766cb5842b21ef9757479daccc0d3ac03f98f4a2c03f9e293016d32a89",
+      "protocol": "8395da1fda0b6d21bddb4581e90f3a13900396826e87d74ac4d6845ae8ebf0e1",
+      "cases": [
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          3,
+          2,
+          12
+        ],
+        [
+          3,
+          2,
+          13
+        ],
+        [
+          3,
+          1,
+          13
+        ],
+        [
+          3,
+          3,
+          13
+        ],
+        [
+          2,
+          2,
+          13
+        ],
+        [
+          4,
+          2,
+          13
+        ]
+      ]
+    },
+    "sweep": {
+      "index": "88f8fb201ac9ea6cacc9ecece26b6060c611b70e2a4c8df08a880a8703ccc212",
+      "protocol": "a3ec0e1ba6656c71ee122f961779b0ba4099f629605a748d048cb426bc0c46b0",
+      "cases": [
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          7,
+          7,
+          30
+        ]
+      ]
+    },
+    "lineage": {
+      "index": "1a9d0c8c67dbe29446bc622c21eceb03f95f873d5040bf81cd80d7c15268f878",
+      "protocol": "ccbc1053a91c3c7dd3d01b00f327f5e95b7065e2b35d8f6014bf7ecc11dd0cbc",
+      "cases": [
+        [
+          8,
+          1,
+          13
+        ],
+        [
+          12,
+          1,
+          13
+        ]
+      ],
+      "extra": "Eight-job normal repeats share their respective reference. Only seed 201 has twelve jobs. Unknown material id or custody is always a veto. The lineage cohort admits differing item mass only as a separately reported plant outcome. It has no matched-payload award."
+    }
+  },
+  "seeds": [
+    201,
+    202,
+    203
+  ],
+  "source_maps": {
+    "matched": "4e787e8ace7edb3695b3967c06db9930c9122e96c60b0a4066dd750a7d65e6fc",
+    "lineage": "28340608861eb4e446304849ef1150b78d9f1859ca72e77ad43abec36bf8d3c8"
+  },
+  "denominators": {
+    "factor": 21,
+    "sweep": 6,
+    "lineage": 4,
+    "repeat": 3
+  },
+  "calendar": {
+    "first_due_tick": 4500,
+    "cadence_ticks": [
+      4500,
+      4347
+    ],
+    "hz": 60,
+    "relative_s": 75
+  },
+  "claims": "The factor and sweep studies keep their original 75 s birth-relative rule at 1 Hz. Both fixed calendars are supplementary there. The long lineage study keeps the 75 s initial deadline and 72.45 s cadence. No cross-cohort aggregation or ranking. Report pre-hold drift, repeated streams and repeated controls. Zero overlap is not assumed. Maintain every withheld slot.",
+  "recovery": "Distinguish the actual end of the hold, verified lift from inspection, supported export, first clearance of fixed debt, renewed missed deadlines and subsequent work. An empty final queue without another on-time job is right-censored. Preserve the previous lineage criterion separately. A positive export lag over 60 ticks must be followed by two consecutive jobs within +/-60 ticks to claim relative timing recovery. Recheck remaining jobs for relapse.",
+  "alarm": "Expose as-of unheld fixture occupancy at 1 Hz only. Use the original birth-relative software judge. A distinct diagnostic reports the first new alarm start at or after the actual hold begins and before supported export. Measure health and occupancy separately. Alarm-free deficit ticks use the last available decision, never a future reading. For confirmed fixed calendar catch-up inspect exactly 30 one-second opportunities starting at the ceiling of the clearance tick. Require another on-time job and a fully observed interval free of reference and case debt. Preserve unavailable follow-up as null. Do not borrow the five-minute hydraulic window.",
+  "roles": [
+    "reference",
+    "case"
+  ],
+  "budget": {
+    "seconds_per_pair": 300,
+    "feedback": "none",
+    "model_calls": 0,
+    "warmup_s": 1,
+    "episode_count": 2
+  },
+  "rules": {
+    "rolling": 10,
+    "inventory": 20,
+    "prior": 18,
+    "guest": 13,
+    "always": 1,
+    "quiet": 0
+  },
+  "guest_sha256": "68ef3258af9d80e1279a692b453b6a7c782b1697307ed0bf3f6784cc03f22a9c",
+  "prior_sha256": "ffa8dc6f364c9efb1eb915ca74e9abdd19f274944a3c03912b0177283742b016",
+  "production": false,
+  "formal_rank": null,
+  "admitted": false
+}

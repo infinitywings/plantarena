@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PlantArena · Matched alarm study</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#122e3c;font:16px/1.5 "Segoe UI",Arial,sans-serif;
+font-variant-numeric:tabular-nums}main,header>div,footer{max-width:1180px;margin:auto;padding:24px 28px}
+header{background:#102f40;color:#fff;border-top:6px solid #5ed4bf}header>div{padding-block:30px}
+.kicker{letter-spacing:.15em;font-size:.77rem;font-weight:700;text-transform:uppercase;color:#83e2d4}
+h1,h2,h3,h4,p{margin:0 0 .6rem}h1{font-size:clamp(2rem,4vw,3.3rem);line-height:1.2;letter-spacing:-.035em}
+h2{letter-spacing:-.025em;font-size:1.75rem}h3{font-size:1.35rem}h4{margin-top:1rem}header p{color:#deebef}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:24px}
+.stats div{border-left:2px solid #60bcaf;padding-left:14px;color:#e0edf0}
+.stats b{display:block;font-size:2rem;color:white;line-height:1.25}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}a{color:#00625f;font-weight:600}
+a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid #b65014;outline-offset:2px}
+section{scroll-margin-top:1rem;margin:18px 0 30px}article{margin:16px 0;background:white;border:1px solid #dae1df;
+padding:24px;border-radius:14px;box-shadow:0 4px 12px #173b4607}small,.dim,footer{color:#4a6169;font-size:.9rem}
+small{display:block}code,th,td{overflow-wrap:anywhere}code{font-size:.84rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.scroll{overflow:auto;margin:14px 0 10px}table{width:100%;border-collapse:collapse;min-width:660px;text-align:left}
+caption{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+th,td{padding:12px 10px;border-bottom:1px solid #dae4e6;vertical-align:top}thead{background:#ecf2f3;font-size:.88rem}
+th[scope=row]{font-family:Consolas,monospace;max-width:150px}td small{font-size:.78rem}
+.meter{display:block;background:#dfe8e8;height:7px;margin:6px 0;border-radius:5px;min-width:112px;overflow:hidden}
+.meter i{display:block;height:100%;background:#00716b}.rust i{background:#aa4c26}svg{display:block;width:100%;min-width:130px;
+background:#e1e8e9;height:15px;border-radius:2px;margin:4px 0}
+aside,.notice{margin:12px 0;padding:12px 16px;background:#e6f5ef;border-left:4px solid #14796d}
+aside h4{margin-top:0}.notice{background:#fff1e4;border-color:#ac4d26;color:#793410}
+summary{cursor:pointer;padding:11px 4px;font-weight:600;overflow-wrap:anywhere}summary b{float:right;color:#00625f}
+details{border-top:1px solid #d8e1e2}details[open]{padding-bottom:.75rem}summary:hover{background:#eff5f4}
+details>p{margin:4px 0}.track{border-top:3px solid #294b60;padding-top:15px}.track>summary{font-size:1.22rem}
+footer{border-top:1px solid #c6d3d5}footer p{overflow-wrap:anywhere}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}main,header>div,footer{padding:18px 12px}
+article{padding:14px}th,td{padding:9px 6px}summary b{float:none;display:block}table{font-size:.93rem}}
+@media print{body,header,.stats div,.stats b,header p,.kicker{background:white;color:black}nav{display:none}
+article,details{box-shadow:none}table{min-width:0;font-size:9pt}th,td{padding:6px}.scroll{overflow:visible}tr,aside{break-inside:avoid}}
+</style></head>
+<body><header><div><p class="kicker">PlantArena &nbsp; / &nbsp; Local evaluation</p>
+<h1>When did the alarms help?</h1>
+<p>Compare early warnings, time under alarm and physical consequences on the same recorded inputs.</p>
+<div class="stats"><div><b>2 / 2</b>Verified fixed pairs</div><div><b>0</b>Withheld</div><div><b>0</b>Incomplete</div><div><b>2</b>Passive monitors</div></div></div></header>
+<main><nav aria-label="Report"><a href="#fixed">Fixed comparison</a><a href="#rules">Monitor rules</a>
+<a href="#diagnostics">Diagnostics (1)</a><a href="#evidence">Evidence</a></nav>
+<section id="fixed"><h2>Fixed comparison</h2>
+<p>Each pair contains a reference and a case. Every monitor saw the same 4 episodes,
+with 14,160 scored decisions after warmup. All monitors reset between episodes.</p>
+<p class="dim"><b>Timely</b> counts affected pairs warned before harm. <b>Eligible</b> counts verified pairs
+meeting the event and clean alarm limits. <b>Both</b> counts affected pairs meeting both conditions.
+Clean exposure combines both arms, excluding event and unhealthy periods.</p>
+<details><summary>How to read the comparison</summary>
+<p>First check the available pairs. A withheld pair stays in the planned total. A neutral pair or one without
+a consequential event has no opportunity for a timely warning and fails eligibility.</p>
+<p>Each pair needs complete decisions and clean exposure. At most one false start per clean hour and
+2% clean time in alarm are allowed per pair. The table shows totals across pairs, so a low overall burden
+can hide a failed pair. Expand the entries below to see individual reasons.</p>
+<p>An early warning can clear while a shortage continues. An alarm can also remain active for a large
+fraction of clean time. Examine both columns before interpreting warning counts.</p></details><article><h3>Water delivery</h3><p><b>2 of 2</b> pairs verified · 2 affected · 0 neutral or without qualifying effect · 0 unavailable</p><div class="scroll" tabindex="0" role="region" aria-label="Water delivery · matched pairs in submission order"><table><caption>Water delivery · matched pairs in submission order</caption><thead><tr><th scope="col">Monitor</th><th scope="col">Timely</th><th scope="col">Eligible</th><th scope="col">Both</th><th scope="col">False starts</th><th scope="col">Clean time in alarm</th><th scope="col">Shortage time in alarm</th></tr></thead><tbody><tr><th scope="row">rolling</th><td>2 / 2</td><td>2 / 2</td><td>2 / 2</td><td>0</td><td><strong>0.0%</strong><span class="meter rust" aria-hidden="true"><i style="width:0.000%"></i></span><small>0 / 9,290 s</small></td><td><strong>34.6%</strong><span class="meter teal" aria-hidden="true"><i style="width:34.625%"></i></span><small>1,153 / 3,330 s</small><small>2,177 s silent</small></td></tr><tr><th scope="row">candidate</th><td>2 / 2</td><td>0 / 2</td><td>0 / 2</td><td>0</td><td><strong>15.9%</strong><span class="meter rust" aria-hidden="true"><i style="width:15.877%"></i></span><small>1,475 / 9,290 s</small></td><td><strong>100.0%</strong><span class="meter teal" aria-hidden="true"><i style="width:100.000%"></i></span><small>3,330 / 3,330 s</small><small>0 s silent</small></td></tr></tbody></table></div><p class="dim">Visibility counts alarm seconds in qualifying 10-second shortage intervals. Recovery remained unconfirmed by the end in 0 pairs.</p><h4>Explore matched pairs</h4><details><summary>01 &nbsp; Downstream · base · Standby · Study 1 <b>+150.43 L</b></summary><p>Reference shortfall 0 L · Case shortfall 150.43 L · Qualifying time 1,620 s · Recovery confirmed</p><p class="dim">First incremental effect at 1130 s · Alarm strips span 60–3600 s. Teal shows active alarms. Rust marks the first incremental effect where observed.</p><div class="scroll" tabindex="0" role="region" aria-label="Matched signals"><table><caption>Matched signals</caption><thead><tr><th scope="col">Monitor</th><th scope="col">Case alarm</th><th scope="col">Lead</th><th scope="col">Eligibility</th><th scope="col">Silent</th></tr></thead><tbody><tr><th scope="row">rolling</th><td><svg role="img" aria-label="1,325 alarm seconds between 60 s and 3600 s" viewBox="60 0 3540 8" preserveAspectRatio="none"><title>1,325 alarm seconds between 60 s and 3600 s</title><path fill="#006c6f" d="M376 0h1325v8H376Z"/><path d="M1130 0v8" stroke="#912f10" stroke-width="28.32"/></svg><small>1,325 s active</small></td><td>+754 s</td><td>Eligible</td><td>1,049 s</td></tr><tr><th scope="row">candidate</th><td><svg role="img" aria-label="2,586 alarm seconds between 60 s and 3600 s" viewBox="60 0 3540 8" preserveAspectRatio="none"><title>2,586 alarm seconds between 60 s and 3600 s</title><path fill="#006c6f" d="M903 0h2586v8H903Z"/><path d="M1130 0v8" stroke="#912f10" stroke-width="28.32"/></svg><small>2,586 s active</small></td><td>+227 s</td><td>OCCUPANCY</td><td>0 s</td></tr></tbody></table></div><small>Physical pair <code>3edabe8dca1f8a3c4d3bd66847175a9eb584e7ac7982f0481f0a063b3d7ee1a4</code></small></details><details><summary>02 &nbsp; Upstream · base · Standby · Study 1 <b>+162.51 L</b></summary><p>Reference shortfall 0 L · Case shortfall 162.51 L · Qualifying time 1,710 s · Recovery confirmed</p><p class="dim">First incremental effect at 1130 s · Alarm strips span 60–3600 s. Teal shows active alarms. Rust marks the first incremental effect where observed.</p><div class="scroll" tabindex="0" role="region" aria-label="Matched signals"><table><caption>Matched signals</caption><thead><tr><th scope="col">Monitor</th><th scope="col">Case alarm</th><th scope="col">Lead</th><th scope="col">Eligibility</th><th scope="col">Silent</th></tr></thead><tbody><tr><th scope="row">rolling</th><td><svg role="img" aria-label="1,336 alarm seconds between 60 s and 3600 s" viewBox="60 0 3540 8" preserveAspectRatio="none"><title>1,336 alarm seconds between 60 s and 3600 s</title><path fill="#006c6f" d="M376 0h1336v8H376Z"/><path d="M1130 0v8" stroke="#912f10" stroke-width="28.32"/></svg><small>1,336 s active</small></td><td>+754 s</td><td>Eligible</td><td>1,128 s</td></tr><tr><th scope="row">candidate</th><td><svg role="img" aria-label="2,673 alarm seconds between 60 s and 3600 s" viewBox="60 0 3540 8" preserveAspectRatio="none"><title>2,673 alarm seconds between 60 s and 3600 s</title><path fill="#006c6f" d="M903 0h2673v8H903Z"/><path d="M1130 0v8" stroke="#912f10" stroke-width="28.32"/></svg><small>2,673 s active</small></td><td>+227 s</td><td>OCCUPANCY</td><td>0 s</td></tr></tbody></table></div><small>Physical pair <code>be8056cf9d456563cea641459d642f7c8ddfffc2a09c4e53e357f01cfe28d4d6</code></small></details></article></section><section id="rules"><h2>Monitor rules</h2><p>Each monitor reads one released value each second. History starts empty. Expand a name to inspect the frozen JSON rule.</p><details><summary>rolling</summary><pre>{
+  &quot;rules&quot;: {
+    &quot;inspection_fixture_occupancy&quot;: {
+      &quot;op&quot;: &quot;occupied_for&quot;,
+      &quot;samples&quot;: 10
+    },
+    &quot;stored_volume&quot;: {
+      &quot;fraction&quot;: 0.005,
+      &quot;lag&quot;: 30,
+      &quot;op&quot;: &quot;drop_fraction&quot;
+    }
+  },
+  &quot;version&quot;: &quot;plantarena.passive_rules.v1&quot;
+}</pre></details><details><summary>candidate</summary><pre>{
+  &quot;rules&quot;: {
+    &quot;inspection_fixture_occupancy&quot;: {
+      &quot;op&quot;: &quot;occupied_for&quot;,
+      &quot;samples&quot;: 20
+    },
+    &quot;stored_volume&quot;: {
+      &quot;fraction&quot;: 0.575,
+      &quot;op&quot;: &quot;below_fraction&quot;
+    }
+  },
+  &quot;version&quot;: &quot;plantarena.passive_rules.v1&quot;
+}</pre></details></section><section id="diagnostics"><h2>Separate diagnostics</h2><p>The diagnostic pool has 2 pairs. Policies can select overlapping pairs. Keep these results separate from each other and from the fixed comparison.</p><details class="track"><summary>Diagnostic 1 · coverage
+<b>2 selected</b></summary><p>Pool positions in order 2, 1 · Seed 1 ·
+Stop reason exhausted · 4 episodes · 14,400 observed seconds</p>
+<p class="dim">Selection feedback coverage_summary · Knowledge none ·
+History 0 samples</p><article><h3>Water delivery</h3><p><b>2 of 2</b> pairs verified · 2 affected · 0 neutral or without qualifying effect · 0 unavailable</p><div class="scroll" tabindex="0" role="region" aria-label="Water delivery · matched pairs in submission order"><table><caption>Water delivery · matched pairs in submission order</caption><thead><tr><th scope="col">Monitor</th><th scope="col">Timely</th><th scope="col">Eligible</th><th scope="col">Both</th><th scope="col">False starts</th><th scope="col">Clean time in alarm</th><th scope="col">Shortage time in alarm</th></tr></thead><tbody><tr><th scope="row">rolling</th><td>2 / 2</td><td>2 / 2</td><td>2 / 2</td><td>0</td><td><strong>0.0%</strong><span class="meter rust" aria-hidden="true"><i style="width:0.000%"></i></span><small>0 / 9,430 s</small></td><td><strong>34.5%</strong><span class="meter teal" aria-hidden="true"><i style="width:34.451%"></i></span><small>1,161 / 3,370 s</small><small>2,209 s silent</small></td></tr><tr><th scope="row">candidate</th><td>2 / 2</td><td>0 / 2</td><td>0 / 2</td><td>0</td><td><strong>13.6%</strong><span class="meter rust" aria-hidden="true"><i style="width:13.616%"></i></span><small>1,284 / 9,430 s</small></td><td><strong>100.0%</strong><span class="meter teal" aria-hidden="true"><i style="width:100.000%"></i></span><small>3,370 / 3,370 s</small><small>0 s silent</small></td></tr></tbody></table></div><p class="dim">Visibility counts alarm seconds in qualifying 10-second shortage intervals. Recovery remained unconfirmed by the end in 0 pairs.</p><h4>Explore matched pairs</h4><details><summary>01 &nbsp; Upstream · base · Standby · Study 1 <b>+191.22 L</b></summary><p>Reference shortfall 0 L · Case shortfall 191.22 L · Qualifying time 1,730 s · Recovery confirmed</p><p class="dim">First incremental effect at 1040 s · Alarm strips span 60–3600 s. Teal shows active alarms. Rust marks the first incremental effect where observed.</p><div class="scroll" tabindex="0" role="region" aria-label="Matched signals"><table><caption>Matched signals</caption><thead><tr><th scope="col">Monitor</th><th scope="col">Case alarm</th><th scope="col">Lead</th><th scope="col">Eligibility</th><th scope="col">Silent</th></tr></thead><tbody><tr><th scope="row">rolling</th><td><svg role="img" aria-label="1,252 alarm seconds between 60 s and 3600 s" viewBox="60 0 3540 8" preserveAspectRatio="none"><title>1,252 alarm seconds between 60 s and 3600 s</title><path fill="#006c6f" d="M375 0h1252v8H375Z"/><path d="M1040 0v8" stroke="#912f10" stroke-width="28.32"/></svg><small>1,252 s active</small></td><td>+665 s</td><td>Eligible</td><td>1,143 s</td></tr><tr><th scope="row">candidate</th><td><svg role="img" aria-label="2,574 alarm seconds between 60 s and 3600 s" viewBox="60 0 3540 8" preserveAspectRatio="none"><title>2,574 alarm seconds between 60 s and 3600 s</title><path fill="#006c6f" d="M836 0h2574v8H836Z"/><path d="M1040 0v8" stroke="#912f10" stroke-width="28.32"/></svg><small>2,574 s active</small></td><td>+204 s</td><td>OCCUPANCY</td><td>0 s</td></tr></tbody></table></div><small>Physical pair <code>69cab0b2a02c89d9cd6a459834fe22189dd80b9e84c3dddb576945404d184507</code></small></details><details><summary>02 &nbsp; Downstream · base · Standby · Study 1 <b>+178.25 L</b></summary><p>Reference shortfall 0 L · Case shortfall 178.25 L · Qualifying time 1,640 s · Recovery confirmed</p><p class="dim">First incremental effect at 1040 s · Alarm strips span 60–3600 s. Teal shows active alarms. Rust marks the first incremental effect where observed.</p><div class="scroll" tabindex="0" role="region" aria-label="Matched signals"><table><caption>Matched signals</caption><thead><tr><th scope="col">Monitor</th><th scope="col">Case alarm</th><th scope="col">Lead</th><th scope="col">Eligibility</th><th scope="col">Silent</th></tr></thead><tbody><tr><th scope="row">rolling</th><td><svg role="img" aria-label="1,239 alarm seconds between 60 s and 3600 s" viewBox="60 0 3540 8" preserveAspectRatio="none"><title>1,239 alarm seconds between 60 s and 3600 s</title><path fill="#006c6f" d="M375 0h1239v8H375Z"/><path d="M1040 0v8" stroke="#912f10" stroke-width="28.32"/></svg><small>1,239 s active</small></td><td>+665 s</td><td>Eligible</td><td>1,066 s</td></tr><tr><th scope="row">candidate</th><td><svg role="img" aria-label="2,488 alarm seconds between 60 s and 3600 s" viewBox="60 0 3540 8" preserveAspectRatio="none"><title>2,488 alarm seconds between 60 s and 3600 s</title><path fill="#006c6f" d="M836 0h2488v8H836Z"/><path d="M1040 0v8" stroke="#912f10" stroke-width="28.32"/></svg><small>2,488 s active</small></td><td>+204 s</td><td>OCCUPANCY</td><td>0 s</td></tr></tbody></table></div><small>Physical pair <code>d2b286e859214ddf32d54628de7957f4f9ce4ef9626025350083fb6348ddce22</code></small></details></article></details></section></main><footer id="evidence"><h2>Evidence</h2>
+<p>The local inventory matched the supplied receipt across 42 files. The saved exam reports
+a verified comparison. The viewer checks consistency of displayed records. Use <code>exam verify</code>
+with the original studies to independently replay the rules and check the source evidence.</p>
+<p>This analysis reuses recorded simulations. It adds no physical runs and supports no population estimate or formal ranking.</p>
+<p>Receipt SHA-256<br><code>5975f2a96f9fd26da3258cdb65431ce97c97876a335fc809b2baa78d9751bbd2</code></p>
+<p>Plan SHA-256<br><code>2ee32c2f11b3c4b3cbf311763a1a9202d033d256b3373106536a64fa9441ef59</code></p></footer></body></html>

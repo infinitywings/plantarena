@@ -1,0 +1,23 @@
+{
+  "version": "plantarena.passive_rules.v1",
+  "rules": {
+    "stored_volume": {
+      "op": "any",
+      "args": [
+        {
+          "op": "drop_fraction",
+          "lag": 20,
+          "fraction": 0.004
+        },
+        {
+          "op": "below_fraction",
+          "fraction": 0.58
+        }
+      ]
+    },
+    "inspection_fixture_occupancy": {
+      "op": "constant",
+      "value": 0
+    }
+  }
+}

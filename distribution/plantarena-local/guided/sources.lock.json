@@ -1,0 +1,13 @@
+{
+  "overlay_sha256_lf": {
+    "START_HERE.md": "f7360c3d86c88aab39655188388a4f1ff3800897b8acf5c22b4540082c78f5c9",
+    "setup/guided_water.py": "615383f52a3c350432c0e927c5422c5c846a026ea4eb47019087f3d8f9d0414f",
+    "setup/plantarena.py": "738f0492264ef1bffb5a41920977ab7e654b36a57e7fce916908699099fad6c1",
+    "sim/profile_demo/guided_handoff.py": "4ad34b9661b33b80997bbda262428fb8e006ec5d8170f7da7b739e1ce4daeac3",
+    "sim/profile_demo/guided_report.py": "dfcc076962a415d571ee293ec45235f83ef4b1a6dd681ec8419164d05ed5ed93",
+    "sim/profile_demo/guided_review.py": "a9560e7e66df75a8569dd322fe62d030f2808540bc4c4872c664dbc1ce9f9490"
+  },
+  "parent_bundle_sha256": "ed341597acf94503c7a4c1099c43bbe0adca9b9315c10f5f7d66fa718df6e735",
+  "parent_sources_sha256": "399279e00724d8d414566b2ff0ff7c2a2c68f2fd7a89cca6a74bcb663d006b2b",
+  "version": "plantarena.guided.source.v1.1"
+}

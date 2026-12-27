@@ -1,0 +1,18 @@
+{
+  "exact_inputs": 128,
+  "git": "3216aa9324e9a4a59d5dd74819da8a2b6bb28c7b",
+  "git_modes": {
+    "exact": 66,
+    "crlf": 57
+  },
+  "generated": 5,
+  "source_bytes": 2259247,
+  "plan_sha256": "94ed90d23d113e8fe8ca313db26e95b1bb09e4e261c4ae3691ec4a6e7bdfd9c0",
+  "manifest_sha256": "c5f20e8539bd237e91e58875a99c798ffed6bdfef52d13c35833e6422f1d2318",
+  "simulation_started": false,
+  "native_runtime_installed": false,
+  "whole_testbed_qualified": false,
+  "inventory_sha256": "8e60a141d8da3ded18c7a7f2b292c48f16531c2eadb9b020429c14fa94cd8102",
+  "reader_sha256": "118866f7ef9342b492c3877656ef1f8eefafced04982e7c81b0c9fc8c3ec45cc",
+  "verified": true
+}

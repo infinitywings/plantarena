@@ -1,0 +1,30 @@
+{
+  "id": "G1-recovery-control-v2",
+  "parent_gate": "12f4540682dcd154d997172266e1eb830e9ccfbd09c716ba99f31520e94509ea",
+  "v1_build": "34516cde6aabf915c2005bbdb06ca0f5d4eea28ec20df2f80700472ea78545dc",
+  "observed_basis": {
+    "through_s": 846.4,
+    "measured_threshold_crossings": 314,
+    "command_edge_s": 200.1999999999972,
+    "clock_tolerance_s": 1e-7
+  },
+  "intervention": {
+    "condensate_pump": "At each 0.2 s sample, start at 1.16 kg and stop at 1.02 kg. Keep independent 4.8 kg receiving limit and trip.",
+    "first_fill_scan": 1000,
+    "minimum_settle_scans": 25,
+    "minimum_cooling_scans": 40,
+    "minimum_tail_scans": 30,
+    "decision_clock": "Integer scan since simulation start. Preserve physical times, derive start stamps from integral scan count. Expose sampled readings independently."
+  },
+  "rationale": "A 140 g hysteresis interval is over 80 full-rate scan increments. At the nominal 8 g/s it permits at least 17.5 s of operation in the absence of new condensate. Initiation at 1.16 kg remains inside the 10 L vessel. Different phase pressure and delivery timing are experimental outcomes. Preserve failed runs and the unaltered first control.",
+  "simulation": {
+    "solver": "dassl",
+    "stop_s": 7200,
+    "scan_s": 0.2,
+    "tolerance": 1e-9,
+    "wall_timeout_s": 7200,
+    "log_mode": "default without profiling",
+    "case_design": "Retain all four original cases and all gates. Equal horizons, controls, tolerances, public observations and original no-credit criterion. Nominal and refined maximum steps are separate."
+  },
+  "decision": "No retrospective carryover of v1 evidence. Reject all physical labels on shortened or timed-out arms. No production admission."
+}

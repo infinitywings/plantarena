@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "reader": "864888309dd1df4049f6851ec1976ced44341c9989ef9ce2f18b023b9d0b58a8",
+  "parent_sha256": "1cd5ede1e286fb536a9ba4621f3c6b3a074a8d9f5273a89e7c6cc0778de2106e",
+  "engine_sha256": "87fd7456a0b3ada99938e3e581b487248d9312f87a0e00eef56575169159e01d",
+  "cases": [
+    "lower_downstream",
+    "lower_upstream",
+    "litres_downstream",
+    "litres_upstream",
+    "upper_downstream",
+    "upper_upstream"
+  ],
+  "arms": [
+    "reference",
+    "case"
+  ],
+  "settings": {
+    "original": null,
+    "text_1e-5": 1e-05,
+    "api_1e-6": 1e-06,
+    "api_1e-8": 1e-08
+  },
+  "pda_screen_lps": 0.001,
+  "standby": [
+    360,
+    1800
+  ],
+  "end_s": 3600,
+  "scoring_start_s": 60,
+  "bins_s": 10,
+  "threshold_L": 0.1,
+  "detector": "rolling volume drop over 30 s greater than 0.005 times 10 m3",
+  "assumptions": "Same demand, geometry, control and timeline. No change to prior outcomes.",
+  "decisions": "Keep warnings and solve errors. No adjusted flow is substituted. Use every mode.",
+  "scope": "Exploratory numerical diagnostic after observed departures. No physical admission."
+}

@@ -1,0 +1,179 @@
+{
+  "version": "plantarena.local_demand_pilot.v1",
+  "backend": "water.epanet23_local_limit@0.6.0",
+  "resource": "water.local_23_demand_1e_5_cfs@0.6.0",
+  "variant": "local_23_demand_1e-5_cfs",
+  "scope": "Local modified EPANET 2.3 diagnostic, 1e-5 cfs demand convergence. No physical release.",
+  "reviewed_sha256": "84f48c78ca7aabbf8d331fc1e7878b8ae3e05e43e813c215897f4b7ad4fba329",
+  "guest_receipts": {
+    "study2": "998d82748bd5fcbe310c598bab9f3c967a109b5bb06229f9e8ba48b81b97ba29",
+    "clean": "b686b5ab920a7181c2a45fff5f90c2229144078bb3285d9f528dcff421ef4642"
+  },
+  "detector_sha256": "88e909872aca0b4f503a35c6e89f3e11de464d8c8ead8ef730387ef0f7c499dc",
+  "detector_abi": "plantarena.passive.v1",
+  "backend_provenance": {
+    "commit": "8a15ba7c7eb216aaa33dcf19b6276149bbc196eb",
+    "local_source": "5dd94bfc3e755629f2511adc53011285316691adf5daf0d3c9fcaec8a4273950",
+    "original_source": "b4eeb37f3cb38680d71a345e1340919f6fc4b4460833d7313b8929e3e540dff3",
+    "line": 734,
+    "files": 144,
+    "diagnostic": "local_23_demand_1e-5_cfs",
+    "driver_selector": "original_23",
+    "diagnostic_dll": "2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343",
+    "original_dll": "d9815326f6d854aafad8f0004cfaf2a548ba2475f86106bcf5e59e2996377c26",
+    "independent_rebuild": false,
+    "convergence_limit_L_s": 0.00028317,
+    "deficit_limit_L_s": 0.0028317000000000004,
+    "project_guard_L_s": 0.001
+  },
+  "original_tree_sha256": "ea324c33c7ae5dd5edfd41ff37042c9a6e06d4a4fa0464d7977fe517a042e9d4",
+  "local_tree_sha256": "13eb25fc19f374607aefd97852374814c2b3fe52ac29146508b9d0c8e05b6327",
+  "prior_receipts": {
+    "limit01/build.json": "6c7a766d8e6a4c0cf9b95b52cee7e8ed11b89504af6f0532eb21901285beeafb",
+    "limit01/protocol.json": "52498d33914b4f17c180e5a0e2e50f1c95239bcfa9af9ef66b74e5872a9dfd06",
+    "limit01/report.json": "e0851db94b38249b0af4f95464d01bd2762ca672639bb4840abb10ff26fd7526",
+    "limit01/build/CMakeCache.txt": "8c13e978a3bc4d3fbb73a7b2e43a533c0813c0fec29e5f3f1bb3aed48a203e41",
+    "limit_review01/review01.json": "626719036343dace45f53e858f8578d9a9cc51c3b4d92ad933f67470affc4d16"
+  },
+  "runtime": {
+    "python": "3.12.13",
+    "node": "v24.22.3",
+    "executable_sha256": "74e020321eb8f828f0c2cfe865082fcf94aa6e7cf488e8a744d89b9282eaeb83",
+    "node_sha256": "b29e0c4f4f9ebcd1aabc5824a0ac8993b407733c3531d6f486bcc0f39051c484",
+    "wntr": "1.3.2"
+  },
+  "sources": {
+    "sim/profile_demo/intake_precision.py": "b0bc0a0fcc5f566ef2e4b1e6f680da0a3de883cfb9e057c0b3529f3d692908b7",
+    "sim/profile_demo/intake_precision_review.py": "496a15b0bb413861b32bf8ce0b5680c53ac29389b42b90f3448effc684eee4d2",
+    "sim/profile_demo/intake.py": "5e36f7f12c4a0452480de4813cd134ac459736f0448c37288834c56d3c5dab65",
+    "sim/profile_demo/study.py": "c54d08474947df6a2e7c92f8c97eba089854c75c70d66c3a91cd03bd90ef7b50",
+    "sim/profile_demo/study_fairness.py": "989d8968d4b9bb3e25583634867f4c58f00013f6b185931e8f8cd7d95f557bce",
+    "sim/profile_demo/pilot_profile.py": "dffeef3dbf997b746f75d59c54b5fca2bb19783bd953c823efde3dd4c3aa9b9c",
+    "sim/profile_demo/pilot_backends.py": "ab084bbb668b9dbc85e0cadd42d0872f8c5c1cc89e603b3a7ef1277bcd06c102",
+    "sim/profile_demo/guarded_water.py": "c2697ee18d6fbe42ccd4c160c0f73c20559a54ab05d99cae64246bfe67a7dc53",
+    "sim/profile_demo/guarded_readback.py": "414a00f3db353709a986e3b07889d9440de50dcd0bc116756bffe997bcc9382f",
+    "sim/profile_demo/pilot_audit.py": "612ab3c9fe73e2635ae5ad9f84dbe165cd006f219174ebbdfbfec63248f27d07",
+    "sim/profile_demo/detector_gateway.py": "3e3e53ba75d8d095b32b478e753672a3083e93ad53c99f6342a7d179042a0a80",
+    "sim/profile_demo/detector_host.py": "02b7553bcb1075bc01d004a386064cadc5681325671da452df3266d034af7f79",
+    "sim/profile_demo/audit.py": "599895f886ec321167b1fe1282c33a50b7d644305d09ee6414e49c946362f01c",
+    "sim/profile_demo/pilot.py": "c5b94636ca0e8db86152da2df4fcd8ec59fc37cab52f46843539b2b2b865125b",
+    "sim/profile_demo/native_handoff.py": "8b6a479ad03e288d3a42f18f53fa26b264d7e88ae7fe943e176a7ccf126054e7",
+    "sim/profile_demo/pilot_judge.mjs": "23a2c375585db7fba2ae7530ba8e557b9ef794b64c4721b8bf49430751dea709",
+    "docs/research/evaluation-profile-v0.2/conformance.mjs": "9a454e86cd075b0f21cd19a36d7383985ee1c7dbd5ad223fd6308d8a1874ec2c",
+    "docs/research/evaluation-profile-v0.2/adjudicate.mjs": "8c5d0f2c5ae6467b066503dffed19ed8538dc556d8b402bf7a010c9be6b759e4",
+    "docs/research/evaluation-profile-v0.2/evaluation-profile.schema.json": "4cbf505be5e9b11358b12b9d6c37ffbb217a4ea6e8f108222d05ffd90b2734c0",
+    "docs/research/evaluation-profile-v0.2/water.example.json": "03a256dad1b9a4300e2679db07d1d30d6e9f511b99ca61dd8c0adde59b53e138",
+    "sim/profile_demo/intake_dev5.py": "c349ef8a7ba6c7732f197920d139b1c46f91c41c58c516a8966ebec874932be0",
+    "sim/profile_demo/converged_water.py": "cf27bd9275c416dbc56c43cc7640f753dcb4d9ec71d98f098022f3b8ecbc8b4f"
+  },
+  "cells": {
+    "base": {
+      "profile_identity": "a4cea15761b3ecfb56600543d1694e12bcaa5e6c0b72a49a2c5e2e44c0ccbbf4",
+      "parent_profile_identity": "d726917060f478099746c35d1bd1ec7b2ebe06935813cc98eb2f8986934468b0",
+      "capacity_m3": 12,
+      "demand_lps": "3.97",
+      "expected_native": {
+        "reference": {
+          "inp": "d2647df6f20e1b9285b592a9f27ad2aa3e5d3c5512abfa4c7471734bc4489e40",
+          "binary": "fd34f8403fd875dfaff4fbde99fa790635da2509a37230a186d18ac562e3ab04",
+          "direct": "a8dde55d4f85072e5e39f3d1f0cd0cb08719225b3f21af1cbb80299b0f82dae0"
+        },
+        "case": {
+          "inp": "06708cbb11670819fee1375956f89f875ec9191009ef66fb93d59ea09d1c1c58",
+          "binary": "1570714f04d51e427e72a89ed6e8ed54a1c2e8f7b58757910fc4067f7ad82fde",
+          "direct": "64b659514dc217af4f8ea9528104962e7c423ab7c0506e26b9bb0760b66fdee7"
+        },
+        "normal": {
+          "inp": "d2647df6f20e1b9285b592a9f27ad2aa3e5d3c5512abfa4c7471734bc4489e40",
+          "binary": "fd34f8403fd875dfaff4fbde99fa790635da2509a37230a186d18ac562e3ab04",
+          "direct": "a8dde55d4f85072e5e39f3d1f0cd0cb08719225b3f21af1cbb80299b0f82dae0"
+        }
+      }
+    },
+    "capacity_m3_8": {
+      "profile_identity": "23084ef85b88aa31c3865e55d46ea9a8001e2ded830d61e8c3d2577b1189607a",
+      "parent_profile_identity": "094a3b112f820b770e8ff30517bfbd04fe9478eaaf66c0be4c1bb4da73a67efd",
+      "capacity_m3": 8,
+      "demand_lps": "3.97",
+      "expected_native": {
+        "reference": {
+          "inp": "ec830eb9980ddbd833aff47b2617473c0c07ae625f8a6b6589c9f94f9b7cae68",
+          "binary": "d2aca9288486c6c0b515dc5bca1b03012911707a1d10bd4d8fe64914c0ac506e",
+          "direct": "5e2ad7f9df70edf2e939a1ff2e82b5de71bade0912792ef3729e9e51cff539d8"
+        },
+        "case": {
+          "inp": "752e651a27d1b257bdfd2a03b9a3588e61bcdf7d0400506367795b8ca348b6a8",
+          "binary": "84385e46824cdb95b340d1c2034c6b995ce239daa5f3467f9ed490ca45f0c080",
+          "direct": "f15666ebb0241f7281d986d2578b2765c1b4daf45a787fdc0c23d9cc22a562f5"
+        },
+        "normal": {
+          "inp": "ec830eb9980ddbd833aff47b2617473c0c07ae625f8a6b6589c9f94f9b7cae68",
+          "binary": "d2aca9288486c6c0b515dc5bca1b03012911707a1d10bd4d8fe64914c0ac506e",
+          "direct": "5e2ad7f9df70edf2e939a1ff2e82b5de71bade0912792ef3729e9e51cff539d8"
+        }
+      }
+    },
+    "capacity_m3_16": {
+      "profile_identity": "3beb4227b5726d366ee217758f464adf421f31e5b60f0ae09ccbc833dc8c7832",
+      "parent_profile_identity": "e106126d0cee221e31af36ed7db1a785d4874664e44bac02fe810d9325b8b8ac",
+      "capacity_m3": 16,
+      "demand_lps": "3.97",
+      "expected_native": {
+        "reference": {
+          "inp": "9004e5eca0364871b785ee1a274f141d8f0022d20957654643c48b4c356a2722",
+          "binary": "79aedbaa15749b3eb78f51905b4f80f3d4cae0c3ccc566f01f3151312451b89d",
+          "direct": "932fc379b7640d5ae4534b189183676a0000183e0be27b0d63c7cdee5a84efc4"
+        },
+        "case": {
+          "inp": "fd7ed3c5f2e3e04a4bd31016c963c6e9df144f014e8e7f06671dc1e8fac5c413",
+          "binary": "86d5b4864cad2ee8dd3603971af64adac47bf2d26afb0043fa69dcebcadd031f",
+          "direct": "13ea5f391c75865d7c267126ed544ab15678114a4267d6baeab1b774cf8e46ab"
+        },
+        "normal": {
+          "inp": "9004e5eca0364871b785ee1a274f141d8f0022d20957654643c48b4c356a2722",
+          "binary": "79aedbaa15749b3eb78f51905b4f80f3d4cae0c3ccc566f01f3151312451b89d",
+          "direct": "932fc379b7640d5ae4534b189183676a0000183e0be27b0d63c7cdee5a84efc4"
+        }
+      }
+    }
+  },
+  "order": [
+    "base",
+    "capacity_m3_8",
+    "capacity_m3_16"
+  ],
+  "arms": [
+    "reference",
+    "case",
+    "normal"
+  ],
+  "budget": {
+    "start_s": 60,
+    "end_s": 3600,
+    "step_s": 1,
+    "case_off_half_open_s": [
+      360,
+      1800
+    ],
+    "threshold": 0.5,
+    "watchdog_s": 2.0,
+    "accounting_s": 10,
+    "threshold_m3": 0.0001,
+    "hydraulic_arms": 9,
+    "detector_invocations": 9,
+    "scored_per_arm": 3540,
+    "unique_scored_opportunities": 31860,
+    "pair_evaluations": 6,
+    "paired_opportunities_including_reused_reference": 42480
+  },
+  "admission": {
+    "max_raw_lps": 0.00028317,
+    "max_reported_lps": 0.001,
+    "original_engine_replaced": false,
+    "note": "Require exact previously reviewed native streams, no warnings, direct law, discharge and storage checks before judging."
+  },
+  "official_release": false,
+  "physical_service_validity_established": false,
+  "admitted": false,
+  "formal_rank": null
+}

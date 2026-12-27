@@ -1,0 +1,63 @@
+test_bad_scores_and_forged_repair (__main__.Secondary.test_bad_scores_and_forged_repair) ... ERROR
+test_candidate_and_both_channels (__main__.Secondary.test_candidate_and_both_channels) ... ok
+test_forward_alarm_merging_and_floor_edge (__main__.Secondary.test_forward_alarm_merging_and_floor_edge) ... ok
+test_fresh_minimal_checkout (__main__.Secondary.test_fresh_minimal_checkout) ... FAIL
+test_independent_recomputation_no_monitor (__main__.Secondary.test_independent_recomputation_no_monitor) ... ERROR
+test_plan_tamper_and_exclusive_creation (__main__.Secondary.test_plan_tamper_and_exclusive_creation) ... ok
+test_refuse_preview_and_changed_physical_labels (__main__.Secondary.test_refuse_preview_and_changed_physical_labels) ... ok
+test_repeated_inputs_and_denominators (__main__.Secondary.test_repeated_inputs_and_denominators) ... ok
+test_tick_rounding_and_equality (__main__.Secondary.test_tick_rounding_and_equality) ... ok
+
+======================================================================
+ERROR: test_bad_scores_and_forged_repair (__main__.Secondary.test_bad_scores_and_forged_repair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\CPS\tests\test_recorded_handoff_diagnostic.py", line 127, in test_bad_scores_and_forged_repair
+    file, pin, folder, receipt = self.trial()
+                                 ^^^^^^^^^^^^
+  File "D:\CPS\tests\test_recorded_handoff_diagnostic.py", line 106, in trial
+    receipt = d.run(checked, pin, folder)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CPS\setup\diagnose_recorded_handoffs.py", line 321, in run
+    result = evaluate(plan, signals, pin, folder)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CPS\setup\diagnose_recorded_handoffs.py", line 307, in evaluate
+    require(0 < elapsed <= BUDGET['host_wall_s']*10**9, 'Host wall budget exceeded')
+  File "D:\CPS\setup\diagnose_recorded_handoffs.py", line 51, in require
+    raise ValueError(message)
+ValueError: Host wall budget exceeded
+
+======================================================================
+ERROR: test_independent_recomputation_no_monitor (__main__.Secondary.test_independent_recomputation_no_monitor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\CPS\tests\test_recorded_handoff_diagnostic.py", line 110, in test_independent_recomputation_no_monitor
+    args = self.trial()
+           ^^^^^^^^^^^^
+  File "D:\CPS\tests\test_recorded_handoff_diagnostic.py", line 106, in trial
+    receipt = d.run(checked, pin, folder)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CPS\setup\diagnose_recorded_handoffs.py", line 321, in run
+    result = evaluate(plan, signals, pin, folder)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CPS\setup\diagnose_recorded_handoffs.py", line 307, in evaluate
+    require(0 < elapsed <= BUDGET['host_wall_s']*10**9, 'Host wall budget exceeded')
+  File "D:\CPS\setup\diagnose_recorded_handoffs.py", line 51, in require
+    raise ValueError(message)
+ValueError: Host wall budget exceeded
+
+======================================================================
+FAIL: test_fresh_minimal_checkout (__main__.Secondary.test_fresh_minimal_checkout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\CPS\tests\test_recorded_handoff_diagnostic.py", line 170, in test_fresh_minimal_checkout
+    trial = cli('run', *common, '--output', 'results')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CPS\tests\test_recorded_handoff_diagnostic.py", line 165, in cli
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : b'usage: diagnose_recorded_handoffs.py [-h] {freeze,run,verify} ...\r\ndiagnose_recorded_handoffs.py: error: Host wall budget exceeded\r\n'
+
+----------------------------------------------------------------------
+Ran 9 tests in 9.959s
+
+FAILED (failures=1, errors=2)

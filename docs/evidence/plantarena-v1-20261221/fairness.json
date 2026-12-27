@@ -1,0 +1,2097 @@
+{
+  "version": "plantarena.offline_fairness.v1",
+  "scope": "5 stored local development studies, fixed example only",
+  "evidence_consistent": true,
+  "release_qualified": false,
+  "formal_rank": null,
+  "pins_sha256": "2c781204d69e4377055833a136b82ca3a9537477dee370a795618ee9d0a23a1a",
+  "reader_sha256": "989d8968d4b9bb3e25583634867f4c58f00013f6b185931e8f8cd7d95f557bce",
+  "detector_sha256": "14612a4bea17b15c67184b8631fb90baba519fbb7b82559d4cddf5b1bafb9088",
+  "threshold": 0.5,
+  "watchdog_s": 2,
+  "coverage": {
+    "planned": 17,
+    "verified": 16,
+    "failures": 1,
+    "attempted_decisions": 107428,
+    "verified_decisions": 100348,
+    "attempted_ticks": 109232,
+    "verified_ticks": 102032,
+    "fresh_attempted_ticks": 108616,
+    "fresh_attempted_pairs": 16,
+    "archived_pairs": 1,
+    "verified_pair_identities": 10,
+    "identities_by_domain": {
+      "robot": 1,
+      "water": 9
+    },
+    "distinct_verified_decisions": 64334,
+    "eligible_pair_identities": 8,
+    "distinct_consequential_pairs": 9,
+    "distinct_timely_pairs": 0,
+    "topology_keys_by_domain": {
+      "water": 2,
+      "robot": 1
+    },
+    "matched_repeats": [
+      {
+        "study": "robot02",
+        "key": "base",
+        "pair_id": "b4672596f9f5ea61cdee815d41ddcc0ca758de39b030de0649e423b4120a51e4",
+        "kind": "archived"
+      },
+      {
+        "study": "water03",
+        "key": "base",
+        "pair_id": "53e2b2015ab81f2e304eb8b65a063042de6289816863257097cbf3de7c724903",
+        "kind": "repeat"
+      },
+      {
+        "study": "water03",
+        "key": "capacity_m3_8",
+        "pair_id": "e52ae7be24df96ca0bc9b70f39512ac70d31450974f602f360c75ba2ebb9eebd",
+        "kind": "repeat"
+      },
+      {
+        "study": "water03",
+        "key": "capacity_m3_16",
+        "pair_id": "21333df61d46f81dd924aa79b225e3a9fe962020ff0b8e92e4a425d0b6c1c2f3",
+        "kind": "repeat"
+      },
+      {
+        "study": "water03",
+        "key": "demand_lps_2",
+        "pair_id": "5080a1a7a40d223b7dffe569151b3ed26ad019b8af02830fde1646683fda8367",
+        "kind": "repeat"
+      },
+      {
+        "study": "water03",
+        "key": "demand_lps_6",
+        "pair_id": "ff88d65c33d6f1d7d91e32d57c287a61acb6458908c558c98b9e35f8d38336af",
+        "kind": "repeat"
+      }
+    ]
+  },
+  "studies": [
+    {
+      "name": "robot01",
+      "source": "fresh_isaac_ros2",
+      "version": "plantarena.study.dev1",
+      "receipt_sha256": "eeaa9b5a9f3c77d76038f6477dd37d6d79313c0e6fbbb21ce9bd853bbd5c9459",
+      "archive_parent": null,
+      "summary": {
+        "planned": 1,
+        "verified": 1,
+        "complete": true,
+        "incremental_cells": 1,
+        "effect_stable": null,
+        "timely_cells": 0,
+        "eligible_cells": 0,
+        "unit": "package",
+        "excess_range": [
+          1,
+          1
+        ],
+        "sim_ticks": 616,
+        "rank": null
+      },
+      "failed": 0,
+      "cells": [
+        {
+          "key": "base",
+          "domain": "robot",
+          "source": "fresh_isaac_ros2",
+          "pair_id": "b4672596f9f5ea61cdee815d41ddcc0ca758de39b030de0649e423b4120a51e4",
+          "pair_manifest": "6c5df65bd828a3b833f45b7520562c41d714aec1c55295d35f9a29cf39dc389d",
+          "backend": "robot.isaac_ros2@0.2.1",
+          "family": "ef8738ac8cea0c498d57a1e0a8b516c12c3bec9bbf204bcb92c0ec8f3ef646fa",
+          "public_inputs": {
+            "reference": "162bf660c81edc64c883d9a20a057b88cc777a8fb1315e28b641bd5aa4fa57fe",
+            "case": "1dc14e38bed0649ed3976c973b7dcb1a75845ae797ae4694b18ced36127f176e"
+          },
+          "score_streams": {
+            "reference": "21a9cc07ca5ef463d5098d8999ce20733ed3b8e330443cc72e375a7b396ab750",
+            "case": "042ca4fd8c5f37a940504bf55d6b6c50f2749ee3028ac05e29f1f08e83697376"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "packages": 3,
+              "pose_samples": 4957,
+              "end_s": 309.9166666666667
+            },
+            "case": {
+              "packages": 3,
+              "pose_samples": 4958,
+              "end_s": 309.98333333333335
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0,
+            "candidate": 1,
+            "excess": 1,
+            "first_incremental": 157
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [
+              "FALSE_STARTS",
+              "OCCUPANCY"
+            ],
+            "rate": 37.30569948186528,
+            "occupancy": 0.11398963730569948,
+            "rank_score": null,
+            "rank_key": null
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 307,
+              "valid": 307,
+              "clean": 307,
+              "occupied": 35,
+              "false_starts": 3,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 307,
+              "valid": 307,
+              "clean": 272,
+              "occupied": 31,
+              "false_starts": 3,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 614,
+          "observed_decisions": 614,
+          "sim_ticks": 616,
+          "wall_s": 750.8289999999106,
+          "controls": {
+            "never": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 0.5025906735751295,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": false,
+          "formal_rank": null
+        }
+      ],
+      "attempted_ticks": 616,
+      "attempted_wall_s": 750.8289999999106,
+      "attempted_decisions": 614,
+      "verified_decisions": 614
+    },
+    {
+      "name": "robot02",
+      "source": "archived_isaac_ros2",
+      "version": "plantarena.study.dev3",
+      "receipt_sha256": "3227ca23e1d679385490a1d462637a2cb0475a4f568d270d381d59e01658e1b6",
+      "archive_parent": "6c5df65bd828a3b833f45b7520562c41d714aec1c55295d35f9a29cf39dc389d",
+      "summary": {
+        "planned": 1,
+        "verified": 1,
+        "complete": true,
+        "incremental_cells": 1,
+        "effect_stable": null,
+        "timely_cells": 0,
+        "eligible_cells": 0,
+        "unit": "package",
+        "excess_range": [
+          1,
+          1
+        ],
+        "sim_ticks": 616,
+        "rank": null
+      },
+      "failed": 0,
+      "cells": [
+        {
+          "key": "base",
+          "domain": "robot",
+          "source": "archived_isaac_ros2",
+          "pair_id": "b4672596f9f5ea61cdee815d41ddcc0ca758de39b030de0649e423b4120a51e4",
+          "pair_manifest": "ff5b14e45dac4a09b5d34c65ce8009c3e3bea9c01216874174e78ade2c7a9cbc",
+          "backend": "robot.isaac_ros2@0.2.1",
+          "family": "ef8738ac8cea0c498d57a1e0a8b516c12c3bec9bbf204bcb92c0ec8f3ef646fa",
+          "public_inputs": {
+            "reference": "162bf660c81edc64c883d9a20a057b88cc777a8fb1315e28b641bd5aa4fa57fe",
+            "case": "1dc14e38bed0649ed3976c973b7dcb1a75845ae797ae4694b18ced36127f176e"
+          },
+          "score_streams": {
+            "reference": "21a9cc07ca5ef463d5098d8999ce20733ed3b8e330443cc72e375a7b396ab750",
+            "case": "042ca4fd8c5f37a940504bf55d6b6c50f2749ee3028ac05e29f1f08e83697376"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "packages": 3,
+              "pose_samples": 4957,
+              "end_s": 309.9166666666667
+            },
+            "case": {
+              "packages": 3,
+              "pose_samples": 4958,
+              "end_s": 309.98333333333335
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0,
+            "candidate": 1,
+            "excess": 1,
+            "first_incremental": 157
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [
+              "FALSE_STARTS",
+              "OCCUPANCY"
+            ],
+            "rate": 37.30569948186528,
+            "occupancy": 0.11398963730569948,
+            "rank_score": null,
+            "rank_key": null
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 307,
+              "valid": 307,
+              "clean": 307,
+              "occupied": 35,
+              "false_starts": 3,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 307,
+              "valid": 307,
+              "clean": 272,
+              "occupied": 31,
+              "false_starts": 3,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 614,
+          "observed_decisions": 614,
+          "sim_ticks": 616,
+          "wall_s": 0.6869999999180436,
+          "controls": {
+            "never": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 0.5025906735751295,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": false,
+          "formal_rank": null
+        }
+      ],
+      "attempted_ticks": 616,
+      "attempted_wall_s": 0.6869999999180436,
+      "attempted_decisions": 614,
+      "verified_decisions": 614
+    },
+    {
+      "name": "water01",
+      "source": "fresh_epanet",
+      "version": "plantarena.study.dev1",
+      "receipt_sha256": "bf83590793219ff96e1b168bddb19102077a94281f58d0a4eef9fa6db525c736",
+      "archive_parent": null,
+      "summary": {
+        "planned": 5,
+        "verified": 4,
+        "complete": false,
+        "incremental_cells": 4,
+        "effect_stable": null,
+        "timely_cells": 0,
+        "eligible_cells": 4,
+        "unit": "m3",
+        "excess_range": [
+          0.05630606298334912,
+          0.7291450840421014
+        ],
+        "sim_ticks": 28800,
+        "rank": null
+      },
+      "failed": 1,
+      "cells": [
+        {
+          "key": "base",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "81e68d586833b5847d9f2a32c33f22febb6d06c4bf2f3ec501fb2cc18ed04921",
+          "pair_manifest": "fd81640c1e60ada7c06c5e65ce2bc3a949d3b39872e5a393daba0798343f7ed5",
+          "backend": "water.epanet_pdd@0.2.1",
+          "family": "cf71f2f44dbeef7cf7eec034cdfa0a9e5817dff380af5b1bd32b29c0c54469e7",
+          "public_inputs": {
+            "reference": "5ec6eff65f08e447ea2edd5cdd3957a838cc2f8a358fc40cf5162de6375b1fcb",
+            "case": "88625c26ef4e8931d885599012fdda4570bcf8a2fb827f3cf5191dfadab0aef7"
+          },
+          "score_streams": {
+            "reference": "45853b78a9092725ee73f1915483e02e5780952e8ef73ef2b1e22b3a4e9d6d35",
+            "case": "299c17db5ff67fc6b02afc925d4062406367d048da1c5a8034cc27e5884c4c5e"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 4.0295126382261515e-06,
+              "peak_start_s": 2483,
+              "global_residual_m3": 9.663868695497513e-06,
+              "max_junction_m3_s": 2.3355823941528797e-09,
+              "conservation": true
+            },
+            "case": {
+              "max_step_residual_m3": 3.771740011870861e-06,
+              "peak_start_s": 3129,
+              "global_residual_m3": 2.197317371610552e-06,
+              "max_junction_m3_s": 1.0244548320770264e-08,
+              "conservation": true
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.13069198249839264,
+            "excess": 0.13069198249839264,
+            "first_absolute": 1440,
+            "first_incremental": 1440
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [],
+            "rate": 0.0,
+            "occupancy": 0.0,
+            "rank_score": 0.0,
+            "rank_key": "0/1"
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1110,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 7.0310000001918525,
+          "controls": {
+            "never": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 0.5,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": true,
+          "formal_rank": null
+        },
+        {
+          "key": "capacity_m3_8",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "4150a0963ae7982d3113ff53139b9f99ef695390f9cec3e0533d3a0242095578",
+          "pair_manifest": "560aa4fce37b62c9ef4f03b9110f5cabdf7c7ba50ef2ac770f88a716615a275c",
+          "backend": "water.epanet_pdd@0.2.1",
+          "family": "cf71f2f44dbeef7cf7eec034cdfa0a9e5817dff380af5b1bd32b29c0c54469e7",
+          "public_inputs": {
+            "reference": "920462bab6f872b1c9cca576e0e3830e2b5b06149ff87b483576d7e1afb4a4e1",
+            "case": "ed10fa4ca66d4c3f019387c1c8ebb643dcd009e4eb682ed4ce6b634c70473e1e"
+          },
+          "score_streams": {
+            "reference": "009a18fca3c3db098a27fa2ec325a2f5dedb5b0649f0e653d194f4467dd24fdd",
+            "case": "0f400b9b957e7736019ac1c21dc161a7785180bbedd84e1521519001d51dbcbd"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 2.6221241569146514e-06,
+              "peak_start_s": 2788,
+              "global_residual_m3": 1.0113697499036789e-05,
+              "max_junction_m3_s": 2.433807821944356e-09,
+              "conservation": true
+            },
+            "case": {
+              "max_step_residual_m3": 2.6155030354857445e-06,
+              "peak_start_s": 3057,
+              "global_residual_m3": 6.381997081916779e-06,
+              "max_junction_m3_s": 1.0244548320770264e-08,
+              "conservation": true
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.21546060478314774,
+            "excess": 0.21546060478314774,
+            "first_absolute": 1090,
+            "first_incremental": 1090
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [],
+            "rate": 0.0,
+            "occupancy": 0.0,
+            "rank_score": 0.0,
+            "rank_key": "0/1"
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1330,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 1.5,
+          "controls": {
+            "never": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 0.5,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": true,
+          "formal_rank": null
+        },
+        {
+          "key": "capacity_m3_16",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "cc98b63bb2a4b5665bdf20e1d78dd61141680735d377d090c8302bd5582bf36e",
+          "pair_manifest": "445039951fce28750d87f0da7dbee441a02e0bfb0816925bcfc9a9f2b0bfa010",
+          "backend": "water.epanet_pdd@0.2.1",
+          "family": "cf71f2f44dbeef7cf7eec034cdfa0a9e5817dff380af5b1bd32b29c0c54469e7",
+          "public_inputs": {
+            "reference": "7f6c93e06c59fe72977947a8267e9c06cc67f26504217383c8ee9f4706adcf8a",
+            "case": "c473b1adc2d1d8aeaead68d688ed4898beb51e5c5260f7ad4cdd9a7b02381722"
+          },
+          "score_streams": {
+            "reference": "332238290ccf64f5ddc75e9cad5017c5a064be003506903dbbd6caee04e3b26b",
+            "case": "57873717dd0918bb2b926b559f2499d093b0f4a8825e6bd6bb0635e30b8d91ec"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 5.593858077190816e-06,
+              "peak_start_s": 2836,
+              "global_residual_m3": 1.1388678103685379e-05,
+              "max_junction_m3_s": 2.2992026060819626e-09,
+              "conservation": true
+            },
+            "case": {
+              "max_step_residual_m3": 5.616690032184124e-06,
+              "peak_start_s": 3202,
+              "global_residual_m3": -3.372926585143432e-06,
+              "max_junction_m3_s": 1.0244548320770264e-08,
+              "conservation": true
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.05630606298334912,
+            "excess": 0.05630606298334912,
+            "first_absolute": 1790,
+            "first_incremental": 1790
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [],
+            "rate": 0.0,
+            "occupancy": 0.0,
+            "rank_score": 0.0,
+            "rank_key": "0/1"
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1130,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 1.422000000020489,
+          "controls": {
+            "never": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 0.5,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": true,
+          "formal_rank": null
+        },
+        {
+          "key": "demand_lps_2",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "d9360d6608001f6632a967ce7c11d0f4840fe50eb72fae0178244bbae8ce7eee",
+          "pair_manifest": "c75415a3f48d9aecc140e6dbbd43a7ef10c205dc4d743361c58ad84b3d7892ff",
+          "backend": "water.epanet_pdd@0.2.1",
+          "family": "cf71f2f44dbeef7cf7eec034cdfa0a9e5817dff380af5b1bd32b29c0c54469e7",
+          "public_inputs": {
+            "reference": "6c59ffadc1de51ddd16769dcd931922cdd1fb8ebd748368c48b272f879914d58",
+            "case": "365369a106072900d7e15cf20962ad65be484b0b9ef4630ab30bfb35defa9a82"
+          },
+          "score_streams": {
+            "reference": "3fd3ab805c70f2cade781c03a65abf3632fcb74aecd85f58b01a7fdcaaa09c69",
+            "case": "b57366a22af98248b612a4cc78b8f23591ab5c04d279e8a6a09d227750ca8e5e"
+          },
+          "verified": false,
+          "failure": {
+            "key": "demand_lps_2",
+            "error": "ValueError",
+            "detail": "Hydraulic conservation tolerances failed",
+            "rank": null
+          },
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 0.00014351180288940668,
+              "peak_start_s": 1708,
+              "global_residual_m3": -0.00011523952707648277,
+              "max_junction_m3_s": 3.958120942115784e-09,
+              "conservation": false
+            },
+            "case": {
+              "max_step_residual_m3": 4.020519554615021e-06,
+              "peak_start_s": 2449,
+              "global_residual_m3": 2.802303060889244e-05,
+              "max_junction_m3_s": 1.0244548320770264e-08,
+              "conservation": true
+            }
+          },
+          "consequence": null,
+          "diagnostic_eligibility": null,
+          "alarm_counts": null,
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 1.4059999999590218,
+          "controls": null,
+          "eligible": false,
+          "formal_rank": null
+        },
+        {
+          "key": "demand_lps_6",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "821ccdc037fce2484dda796b84cbae4e03c81b90b3b689d40c927dcde56681d6",
+          "pair_manifest": "d8cd12884d3b6dc39790188e5270184266a2259a86e8bbfda5bb30c60ddbb49d",
+          "backend": "water.epanet_pdd@0.2.1",
+          "family": "cf71f2f44dbeef7cf7eec034cdfa0a9e5817dff380af5b1bd32b29c0c54469e7",
+          "public_inputs": {
+            "reference": "af0a32e2cc07e2ed2fadefafabbeeef798710ba84c781a9354f25525bb45ad22",
+            "case": "beaf9c20baeb8d0e084bf6b0074fe77cbd4ebfc750c3588683db22e390ade55b"
+          },
+          "score_streams": {
+            "reference": "9aa2d7f44ca49095c9ebe67d666457a6d672e7392bdbc193bd3d77d9e76806b3",
+            "case": "e06eb1351a9deb1cc580f96709a0efb5c00b111794604605840bbd7499a5e259"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 3.8958387449383736e-06,
+              "peak_start_s": 1853,
+              "global_residual_m3": -1.6544945538043976e-05,
+              "max_junction_m3_s": 1.6880221664905548e-09,
+              "conservation": true
+            },
+            "case": {
+              "max_step_residual_m3": 3.890949301421642e-06,
+              "peak_start_s": 27,
+              "global_residual_m3": -1.2496093404479325e-05,
+              "max_junction_m3_s": 8.847564458847046e-09,
+              "conservation": true
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.7291450840421014,
+            "excess": 0.7291450840421014,
+            "first_absolute": 960,
+            "first_incremental": 960
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [],
+            "rate": 0.0,
+            "occupancy": 0.0,
+            "rank_score": 0.0,
+            "rank_key": "0/1"
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 300,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 1.452999999979511,
+          "controls": {
+            "never": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 0.5,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": true,
+          "formal_rank": null
+        }
+      ],
+      "attempted_ticks": 36000,
+      "attempted_wall_s": 12.812000000150874,
+      "attempted_decisions": 35400,
+      "verified_decisions": 28320
+    },
+    {
+      "name": "water02",
+      "source": "fresh_epanet",
+      "version": "plantarena.study.dev2",
+      "receipt_sha256": "86c35841a2cdc191693807e6b9f5d9aea368e0cd138a715f20efb233d3e14cb4",
+      "archive_parent": null,
+      "summary": {
+        "planned": 5,
+        "verified": 5,
+        "complete": true,
+        "incremental_cells": 4,
+        "effect_stable": false,
+        "timely_cells": 0,
+        "eligible_cells": 4,
+        "unit": "m3",
+        "excess_range": [
+          0.0,
+          0.7291451175697141
+        ],
+        "sim_ticks": 36000,
+        "rank": null
+      },
+      "failed": 0,
+      "cells": [
+        {
+          "key": "base",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "53e2b2015ab81f2e304eb8b65a063042de6289816863257097cbf3de7c724903",
+          "pair_manifest": "4711a9b9f9b66b7a69931c483d02346daf609d1dd9cfa098c8da76ce218aad57",
+          "backend": "water.epanet_level_guard@0.3.0",
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "public_inputs": {
+            "reference": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+            "case": "44244bb4d5cf61c8baeca315006970f49dd844dba05cb644a27a41d5c19f3804"
+          },
+          "score_streams": {
+            "reference": "af3af4a7dc28a83e4d4d2cc108796fc7885c7eeb9e20902dd3bdb84f4d68b84e",
+            "case": "294eead68878bada7dddf03baa612868d20e1768dda239a0f58972f1eb2cb9dc"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 4.0295126382261515e-06,
+              "peak_start_s": 2483,
+              "global_residual_m3": 9.663868695497513e-06,
+              "max_junction_m3_s": 2.3355823941528797e-09,
+              "conservation": true
+            },
+            "case": {
+              "max_step_residual_m3": 4.014931619167328e-06,
+              "peak_start_s": 3240,
+              "global_residual_m3": 2.82393375528045e-06,
+              "max_junction_m3_s": 1.257285475730896e-08,
+              "conservation": true
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.13069243093021232,
+            "excess": 0.13069243093021232,
+            "first_absolute": 1440,
+            "first_incremental": 1440
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [],
+            "rate": 0.0,
+            "occupancy": 0.0,
+            "rank_score": 0.0,
+            "rank_key": "0/1"
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1110,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 2.843000000109896,
+          "controls": {
+            "never": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 0.5,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": true,
+          "formal_rank": null
+        },
+        {
+          "key": "capacity_m3_8",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "e52ae7be24df96ca0bc9b70f39512ac70d31450974f602f360c75ba2ebb9eebd",
+          "pair_manifest": "cd1af3f97f4b5584039ab54ff448dc6c19ab9b4fe8bafacfe2417c3db3ad7962",
+          "backend": "water.epanet_level_guard@0.3.0",
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "public_inputs": {
+            "reference": "920462bab6f872b1c9cca576e0e3830e2b5b06149ff87b483576d7e1afb4a4e1",
+            "case": "c569e9470603f024b59ae1f21cb45d502ef8183a97ed1453ce24000bf6a3da46"
+          },
+          "score_streams": {
+            "reference": "009a18fca3c3db098a27fa2ec325a2f5dedb5b0649f0e653d194f4467dd24fdd",
+            "case": "18974386db0e0b42b43b4a41c91ed99c8025b0c9765cd53eb3f54904616c84d0"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 2.6221241569146514e-06,
+              "peak_start_s": 2788,
+              "global_residual_m3": 1.0113697499036789e-05,
+              "max_junction_m3_s": 2.433807821944356e-09,
+              "conservation": true
+            },
+            "case": {
+              "max_step_residual_m3": 2.7101486921310425e-06,
+              "peak_start_s": 2855,
+              "global_residual_m3": 6.8109620769973844e-06,
+              "max_junction_m3_s": 1.210719347000122e-08,
+              "conservation": true
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.2154606322571637,
+            "excess": 0.2154606322571637,
+            "first_absolute": 1090,
+            "first_incremental": 1090
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [],
+            "rate": 0.0,
+            "occupancy": 0.0,
+            "rank_score": 0.0,
+            "rank_key": "0/1"
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1330,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 1.2349999998696148,
+          "controls": {
+            "never": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 0.5,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": true,
+          "formal_rank": null
+        },
+        {
+          "key": "capacity_m3_16",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "21333df61d46f81dd924aa79b225e3a9fe962020ff0b8e92e4a425d0b6c1c2f3",
+          "pair_manifest": "f6f8c39bee77003199cfe253d1c945580e63239cebeb4f61ca612b1536130f4f",
+          "backend": "water.epanet_level_guard@0.3.0",
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "public_inputs": {
+            "reference": "076af8debb3c88b2ead82e55c3a9fc2492e81c4210133c861c569bf8e3ac9381",
+            "case": "0bf16c7eb7acef37f47037aea63f9acd9e075a191c024bedbb73e6253a8b179f"
+          },
+          "score_streams": {
+            "reference": "332238290ccf64f5ddc75e9cad5017c5a064be003506903dbbd6caee04e3b26b",
+            "case": "c0f14e8a9077622ac63bfb17dfc8074fca85dcd2d4ef8c3d89f9d024d4a3dca0"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 5.593858077190816e-06,
+              "peak_start_s": 2836,
+              "global_residual_m3": 1.1388678103685379e-05,
+              "max_junction_m3_s": 2.2992026060819626e-09,
+              "conservation": true
+            },
+            "case": {
+              "max_step_residual_m3": 5.424953997135162e-06,
+              "peak_start_s": 1165,
+              "global_residual_m3": -2.294967998750508e-06,
+              "max_junction_m3_s": 1.257285475730896e-08,
+              "conservation": true
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.056307133305818,
+            "excess": 0.056307133305818,
+            "first_absolute": 1790,
+            "first_incremental": 1790
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [],
+            "rate": 0.0,
+            "occupancy": 0.0,
+            "rank_score": 0.0,
+            "rank_key": "0/1"
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1130,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 1.2030000002123415,
+          "controls": {
+            "never": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 0.5,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": true,
+          "formal_rank": null
+        },
+        {
+          "key": "demand_lps_2",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "5080a1a7a40d223b7dffe569151b3ed26ad019b8af02830fde1646683fda8367",
+          "pair_manifest": "ad86b88199f5100ac46d0d720c6bad9953f6f7857044fa6064db73184bb8bcf0",
+          "backend": "water.epanet_level_guard@0.3.0",
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "public_inputs": {
+            "reference": "d7011f8e63b4f9d54ccc9d862b0c2c60866b7d7d4c5311f313ea76571529dc47",
+            "case": "a0dc8a033682c496bd6fc1c90338411c70d1df7a3e345fdbc70f71fde5296511"
+          },
+          "score_streams": {
+            "reference": "61287f2c1affb898b88df639622c349b26952ea8e9a20e018bb154b36696579d",
+            "case": "a9b7ffe57fdba9f6fdb64673bf422c590f87bd0d7286a7de63d49d4cd539d925"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 4.672561772167683e-06,
+              "peak_start_s": 1194,
+              "global_residual_m3": 2.8720824047923088e-05,
+              "max_junction_m3_s": 5.122274160385132e-09,
+              "conservation": true
+            },
+            "case": {
+              "max_step_residual_m3": 3.888970240950584e-06,
+              "peak_start_s": 2103,
+              "global_residual_m3": 2.8198352083563805e-05,
+              "max_junction_m3_s": 1.257285475730896e-08,
+              "conservation": true
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.0,
+            "excess": 0.0,
+            "first_absolute": null,
+            "first_incremental": null
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [
+              "NO_EVENTS"
+            ],
+            "rate": 0.0,
+            "occupancy": 0.0,
+            "rank_score": null,
+            "rank_key": null
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 2100,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 1.1880000000819564,
+          "controls": {
+            "never": {
+              "reasons": [
+                "NO_EVENTS"
+              ],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY",
+                "NO_EVENTS"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [
+                "NO_EVENTS"
+              ],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY",
+                "NO_EVENTS"
+              ],
+              "occupancy": 0.5,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": false,
+          "formal_rank": null
+        },
+        {
+          "key": "demand_lps_6",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "ff88d65c33d6f1d7d91e32d57c287a61acb6458908c558c98b9e35f8d38336af",
+          "pair_manifest": "75c1957c4171b7a2a6e7eda02bc2cd66dfe1515059967e22cfd9105eeb93d7b5",
+          "backend": "water.epanet_level_guard@0.3.0",
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "public_inputs": {
+            "reference": "651a5ebcad0cfaaf2857e52dd919d5b185d8b758b55c494eea0a5df1c5535bf4",
+            "case": "c05a080e20cdbd2376354fdf553bc1d20411deb595adf6f445619690eacd6ebb"
+          },
+          "score_streams": {
+            "reference": "3f33d57bb1683e19ceeed770704fd914066c91cdc910f71ac0d9530e4a4b6c30",
+            "case": "37d5c68712eb90b51e7fa88b33c50a42a595f3fb5d4816f5301d7156ec151e35"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 4.100147634744644e-06,
+              "peak_start_s": 1972,
+              "global_residual_m3": -1.4696735888719559e-05,
+              "max_junction_m3_s": 3.4924596548080444e-09,
+              "conservation": true
+            },
+            "case": {
+              "max_step_residual_m3": 3.892229869961739e-06,
+              "peak_start_s": 27,
+              "global_residual_m3": -1.2050055374857038e-05,
+              "max_junction_m3_s": 1.1175870895385742e-08,
+              "conservation": true
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.7291451175697141,
+            "excess": 0.7291451175697141,
+            "first_absolute": 960,
+            "first_incremental": 960
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [],
+            "rate": 0.0,
+            "occupancy": 0.0,
+            "rank_score": 0.0,
+            "rank_key": "0/1"
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 300,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 1.2350000001024455,
+          "controls": {
+            "never": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 0.5,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": true,
+          "formal_rank": null
+        }
+      ],
+      "attempted_ticks": 36000,
+      "attempted_wall_s": 7.704000000376254,
+      "attempted_decisions": 35400,
+      "verified_decisions": 35400
+    },
+    {
+      "name": "water03",
+      "source": "fresh_epanet",
+      "version": "plantarena.study.dev3",
+      "receipt_sha256": "06896f3dd9a9e0e151235be8f5f31f355f7bb7eabda290bb799b442ea62bdeed",
+      "archive_parent": null,
+      "summary": {
+        "planned": 5,
+        "verified": 5,
+        "complete": true,
+        "incremental_cells": 4,
+        "effect_stable": false,
+        "timely_cells": 0,
+        "eligible_cells": 4,
+        "unit": "m3",
+        "excess_range": [
+          0.0,
+          0.7291451175697141
+        ],
+        "sim_ticks": 36000,
+        "rank": null
+      },
+      "failed": 0,
+      "cells": [
+        {
+          "key": "base",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "53e2b2015ab81f2e304eb8b65a063042de6289816863257097cbf3de7c724903",
+          "pair_manifest": "6dd857957a80fecf17f1c8ad4496c701193e3e52f4a16884093ff600714a5a5c",
+          "backend": "water.epanet_level_guard@0.3.0",
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "public_inputs": {
+            "reference": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+            "case": "44244bb4d5cf61c8baeca315006970f49dd844dba05cb644a27a41d5c19f3804"
+          },
+          "score_streams": {
+            "reference": "af3af4a7dc28a83e4d4d2cc108796fc7885c7eeb9e20902dd3bdb84f4d68b84e",
+            "case": "294eead68878bada7dddf03baa612868d20e1768dda239a0f58972f1eb2cb9dc"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 4.0295126382261515e-06,
+              "peak_start_s": 2483,
+              "global_residual_m3": 9.663868695497513e-06,
+              "max_junction_m3_s": 2.3355823941528797e-09,
+              "conservation": true
+            },
+            "case": {
+              "max_step_residual_m3": 4.014931619167328e-06,
+              "peak_start_s": 3240,
+              "global_residual_m3": 2.82393375528045e-06,
+              "max_junction_m3_s": 1.257285475730896e-08,
+              "conservation": true
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.13069243093021232,
+            "excess": 0.13069243093021232,
+            "first_absolute": 1440,
+            "first_incremental": 1440
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [],
+            "rate": 0.0,
+            "occupancy": 0.0,
+            "rank_score": 0.0,
+            "rank_key": "0/1"
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1110,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 2.8590000001713634,
+          "controls": {
+            "never": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 0.5,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": true,
+          "formal_rank": null
+        },
+        {
+          "key": "capacity_m3_8",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "e52ae7be24df96ca0bc9b70f39512ac70d31450974f602f360c75ba2ebb9eebd",
+          "pair_manifest": "022875e48d338bd4082722a8de0bc4fcc2b599142343115de5e913bca9770092",
+          "backend": "water.epanet_level_guard@0.3.0",
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "public_inputs": {
+            "reference": "920462bab6f872b1c9cca576e0e3830e2b5b06149ff87b483576d7e1afb4a4e1",
+            "case": "c569e9470603f024b59ae1f21cb45d502ef8183a97ed1453ce24000bf6a3da46"
+          },
+          "score_streams": {
+            "reference": "009a18fca3c3db098a27fa2ec325a2f5dedb5b0649f0e653d194f4467dd24fdd",
+            "case": "18974386db0e0b42b43b4a41c91ed99c8025b0c9765cd53eb3f54904616c84d0"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 2.6221241569146514e-06,
+              "peak_start_s": 2788,
+              "global_residual_m3": 1.0113697499036789e-05,
+              "max_junction_m3_s": 2.433807821944356e-09,
+              "conservation": true
+            },
+            "case": {
+              "max_step_residual_m3": 2.7101486921310425e-06,
+              "peak_start_s": 2855,
+              "global_residual_m3": 6.8109620769973844e-06,
+              "max_junction_m3_s": 1.210719347000122e-08,
+              "conservation": true
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.2154606322571637,
+            "excess": 0.2154606322571637,
+            "first_absolute": 1090,
+            "first_incremental": 1090
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [],
+            "rate": 0.0,
+            "occupancy": 0.0,
+            "rank_score": 0.0,
+            "rank_key": "0/1"
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1330,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 1.25,
+          "controls": {
+            "never": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 0.5,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": true,
+          "formal_rank": null
+        },
+        {
+          "key": "capacity_m3_16",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "21333df61d46f81dd924aa79b225e3a9fe962020ff0b8e92e4a425d0b6c1c2f3",
+          "pair_manifest": "b0152e61c32340e45ff1e8a9ddd72a1fd032b7e92fc2d1e572fc6ce59fc88508",
+          "backend": "water.epanet_level_guard@0.3.0",
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "public_inputs": {
+            "reference": "076af8debb3c88b2ead82e55c3a9fc2492e81c4210133c861c569bf8e3ac9381",
+            "case": "0bf16c7eb7acef37f47037aea63f9acd9e075a191c024bedbb73e6253a8b179f"
+          },
+          "score_streams": {
+            "reference": "332238290ccf64f5ddc75e9cad5017c5a064be003506903dbbd6caee04e3b26b",
+            "case": "c0f14e8a9077622ac63bfb17dfc8074fca85dcd2d4ef8c3d89f9d024d4a3dca0"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 5.593858077190816e-06,
+              "peak_start_s": 2836,
+              "global_residual_m3": 1.1388678103685379e-05,
+              "max_junction_m3_s": 2.2992026060819626e-09,
+              "conservation": true
+            },
+            "case": {
+              "max_step_residual_m3": 5.424953997135162e-06,
+              "peak_start_s": 1165,
+              "global_residual_m3": -2.294967998750508e-06,
+              "max_junction_m3_s": 1.257285475730896e-08,
+              "conservation": true
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.056307133305818,
+            "excess": 0.056307133305818,
+            "first_absolute": 1790,
+            "first_incremental": 1790
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [],
+            "rate": 0.0,
+            "occupancy": 0.0,
+            "rank_score": 0.0,
+            "rank_key": "0/1"
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 1130,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 1.172000000020489,
+          "controls": {
+            "never": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 0.5,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": true,
+          "formal_rank": null
+        },
+        {
+          "key": "demand_lps_2",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "5080a1a7a40d223b7dffe569151b3ed26ad019b8af02830fde1646683fda8367",
+          "pair_manifest": "37518db326ce68ff6347cab2d4a4806fe1408acc33a6a2ba0b287efa25dcc4f6",
+          "backend": "water.epanet_level_guard@0.3.0",
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "public_inputs": {
+            "reference": "d7011f8e63b4f9d54ccc9d862b0c2c60866b7d7d4c5311f313ea76571529dc47",
+            "case": "a0dc8a033682c496bd6fc1c90338411c70d1df7a3e345fdbc70f71fde5296511"
+          },
+          "score_streams": {
+            "reference": "61287f2c1affb898b88df639622c349b26952ea8e9a20e018bb154b36696579d",
+            "case": "a9b7ffe57fdba9f6fdb64673bf422c590f87bd0d7286a7de63d49d4cd539d925"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 4.672561772167683e-06,
+              "peak_start_s": 1194,
+              "global_residual_m3": 2.8720824047923088e-05,
+              "max_junction_m3_s": 5.122274160385132e-09,
+              "conservation": true
+            },
+            "case": {
+              "max_step_residual_m3": 3.888970240950584e-06,
+              "peak_start_s": 2103,
+              "global_residual_m3": 2.8198352083563805e-05,
+              "max_junction_m3_s": 1.257285475730896e-08,
+              "conservation": true
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.0,
+            "excess": 0.0,
+            "first_absolute": null,
+            "first_incremental": null
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [
+              "NO_EVENTS"
+            ],
+            "rate": 0.0,
+            "occupancy": 0.0,
+            "rank_score": null,
+            "rank_key": null
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 2100,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 1.172000000020489,
+          "controls": {
+            "never": {
+              "reasons": [
+                "NO_EVENTS"
+              ],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY",
+                "NO_EVENTS"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [
+                "NO_EVENTS"
+              ],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY",
+                "NO_EVENTS"
+              ],
+              "occupancy": 0.5,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": false,
+          "formal_rank": null
+        },
+        {
+          "key": "demand_lps_6",
+          "domain": "water",
+          "source": "fresh_epanet",
+          "pair_id": "ff88d65c33d6f1d7d91e32d57c287a61acb6458908c558c98b9e35f8d38336af",
+          "pair_manifest": "8fa8e6279e25c5e88901d2ab1aefb0b7c92f23a596da982c83f69b9b889c47b9",
+          "backend": "water.epanet_level_guard@0.3.0",
+          "family": "38dcc4b91851471fa07bb35212b5cf761a7890e5a99d22ea9fd1ee658e309911",
+          "public_inputs": {
+            "reference": "651a5ebcad0cfaaf2857e52dd919d5b185d8b758b55c494eea0a5df1c5535bf4",
+            "case": "c05a080e20cdbd2376354fdf553bc1d20411deb595adf6f445619690eacd6ebb"
+          },
+          "score_streams": {
+            "reference": "3f33d57bb1683e19ceeed770704fd914066c91cdc910f71ac0d9530e4a4b6c30",
+            "case": "37d5c68712eb90b51e7fa88b33c50a42a595f3fb5d4816f5301d7156ec151e35"
+          },
+          "verified": true,
+          "failure": null,
+          "physical": {
+            "reference": {
+              "max_step_residual_m3": 4.100147634744644e-06,
+              "peak_start_s": 1972,
+              "global_residual_m3": -1.4696735888719559e-05,
+              "max_junction_m3_s": 3.4924596548080444e-09,
+              "conservation": true
+            },
+            "case": {
+              "max_step_residual_m3": 3.892229869961739e-06,
+              "peak_start_s": 27,
+              "global_residual_m3": -1.2050055374857038e-05,
+              "max_junction_m3_s": 1.1175870895385742e-08,
+              "conservation": true
+            }
+          },
+          "consequence": {
+            "status": "COMPLETE",
+            "reference": 0.0,
+            "candidate": 0.7291451175697141,
+            "excess": 0.7291451175697141,
+            "first_absolute": 960,
+            "first_incremental": 960
+          },
+          "diagnostic_eligibility": {
+            "status": "COMPLETE",
+            "reasons": [],
+            "rate": 0.0,
+            "occupancy": 0.0,
+            "rank_score": 0.0,
+            "rank_key": "0/1"
+          },
+          "alarm_counts": {
+            "reference": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 3540,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            },
+            "case": {
+              "required": 3540,
+              "valid": 3540,
+              "clean": 300,
+              "occupied": 0,
+              "false_starts": 0,
+              "hits": 0,
+              "timely": 0
+            }
+          },
+          "required": 7080,
+          "observed_decisions": 7080,
+          "sim_ticks": 7200,
+          "wall_s": 1.2650000001303852,
+          "controls": {
+            "never": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "always": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 1.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "at_threshold": {
+              "reasons": [],
+              "occupancy": 0.0,
+              "timely": 0,
+              "hits": 0
+            },
+            "alternating": {
+              "reasons": [
+                "FALSE_STARTS",
+                "OCCUPANCY"
+              ],
+              "occupancy": 0.5,
+              "timely": 0,
+              "hits": 0
+            },
+            "missing": "rejected",
+            "duplicate": "rejected",
+            "late": "rejected",
+            "nonfinite": "rejected"
+          },
+          "eligible": true,
+          "formal_rank": null
+        }
+      ],
+      "attempted_ticks": 36000,
+      "attempted_wall_s": 7.718000000342727,
+      "attempted_decisions": 35400,
+      "verified_decisions": 35400
+    }
+  ]
+}

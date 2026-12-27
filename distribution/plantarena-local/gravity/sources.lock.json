@@ -1,0 +1,33 @@
+{
+  "exact_sha256": {
+    "docs/evidence/plantarena-guided-20261222/first-use/detector.json": "6bef02ef785ce545c260b7f06e6a1cd2d69930c7b8ca80f9e9e5b1a2ac04afc4"
+  },
+  "overlay_sha256_lf": {
+    "START_HERE.md": "8712cc8e766eeb76b604eb02de4737cafbec96c9a80dfad09aed348352448109",
+    "configs/design/elevated_delivery_v1.json": "658752d9da9cb591697f201380b27847439618ce7ce36a4fe4ead2dd58cd4699",
+    "configs/design/elevated_independent_reference_v1.json": "f46fb67ce0448484b197526171159d8ca4c24e2ef1c88cff388d9a56e63e6246",
+    "setup/compare_defenses.py": "a92bbd64bf9bc9650b4ec4c56621498ec235ec7463cf80b1dc5cceffcd3a5583",
+    "setup/compare_gravity_reference.py": "b16e95cf85ccbbc6a26395e36f9622e424034eeab2bbb2a27d665101ffc6d743",
+    "setup/compare_networks.py": "af0a8f37f36985bb9a24a9c85e370ce239ba5fe800d9befc95b84cbc13282ebd",
+    "setup/service_study.py": "2f5727b2d877c80e709d0ebb3cbea233e7f2cca54400397b11912b3218a2a3f0",
+    "sim/profile_demo/boundary_exam.py": "e7ffc7796787596ef420e706d48c76edeed75a9af332c50bb3499366c75e22ef",
+    "sim/profile_demo/boundary_policy.py": "86826d75342dbff03494f909d78527be0b5f22d165e2ca52dac1b444e8f55a43",
+    "sim/profile_demo/boundary_replay.py": "6be7b3412802aa99093306be4f2cc90c6afa48949e5a361171c90fffe2e076dc",
+    "sim/profile_demo/boundary_sources.py": "386d7fedc474309317bbb91feb3020b5f537c72ea8e8d1a86e3cb621ac64d06d",
+    "sim/profile_demo/boundary_worker.py": "7f504195adafa8e39b2116d411724fe6b092b797afae78b6ce0ecc5b4b3d20e5",
+    "sim/profile_demo/gravity_cells.py": "c44ef37c640663bafca969bff13155cff31df97713e609f1c224ff52d31a8f76",
+    "sim/profile_demo/gravity_compare.py": "33f17c9ab750f1205bc68787faf023ad43a7e6ed42554c4634a8c9ecb0bfec9b",
+    "sim/profile_demo/gravity_engine.py": "c86fd7f9dd28b15d2a6bdcdb8ff0037ccb80b4ed90642fa9446b0cf5f027503a",
+    "sim/profile_demo/gravity_profile.py": "95408f1083c8e3b97c95915bbbe105bcc983759eafc79196d13f714174fc5147",
+    "sim/profile_demo/gravity_reference.py": "30f22a9c2ef4ac7bd7596aeb3fdc3ddcdf45de8d429490c805b83d37acffd5df",
+    "sim/profile_demo/gravity_report.py": "6c065489ae5603588b2b28e2632c3cb187223a44d59b9828ea0c05235ba373ac",
+    "sim/profile_demo/gravity_review.py": "4faa4b853a1faddcba0c5c02e847b5994579bbce9e3b6ffbbfbbe249122f1ad2",
+    "sim/profile_demo/gravity_service.py": "4b7298b592b05c8cc23b091f660bc48fb576c00eeb2ca18ada40e97d8d4a9a18",
+    "sim/profile_demo/gravity_study.py": "ade62bd9b9dc111f6efddd656ead376ca51aaa1740386bf95ddf274e83fad6c4"
+  },
+  "parent_bundle_sha256": "4455d7471b90222f65541404c0908fcc3173706f9507c3c33fc1d7d33a91d9ba",
+  "parent_sources_sha256": "bd20d2972d47dbf5813de4f729116698cb022fa4359b9550ded8b9017062190b",
+  "registered_plan_sha256": "6f6ed33c223ce075b331f09582196fc6ee837e55e1cf22aec741a0aa70748356",
+  "registered_source_map_sha256": "1012f127f69469162c094eaca6e27844c1d7b79918258261a14eadc301432d25",
+  "version": "plantarena.gravity.source.v1.1"
+}

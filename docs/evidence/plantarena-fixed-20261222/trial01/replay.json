@@ -1,0 +1,32 @@
+{
+  "plan": "9aae70f367ab7ac26d944e2884b4a98fa848d4dcf9ec2401714b1dd943deadb5",
+  "first": "a58859888f3cad824d678c603c0f0a5b12ac648aa1591c7d1a17e97e498a44fa",
+  "second": "019cd55210bcb85f2a712596c49d75cb0af2dac43be5612107c723c8800ee6c0",
+  "verified_offline": true,
+  "subprocesses": false,
+  "monitor_executed_during_verify": false,
+  "files": 506,
+  "variable_cost_files": [
+    "diagnostic_1/always/cost.json",
+    "diagnostic_1/inventory/cost.json",
+    "diagnostic_1/quiet/cost.json",
+    "diagnostic_1/rolling/cost.json",
+    "diagnostic_2/always/cost.json",
+    "diagnostic_2/inventory/cost.json",
+    "diagnostic_2/rolling/cost.json",
+    "diagnostic_3/always/cost.json",
+    "diagnostic_3/inventory/cost.json",
+    "diagnostic_3/quiet/cost.json",
+    "diagnostic_4/always/cost.json",
+    "diagnostic_4/inventory/cost.json",
+    "diagnostic_4/quiet/cost.json",
+    "fixed/always/cost.json",
+    "fixed/inventory/cost.json",
+    "fixed/quiet/cost.json",
+    "fixed/rolling/cost.json"
+  ],
+  "identical": 489,
+  "new_physical_runs": 0,
+  "admitted": false,
+  "formal_rank": null
+}

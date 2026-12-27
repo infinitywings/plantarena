@@ -1,0 +1,18 @@
+{
+  "revision": 1,
+  "slot_count": 4,
+  "dwell_ticks": 6000,
+  "scan_ticks": 30,
+  "mode": "first_per_released_batch",
+  "assay": "none",
+  "recipes": {
+    "A": [
+      "R1",
+      "R2"
+    ],
+    "B": [
+      "R2",
+      "R1"
+    ]
+  }
+}

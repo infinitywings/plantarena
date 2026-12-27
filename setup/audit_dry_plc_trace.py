@@ -13,6 +13,7 @@ Reads only the run folder and re-decodes every logged PLC output image itself (d
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_right
 import gzip
 import hashlib
 import json
@@ -26,9 +27,8 @@ from setup.run_result import RunRefused, load_run_result, finish  # noqa: E402  
 
 
 def records(path):
-    with gzip.open(path, 'rt', encoding='utf-8') as f:
-        for line in f:
-            yield json.loads(line)
+    from sim.materialflow.s1_delta import records as read_rows
+    yield from read_rows(path)
 
 
 # M1e-a revision 13a: the transaction sequence is a 16-bit register that wraps after 65535 (DryPLCLoop:
@@ -79,7 +79,16 @@ def audit(folder):
     for name in ('plc/dry_line/DryLineControl.st', 'plc/dry_line/modbus_io.c', 'sim/materialflow/dry_plc.py'):
         ok &= name in m['source_sha256']
     checks['build_receipt_matches_recorded_sources'] = ok
-    rows = list(records(folder / 'dry_plc_trace.jsonl.gz'))
+    plc_path = folder / 'dry_plc_trace.jsonl.gz'
+    rows = []
+    ack_ok = latch_ok = True
+    blocks = {'K': 2, 'C': 1, 'S': 3}
+    for row in records(plc_path):
+        o=dry_io.unpack_outputs(row['qw'],row['ql'])
+        ack_ok &= (o['Ack'][0]==row['seq'] and o['TickEcho'][0]==row['tick'] and
+                   o['BlockEcho'][0]==blocks[row['block']] and row['tick']==round(row['frame']*dt*600))
+        latch_ok &= o['SafeLatched'][0]==0 and o['ClockFault'][0]==0
+        rows.append({k:row[k] for k in ('seq','frame','block','tick','mismatch','rebuilt_ok','exchange_ms')})
     final = round(r['final_sim_s'] / dt)
     expected = []
     for f in range(1, final + 1):
@@ -92,12 +101,8 @@ def audit(folder):
     got = [(row['frame'], row['block']) for row in rows]
     checks['one_transaction_per_block_scan_in_order'] = got == expected[:len(got)] and len(got) >= len(expected) - 3 and \
         all(row['seq'] == expected_sequence(i) for i, row in enumerate(rows))
-    out = [dry_io.unpack_outputs(row['qw'], row['ql']) for row in rows]
-    blocks = {'K': 2, 'C': 1, 'S': 3}
-    checks['every_transaction_acknowledged'] = all(
-        o['Ack'][0] == row['seq'] and o['TickEcho'][0] == row['tick'] and o['BlockEcho'][0] == blocks[row['block']]
-        and row['tick'] == round(row['frame'] * dt * 600) for o, row in zip(out, rows))
-    checks['no_safe_latch'] = all(o['SafeLatched'][0] == 0 and o['ClockFault'][0] == 0 for o in out)
+    checks['every_transaction_acknowledged'] = ack_ok
+    checks['no_safe_latch'] = latch_ok
     checks['twin_witness_clean'] = (all(not row['mismatch'] and row['rebuilt_ok'] for row in rows) and summary['divergence'] is None
                                     and summary['mismatched'] == 0)
     if partial is not None:  # the logged rows are clean and the divergence is the fault itself; no divergence to the end is an endpoint criterion
@@ -106,7 +111,8 @@ def audit(folder):
                                         and divergence_is_fault(summary['divergence'], partial['fault'], final))
     handling, caps, fills, s_belts, o_belts = {}, {}, {}, {}, {}
     out_msgs, in_msgs = [], []
-    for o, row in zip(out, rows):
+    for row in records(plc_path):
+        o=dry_io.unpack_outputs(row['qw'],row['ql'])
         f, tick = row['frame'], row['tick']
         if row['block'] == 'C':
             qw = [0, 0, 0] + list(o['CellQ'])
@@ -138,11 +144,12 @@ def audit(folder):
     checks['applied_handling_command_is_plc_command'] = applied_ok
     checks['handling_command_changes_only_at_a_transaction'] = change_ok
     station_ok, last_k = True, None
+    cap_frames=sorted(caps)
     for t in records(folder / 'trace.jsonl.gz'):
         f = round(t['tick'] / (dt * 600))
-        ks = [k for k in caps if k <= f]
-        if ks:
-            last_k = caps[max(ks)]
+        pos=bisect_right(cap_frames,f)
+        if pos:
+            last_k = caps[cap_frames[pos-1]]
         station_ok &= f in s_belts and t['commands_m_s'] == s_belts[f] and t['station_commands'] == fills[f]
         station_ok &= last_k is None or all({k: v for k, v in t['capper_commands'][L].items()} == last_k[L] for L in dry_plc.LANES)
     checks['applied_station_and_belt_commands_are_plc_commands'] = station_ok

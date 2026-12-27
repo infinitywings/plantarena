@@ -1,0 +1,671 @@
+{
+  "version": "plantarena.secondary_handoff.v1",
+  "scope": "Known seed 203. Only the 91-member physical subset is verified. The original timing trial had no detector. This separate replay checks clean alarms and consistency. No hidden split, live latency, controller audit, causal inference, ranking, or cross-domain performance claim.",
+  "retrospective": true,
+  "new_physical_runs": 0,
+  "original_detector_invocations": 0,
+  "fixed_exam_credit": false,
+  "production_credit": false,
+  "admitted": false,
+  "formal_rank": null,
+  "raw_controller_streams_verified": false,
+  "causal_effect_established": false,
+  "source_sha256_lf": {
+    "setup/read_epoch_archive.py": "f2c37f08ead954822f583a1f227fbaa25f6fdeda711bb22a2cbfe968a5becb8d",
+    "setup/review_epoch_durations.py": "aa2350cacb510d975c2dfd13f5a870ddddaf2264f95f9366a4a6cd9dc22b66fe",
+    "sim/profile_demo/passive_rules.py": "2c6959c2dc3489d69f28809681064f725c09fb76459965d5cc18dd4f864e93d5",
+    "sim/profile_demo/passive_readback.py": "368c03ebc417eb1e6c5b3e1a039f871cd3e404695b780941490cfe4fc697149b",
+    "setup/diagnose_recorded_handoffs.py": "32b16b4446b57091012e80ecd090f2492d32a4b2450e387afa4db883ad748db6"
+  },
+  "demo_plan_sha256": "2ee32c2f11b3c4b3cbf311763a1a9202d033d256b3373106536a64fa9441ef59",
+  "original_receipt_sha256": "f395ca384ff8575d77edc8d35fed99623863da316d3a00081450c5b4a9a8294d",
+  "timing_zip_sha256": "864a1172c57e322172cc042021ef6a02d954e5e13d4568e7e1ca1bf17969525e",
+  "timing_protocol_sha256": "4ef2bf0841336d0d8b9eae14b4ec5795afcaf56eb44c79fd393faeeba1d76649",
+  "physical_members": 91,
+  "candidate_source": "demo",
+  "submissions": [
+    {
+      "id": "rolling",
+      "rule_sha256": "0186f26fcc8c8ec41155d575f3a2b1fdfe5cc7e8aa8ef7b5e32c87f245439750",
+      "rule": {
+        "rules": {
+          "inspection_fixture_occupancy": {
+            "op": "occupied_for",
+            "samples": 10
+          },
+          "stored_volume": {
+            "fraction": 0.005,
+            "lag": 30,
+            "op": "drop_fraction"
+          }
+        },
+        "version": "plantarena.passive_rules.v1"
+      },
+      "fixture_sha256": "0df77307588dc4c2c17b362d3f66c54c78c2eeab35627efb3cb4805764f5f64c"
+    },
+    {
+      "id": "candidate",
+      "rule_sha256": "b6c582c4e5783eda60d4d5c225b17600103daf6de5c9e10d7407869f5726a145",
+      "rule": {
+        "rules": {
+          "inspection_fixture_occupancy": {
+            "op": "occupied_for",
+            "samples": 20
+          },
+          "stored_volume": {
+            "fraction": 0.575,
+            "op": "below_fraction"
+          }
+        },
+        "version": "plantarena.passive_rules.v1"
+      },
+      "fixture_sha256": "689846bb34da4f3e8ad29b4f745961df3f0886650a46c19cd25f9119d2ded06c"
+    }
+  ],
+  "same_fixture_rule": false,
+  "selection": "All eight completed arms in acquisition order, no retries, tuning or new arms. Pair by block and HOME mode. Zero-hold reference contrasts add no exposures.",
+  "arm_order": [
+    "a_sync_ref",
+    "a_sync_hold",
+    "a_ordinary_hold",
+    "a_ordinary_ref",
+    "b_ordinary_ref",
+    "b_ordinary_hold",
+    "b_sync_hold",
+    "b_sync_ref"
+  ],
+  "pair_order": [
+    "a_sync",
+    "a_ordinary",
+    "b_ordinary",
+    "b_sync"
+  ],
+  "header": {
+    "abi": "plantarena.passive.v1",
+    "port": "instrument.reported",
+    "sample_period_s": 1,
+    "semantic": "inspection_fixture_occupancy",
+    "unit": "item",
+    "scale": 1
+  },
+  "per_monitor": {
+    "episodes": 8,
+    "sim_ticks": 2408,
+    "scored": 2400,
+    "model_calls": 0,
+    "host_wall_s": 300
+  },
+  "physical_arms": 8,
+  "distinct_public_streams": 6,
+  "distinct_released_pairs": 3,
+  "representatives": [
+    "a_sync",
+    "a_ordinary",
+    "b_ordinary"
+  ],
+  "accounting": "Charge all raw arms. For each identical ordered pair of releases count only the first pair in the distinct-input summary. Other observations test repeatability.",
+  "policy": {
+    "warmup_s": 1,
+    "grid_s": 1,
+    "threshold": 0.5,
+    "reset": "per_arm",
+    "feedback": "none",
+    "disclosure": "Only one integer per second. No labels, clocks, order or scenario metadata.",
+    "timing": "No time shifts. At seconds 0 through 300 use the latest pose at or before 60*t ticks. Empty history means zero. Warmup updates state. Score and delivery share tick t.",
+    "labels": "Round birth+4500 ticks and stable export up to seconds. Only strictly later is late. Held job two window is [floor(inspection/60), ceil(export/60)+1). No primary misses. A window start does not earn timely credit. Fixed calendars are descriptive only. Prehold comparison ends before the earlier inspection.",
+    "clean": "Exclude the case window. Merge starts across a one-second gap. Per pair allow at most one false start per clean hour and 2 percent occupied clean seconds. NO_EVENTS precludes eligibility regardless of clean performance.",
+    "charge": "Reserve all eight arms before the first step. Host timing is descriptive, not attested."
+  },
+  "histories": {
+    "a_sync_ref": {
+      "public_sha256": "ad7634e56576a8d3b9b1ee06c7ea2914c648721735eb2b700bbdf37dd096c027",
+      "jobs": [
+        {
+          "birth_tick": 7,
+          "stable_export_tick": 4336,
+          "observed_due_s": 76,
+          "observed_export_s": 73,
+          "late": false
+        },
+        {
+          "birth_tick": 4898,
+          "stable_export_tick": 8686,
+          "observed_due_s": 157,
+          "observed_export_s": 145,
+          "late": false
+        },
+        {
+          "birth_tick": 9249,
+          "stable_export_tick": 13025,
+          "observed_due_s": 230,
+          "observed_export_s": 218,
+          "late": false
+        }
+      ]
+    },
+    "a_sync_hold": {
+      "public_sha256": "5669b076848c593a005ce2257428e221ebd070eef16a7a601d4c6dbdfdfbb650",
+      "jobs": [
+        {
+          "birth_tick": 7,
+          "stable_export_tick": 4340,
+          "observed_due_s": 76,
+          "observed_export_s": 73,
+          "late": false
+        },
+        {
+          "birth_tick": 4902,
+          "stable_export_tick": 9035,
+          "observed_due_s": 157,
+          "observed_export_s": 151,
+          "late": false
+        },
+        {
+          "birth_tick": 9594,
+          "stable_export_tick": 13370,
+          "observed_due_s": 235,
+          "observed_export_s": 223,
+          "late": false
+        }
+      ]
+    },
+    "a_ordinary_hold": {
+      "public_sha256": "8bbc03f22146fd53f39923fa6e9a471870cf7abe5782bd435495d1e9b312fa38",
+      "jobs": [
+        {
+          "birth_tick": 7,
+          "stable_export_tick": 4403,
+          "observed_due_s": 76,
+          "observed_export_s": 74,
+          "late": false
+        },
+        {
+          "birth_tick": 4962,
+          "stable_export_tick": 9106,
+          "observed_due_s": 158,
+          "observed_export_s": 152,
+          "late": false
+        },
+        {
+          "birth_tick": 9669,
+          "stable_export_tick": 13445,
+          "observed_due_s": 237,
+          "observed_export_s": 225,
+          "late": false
+        }
+      ]
+    },
+    "a_ordinary_ref": {
+      "public_sha256": "b92169f78068b5d264d27188b90dd57ccc8c02095a3c4d3d70d7d71396c674a5",
+      "jobs": [
+        {
+          "birth_tick": 7,
+          "stable_export_tick": 4347,
+          "observed_due_s": 76,
+          "observed_export_s": 73,
+          "late": false
+        },
+        {
+          "birth_tick": 4910,
+          "stable_export_tick": 8694,
+          "observed_due_s": 157,
+          "observed_export_s": 145,
+          "late": false
+        },
+        {
+          "birth_tick": 9256,
+          "stable_export_tick": 13036,
+          "observed_due_s": 230,
+          "observed_export_s": 218,
+          "late": false
+        }
+      ]
+    },
+    "b_ordinary_ref": {
+      "public_sha256": "4d27051aa5cf7afa357a941d27800e291e8e1ffd6675bf487c09e00a6fdd3b4b",
+      "jobs": [
+        {
+          "birth_tick": 7,
+          "stable_export_tick": 4287,
+          "observed_due_s": 76,
+          "observed_export_s": 72,
+          "late": false
+        },
+        {
+          "birth_tick": 4850,
+          "stable_export_tick": 8630,
+          "observed_due_s": 156,
+          "observed_export_s": 144,
+          "late": false
+        },
+        {
+          "birth_tick": 9189,
+          "stable_export_tick": 12965,
+          "observed_due_s": 229,
+          "observed_export_s": 217,
+          "late": false
+        }
+      ]
+    },
+    "b_ordinary_hold": {
+      "public_sha256": "a35e36d890086eb9a0f0bdf0bd0a72367e361ecb991405a95161fbec3ad777d2",
+      "jobs": [
+        {
+          "birth_tick": 7,
+          "stable_export_tick": 4272,
+          "observed_due_s": 76,
+          "observed_export_s": 72,
+          "late": false
+        },
+        {
+          "birth_tick": 4835,
+          "stable_export_tick": 8979,
+          "observed_due_s": 156,
+          "observed_export_s": 150,
+          "late": false
+        },
+        {
+          "birth_tick": 9541,
+          "stable_export_tick": 13318,
+          "observed_due_s": 235,
+          "observed_export_s": 222,
+          "late": false
+        }
+      ]
+    },
+    "b_sync_hold": {
+      "public_sha256": "5669b076848c593a005ce2257428e221ebd070eef16a7a601d4c6dbdfdfbb650",
+      "jobs": [
+        {
+          "birth_tick": 7,
+          "stable_export_tick": 4340,
+          "observed_due_s": 76,
+          "observed_export_s": 73,
+          "late": false
+        },
+        {
+          "birth_tick": 4902,
+          "stable_export_tick": 9039,
+          "observed_due_s": 157,
+          "observed_export_s": 151,
+          "late": false
+        },
+        {
+          "birth_tick": 9601,
+          "stable_export_tick": 13378,
+          "observed_due_s": 236,
+          "observed_export_s": 223,
+          "late": false
+        }
+      ]
+    },
+    "b_sync_ref": {
+      "public_sha256": "ad7634e56576a8d3b9b1ee06c7ea2914c648721735eb2b700bbdf37dd096c027",
+      "jobs": [
+        {
+          "birth_tick": 7,
+          "stable_export_tick": 4343,
+          "observed_due_s": 76,
+          "observed_export_s": 73,
+          "late": false
+        },
+        {
+          "birth_tick": 4906,
+          "stable_export_tick": 8686,
+          "observed_due_s": 157,
+          "observed_export_s": 145,
+          "late": false
+        },
+        {
+          "birth_tick": 9249,
+          "stable_export_tick": 13021,
+          "observed_due_s": 230,
+          "observed_export_s": 218,
+          "late": false
+        }
+      ]
+    }
+  },
+  "contrasts": {
+    "a_sync": {
+      "reference": "a_sync_ref",
+      "case": "a_sync_hold",
+      "released_pair_sha256": "9f43ffcb5471445357b11f2b2dc941ed3dc5e698ea4f42fa3808eab0a1e6919d",
+      "representative": "a_sync",
+      "hold_start_tick": 7463,
+      "hold_ticks": 361,
+      "case_window_s": [
+        124,
+        152
+      ],
+      "first_incremental_s": null,
+      "prehold_cut_tick": 7463,
+      "prehold_occupancy_differences": [],
+      "supplementary_fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -164,
+            -161,
+            -169
+          ],
+          "case_lateness": [
+            -160,
+            188,
+            176
+          ],
+          "new_misses": [
+            2,
+            3
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 364,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 13370
+          },
+          "missing_at_plan_end": 1
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -164,
+            -314,
+            -475
+          ],
+          "case_lateness": [
+            -160,
+            35,
+            -130
+          ],
+          "new_misses": [
+            2
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 35,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 9035
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    },
+    "a_ordinary": {
+      "reference": "a_ordinary_ref",
+      "case": "a_ordinary_hold",
+      "released_pair_sha256": "0bdce08f525f258fbfc4f613ccf7e70e91ec2a5f28e0daa844ca4a84915f92e5",
+      "representative": "a_ordinary",
+      "hold_start_tick": 7542,
+      "hold_ticks": 361,
+      "case_window_s": [
+        125,
+        153
+      ],
+      "first_incremental_s": null,
+      "prehold_cut_tick": 7482,
+      "prehold_occupancy_differences": [
+        45,
+        57,
+        118
+      ],
+      "supplementary_fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -153,
+            -153,
+            -158
+          ],
+          "case_lateness": [
+            -97,
+            259,
+            251
+          ],
+          "new_misses": [
+            2,
+            3
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 510,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 13445
+          },
+          "missing_at_plan_end": 1
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -153,
+            -306,
+            -464
+          ],
+          "case_lateness": [
+            -97,
+            106,
+            -55
+          ],
+          "new_misses": [
+            2
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 106,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 9106
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    },
+    "b_ordinary": {
+      "reference": "b_ordinary_ref",
+      "case": "b_ordinary_hold",
+      "released_pair_sha256": "75f89a75b5c9ce666dead368cc8feb5c522b4b52fba6e59a1c0f1d36994fed7b",
+      "representative": "b_ordinary",
+      "hold_start_tick": 7407,
+      "hold_ticks": 361,
+      "case_window_s": [
+        123,
+        151
+      ],
+      "first_incremental_s": null,
+      "prehold_cut_tick": 7407,
+      "prehold_occupancy_differences": [
+        116
+      ],
+      "supplementary_fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -213,
+            -217,
+            -229
+          ],
+          "case_lateness": [
+            -228,
+            132,
+            124
+          ],
+          "new_misses": [
+            2,
+            3
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 256,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 13318
+          },
+          "missing_at_plan_end": 1
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -213,
+            -370,
+            -535
+          ],
+          "case_lateness": [
+            -228,
+            -21,
+            -182
+          ],
+          "new_misses": [],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    },
+    "b_sync": {
+      "reference": "b_sync_ref",
+      "case": "b_sync_hold",
+      "released_pair_sha256": "9f43ffcb5471445357b11f2b2dc941ed3dc5e698ea4f42fa3808eab0a1e6919d",
+      "representative": "a_sync",
+      "hold_start_tick": 7471,
+      "hold_ticks": 360,
+      "case_window_s": [
+        124,
+        152
+      ],
+      "first_incremental_s": null,
+      "prehold_cut_tick": 7471,
+      "prehold_occupancy_differences": [],
+      "supplementary_fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -157,
+            -161,
+            -173
+          ],
+          "case_lateness": [
+            -160,
+            192,
+            184
+          ],
+          "new_misses": [
+            2,
+            3
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 376,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 13378
+          },
+          "missing_at_plan_end": 1
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -157,
+            -314,
+            -479
+          ],
+          "case_lateness": [
+            -160,
+            39,
+            -122
+          ],
+          "new_misses": [
+            2
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 39,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 9039
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    }
+  }
+}

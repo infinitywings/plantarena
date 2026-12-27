@@ -1,0 +1,56 @@
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+"Warning: This version of ModelicaServices does not appear to be patched for use with OpenModelica, consider using a version distributed by OpenModelica instead to avoid compatibility issues.
+Notification: Automatically loaded package Modelica 4.1.0 due to uses annotation from ModelicaServices.
+"
+"Check of CPSOriginBench.Pulse completed successfully.
+Class CPSOriginBench.Pulse has 11895 equation(s) and 11895 variable(s).
+6759 of these are trivial equation(s)."
+"[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation plant.latch.requestedEpoch == pre(plant.latch.consumedEpoch) + 1.0, == on Real operands is deprecated in non-function contexts.
+[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation plant.latch.requestedEpoch == pre(plant.latch.consumedEpoch), == on Real operands is deprecated in non-function contexts.
+[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation plant.latch.requested[i] == pre(plant.latch.applied[i]), == on Real operands is deprecated in non-function contexts.
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Fluid/Machines.mo:328:5-329:76:writable] Warning: The following equation is INCONSISTENT due to specified unit information: plant.hot.pump.delta_head_init = CPSOriginBench.Pulse.plant.hot.pump.flowCharacteristic(plant.hot.pump.V_flow_single_init * 1.1, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0}) - CPSOriginBench.Pulse.plant.hot.pump.flowCharacteristic(plant.hot.pump.V_flow_single_init, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0})
+Warning: The units of following sub-expressions need to be equal:
+- sub-expression \"plant.hot.pump.V_flow_single_init * 1.1\" has unit \"m\"
+- sub-expression \"CPSOriginBench.Pulse.plant.hot.pump.flowCharacteristic().V_flow\" has unit \"m3/s\"
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Fluid/Machines.mo:328:5-329:76:writable] Warning: The following equation is INCONSISTENT due to specified unit information: plant.cold.pump.delta_head_init = CPSOriginBench.Pulse.plant.cold.pump.flowCharacteristic(plant.cold.pump.V_flow_single_init * 1.1, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0}) - CPSOriginBench.Pulse.plant.cold.pump.flowCharacteristic(plant.cold.pump.V_flow_single_init, {0.0, 6e-4, 0.0014}, {15.0, 11.0, 0.0})
+Warning: The units of following sub-expressions need to be equal:
+- sub-expression \"plant.cold.pump.V_flow_single_init * 1.1\" has unit \"m\"
+- sub-expression \"CPSOriginBench.Pulse.plant.cold.pump.flowCharacteristic().V_flow\" has unit \"m3/s\"
+"
+{"/mnt/d/CPS/outputs/plantarena_recovery_20261222/pulse01/pulse", "pulse_init.xml"}
+"[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation plant.latch.requestedEpoch == pre(plant.latch.consumedEpoch) + 1.0, == on Real operands is deprecated in non-function contexts.
+[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation plant.latch.requestedEpoch == pre(plant.latch.consumedEpoch), == on Real operands is deprecated in non-function contexts.
+[/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo:14:7-24:13:writable] Warning: In relation plant.latch.requested[i] == pre(plant.latch.applied[i]), == on Real operands is deprecated in non-function contexts.
+Warning: The model contains alias variables with redundant start and/or conflicting nominal values. It is recommended to resolve the conflicts, because otherwise the system could be hard to solve. To print the conflicting alias sets and the chosen candidates please use -d=aliasConflicts.
+Warning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\").
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Media/package.mo:4003:7-4003:60:writable] Warning: Variable $DER.plant.line[2].recirculation.mover.vol.dynBal.medium.p has attribute stateSelect=StateSelect.always, but can't be selected as a state.
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Media/package.mo:4003:7-4003:60:writable] Warning: Variable $DER.plant.line[1].recirculation.mover.vol.dynBal.medium.p has attribute stateSelect=StateSelect.always, but can't be selected as a state.
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Media/package.mo:4003:7-4003:60:writable] Warning: Variable $DER.plant.stock.pump.mover.vol.dynBal.medium.p has attribute stateSelect=StateSelect.always, but can't be selected as a state.
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Media/package.mo:4003:7-4003:60:writable] Warning: Variable $DER.plant.water.pump.mover.vol.dynBal.medium.p has attribute stateSelect=StateSelect.always, but can't be selected as a state.
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Media/package.mo:4003:7-4003:60:writable] Warning: Variable $DER.plant.line[2].recirculation.mover.vol.dynBal.medium.p has attribute stateSelect=StateSelect.always, but can't be selected as a state.
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Media/package.mo:4003:7-4003:60:writable] Warning: Variable $DER.plant.line[1].recirculation.mover.vol.dynBal.medium.p has attribute stateSelect=StateSelect.always, but can't be selected as a state.
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Media/package.mo:4003:7-4003:60:writable] Warning: Variable $DER.plant.stock.pump.mover.vol.dynBal.medium.p has attribute stateSelect=StateSelect.always, but can't be selected as a state.
+[/opt/cps-modelica/libraries/Modelica 4.1.0/Media/package.mo:4003:7-4003:60:writable] Warning: Variable $DER.plant.water.pump.mover.vol.dynBal.medium.p has attribute stateSelect=StateSelect.always, but can't be selected as a state.
+"

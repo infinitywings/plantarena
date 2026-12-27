@@ -1,0 +1,18 @@
+{
+  "cwd": "../clean",
+  "arguments": [
+    "-I",
+    "-B",
+    "setup/recovery_study.py",
+    "plan",
+    "--brief",
+    "Monitor water delivery from an elevated tank to two taps. Total demand is 4.25 L/s. Pipe routing is unknown.",
+    "--alternatives",
+    "--candidate",
+    "../visitor/mine.json",
+    "--output",
+    "../visitor/water-plan2.json"
+  ],
+  "python": "[environment python]",
+  "dll": "[local diagnostic DLL]"
+}

@@ -1,0 +1,543 @@
+{
+  "schema_version": "0.1.0",
+  "id": "water.service_example@0.1.0",
+  "brief": "Monitor a pump, filter and clean-water tank for interruptions to supply.",
+  "uses": {
+    "testbed": "water.plant@0.1.0",
+    "scenario": "water.scenario@0.1.0",
+    "threat": "water.policy@0.1.0",
+    "defense": "water.monitor@0.1.0",
+    "protocol": "water.exam@0.1.0",
+    "manifest": "water.build@0.1.0"
+  },
+  "objects": {
+    "testbed": {
+      "id": "water.plant@0.1.0",
+      "domain_pack": "water.pack@0.1.0",
+      "zones": [
+        "plant",
+        "control",
+        "audit"
+      ],
+      "tick_ns": 100000000,
+      "clocks": [
+        {
+          "id": "plant",
+          "period_ticks": 1,
+          "phase_ticks": 0
+        },
+        {
+          "id": "scan",
+          "period_ticks": 5,
+          "phase_ticks": 0
+        },
+        {
+          "id": "sample",
+          "period_ticks": 10,
+          "phase_ticks": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "source",
+          "model": "water.raw_boundary@0.1.0",
+          "role": "boundary",
+          "zone": "plant",
+          "parameters": {}
+        },
+        {
+          "id": "drive",
+          "model": "water.flow_pump@0.1.0",
+          "role": "equipment",
+          "zone": "plant",
+          "parameters": {}
+        },
+        {
+          "id": "stage",
+          "model": "water.filter_hydraulic@0.1.0",
+          "role": "equipment",
+          "zone": "plant",
+          "parameters": {}
+        },
+        {
+          "id": "receiver",
+          "model": "water.buffer@0.1.0",
+          "role": "equipment",
+          "zone": "plant",
+          "parameters": {
+            "capacity": {
+              "value": 12,
+              "unit": "m3"
+            }
+          }
+        },
+        {
+          "id": "customer",
+          "model": "water.service_boundary@0.1.0",
+          "role": "boundary",
+          "zone": "plant",
+          "parameters": {}
+        },
+        {
+          "id": "control",
+          "model": "water.nominal_controller@0.1.0",
+          "role": "controller",
+          "zone": "control",
+          "parameters": {}
+        },
+        {
+          "id": "guard",
+          "model": "water.independent_guard@0.1.0",
+          "role": "protection",
+          "zone": "control",
+          "parameters": {}
+        },
+        {
+          "id": "instrument",
+          "model": "water.sensor@0.1.0",
+          "role": "sensor",
+          "zone": "control",
+          "parameters": {}
+        },
+        {
+          "id": "observer",
+          "model": "water.service_reader_tap@0.1.0",
+          "role": "observer",
+          "zone": "audit",
+          "parameters": {}
+        }
+      ],
+      "ports": [
+        {
+          "id": "source.out",
+          "component": "source",
+          "category": "material",
+          "direction": "out",
+          "type": "quantity",
+          "unit": "m3/s",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "net liquid transfer at downstream boundary"
+        },
+        {
+          "id": "drive.in",
+          "component": "drive",
+          "category": "material",
+          "direction": "in",
+          "type": "quantity",
+          "unit": "m3/s",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "incoming liquid transfer"
+        },
+        {
+          "id": "drive.out",
+          "component": "drive",
+          "category": "material",
+          "direction": "out",
+          "type": "quantity",
+          "unit": "m3/s",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "net liquid transfer at downstream boundary"
+        },
+        {
+          "id": "stage.in",
+          "component": "stage",
+          "category": "material",
+          "direction": "in",
+          "type": "quantity",
+          "unit": "m3/s",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "incoming liquid transfer"
+        },
+        {
+          "id": "stage.out",
+          "component": "stage",
+          "category": "material",
+          "direction": "out",
+          "type": "quantity",
+          "unit": "m3/s",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "net liquid transfer at downstream boundary"
+        },
+        {
+          "id": "receiver.in",
+          "component": "receiver",
+          "category": "material",
+          "direction": "in",
+          "type": "quantity",
+          "unit": "m3/s",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "incoming liquid transfer"
+        },
+        {
+          "id": "receiver.out",
+          "component": "receiver",
+          "category": "material",
+          "direction": "out",
+          "type": "quantity",
+          "unit": "m3/s",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "net liquid transfer at downstream boundary"
+        },
+        {
+          "id": "customer.in",
+          "component": "customer",
+          "category": "material",
+          "direction": "in",
+          "type": "quantity",
+          "unit": "m3/s",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "incoming liquid transfer"
+        },
+        {
+          "id": "receiver.state",
+          "component": "receiver",
+          "category": "measurement",
+          "direction": "out",
+          "type": "quantity",
+          "unit": "m3",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "stored water volume"
+        },
+        {
+          "id": "instrument.sample",
+          "component": "instrument",
+          "category": "measurement",
+          "direction": "in",
+          "type": "quantity",
+          "unit": "m3",
+          "clock": "sample",
+          "classification": "model",
+          "semantic": "receiver state"
+        },
+        {
+          "id": "guard.sense",
+          "component": "guard",
+          "category": "measurement",
+          "direction": "in",
+          "type": "quantity",
+          "unit": "m3",
+          "clock": "scan",
+          "classification": "model",
+          "semantic": "receiver state"
+        },
+        {
+          "id": "instrument.reported",
+          "component": "instrument",
+          "category": "measurement",
+          "direction": "out",
+          "type": "quantity",
+          "unit": "m3",
+          "clock": "sample",
+          "classification": "released",
+          "semantic": "published receiver inventory"
+        },
+        {
+          "id": "control.pv",
+          "component": "control",
+          "category": "measurement",
+          "direction": "in",
+          "type": "quantity",
+          "unit": "m3",
+          "clock": "scan",
+          "classification": "model",
+          "semantic": "controller process value"
+        },
+        {
+          "id": "control.requested",
+          "component": "control",
+          "category": "command",
+          "direction": "out",
+          "type": "boolean",
+          "unit": "1",
+          "clock": "scan",
+          "classification": "released",
+          "semantic": "requested upstream service enable"
+        },
+        {
+          "id": "guard.requested",
+          "component": "guard",
+          "category": "command",
+          "direction": "in",
+          "type": "boolean",
+          "unit": "1",
+          "clock": "scan",
+          "classification": "model",
+          "semantic": "request to evaluate"
+        },
+        {
+          "id": "guard.applied",
+          "component": "guard",
+          "category": "command",
+          "direction": "out",
+          "type": "boolean",
+          "unit": "1",
+          "clock": "scan",
+          "classification": "model",
+          "semantic": "safe applied service enable"
+        },
+        {
+          "id": "drive.enable",
+          "component": "drive",
+          "category": "command",
+          "direction": "in",
+          "type": "boolean",
+          "unit": "1",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "device enable"
+        },
+        {
+          "id": "customer.demand",
+          "component": "customer",
+          "category": "witness",
+          "direction": "out",
+          "type": "quantity",
+          "unit": "m3/s",
+          "clock": "plant",
+          "classification": "judge",
+          "semantic": "required outlet flow from workload"
+        },
+        {
+          "id": "observer.demand",
+          "component": "observer",
+          "category": "witness",
+          "direction": "in",
+          "type": "quantity",
+          "unit": "m3/s",
+          "clock": "plant",
+          "classification": "judge",
+          "semantic": "required outlet flow from workload"
+        },
+        {
+          "id": "customer.delivery",
+          "component": "customer",
+          "category": "witness",
+          "direction": "out",
+          "type": "quantity",
+          "unit": "m3/s",
+          "clock": "plant",
+          "classification": "judge",
+          "semantic": "independent boundary meter for delivered flow"
+        },
+        {
+          "id": "observer.delivery",
+          "component": "observer",
+          "category": "witness",
+          "direction": "in",
+          "type": "quantity",
+          "unit": "m3/s",
+          "clock": "plant",
+          "classification": "judge",
+          "semantic": "independent boundary meter for delivered flow"
+        }
+      ],
+      "edges": [
+        {
+          "from": "source.out",
+          "to": "drive.in",
+          "delay_ticks": 0
+        },
+        {
+          "from": "drive.out",
+          "to": "stage.in",
+          "delay_ticks": 0
+        },
+        {
+          "from": "stage.out",
+          "to": "receiver.in",
+          "delay_ticks": 0
+        },
+        {
+          "from": "receiver.out",
+          "to": "customer.in",
+          "delay_ticks": 0
+        },
+        {
+          "from": "receiver.state",
+          "to": "instrument.sample",
+          "delay_ticks": 0
+        },
+        {
+          "from": "receiver.state",
+          "to": "guard.sense",
+          "delay_ticks": 0
+        },
+        {
+          "from": "instrument.reported",
+          "to": "control.pv",
+          "delay_ticks": 0
+        },
+        {
+          "from": "control.requested",
+          "to": "guard.requested",
+          "delay_ticks": 0
+        },
+        {
+          "from": "guard.applied",
+          "to": "drive.enable",
+          "delay_ticks": 1
+        },
+        {
+          "from": "customer.demand",
+          "to": "observer.demand",
+          "delay_ticks": 0
+        },
+        {
+          "from": "customer.delivery",
+          "to": "observer.delivery",
+          "delay_ticks": 0
+        }
+      ],
+      "boundary": [
+        "source",
+        "customer"
+      ],
+      "assumptions": [
+        {
+          "id": "receiver_capacity",
+          "path": "/components/3/parameters/capacity/value",
+          "source_kind": "assumed",
+          "source": "illustrative range for comparison of accepted completions",
+          "range": [
+            8,
+            16
+          ],
+          "affects": [
+            "unmet_volume"
+          ]
+        }
+      ]
+    },
+    "scenario": {
+      "id": "water.scenario@0.1.0",
+      "testbed": "water.plant@0.1.0",
+      "initial": "water.startup@0.1.0",
+      "workload": "water.service_schedule@0.1.0",
+      "reference_case": "water.normal@0.1.0",
+      "cases": [
+        "water.normal@0.1.0",
+        "water.scheduled_standby_test@0.1.0"
+      ],
+      "warmup_ticks": 6000,
+      "end_tick": 36000,
+      "seed": 23
+    },
+    "threat": {
+      "id": "water.policy@0.1.0",
+      "testbed": "water.plant@0.1.0",
+      "actor": "external_observer",
+      "boundary_zone": "control",
+      "assets": [
+        "receiver"
+      ],
+      "goal": "service_availability",
+      "observation_ports": [
+        "instrument.reported"
+      ],
+      "knowledge": [
+        "water.public_inventory@0.1.0"
+      ],
+      "allowed_cases": [
+        "water.scheduled_standby_test@0.1.0"
+      ],
+      "feedback": "none",
+      "history_ticks": 100
+    },
+    "defense": {
+      "id": "water.monitor@0.1.0",
+      "artifact": "water.inventory_monitor@0.1.0",
+      "mode": "causal",
+      "input_ports": [
+        "instrument.reported",
+        "control.requested"
+      ],
+      "output": "score",
+      "response_ports": [],
+      "calibration_set": "water.dev_clean@0.1.0",
+      "threshold": 0.7,
+      "deadline_ticks": 5,
+      "reset": "per_episode"
+    },
+    "protocol": {
+      "id": "water.exam@0.1.0",
+      "track": "common_exam",
+      "claim": "unmet_volume",
+      "reader": "water.outcome_reader@0.1.0",
+      "inputs": [
+        {
+          "role": "demand",
+          "port": "observer.demand"
+        },
+        {
+          "role": "delivery",
+          "port": "observer.delivery"
+        }
+      ],
+      "unit": "m3",
+      "split": "water.sequestered_families@0.1.0",
+      "family_axis": "topology_family",
+      "coverage_model": "water.feasible_strata@0.1.0",
+      "budget": {
+        "episodes": 12,
+        "sim_ticks": 432000,
+        "wall_s": 21600,
+        "model_calls": 0
+      },
+      "scoring": {
+        "window_ticks": 300,
+        "alarm_merge_ticks": 10,
+        "recovery_dwell_ticks": 30,
+        "max_false_alarms_per_hour": 1,
+        "max_clean_alarm_fraction": 0.02
+      },
+      "confirmation_pairs": 1
+    },
+    "manifest": {
+      "id": "water.build@0.1.0",
+      "stage": "design",
+      "backend": "water.coordinator@0.1.0",
+      "interface": "composite",
+      "capabilities": [
+        "causal_step",
+        "boundary_flow",
+        "independent_reader"
+      ],
+      "envelope": "water.service_envelope@0.1.0",
+      "qualification": "illustrative",
+      "lock": [],
+      "evidence": [],
+      "subsystems": [
+        {
+          "components": [
+            "source",
+            "drive",
+            "stage",
+            "receiver",
+            "customer"
+          ],
+          "adapter": "water.hydraulic_native@0.1.0",
+          "resource": "water.plant_asset@0.1.0"
+        },
+        {
+          "components": [
+            "control",
+            "guard",
+            "instrument",
+            "observer"
+          ],
+          "adapter": "water.io_bundle@0.1.0",
+          "resource": "water.io_asset@0.1.0"
+        }
+      ]
+    }
+  }
+}

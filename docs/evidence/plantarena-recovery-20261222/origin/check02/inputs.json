@@ -1,0 +1,29 @@
+{
+  "reader": "3b0669cde4279fff08047fcb7ff4fac8416d723d8af95343bcca54956a0d9c88",
+  "identity": "16868615e8e555b0a5072f48d2648d27f1005877f4ca0c23c04546accf910db8",
+  "files": {
+    "/opt/cps-modelica/libraries/Complex.mo": "24c264827084586c4b97ee9c4c5fb738fedb087033256d3f02360a054db7dea0",
+    "/opt/cps-modelica/libraries/ModelicaServices 4.1.0/package.mo": "6ec8f2b5780e8bfe07706ad0d91a7c7752c8be4d86a9b8739a539f48244ac938",
+    "/opt/cps-modelica/libraries/Modelica 4.1.0/package.mo": "d6dba517595b60d95374ab77876b66897d81b088ad7c13c2945897d969167742",
+    "/opt/cps-modelica/buildings-v14-pinned/Buildings 14.0.0/package.mo": "48bf711a5e8a36a4c5c071946097b522cda446c9371ad8724e3845e084892dc3",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSProcess.mo": "f1fabee387715e600de92665256181f6e57e23c1dbc6a4d3001b02117665e8c5",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSWetMaterial.mo": "f09d5e290638dc821ca9410f73b04d6274ecb8cd483af4b6363c14fdee81e0d8",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSTraceVessels.mo": "65084261d297e59c9bd0c8a30c55a9ac065abd2745e11e4efc8da7ff2a928996",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSTraceMachines.mo": "27b0f212a8ee4b77289ca9b9a2f450cf2b7b1ee4937f317cb832f37633d8f25b",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSWetPump.mo": "287d3cf18326022b1d9a7969275dca1c8f5de83900b7a9e340e3e68026eefd61",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSWetProduction.mo": "72642cd2f3432367583ad5012a9823b3d9957bc28cdd3b0b37236f4aed460a2e",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSWetBuildings.mo": "aeedbaa0d32a3b092997c22bf95215e691ac0039db0865fd664d65d1cdb778cd",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeIO.mo": "959c766e310c69487dc7c27d1799e8a4f0a8ddb7e3f2303e04e446cf1f0a50a0",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSWetDiagnostics.mo": "566ae4a33de8e4bc74254b652d6eaf56563ec652c6c548b65e1b187a612e9719",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSNativeLine.mo": "065d658f8897c0b70b9bbcdd728559854a62a793abc6f0925cb00e7c065f9b75",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSWetSmoothCheck.mo": "a8447b363f429ff6fe9a18bdd6d2d288bbf783d96162c72860d9c5ac876e60f4",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSWetThermal.mo": "746c6a3cd7c68445c44ee1d5b0d2c0ebff8dff723d4f5751920ea5d7cc9e549b",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSWetSmoothFriction.mo": "f5e83dcd8da62e63efa09b8935849986f36c0e9d09e25aff2b6e190864cf9156",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSWetThermalSLM.mo": "8aa13ffa58558e753cf81d61852e096a50313fa7cce2e507a367b6a01f307e07",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSWetHFix.mo": "bdb721cceb185c7206a98b77be14678ff87900d2588bfe2d4d90d3693c007f4a",
+    "/mnt/d/CPS/outputs/plantarena_recovery_20261222/origin_preview/v1/CPSOriginHFix.mo": "738409f328e3316ac33b0ddd7e1289cf905ab40120798b23c4172b7a9dbef8e8",
+    "/mnt/d/CPS/models/materialflow/CPSWetRecovery.mo": "278a1214c4e479312f4e1c333d0fc845e129a4416ef7838e26cfcaced3e61f46",
+    "/mnt/d/CPS/models/materialflow/CPSRecoveredPlant.mo": "eff95b9b4c35f71a9e991c90f45204d17292e77f763af979323c11a07063dd74"
+  },
+  "mos": "42497bd7302d231ad27a07485b9ab32f1315759065a60c6ae9285bf85d3655f4"
+}

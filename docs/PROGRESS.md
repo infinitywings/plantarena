@@ -1,7 +1,34 @@
 # Progress log
 
-Last updated 2026-12-10. Current branch: `codex/native-factory-loop` (also `main`); public
-GitHub remote: `infinitywings/plantarena` (renamed from `cps-testbed` on 30 November). The whole-factory goal remains active and
+## 26 December 2026
+
+The [service and wet-process review](research/SERVICE_AND_WET_CLOSEOUT_20261226_EN.md)
+records the completed 11,500 s wet study, the four numerical controls and the
+separate new Isaac Sim and ROS 2 pair. Both recovered sources entered each
+line's second collection. Energy residuals still exceed the frozen limit.
+The [cross-domain recovery kit](../distribution/plantarena-local/handoff-recovery/START_HERE.md)
+supports a shared passive rule file. The first-use record preserves incomplete
+attempts and a successful retry. No whole-plant ranking is authorized by these results.
+
+## 22 December 2026
+
+The [v1 framework and plant goal](research/PLANTARENA_V1_ACCEPTANCE_EN.md) remains active.
+The [two-order factory trial](scenarios/S1_V3_CLOSED_TRIAL_20261222_EN.md) recovered the
+controller state and accounted for each terminal disposition. The rail failed
+its velocity check. The [matched force study](scenarios/S1_INTEGRATED_FORCE_PLAN_20261222_EN.md)
+uses the same workload and control program. The [first 115.6 s](scenarios/S1_FORCE_STARTUP_20261222_EN.md)
+preserved both fills and corrected carriage travel. The separate long-dwell
+check still found nonzero velocity while the docked pose remained unchanged.
+
+The [local kit](research/LOCAL_DELIVERY_20261222_EN.md) handles explicit unknown
+quantities and reports numerical refusals. The [returning guest](research/DEV5_RETURNING_GUEST_20261221_EN.md)
+and [hydraulic study](research/PDA_NUMERICAL_VALIDATION_20261221_EN.md) show why detector
+decisions and the physical validity of a service label require separate checks.
+Development results are held on the local branch. No synchronization with the public remote is implied.
+
+## Archive through 10 December 2026
+
+The whole-factory goal remains active and
 incomplete. **The current status, the testbed boundary and the G0–G7 table of PlantArena (the project's name since 30 November) are in the
 [README](../README.md#project-status); the step-by-step plan is
 [PLAN_NEXT_STEPS](PLAN_NEXT_STEPS_20261109_EN.md).** The section below opens with

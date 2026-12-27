@@ -1,0 +1,29 @@
+{
+  "before": 0.0,
+  "after": 0.0,
+  "changed": [
+    "wet.line[2].reactorHigh",
+    "wet.line[2].temperatureHigh",
+    "wet.line[2].receiverLow",
+    "rec.divert"
+  ],
+  "observations": {
+    "wet.line[2].reactorHigh": [
+      true,
+      false
+    ],
+    "wet.line[2].temperatureHigh": [
+      true,
+      false
+    ],
+    "wet.line[2].receiverLow": [
+      true,
+      false
+    ],
+    "rec.divert": [
+      false,
+      true
+    ]
+  },
+  "public_changes": []
+}

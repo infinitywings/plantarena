@@ -1,0 +1,215 @@
+{
+  "version": "plantarena.backflow.diagnostic.v1",
+  "diagnostic_sha256": "ad77165a2706dd6c752bec62d01301c84a466c58cfcbe4a37cb2536aab0ec6b1",
+  "original_study": "outputs/plantarena_bridge_20261222/comparison01/translated",
+  "receipt_sha256": "3364771fb203d1a2bea93db191504d05bee7537105166aefea3bcee50b96082d",
+  "case": "upstream/capacity_m3_8/pair/case",
+  "native_sha256": "3f795308e3b0b0d738eba8779ad674ca6d3939c2ba8c0dc5e09bdb6ff4b8d55b",
+  "engine_sha256": "2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343",
+  "source": {
+    "root": "outputs/plantarena_plc_20261221/limit01/diagnostic/src",
+    "sha256": {
+      "input1.c": "5bc0c914069a3b0c9f88159e8bca5564d02f5f222a9646f19dc7658874cb7a97",
+      "types.h": "6b4b1c0c82bd0692e3a27757aac8d5af93bbe952d67fb46827719f6977ee7a8f",
+      "hydstatus.c": "0bb5faeb4a30e53d40992a8807e10773bc43e4da05fdd1aa4bd36bb9f1111a2f",
+      "hydsolver.c": "5dd94bfc3e755629f2511adc53011285316691adf5daf0d3c9fcaec8a4273950",
+      "output.c": "4ae3955b3d194f786ac6a5ca39cd8302deec8375ca28f84aa9e97cf454742ca5"
+    },
+    "producer_and_reader_sha256": {
+      "sim/profile_demo/reserve_review.py": "2ed42d3e1717d5b1ec3d663870e93c4d2fc6eaab165a976c606fba0d9dd52cda",
+      "sim/profile_demo/reserve_study.py": "b0e4d881910868e5af230ce5544dba0cb89f47ab9ed1503f763e20a6cc4f405b"
+    },
+    "lines": {
+      "head_and_flow_defaults": "input1.c:27-28,112-113",
+      "LPS_per_cfs": "types.h:75",
+      "cv_update": "hydstatus.c:124-142,175-200",
+      "status_before_exit": "hydsolver.c:164-185",
+      "local_demand_only": "hydsolver.c:705,734,738",
+      "closed_flow_and_output": "output.c:205-212,500-503,545-548",
+      "producer": "reserve_study.py:82-110",
+      "reader": "reserve_review.py:229,279"
+    },
+    "head_band_m": 0.00015240000000000002,
+    "flow_closure_threshold_L_s": 0.0028317000000000004,
+    "project_reverse_limit_m3_s": 1e-08
+  },
+  "scope": {
+    "arms": 12,
+    "guarded_links": [
+      "RESERVE_PIPE",
+      "RETURN",
+      "CV_IN",
+      "PUMP"
+    ],
+    "endpoints_per_arm": 3601,
+    "negative_guarded_endpoints": 1,
+    "standby_half_open_s": [
+      360,
+      1800
+    ],
+    "interval_s": 1.0,
+    "capacity_m3": 8,
+    "demand_L_s": 4.137
+  },
+  "incident": {
+    "link": "RESERVE_PIPE",
+    "direction": "RESERVE to PUMP_OUT is positive",
+    "tick": 2106,
+    "restart_elapsed_s": 306,
+    "flow_L_s": -0.00010683184518711641,
+    "flow_m3_s": -1.0683184518711641e-07,
+    "over_limit_factor": 10.683184518711641,
+    "magnitude_fraction_of_cv_closure_limit": 0.03772710569167511,
+    "reverse_volume_mL": 0.10683184518711641,
+    "net_reserve_L": 2124.5962689557855,
+    "reverse_fraction_of_net_reserve": 5.0283362890222446e-08,
+    "reverse_fraction_of_100mL_scoring_threshold": 0.0010683184518711641,
+    "head_difference_rounding_bound_m": 4.76837158203125e-07,
+    "cv_status_changes": [
+      [
+        1059,
+        3
+      ],
+      [
+        2107,
+        2
+      ]
+    ],
+    "controls": "Pump and fill path open, tank return closed at all five snapshots",
+    "samples": [
+      {
+        "t": 2104,
+        "cv": "OPEN",
+        "reserve_L_s": 0.04991036280989647,
+        "source_head_m": 7.599999904632568,
+        "pump_out_head_m": 7.5997138023376465,
+        "driving_head_m": 0.000286102294921875,
+        "pump_L_s": 5.771341323852539,
+        "filter_L_s": 5.82125186920166,
+        "merge_residual_L_s": -1.825392246246338e-07,
+        "manifold_head_m": 7.509156703948975,
+        "customer_pressure_m": 7.489137649536133,
+        "customer_L_s": 4.0027313232421875,
+        "tank_volume_L": 3017.2693729400635,
+        "checked_fill_L_s": 1.818520426750183,
+        "iterations": 4
+      },
+      {
+        "t": 2105,
+        "cv": "OPEN",
+        "reserve_L_s": 0.026587000116705894,
+        "source_head_m": 7.599999904632568,
+        "pump_out_head_m": 7.599911212921143,
+        "driving_head_m": 8.869171142578125e-05,
+        "pump_L_s": 5.771172523498535,
+        "filter_L_s": 5.797759532928467,
+        "merge_residual_L_s": -9.313225746154785e-09,
+        "manifold_head_m": 7.5100531578063965,
+        "customer_pressure_m": 7.490032196044922,
+        "customer_L_s": 4.002970218658447,
+        "tank_volume_L": 3019.087791442871,
+        "checked_fill_L_s": 1.7947889566421509,
+        "iterations": 4
+      },
+      {
+        "t": 2106,
+        "cv": "OPEN",
+        "reserve_L_s": -0.00010683184518711641,
+        "source_head_m": 7.599999904632568,
+        "pump_out_head_m": 7.599999904632568,
+        "driving_head_m": 0.0,
+        "pump_L_s": 5.7710957527160645,
+        "filter_L_s": 5.770989418029785,
+        "merge_residual_L_s": -4.971589078195393e-07,
+        "manifold_head_m": 7.510936737060547,
+        "customer_pressure_m": 7.4909138679504395,
+        "customer_L_s": 4.0032057762146,
+        "tank_volume_L": 3020.883083343506,
+        "checked_fill_L_s": 1.7677831649780273,
+        "iterations": 4
+      },
+      {
+        "t": 2107,
+        "cv": "CLOSED",
+        "reserve_L_s": 0.0,
+        "source_head_m": 7.599999904632568,
+        "pump_out_head_m": 7.600864410400391,
+        "driving_head_m": -0.0008645057678222656,
+        "pump_L_s": 5.770354270935059,
+        "filter_L_s": 5.770354270935059,
+        "merge_residual_L_s": 0.0,
+        "manifold_head_m": 7.511819839477539,
+        "customer_pressure_m": 7.491794586181641,
+        "customer_L_s": 4.003441333770752,
+        "tank_volume_L": 3022.6504802703857,
+        "checked_fill_L_s": 1.766912817955017,
+        "iterations": 4
+      },
+      {
+        "t": 2108,
+        "cv": "CLOSED",
+        "reserve_L_s": 0.0,
+        "source_head_m": 7.599999904632568,
+        "pump_out_head_m": 7.6017255783081055,
+        "driving_head_m": -0.0017256736755371094,
+        "pump_L_s": 5.769615173339844,
+        "filter_L_s": 5.769615173339844,
+        "merge_residual_L_s": 0.0,
+        "manifold_head_m": 7.512702941894531,
+        "customer_pressure_m": 7.492675304412842,
+        "customer_L_s": 4.003676414489746,
+        "tank_volume_L": 3024.4178771972656,
+        "checked_fill_L_s": 1.765938639640808,
+        "iterations": 4
+      }
+    ]
+  },
+  "check": {
+    "producer": "verified",
+    "producer_reasons": [],
+    "producer_checks": {
+      "peak_step_m3": 1.460779458284378e-06,
+      "global_residual_m3": 6.929239262376541e-06,
+      "node_error_m3_s": 9.727130212411339e-09,
+      "switches": [],
+      "volume_limits_m3": [
+        1.9786804914474487,
+        6.082009315490723
+      ]
+    },
+    "reader": "withheld",
+    "reader_reasons": [
+      "BACKFLOW"
+    ],
+    "reader_max_power_W": 0.001221646910525953,
+    "direct_max_pda_L_s": 0.00022095106349606652,
+    "reported_max_pda_L_s": 0.0002210145584493617,
+    "comparison_available": false,
+    "decisions": 0
+  },
+  "prior_opening": {
+    "checked_binaries": 8,
+    "prior_equilibrium_sha256": "4ac4a46f423ef34b1113d9ccca2aa59ae33380c038841c10fbc3bdd92b7d6ba9",
+    "versions_sha256": "c3d97a43ada6d60c10ed16ee24c7fb1d4297e9aead2f87d6ee02f55fe31e6587",
+    "controls": "3.97 L/s, two layouts, two settings, original 2.3 and minimum-two 2.2",
+    "retained_closed_s": 1279,
+    "opened_s": 1280,
+    "opening_head_range_m": [
+      0.00012636184692382812,
+      0.00013065338134765625
+    ],
+    "measured_when_closed_L_s": 0.0,
+    "opening_flow_range_L_s": [
+      0.12183117121458054,
+      0.12437251955270767
+    ],
+    "caveat": "Prior ideal-opening bound covers a closed branch. It cannot bound this held-open reversal."
+  },
+  "interpretation": "The reported CV remained open at a single negative-flow sample inside both local status tolerances. The next endpoint crossed the negative head limit and the CV was closed. The code is consistent with short-lived numerical state retention. Only customer flow and pressure were logged in double precision, so the internal branch transition is inferred.",
+  "consequence": "The reverse volume is a one-second left-endpoint integral. It does not bound a counterfactual change in customer service or show real leakage. Nominal material balance alone does not constrain direction.",
+  "follow_up": "Keep withheld. Add a producer sign check over all guarded links and a separate matched diagnostic with direct per-iteration CV state, branch flow and both endpoint heads through opening and closure. Use frozen tolerances and healthy controls. Do not repair archived samples.",
+  "new_simulations": 0,
+  "changed_grade": false,
+  "admitted": false,
+  "formal_rank": null
+}

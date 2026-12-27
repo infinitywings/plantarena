@@ -1,0 +1,464 @@
+[
+  {
+    "name": "attrs",
+    "version": "26.1.0",
+    "wheel_sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+    "expression": "MIT",
+    "notices": [
+      {
+        "path": "attrs-26.1.0.dist-info/licenses/LICENSE",
+        "bytes": 1109,
+        "sha256": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f"
+      }
+    ]
+  },
+  {
+    "name": "contourpy",
+    "version": "1.3.3",
+    "wheel_sha256": "8153b8bfc11e1e4d75bcb0bff1db232f9e10b274e0929de9d608027e0d34ff8b",
+    "expression": null,
+    "notices": [
+      {
+        "path": "contourpy-1.3.3.dist-info/LICENSE",
+        "bytes": 1563,
+        "sha256": "8553102e03001dd966278098cc027d0683c412b34ea141351b060be4330f39a9"
+      }
+    ]
+  },
+  {
+    "name": "cycler",
+    "version": "0.12.1",
+    "wheel_sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+    "expression": null,
+    "notices": [
+      {
+        "path": "cycler-0.12.1.dist-info/LICENSE",
+        "bytes": 1497,
+        "sha256": "f1218143d766da3fea66f13396b7f15df46a83303f29bf96ba6e98eb4d42f408"
+      }
+    ]
+  },
+  {
+    "name": "fonttools",
+    "version": "4.69.1",
+    "wheel_sha256": "fc373eed76df520e33cdc37709f0e86c2b519a54faa0e84e7d9f772ce88d063a",
+    "expression": null,
+    "notices": [
+      {
+        "path": "fonttools-4.69.1.dist-info/licenses/LICENSE",
+        "bytes": 1093,
+        "sha256": "22bef80697ecfaa17f97e62b9a26dfa12820be05583e8dd12ad169b241274c99"
+      },
+      {
+        "path": "fonttools-4.69.1.dist-info/licenses/LICENSE.external",
+        "bytes": 20410,
+        "sha256": "b082a5f86775b2641f01bccb8b9c82908481de5f502bb254b1e13bfc2a9f303d"
+      }
+    ]
+  },
+  {
+    "name": "jsonschema",
+    "version": "4.25.1",
+    "wheel_sha256": "3fba0169e345c7175110351d456342c364814cfcf3b964ba4587f22915230a63",
+    "expression": "MIT",
+    "notices": [
+      {
+        "path": "jsonschema-4.25.1.dist-info/licenses/COPYING",
+        "bytes": 1057,
+        "sha256": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439"
+      }
+    ]
+  },
+  {
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "wheel_sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+    "expression": "MIT",
+    "notices": [
+      {
+        "path": "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING",
+        "bytes": 1057,
+        "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+      }
+    ]
+  },
+  {
+    "name": "kiwisolver",
+    "version": "1.5.1",
+    "wheel_sha256": "06a6917674de9e0fe3f66f5430787f59a9f2ddb64af9b714eaec547e29ef5c19",
+    "expression": null,
+    "notices": [
+      {
+        "path": "kiwisolver-1.5.1.dist-info/licenses/LICENSE",
+        "bytes": 3360,
+        "sha256": "b24c2bf6185f31a124ad6bacccae3071bdc7ad7882de00b00110aa62abb76a15"
+      }
+    ]
+  },
+  {
+    "name": "matplotlib",
+    "version": "3.11.2",
+    "wheel_sha256": "c5c1c68ee401fc98271263410f0e5ce88285abacf7627132914e8adf3d70ff43",
+    "expression": null,
+    "notices": [
+      {
+        "path": "matplotlib-3.11.2.dist-info/LICENSE",
+        "bytes": 63442,
+        "sha256": "822e8e528147569a41975592aee19c11992ab667ba50451cd929031d5fc74491"
+      },
+      {
+        "path": "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+        "bytes": 4816,
+        "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e"
+      },
+      {
+        "path": "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+        "bytes": 5476,
+        "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959"
+      }
+    ]
+  },
+  {
+    "name": "networkx",
+    "version": "3.7",
+    "wheel_sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+    "expression": "BSD-3-Clause",
+    "notices": [
+      {
+        "path": "networkx-3.7.dist-info/licenses/LICENSE.txt",
+        "bytes": 1763,
+        "sha256": "6025f323ea29dc2f0ee0abd9523bf910186f55b0e148e6ebf646c55566278e2e"
+      }
+    ]
+  },
+  {
+    "name": "numpy",
+    "version": "1.26.4",
+    "wheel_sha256": "08beddf13648eb95f8d867350f6a018a4be2e5ad54c8d8caed89ebca558b2818",
+    "expression": null,
+    "notices": [
+      {
+        "path": "numpy-1.26.4.dist-info/LICENSE.txt",
+        "bytes": 48688,
+        "sha256": "e261222a74adff28f88160dac1c5cb302d93b67e9ca989eb83bf311e11a9970a"
+      },
+      {
+        "path": "numpy/core/include/numpy/random/LICENSE.txt",
+        "bytes": 1039,
+        "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150"
+      },
+      {
+        "path": "numpy/ma/LICENSE",
+        "bytes": 1616,
+        "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7"
+      },
+      {
+        "path": "numpy/random/LICENSE.md",
+        "bytes": 3582,
+        "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a"
+      }
+    ]
+  },
+  {
+    "name": "packaging",
+    "version": "26.4",
+    "wheel_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "expression": "Apache-2.0 OR BSD-2-Clause",
+    "notices": [
+      {
+        "path": "packaging-26.4.dist-info/licenses/LICENSE",
+        "bytes": 197,
+        "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+      },
+      {
+        "path": "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+        "bytes": 10174,
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+      },
+      {
+        "path": "packaging-26.4.dist-info/licenses/LICENSE.BSD",
+        "bytes": 1344,
+        "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+      }
+    ]
+  },
+  {
+    "name": "pandas",
+    "version": "2.2.3",
+    "wheel_sha256": "59ef3764d0fe818125a5097d2ae867ca3fa64df032331b7e0917cf5d7bf66b13",
+    "expression": null,
+    "notices": [
+      {
+        "path": "pandas-2.2.3.dist-info/LICENSE",
+        "bytes": 1634,
+        "sha256": "533eb6d0b98e5be3ddd12dce97be35dd11282f5c47cdf8d08c81756fd5d70a26"
+      }
+    ]
+  },
+  {
+    "name": "pillow",
+    "version": "13.0.0",
+    "wheel_sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+    "expression": "MIT-CMU",
+    "notices": [
+      {
+        "path": "pillow-13.0.0.dist-info/licenses/LICENSE",
+        "bytes": 78481,
+        "sha256": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236"
+      }
+    ]
+  },
+  {
+    "name": "pyparsing",
+    "version": "3.3.3",
+    "wheel_sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+    "expression": "MIT",
+    "notices": [
+      {
+        "path": "pyparsing-3.3.3.dist-info/licenses/LICENSE",
+        "bytes": 1062,
+        "sha256": "a5425f9dc14ac74d4c5f0b679e941f2442e32cca7452a4418d5b1a49893ebe4e"
+      }
+    ]
+  },
+  {
+    "name": "python-dateutil",
+    "version": "4.0.0",
+    "wheel_sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+    "expression": "BSD-3-Clause",
+    "notices": [
+      {
+        "path": "python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md",
+        "bytes": 7031,
+        "sha256": "56004c45a95e9ee5582ea60f9a7ee42179c8594c7b9c245bbfb4a3445b4af640"
+      },
+      {
+        "path": "python_dateutil-4.0.0.dist-info/licenses/LICENSE",
+        "bytes": 2889,
+        "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e"
+      }
+    ]
+  },
+  {
+    "name": "pytz",
+    "version": "2026.6",
+    "wheel_sha256": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3",
+    "expression": null,
+    "notices": [
+      {
+        "path": "pytz-2026.6.dist-info/LICENSE.txt",
+        "bytes": 1088,
+        "sha256": "be8b1a37ebe26c592a90f6c0eb33103a7f383ce2f4d7498c0af9a526990a07b8"
+      }
+    ]
+  },
+  {
+    "name": "referencing",
+    "version": "0.37.0",
+    "wheel_sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+    "expression": "MIT",
+    "notices": [
+      {
+        "path": "referencing-0.37.0.dist-info/licenses/COPYING",
+        "bytes": 1057,
+        "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+      }
+    ]
+  },
+  {
+    "name": "rpds-py",
+    "version": "2026.9.1",
+    "wheel_sha256": "5ce8943f79c2210f7abcc28e86367b03b28d95027fd01c46d2472373ae70c86f",
+    "expression": "MIT",
+    "notices": [
+      {
+        "path": "rpds_py-2026.9.1.dist-info/licenses/LICENSE",
+        "bytes": 1076,
+        "sha256": "8bcb72c82ea8ae74802293c41d93ad7d51434001b0ae45a603a5af0f507aee0a"
+      }
+    ]
+  },
+  {
+    "name": "scipy",
+    "version": "1.17.1",
+    "wheel_sha256": "41b71f4a3a4cab9d366cd9065b288efc4d4f3c0b37a91a8e0947fb5bd7f31d87",
+    "expression": null,
+    "notices": [
+      {
+        "path": "scipy-1.17.1.dist-info/LICENSE.txt",
+        "bytes": 46756,
+        "sha256": "564d63dbef2ef3eb1dec94908966d3edf5f11c487ee2cf2baf8bf3faef01bdd9"
+      },
+      {
+        "path": "scipy/_lib/_uarray/LICENSE",
+        "bytes": 1543,
+        "sha256": "e4c4acc31e8287066d7c995d26e3ef902ca1977ee187b260b11c278366503811"
+      },
+      {
+        "path": "scipy/fft/_pocketfft/LICENSE.md",
+        "bytes": 1523,
+        "sha256": "c04661685cff9d8035fe1c4c3ab357e7f7633cafc06a73e9d90c3c5fede8a86a"
+      },
+      {
+        "path": "scipy/integrate/LICENSE_DOP",
+        "bytes": 3648,
+        "sha256": "6cc2ed6e35b8f376ff3d8f86aeef4e0c34c2309bd6f4a0565936d577839ba023"
+      },
+      {
+        "path": "scipy/spatial/qhull_src/COPYING_QHULL.txt",
+        "bytes": 1759,
+        "sha256": "2a6ebb495e26dd5f88cbc40c593733da6edb27b64936f70409cd5a1acafb1c32"
+      }
+    ]
+  },
+  {
+    "name": "setuptools",
+    "version": "80.10.2",
+    "wheel_sha256": "95b30ddfb717250edb492926c92b5221f7ef3fbcc2b07579bcd4a27da21d0173",
+    "expression": "MIT",
+    "notices": [
+      {
+        "path": "setuptools-80.10.2.dist-info/licenses/LICENSE",
+        "bytes": 1023,
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+      },
+      {
+        "path": "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+        "bytes": 7634,
+        "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d"
+      },
+      {
+        "path": "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+        "bytes": 1023,
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+      },
+      {
+        "path": "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+        "bytes": 10278,
+        "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04"
+      },
+      {
+        "path": "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+        "bytes": 1023,
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+      },
+      {
+        "path": "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+        "bytes": 1076,
+        "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683"
+      },
+      {
+        "path": "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+        "bytes": 1076,
+        "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d"
+      },
+      {
+        "path": "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+        "bytes": 1053,
+        "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46"
+      },
+      {
+        "path": "setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE",
+        "bytes": 197,
+        "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+      },
+      {
+        "path": "setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE.APACHE",
+        "bytes": 10174,
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+      },
+      {
+        "path": "setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE.BSD",
+        "bytes": 1344,
+        "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+      },
+      {
+        "path": "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+        "bytes": 1089,
+        "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6"
+      },
+      {
+        "path": "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+        "bytes": 1072,
+        "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+      },
+      {
+        "path": "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+        "bytes": 1107,
+        "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654"
+      },
+      {
+        "path": "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+        "bytes": 1076,
+        "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d"
+      },
+      {
+        "path": "setuptools/config/NOTICE",
+        "bytes": 493,
+        "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8"
+      },
+      {
+        "path": "setuptools/config/_validate_pyproject/NOTICE",
+        "bytes": 18737,
+        "sha256": "5d300dbfa643138b013b75ac9caeee591f951b8b0ee24288c34ccd926c4780c8"
+      }
+    ]
+  },
+  {
+    "name": "six",
+    "version": "1.17.0",
+    "wheel_sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+    "expression": null,
+    "notices": [
+      {
+        "path": "six-1.17.0.dist-info/LICENSE",
+        "bytes": 1066,
+        "sha256": "4375ba20e2b9c6c4e7cad2940a628fd90e95cc3d50ee92aae755715d8ba1fbd0"
+      }
+    ]
+  },
+  {
+    "name": "typing-extensions",
+    "version": "4.16.0",
+    "wheel_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "expression": "PSF-2.0",
+    "notices": [
+      {
+        "path": "typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+        "bytes": 13936,
+        "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+      }
+    ]
+  },
+  {
+    "name": "tzdata",
+    "version": "2026.6",
+    "wheel_sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+    "expression": null,
+    "notices": [
+      {
+        "path": "tzdata-2026.6.dist-info/licenses/LICENSE",
+        "bytes": 625,
+        "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46"
+      },
+      {
+        "path": "tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    ]
+  },
+  {
+    "name": "wntr",
+    "version": "1.3.2",
+    "wheel_sha256": "37e398fbf46d07c1e0e032fb29e37d6020bd9ccb7fc36fd6b086f627cf1eae99",
+    "expression": null,
+    "notices": [
+      {
+        "path": "wntr-1.3.2.dist-info/LICENSE.md",
+        "bytes": 4893,
+        "sha256": "926dffd7ad1325a9f381adab7d7a103a0e38211e09b4ca88a02ef8119d5205ae"
+      }
+    ]
+  }
+]

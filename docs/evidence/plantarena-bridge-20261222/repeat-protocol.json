@@ -1,0 +1,130 @@
+{
+  "version": "bridge-comparison-02",
+  "sources": {
+    "sim/profile_demo/intake_precision.py": "b0bc0a0fcc5f566ef2e4b1e6f680da0a3de883cfb9e057c0b3529f3d692908b7",
+    "sim/profile_demo/intake_precision_review.py": "496a15b0bb413861b32bf8ce0b5680c53ac29389b42b90f3448effc684eee4d2",
+    "sim/profile_demo/intake.py": "5e36f7f12c4a0452480de4813cd134ac459736f0448c37288834c56d3c5dab65",
+    "sim/profile_demo/study.py": "c54d08474947df6a2e7c92f8c97eba089854c75c70d66c3a91cd03bd90ef7b50",
+    "sim/profile_demo/study_fairness.py": "989d8968d4b9bb3e25583634867f4c58f00013f6b185931e8f8cd7d95f557bce",
+    "sim/profile_demo/pilot_profile.py": "dffeef3dbf997b746f75d59c54b5fca2bb19783bd953c823efde3dd4c3aa9b9c",
+    "sim/profile_demo/pilot_backends.py": "ab084bbb668b9dbc85e0cadd42d0872f8c5c1cc89e603b3a7ef1277bcd06c102",
+    "sim/profile_demo/guarded_water.py": "c2697ee18d6fbe42ccd4c160c0f73c20559a54ab05d99cae64246bfe67a7dc53",
+    "sim/profile_demo/guarded_readback.py": "414a00f3db353709a986e3b07889d9440de50dcd0bc116756bffe997bcc9382f",
+    "sim/profile_demo/pilot_audit.py": "612ab3c9fe73e2635ae5ad9f84dbe165cd006f219174ebbdfbfec63248f27d07",
+    "sim/profile_demo/detector_gateway.py": "3e3e53ba75d8d095b32b478e753672a3083e93ad53c99f6342a7d179042a0a80",
+    "sim/profile_demo/detector_host.py": "02b7553bcb1075bc01d004a386064cadc5681325671da452df3266d034af7f79",
+    "sim/profile_demo/audit.py": "599895f886ec321167b1fe1282c33a50b7d644305d09ee6414e49c946362f01c",
+    "sim/profile_demo/pilot.py": "c5b94636ca0e8db86152da2df4fcd8ec59fc37cab52f46843539b2b2b865125b",
+    "sim/profile_demo/native_handoff.py": "8b6a479ad03e288d3a42f18f53fa26b264d7e88ae7fe943e176a7ccf126054e7",
+    "sim/profile_demo/pilot_judge.mjs": "23a2c375585db7fba2ae7530ba8e557b9ef794b64c4721b8bf49430751dea709",
+    "docs/research/evaluation-profile-v0.2/conformance.mjs": "9a454e86cd075b0f21cd19a36d7383985ee1c7dbd5ad223fd6308d8a1874ec2c",
+    "docs/research/evaluation-profile-v0.2/adjudicate.mjs": "8c5d0f2c5ae6467b066503dffed19ed8538dc556d8b402bf7a010c9be6b759e4",
+    "docs/research/evaluation-profile-v0.2/evaluation-profile.schema.json": "4cbf505be5e9b11358b12b9d6c37ffbb217a4ea6e8f108222d05ffd90b2734c0",
+    "docs/research/evaluation-profile-v0.2/water.example.json": "03a256dad1b9a4300e2679db07d1d30d6e9f511b99ca61dd8c0adde59b53e138",
+    "sim/profile_demo/intake_dev5.py": "c349ef8a7ba6c7732f197920d139b1c46f91c41c58c516a8966ebec874932be0",
+    "sim/profile_demo/checked_study.py": "e7d535f1c39038db6ee4c1a4d754acbc5a95f59bf7a1514e0f46cc4c0e9d4f63",
+    "sim/profile_demo/checked_hydraulics.py": "cdcbf4840886281232fbbaf76fb4faea44c9b3d5b2ba6af37162896bdbe4c288",
+    "sim/profile_demo/checked_hydraulic_review.py": "45335333322a15d861b34cadfae453922f8e7b65a5c752bd44741410889a7e77",
+    "sim/profile_demo/checked_service.py": "d5040436e0aad6dc5b0d91b913d8822736872ca0350d5b161945cfb0c1e9ce2d",
+    "sim/profile_demo/service_coverage.py": "910b6e064a56b4320b067377f68cb2514c1e08abb601263c6d6f65e760e16adc",
+    "sim/profile_demo/rolling_monitor.py": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+    "sim/profile_demo/native_handoff_run.ps1": "91f588e522c90b605c67cb553417e5a8b6c9f786c2792027c65835869a2fdbf4",
+    "sim/profile_demo/native_handoff_audit.py": "b1e19ba3f9cb137f4de3ff91445655ca1cb46263885797af8ccce6f993396e8e",
+    "configs/robot/plantwide_robot_v1.json": "402662f7b389f9c5a15c84dca93bf67603fa98c3cb8a67ed05b6c81cb7839ae1",
+    "docs/research/evaluation-profile-v0.2/robot.example.json": "3f824055eba255bdc186d37aec9aede9fc3e9be9dbc83256368163b60758cd9f",
+    "sim/profile_demo/bridge.py": "01acd94c9e0dc3bc119878d7b73b77969c021bed7d427a2258515121d57fe13e",
+    "sim/profile_demo/flow_brief.py": "8b170992c9ca774aae29fba6917dde6a5c59705be7252ca627dca575ac0241a6",
+    "sim/profile_demo/completion_report.py": "45b9bcb41e22c7cffea8c187df9f5e3b98f8f23e6c5f575e697f664d7d959a03",
+    "sim/profile_demo/reserve_study.py": "3e407e56936737b48ba2ec90da6392e3a98151b059b21fbefc9c37f89ef2a0ac",
+    "sim/profile_demo/reserve_review.py": "2ed42d3e1717d5b1ec3d663870e93c4d2fc6eaab165a976c606fba0d9dd52cda",
+    "sim/profile_demo/water_structure.py": "99acff158f42ac09d7ef12c02bcd6b5d6e554247dced97dffca64c50a4537e2c"
+  },
+  "cases": [
+    {
+      "key": "unknown",
+      "request": {
+        "brief": "Monitor water delivery through a filter. Tank capacity is unknown. Customer demand is unknown.",
+        "alternatives": true
+      },
+      "pairs": 10,
+      "plan_sha256": "467c7867a2cd73b4e904e4b196f1b56ebc6119a59d224be50161bce71eef34de"
+    },
+    {
+      "key": "translated",
+      "request": {
+        "brief": "我想监测供水系统的水量是否异常。有一个水泵和储水罐。用户需求为每秒 4.137 升。水箱容积未知。",
+        "alternatives": true,
+        "threshold": 0.63
+      },
+      "pairs": 6,
+      "operator": true,
+      "plan_sha256": "3cd3dfb6e343d2e81e9fe8ac11de3c65e557b8f1823a7a342250453963a6d727"
+    },
+    {
+      "key": "neutral",
+      "request": {
+        "brief": "我想监测供水系统的水量是否异常。有一个水泵和储水罐。用户需求为每秒 4.137 升。水箱容积未知。",
+        "alternatives": true,
+        "threshold": 0.63
+      },
+      "pairs": 6,
+      "operator": true,
+      "normal": true,
+      "plan_sha256": "3cd3dfb6e343d2e81e9fe8ac11de3c65e557b8f1823a7a342250453963a6d727"
+    },
+    {
+      "key": "robot",
+      "request": {
+        "brief": "Monitor robot handoff of 3 packages at the inspection station",
+        "delay_generation": 2,
+        "hold_s": 15,
+        "seed": 207
+      },
+      "pairs": 1,
+      "recorded_sha256": "591cf457d29587ffcf01a6437a78dd542f58bde2d78b2a521a6bc2a15c6a12de",
+      "plan_sha256": "247131d57624ea4217abb9886ae139c483f895d974d9c6410bc5a29f0cf41085"
+    },
+    {
+      "key": "low",
+      "request": {
+        "brief": "Monitor water delivery through a 10 m3 tank. Customer demand of 2.0000000001 liters per second.",
+        "reserve_join": "both"
+      },
+      "pairs": 2,
+      "plan_sha256": "98bb18bbf72b22fa9a4b15ecb206558a78182428f9af2d7f17787fb521b45f28"
+    },
+    {
+      "key": "middle",
+      "request": {
+        "brief": "Monitor water delivery through a 10 m3 tank. Customer demand of 3.97 liters per second.",
+        "reserve_join": "both"
+      },
+      "pairs": 2,
+      "plan_sha256": "11ba5ab79759aa18906cbcfd6a1b9dafdf3d6a5c577181ba53bc8fb63a843508"
+    },
+    {
+      "key": "high",
+      "request": {
+        "brief": "Monitor water delivery through a 10 m3 tank. Customer demand of 5.9999999999 liters per second.",
+        "reserve_join": "both"
+      },
+      "pairs": 2,
+      "plan_sha256": "e04ff81839373921eb762ba05329cbc38b6d7333b23c6bde9c73682e9cd74646"
+    }
+  ],
+  "monitor_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+  "operator_sha256": "7767cd5393ea9b550a4825089f660bb3afcc8d46faed683c46250eae61293609",
+  "planned": 29,
+  "expected_decisions": 198858,
+  "prior_protocol_sha256": "af04a2d5ca79168039e37c24e4bef5e1e995c9938bb8e4a2a736668f4ec21122",
+  "scope": "Development. Includes known pilot loads, new 2.3 branch runs and single robot recording. One water lineage, two physical graphs. No population claim.",
+  "evaluation": "No configuration changes or adaptive resampling. Same detector bytes and threshold per placement comparison, neutral schedule uses same settings as treatment. Check one authorized INP difference and both binary incidence matrices. Threshold 0.1 L per complete ten-second interval. Retain ineligible, incomplete, withheld, censored and no-effect outcomes.",
+  "checks": [
+    "Replay every study with subprocesses unavailable. Receipt must match. Compare both branch arms before each detector. A mismatch on identical public prefixes invalidates the contrast.",
+    "Downstream arms of unknown must preserve INP, binary, boundary, public observations and scores from checked campaign01. Chinese alternatives use the original declined wording. Compare downstream to accepted equivalent slash-form user runs.",
+    "Structural zero-draw controls on both branches require stock difference <=2e-5 m3 and maximum customer difference <=1e-6 m3/s. Report any differing alarm decisions and retain negative checks.",
+    "Report signed differences, reserve exposure after restart and coverage with no direction requirement. Route family and score lengths tested separately. All failed attempts count."
+  ],
+  "parent_protocol_sha256": "df9dab37d6e4170fe9728c2bfcaa727b47c94380f7ddecb09f08cc55cdb21d0a",
+  "amendment": "Repeat the entire fixed 29-pair workload without adjusting the threshold or detector. Direct comparison of native files and eligibility to first acquisition. Version 1.1 also vetoes the known reserve backflow in the producer, flags the inactive-reserve decision difference and requests confirmation on estimated quantities. Both versions are development data."
+}

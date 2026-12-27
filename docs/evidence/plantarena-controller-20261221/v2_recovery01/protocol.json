@@ -1,0 +1,174 @@
+{
+  "arm": "recovery",
+  "settings": {
+    "version": "s1.collector.join.v2",
+    "scope": "isolated dual wet native + compiled plant PLC wet channel + force-driven B carriage + finite waste boundary",
+    "toolchain": {
+      "build": "outputs/plantarena_plc_20261221/build02",
+      "program_sha256": "c42fda5fe60c0a325a9052a238576184af3c4cea8f032f1995e30b1a1b3800c4",
+      "build_sha256": "d6bbb9d63158fa3e33dff32f25e72cbb53f4249722d5143ef696fc3166fe7895"
+    },
+    "geometry": "configs/design/s1_prime_carriage_v1.json",
+    "join_tick": 29318,
+    "scans": 420,
+    "plant_hz": 10,
+    "physics_hz": 120,
+    "arms": {
+      "matched": {
+        "home_suppressed": [],
+        "pump_unavailable": [],
+        "waste_initial": [
+          0,
+          0,
+          0
+        ]
+      },
+      "recovery": {
+        "home_suppressed": [
+          230,
+          233
+        ],
+        "pump_unavailable": [
+          300,
+          310
+        ],
+        "waste_initial": [
+          0.43,
+          0,
+          43000
+        ]
+      }
+    },
+    "common": {
+      "high_inhibition": [
+        20,
+        50
+      ],
+      "waste_enabled": 230,
+      "exchange_dwell_ticks": 50,
+      "settle_min_ticks": 60,
+      "return_min_ticks": 30,
+      "stroke_frames": [
+        216,
+        312
+      ],
+      "waste_substeps": 10,
+      "deadline_tick_from_join": 368
+    },
+    "thresholds": {
+      "max_pos_m": 0.002,
+      "stopped_speed_m_s": 0.005,
+      "travel_speed_m_s": 0.35,
+      "velocity_difference_m_s": 0.005,
+      "integrated_velocity_error_m": 0.002,
+      "mirror_m": 1e-06,
+      "rigid_kg": 2e-06,
+      "unassigned": [
+        1e-08,
+        1e-12,
+        0.01
+      ],
+      "waste_balance": [
+        1e-12,
+        1e-12,
+        1e-06
+      ]
+    },
+    "basis": "Historical plant and S1 startup geometry. 5 s at high and de-energized before sealed-vessel exchange. Prefill is declared marker-free inventory with 100 kJ/kg specific enthalpy. A 0.43 kg initial charge leaves 20 g headroom to high. The second package station in the earlier QA run requested B000 36.8 s after join. Use as a fixed counterfactual reference only. Every scenario must inhibit feed under loss of permission and reach parked low before allowing the package path. The nominal and composite recovery arms use identical upstream inputs. Single fault attribution requires separate controls.",
+    "physical_grading": false,
+    "customer_release": false,
+    "whole_testbed_qualified": false,
+    "production_ranking": false,
+    "metrology": {
+      "cup_g": "1 g indicated net load from the previous Isaac mass readback, tare 0.120 kg. Nearest gram, ties to even.",
+      "draw_g": "1 g cumulative from the extraction line flow meter. Integrated from the 10 Hz mean flow using microgram resolution, then rounded to nearest gram with half-even ties.",
+      "agreement_g": 0.51,
+      "combined_g": 1.01,
+      "maximum_increment_g": 2.5,
+      "heel_g": 20,
+      "assumption": "Ideal displacement with one partial end stroke. Both instruments share the same modeled liquid and are separately computed. This is not independent physical calibration."
+    },
+    "previous": "293e87d1f8759591be997772d31be8bb5e10fa0f45637801e76ed67182ee45a9",
+    "comparison": "For each matching arm require unchanged full wet CSV, applied command outputs, frame stream, waste ledger and clearance scan versus V1. Preserve any new failures. Negative cases are checked on the compiled block separately."
+  },
+  "carriage": {
+    "version": "s1.prime_carriage.v1",
+    "scope": "isolated_isaac_wet_replay",
+    "physics_hz": 120,
+    "end_frame": 5040,
+    "clock_tolerance_s": 1e-06,
+    "base_m": [
+      3.15,
+      -1.02,
+      0.92
+    ],
+    "stroke_m": 0.27,
+    "outer_m": [
+      0.092,
+      0.112,
+      0.05
+    ],
+    "wall_m": 0.002,
+    "tare_kg": 0.12,
+    "capacity_kg": 0.35,
+    "minimum_density_kg_m3": 990,
+    "arrival_frame": 216,
+    "return_start_frame": 2400,
+    "return_end_frame": 2712,
+    "parked_deadline_frame": 2760,
+    "position_tolerance_m": 0.002,
+    "stationary_m_s": 0.005,
+    "speed_limit_m_s": 0.35,
+    "mirror_tolerance_m": 1e-06,
+    "mass_tolerance_kg": 2e-06,
+    "stiffness_N_m": 5000,
+    "damping_N_s_m": 100,
+    "force_limit_N": 15,
+    "join_tick": 29318,
+    "first_cup_tick": 29368,
+    "clearance_tick": 29518,
+    "source": "outputs/plantarena_diag_20261221/priming01",
+    "audit_sha256": "ad80551cab5e2b444d60af2daf2041b884a4cf55eed0b7dc881d7cff472351ad",
+    "ledger_sha256": "053d614e998739806d6818f50d5b2f58a6e04f339a9486980c2ce27b74311946",
+    "geometry": "outputs/s1_release_20261221/trial01/short/run01/attempt_1/mechanisms.json",
+    "geometry_sha256": "44cb2fd54f1a609a0ece1331dbf571230b6f4660f738b57f9d97dd09266a0ad0",
+    "basis": "Hollow vessel driven by a world-fixed prismatic joint using the S1 station force limit and gains. Fixed raised nozzle and open side rollers. Outer dimensions and tare are development assumptions. Recorded wet increments update rigid mass properties every 12 steps. The minimum density gives a conservative liquid height. No actual dry station, moving hoses, PLC, plumbing, certified freeboard or slosh dynamics."
+  },
+  "sources": {
+    "configs/design/s1_collector_join_v2.json": "ba0c495fa1e0fceb8c569e325dd96d850d6a825c38fb8e8a8a043530cd4fe29e",
+    "configs/design/s1_prime_carriage_v1.json": "3624dc8aad0f1d19374241aedfb755fc11d3de0391b79cf03df14cf0379599e6",
+    "setup/run_collector_join_v2.py": "cdf73eb6b78c48507280d749df93e8c65ffd8894fa2a99a08ae7c4cee19b9b8a",
+    "setup/launch_collector_join_v2.ps1": "df410d3faff209aace482397c8c8a2a847216bbf58b8d6f4645015c398c3b37b",
+    "setup/run_s1_prime_carriage.py": "760021fbdce0c8cad62fc759548e534041837b938332a75e80c3fb222bd91420",
+    "setup/run_s1_live_prime.py": "e526830672997583958575a7e382c1057422c58aad1969941cf60f74c2d8cbe0",
+    "setup/run_collector_join.py": "278aef4202b4b1aa7ce6e3aeddebc946d25dfe0d47c77ae42e26e3322afa0592",
+    "plc/collector/StartupCollectorV2.st": "67ec1ef871b408299376703bf867406c3c3b1f9666192990cfa65a988f0ae1d9",
+    "setup/build_collector_source.py": "7c9d36c1e4094bfc7e6868206214a7c57790dc4493210bc7d9e8623baefb9ece",
+    "setup/build_collector_v2.py": "e202162cb73d2882ffdb489ea25faf7411d10ee88b2fb9061ed8d2bd3c757010",
+    "sim/processnet/native_io.py": "92f90848ed095b4be03ee26526973f7d8d374bb90e9a34eef02f9ee454b38fe7",
+    "sim/processnet/bridge.py": "e16c27544f4585c1e221e58b6215513e5907221b7bf0b7b36b03fef280d3e713",
+    "configs/design/robot_packaging_native_line_hfix_s1_v4.json": "bc3cd88045d9b1c901be61a2fc1373e60063954b556b5a729bbd06c6cbb8bfa6",
+    "sim/materialflow/collector_worker.py": "5c6eb6b4b42ed16f6f26316078bb97a752346ec9b4fae6b0d39bf8e448f9ee5e",
+    "sim/materialflow/collector_worker_v2.py": "80be56191061fbac9a69ebd0793e1cb55903cacc92ee9d3c6136a428edfcdbc7",
+    "sim/materialflow/startup_waste.py": "e8abc428ebb8954fd66006a5fb346a8a053efef8c2349effa1e3af354822f618",
+    "sim/materialflow/native_line_worker.py": "291666add62447e836fb683cd64b92cfce56aeea41922540f84ab059e157bee2",
+    "sim/materialflow/filling.py": "41c6d50a01f662ff7f4cf7bb00dbcb43242689e1df6d470b2b5c630abc097fb2",
+    "sim/materialflow/recipe_plc.py": "b275b5aa27660c7ae2d3621b6500c82fcd627955054c1280a93bc2e2ef887ac8",
+    "sim/materialflow/dose_grant.py": "e2e992e695e82bfee80797836a3e39d0bcc71d05fd39acb58c815c186e319ad9",
+    "sim/materialflow/wet_plc.py": "e21857fc8becbd336059aba55030445e7428331a3703efa411d2340aec3c7c4a",
+    "sim/materialflow/dry_plc.py": "16856c807b3ba0afe11352af24197b505af240d06cb9d0ea3f078ec16603141d",
+    "sim/materialflow/plc_restart.py": "1c8a9c8e3e83c4339b87c3cbac8a4d100254d1f48f788745e725ed31a8606c90",
+    "sim/materialflow/planned_stop.py": "d331fb371cde5c54a9c11fec42c3ddbc31639756f4648458570b35fb34c4df05",
+    "sim/materialflow/release_hold.py": "2bce9e49cf6e86047b0d8a2320550bf6633d783a99227a2d9a67f913340eaa1d",
+    "sim/materialflow/line_channels.py": "dad38cf125504c6fb6d80cc62c1dee65c1928659c67dbab9bdff7102d17d969a"
+  },
+  "api": "s1.collector.v2",
+  "clock": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+  },
+  "scene": "bacc5a4aacaa271e19233a50e1ec46967ac56cc3083e9704552130b1cb65e3a3",
+  "whole_testbed_qualified": false
+}

@@ -1,0 +1,22 @@
+# S1 planned stop and custody readback
+
+22 December 2026 · Bounded comparison of plant01 and plant02 · Development evidence only
+
+## Decision fixed before the extended readback
+
+Plant01 supplies the completed joint-drive control. Plant02 uses the point-force actuator. The 400 s command, the earlier handoff and the old parked velocity discrepancy were already observed. This is a prospective check of additional prefix windows and a retrospective comparison of any existing observations. It cannot establish whole-plant admission, eligibility or release.
+
+Read from the original start with the same absolute clocks in both arms. A fixed cut is the number of completed 100 ms intervals. Stop reading each stream when that index is reached. A negative result, incomplete stream, missing timestamp or inconsistent command stays attached to its requested cut. A buffered suffix cannot count as a hold, restart or absence. Do not replace missing data with the previous or later record. Use a new output name for a subsequent check.
+
+## Tests and interpretation
+
+1. Bind each manifest to its own preflight and archived source bytes. Preserve the two-order plan, signed weak A000 closure, unchanged V3 program, original QA assignment, 120 Hz physics, guard and scanner time bases. Compare the original registers and duties without shifting time or assuming they agree.
+2. Recompute W5 transitions in dry K,C,K,C,wet,S order. Require the stop command at dry tick 240,000, no refusals, no fresh external-boundary departures while held and independent agreement of sensor flags and the nine in-flight reasons. A nonempty mask or a missing wet hold prevents STOPPED. Attribute delay independently to active transfers, stations, the robot and each wet line. Time with multiple impediments overlaps. A waiting fill at a depleted receiver remains quiet only below 1.99775 kg as in the V3 gate.
+3. Reconstruct wet line phase, release, dose state and dynamic reservoir mass per line. Require no new charge, CIP start or batch release in a hold. Quantify additions to each package from raw native head counter differences and the prior dry identity. Include tails, preserve the collector diversion separately and verify package and aggregate stocks. Keep the original 0.98 to 1.02 kg band, A 27% to 33% and B 57% to 63% candidate fractions. Do not grade a pending fill as complete. Use the existing absolute balance tolerances of 10⁻⁶ kg, 10⁻¹¹ kg of marker and 2 J, and the 10⁻⁸ kg unassigned allowance.
+4. Check physical and reported roles separately. The first A article must remain assigned to reject, B to quality hold. Read PLC proofs, actual delivery requests, support at the terminal, physical custody, waiting and absence acknowledgements as available. Require the 60 s rest and 10 s supplemental QA dwell, no customer credit, and no repeated identity. Pending work is uncredited. Independent final closure and retained-lid checks remain with the full campaign readers.
+5. Verify the first STOPPED observation, a 10 s hold if complete, the first eligible cold-controller checkpoint on the first macro endpoint at least 300 dry ticks after entering STOPPED, a distinct runtime and a matching replay digest. Require pre/post native times and acknowledgements to agree, mask zero and both wet lines held. The original wet owner and physical scene continue from the recorded state. No replayed process transfer can receive a second material credit. Verify new wet activity only after resume. Report unavailable phases explicitly.
+6. Retain the parked signed velocity comparison from frame 3,552 to the actual cut. Any right-end or trapezoidal integration drift above 2 mm remains a failed physical diagnostic even if the handoff and PLC evidence pass. No actuator substitution is authorized by this reader.
+
+Use the fixed windows at 400 s, then whichever of the 10 s boundaries are available, plus specific observed transition boundaries where useful. Every claim stops at the shared completed prefix. The 3,600 s stop timeout is a control parameter and the rehearsal horizon is 900 s. No forecast of completion follows from either.
+
+The operative references are [W5](S1_W5_PLANNED_STOP_20261204_EN.md), [integrated force protocol](S1_INTEGRATED_FORCE_PLAN_20261222_EN.md), [first-article policy](../../configs/design/s1_quality_release_v1.json), [V3 controller restart](S1_COLLECTOR_RESTART_20261221_EN.md) and [collector comparison](../../setup/compare_coupled_rail.py).

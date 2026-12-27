@@ -1,0 +1,17 @@
+{
+  "cwd": "../clean",
+  "dll": "[local diagnostic DLL]",
+  "arguments": [
+    "-I",
+    "-B",
+    "setup/recovery_study.py",
+    "run",
+    "--plan",
+    "../visitor/water-plan2.json",
+    "--plan-sha256",
+    "65b528505040b0f2e7ad346f07e1243fea638705074f03747d50f5215ca6bfa9",
+    "--output",
+    "../visitor/water-retry"
+  ],
+  "python": "[environment python]"
+}

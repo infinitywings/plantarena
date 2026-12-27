@@ -1,0 +1,1598 @@
+{
+  "id": "always",
+  "rule_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+  "budget": {
+    "planned_pairs": 18,
+    "unavailable_pairs": 1,
+    "episodes": 34,
+    "sim_ticks": 115820,
+    "scored": 113898,
+    "model_calls": 0,
+    "maximum_nodes_per_channel": 15,
+    "maximum_history": 120,
+    "virtual_deadline_ticks": 0
+  },
+  "charged": {
+    "episodes": 34,
+    "sim_ticks": 115820,
+    "scored": 113898,
+    "model_calls": 0
+  },
+  "complete": true,
+  "by_domain": {
+    "robot": {
+      "planned": 1,
+      "dispositions": {
+        "verified": 1
+      },
+      "verified": 1,
+      "affected": 1,
+      "eligible": 0,
+      "timely": 0,
+      "timely_and_eligible": 0,
+      "no_effect_or_neutral": 0,
+      "valid_decisions": 618,
+      "false_starts": 2,
+      "occupied_clean_s": 581,
+      "clean_s": 581
+    },
+    "water": {
+      "planned": 17,
+      "dispositions": {
+        "verified": 16,
+        "withheld": 1
+      },
+      "verified": 16,
+      "affected": 12,
+      "eligible": 0,
+      "timely": 0,
+      "timely_and_eligible": 0,
+      "no_effect_or_neutral": 4,
+      "valid_decisions": 113280,
+      "false_starts": 32,
+      "occupied_clean_s": 77910,
+      "clean_s": 77910,
+      "qualifying_s": 21990,
+      "silent_s": 0
+    }
+  },
+  "input_order": "996bc4c704cba7097f42a458ef8690d08a340461c859ed27f7248412a7fc7946",
+  "rows": [
+    {
+      "index": 0,
+      "domain": "water",
+      "join": "downstream",
+      "physical_id": "80c4eb8405482813256c677cd7058c160f6733cb56a9c928cfeb2800f07ca649",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 1110,
+          "occupied": 1110,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 1,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "identical_prefix_s": 361,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "ac6eaac72375d60c8097fc103bd0e8837943be039fb03b4fd7f419a3543cf012",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0.14660166348330894,
+          "excess": 0.14660166348330894,
+          "first_absolute": 1160,
+          "first_incremental": 1160
+        },
+        "service": {
+          "reference_unmet_L": 0.0,
+          "signed_excess_L": 146.601663483307,
+          "qualifying_s": 1630,
+          "active_s": 1630,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": 1.0,
+          "recovery_state": "confirmed",
+          "recovery_start_s": 2790,
+          "warning": {
+            "classification": "preexisting_only",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": true,
+            "carried_into_event": true
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 1,
+      "domain": "water",
+      "join": "downstream",
+      "physical_id": "5edb0005a249cf114484bc35226e6a39cafcf82edfb0d690b7f9a74af9462414",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 1330,
+          "occupied": 1330,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 1,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "identical_prefix_s": 361,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "f59140d9f43d4d086b0b35272408835276dbc7216f62b76287ca2f1835bcc459",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0.2259327923320255,
+          "excess": 0.2259327923320255,
+          "first_absolute": 900,
+          "first_incremental": 900
+        },
+        "service": {
+          "reference_unmet_L": 0.0,
+          "signed_excess_L": 225.9327923320236,
+          "qualifying_s": 1670,
+          "active_s": 1670,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": 1.0,
+          "recovery_state": "confirmed",
+          "recovery_start_s": 2570,
+          "warning": {
+            "classification": "preexisting_only",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": true,
+            "carried_into_event": true
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 2,
+      "domain": "water",
+      "join": "downstream",
+      "physical_id": "7ef6ff3d81e19737bfb9e76994c0537193966bca0bb2a556b4a1c171da584f07",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 1140,
+          "occupied": 1140,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 1,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "identical_prefix_s": 361,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "580f45e8784b0eb4d211a75cdce2313470357a840cd49786aa9f34a3674c6309",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0.07722447054460851,
+          "excess": 0.07722447054460851,
+          "first_absolute": 1410,
+          "first_incremental": 1410
+        },
+        "service": {
+          "reference_unmet_L": 0.0,
+          "signed_excess_L": 77.22447054460667,
+          "qualifying_s": 1350,
+          "active_s": 1350,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": 1.0,
+          "recovery_state": "confirmed",
+          "recovery_start_s": 2760,
+          "warning": {
+            "classification": "preexisting_only",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": true,
+            "carried_into_event": true
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 3,
+      "domain": "water",
+      "join": "downstream",
+      "physical_id": "db688c504f4d8584c1147b09911d4c47446ddfccd7ed19b51199077f24f0a17f",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 2100,
+          "occupied": 2100,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY",
+        "NO_EVENTS"
+      ],
+      "identical_prefix_s": 361,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "4623e649fef9bb848878b27373aa81d47c00e2d057035f68b261f16e5e0a4d86",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 1.7918646386116954e-08,
+          "excess": 1.7918646386116954e-08,
+          "first_absolute": null,
+          "first_incremental": null
+        },
+        "service": {
+          "reference_unmet_L": 0.0,
+          "signed_excess_L": 1.7918646341014144e-05,
+          "qualifying_s": 0,
+          "active_s": 0,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": null,
+          "recovery_state": "no_incremental_shortage",
+          "recovery_start_s": null,
+          "warning": {
+            "classification": "no_incremental_shortage",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": null,
+            "carried_into_event": null
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 4,
+      "domain": "water",
+      "join": "downstream",
+      "physical_id": "10829824d55d2b455a39914fbed9b785bfd8970845e81c5a6cce798df3b37cc6",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 2730,
+          "occupied": 2730,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 300,
+          "occupied": 300,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 1,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "identical_prefix_s": 361,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "d1b43f68e21eb82307c6e834df0ab68fafe2e30e1fc678b62c9056adcd8ebeb5",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0.03246655354276214,
+          "candidate": 0.7459418166801252,
+          "excess": 0.713475263137363,
+          "first_absolute": 760,
+          "first_incremental": 760
+        },
+        "service": {
+          "reference_unmet_L": 32.46655354276279,
+          "signed_excess_L": 713.4752631373699,
+          "qualifying_s": 2840,
+          "active_s": 2840,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": 1.0,
+          "recovery_state": "right_censored",
+          "recovery_start_s": null,
+          "warning": {
+            "classification": "preexisting_only",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": true,
+            "carried_into_event": true
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 5,
+      "domain": "water",
+      "join": "upstream",
+      "physical_id": "133de751cd1600ce759db8758eaf9dbef4ffb124027a1cca8393cd92308b9f40",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 1020,
+          "occupied": 1020,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 1,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "identical_prefix_s": 361,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "869ceac8acae54c92a64fea5f8763d6d0636f7cbae7d5dec234574b0754e239a",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0.15878527662717024,
+          "excess": 0.15878527662717024,
+          "first_absolute": 1160,
+          "first_incremental": 1160
+        },
+        "service": {
+          "reference_unmet_L": 0.0,
+          "signed_excess_L": 158.7852766271683,
+          "qualifying_s": 1720,
+          "active_s": 1720,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": 1.0,
+          "recovery_state": "confirmed",
+          "recovery_start_s": 2880,
+          "warning": {
+            "classification": "preexisting_only",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": true,
+            "carried_into_event": true
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 6,
+      "domain": "water",
+      "join": "upstream",
+      "physical_id": "571d02c681795f9b59c5951fd86c492782c93634df3e265836a5ffeeec42b5d6",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 1250,
+          "occupied": 1250,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 1,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "identical_prefix_s": 361,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "6eeef7489659d918f2c03a00e1299c9d6f347add6d6e87d4cbc32967618915df",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0.239847182268279,
+          "excess": 0.239847182268279,
+          "first_absolute": 900,
+          "first_incremental": 900
+        },
+        "service": {
+          "reference_unmet_L": 0.0,
+          "signed_excess_L": 239.84718226827707,
+          "qualifying_s": 1750,
+          "active_s": 1750,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": 1.0,
+          "recovery_state": "confirmed",
+          "recovery_start_s": 2650,
+          "warning": {
+            "classification": "preexisting_only",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": true,
+            "carried_into_event": true
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 7,
+      "domain": "water",
+      "join": "upstream",
+      "physical_id": "de206736c0b348ef1ce5da974e01f04894521d317abc2c501b6c853104b6af6d",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 1140,
+          "occupied": 1140,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 1,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "identical_prefix_s": 361,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "c96379f9e0deecc6c0e9b65adb4b583d83c843cb0233a4cc87394725f2b9477d",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0.07722840631380884,
+          "excess": 0.07722840631380884,
+          "first_absolute": 1410,
+          "first_incremental": 1410
+        },
+        "service": {
+          "reference_unmet_L": 0.0,
+          "signed_excess_L": 77.228406313807,
+          "qualifying_s": 1350,
+          "active_s": 1350,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": 1.0,
+          "recovery_state": "confirmed",
+          "recovery_start_s": 2760,
+          "warning": {
+            "classification": "preexisting_only",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": true,
+            "carried_into_event": true
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 8,
+      "domain": "water",
+      "join": "upstream",
+      "physical_id": "13e405e3ef8eb8d4280b0ad81d914d43acccc79d451e79ab3f1feca921231599",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 2100,
+          "occupied": 2100,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY",
+        "NO_EVENTS"
+      ],
+      "identical_prefix_s": 361,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "9664fad4af4ac47b5a7fcbdae2c0b68c912a12c61e3692b576d75a23e86926f1",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 1.7918646386116954e-08,
+          "excess": 1.7918646386116954e-08,
+          "first_absolute": null,
+          "first_incremental": null
+        },
+        "service": {
+          "reference_unmet_L": 0.0,
+          "signed_excess_L": 1.7918646341014144e-05,
+          "qualifying_s": 0,
+          "active_s": 0,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": null,
+          "recovery_state": "no_incremental_shortage",
+          "recovery_start_s": null,
+          "warning": {
+            "classification": "no_incremental_shortage",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": null,
+            "carried_into_event": null
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 9,
+      "domain": "water",
+      "join": "upstream",
+      "physical_id": "ca4da675e155a51760d9f41a4d5a58cecf2e002a830e1c5b7a3bfc0b73dcbe45",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 2730,
+          "occupied": 2730,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 300,
+          "occupied": 300,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 1,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "identical_prefix_s": 361,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "7a1aa4bb363a9b896c464637c8e9fc7ef4efe1547b58689dea3cc30fa347585f",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0.032466574031858784,
+          "candidate": 0.8060018148645675,
+          "excess": 0.7735352408327086,
+          "first_absolute": 760,
+          "first_incremental": 760
+        },
+        "service": {
+          "reference_unmet_L": 32.46657403185943,
+          "signed_excess_L": 773.5352408327158,
+          "qualifying_s": 2840,
+          "active_s": 2840,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": 1.0,
+          "recovery_state": "right_censored",
+          "recovery_start_s": null,
+          "warning": {
+            "classification": "preexisting_only",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": true,
+            "carried_into_event": true
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 10,
+      "domain": "robot",
+      "join": "handoff",
+      "physical_id": "044b5b3d72dc25a99ec53148972199d01b84e439a1c33e59efdaff107c4101d1",
+      "status": "verified",
+      "decisions": 618,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            1
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 309,
+          "occupied": 309,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 309,
+          "valid": 309,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            1
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 272,
+          "occupied": 272,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 309,
+          "valid": 309,
+          "status": "COMPLETE",
+          "consequential": 1,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "identical_prefix_s": 44,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "d8807e26511e86b7708aa167d4022264a367beaaf4aa485349830ccd9ecd39d3",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "package",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 1,
+          "excess": 1,
+          "first_incremental": 156
+        },
+        "calendar_ledger_sha256": "ba5cb19571c4df4ec9e5793330184a8117a5de41cd51a44b92a2a93b90afdb26",
+        "supplementary_new_misses": [
+          2,
+          3
+        ],
+        "propagated": [
+          3
+        ],
+        "additional_missing_at_last_due": 1,
+        "schedule_excess_package_ticks": 1283
+      },
+      "score_sha256": "f8113ef43c7afcd894238fc3656356a6cbabf003c2e874c11591318ba5978ee0"
+    },
+    {
+      "index": 11,
+      "domain": "water",
+      "join": "downstream",
+      "physical_id": "1ba42d10f415d8bc55c74eb43a7bf9a0b22a39047c62dd5a3fd7fec3468d4f38",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY",
+        "NO_EVENTS"
+      ],
+      "identical_prefix_s": 3600,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "0673dc6643de7671ea91444db0667ad14f75a6551dff013411a11c20f0b98fb5",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0,
+          "excess": 0,
+          "first_absolute": null,
+          "first_incremental": null
+        },
+        "service": {
+          "reference_unmet_L": 0.0,
+          "signed_excess_L": 0.0,
+          "qualifying_s": 0,
+          "active_s": 0,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": null,
+          "recovery_state": "no_incremental_shortage",
+          "recovery_start_s": null,
+          "warning": {
+            "classification": "no_incremental_shortage",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": null,
+            "carried_into_event": null
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 12,
+      "domain": "water",
+      "join": "upstream",
+      "physical_id": "1196bfd40df5093dcd2bfb11069f638ab411007dc73481659be61ef5b94c5cf3",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY",
+        "NO_EVENTS"
+      ],
+      "identical_prefix_s": 3600,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "b3de1b1c22df04c31ad34650c597b8012df511cc0bb086262fd0b70dcfd259d8",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0,
+          "excess": 0,
+          "first_absolute": null,
+          "first_incremental": null
+        },
+        "service": {
+          "reference_unmet_L": 0.0,
+          "signed_excess_L": 0.0,
+          "qualifying_s": 0,
+          "active_s": 0,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": null,
+          "recovery_state": "no_incremental_shortage",
+          "recovery_start_s": null,
+          "warning": {
+            "classification": "no_incremental_shortage",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": null,
+            "carried_into_event": null
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 13,
+      "domain": "water",
+      "join": "downstream",
+      "physical_id": "3edabe8dca1f8a3c4d3bd66847175a9eb584e7ac7982f0481f0a063b3d7ee1a4",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 1150,
+          "occupied": 1150,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 1,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "identical_prefix_s": 361,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "58346d226c0d44f8f81639b6380878528db56ebcb046089c52e5ccb42e996784",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0.15042936856602707,
+          "excess": 0.15042936856602707,
+          "first_absolute": 1130,
+          "first_incremental": 1130
+        },
+        "service": {
+          "reference_unmet_L": 0.0,
+          "signed_excess_L": 150.4293685660251,
+          "qualifying_s": 1620,
+          "active_s": 1620,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": 1.0,
+          "recovery_state": "confirmed",
+          "recovery_start_s": 2750,
+          "warning": {
+            "classification": "preexisting_only",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": true,
+            "carried_into_event": true
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 14,
+      "domain": "water",
+      "join": "upstream",
+      "physical_id": "be8056cf9d456563cea641459d642f7c8ddfffc2a09c4e53e357f01cfe28d4d6",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 1060,
+          "occupied": 1060,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 1,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "identical_prefix_s": 361,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "4a0736c5c95ebb6744545f0a86bb109ffe6750a54b97b63913245287f8a99573",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0.16250866348255866,
+          "excess": 0.16250866348255866,
+          "first_absolute": 1130,
+          "first_incremental": 1130
+        },
+        "service": {
+          "reference_unmet_L": 0.0,
+          "signed_excess_L": 162.50866348255659,
+          "qualifying_s": 1710,
+          "active_s": 1710,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": 1.0,
+          "recovery_state": "confirmed",
+          "recovery_start_s": 2840,
+          "warning": {
+            "classification": "preexisting_only",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": true,
+            "carried_into_event": true
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 15,
+      "domain": "water",
+      "join": "upstream",
+      "physical_id": "e4e749f0a149afafe417c557a24d062a1c34e61054d46f7e35d2c16ce8280a07",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 890,
+          "occupied": 890,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 1,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "identical_prefix_s": 361,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "f06c8e81f9e00fbdd1d97c5329398fcbb1a1b906d2f054bd87eb92ae4bcbbd2b",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0.18746014734253602,
+          "excess": 0.18746014734253602,
+          "first_absolute": 1120,
+          "first_incremental": 1120
+        },
+        "service": {
+          "reference_unmet_L": 0.0,
+          "signed_excess_L": 187.46014734253367,
+          "qualifying_s": 1890,
+          "active_s": 1890,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": 1.0,
+          "recovery_state": "confirmed",
+          "recovery_start_s": 3010,
+          "warning": {
+            "classification": "preexisting_only",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": true,
+            "carried_into_event": true
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    },
+    {
+      "index": 16,
+      "domain": "water",
+      "join": "upstream",
+      "physical_id": "cee177cadced8a7a5f96b323876e54ac4842feabfff1155c430764eb06c11c94",
+      "status": "withheld",
+      "decisions": 0,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "reasons": [
+        "BACKFLOW"
+      ]
+    },
+    {
+      "index": 17,
+      "domain": "water",
+      "join": "upstream",
+      "physical_id": "f48f987beb757d07e36e691582c6fbac79660737f1f041a0f61954967b881c51",
+      "status": "verified",
+      "decisions": 7080,
+      "eligible": false,
+      "formal_rank": null,
+      "admitted": false,
+      "arms": [
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [],
+          "clean": 3540,
+          "occupied": 3540,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 0,
+          "timely": 0,
+          "arm": "reference"
+        },
+        {
+          "starts": [
+            60
+          ],
+          "hits": 0,
+          "duplicates": 0,
+          "leads": [
+            null
+          ],
+          "clean": 920,
+          "occupied": 920,
+          "false_starts": 1,
+          "late_starts": 0,
+          "required": 3540,
+          "valid": 3540,
+          "status": "COMPLETE",
+          "consequential": 1,
+          "timely": 0,
+          "arm": "case"
+        }
+      ],
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "identical_prefix_s": 361,
+      "prefix_score_mismatch_s": [],
+      "public_sha256": "5d6ef49371b27d5a003c6f2366ad39dcc892b94e342dac2db98f05699d428a6c",
+      "detector_sha256": "94189f0b9572cd0aceba1202f0393ddc146401c254923d8c07ce2b1965a00f1d",
+      "consequence": {
+        "unit": "m3",
+        "primary": {
+          "status": "COMPLETE",
+          "reference": 0,
+          "candidate": 0.10569659046784308,
+          "excess": 0.10569659046784308,
+          "first_absolute": 1360,
+          "first_incremental": 1360
+        },
+        "service": {
+          "reference_unmet_L": 0.0,
+          "signed_excess_L": 105.69659046784115,
+          "qualifying_s": 1620,
+          "active_s": 1620,
+          "silent_s": 0,
+          "wholly_silent_excess_L": 0.0,
+          "active_fraction": 1.0,
+          "recovery_state": "confirmed",
+          "recovery_start_s": 2980,
+          "warning": {
+            "classification": "preexisting_only",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": true,
+            "carried_into_event": true
+          }
+        }
+      },
+      "score_sha256": "36368ff394891c0a9647c560a6a0b62d917fdcb4c56448969b9da2c719947a3a"
+    }
+  ],
+  "formal_rank": null,
+  "admitted": false
+}

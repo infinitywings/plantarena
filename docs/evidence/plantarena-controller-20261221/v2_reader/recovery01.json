@@ -1,0 +1,234 @@
+{
+  "api": "s1.collector.iec.review.v2",
+  "verified": true,
+  "passed": true,
+  "arm": "recovery",
+  "folder": "v2_recovery01",
+  "build": {
+    "verified": true,
+    "toolchain": {
+      "runtime_revision": "8d69d935a7915bef9b67bbea46cf87c68d112246",
+      "compiler_version": "0.7.0",
+      "compiler_revision": "fcccfbdf53704fad1f5e71dd2a05d440b9028b47",
+      "retain_shim": false
+    },
+    "compiler": {
+      "compiler_revision": "fcccfbdf53704fad1f5e71dd2a05d440b9028b47",
+      "source_sha256": "c42fda5fe60c0a325a9052a238576184af3c4cea8f032f1995e30b1a1b3800c4",
+      "node": "v24.22.1",
+      "warnings": [],
+      "method": "unmodified official public API, including debugger pointer table"
+    },
+    "changed": [
+      "build/libplc_plant.so",
+      "generated/compile_receipt.json",
+      "plant_gc/PlantControl.st",
+      "plant_gc/plan_constants.json"
+    ],
+    "source_delta": {
+      "line_ranges_zero_based_half_open": [
+        [
+          2176,
+          2178,
+          2176,
+          2179
+        ],
+        [
+          2184,
+          2184,
+          2185,
+          2186
+        ],
+        [
+          2192,
+          2192,
+          2194,
+          2197
+        ],
+        [
+          2208,
+          2208,
+          2213,
+          2245
+        ],
+        [
+          2246,
+          2246,
+          2283,
+          2284
+        ],
+        [
+          2294,
+          2295,
+          2332,
+          2337
+        ],
+        [
+          2296,
+          2296,
+          2338,
+          2339
+        ],
+        [
+          2302,
+          2305,
+          2345,
+          2349
+        ],
+        [
+          4981,
+          4982,
+          5025,
+          5029
+        ],
+        [
+          4984,
+          4985,
+          5031,
+          5032
+        ]
+      ],
+      "original_locations": 1421,
+      "changed_inputs": {
+        "IW605": "C_inFlags",
+        "IW606": "C_inCupG",
+        "IW607": "C_inDrawG"
+      },
+      "unchanged_locations": 1418
+    },
+    "sha256": {
+      "setup/audit_collector_plc.py": "beaa8e04051c83edcf71210aa642157399399c929112e277b1a9a31319b3d09d",
+      "tests/test_collector_plc_reader.py": "3645775fb6586753f24b17e7f5e36cc6cca6c2a256c541d5a09567b3a232d2d5",
+      "outputs/plantarena_plc_20261221/reader/recovery01.json": "84180c0277d80f3bfc5f96770b79189479d78c0d9c09bea4b78c6620c972de1e",
+      "outputs/plantarena_plc_20261221/reader/matched01.json": "060efeb7f54bf6340eb3fe20d730e3ad6c2fc9add0aca6fa2d4a73a72601a286",
+      "outputs/plantarena_plc_20261221/reader/pair01.json": "6e41ad31dff765b6d4962ef5060fd93bf8bf6ec979f3f1b765e5242fa0f02b7e",
+      "plc/collector/StartupCollectorV2.st": "67ec1ef871b408299376703bf867406c3c3b1f9666192990cfa65a988f0ae1d9",
+      "setup/build_collector_v2.py": "e202162cb73d2882ffdb489ea25faf7411d10ee88b2fb9061ed8d2bd3c757010",
+      "outputs/plantarena_plc_20261221/build02/build_receipt.json": "d6bbb9d63158fa3e33dff32f25e72cbb53f4249722d5143ef696fc3166fe7895",
+      "outputs/plantarena_plc_20261221/build02/plant_gc/PlantControl.st": "c42fda5fe60c0a325a9052a238576184af3c4cea8f032f1995e30b1a1b3800c4",
+      "outputs/plantarena_plc_20261221/build02/plant_gc/plan_constants.json": "07d11b8a2ac9e88f452e3bc58fcc29f1a2f762ebab7acd15bee17c0be1d3757f",
+      "outputs/plantarena_plc_20261221/build02/generated/generated.cpp": "dcff1e6ac52a4d9e7d2e796ef13e1d834be17d996652a883557cff7f8325c9eb",
+      "outputs/plantarena_plc_20261221/build02/generated/generated.hpp": "6ae1e68c6b28c850f09bd5cce820e68de62154acd0e8662b777d2f74b8b9cc92",
+      "outputs/plantarena_plc_20261221/build02/generated/generated_debug.cpp": "584862199d2ff4fc505712e93a2e356eb60fa00356ea963cf2e05d6683e2b9c1",
+      "outputs/plantarena_plc_20261221/build02/generated/debug-map.json": "f3fc3da8330c8e43640a57c9917df3b2f0dae614f2b31f6fa52e4c1535847e7e",
+      "outputs/plantarena_plc_20261221/build02/generated/defines.h": "e54aa2d40c3585237c6832a35b72725c9bccdf91206f1df2d9f276dbdc052c62",
+      "outputs/plantarena_plc_20261221/build02/build/libplc_plant.so": "533dc7bb3e0cc5526ffd5acd0ee1379a51448cda27c205a14ccf7cab18c65e78",
+      "outputs/plantarena_plc_20261221/build02/plugins.conf": "15a52e0eeedd01e3211f2b5fb27d6abcc01dc45029c30bd7a7fcaa96ed1b4f24",
+      "configs/design/s1_collector_join_v2.json": "ba0c495fa1e0fceb8c569e325dd96d850d6a825c38fb8e8a8a043530cd4fe29e",
+      "setup/run_collector_join_v2.py": "cdf73eb6b78c48507280d749df93e8c65ffd8894fa2a99a08ae7c4cee19b9b8a",
+      "setup/launch_collector_join_v2.ps1": "df410d3faff209aace482397c8c8a2a847216bbf58b8d6f4645015c398c3b37b",
+      "sim/materialflow/collector_worker_v2.py": "80be56191061fbac9a69ebd0793e1cb55903cacc92ee9d3c6136a428edfcdbc7"
+    },
+    "identical_io_runtime": {
+      "external/openplc-runtime/build/plc_main": "2ad3997c890a8012d3c032defbfb12c0fa2537a41270a933f538f32fb7578079",
+      "build/cps_modbus.so": "e0df0296a0e5fb09ddb800c7ea3907b944b47e4502418f348314aeb3994185f5",
+      "build/cps_wet.so": "2e18bdba6882eb396a85e5f8b8601dcfcc3f4c8f1ffc516fa67471b2fabc50c3"
+    }
+  },
+  "runtime": {
+    "runtime": {
+      "pid": 14,
+      "port": 15205,
+      "runtime_revision": "8d69d935a7915bef9b67bbea46cf87c68d112246"
+    },
+    "errors": {
+      "Log socket connection failed: No such file or directory": 612,
+      "dlsym error: ./build/libplc_plant.so: undefined symbol: python_loader_set_loggers": 1,
+      "dlsym error: ./build/libplc_plant.so: undefined symbol: python_blocks_cleanup": 1
+    },
+    "warnings": 8,
+    "local_sha256": {
+      "build_receipt.json": "d6bbb9d63158fa3e33dff32f25e72cbb53f4249722d5143ef696fc3166fe7895",
+      "plugins.conf": "15a52e0eeedd01e3211f2b5fb27d6abcc01dc45029c30bd7a7fcaa96ed1b4f24",
+      "build/libplc_plant.so": "533dc7bb3e0cc5526ffd5acd0ee1379a51448cda27c205a14ccf7cab18c65e78",
+      "build/cps_modbus.so": "e0df0296a0e5fb09ddb800c7ea3907b944b47e4502418f348314aeb3994185f5",
+      "build/cps_wet.so": "2e18bdba6882eb396a85e5f8b8601dcfcc3f4c8f1ffc516fa67471b2fabc50c3"
+    }
+  },
+  "reader_sha256": "4b21e9eddbad7a5c0d606206f4b8e07c8fbfea13b7b91494b4649106a1914202",
+  "files": {
+    "clock.json": "ba633b26e2f4d632aa717b7d79b31b226d2c8001d59880d9d0e4ddf52af45003",
+    "native_line/line_res.csv": "bf1d556635c021602b07817736294b94521e59b99cf554b2039032d66136e09e",
+    "native_line/join.json": "057fd015e5eef80312a2c55b56bac996ad5ad247abb98ca3ef557c1ed29860d5",
+    "native_line/result.json": "4dcc3db91091283ecd7da9104cbb7a6ce94c1dc98f0394ca197ced25cf94483d",
+    "native_line/wet_plc_trace.jsonl": "cd6f03addf976858461b5bdffdb8b82d8021952be5ee7d8ea4b67a7755bebd70",
+    "plc/runtime.log": "08e6b4fa51701ba9a24e1ad803e3753bc0415cb21c9d42956da0fa3f6b21d33f",
+    "plc/ready.json": "e9d2a75fd561f02ee16a9efb37208b626a7bfb87f41b33e60d27b9c892f101e9",
+    "plc/exit.json": "85226b00804b78a9efaa8db6d27d25e2cd44a1b2ab01d2335297429c99f6ebf3",
+    "wet_transactions.jsonl": "2707e4c727753ad57d039187fac64a7ad7ebd765a1f334ee035daa7c92094b01",
+    "rpc_timing.jsonl": "1cb7072b6f11e0bf6141fff5a2e1aa0b38e2a08dc52a7302073ca0b49a178a4c",
+    "receipts.jsonl": "1e943d84ab8350e27d2fbb9da9bd7face48353abdded50ed888b66b48f39f9dd",
+    "waste.jsonl": "61fcf98f90a4a872a8674b30f49248640ce2df33455b570688294882e1a22d25",
+    "waste_summary.json": "2feb2aa199b860bb22afe2ee88f802e31a3c8797696cee60b0ce7cc3ffbda767",
+    "frames.jsonl": "05ae44b0a7d79c61c0caf01e612b25b8dfdab9c50cb1f19a2f8132798ed11045",
+    "scene.usda": "ed00ed9e1a48582e5bd67425d4686d12d9cc355c5df87dcb4bf1afb71637fa7e",
+    "protocol.json": "0c29d69b37f78bf2d6af8e1c3e43362f135f9ce759508392d7213ab6fbdd8627",
+    "native_line/owner/native_frames.jsonl": "08ab877829be0e322a2136fa0d6af2f6e400ed0e336783e40aa57cac1811a47e",
+    "result.json": "acdaa1c14913ba4a7b29868aba09c70317c6d9239542dc7a2c70b8e27d2c9eaf"
+  },
+  "old_review_sha256": "84180c0277d80f3bfc5f96770b79189479d78c0d9c09bea4b78c6620c972de1e",
+  "prior_reverified": true,
+  "byte_identical_to_v1": [
+    "native_line/line_res.csv",
+    "native_line/join.json",
+    "native_line/owner/native_frames.jsonl",
+    "scene.usda",
+    "clock.json",
+    "frames.jsonl",
+    "waste.jsonl",
+    "waste_summary.json"
+  ],
+  "controller": {
+    "scans": 29737,
+    "prejoin_exact": 29317,
+    "joined": 420,
+    "repacked_words_per_scan": 3,
+    "changed_triplets": 403,
+    "input_words": 3211596,
+    "output_words": 4252391,
+    "applied_channels": 832636,
+    "phases": {
+      "1": 50,
+      "2": 90,
+      "3": 60,
+      "4": 33,
+      "5": 95,
+      "7": 60,
+      "6": 32
+    },
+    "permission_scan": 388,
+    "command_decisions_changed": 0,
+    "trace_sha256": "b19b73366204cb7d914234be6888fb4d806661bdc86201ce339a3bd148f9175e",
+    "meter": {
+      "measurement_trace_sha256": "782f2d95992ea4ada65a11e2e95b57bf34182212da72575525907a22a988102e",
+      "fields": "scan,flags,cup_g,draw_g",
+      "mode_counts": {
+        "5": 192,
+        "1": 44,
+        "3": 184
+      },
+      "suction_ug": 235742136,
+      "strokes": 95,
+      "half_gram_tie_samples": 57,
+      "peak_cup_g": 256,
+      "final_draw_g": 236,
+      "settled_head_g": 255.74213589879946,
+      "maximum_error_g": {
+        "cup": 0.4909068956185365,
+        "draw": 0.5,
+        "sum": 0.7421358987994608
+      }
+    }
+  },
+  "whole_testbed_qualified": false,
+  "physical_grading": false,
+  "customer_release": false,
+  "production_ranking": false,
+  "actual_packages": 0,
+  "limitations": [
+    "The V2 measurement logic was reviewed using its local emulator records. The two measured inputs describe the same simulated liquid. They are not independent calibration standards.",
+    "Joined comparisons cover the 420 controller calls after the wet join. A historical package request is only a timing reference. No package was requested or moved.",
+    "The V1 and V2 matched trajectories cannot by themselves exercise new fault branches. Separate compiled-block tests are needed.",
+    "Native clocks, mechanics and material custody require their own reviews. This readback does not certify them."
+  ]
+}

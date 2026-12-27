@@ -27,8 +27,8 @@ RELEASE_LAG = 1
 
 
 def records(path):
-    with gzip.open(path,'rt',encoding='utf-8') as stream:
-        for line in stream:yield json.loads(line)
+    from sim.materialflow.s1_delta import records as read_rows
+    yield from read_rows(path)
 
 
 def outbound_geometry(plan):

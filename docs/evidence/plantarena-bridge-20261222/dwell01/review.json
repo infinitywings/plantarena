@@ -1,0 +1,249 @@
+{
+  "verified": true,
+  "protocol": "e4b97d2f321f4644e4b260bb93a87672a3ce8a89c3f37a0ea7639e3d00aa8dfc",
+  "baseline": {
+    "arm": "point",
+    "receipt": "540a199e6a3d3857994024b65e8e8e6a8084df31ffa0f2bcc67d38fffeb153ce",
+    "steps": 17952,
+    "mirrors": 245,
+    "heel_kg": 0.02,
+    "windows": {
+      "index": {
+        "frames": [
+          12,
+          252
+        ],
+        "displacement_m": 0.26999855041503906,
+        "right_integral_m": 0.2699915233866098,
+        "trapezoid_integral_m": 0.2699913086345987,
+        "integral_error_m": 7.027028429251736e-06,
+        "trapezoid_error_m": 7.24178044037016e-06,
+        "max_speed_gap_m_s": 0.00022449088282883167,
+        "peak_gap_frame": 15,
+        "pose_speed_per_reported_speed_fit": 1.0000286131436067,
+        "max_fit_residual_m_s": 0.00022448420816101916
+      },
+      "filled_hold": {
+        "frames": [
+          252,
+          2052
+        ],
+        "displacement_m": 0.0,
+        "right_integral_m": 0.0007731072400929406,
+        "trapezoid_integral_m": 0.0007731072400929406,
+        "integral_error_m": 0.0007731072400929406,
+        "trapezoid_error_m": 0.0007731072400929406,
+        "max_speed_gap_m_s": 5.154048267286271e-05,
+        "peak_gap_frame": 253,
+        "pose_speed_per_reported_speed_fit": 0.0,
+        "max_fit_residual_m_s": 0.0
+      },
+      "retract": {
+        "frames": [
+          2052,
+          2412
+        ],
+        "displacement_m": -0.269994854927063,
+        "right_integral_m": -0.2700555316084471,
+        "trapezoid_integral_m": -0.27005477340230755,
+        "integral_error_m": 6.067668138409754e-05,
+        "trapezoid_error_m": 5.991847524455807e-05,
+        "max_speed_gap_m_s": 0.00021915137767791748,
+        "peak_gap_frame": 2335,
+        "pose_speed_per_reported_speed_fit": 0.9999743264793759,
+        "max_fit_residual_m_s": 0.0002184758642014631
+      },
+      "drain": {
+        "frames": [
+          2412,
+          3552
+        ],
+        "displacement_m": 0.0,
+        "right_integral_m": -0.001239075412740931,
+        "trapezoid_integral_m": -0.001239075412740931,
+        "integral_error_m": 0.001239075412740931,
+        "trapezoid_error_m": 0.001239075412740931,
+        "max_speed_gap_m_s": 0.00013042899081483483,
+        "peak_gap_frame": 2413,
+        "pose_speed_per_reported_speed_fit": 0.0,
+        "max_fit_residual_m_s": 0.0
+      },
+      "cleared_hold": {
+        "frames": [
+          3552,
+          17952
+        ],
+        "displacement_m": 0.0,
+        "right_integral_m": -0.01565147889778018,
+        "trapezoid_integral_m": -0.01565147889778018,
+        "integral_error_m": 0.01565147889778018,
+        "trapezoid_error_m": 0.01565147889778018,
+        "max_speed_gap_m_s": 0.00013042899081483483,
+        "peak_gap_frame": 3553,
+        "pose_speed_per_reported_speed_fit": 0.0,
+        "max_fit_residual_m_s": 0.0
+      }
+    },
+    "post_clearance": {
+      "samples": 14400,
+      "nonzero_steps": 14400,
+      "first_breach": 5393,
+      "displacement_m": 0.0,
+      "signed_right_m": -0.015651478897778025,
+      "signed_trapezoid_m": -0.015651478897778025,
+      "absolute_integral_m": 0.015651478897778025,
+      "peak_error_m": 0.015651478897778025,
+      "passed": false
+    },
+    "travel_passed": true,
+    "force_clipped": 0,
+    "peak_stopped_error_m": 3.7165686555230653e-06,
+    "max_request_N": 0.08901458978652954,
+    "max_measured_speed_m_s": 0.2808734178543111,
+    "peak_inertial_demand_N": 0.10320066030544695,
+    "interior_steps": [
+      175,
+      252
+    ],
+    "max_force_residual_N": [
+      2.127008471575209e-07,
+      3.3172817381910136e-07
+    ],
+    "inside_band_steps": 0,
+    "quasi_static_freeboard_m": 0.019307418301722883,
+    "peak_gap_m_s": 0.00022449088282883167,
+    "pass_motion_and_force": true,
+    "all_checks": false
+  },
+  "candidate": {
+    "arm": "band",
+    "receipt": "800a50557c3b67a62dbb2ac6620e8679b4046edb1e2bddb268abc882b6ee0df8",
+    "steps": 17952,
+    "mirrors": 245,
+    "heel_kg": 0.02,
+    "windows": {
+      "index": {
+        "frames": [
+          12,
+          252
+        ],
+        "displacement_m": 0.2699909210205078,
+        "right_integral_m": 0.26997710607508724,
+        "trapezoid_integral_m": 0.26997710607508724,
+        "integral_error_m": 1.3814945420576041e-05,
+        "trapezoid_error_m": 1.3814945420576041e-05,
+        "max_speed_gap_m_s": 0.00022449088282883167,
+        "peak_gap_frame": 15,
+        "pose_speed_per_reported_speed_fit": 1.000028622740503,
+        "max_fit_residual_m_s": 0.00022448420592232439
+      },
+      "filled_hold": {
+        "frames": [
+          252,
+          2052
+        ],
+        "displacement_m": 0.0,
+        "right_integral_m": -9.82049996380917e-19,
+        "trapezoid_integral_m": -9.816317738632103e-19,
+        "integral_error_m": 9.82049996380917e-19,
+        "trapezoid_error_m": 9.816317738632103e-19,
+        "max_speed_gap_m_s": 5.920760301307559e-19,
+        "peak_gap_frame": 1274,
+        "pose_speed_per_reported_speed_fit": 0.0,
+        "max_fit_residual_m_s": 0.0
+      },
+      "retract": {
+        "frames": [
+          2052,
+          2412
+        ],
+        "displacement_m": -0.2699834108352661,
+        "right_integral_m": -0.2699976110012761,
+        "trapezoid_integral_m": -0.2699976110012761,
+        "integral_error_m": 1.420016601000329e-05,
+        "trapezoid_error_m": 1.420016601000329e-05,
+        "max_speed_gap_m_s": 0.00021915137767791748,
+        "peak_gap_frame": 2335,
+        "pose_speed_per_reported_speed_fit": 0.9999744837270401,
+        "max_fit_residual_m_s": 0.00021848000165179335
+      },
+      "drain": {
+        "frames": [
+          2412,
+          3552
+        ],
+        "displacement_m": 0.0,
+        "right_integral_m": -2.292927417086511e-23,
+        "trapezoid_integral_m": -2.2980972959560538e-23,
+        "integral_error_m": 2.292927417086511e-23,
+        "trapezoid_error_m": 2.2980972959560538e-23,
+        "max_speed_gap_m_s": 2.358757215483243e-23,
+        "peak_gap_frame": 2714,
+        "pose_speed_per_reported_speed_fit": 0.0,
+        "max_fit_residual_m_s": 0.0
+      },
+      "cleared_hold": {
+        "frames": [
+          3552,
+          17952
+        ],
+        "displacement_m": 0.0,
+        "right_integral_m": 1.8456468600880788e-22,
+        "trapezoid_integral_m": 1.8456468600880788e-22,
+        "integral_error_m": 1.8456468600880788e-22,
+        "trapezoid_error_m": 1.8456468600880788e-22,
+        "max_speed_gap_m_s": 1.538039050073399e-24,
+        "peak_gap_frame": 3553,
+        "pose_speed_per_reported_speed_fit": 0.0,
+        "max_fit_residual_m_s": 0.0
+      }
+    },
+    "post_clearance": {
+      "samples": 14400,
+      "nonzero_steps": 14400,
+      "first_breach": null,
+      "displacement_m": 0.0,
+      "signed_right_m": 1.8456468600874584e-22,
+      "signed_trapezoid_m": 1.8456468600874584e-22,
+      "absolute_integral_m": 1.8456468600874584e-22,
+      "peak_error_m": 1.8456468600874584e-22,
+      "passed": true
+    },
+    "travel_passed": true,
+    "force_clipped": 0,
+    "peak_stopped_error_m": 9.060423296667354e-06,
+    "max_request_N": 0.08901458978652954,
+    "max_measured_speed_m_s": 0.2808734178543111,
+    "peak_inertial_demand_N": 0.10320066030544695,
+    "interior_steps": [
+      175,
+      252
+    ],
+    "max_force_residual_N": [
+      2.127008471575209e-07,
+      3.3172817381910136e-07
+    ],
+    "inside_band_steps": 17421,
+    "quasi_static_freeboard_m": 0.019307418301722883,
+    "peak_gap_m_s": 0.00022449088282883167,
+    "pass_motion_and_force": true,
+    "all_checks": true
+  },
+  "differences": {
+    "steps": 17952,
+    "first_difference": 232,
+    "max_dy_m": 7.62939453125e-06,
+    "max_dv_m_s": 0.00027517177295521833
+  },
+  "point_vs_plant02_first_31s": {
+    "steps": 3720,
+    "first_difference": null,
+    "max_dy_m": 0.0,
+    "max_dv_m_s": 0.0
+  },
+  "baseline_dwell_failure_reproduced": true,
+  "component_candidate": true,
+  "production_substitution": false,
+  "whole_testbed_qualified": false,
+  "formal_rank": null
+}

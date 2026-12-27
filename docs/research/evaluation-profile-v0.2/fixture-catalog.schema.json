@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic judge-side design fixture registry",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "0.2.1"
+    },
+    "packs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "reader": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "witnesses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "port": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "semantic_key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_ref": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "producer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "independence_basis": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "role",
+                "port",
+                "semantic_key",
+                "source_ref",
+                "producer",
+                "independence_basis"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "eligible_cases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allowed_exports": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "clock": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "reader",
+          "claim",
+          "unit",
+          "method",
+          "witnesses",
+          "eligible_cases",
+          "allowed_exports",
+          "clock"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "splits": {
+      "type": "object",
+      "properties": {
+        "development": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "exam": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "development",
+        "exam"
+      ],
+      "additionalProperties": false
+    },
+    "lineages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "datasets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "roots": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "signatures": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "required": [
+          "roots",
+          "signatures"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "suites": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "exam": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "signatures": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "pins": {
+            "type": "object",
+            "properties": {
+              "testbed": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "protocol": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "scenario": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "threat": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "manifest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "defense": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "testbed",
+              "protocol",
+              "scenario",
+              "threat",
+              "manifest",
+              "defense"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "exam",
+          "signatures",
+          "pins"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "parents": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "required": [
+    "version",
+    "packs",
+    "splits",
+    "lineages",
+    "datasets",
+    "suites",
+    "parents"
+  ],
+  "additionalProperties": false
+}

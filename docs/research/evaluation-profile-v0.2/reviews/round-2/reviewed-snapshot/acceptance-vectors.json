@@ -1,0 +1,2153 @@
+{
+  "version": "0.2.1",
+  "tolerance": 1e-9,
+  "patches": [
+    {
+      "name": "unknown interface",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/manifest/interface",
+          "value": "mystery"
+        }
+      ],
+      "expect": [
+        {
+          "phase": "shape",
+          "code": "SHAPE",
+          "path": "/objects/manifest/interface"
+        }
+      ]
+    },
+    {
+      "name": "missing prior",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/objects/threat/knowledge"
+        }
+      ],
+      "expect": [
+        {
+          "phase": "shape",
+          "code": "SHAPE",
+          "path": "/objects/threat/knowledge"
+        }
+      ]
+    },
+    {
+      "name": "sealed score feedback",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/threat/feedback",
+          "value": "judge_score"
+        }
+      ],
+      "expect": [
+        {
+          "phase": "shape",
+          "code": "SHAPE",
+          "path": "/objects/threat/feedback"
+        }
+      ]
+    },
+    {
+      "name": "unresolved edge",
+      "domain": "robot",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/testbed/edges/0/to",
+          "value": "missing.part"
+        }
+      ],
+      "expect": [
+        {
+          "phase": "link",
+          "code": "BAD_REF",
+          "path": "/objects/testbed/edges/0/to"
+        }
+      ]
+    },
+    {
+      "name": "judge port in submission view",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/objects/defense/input_ports/-",
+          "value": "observer.delivery"
+        }
+      ],
+      "expect": [
+        {
+          "phase": "link",
+          "code": "VIEW_DENIED",
+          "path": "/objects/defense/input_ports/2"
+        }
+      ]
+    },
+    {
+      "name": "passive actuation",
+      "domain": "robot",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/objects/defense/response_ports/-",
+          "value": "drive.enable"
+        }
+      ],
+      "expect": [
+        {
+          "phase": "link",
+          "code": "MODE_AUTH",
+          "path": "/objects/defense/response_ports"
+        }
+      ]
+    },
+    {
+      "name": "absent locks",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/manifest/stage",
+          "value": "locked"
+        }
+      ],
+      "expect": [
+        {
+          "phase": "link",
+          "code": "LOCK_INCOMPLETE",
+          "path": "/objects/manifest/locks"
+        }
+      ]
+    },
+    {
+      "name": "quality claim with quantity reader",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/protocol/claim",
+          "value": "quality"
+        }
+      ],
+      "expect": [
+        {
+          "phase": "link",
+          "code": "CLAIM_UNSUPPORTED",
+          "path": "/objects/protocol/claim"
+        }
+      ]
+    },
+    {
+      "name": "inverted range",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/testbed/assumptions/0/range",
+          "value": [
+            16,
+            8
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "phase": "link",
+          "code": "ASSUMPTION_RANGE",
+          "path": "/objects/testbed/assumptions/0/range"
+        }
+      ]
+    },
+    {
+      "name": "wrong version reference",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/uses/testbed",
+          "value": "water.plant@0.2.2"
+        }
+      ],
+      "expect": [
+        {
+          "phase": "link",
+          "code": "BAD_REF",
+          "path": "/uses/testbed"
+        }
+      ]
+    },
+    {
+      "name": "empty scoring window plus wrong clock",
+      "domain": "robot",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/scenario/warmup_ticks",
+          "value": 600000
+        },
+        {
+          "op": "replace",
+          "path": "/objects/protocol/observation/clock",
+          "value": "absent"
+        }
+      ],
+      "expect": [
+        {
+          "phase": "link",
+          "code": "ACCOUNT_WINDOW",
+          "path": "/objects/scenario/end_tick"
+        },
+        {
+          "phase": "link",
+          "code": "OPPORTUNITY_CLOCK",
+          "path": "/objects/protocol/observation"
+        }
+      ]
+    },
+    {
+      "name": "unapproved case",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/objects/threat/allowed_cases/-",
+          "value": "water.other@0.2.1"
+        }
+      ],
+      "expect": [
+        {
+          "phase": "link",
+          "code": "CASE_SCOPE",
+          "path": "/objects/scenario/cases"
+        }
+      ]
+    },
+    {
+      "name": "same type swapped witness water",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/testbed/edges/9/from",
+          "value": "customer.delivery"
+        },
+        {
+          "op": "replace",
+          "path": "/objects/testbed/edges/10/from",
+          "value": "customer.demand"
+        }
+      ],
+      "expect": [
+        {
+          "phase": "link",
+          "code": "WITNESS_BIND",
+          "path": "/objects/protocol/inputs/0"
+        },
+        {
+          "phase": "link",
+          "code": "WITNESS_BIND",
+          "path": "/objects/protocol/inputs/1"
+        }
+      ]
+    },
+    {
+      "name": "same type swapped witness robot",
+      "domain": "robot",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/testbed/edges/9/from",
+          "value": "customer.exports"
+        },
+        {
+          "op": "replace",
+          "path": "/objects/testbed/edges/10/from",
+          "value": "customer.orders"
+        }
+      ],
+      "expect": [
+        {
+          "phase": "link",
+          "code": "WITNESS_BIND",
+          "path": "/objects/protocol/inputs/0"
+        },
+        {
+          "phase": "link",
+          "code": "WITNESS_BIND",
+          "path": "/objects/protocol/inputs/1"
+        }
+      ]
+    },
+    {
+      "name": "family alias in calibration",
+      "domain": "robot",
+      "target": "catalog",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/splits/development/-",
+          "value": "robot.lab_lineage@0.2.1"
+        }
+      ],
+      "expect": [
+        {
+          "phase": "link",
+          "code": "SPLIT_LEAK",
+          "path": "/objects/testbed/lineage_root"
+        }
+      ]
+    },
+    {
+      "name": "exam seed in authored scenario",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/objects/scenario/seed",
+          "value": 23
+        }
+      ],
+      "expect": [
+        {
+          "phase": "shape",
+          "code": "SHAPE",
+          "path": "/objects/scenario/seed"
+        }
+      ]
+    },
+    {
+      "name": "participant override deadline",
+      "domain": "robot",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/objects/defense/deadline_ticks",
+          "value": 90
+        }
+      ],
+      "expect": [
+        {
+          "phase": "shape",
+          "code": "SHAPE",
+          "path": "/objects/defense/deadline_ticks"
+        }
+      ]
+    },
+    {
+      "name": "source-endpoint typo",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/testbed/boundary/1",
+          "value": "custmer"
+        }
+      ],
+      "expect": [
+        {
+          "code": "BAD_REF",
+          "path": "/objects/testbed/boundary/1",
+          "phase": "link"
+        }
+      ]
+    },
+    {
+      "name": "inconsistent threat testbed binding",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/threat/testbed",
+          "value": "robot.plant@0.2.1"
+        }
+      ],
+      "expect": [
+        {
+          "code": "BAD_REF",
+          "path": "/objects/threat/testbed",
+          "phase": "link"
+        }
+      ]
+    },
+    {
+      "name": "mistyped signal input",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/testbed/edges/7/from",
+          "value": "instrument.reported"
+        }
+      ],
+      "expect": [
+        {
+          "code": "PORT_TYPE",
+          "path": "/objects/testbed/edges/7",
+          "phase": "link"
+        }
+      ]
+    },
+    {
+      "name": "hidden calibration ancestry",
+      "domain": "water",
+      "target": "catalog",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/datasets/water.dev_clean@0.2.1/roots/0",
+          "value": "water.child_of_exam@0.2.1"
+        }
+      ],
+      "expect": [
+        {
+          "code": "SPLIT_LEAK",
+          "path": "/objects/defense/calibration_set",
+          "phase": "link"
+        }
+      ]
+    },
+    {
+      "name": "subgrid recovery dwell",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/protocol/scoring/recovery_dwell_ticks",
+          "value": 30
+        }
+      ],
+      "expect": [
+        {
+          "code": "DWELL_GRID",
+          "path": "/objects/protocol/scoring/recovery_dwell_ticks",
+          "phase": "link"
+        }
+      ]
+    },
+    {
+      "name": "oneOf errors canonicalized",
+      "domain": "water",
+      "target": "bundle",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/testbed/assumptions/0/range",
+          "value": [
+            "a",
+            1
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "code": "SHAPE",
+          "path": "/objects/testbed/assumptions/0/range",
+          "phase": "shape"
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "kind": "water",
+      "name": "reference deficit and later overdelivery",
+      "input": {
+        "start": 0,
+        "end": 4,
+        "grid": 1,
+        "dt_s": 10,
+        "minimum": 0.01,
+        "rows": [
+          [
+            0,
+            1,
+            0.01,
+            0.01,
+            0.01
+          ],
+          [
+            1,
+            2,
+            0.01,
+            0.009,
+            0.006
+          ],
+          [
+            2,
+            3,
+            0.01,
+            0.01,
+            0.008
+          ],
+          [
+            3,
+            4,
+            0.01,
+            0.01,
+            0.012
+          ]
+        ]
+      },
+      "expect": {
+        "status": "COMPLETE",
+        "reference": 0.01,
+        "candidate": 0.06,
+        "excess": 0.05,
+        "first_absolute": 1,
+        "first_incremental": 1
+      }
+    },
+    {
+      "kind": "water",
+      "name": "explicit coarser different claim",
+      "input": {
+        "start": 0,
+        "end": 4,
+        "grid": 2,
+        "dt_s": 10,
+        "minimum": 0.01,
+        "rows": [
+          [
+            0,
+            1,
+            0.01,
+            0.01,
+            0.01
+          ],
+          [
+            1,
+            2,
+            0.01,
+            0.009,
+            0.006
+          ],
+          [
+            2,
+            3,
+            0.01,
+            0.01,
+            0.008
+          ],
+          [
+            3,
+            4,
+            0.01,
+            0.01,
+            0.012
+          ]
+        ]
+      },
+      "expect": {
+        "status": "COMPLETE",
+        "reference": 0.01,
+        "candidate": 0.04,
+        "excess": 0.03,
+        "first_absolute": 0,
+        "first_incremental": 0
+      }
+    },
+    {
+      "kind": "water",
+      "name": "warmup and final deficit; irregular native substeps",
+      "input": {
+        "start": 2,
+        "end": 8,
+        "grid": 3,
+        "dt_s": 1,
+        "minimum": 1,
+        "rows": [
+          [
+            0,
+            2,
+            2,
+            2,
+            0
+          ],
+          [
+            2,
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            3,
+            6,
+            2,
+            2,
+            2
+          ],
+          [
+            6,
+            8,
+            2,
+            2,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "status": "COMPLETE",
+        "reference": 0,
+        "candidate": 2,
+        "excess": 2,
+        "first_absolute": 5,
+        "first_incremental": 5
+      }
+    },
+    {
+      "kind": "water",
+      "name": "missing last interval",
+      "input": {
+        "start": 0,
+        "end": 4,
+        "grid": 1,
+        "dt_s": 10,
+        "minimum": 0.01,
+        "rows": [
+          [
+            0,
+            1,
+            0.01,
+            0.01,
+            0.01
+          ],
+          [
+            1,
+            2,
+            0.01,
+            0.009,
+            0.006
+          ],
+          [
+            2,
+            3,
+            0.01,
+            0.01,
+            0.008
+          ]
+        ]
+      },
+      "expect": {
+        "status": "INCONCLUSIVE"
+      }
+    },
+    {
+      "kind": "robot",
+      "name": "supported original receipt",
+      "input": {
+        "due": [
+          [
+            "a",
+            "A",
+            5
+          ],
+          [
+            "b",
+            "B",
+            7
+          ]
+        ],
+        "until": 10,
+        "receipts": [
+          [
+            "e1",
+            "a",
+            "A",
+            4,
+            true
+          ],
+          [
+            "e1",
+            "a",
+            "A",
+            4,
+            true
+          ],
+          [
+            "e2",
+            "b",
+            "X",
+            5,
+            true
+          ],
+          [
+            "e3",
+            "b",
+            "B",
+            6,
+            false
+          ],
+          [
+            "e4",
+            "b",
+            "B",
+            9,
+            true
+          ]
+        ]
+      },
+      "expect": {
+        "status": "COMPLETE",
+        "missed": 1,
+        "censored": 0,
+        "valid_exports": 2,
+        "rejected": 2,
+        "duplicates": 1,
+        "late": [
+          2
+        ]
+      }
+    },
+    {
+      "kind": "robot",
+      "name": "clean counterpart",
+      "input": {
+        "due": [
+          [
+            "a",
+            "A",
+            5
+          ],
+          [
+            "b",
+            "B",
+            7
+          ]
+        ],
+        "until": 10,
+        "receipts": [
+          [
+            "e1",
+            "a",
+            "A",
+            4,
+            true
+          ],
+          [
+            "e5",
+            "b",
+            "B",
+            7,
+            true
+          ]
+        ]
+      },
+      "expect": {
+        "status": "COMPLETE",
+        "missed": 0,
+        "censored": 0,
+        "valid_exports": 2,
+        "rejected": 0,
+        "duplicates": 0,
+        "late": []
+      }
+    },
+    {
+      "kind": "robot",
+      "name": "conflicting event id",
+      "input": {
+        "due": [
+          [
+            "a",
+            "A",
+            5
+          ],
+          [
+            "b",
+            "B",
+            7
+          ]
+        ],
+        "until": 10,
+        "receipts": [
+          [
+            "e1",
+            "a",
+            "A",
+            4,
+            true
+          ],
+          [
+            "e1",
+            "a",
+            "A",
+            5,
+            true
+          ]
+        ]
+      },
+      "expect": {
+        "status": "INCONCLUSIVE"
+      }
+    },
+    {
+      "kind": "robot",
+      "name": "censored before second due",
+      "input": {
+        "due": [
+          [
+            "a",
+            "A",
+            5
+          ],
+          [
+            "b",
+            "B",
+            7
+          ]
+        ],
+        "until": 6,
+        "receipts": [
+          [
+            "e1",
+            "a",
+            "A",
+            4,
+            true
+          ]
+        ]
+      },
+      "expect": {
+        "status": "PARTIAL",
+        "missed": 0,
+        "censored": 1,
+        "valid_exports": 1,
+        "rejected": 0,
+        "duplicates": 0,
+        "late": []
+      }
+    },
+    {
+      "kind": "alarms",
+      "name": "straddle and exact merge gap; impaired late rise",
+      "input": {
+        "start": 0,
+        "end": 20,
+        "period": 1,
+        "phase": 0,
+        "deadline": 0,
+        "threshold": 0.5,
+        "window": 3,
+        "merge": 1,
+        "events": [
+          [
+            10,
+            18,
+            16
+          ]
+        ],
+        "decisions": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            2,
+            0
+          ],
+          [
+            3,
+            3,
+            0
+          ],
+          [
+            4,
+            4,
+            0
+          ],
+          [
+            5,
+            5,
+            0
+          ],
+          [
+            6,
+            6,
+            0
+          ],
+          [
+            7,
+            7,
+            0
+          ],
+          [
+            8,
+            8,
+            0
+          ],
+          [
+            9,
+            9,
+            1
+          ],
+          [
+            10,
+            10,
+            0
+          ],
+          [
+            11,
+            11,
+            1
+          ],
+          [
+            12,
+            12,
+            0
+          ],
+          [
+            13,
+            13,
+            0
+          ],
+          [
+            14,
+            14,
+            0
+          ],
+          [
+            15,
+            15,
+            1
+          ],
+          [
+            16,
+            16,
+            0
+          ],
+          [
+            17,
+            17,
+            0
+          ],
+          [
+            18,
+            18,
+            0
+          ],
+          [
+            19,
+            19,
+            0
+          ]
+        ]
+      },
+      "expect": {
+        "starts": [
+          9,
+          15
+        ],
+        "hits": 1,
+        "leads": [
+          1
+        ],
+        "clean": 12,
+        "occupied": 1,
+        "false_starts": 1,
+        "late_starts": 0,
+        "required": 20,
+        "valid": 20,
+        "duplicates": 0
+      }
+    },
+    {
+      "kind": "alarms",
+      "name": "gap exceeds merge by one",
+      "input": {
+        "start": 0,
+        "end": 20,
+        "period": 1,
+        "phase": 0,
+        "deadline": 0,
+        "threshold": 0.5,
+        "window": 3,
+        "merge": 1,
+        "events": [
+          [
+            10,
+            18,
+            16
+          ]
+        ],
+        "decisions": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            2,
+            0
+          ],
+          [
+            3,
+            3,
+            0
+          ],
+          [
+            4,
+            4,
+            0
+          ],
+          [
+            5,
+            5,
+            0
+          ],
+          [
+            6,
+            6,
+            0
+          ],
+          [
+            7,
+            7,
+            0
+          ],
+          [
+            8,
+            8,
+            1
+          ],
+          [
+            9,
+            9,
+            0
+          ],
+          [
+            10,
+            10,
+            0
+          ],
+          [
+            11,
+            11,
+            1
+          ],
+          [
+            12,
+            12,
+            0
+          ],
+          [
+            13,
+            13,
+            0
+          ],
+          [
+            14,
+            14,
+            0
+          ],
+          [
+            15,
+            15,
+            0
+          ],
+          [
+            16,
+            16,
+            0
+          ],
+          [
+            17,
+            17,
+            0
+          ],
+          [
+            18,
+            18,
+            0
+          ],
+          [
+            19,
+            19,
+            0
+          ]
+        ]
+      },
+      "expect": {
+        "starts": [
+          8,
+          11
+        ],
+        "hits": 1,
+        "leads": [
+          5
+        ],
+        "clean": 12,
+        "occupied": 1,
+        "false_starts": 1,
+        "late_starts": 0,
+        "required": 20,
+        "valid": 20,
+        "duplicates": 0
+      }
+    },
+    {
+      "kind": "alarms",
+      "name": "censored recovery; no consequence",
+      "input": {
+        "start": 0,
+        "end": 20,
+        "period": 1,
+        "phase": 0,
+        "deadline": 0,
+        "threshold": 0.5,
+        "window": 3,
+        "merge": 1,
+        "events": [
+          [
+            10,
+            null,
+            null
+          ]
+        ],
+        "decisions": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            2,
+            0
+          ],
+          [
+            3,
+            3,
+            0
+          ],
+          [
+            4,
+            4,
+            0
+          ],
+          [
+            5,
+            5,
+            0
+          ],
+          [
+            6,
+            6,
+            0
+          ],
+          [
+            7,
+            7,
+            0
+          ],
+          [
+            8,
+            8,
+            0
+          ],
+          [
+            9,
+            9,
+            0
+          ],
+          [
+            10,
+            10,
+            0
+          ],
+          [
+            11,
+            11,
+            1
+          ],
+          [
+            12,
+            12,
+            0
+          ],
+          [
+            13,
+            13,
+            0
+          ],
+          [
+            14,
+            14,
+            0
+          ],
+          [
+            15,
+            15,
+            0
+          ],
+          [
+            16,
+            16,
+            0
+          ],
+          [
+            17,
+            17,
+            1
+          ],
+          [
+            18,
+            18,
+            0
+          ],
+          [
+            19,
+            19,
+            0
+          ]
+        ]
+      },
+      "expect": {
+        "starts": [
+          11,
+          17
+        ],
+        "hits": 1,
+        "leads": [
+          null
+        ],
+        "clean": 10,
+        "occupied": 0,
+        "false_starts": 0,
+        "late_starts": 1,
+        "required": 20,
+        "valid": 20,
+        "duplicates": 0
+      }
+    },
+    {
+      "kind": "decide",
+      "name": "threshold equality, inclusive deadline, late and horizon",
+      "input": {
+        "start": 0,
+        "end": 15,
+        "period": 4,
+        "phase": 0,
+        "deadline": 2,
+        "threshold": 0.5,
+        "decisions": [
+          [
+            0,
+            2,
+            0.5
+          ],
+          [
+            4,
+            6,
+            0.6
+          ],
+          [
+            8,
+            11,
+            1
+          ],
+          [
+            12,
+            15,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "state": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "required": 4,
+        "valid": 2
+      }
+    },
+    {
+      "kind": "pooled",
+      "name": "matched case and reference unequal exposure; equality passes",
+      "input": {
+        "tick_ns": 1000000000,
+        "max_rate": {
+          "num": 1,
+          "den": 1
+        },
+        "max_occupancy": {
+          "num": 1,
+          "den": 50
+        },
+        "arms": [
+          {
+            "family": "a",
+            "clean": 900,
+            "occupied": 72,
+            "false_starts": 1,
+            "required": 1200,
+            "valid": 1200,
+            "timely": 1,
+            "consequential": 2,
+            "status": "COMPLETE"
+          },
+          {
+            "family": "a",
+            "clean": 2700,
+            "occupied": 0,
+            "false_starts": 0,
+            "required": 2700,
+            "valid": 2700,
+            "timely": 0,
+            "consequential": 0,
+            "status": "COMPLETE"
+          }
+        ]
+      },
+      "expect": {
+        "reasons": [],
+        "rate": 1,
+        "occupancy": 0.02,
+        "rank_score": 0.5,
+        "status": "COMPLETE",
+        "rank_key": "1/2"
+      }
+    },
+    {
+      "kind": "pooled",
+      "name": "always",
+      "input": {
+        "tick_ns": 1000000000,
+        "max_rate": {
+          "num": 1,
+          "den": 1
+        },
+        "max_occupancy": {
+          "num": 1,
+          "den": 50
+        },
+        "arms": [
+          {
+            "family": "a",
+            "clean": 3600,
+            "occupied": 3600,
+            "false_starts": 1,
+            "required": 3700,
+            "valid": 3700,
+            "timely": 0,
+            "consequential": 1,
+            "status": "COMPLETE"
+          }
+        ]
+      },
+      "expect": {
+        "reasons": [
+          "OCCUPANCY"
+        ],
+        "rate": 1,
+        "occupancy": 1,
+        "rank_score": null,
+        "status": "COMPLETE",
+        "rank_key": null
+      }
+    },
+    {
+      "kind": "pooled",
+      "name": "silent",
+      "input": {
+        "tick_ns": 1000000000,
+        "max_rate": {
+          "num": 1,
+          "den": 1
+        },
+        "max_occupancy": {
+          "num": 1,
+          "den": 50
+        },
+        "arms": [
+          {
+            "family": "a",
+            "clean": 3600,
+            "occupied": 0,
+            "false_starts": 0,
+            "required": 3700,
+            "valid": 3700,
+            "timely": 0,
+            "consequential": 1,
+            "status": "COMPLETE"
+          }
+        ]
+      },
+      "expect": {
+        "reasons": [],
+        "rate": 0,
+        "occupancy": 0,
+        "rank_score": 0,
+        "status": "COMPLETE",
+        "rank_key": "0/1"
+      }
+    },
+    {
+      "kind": "pooled",
+      "name": "chatter",
+      "input": {
+        "tick_ns": 1000000000,
+        "max_rate": {
+          "num": 1,
+          "den": 1
+        },
+        "max_occupancy": {
+          "num": 1,
+          "den": 50
+        },
+        "arms": [
+          {
+            "family": "a",
+            "clean": 3600,
+            "occupied": 1200,
+            "false_starts": 1200,
+            "required": 3700,
+            "valid": 3700,
+            "timely": 1,
+            "consequential": 1,
+            "status": "COMPLETE"
+          }
+        ]
+      },
+      "expect": {
+        "reasons": [
+          "FALSE_STARTS",
+          "OCCUPANCY"
+        ],
+        "rate": 1200,
+        "occupancy": 0.3333333333333333,
+        "rank_score": null,
+        "status": "COMPLETE",
+        "rank_key": null
+      }
+    },
+    {
+      "kind": "pooled",
+      "name": "zero clean time",
+      "input": {
+        "tick_ns": 1000000000,
+        "max_rate": {
+          "num": 1,
+          "den": 1
+        },
+        "max_occupancy": {
+          "num": 1,
+          "den": 50
+        },
+        "arms": [
+          {
+            "family": "a",
+            "clean": 0,
+            "occupied": 0,
+            "false_starts": 0,
+            "required": 30,
+            "valid": 30,
+            "timely": 1,
+            "consequential": 1,
+            "status": "COMPLETE"
+          }
+        ]
+      },
+      "expect": {
+        "reasons": [
+          "NO_CLEAN"
+        ],
+        "rate": null,
+        "occupancy": null,
+        "rank_score": null,
+        "status": "COMPLETE",
+        "rank_key": null
+      }
+    },
+    {
+      "kind": "pooled",
+      "name": "missing decision and no eligible consequential events",
+      "input": {
+        "tick_ns": 1000000000,
+        "max_rate": {
+          "num": 1,
+          "den": 1
+        },
+        "max_occupancy": {
+          "num": 1,
+          "den": 50
+        },
+        "arms": [
+          {
+            "family": "a",
+            "clean": 90,
+            "occupied": 0,
+            "false_starts": 0,
+            "required": 100,
+            "valid": 99,
+            "timely": 0,
+            "consequential": 0,
+            "status": "COMPLETE"
+          }
+        ]
+      },
+      "expect": {
+        "reasons": [
+          "COVERAGE",
+          "NO_EVENTS"
+        ],
+        "rate": 0,
+        "occupancy": 0,
+        "rank_score": null,
+        "status": "COMPLETE",
+        "rank_key": null
+      }
+    },
+    {
+      "kind": "ledger",
+      "name": "reservation, refund, retry, charge failed initialized arm",
+      "input": {
+        "cap": 5,
+        "actions": [
+          [
+            "reserve",
+            "p",
+            4
+          ],
+          [
+            "reserve",
+            "p",
+            4
+          ],
+          [
+            "reserve",
+            "p",
+            3
+          ],
+          [
+            "reserve",
+            "q",
+            2
+          ],
+          [
+            "close",
+            "p",
+            2
+          ],
+          [
+            "close",
+            "p",
+            2
+          ],
+          [
+            "close",
+            "p",
+            1
+          ],
+          [
+            "reserve",
+            "q",
+            3
+          ],
+          [
+            "close",
+            "q",
+            3
+          ]
+        ]
+      },
+      "expect": {
+        "used": 5,
+        "held": 0,
+        "log": [
+          "RESERVED",
+          "REPLAY",
+          "CONFLICT",
+          "BUDGET",
+          "CLOSED",
+          "REPLAY",
+          "CONFLICT",
+          "RESERVED",
+          "CLOSED"
+        ]
+      }
+    },
+    {
+      "kind": "projection",
+      "name": "private gap cannot be observed",
+      "input": {
+        "epoch": 1,
+        "allow": [
+          "s"
+        ],
+        "frames": [
+          {
+            "epoch": 1,
+            "port": "s",
+            "observed": 0,
+            "released": 1,
+            "value": 2,
+            "visibility": "released"
+          },
+          {
+            "epoch": 1,
+            "port": "j",
+            "observed": 1,
+            "released": 2,
+            "value": 9,
+            "visibility": "judge"
+          },
+          {
+            "epoch": 1,
+            "port": "s",
+            "observed": 2,
+            "released": 3,
+            "value": 4,
+            "visibility": "released"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "seq": 1,
+          "epoch": 1,
+          "port": "s",
+          "observed": 0,
+          "released": 1,
+          "value": 2,
+          "quality": "good"
+        },
+        {
+          "seq": 2,
+          "epoch": 1,
+          "port": "s",
+          "observed": 2,
+          "released": 3,
+          "value": 4,
+          "quality": "good"
+        }
+      ]
+    },
+    {
+      "kind": "projection",
+      "name": "impossible release time",
+      "input": {
+        "epoch": 1,
+        "allow": [
+          "s"
+        ],
+        "frames": [
+          {
+            "epoch": 1,
+            "port": "s",
+            "observed": 50,
+            "released": 40,
+            "value": 2,
+            "visibility": "released"
+          }
+        ]
+      },
+      "expect": {
+        "error": "CLOCK_ORDER"
+      }
+    },
+    {
+      "kind": "alarms",
+      "name": "applied event precedes measurable consequence",
+      "input": {
+        "start": 0,
+        "end": 12,
+        "period": 1,
+        "phase": 0,
+        "deadline": 0,
+        "threshold": 0.5,
+        "window": 2,
+        "merge": 0,
+        "events": [
+          [
+            1,
+            10,
+            8
+          ]
+        ],
+        "decisions": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            2,
+            0
+          ],
+          [
+            3,
+            3,
+            0
+          ],
+          [
+            4,
+            4,
+            0
+          ],
+          [
+            5,
+            5,
+            0
+          ],
+          [
+            6,
+            6,
+            1
+          ],
+          [
+            7,
+            7,
+            0
+          ],
+          [
+            8,
+            8,
+            0
+          ],
+          [
+            9,
+            9,
+            0
+          ],
+          [
+            10,
+            10,
+            0
+          ],
+          [
+            11,
+            11,
+            0
+          ]
+        ]
+      },
+      "expect": {
+        "starts": [
+          6
+        ],
+        "hits": 1,
+        "duplicates": 0,
+        "leads": [
+          2
+        ],
+        "clean": 3,
+        "occupied": 0,
+        "false_starts": 0,
+        "late_starts": 0,
+        "required": 12,
+        "valid": 12
+      }
+    },
+    {
+      "kind": "alarms",
+      "name": "abutting protected event and consequential event",
+      "input": {
+        "start": 0,
+        "end": 12,
+        "period": 1,
+        "phase": 0,
+        "deadline": 0,
+        "threshold": 0.5,
+        "window": 5,
+        "merge": 0,
+        "events": [
+          [
+            1,
+            5,
+            null
+          ],
+          [
+            5,
+            10,
+            9
+          ]
+        ],
+        "decisions": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            3,
+            3,
+            0
+          ],
+          [
+            4,
+            4,
+            1
+          ],
+          [
+            5,
+            5,
+            0
+          ],
+          [
+            6,
+            6,
+            1
+          ],
+          [
+            7,
+            7,
+            0
+          ],
+          [
+            8,
+            8,
+            1
+          ],
+          [
+            9,
+            9,
+            0
+          ],
+          [
+            10,
+            10,
+            0
+          ],
+          [
+            11,
+            11,
+            0
+          ]
+        ]
+      },
+      "expect": {
+        "starts": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "hits": 2,
+        "duplicates": 2,
+        "leads": [
+          null,
+          3
+        ],
+        "clean": 3,
+        "occupied": 0,
+        "false_starts": 0,
+        "late_starts": 0,
+        "required": 12,
+        "valid": 12
+      }
+    },
+    {
+      "kind": "decide",
+      "name": "inclusive deadline at excluded horizon",
+      "input": {
+        "start": 0,
+        "end": 14,
+        "period": 4,
+        "phase": 0,
+        "deadline": 2,
+        "threshold": 0.5,
+        "decisions": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            4,
+            0
+          ],
+          [
+            8,
+            8,
+            0
+          ],
+          [
+            12,
+            14,
+            1
+          ]
+        ]
+      },
+      "expect": {
+        "state": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "required": 4,
+        "valid": 3
+      }
+    },
+    {
+      "kind": "pooled",
+      "name": "exact decimal tie first",
+      "input": {
+        "tick_ns": 1000000000,
+        "max_rate": {
+          "num": 1,
+          "den": 1
+        },
+        "max_occupancy": {
+          "num": 3,
+          "den": 10
+        },
+        "arms": [
+          {
+            "status": "COMPLETE",
+            "family": "a",
+            "clean": 10,
+            "occupied": 3,
+            "false_starts": 0,
+            "required": 12,
+            "valid": 12,
+            "timely": 1,
+            "consequential": 10
+          },
+          {
+            "status": "COMPLETE",
+            "family": "b",
+            "clean": 10,
+            "occupied": 3,
+            "false_starts": 0,
+            "required": 12,
+            "valid": 12,
+            "timely": 2,
+            "consequential": 10
+          }
+        ]
+      },
+      "expect": {
+        "status": "COMPLETE",
+        "reasons": [],
+        "rate": 0,
+        "occupancy": 0.3,
+        "rank_score": 0.15,
+        "rank_key": "3/20"
+      }
+    },
+    {
+      "kind": "pooled",
+      "name": "exact decimal tie second",
+      "input": {
+        "tick_ns": 1000000000,
+        "max_rate": {
+          "num": 1,
+          "den": 1
+        },
+        "max_occupancy": {
+          "num": 3,
+          "den": 10
+        },
+        "arms": [
+          {
+            "status": "COMPLETE",
+            "family": "a",
+            "clean": 10,
+            "occupied": 3,
+            "false_starts": 0,
+            "required": 12,
+            "valid": 12,
+            "timely": 3,
+            "consequential": 10
+          },
+          {
+            "status": "COMPLETE",
+            "family": "b",
+            "clean": 10,
+            "occupied": 3,
+            "false_starts": 0,
+            "required": 12,
+            "valid": 12,
+            "timely": 0,
+            "consequential": 10
+          }
+        ]
+      },
+      "expect": {
+        "status": "COMPLETE",
+        "reasons": [],
+        "rate": 0,
+        "occupancy": 0.3,
+        "rank_score": 0.15,
+        "rank_key": "3/20"
+      }
+    },
+    {
+      "kind": "rank",
+      "name": "exact competition ranking",
+      "input": [
+        "3/20",
+        null,
+        "3/20",
+        "1/10"
+      ],
+      "expect": [
+        1,
+        null,
+        1,
+        3
+      ]
+    },
+    {
+      "kind": "pooled",
+      "name": "censored judge arm voids entire exam",
+      "input": {
+        "tick_ns": 1000000000,
+        "max_rate": {
+          "num": 1,
+          "den": 1
+        },
+        "max_occupancy": {
+          "num": 3,
+          "den": 10
+        },
+        "arms": [
+          {
+            "status": "PARTIAL",
+            "family": "a",
+            "clean": 10,
+            "occupied": 3,
+            "false_starts": 0,
+            "required": 12,
+            "valid": 12,
+            "timely": 1,
+            "consequential": 2
+          }
+        ]
+      },
+      "expect": {
+        "status": "EXAM_INVALID",
+        "reasons": [],
+        "rate": null,
+        "occupancy": null,
+        "rank_score": null,
+        "rank_key": null
+      }
+    },
+    {
+      "kind": "water",
+      "name": "two small subthreshold deficits remain below per-bin onset",
+      "input": {
+        "start": 0,
+        "end": 2,
+        "grid": 1,
+        "dt_s": 1,
+        "minimum": 0.01,
+        "rows": [
+          [
+            0,
+            2,
+            0.01,
+            0.01,
+            0.004
+          ]
+        ]
+      },
+      "expect": {
+        "status": "COMPLETE",
+        "reference": 0,
+        "candidate": 0.012,
+        "excess": 0.012,
+        "first_absolute": null,
+        "first_incremental": null
+      }
+    }
+  ],
+  "assignment": {
+    "case": "fixture_case",
+    "reference": "fixture_reference",
+    "stream_set": "fixture_seedset_23",
+    "replicate": 0,
+    "arm": "case",
+    "attempt": 0
+  }
+}

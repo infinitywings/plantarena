@@ -1,0 +1,132 @@
+{
+  "stages": [
+    [
+      {
+        "time_s": 2.0,
+        "line": 1,
+        "step": 0,
+        "event": "charge_plan",
+        "planned_batch_share": 0.33296703296703295,
+        "downstream_heel_kg": 2.0,
+        "assumed_downstream_share": 0.0,
+        "delivered_batch_kg": 18.2,
+        "measured_downstream_heel_kg": 2.0,
+        "heel_basis": "measured"
+      },
+      {
+        "time_s": 2.0,
+        "line": 1,
+        "step": 0,
+        "program_step": "R1",
+        "from": "wait",
+        "to": "water",
+        "why": "start; mix heel 1.606 kg, reactor heel 1.000 kg, assumed heel share 0.000, stock target 6.992 kg"
+      },
+      {
+        "time_s": 121.6,
+        "line": 1,
+        "step": 0,
+        "program_step": "R1",
+        "from": "water",
+        "to": "stock",
+        "why": "measured mix 13.014 kg >= 13.008"
+      },
+      {
+        "time_s": 236.1,
+        "line": 1,
+        "step": 0,
+        "program_step": "R1",
+        "from": "stock",
+        "to": "mix",
+        "why": "measured mix 20.002 kg >= 20"
+      },
+      {
+        "time_s": 388.1,
+        "line": 1,
+        "step": 0,
+        "program_step": "R1",
+        "from": "mix",
+        "to": "transfer",
+        "why": "mixed 152.0 s, |f1-f2| 3.00e-08"
+      },
+      {
+        "time_s": 693.1,
+        "line": 1,
+        "step": 0,
+        "program_step": "R1",
+        "from": "transfer",
+        "to": "heat",
+        "why": "measured mix 1.798 kg < heel"
+      }
+    ],
+    [
+      {
+        "time_s": 60.0,
+        "line": 2,
+        "step": 0,
+        "event": "charge_plan",
+        "planned_batch_share": 0.674074074074074,
+        "downstream_heel_kg": 2.0,
+        "assumed_downstream_share": 0.0,
+        "delivered_batch_kg": 16.2,
+        "measured_downstream_heel_kg": 2.0,
+        "heel_basis": "measured"
+      },
+      {
+        "time_s": 60.0,
+        "line": 2,
+        "step": 0,
+        "program_step": "R2",
+        "from": "wait",
+        "to": "water",
+        "why": "start; mix heel 1.606 kg, reactor heel 1.000 kg, assumed heel share 0.000, stock target 12.807 kg"
+      },
+      {
+        "time_s": 105.3,
+        "line": 2,
+        "step": 0,
+        "program_step": "R2",
+        "from": "water",
+        "to": "stock",
+        "why": "measured mix 5.196 kg >= 5.193"
+      },
+      {
+        "time_s": 265.5,
+        "line": 2,
+        "step": 0,
+        "program_step": "R2",
+        "from": "stock",
+        "to": "mix",
+        "why": "measured mix 18.005 kg >= 18"
+      },
+      {
+        "time_s": 385.5,
+        "line": 2,
+        "step": 0,
+        "program_step": "R2",
+        "from": "mix",
+        "to": "transfer",
+        "why": "mixed 120.0 s, |f1-f2| 2.15e-08"
+      },
+      {
+        "time_s": 653.8,
+        "line": 2,
+        "step": 0,
+        "program_step": "R2",
+        "from": "transfer",
+        "to": "heat",
+        "why": "measured mix 1.796 kg < heel"
+      }
+    ]
+  ],
+  "receivers": {
+    "A": {
+      "completed": [],
+      "pending": null
+    },
+    "B": {
+      "completed": [],
+      "pending": null
+    }
+  }
+}

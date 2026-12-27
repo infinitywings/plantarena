@@ -86,10 +86,22 @@ def mark_end_of_record(pairs, ends):
     return n
 
 
+def iter_records(path):
+    from sim.materialflow.s1_delta import records as read_rows
+    yield from read_rows(path)
+
+
 def jl(path):
-    opener = gzip.open if str(path).endswith('.gz') else open
-    with opener(path, 'rt', encoding='utf-8') as f:
-        return [json.loads(x) for x in f if x.strip()]
+    return list(iter_records(path))
+
+
+def response_sample(s):
+    sample={k:s[k] for k in ('tick','sim_s','commands_m_s','drive_speed_m_s','joint_goals_m',
+                             'mechanism_positions_m','feed_commands_next')}
+    sample['wet']={lane:{k:s['wet'][lane][k] for k in ('nozzleFlow','outletMass')}
+                   for lane in s['feed_commands_next']}
+    sample['robot']={'joints':s['robot']['joints']}
+    return sample
 
 
 def run_config(case):
@@ -112,7 +124,7 @@ def causal_trace(case, client_trace, out):
         recs.append({'frame': frame, 't_s': round(frame / FRAME_HZ, 6), 'kind': kind, 'layer': LAYER_OF[kind], 'id': rid,
                      'seq': seq, 'parents': [p for p in parents if p], 'data': data})
 
-    samples = jl(case / 'trace.jsonl.gz')
+    samples = iter_records(case / 'trace.jsonl.gz')
     sample_frames = set()
     for s in samples:
         f = s['tick'] // 5
@@ -122,7 +134,7 @@ def causal_trace(case, client_trace, out):
         add('physics', f, f'physics:{f}', [f'dry:S:{f - MACRO}' if f > MACRO else None, f'dry:K:{f - 6}', f'dry:C:{f - 6}', f'plant:{t - 1}'],
             {'commands_m_s': s['commands_m_s'], 'drive_speed_m_s': s['drive_speed_m_s'], 'station_commands': s['station_commands'],
              'joint_goals_m': s['joint_goals_m'], 'robot_joints': s['robot']['joints'], 'robot_token': s['robot']['motion_token']})
-    dry = jl(case / 'dry_plc_trace.jsonl.gz')
+    dry = iter_records(case / 'dry_plc_trace.jsonl.gz')
     last_c = {}
     for r in dry:
         f, b = r['frame'], r['block']
@@ -131,7 +143,7 @@ def causal_trace(case, client_trace, out):
             {'tick': r['tick'], 'replayed': r.get('replayed', False), 'decoded': r['decoded']}, seq=r['seq'])
         last_c[b] = rid
     dry_ids = {x['id'] for x in recs if x['kind'].startswith('dry:')}
-    jobs = jl(client_trace)
+    jobs = iter_records(client_trace)
     for e in jobs:
         if e.get('event') == 'job_reply':
             f = e['frame']
@@ -141,7 +153,7 @@ def causal_trace(case, client_trace, out):
                  'points': len(job.get('points') or [])})
             if job.get('points'):
                 add('goal', f, f"goal:{job['token']}", [f'job:{f}'], {'start_frame': job['start_frame'], 'frames': job.get('frames')})
-    wet = jl(case / 'native_line/wet_plc_trace.jsonl')
+    wet = iter_records(case / 'native_line/wet_plc_trace.jsonl')
     for r in wet:
         t = r['tick']
         f = MACRO * (t - jt + 1)
@@ -282,7 +294,7 @@ def witnesses(case, client_trace, out):
     m, lines, lane_heads = run_config(case)
     plan = m['plan']
     amax = json.loads((ROOT / 'configs/design/material_chain_v2.json').read_text())['mechanical_rules']['acceleration_limit_m_s2']
-    samples = jl(case / 'trace.jsonl.gz')
+    samples = [response_sample(row) for row in iter_records(case / 'trace.jsonl.gz')]
     T = [s['sim_s'] for s in samples]
     pairs = {k: [] for k in WITNESS_BOUNDS}
 
@@ -343,7 +355,11 @@ def witnesses(case, client_trace, out):
     res = json.loads((case / 'native_line/result.json').read_text())
     join = json.loads((case / 'native_line/join.json').read_text())
     t0 = join['join_native_time_s']
-    rows = list(csv.DictReader((case / 'native_line/line_res.csv').open(newline='')))
+    with (case / 'native_line/line_res.csv').open(newline='') as fh:
+        reader=csv.reader(fh)
+        selected=[(i,k) for i,k in enumerate(next(reader)) if k=='time' or
+                  any(k==f'line[{n}].{v}' for n in (1,2) for v in FLOW_OF.values())]
+        rows=[{k:r[i] for i,k in selected} for r in reader]
     tt = [float(r['time']) for r in rows]
     prev = None
     for tid, tx in sorted(res['transactions'].items(), key=lambda kv: kv[1]['epoch']):
@@ -373,8 +389,8 @@ def witnesses(case, client_trace, out):
                 pairs['wet_valve'].append(rec)
         prev = pay
     # robot goals: job start frame -> controller target leaves hold, measured joints move
-    ctrl = {r['frame']: r for r in jl(case / 'ros2_control_trace.jsonl.gz')}
-    for e in jl(client_trace):
+    ctrl = {r['frame']: {'target':r['target']} for r in iter_records(case / 'ros2_control_trace.jsonl.gz')}
+    for e in iter_records(client_trace):
         job = e.get('job') or {}
         if e.get('event') != 'job_reply' or not job.get('points'):
             continue
@@ -423,7 +439,7 @@ def main():
         partial = load_run_result(a.case)[1]
     except RunRefused as exc:
         reason = str(exc)
-    if reason is None and not jl(a.case / 'trace.jsonl.gz'):
+    if reason is None and next(iter_records(a.case / 'trace.jsonl.gz'),None) is None:
         reason = 'incomplete run: no macro samples in trace.jsonl.gz'
     if reason:
         out = {'case': str(a.case), 'complete': False, 'reason': reason,

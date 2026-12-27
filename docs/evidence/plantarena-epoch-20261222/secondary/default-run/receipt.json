@@ -1,0 +1,9 @@
+{
+  "candidate-cost.json": "8c5072e0515f19c99e198e1a2392d7f88c2e4490134a18bfa59ab18f0a860956",
+  "candidate-reservation.json": "79f17df383ec9def81867961e69772f0cf876c5cbf476216e151a69d97e5f9fd",
+  "candidate-scores.json": "4901a54880296af347559d0cbb1e31d120f941192e5757c9d2fe76de3dbd867b",
+  "report.json": "2e2d1add75b243f1b2a595a3c7474fc6da5ede879544b919758613b2b89e4e94",
+  "rolling-cost.json": "ae7254b612042292c1774e92caee108eec37d708e9b74570816bd59e67add090",
+  "rolling-reservation.json": "52b78c22aed0c28d8d6314fe41cd1d491df130bbd4e621b4943382d9d7171837",
+  "rolling-scores.json": "1d49306af10b93be7280d28c4b85f642f489bcda049f07085867acf25397d693"
+}

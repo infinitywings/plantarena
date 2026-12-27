@@ -1,0 +1,1197 @@
+{
+  "version": "wet.source_timeline.v1",
+  "through_s": 6430.0,
+  "checkpoint_sha256": "ec6253544ea6b8fe143fca3d613f414fa64c9743d5ae4801412d691cdd09ec16",
+  "reader_sha256": "0b383fb22190745f3f2b9ea083dc8063674e45cac51744a5415b31cc347dd676",
+  "native": {
+    "sha256": "6ce39e4be7dbbdc58c87376073beddc7702daeaca4bee0cc7c77a3552bdf7c30",
+    "bytes": 529755685
+  },
+  "prefix5160_sha256": "e0031ec6c154687d7aaf913b1d9ca9dd804cadf74401cd47b00bf73fe33e26dd",
+  "suffix_sha256": null,
+  "registration_sha256": "562c88441021ff0f04546acd77a5f1f9235751502e199104fe6a7c99106551c1",
+  "policy_sha256": "04a8a9dc06316a85e4a6c494e2d0356adc510987de97cfb2bdecce9dcb3d089c",
+  "checkpoint_issues": [
+    "balance"
+  ],
+  "failed_checks": [
+    {
+      "sample": 28787,
+      "time_s": 2878.7,
+      "check": "phase_energy_J",
+      "residual": 2.00038720946759,
+      "limit": 2
+    },
+    {
+      "sample": 28791,
+      "time_s": 2879.1,
+      "check": "whole_energy_J",
+      "residual": 2.000570885837078,
+      "limit": 2
+    },
+    {
+      "sample": 34199,
+      "time_s": 3419.9,
+      "check": "wet_energy_J",
+      "residual": -2.0009640199132264,
+      "limit": 2
+    }
+  ],
+  "balance_passed": false,
+  "check_source": "Failures retained from the pinned owner checkpoint.",
+  "scope": "Two S102 windows and two distinct discharge origins. Signed quantities in kg, with observed delays on the 100 ms observation grid. A crossing is the first observed increment strictly over 1 mg relative to its scheduled charge edge. Equal observation times cannot resolve sub-grid order. Source identity and end-of-dose readings confer no product, stand, dry-process, terminal or qualification credit.",
+  "source_threshold_kg": 1e-06,
+  "windows": [
+    {
+      "open_s": 3295.2,
+      "closed_s": 3341.8,
+      "intervals": 466,
+      "admitted_kg": 0.5591999976865575,
+      "ppm": 1.9769200512946383,
+      "lot1_kg": 0.5296311083569047,
+      "lot2_kg": 0.0,
+      "untagged_kg": 0.029568889329652737
+    },
+    {
+      "open_s": 5047.2,
+      "closed_s": 5159.4,
+      "intervals": 1122,
+      "admitted_kg": 1.3439400003776178,
+      "ppm": 2.0150881498682063,
+      "lot1_kg": 0.06305381948166544,
+      "lot2_kg": 1.277904965226546,
+      "untagged_kg": 0.002981215669406456
+    }
+  ],
+  "gross_admitted_kg": 1.9031399980641752,
+  "gross_rejected_kg": 0.057659978034520935,
+  "opening": {
+    "time_s": 5160.0,
+    "stock_kg": 82.12317018119096,
+    "stock_origin_kg": [
+      0.5877327048873261,
+      1.2697588838264195
+    ]
+  },
+  "terminal_observation": {
+    "stock_kg": 64.80233578458196,
+    "stock_origin_kg": [
+      0.4636953903932641,
+      0.999786925403558
+    ]
+  },
+  "upstream_peak_origin_error_kg": [
+    1.1324274851176597e-14,
+    1.0880185641326534e-14
+  ],
+  "supply_peak_origin_error_kg": [
+    5.870859354217828e-13,
+    2.4424906541753444e-13
+  ],
+  "lines": [
+    {
+      "lane": 1,
+      "phase": "transfer",
+      "recipe_index": 2,
+      "earliest_charge_s": 6000.0,
+      "first_commands_s": {
+        "water": 6000.0,
+        "stock": 6041.2,
+        "transfer": 6280.6
+      },
+      "second_release_observed_s": null,
+      "meters": {
+        "waterFeed": {
+          "through": {
+            "mass_kg": 28.107478077584375,
+            "origin_kg": [
+              -1.4668649204962678e-10,
+              -3.1627495101932274e-10
+            ],
+            "untagged_kg": 28.107478078047336
+          },
+          "at_schedule": {
+            "mass_kg": 23.58315772978485,
+            "origin_kg": [
+              -1.3346172721321618e-45,
+              1.3108488620809785e-98
+            ],
+            "untagged_kg": 23.58315772978485
+          },
+          "since_schedule": {
+            "mass_kg": 4.524320347799524,
+            "origin_kg": [
+              -1.4668649204962678e-10,
+              -3.1627495101932274e-10
+            ],
+            "untagged_kg": 4.524320348262485
+          }
+        },
+        "stockFeed": {
+          "through": {
+            "mass_kg": 18.721040278035883,
+            "origin_kg": [
+              0.08394491975826884,
+              0.18099604819704965
+            ],
+            "untagged_kg": 18.456099310080564
+          },
+          "at_schedule": {
+            "mass_kg": 6.964515411005895,
+            "origin_kg": [
+              1.4315766240804453e-33,
+              1.4169517535545649e-59
+            ],
+            "untagged_kg": 6.964515411005895
+          },
+          "since_schedule": {
+            "mass_kg": 11.756524867029988,
+            "origin_kg": [
+              0.08394491975826884,
+              0.18099604819704965
+            ],
+            "untagged_kg": 11.49158389907467
+          }
+        },
+        "toReactor": {
+          "through": {
+            "mass_kg": 40.72145818100007,
+            "origin_kg": [
+              0.048062013754101,
+              0.10362788579607082
+            ],
+            "untagged_kg": 40.569768281449896
+          },
+          "at_schedule": {
+            "mass_kg": 30.382384405672276,
+            "origin_kg": [
+              1.2802394863097102e-33,
+              2.4313896764260756e-114
+            ],
+            "untagged_kg": 30.382384405672276
+          },
+          "since_schedule": {
+            "mass_kg": 10.33907377532779,
+            "origin_kg": [
+              0.048062013754101,
+              0.10362788579607082
+            ],
+            "untagged_kg": 10.187383875777618
+          }
+        },
+        "toBuffer": {
+          "through": {
+            "mass_kg": 18.272368476938173,
+            "origin_kg": [
+              4.980286426806712e-85,
+              -7.918451375474012e-138
+            ],
+            "untagged_kg": 18.272368476938173
+          },
+          "at_schedule": {
+            "mass_kg": 18.272368476938173,
+            "origin_kg": [
+              4.980286426806712e-85,
+              -6.085328666002068e-246
+            ],
+            "untagged_kg": 18.272368476938173
+          },
+          "since_schedule": {
+            "mass_kg": 0.0,
+            "origin_kg": [
+              0.0,
+              -7.918451375474012e-138
+            ],
+            "untagged_kg": 7.918451375474012e-138
+          }
+        },
+        "toReceiver": {
+          "through": {
+            "mass_kg": 18.777143196047106,
+            "origin_kg": [
+              1.3220565588995055e-85,
+              -2.1374241173606797e-219
+            ],
+            "untagged_kg": 18.777143196047106
+          },
+          "at_schedule": {
+            "mass_kg": 18.777143196047106,
+            "origin_kg": [
+              1.3220565588995055e-85,
+              -9.7589e-319
+            ],
+            "untagged_kg": 18.777143196047106
+          },
+          "since_schedule": {
+            "mass_kg": 0.0,
+            "origin_kg": [
+              0.0,
+              -2.1374241173606797e-219
+            ],
+            "untagged_kg": 2.1374241173606797e-219
+          }
+        },
+        "toWaste": {
+          "through": {
+            "mass_kg": 12.52602224344386,
+            "origin_kg": [
+              1.1632410795067778e-33,
+              3.680129783621649e-70
+            ],
+            "untagged_kg": 12.52602224344386
+          },
+          "at_schedule": {
+            "mass_kg": 12.52602224344386,
+            "origin_kg": [
+              1.1632410795067778e-33,
+              -3.7033900813106633e-184
+            ],
+            "untagged_kg": 12.52602224344386
+          },
+          "since_schedule": {
+            "mass_kg": 0.0,
+            "origin_kg": [
+              0.0,
+              3.680129783621649e-70
+            ],
+            "untagged_kg": -3.680129783621649e-70
+          }
+        },
+        "fillA": {
+          "through": {
+            "mass_kg": 18.072273208423088,
+            "origin_kg": [
+              1.2057445856711503e-85,
+              0.0
+            ],
+            "untagged_kg": 18.072273208423088
+          },
+          "at_schedule": {
+            "mass_kg": 18.072273208423088,
+            "origin_kg": [
+              1.2057445856711503e-85,
+              0.0
+            ],
+            "untagged_kg": 18.072273208423088
+          },
+          "since_schedule": {
+            "mass_kg": 0.0,
+            "origin_kg": [
+              0.0,
+              0.0
+            ],
+            "untagged_kg": 0.0
+          }
+        },
+        "fillB": {
+          "through": {
+            "mass_kg": -2.5205912769936766e-30,
+            "origin_kg": [
+              -6.670380906374064e-171,
+              0.0
+            ],
+            "untagged_kg": -2.5205912769936766e-30
+          },
+          "at_schedule": {
+            "mass_kg": -2.5205912804754125e-30,
+            "origin_kg": [
+              -6.679272342768146e-171,
+              0.0
+            ],
+            "untagged_kg": -2.5205912804754125e-30
+          },
+          "since_schedule": {
+            "mass_kg": 3.4817358790600407e-39,
+            "origin_kg": [
+              8.891436394081406e-174,
+              0.0
+            ],
+            "untagged_kg": 3.4817358790600407e-39
+          }
+        }
+      },
+      "held_in_reactor_kg": [
+        0.048062013754101,
+        0.10362788579607082
+      ],
+      "origin_paths": [
+        {
+          "source": 1,
+          "path": [
+            {
+              "stage": "admission",
+              "first_s": 3295.3,
+              "lag_s": null
+            },
+            {
+              "stage": "S102",
+              "first_s": 3295.3,
+              "lag_s": 0.0
+            },
+            {
+              "stage": "stockFeed",
+              "first_s": 6041.4,
+              "lag_s": 2746.1
+            },
+            {
+              "stage": "toReactor",
+              "first_s": 6280.9,
+              "lag_s": 239.5
+            },
+            {
+              "stage": "reactor",
+              "first_s": 6280.9,
+              "lag_s": 0.0
+            },
+            {
+              "stage": "toBuffer",
+              "first_s": null,
+              "lag_s": null
+            },
+            {
+              "stage": "toReceiver",
+              "first_s": null,
+              "lag_s": null
+            },
+            {
+              "stage": "fillA",
+              "first_s": null,
+              "lag_s": null
+            },
+            {
+              "stage": "closed_after_release",
+              "first_s": null,
+              "lag_s": null
+            }
+          ],
+          "admission_to_stock_s": 2746.1,
+          "admission_to_reactor_s": 2985.6,
+          "admission_to_head_s": null
+        },
+        {
+          "source": 2,
+          "path": [
+            {
+              "stage": "admission",
+              "first_s": 5047.3,
+              "lag_s": null
+            },
+            {
+              "stage": "S102",
+              "first_s": 5047.3,
+              "lag_s": 0.0
+            },
+            {
+              "stage": "stockFeed",
+              "first_s": 6041.4,
+              "lag_s": 994.1
+            },
+            {
+              "stage": "toReactor",
+              "first_s": 6280.9,
+              "lag_s": 239.5
+            },
+            {
+              "stage": "reactor",
+              "first_s": 6280.9,
+              "lag_s": 0.0
+            },
+            {
+              "stage": "toBuffer",
+              "first_s": null,
+              "lag_s": null
+            },
+            {
+              "stage": "toReceiver",
+              "first_s": null,
+              "lag_s": null
+            },
+            {
+              "stage": "fillA",
+              "first_s": null,
+              "lag_s": null
+            },
+            {
+              "stage": "closed_after_release",
+              "first_s": null,
+              "lag_s": null
+            }
+          ],
+          "admission_to_stock_s": 994.1,
+          "admission_to_reactor_s": 1233.6,
+          "admission_to_head_s": null
+        }
+      ],
+      "max_origin_balance_error_kg": {
+        "mix": [
+          7.141467972537896e-12,
+          1.598265964020129e-11
+        ],
+        "reactor": [
+          1.1683189100755006e-46,
+          4.118046071574423e-84
+        ],
+        "buffer": [
+          6.27500077813969e-98,
+          2.9325354454244734e-146
+        ],
+        "receiver": [
+          7.192248159643715e-98,
+          6.290184345309701e-235
+        ],
+        "waste": [
+          0.0,
+          6.532100883151302e-201
+        ]
+      },
+      "pre_charge_peak_kg": {
+        "waterFeed": [
+          2.7144826365711888e-61,
+          1.3108488620809785e-98
+        ],
+        "stockFeed": [
+          1.4315766240804463e-33,
+          1.4169517824115933e-59
+        ],
+        "toReactor": [
+          1.2802394863097102e-33,
+          2.4313897413725178e-114
+        ],
+        "toBuffer": [
+          4.980286426806712e-85,
+          7.694445902752032e-252
+        ],
+        "toReceiver": [
+          1.3220565588995055e-85,
+          8.7395e-320
+        ],
+        "toWaste": [
+          1.1632410795067778e-33,
+          1.1240505050724684e-184
+        ],
+        "fillA": [
+          1.2057445856711503e-85,
+          0.0
+        ],
+        "fillB": [
+          0.0,
+          0.0
+        ],
+        "reactor": [
+          8.856295880839568e-34,
+          2.4313900542835467e-114
+        ]
+      },
+      "pre_charge_min_kg": {
+        "waterFeed": [
+          -1.3346172721321618e-45,
+          -4.812984703371649e-102
+        ],
+        "stockFeed": [
+          0.0,
+          0.0
+        ],
+        "toReactor": [
+          -1.972917637329108e-102,
+          -1.7988488633420728e-122
+        ],
+        "toBuffer": [
+          -3.422672683029441e-105,
+          -6.085329916949011e-246
+        ],
+        "toReceiver": [
+          -1.150816682210876e-107,
+          -9.77904e-319
+        ],
+        "toWaste": [
+          0.0,
+          -3.7124961615065955e-184
+        ],
+        "fillA": [
+          0.0,
+          0.0
+        ],
+        "fillB": [
+          -6.680874843730158e-171,
+          0.0
+        ],
+        "reactor": [
+          -1.9688784310038366e-102,
+          -1.798848863342073e-122
+        ]
+      },
+      "minimum_kg": {
+        "waterFeed": [
+          -1.4668688133991334e-10,
+          -3.162757903792759e-10
+        ],
+        "stockFeed": [
+          0.0,
+          0.0
+        ],
+        "toReactor": [
+          -1.972917637329108e-102,
+          -1.7988488633420728e-122
+        ],
+        "toBuffer": [
+          -3.422672683029441e-105,
+          -7.918451375474012e-138
+        ],
+        "toReceiver": [
+          -1.150816682210876e-107,
+          -2.1374241173606797e-219
+        ],
+        "toWaste": [
+          0.0,
+          -1.0715721830065805e-80
+        ],
+        "fillA": [
+          0.0,
+          0.0
+        ],
+        "fillB": [
+          -6.680874843730158e-171,
+          0.0
+        ],
+        "reactor": [
+          -1.9688784310038366e-102,
+          -1.798848863342073e-122
+        ]
+      },
+      "minimum_meter_step_kg": {
+        "waterFeed": [
+          -2.437647572319893e-13,
+          -5.25588181819116e-13
+        ],
+        "stockFeed": [
+          -2.386342109318043e-41,
+          -1.699981881541264e-61
+        ],
+        "toReactor": [
+          -8.552847072295026e-50,
+          -3.282378338129621e-75
+        ],
+        "toBuffer": [
+          -1.1495205929121053e-93,
+          -2.344071380246982e-138
+        ],
+        "toReceiver": [
+          -2.4246587096447526e-108,
+          -1.1688017940313029e-219
+        ],
+        "toWaste": [
+          0.0,
+          -3.334740008485001e-73
+        ],
+        "fillA": [
+          0.0,
+          0.0
+        ],
+        "fillB": [
+          -6.440071527149991e-171,
+          0.0
+        ]
+      },
+      "second_head": "fillA",
+      "second_head_grants": {
+        "closed_after_release": [],
+        "total_closed": {
+          "mass_kg": 0.0,
+          "origin_kg": [
+            0.0,
+            0.0
+          ],
+          "untagged_kg": 0.0
+        },
+        "first_confirmed_s": [
+          null,
+          null
+        ],
+        "pending": null,
+        "closed_before_release": {
+          "mass_kg": 0.0,
+          "origin_kg": [
+            0.0,
+            0.0
+          ],
+          "untagged_kg": 0.0
+        },
+        "partition_residual": {
+          "mass_kg": 0.0,
+          "origin_kg": [
+            0.0,
+            0.0
+          ],
+          "untagged_kg": 0.0
+        },
+        "idle_and_post_quiet": {
+          "mass_kg": 0.0,
+          "origin_kg": [
+            0.0,
+            0.0
+          ],
+          "untagged_kg": 0.0
+        },
+        "scope": "Meter from opening to observed quiet. Independent stand and production gates still apply."
+      }
+    },
+    {
+      "lane": 2,
+      "phase": "transfer",
+      "recipe_index": 2,
+      "earliest_charge_s": 6060.0,
+      "first_commands_s": {
+        "water": 6060.0,
+        "stock": 6180.5,
+        "transfer": 6410.8
+      },
+      "second_release_observed_s": null,
+      "meters": {
+        "waterFeed": {
+          "through": {
+            "mass_kg": 28.53294926882024,
+            "origin_kg": [
+              -2.397384092343153e-11,
+              -5.169068574652288e-11
+            ],
+            "untagged_kg": 28.532949268895905
+          },
+          "at_schedule": {
+            "mass_kg": 15.816351550014165,
+            "origin_kg": [
+              -5.321915734070292e-48,
+              1.7755422944950045e-95
+            ],
+            "untagged_kg": 15.816351550014165
+          },
+          "since_schedule": {
+            "mass_kg": 12.716597718806074,
+            "origin_kg": [
+              -2.397384092343153e-11,
+              -5.169068574652288e-11
+            ],
+            "untagged_kg": 12.716597718881738
+          }
+        },
+        "stockFeed": {
+          "through": {
+            "mass_kg": 18.37979391256475,
+            "origin_kg": [
+              0.039636352567683,
+              0.08546107614795792
+            ],
+            "untagged_kg": 18.25469648384911
+          },
+          "at_schedule": {
+            "mass_kg": 12.815477798810543,
+            "origin_kg": [
+              1.2795965565961545e-32,
+              3.545925991887397e-56
+            ],
+            "untagged_kg": 12.815477798810543
+          },
+          "since_schedule": {
+            "mass_kg": 5.564316113754208,
+            "origin_kg": [
+              0.039636352567683,
+              0.08546107614795792
+            ],
+            "untagged_kg": 5.439218685038567
+          }
+        },
+        "toReactor": {
+          "through": {
+            "mass_kg": 30.02029787647549,
+            "origin_kg": [
+              0.0030238439382496013,
+              0.0065197966090559546
+            ],
+            "untagged_kg": 30.010754235928182
+          },
+          "at_schedule": {
+            "mass_kg": 28.471519923268502,
+            "origin_kg": [
+              1.1152093101293488e-32,
+              9.468904887561397e-112
+            ],
+            "untagged_kg": 28.471519923268502
+          },
+          "since_schedule": {
+            "mass_kg": 1.5487779532069865,
+            "origin_kg": [
+              0.0030238439382496013,
+              0.0065197966090559546
+            ],
+            "untagged_kg": 1.539234312659681
+          }
+        },
+        "toBuffer": {
+          "through": {
+            "mass_kg": 16.295902054956052,
+            "origin_kg": [
+              3.306268679832962e-85,
+              1.0542476575984235e-132
+            ],
+            "untagged_kg": 16.295902054956052
+          },
+          "at_schedule": {
+            "mass_kg": 16.295902054956052,
+            "origin_kg": [
+              3.306268679832962e-85,
+              1.7767495050410215e-215
+            ],
+            "untagged_kg": 16.295902054956052
+          },
+          "since_schedule": {
+            "mass_kg": 0.0,
+            "origin_kg": [
+              0.0,
+              1.0542476575984235e-132
+            ],
+            "untagged_kg": -1.0542476575984235e-132
+          }
+        },
+        "toReceiver": {
+          "through": {
+            "mass_kg": 16.80530132209547,
+            "origin_kg": [
+              1.368358465833657e-86,
+              -6.591685351599571e-246
+            ],
+            "untagged_kg": 16.80530132209547
+          },
+          "at_schedule": {
+            "mass_kg": 16.80530132209547,
+            "origin_kg": [
+              1.3683584658336405e-86,
+              -8.522591671754568e-284
+            ],
+            "untagged_kg": 16.80530132209547
+          },
+          "since_schedule": {
+            "mass_kg": 0.0,
+            "origin_kg": [
+              1.6609035529570558e-100,
+              -6.591685351599571e-246
+            ],
+            "untagged_kg": -1.6609035529570558e-100
+          }
+        },
+        "toWaste": {
+          "through": {
+            "mass_kg": 12.589072450941043,
+            "origin_kg": [
+              9.973661440340218e-33,
+              2.0785767257856568e-183
+            ],
+            "untagged_kg": 12.589072450941043
+          },
+          "at_schedule": {
+            "mass_kg": 12.589072450941043,
+            "origin_kg": [
+              9.973661440340218e-33,
+              5.002808577713193e-230
+            ],
+            "untagged_kg": 12.589072450941043
+          },
+          "since_schedule": {
+            "mass_kg": 0.0,
+            "origin_kg": [
+              0.0,
+              2.0785767257856568e-183
+            ],
+            "untagged_kg": -2.0785767257856568e-183
+          }
+        },
+        "fillA": {
+          "through": {
+            "mass_kg": -6.269008626260288e-28,
+            "origin_kg": [
+              -1.6993834151938405e-166,
+              0.0
+            ],
+            "untagged_kg": -6.269008626260288e-28
+          },
+          "at_schedule": {
+            "mass_kg": -6.2690086262599555e-28,
+            "origin_kg": [
+              -1.6993828447009343e-166,
+              0.0
+            ],
+            "untagged_kg": -6.2690086262599555e-28
+          },
+          "since_schedule": {
+            "mass_kg": -3.3272430736928457e-41,
+            "origin_kg": [
+              -5.704929062089013e-173,
+              0.0
+            ],
+            "untagged_kg": -3.3272430736928457e-41
+          }
+        },
+        "fillB": {
+          "through": {
+            "mass_kg": 16.3249161221907,
+            "origin_kg": [
+              1.2518928097228009e-86,
+              0.0
+            ],
+            "untagged_kg": 16.3249161221907
+          },
+          "at_schedule": {
+            "mass_kg": 16.3249161221907,
+            "origin_kg": [
+              1.2518928097228009e-86,
+              0.0
+            ],
+            "untagged_kg": 16.3249161221907
+          },
+          "since_schedule": {
+            "mass_kg": 0.0,
+            "origin_kg": [
+              0.0,
+              0.0
+            ],
+            "untagged_kg": 0.0
+          }
+        }
+      },
+      "held_in_reactor_kg": [
+        0.0030238439382496013,
+        0.0065197966090559546
+      ],
+      "origin_paths": [
+        {
+          "source": 1,
+          "path": [
+            {
+              "stage": "admission",
+              "first_s": 3295.3,
+              "lag_s": null
+            },
+            {
+              "stage": "S102",
+              "first_s": 3295.3,
+              "lag_s": 0.0
+            },
+            {
+              "stage": "stockFeed",
+              "first_s": 6180.7,
+              "lag_s": 2885.4
+            },
+            {
+              "stage": "toReactor",
+              "first_s": 6411.2,
+              "lag_s": 230.5
+            },
+            {
+              "stage": "reactor",
+              "first_s": 6411.2,
+              "lag_s": 0.0
+            },
+            {
+              "stage": "toBuffer",
+              "first_s": null,
+              "lag_s": null
+            },
+            {
+              "stage": "toReceiver",
+              "first_s": null,
+              "lag_s": null
+            },
+            {
+              "stage": "fillB",
+              "first_s": null,
+              "lag_s": null
+            },
+            {
+              "stage": "closed_after_release",
+              "first_s": null,
+              "lag_s": null
+            }
+          ],
+          "admission_to_stock_s": 2885.4,
+          "admission_to_reactor_s": 3115.9,
+          "admission_to_head_s": null
+        },
+        {
+          "source": 2,
+          "path": [
+            {
+              "stage": "admission",
+              "first_s": 5047.3,
+              "lag_s": null
+            },
+            {
+              "stage": "S102",
+              "first_s": 5047.3,
+              "lag_s": 0.0
+            },
+            {
+              "stage": "stockFeed",
+              "first_s": 6180.7,
+              "lag_s": 1133.4
+            },
+            {
+              "stage": "toReactor",
+              "first_s": 6411.1,
+              "lag_s": 230.4
+            },
+            {
+              "stage": "reactor",
+              "first_s": 6411.1,
+              "lag_s": 0.0
+            },
+            {
+              "stage": "toBuffer",
+              "first_s": null,
+              "lag_s": null
+            },
+            {
+              "stage": "toReceiver",
+              "first_s": null,
+              "lag_s": null
+            },
+            {
+              "stage": "fillB",
+              "first_s": null,
+              "lag_s": null
+            },
+            {
+              "stage": "closed_after_release",
+              "first_s": null,
+              "lag_s": null
+            }
+          ],
+          "admission_to_stock_s": 1133.4,
+          "admission_to_reactor_s": 1363.8,
+          "admission_to_head_s": null
+        }
+      ],
+      "max_origin_balance_error_kg": {
+        "mix": [
+          6.3103758329852155e-12,
+          1.3540862875416337e-11
+        ],
+        "reactor": [
+          4.1359030627651384e-25,
+          5.421010862427522e-20
+        ],
+        "buffer": [
+          1.2001367608463887e-99,
+          3.1282548362235952e-148
+        ],
+        "receiver": [
+          3.678990665689823e-99,
+          1.0162340898095202e-261
+        ],
+        "waste": [
+          0.0,
+          8.361089130433666e-199
+        ]
+      },
+      "pre_charge_peak_kg": {
+        "waterFeed": [
+          1.77759248953553e-51,
+          1.7755422944950045e-95
+        ],
+        "stockFeed": [
+          1.2795965565961545e-32,
+          3.545925991887397e-56
+        ],
+        "toReactor": [
+          1.1152093101293488e-32,
+          9.468904887561397e-112
+        ],
+        "toBuffer": [
+          3.306268679832962e-85,
+          1.7818317332792082e-215
+        ],
+        "toReceiver": [
+          1.3683584658336405e-86,
+          1.6969782201585967e-289
+        ],
+        "toWaste": [
+          9.973661440340218e-33,
+          5.014196093886267e-230
+        ],
+        "fillA": [
+          2.9967547528664677e-166,
+          0.0
+        ],
+        "fillB": [
+          1.2518928097228009e-86,
+          0.0
+        ],
+        "reactor": [
+          8.920451339396432e-33,
+          9.468904887561347e-112
+        ]
+      },
+      "pre_charge_min_kg": {
+        "waterFeed": [
+          -5.321915734070292e-48,
+          -2.34256384818218e-98
+        ],
+        "stockFeed": [
+          -1.5324646489678492e-67,
+          0.0
+        ],
+        "toReactor": [
+          0.0,
+          -2.8761501790999253e-120
+        ],
+        "toBuffer": [
+          0.0,
+          -1.1242453979788222e-215
+        ],
+        "toReceiver": [
+          0.0,
+          -8.522591671754568e-284
+        ],
+        "toWaste": [
+          0.0,
+          -3.463238039275343e-232
+        ],
+        "fillA": [
+          -2.2707581245975483e-166,
+          0.0
+        ],
+        "fillB": [
+          0.0,
+          0.0
+        ],
+        "reactor": [
+          0.0,
+          -2.8761501790999253e-120
+        ]
+      },
+      "minimum_kg": {
+        "waterFeed": [
+          -2.3973877221685278e-11,
+          -5.169076401022851e-11
+        ],
+        "stockFeed": [
+          -1.5324646489678492e-67,
+          0.0
+        ],
+        "toReactor": [
+          0.0,
+          -2.8761501790999253e-120
+        ],
+        "toBuffer": [
+          0.0,
+          -8.295910922374136e-136
+        ],
+        "toReceiver": [
+          0.0,
+          -6.591739392172237e-246
+        ],
+        "toWaste": [
+          0.0,
+          -4.478180682943636e-188
+        ],
+        "fillA": [
+          -2.2707581245975483e-166,
+          0.0
+        ],
+        "fillB": [
+          0.0,
+          0.0
+        ],
+        "reactor": [
+          0.0,
+          -2.8761501790999253e-120
+        ]
+      },
+      "minimum_meter_step_kg": {
+        "waterFeed": [
+          -1.01409798621642e-13,
+          -2.186525742334188e-13
+        ],
+        "stockFeed": [
+          -5.69917352895454e-39,
+          -1.9351528707966336e-57
+        ],
+        "toReactor": [
+          -1.870935297064537e-50,
+          -4.088628406311053e-80
+        ],
+        "toBuffer": [
+          -5.17237512911207e-94,
+          -3.3236586816306467e-134
+        ],
+        "toReceiver": [
+          0.0,
+          -4.76144064194533e-246
+        ],
+        "toWaste": [
+          0.0,
+          -2.1656117847299759e-184
+        ],
+        "fillA": [
+          -1.9104235202907474e-166,
+          0.0
+        ],
+        "fillB": [
+          0.0,
+          0.0
+        ]
+      },
+      "second_head": "fillB",
+      "second_head_grants": {
+        "closed_after_release": [],
+        "total_closed": {
+          "mass_kg": 0.0,
+          "origin_kg": [
+            0.0,
+            0.0
+          ],
+          "untagged_kg": 0.0
+        },
+        "first_confirmed_s": [
+          null,
+          null
+        ],
+        "pending": null,
+        "closed_before_release": {
+          "mass_kg": 0.0,
+          "origin_kg": [
+            0.0,
+            0.0
+          ],
+          "untagged_kg": 0.0
+        },
+        "partition_residual": {
+          "mass_kg": 0.0,
+          "origin_kg": [
+            0.0,
+            0.0
+          ],
+          "untagged_kg": 0.0
+        },
+        "idle_and_post_quiet": {
+          "mass_kg": 0.0,
+          "origin_kg": [
+            0.0,
+            0.0
+          ],
+          "untagged_kg": 0.0
+        },
+        "scope": "Meter from opening to observed quiet. Independent stand and production gates still apply."
+      }
+    }
+  ],
+  "rows": 64301,
+  "both_meters_witnessed": true,
+  "both_reactors_witnessed": true,
+  "both_gross_heads_witnessed": false,
+  "both_closed_heads_witnessed": false,
+  "verified": false,
+  "admitted": false,
+  "formal_rank": null,
+  "eligible": false,
+  "physical_body": false,
+  "customer_release": false,
+  "whole_testbed_qualified": false
+}

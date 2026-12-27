@@ -1,0 +1,135 @@
+{
+  "verified": true,
+  "evidence": {
+    "hold": {
+      "reader": "b4ddfdb8dc4b3dda865e8d7dd9b46b4913bbb73f087e9ae62260b3336392a6db",
+      "result": "afe29775548bae9f21622a202159a7a41a7fa086a38f77e8bd1a84232c7603be"
+    },
+    "clock": {
+      "reader": "4cfe2cef3dd5c1ac8190a3fed336f41cd62ec0e479f6829f04b9395aaac0ee1d",
+      "result": "b9b1f9e7ef65ab126e04956743014458f8ba882ea06ace96a187db1410d89b0c"
+    },
+    "physical": {
+      "reader": "9de4e302b94bfb94799bdba5fa6e5f4ef8842098905f96d3dd9c4581eadb64a3",
+      "result": "4c3a5e166f823892d5600e371535afb08de0b8f35b9c81083ef2623a4e264d9d"
+    },
+    "twin": {
+      "reader": "1d869ffee5bec4bf2be1dacef630762bcebb1befb1785a6601e2d7160380821b",
+      "result": "e498c80f7d76ca3ad976caaa698ef5a31b193b0ed4cf08d014bdf4f27c701cee"
+    },
+    "product": {
+      "reader": "240e8ea05ee12085da9de9438d6b7417b1369786a9c29a1f9109fc3ef2ee7570",
+      "result": "b7167535572f6e7bde3fd0aaa0996bdb2344eaef554aaacbac06c47f01d7b179"
+    },
+    "qa": {
+      "reader": "19e633a721e3688d64f2a079967ec804dcf02069c8091aa6460c1f76f3e60847",
+      "result": "e3083ecb39855b8e9bde82fcccbbf7d61dadf3cf29ca6b12be85662ad934bddb"
+    },
+    "force": {
+      "reader": "1aaa28573f925e3200b8cc57ea2858e16db43d1149e40688f76d957ee56074bd",
+      "result": "313026923da571d641aa6f56f74fe8e0e8f3807ee8c4ddca8f4813896bdeb767"
+    },
+    "proof01": {
+      "reader": "41a01ff023033f7c417f1ab7f8ec473210ca180a60bf975b824e37e06a4874bc",
+      "result": "627edce9360d1a88aef26c3c04c79a73b28812bc44a59f0ccacbbad371517452"
+    },
+    "hand02": {
+      "reader": "9ac76c06fa9d5baa8df26a04b28712ed0ab75c42bced9259518b701e55dcd849",
+      "result": "5badb3af4f5e9a9c98d16b48d2b26246282eb5577e10dcdf062e68de1f891feb"
+    },
+    "proofB01": {
+      "reader": "41a01ff023033f7c417f1ab7f8ec473210ca180a60bf975b824e37e06a4874bc",
+      "result": "3ae314f462b59653adb3dfdb0e15dc5e879566f676bfd196d72c9b4163d6e814"
+    },
+    "handB01": {
+      "reader": "9ac76c06fa9d5baa8df26a04b28712ed0ab75c42bced9259518b701e55dcd849",
+      "result": "efd88b23afa3e4a7c1b596cac2ad28a34f0bab190c86783a7acd8e1a41b845be"
+    }
+  },
+  "failures": {},
+  "reader": "3fb2bf7dd91f1fa168139f9c7e346404ffa9dd500b6347afe041bf30d616d93e",
+  "physical_qualification": false,
+  "formal_rank": null,
+  "customer_release": false,
+  "result": "50d716b421436df97db87e31a0ef6301cd5e286199f0d8ac9dac888f0ed7e3db",
+  "manifest": "10823eb5f8a8bc2c5db2234abdd6440f642722cbf782a56d75b633edac1359ef",
+  "chain": {
+    "samples": 6792,
+    "horizon_s": 679.2,
+    "first_articles": {
+      "A000": {
+        "mass_kg": 1.0065223793228923,
+        "share": 0.28393651051512747,
+        "inspection": "REJECT",
+        "first_flow_s": 36.9,
+        "removal_s": 486.9,
+        "removal_shift_s": -0.1,
+        "receipt_s": 486.95,
+        "terminal": "REJECT"
+      },
+      "B000": {
+        "mass_kg": 1.0056352616284576,
+        "share": 0.5893035119162184,
+        "inspection": "PASS",
+        "first_flow_s": 66.4,
+        "removal_s": 644.95,
+        "removal_shift_s": 0.05,
+        "receipt_s": 645.0,
+        "terminal": "QA"
+      }
+    },
+    "controller_restart": {
+      "frame": 80232,
+      "tick": 401160,
+      "re_driven": {
+        "dry": 33430,
+        "wet": 36003
+      },
+      "last_sequence": {
+        "dry": 33430,
+        "wet": 36003
+      },
+      "image_digest": "dfc8f222eb8a3fef7d031b8f3c11ca0984f56fee38181307f411d083becc45c3",
+      "physical_events_issued": 0,
+      "observed_clocks_unchanged": true,
+      "runtimes": [
+        {
+          "pid": 13,
+          "exit_code": 0,
+          "diagnostic_lines": 6809
+        },
+        {
+          "pid": 50,
+          "exit_code": 0,
+          "diagnostic_lines": 822
+        }
+      ]
+    },
+    "stop": {
+      "issue": 240000,
+      "start": 400830,
+      "end": 406830,
+      "running": 406890,
+      "ready_at_stop": [],
+      "masks": {
+        "0": 200
+      },
+      "exports": {},
+      "shipments": [],
+      "strict_quiet": true,
+      "journal": {
+        "dry": 33430,
+        "wet": 36003
+      }
+    },
+    "robot_updates": 81504,
+    "candidate_motion_ok": true,
+    "closed_orders": 2,
+    "stock_in_process": 11,
+    "customer_released": [],
+    "package_count": 13,
+    "full_plant_admitted": false,
+    "formal_rank": null,
+    "impulse_passed": true
+  }
+}

@@ -1,0 +1,20 @@
+test_both_receipts (__main__.Prefix.test_both_receipts) ... ok
+test_future_and_stale (__main__.Prefix.test_future_and_stale) ... ok
+test_ns_quantization (__main__.Prefix.test_ns_quantization) ... ok
+test_raw_start_pose (__main__.Prefix.test_raw_start_pose) ... ok
+test_prior_runs_cannot_be_credited (__main__.Retrospective.test_prior_runs_cannot_be_credited) ... ok
+test_reproduction (__main__.Retrospective.test_reproduction) ... ok
+test_full_fixture (__main__.Synthetic.test_full_fixture) ... FAIL
+
+======================================================================
+FAIL: test_full_fixture (__main__.Synthetic.test_full_fixture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\CPS\tests\test_handoff_barrier_review.py", line 144, in test_full_fixture
+    self.assertEqual(len(valid['files']),15)
+AssertionError: 16 != 15
+
+----------------------------------------------------------------------
+Ran 7 tests in 16.779s
+
+FAILED (failures=1)

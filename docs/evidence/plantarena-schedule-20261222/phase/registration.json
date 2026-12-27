@@ -1,0 +1,361 @@
+{
+  "version": "plantarena.handoff_timing_pilot.v1",
+  "protocol_sha256": "26d77aadc49a67cbb30a951d836c1ed46813c8446881301ff327b6ceff46883a",
+  "order": [
+    "a_sync_ref",
+    "a_sync_hold",
+    "a_ordinary_hold",
+    "a_ordinary_ref",
+    "b_ordinary_ref",
+    "b_ordinary_hold",
+    "b_sync_hold",
+    "b_sync_ref"
+  ],
+  "runs": {
+    "a_sync_ref": {
+      "version": "plantwide-robot-coupling-v1",
+      "plant_seed": 203,
+      "jobs": 3,
+      "warmup_max_s": 28800.0,
+      "warmup_mode": "Declared event-service prefix; switch only with no active service job, a full queue and a receiver permit withheld by capacity or recipe compatibility. Record the actual cause. Prefix completions never count as physical robot evidence.",
+      "package_size_m": [
+        0.16,
+        0.12,
+        0.08
+      ],
+      "pick_above_top_m": 0.003,
+      "place_above_center_m": 0.07,
+      "joint_profile_peak_rad_s": 0.35,
+      "unloaded_joint_profile_peak_rad_s": 0.6,
+      "trajectory_initialization": "JTC interpolate_from_desired_state=true; zero velocity and acceleration endpoint, no measured-position anchor. Reduced pickup gap qualified separately with unchanged 30 N gripper limits.",
+      "model": "Uniform rigid closed package proxy. Mass equals actual queued process contents plus declared dry packaging tare. No liquid sloshing or vacuum-seal model.",
+      "actor_reuse": "Retire after independent physical delivery acceptance; respawn the pooled actor only for a new job with reset pose/velocity and new mass/inertia. Never reposition an active job to create success.",
+      "handoff_study": {
+        "delay_generation": 2,
+        "hold_s": 0,
+        "end_tick": 301,
+        "service_budget_s": 75,
+        "loaded_traverse_rad_s": 0.22,
+        "drive_filter": {
+          "max_speed_rad_s": 0.65,
+          "max_acceleration_rad_s2": 1.0
+        }
+      },
+      "handoff_start": {
+        "version": "plantarena.home_barrier.v1",
+        "tick": 721
+      }
+    },
+    "a_sync_hold": {
+      "version": "plantwide-robot-coupling-v1",
+      "plant_seed": 203,
+      "jobs": 3,
+      "warmup_max_s": 28800.0,
+      "warmup_mode": "Declared event-service prefix; switch only with no active service job, a full queue and a receiver permit withheld by capacity or recipe compatibility. Record the actual cause. Prefix completions never count as physical robot evidence.",
+      "package_size_m": [
+        0.16,
+        0.12,
+        0.08
+      ],
+      "pick_above_top_m": 0.003,
+      "place_above_center_m": 0.07,
+      "joint_profile_peak_rad_s": 0.35,
+      "unloaded_joint_profile_peak_rad_s": 0.6,
+      "trajectory_initialization": "JTC interpolate_from_desired_state=true; zero velocity and acceleration endpoint, no measured-position anchor. Reduced pickup gap qualified separately with unchanged 30 N gripper limits.",
+      "model": "Uniform rigid closed package proxy. Mass equals actual queued process contents plus declared dry packaging tare. No liquid sloshing or vacuum-seal model.",
+      "actor_reuse": "Retire after independent physical delivery acceptance; respawn the pooled actor only for a new job with reset pose/velocity and new mass/inertia. Never reposition an active job to create success.",
+      "handoff_study": {
+        "delay_generation": 2,
+        "hold_s": 6.0,
+        "end_tick": 301,
+        "service_budget_s": 75,
+        "loaded_traverse_rad_s": 0.22,
+        "drive_filter": {
+          "max_speed_rad_s": 0.65,
+          "max_acceleration_rad_s2": 1.0
+        }
+      },
+      "handoff_start": {
+        "version": "plantarena.home_barrier.v1",
+        "tick": 721
+      }
+    },
+    "a_ordinary_hold": {
+      "version": "plantwide-robot-coupling-v1",
+      "plant_seed": 203,
+      "jobs": 3,
+      "warmup_max_s": 28800.0,
+      "warmup_mode": "Declared event-service prefix; switch only with no active service job, a full queue and a receiver permit withheld by capacity or recipe compatibility. Record the actual cause. Prefix completions never count as physical robot evidence.",
+      "package_size_m": [
+        0.16,
+        0.12,
+        0.08
+      ],
+      "pick_above_top_m": 0.003,
+      "place_above_center_m": 0.07,
+      "joint_profile_peak_rad_s": 0.35,
+      "unloaded_joint_profile_peak_rad_s": 0.6,
+      "trajectory_initialization": "JTC interpolate_from_desired_state=true; zero velocity and acceleration endpoint, no measured-position anchor. Reduced pickup gap qualified separately with unchanged 30 N gripper limits.",
+      "model": "Uniform rigid closed package proxy. Mass equals actual queued process contents plus declared dry packaging tare. No liquid sloshing or vacuum-seal model.",
+      "actor_reuse": "Retire after independent physical delivery acceptance; respawn the pooled actor only for a new job with reset pose/velocity and new mass/inertia. Never reposition an active job to create success.",
+      "handoff_study": {
+        "delay_generation": 2,
+        "hold_s": 6.0,
+        "end_tick": 301,
+        "service_budget_s": 75,
+        "loaded_traverse_rad_s": 0.22,
+        "drive_filter": {
+          "max_speed_rad_s": 0.65,
+          "max_acceleration_rad_s2": 1.0
+        }
+      }
+    },
+    "a_ordinary_ref": {
+      "version": "plantwide-robot-coupling-v1",
+      "plant_seed": 203,
+      "jobs": 3,
+      "warmup_max_s": 28800.0,
+      "warmup_mode": "Declared event-service prefix; switch only with no active service job, a full queue and a receiver permit withheld by capacity or recipe compatibility. Record the actual cause. Prefix completions never count as physical robot evidence.",
+      "package_size_m": [
+        0.16,
+        0.12,
+        0.08
+      ],
+      "pick_above_top_m": 0.003,
+      "place_above_center_m": 0.07,
+      "joint_profile_peak_rad_s": 0.35,
+      "unloaded_joint_profile_peak_rad_s": 0.6,
+      "trajectory_initialization": "JTC interpolate_from_desired_state=true; zero velocity and acceleration endpoint, no measured-position anchor. Reduced pickup gap qualified separately with unchanged 30 N gripper limits.",
+      "model": "Uniform rigid closed package proxy. Mass equals actual queued process contents plus declared dry packaging tare. No liquid sloshing or vacuum-seal model.",
+      "actor_reuse": "Retire after independent physical delivery acceptance; respawn the pooled actor only for a new job with reset pose/velocity and new mass/inertia. Never reposition an active job to create success.",
+      "handoff_study": {
+        "delay_generation": 2,
+        "hold_s": 0,
+        "end_tick": 301,
+        "service_budget_s": 75,
+        "loaded_traverse_rad_s": 0.22,
+        "drive_filter": {
+          "max_speed_rad_s": 0.65,
+          "max_acceleration_rad_s2": 1.0
+        }
+      }
+    },
+    "b_ordinary_ref": {
+      "version": "plantwide-robot-coupling-v1",
+      "plant_seed": 203,
+      "jobs": 3,
+      "warmup_max_s": 28800.0,
+      "warmup_mode": "Declared event-service prefix; switch only with no active service job, a full queue and a receiver permit withheld by capacity or recipe compatibility. Record the actual cause. Prefix completions never count as physical robot evidence.",
+      "package_size_m": [
+        0.16,
+        0.12,
+        0.08
+      ],
+      "pick_above_top_m": 0.003,
+      "place_above_center_m": 0.07,
+      "joint_profile_peak_rad_s": 0.35,
+      "unloaded_joint_profile_peak_rad_s": 0.6,
+      "trajectory_initialization": "JTC interpolate_from_desired_state=true; zero velocity and acceleration endpoint, no measured-position anchor. Reduced pickup gap qualified separately with unchanged 30 N gripper limits.",
+      "model": "Uniform rigid closed package proxy. Mass equals actual queued process contents plus declared dry packaging tare. No liquid sloshing or vacuum-seal model.",
+      "actor_reuse": "Retire after independent physical delivery acceptance; respawn the pooled actor only for a new job with reset pose/velocity and new mass/inertia. Never reposition an active job to create success.",
+      "handoff_study": {
+        "delay_generation": 2,
+        "hold_s": 0,
+        "end_tick": 301,
+        "service_budget_s": 75,
+        "loaded_traverse_rad_s": 0.22,
+        "drive_filter": {
+          "max_speed_rad_s": 0.65,
+          "max_acceleration_rad_s2": 1.0
+        }
+      }
+    },
+    "b_ordinary_hold": {
+      "version": "plantwide-robot-coupling-v1",
+      "plant_seed": 203,
+      "jobs": 3,
+      "warmup_max_s": 28800.0,
+      "warmup_mode": "Declared event-service prefix; switch only with no active service job, a full queue and a receiver permit withheld by capacity or recipe compatibility. Record the actual cause. Prefix completions never count as physical robot evidence.",
+      "package_size_m": [
+        0.16,
+        0.12,
+        0.08
+      ],
+      "pick_above_top_m": 0.003,
+      "place_above_center_m": 0.07,
+      "joint_profile_peak_rad_s": 0.35,
+      "unloaded_joint_profile_peak_rad_s": 0.6,
+      "trajectory_initialization": "JTC interpolate_from_desired_state=true; zero velocity and acceleration endpoint, no measured-position anchor. Reduced pickup gap qualified separately with unchanged 30 N gripper limits.",
+      "model": "Uniform rigid closed package proxy. Mass equals actual queued process contents plus declared dry packaging tare. No liquid sloshing or vacuum-seal model.",
+      "actor_reuse": "Retire after independent physical delivery acceptance; respawn the pooled actor only for a new job with reset pose/velocity and new mass/inertia. Never reposition an active job to create success.",
+      "handoff_study": {
+        "delay_generation": 2,
+        "hold_s": 6.0,
+        "end_tick": 301,
+        "service_budget_s": 75,
+        "loaded_traverse_rad_s": 0.22,
+        "drive_filter": {
+          "max_speed_rad_s": 0.65,
+          "max_acceleration_rad_s2": 1.0
+        }
+      }
+    },
+    "b_sync_hold": {
+      "version": "plantwide-robot-coupling-v1",
+      "plant_seed": 203,
+      "jobs": 3,
+      "warmup_max_s": 28800.0,
+      "warmup_mode": "Declared event-service prefix; switch only with no active service job, a full queue and a receiver permit withheld by capacity or recipe compatibility. Record the actual cause. Prefix completions never count as physical robot evidence.",
+      "package_size_m": [
+        0.16,
+        0.12,
+        0.08
+      ],
+      "pick_above_top_m": 0.003,
+      "place_above_center_m": 0.07,
+      "joint_profile_peak_rad_s": 0.35,
+      "unloaded_joint_profile_peak_rad_s": 0.6,
+      "trajectory_initialization": "JTC interpolate_from_desired_state=true; zero velocity and acceleration endpoint, no measured-position anchor. Reduced pickup gap qualified separately with unchanged 30 N gripper limits.",
+      "model": "Uniform rigid closed package proxy. Mass equals actual queued process contents plus declared dry packaging tare. No liquid sloshing or vacuum-seal model.",
+      "actor_reuse": "Retire after independent physical delivery acceptance; respawn the pooled actor only for a new job with reset pose/velocity and new mass/inertia. Never reposition an active job to create success.",
+      "handoff_study": {
+        "delay_generation": 2,
+        "hold_s": 6.0,
+        "end_tick": 301,
+        "service_budget_s": 75,
+        "loaded_traverse_rad_s": 0.22,
+        "drive_filter": {
+          "max_speed_rad_s": 0.65,
+          "max_acceleration_rad_s2": 1.0
+        }
+      },
+      "handoff_start": {
+        "version": "plantarena.home_barrier.v1",
+        "tick": 721
+      }
+    },
+    "b_sync_ref": {
+      "version": "plantwide-robot-coupling-v1",
+      "plant_seed": 203,
+      "jobs": 3,
+      "warmup_max_s": 28800.0,
+      "warmup_mode": "Declared event-service prefix; switch only with no active service job, a full queue and a receiver permit withheld by capacity or recipe compatibility. Record the actual cause. Prefix completions never count as physical robot evidence.",
+      "package_size_m": [
+        0.16,
+        0.12,
+        0.08
+      ],
+      "pick_above_top_m": 0.003,
+      "place_above_center_m": 0.07,
+      "joint_profile_peak_rad_s": 0.35,
+      "unloaded_joint_profile_peak_rad_s": 0.6,
+      "trajectory_initialization": "JTC interpolate_from_desired_state=true; zero velocity and acceleration endpoint, no measured-position anchor. Reduced pickup gap qualified separately with unchanged 30 N gripper limits.",
+      "model": "Uniform rigid closed package proxy. Mass equals actual queued process contents plus declared dry packaging tare. No liquid sloshing or vacuum-seal model.",
+      "actor_reuse": "Retire after independent physical delivery acceptance; respawn the pooled actor only for a new job with reset pose/velocity and new mass/inertia. Never reposition an active job to create success.",
+      "handoff_study": {
+        "delay_generation": 2,
+        "hold_s": 0,
+        "end_tick": 301,
+        "service_budget_s": 75,
+        "loaded_traverse_rad_s": 0.22,
+        "drive_filter": {
+          "max_speed_rad_s": 0.65,
+          "max_acceleration_rad_s2": 1.0
+        }
+      },
+      "handoff_start": {
+        "version": "plantarena.home_barrier.v1",
+        "tick": 721
+      }
+    }
+  },
+  "source_hashes": {
+    "configs/robot/fastdds_local.xml": "a2bc112b22354cbf34e012a9887384b33e47f62e0cceafbfad176657480711af",
+    "configs/robot/modelica_factory_recovery_v1.json": "5bc638b3b4e6c3d39a9e49a4ecb088c05c856e99d462ed0c6b98d207e2147e21",
+    "configs/robot/modelica_factory_v1.json": "61d8487f4968adf98df39066eab637c5e2bf11c5315ed5543f13e53aefcac547",
+    "configs/robot/native_factory_commissioning_v1.json": "171549725389eecf8482e3508ea6d32bb11ea7ae06238138f1373027e86eaa98",
+    "configs/robot/native_factory_v1.json": "4b00b658e5e2d3967d20d35cd466e54008a9d718264532e732c094a9d83d3791",
+    "configs/robot/plantwide_robot_active_cip_v1.json": "23e68ade7cb039481c7ae5db6bf7dd3756cf894d5c51d5899981e2017abb250b",
+    "configs/robot/plantwide_robot_qualification_v1.json": "9a33836751f6db150e28e348db95e854f39615a773a4ce9055f11cc19a4b949a",
+    "configs/robot/plantwide_robot_qualification_v2.json": "8ca79e3de2837a8d828e7eb7e34cb9322c4be5ee7bd912981a2bd24789382fe7",
+    "configs/robot/plantwide_robot_v1.json": "402662f7b389f9c5a15c84dca93bf67603fa98c3cb8a67ed05b6c81cb7839ae1",
+    "configs/robot/qualification_v1.json": "de2ee30afe4ac0e41b5cd28980f9e911e84272d656e09acc47694b8e2f7cbf98",
+    "configs/robot/runtime-linux/pixi.lock": "bda48bf29c065572e1562150078a5abe5e6089d22542adaf86f3d30b1b7a4d09",
+    "configs/robot/runtime-linux/pixi.toml": "80301075cdd4cdf0cdbdba0c06616a682604a42ef8d3504e182e6d588460179e",
+    "configs/robot/runtime/pip-overlay.txt": "b33893397dae101c7be5886fe63572586b85a2124a0c1eef30d5d38a212ed74b",
+    "configs/robot/runtime/pixi.lock": "7570f13f3df87a71ce96a0218fd1ebc73f1f7dec4ed6664e143df740429d5e92",
+    "configs/robot/runtime/pixi.toml": "2d8068c670120da6425f5645d89d245fb8c4a73cc11931e67f97aa98ad650f90",
+    "configs/robot/tending_cell.json": "3f143183f71c0199c3cfe4af0782607697acc5d36210816666995bebd201e202",
+    "configs/robot/tending_clearance_v1.json": "43d983ef7a52405983dda565ac9ca7f208fe9be3b4141021292808125667ce29",
+    "configs/robot/tending_close_contact_v1.json": "3065e19cd51caf2698ca2da397f713a88249dcd813f3e3912e3e59638a1b1fa8",
+    "configs/robot/ur10_cell.json": "c2ce7ef5561fdaf17b989a5f526b417c6569193372f4f6ae22ff4fc6759114ea",
+    "configs/robot/ur10_controllers.yaml": "2d2fb293d77b6635b6ce9d2233fc0c1335e2b4911bc16ed459c33f7301bd7162",
+    "configs/robot/ur10_controllers_desired.yaml": "06d0548db907cd30010420470041430f092de83146e3153722c51200d6f00d12",
+    "configs/scenarios/batchline_v1.json": "9db4245cbf13d28d7b473c3143398cd82817c3e3990742aaf13173f9dfbf6e31",
+    "configs/scenarios/plantwide_cip_v1.json": "cc52d9cb7bdfa901e74431492f5ac18a20d3673991462315f631127a3fe7495b",
+    "configs/scenarios/plantwide_runtime_v1.json": "f6b6867a3a4e2a5ed95a2294ea46ffbf09ae8912e9b7a8c842fbb460015e2023",
+    "setup/robot_runtime.ps1": "b0e71d7e29b6ebfc5df4798e5c81510a6b325355365f549228975ac19c3dc2de",
+    "setup/robot_runtime_inventory.py": "9cc8c2f158e124d8339cf777b8154eb472f3556955e65cd9c3f1180cfe74f399",
+    "setup/run_robotcell.py": "7ecc5ba476c4f91be257d04ef4e5c508191557f5d37d919503c588739636eff6",
+    "sim/batchline/__init__.py": "8490130e1127aae0710b2167fb4edca14bd4ad42f30505af29758f89c9870bb0",
+    "sim/batchline/__main__.py": "60263a4ac0e3fbea80675b302a164d7f00ed44e8070f965d91afece0ce867e93",
+    "sim/batchline/control.py": "1e09345c017c7c7833cfb392b2a0ce9683cc09a63339d353db3d5f8a9932812a",
+    "sim/batchline/physics.py": "f9ebfbd07b5ea36ebf4098c15b47af36b1a41c56e1757d190283f7b4ac7ecbea",
+    "sim/batchline/plant.py": "5b9c0bf233c98d9cf68874e0ae91c637bd9a80a9ab53adbe085009a6cdc08724",
+    "sim/batchline/spec.py": "d3b412dae6ad13bd2a7eb1a8b52d49f551d9a389783bbdf872b98084e48123d8",
+    "sim/materialflow/wet_display.py": "8596d053a27e295ec4b6beebe321fd61dd6f0a22e93048f523849d954909bf9e",
+    "sim/plantwide/__init__.py": "bf79fcff1f0a61e51e24f6c0fcaa7674b96027ab7b4a00733032cb8e76168240",
+    "sim/plantwide/cip.py": "d6dd5d7d1b91b20025519ab52b626729d2563d6bca0e525c96f262445ffe0939",
+    "sim/plantwide/cip_run.py": "7395e889af6c3069608c561453741cf75aa733e06b205f03c206695ee55162c0",
+    "sim/plantwide/downstream.py": "8430a2c3a8dcfed22323a62cea76b6e0712b3983c433cb017ed69e3761df247f",
+    "sim/plantwide/job_protocol.py": "d91cbc1433cb32dbe00318d569d0ecd560456d1ed5328562820e9790136fd5e4",
+    "sim/plantwide/plant.py": "6415f28a34e0e364fbea7acd6b0e8c4627bd90d826b1bee63d9b78c2ac7a286d",
+    "sim/plantwide/robot_coupling.py": "efbe5a1fe408c295753ef826a4118c244bf2d3a204d6e8109e9fc614d90d3d49",
+    "sim/plantwide/robot_warmup.py": "773c84f3844fe5758d27ba50f88f474167bb79f82f35eaf8e5d6399cff5c2650",
+    "sim/plantwide/ros_supervisor.py": "f2487b71e1876c2422b6fdf8dd8c219453a0935694f464d178bd467ce083bf28",
+    "sim/plantwide/run.py": "1b7bc3a56b731c1368722df649ff9b3e6a222965deb2155d8a47cecbaab587ef",
+    "sim/robotcell/__init__.py": "4f9c56c8047313f38e2722569d0f7b62d7f71b050e64fb781d153caa8a44e188",
+    "sim/robotcell/external_control.py": "334ccc86f54387ef32825639d0757dcf3d55d72dff717026a01e71d8da3cf91d",
+    "sim/robotcell/handoff_start.py": "e068699a2715f9eb21a8c5cd0693d34057ad512b652c582f2ef737373d88320a",
+    "sim/robotcell/isaac_server.py": "39cffed6f89b20f6375cc55556495575c00dcc47b8214472d78c60c4a9a0165c",
+    "sim/robotcell/kinematics.py": "f9498f56253dd76e35e9cc89731ac42628ba69fe033f125264ec06f96d26fa36",
+    "sim/robotcell/process_lifecycle.py": "a37b5c0a47dddbd99ae61c72f30c7d7add189e4a7133bcb95e47f5237fd05289",
+    "sim/robotcell/ros_client.py": "899341de3eee8e5a382ae05a7f01eb8b71b9e2d3c899266c2aa4957157b3843a",
+    "sim/robotcell/tending.py": "c1009ad227092892be58540410dee8971a9299c00ad8486ca2da04f04a12347b",
+    "sim/robotcell/tending_client.py": "e0e8ab1438218abc8c2d2e6e43d7c3efef4745c611ef215ff6f6fac92973466c",
+    "sim/robotcell/topic_bridge.py": "7008fe8eb2cb3aca3ed21f6ce4370213363d91898461ab1102fc9ac7720135b9",
+    "sim/robotcell/trajectory.py": "8a8991d32f20878714cb30e564a09d770af75d2c2dae724e80c175bbfc8cc2d3",
+    "sim/robotcell/wet_display.py": "62c83ca5406ed89c5ef827f87701273d608a82ff43d6d00e68f81a2e65a3cf8a"
+  },
+  "other_hashes": {
+    "setup/run_handoff_epochs.py": "f4dd0d3813e87cea602be3e52b8f67811a0eff689733735d555b10d13427ffc8",
+    "setup/launch_handoff_epochs.ps1": "16583eaaab44938a8cc38e09e816644751b2c702cd2381d840a78bf2a118e5cd",
+    "setup/runtime_lock.ps1": "21f14f3a114bf9fd1f643f00845b011a4ad9996e328dd4d3e9ae66ea83a88ff1",
+    "setup/audit_handoff_barrier.py": "986003b321b41b5baca00be2db51bfce9a6433bcd7916fe30c9ca1845d0420e9",
+    "sim/profile_demo/native_handoff.py": "8b6a479ad03e288d3a42f18f53fa26b264d7e88ae7fe943e176a7ccf126054e7",
+    "sim/profile_demo/schedule_metrics.py": "1126ee706642eb32263d139f2e9fd4d7c49c1cbafb8cb7ba640aed113fb2dff8",
+    "sim/profile_demo/study_fairness.py": "989d8968d4b9bb3e25583634867f4c58f00013f6b185931e8f8cd7d95f557bce",
+    "sim/profile_demo/pilot_profile.py": "dffeef3dbf997b746f75d59c54b5fca2bb19783bd953c823efde3dd4c3aa9b9c"
+  },
+  "calendars": [
+    [
+      4500,
+      8847,
+      13194
+    ],
+    [
+      4500,
+      9000,
+      13500
+    ]
+  ],
+  "start_tick": 721,
+  "ticks_per_second": 60,
+  "observation": "Physical input at fixed dispatch and pre-hold as-of occupancy. Preserve both calendar outcomes.",
+  "intervention": "First HOME dispatch gate only for sync runs. No clock or pose reset.",
+  "attempts_per_arm": 1,
+  "registered_arms": 8,
+  "detector_invocations": 0,
+  "admitted": false,
+  "formal_rank": null
+}

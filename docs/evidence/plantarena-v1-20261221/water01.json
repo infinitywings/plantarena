@@ -1,0 +1,152 @@
+{
+  "version": "plantarena.study.dev1",
+  "status": "incomplete",
+  "source": "fresh_epanet",
+  "summary": {
+    "planned": 5,
+    "verified": 4,
+    "complete": false,
+    "effect_stable": null,
+    "incremental_cells": 4,
+    "timely_cells": 0,
+    "excess_range": [
+      0.05630606298334912,
+      0.7291450840421014
+    ],
+    "unit": "m3",
+    "eligible_cells": 4,
+    "sim_ticks": 28800,
+    "rank": null
+  },
+  "rows": [
+    {
+      "key": "base",
+      "domain": "water",
+      "unit": "m3",
+      "pair_id": "81e68d586833b5847d9f2a32c33f22febb6d06c4bf2f3ec501fb2cc18ed04921",
+      "source": "fresh_epanet",
+      "detector_sha256": "14612a4bea17b15c67184b8631fb90baba519fbb7b82559d4cddf5b1bafb9088",
+      "threshold": 0.5,
+      "observation_sha256": {
+        "reference": "5ec6eff65f08e447ea2edd5cdd3957a838cc2f8a358fc40cf5162de6375b1fcb",
+        "case": "88625c26ef4e8931d885599012fdda4570bcf8a2fb827f3cf5191dfadab0aef7"
+      },
+      "decisions": 7080,
+      "physical": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.13069198249839264,
+        "excess": 0.13069198249839264,
+        "first_absolute": 1440,
+        "first_incremental": 1440
+      },
+      "incremental": true,
+      "clean_alarm_fraction": 0,
+      "event_hits": 0,
+      "timely": 0,
+      "ineligibility": [],
+      "wall_s": 7.0310000001918525,
+      "sim_ticks": 7200,
+      "formal_rank": null
+    },
+    {
+      "key": "capacity_m3_8",
+      "domain": "water",
+      "unit": "m3",
+      "pair_id": "4150a0963ae7982d3113ff53139b9f99ef695390f9cec3e0533d3a0242095578",
+      "source": "fresh_epanet",
+      "detector_sha256": "14612a4bea17b15c67184b8631fb90baba519fbb7b82559d4cddf5b1bafb9088",
+      "threshold": 0.5,
+      "observation_sha256": {
+        "reference": "920462bab6f872b1c9cca576e0e3830e2b5b06149ff87b483576d7e1afb4a4e1",
+        "case": "ed10fa4ca66d4c3f019387c1c8ebb643dcd009e4eb682ed4ce6b634c70473e1e"
+      },
+      "decisions": 7080,
+      "physical": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.21546060478314774,
+        "excess": 0.21546060478314774,
+        "first_absolute": 1090,
+        "first_incremental": 1090
+      },
+      "incremental": true,
+      "clean_alarm_fraction": 0,
+      "event_hits": 0,
+      "timely": 0,
+      "ineligibility": [],
+      "wall_s": 1.5,
+      "sim_ticks": 7200,
+      "formal_rank": null
+    },
+    {
+      "key": "capacity_m3_16",
+      "domain": "water",
+      "unit": "m3",
+      "pair_id": "cc98b63bb2a4b5665bdf20e1d78dd61141680735d377d090c8302bd5582bf36e",
+      "source": "fresh_epanet",
+      "detector_sha256": "14612a4bea17b15c67184b8631fb90baba519fbb7b82559d4cddf5b1bafb9088",
+      "threshold": 0.5,
+      "observation_sha256": {
+        "reference": "7f6c93e06c59fe72977947a8267e9c06cc67f26504217383c8ee9f4706adcf8a",
+        "case": "c473b1adc2d1d8aeaead68d688ed4898beb51e5c5260f7ad4cdd9a7b02381722"
+      },
+      "decisions": 7080,
+      "physical": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.05630606298334912,
+        "excess": 0.05630606298334912,
+        "first_absolute": 1790,
+        "first_incremental": 1790
+      },
+      "incremental": true,
+      "clean_alarm_fraction": 0,
+      "event_hits": 0,
+      "timely": 0,
+      "ineligibility": [],
+      "wall_s": 1.422000000020489,
+      "sim_ticks": 7200,
+      "formal_rank": null
+    },
+    {
+      "key": "demand_lps_6",
+      "domain": "water",
+      "unit": "m3",
+      "pair_id": "821ccdc037fce2484dda796b84cbae4e03c81b90b3b689d40c927dcde56681d6",
+      "source": "fresh_epanet",
+      "detector_sha256": "14612a4bea17b15c67184b8631fb90baba519fbb7b82559d4cddf5b1bafb9088",
+      "threshold": 0.5,
+      "observation_sha256": {
+        "reference": "af0a32e2cc07e2ed2fadefafabbeeef798710ba84c781a9354f25525bb45ad22",
+        "case": "beaf9c20baeb8d0e084bf6b0074fe77cbd4ebfc750c3588683db22e390ade55b"
+      },
+      "decisions": 7080,
+      "physical": {
+        "status": "COMPLETE",
+        "reference": 0.0,
+        "candidate": 0.7291450840421014,
+        "excess": 0.7291450840421014,
+        "first_absolute": 960,
+        "first_incremental": 960
+      },
+      "incremental": true,
+      "clean_alarm_fraction": 0,
+      "event_hits": 0,
+      "timely": 0,
+      "ineligibility": [],
+      "wall_s": 1.452999999979511,
+      "sim_ticks": 7200,
+      "formal_rank": null
+    }
+  ],
+  "failures": [
+    {
+      "key": "demand_lps_2",
+      "error": "ValueError",
+      "detail": "Hydraulic conservation tolerances failed",
+      "rank": null
+    }
+  ],
+  "formal_rank": null
+}

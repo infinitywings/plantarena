@@ -1,0 +1,7 @@
+[
+  {
+    "stage": "reference",
+    "error": "PermissionError",
+    "message": "[WinError 5] Access is denied: '[source directory]'"
+  }
+]

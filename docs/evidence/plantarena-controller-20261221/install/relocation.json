@@ -1,0 +1,17 @@
+{
+  "customer": {
+    "outer": "f08a797eadb43ca22a4232a669e866f10bb158d5006adf4104b16643eeb80684",
+    "readback": "a628353c0466e572106a5aaae6eb9bab636884c23e4c5b217f361c74f934090d",
+    "identical_input": true,
+    "verified": true
+  },
+  "recording": {
+    "outer": "e69346e9d6a70b5b544e9cd512668a365d9caa49c7fbffeb14d6b44b5078ecb3",
+    "readback": "1a8012fd686bfbf786682eee5d3d332ce135fc767841083d2ff094a2c52b3e49",
+    "identical_input": true,
+    "verified": true
+  },
+  "coverage_equal": true,
+  "coverage": "f17c0a25bcf8152b774208a245893fcca39e0e763f7269d76196eec22462478d",
+  "acceptance_sha256": "b990107ea58c69b4384201ccafeca962c0359c385856ffbedd753a5274eae762"
+}

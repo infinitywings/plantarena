@@ -1,0 +1,511 @@
+{
+  "conditions": {
+    "a_inspection": true,
+    "a_public": true,
+    "b_inspection": true,
+    "b_public": true,
+    "zero_hold_repeat": true
+  },
+  "comparisons": {
+    "a_sync": {
+      "home": 0,
+      "first_pick": 0,
+      "inspection": -12,
+      "cut_tick": 7463,
+      "prehold_occupancy_differences": [],
+      "export_shift": [
+        4,
+        349,
+        345
+      ],
+      "hold": 361,
+      "remaining": 0,
+      "fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -164,
+            -161,
+            -169
+          ],
+          "case_lateness": [
+            -160,
+            188,
+            176
+          ],
+          "new_misses": [
+            2,
+            3
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 364,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 13370
+          },
+          "missing_at_plan_end": 1
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -164,
+            -314,
+            -475
+          ],
+          "case_lateness": [
+            -160,
+            35,
+            -130
+          ],
+          "new_misses": [
+            2
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 35,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 9035
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    },
+    "a_ordinary": {
+      "home": 67,
+      "first_pick": 60,
+      "inspection": 60,
+      "cut_tick": 7482,
+      "prehold_occupancy_differences": [
+        45,
+        57,
+        118
+      ],
+      "export_shift": [
+        56,
+        412,
+        409
+      ],
+      "hold": 361,
+      "remaining": -9,
+      "fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -153,
+            -153,
+            -158
+          ],
+          "case_lateness": [
+            -97,
+            259,
+            251
+          ],
+          "new_misses": [
+            2,
+            3
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 510,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 13445
+          },
+          "missing_at_plan_end": 1
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -153,
+            -306,
+            -464
+          ],
+          "case_lateness": [
+            -97,
+            106,
+            -55
+          ],
+          "new_misses": [
+            2
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 106,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 9106
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    },
+    "b_sync": {
+      "home": 0,
+      "first_pick": 0,
+      "inspection": -4,
+      "cut_tick": 7471,
+      "prehold_occupancy_differences": [],
+      "export_shift": [
+        -3,
+        353,
+        357
+      ],
+      "hold": 360,
+      "remaining": -3,
+      "fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -157,
+            -161,
+            -173
+          ],
+          "case_lateness": [
+            -160,
+            192,
+            184
+          ],
+          "new_misses": [
+            2,
+            3
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 376,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 13378
+          },
+          "missing_at_plan_end": 1
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -157,
+            -314,
+            -479
+          ],
+          "case_lateness": [
+            -160,
+            39,
+            -122
+          ],
+          "new_misses": [
+            2
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 39,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 9039
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    },
+    "b_ordinary": {
+      "home": -3,
+      "first_pick": -15,
+      "inspection": -11,
+      "cut_tick": 7407,
+      "prehold_occupancy_differences": [
+        116
+      ],
+      "export_shift": [
+        -15,
+        349,
+        353
+      ],
+      "hold": 361,
+      "remaining": -1,
+      "fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -213,
+            -217,
+            -229
+          ],
+          "case_lateness": [
+            -228,
+            132,
+            124
+          ],
+          "new_misses": [
+            2,
+            3
+          ],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 256,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 13318
+          },
+          "missing_at_plan_end": 1
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -213,
+            -370,
+            -535
+          ],
+          "case_lateness": [
+            -228,
+            -21,
+            -182
+          ],
+          "new_misses": [],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    },
+    "zero_hold_sync": {
+      "home": 0,
+      "first_pick": 0,
+      "inspection": 0,
+      "cut_tick": 7475,
+      "prehold_occupancy_differences": [],
+      "export_shift": [
+        7,
+        0,
+        -4
+      ],
+      "hold": 0,
+      "remaining": 0,
+      "fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -164,
+            -161,
+            -169
+          ],
+          "case_lateness": [
+            -157,
+            -161,
+            -173
+          ],
+          "new_misses": [],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "missing_at_plan_end": 0
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -164,
+            -314,
+            -475
+          ],
+          "case_lateness": [
+            -157,
+            -314,
+            -479
+          ],
+          "new_misses": [],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    },
+    "zero_hold_ordinary": {
+      "home": -53,
+      "first_pick": -52,
+      "inspection": -64,
+      "cut_tick": 7418,
+      "prehold_occupancy_differences": [
+        44,
+        56,
+        117
+      ],
+      "export_shift": [
+        -60,
+        -64,
+        -71
+      ],
+      "hold": 0,
+      "remaining": 0,
+      "fixed_calendars": [
+        {
+          "due": [
+            4500,
+            8847,
+            13194
+          ],
+          "ref_lateness": [
+            -153,
+            -153,
+            -158
+          ],
+          "case_lateness": [
+            -213,
+            -217,
+            -229
+          ],
+          "new_misses": [],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "missing_at_plan_end": 0
+        },
+        {
+          "due": [
+            4500,
+            9000,
+            13500
+          ],
+          "ref_lateness": [
+            -153,
+            -306,
+            -464
+          ],
+          "case_lateness": [
+            -213,
+            -370,
+            -535
+          ],
+          "new_misses": [],
+          "ref_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "case_backlog": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          },
+          "missing_at_plan_end": 0
+        }
+      ]
+    }
+  },
+  "preliminary_improvement": true,
+  "causal_effect_established": false,
+  "admitted": false,
+  "formal_rank": null
+}

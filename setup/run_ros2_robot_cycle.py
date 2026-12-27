@@ -71,7 +71,7 @@ def main():
         try:probe.bind(('127.0.0.1',7472))
         finally:probe.close()
         out=series/f'attempt_{k}';record={'attempt':k,'output':str(out.relative_to(ROOT)),'started_utc':datetime.now(timezone.utc).isoformat()}
-        router_process=client=cycle=None;timed_out=False
+        router_process=client=cycle=observer=None;timed_out=False
         with (series/f'attempt_{k}_router.log').open('w') as rlog,(series/f'attempt_{k}_motion_client.log').open('w') as clog,(series/f'attempt_{k}.log').open('w') as log:
             try:
                 router_process=subprocess.Popen(prefix+['ros2','run','rmw_zenoh_cpp','rmw_zenohd'],cwd=ROOT,env=env,stdout=rlog,stderr=subprocess.STDOUT,creationflags=flags)
@@ -83,6 +83,17 @@ def main():
                     cwd=ROOT,env=env,stdout=clog,stderr=subprocess.STDOUT,creationflags=flags)
                 time.sleep(3)
                 if client.poll() is not None:raise RuntimeError('Motion client failed')
+                if '--s1-clock-guard' in cycle_args:
+                    evidence=series/f'attempt_{k}_timing'
+                    evidence.mkdir()
+                    with (evidence/'observer.log').open('xb') as trace_log:
+                        observer=subprocess.Popen(prefix+['python','setup/s1_topic_observer.py',str(evidence)],
+                            cwd=ROOT,env=env,stdout=trace_log,stderr=subprocess.STDOUT,creationflags=flags)
+                    deadline=time.monotonic()+60
+                    while not (evidence/'observer.jsonl').exists():
+                        if observer.poll() is not None or time.monotonic()>=deadline:
+                            raise RuntimeError('S1 timing observer failed to start')
+                        time.sleep(.05)
                 entry=['python','sim/materialflow/native_robot_cycle.py'] if a.ros2_stack=='pixi' else ['python','setup/ros2_stack_wrapper.py','--stack','isaac','--']
                 cycle=subprocess.Popen(prefix+entry+['--output',str(out),'--robot-control','ros2_control',*cycle_args],
                     cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,creationflags=flags)
@@ -90,7 +101,7 @@ def main():
                 while cycle.poll() is None and time.monotonic()<deadline:time.sleep(5)
                 timed_out=cycle.poll() is None
             finally:
-                for proc in (cycle,client,router_process):stop_tree(proc)
+                for proc in (cycle,observer,client,router_process):stop_tree(proc)
         written=[n for n in ('result.json','failure.json') if (out/n).exists()]
         record.update(finished_utc=datetime.now(timezone.utc).isoformat(),exit_code=cycle.returncode if cycle else None,timed_out=timed_out,
             outputs_written=written,last_startup_stage=last_stage(out),activated=reached(out,'activated'))

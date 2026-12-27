@@ -1,0 +1,788 @@
+{
+  "version": 1,
+  "reader": "a3a8815b9023f46141fb2af225863675f317023649a4736d5c482b03f719bf91",
+  "cases": [
+    {
+      "key": "base",
+      "join": "downstream",
+      "status": "verified",
+      "reserve_L": 840.9885611459613,
+      "reserve_from_1800_L": 330.6263797953725,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": true,
+      "reasons": [],
+      "signed_extra_L": 146.60166348330668,
+      "silent_s": 1065,
+      "qualifying_s": 1630,
+      "recovery": "confirmed",
+      "warning": "early",
+      "study": "unknown"
+    },
+    {
+      "key": "capacity_m3_8",
+      "join": "downstream",
+      "status": "verified",
+      "reserve_L": 2078.5804384201765,
+      "reserve_from_1800_L": 511.1279470100999,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": true,
+      "reasons": [],
+      "signed_extra_L": 225.9327923320233,
+      "silent_s": 1085,
+      "qualifying_s": 1670,
+      "recovery": "confirmed",
+      "warning": "early",
+      "study": "unknown"
+    },
+    {
+      "key": "capacity_m3_16",
+      "join": "downstream",
+      "status": "verified",
+      "reserve_L": 0.3513328619301319,
+      "reserve_from_1800_L": 0.0613170824944973,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": true,
+      "reasons": [],
+      "signed_extra_L": 77.22447054460636,
+      "silent_s": 953,
+      "qualifying_s": 1350,
+      "recovery": "confirmed",
+      "warning": "early",
+      "study": "unknown"
+    },
+    {
+      "key": "demand_lps_2",
+      "join": "downstream",
+      "status": "verified",
+      "reserve_L": 0.0,
+      "reserve_from_1800_L": 0.0,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "NO_EVENTS"
+      ],
+      "signed_extra_L": 1.791864633e-05,
+      "silent_s": 0,
+      "qualifying_s": 0,
+      "recovery": "no_incremental_shortage",
+      "warning": "no_incremental_shortage",
+      "study": "unknown"
+    },
+    {
+      "key": "demand_lps_6",
+      "join": "downstream",
+      "status": "verified",
+      "reserve_L": 4507.119148675352,
+      "reserve_from_1800_L": 2311.2257812023163,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": true,
+      "reasons": [],
+      "signed_extra_L": 713.4752631373703,
+      "silent_s": 1883,
+      "qualifying_s": 2840,
+      "recovery": "right_censored",
+      "warning": "early",
+      "study": "unknown"
+    },
+    {
+      "key": "base",
+      "join": "upstream",
+      "status": "verified",
+      "reserve_L": 675.3545358069241,
+      "reserve_from_1800_L": 174.41693520918489,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": true,
+      "reasons": [],
+      "signed_extra_L": 158.78527662716797,
+      "silent_s": 1144,
+      "qualifying_s": 1720,
+      "recovery": "confirmed",
+      "warning": "early",
+      "study": "unknown"
+    },
+    {
+      "key": "capacity_m3_8",
+      "join": "upstream",
+      "status": "verified",
+      "reserve_L": 1924.9426659227465,
+      "reserve_from_1800_L": 381.71137669991003,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": true,
+      "reasons": [],
+      "signed_extra_L": 239.84718226827673,
+      "silent_s": 1149,
+      "qualifying_s": 1750,
+      "recovery": "confirmed",
+      "warning": "early",
+      "study": "unknown"
+    },
+    {
+      "key": "capacity_m3_16",
+      "join": "upstream",
+      "status": "verified",
+      "reserve_L": 0.28459372371435165,
+      "reserve_from_1800_L": 0.0,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": true,
+      "reasons": [],
+      "signed_extra_L": 77.22840631380669,
+      "silent_s": 953,
+      "qualifying_s": 1350,
+      "recovery": "confirmed",
+      "warning": "early",
+      "study": "unknown"
+    },
+    {
+      "key": "demand_lps_2",
+      "join": "upstream",
+      "status": "verified",
+      "reserve_L": 0.0,
+      "reserve_from_1800_L": 0.0,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "NO_EVENTS"
+      ],
+      "signed_extra_L": 1.791864633e-05,
+      "silent_s": 0,
+      "qualifying_s": 0,
+      "recovery": "no_incremental_shortage",
+      "warning": "no_incremental_shortage",
+      "study": "unknown"
+    },
+    {
+      "key": "demand_lps_6",
+      "join": "upstream",
+      "status": "verified",
+      "reserve_L": 4113.283946678042,
+      "reserve_from_1800_L": 1956.4549290053546,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": true,
+      "reasons": [],
+      "signed_extra_L": 773.5352408327162,
+      "silent_s": 1855,
+      "qualifying_s": 2840,
+      "recovery": "right_censored",
+      "warning": "early",
+      "study": "unknown"
+    },
+    {
+      "key": "base",
+      "join": "downstream",
+      "status": "verified",
+      "reserve_L": 1029.1603934243321,
+      "reserve_from_1800_L": 405.6815007403493,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "OCCUPANCY"
+      ],
+      "signed_extra_L": 172.27869149863716,
+      "silent_s": 0,
+      "qualifying_s": 1780,
+      "recovery": "confirmed",
+      "warning": "early",
+      "study": "translated"
+    },
+    {
+      "key": "capacity_m3_8",
+      "join": "downstream",
+      "status": "verified",
+      "reserve_L": 2286.0377986356616,
+      "reserve_from_1800_L": 573.9397252500057,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "OCCUPANCY"
+      ],
+      "signed_extra_L": 254.62453873880204,
+      "silent_s": 0,
+      "qualifying_s": 1780,
+      "recovery": "confirmed",
+      "warning": "early",
+      "study": "translated"
+    },
+    {
+      "key": "capacity_m3_16",
+      "join": "downstream",
+      "status": "verified",
+      "reserve_L": 81.9913169965148,
+      "reserve_from_1800_L": 47.811360854655504,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "OCCUPANCY"
+      ],
+      "signed_extra_L": 102.32575662702322,
+      "silent_s": 0,
+      "qualifying_s": 1590,
+      "recovery": "confirmed",
+      "warning": "early",
+      "study": "translated"
+    },
+    {
+      "key": "base",
+      "join": "upstream",
+      "status": "verified",
+      "reserve_L": 847.3962568100542,
+      "reserve_from_1800_L": 235.34053023718297,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "OCCUPANCY"
+      ],
+      "signed_extra_L": 187.46014734253282,
+      "silent_s": 0,
+      "qualifying_s": 1890,
+      "recovery": "confirmed",
+      "warning": "early",
+      "study": "translated"
+    },
+    {
+      "key": "capacity_m3_8",
+      "join": "upstream",
+      "status": "withheld",
+      "reserve_L": 2124.5962689557855,
+      "reserve_from_1800_L": 438.88108177872346,
+      "reverse": [
+        [
+          2106,
+          2,
+          -0.00010683184518711641
+        ]
+      ],
+      "decisions": 0,
+      "eligible": false,
+      "reasons": {
+        "reference": {
+          "producer": [],
+          "reader": []
+        },
+        "case": {
+          "producer": [
+            "BACKFLOW"
+          ],
+          "reader": [
+            "BACKFLOW"
+          ]
+        }
+      },
+      "study": "translated"
+    },
+    {
+      "key": "capacity_m3_16",
+      "join": "upstream",
+      "status": "verified",
+      "reserve_L": 33.494802851229906,
+      "reserve_from_1800_L": 0.0,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "OCCUPANCY"
+      ],
+      "signed_extra_L": 105.69659046784044,
+      "silent_s": 0,
+      "qualifying_s": 1620,
+      "recovery": "confirmed",
+      "warning": "early",
+      "study": "translated"
+    },
+    {
+      "key": "base",
+      "join": "downstream",
+      "status": "verified",
+      "reserve_L": 0.0,
+      "reserve_from_1800_L": 0.0,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "NO_EVENTS"
+      ],
+      "signed_extra_L": 0.0,
+      "silent_s": 0,
+      "qualifying_s": 0,
+      "recovery": "no_incremental_shortage",
+      "warning": "no_incremental_shortage",
+      "study": "neutral"
+    },
+    {
+      "key": "capacity_m3_8",
+      "join": "downstream",
+      "status": "verified",
+      "reserve_L": 0.0,
+      "reserve_from_1800_L": 0.0,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "NO_EVENTS"
+      ],
+      "signed_extra_L": 0.0,
+      "silent_s": 0,
+      "qualifying_s": 0,
+      "recovery": "no_incremental_shortage",
+      "warning": "no_incremental_shortage",
+      "study": "neutral"
+    },
+    {
+      "key": "capacity_m3_16",
+      "join": "downstream",
+      "status": "verified",
+      "reserve_L": 0.0,
+      "reserve_from_1800_L": 0.0,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "NO_EVENTS"
+      ],
+      "signed_extra_L": 0.0,
+      "silent_s": 0,
+      "qualifying_s": 0,
+      "recovery": "no_incremental_shortage",
+      "warning": "no_incremental_shortage",
+      "study": "neutral"
+    },
+    {
+      "key": "base",
+      "join": "upstream",
+      "status": "verified",
+      "reserve_L": 0.0,
+      "reserve_from_1800_L": 0.0,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "NO_EVENTS"
+      ],
+      "signed_extra_L": 0.0,
+      "silent_s": 0,
+      "qualifying_s": 0,
+      "recovery": "no_incremental_shortage",
+      "warning": "no_incremental_shortage",
+      "study": "neutral"
+    },
+    {
+      "key": "capacity_m3_8",
+      "join": "upstream",
+      "status": "verified",
+      "reserve_L": 0.0,
+      "reserve_from_1800_L": 0.0,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "NO_EVENTS"
+      ],
+      "signed_extra_L": 0.0,
+      "silent_s": 0,
+      "qualifying_s": 0,
+      "recovery": "no_incremental_shortage",
+      "warning": "no_incremental_shortage",
+      "study": "neutral"
+    },
+    {
+      "key": "capacity_m3_16",
+      "join": "upstream",
+      "status": "verified",
+      "reserve_L": 0.0,
+      "reserve_from_1800_L": 0.0,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "NO_EVENTS"
+      ],
+      "signed_extra_L": 0.0,
+      "silent_s": 0,
+      "qualifying_s": 0,
+      "recovery": "no_incremental_shortage",
+      "warning": "no_incremental_shortage",
+      "study": "neutral"
+    },
+    {
+      "key": "base",
+      "join": "downstream",
+      "status": "verified",
+      "reserve_L": 0.0,
+      "reserve_from_1800_L": 0.0,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "NO_EVENTS"
+      ],
+      "signed_extra_L": 4.000136489e-05,
+      "silent_s": 0,
+      "qualifying_s": 0,
+      "recovery": "no_incremental_shortage",
+      "warning": "no_incremental_shortage",
+      "study": "low"
+    },
+    {
+      "key": "base",
+      "join": "upstream",
+      "status": "verified",
+      "reserve_L": 0.0,
+      "reserve_from_1800_L": 0.0,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": false,
+      "reasons": [
+        "NO_EVENTS"
+      ],
+      "signed_extra_L": 4.000136489e-05,
+      "silent_s": 0,
+      "qualifying_s": 0,
+      "recovery": "no_incremental_shortage",
+      "warning": "no_incremental_shortage",
+      "study": "low"
+    },
+    {
+      "key": "base",
+      "join": "downstream",
+      "status": "verified",
+      "reserve_L": 1383.4918269440532,
+      "reserve_from_1800_L": 437.7442620769143,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": true,
+      "reasons": [],
+      "signed_extra_L": 178.2532737031579,
+      "silent_s": 1066,
+      "qualifying_s": 1640,
+      "recovery": "confirmed",
+      "warning": "early",
+      "study": "middle"
+    },
+    {
+      "key": "base",
+      "join": "upstream",
+      "status": "verified",
+      "reserve_L": 1218.7686845473945,
+      "reserve_from_1800_L": 289.2531083263457,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": true,
+      "reasons": [],
+      "signed_extra_L": 191.2245105881244,
+      "silent_s": 1143,
+      "qualifying_s": 1730,
+      "recovery": "confirmed",
+      "warning": "early",
+      "study": "middle"
+    },
+    {
+      "key": "base",
+      "join": "downstream",
+      "status": "verified",
+      "reserve_L": 5095.9643101245165,
+      "reserve_from_1800_L": 2279.572756409645,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": true,
+      "reasons": [],
+      "signed_extra_L": 757.8874504300044,
+      "silent_s": 1959,
+      "qualifying_s": 2920,
+      "recovery": "right_censored",
+      "warning": "early",
+      "study": "high"
+    },
+    {
+      "key": "base",
+      "join": "upstream",
+      "status": "verified",
+      "reserve_L": 4735.866339189932,
+      "reserve_from_1800_L": 1966.9915100317448,
+      "reverse": [],
+      "decisions": 7080,
+      "eligible": true,
+      "reasons": [],
+      "signed_extra_L": 822.6248867916153,
+      "silent_s": 1929,
+      "qualifying_s": 2920,
+      "recovery": "right_censored",
+      "warning": "early",
+      "study": "high"
+    }
+  ],
+  "controls": [
+    {
+      "max_stock_delta_m3": 2.1457672119140625e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "unknown",
+      "key": "base",
+      "arm": "reference"
+    },
+    {
+      "max_stock_delta_m3": 1.430511474609375e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "unknown",
+      "key": "capacity_m3_8",
+      "arm": "reference"
+    },
+    {
+      "max_stock_delta_m3": 2.86102294921875e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "unknown",
+      "key": "capacity_m3_16",
+      "arm": "reference"
+    },
+    {
+      "max_stock_delta_m3": 3.5762786865234375e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "unknown",
+      "key": "demand_lps_2",
+      "arm": "reference"
+    },
+    {
+      "max_stock_delta_m3": 2.1457672119140625e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [
+        916,
+        946,
+        1060,
+        1090,
+        1132,
+        1162,
+        1401,
+        1431,
+        1435,
+        1465,
+        1488,
+        1518,
+        1522,
+        1552,
+        1575,
+        1605,
+        1609,
+        1639
+      ],
+      "drop_threshold_L": 60.0,
+      "margin_mL": [
+        [
+          2.088546752931908,
+          -0.057220458982154554
+        ],
+        [
+          -0.057220458982154554,
+          2.088546752931908
+        ],
+        [
+          2.088546752931908,
+          -0.057220458982154554
+        ],
+        [
+          -0.057220458982154554,
+          2.088546752931908
+        ],
+        [
+          1.3732910156272204,
+          -0.057220458982154554
+        ],
+        [
+          -0.057220458982154554,
+          1.3732910156272204
+        ],
+        [
+          1.3732910156272204,
+          -0.057220458982154554
+        ],
+        [
+          -0.057220458982154554,
+          1.3732910156272204
+        ],
+        [
+          1.3732910156272204,
+          -0.057220458982154554
+        ],
+        [
+          -0.057220458982154554,
+          1.3732910156272204
+        ],
+        [
+          2.088546752931908,
+          -0.057220458982154554
+        ],
+        [
+          -0.057220458982154554,
+          2.088546752931908
+        ],
+        [
+          2.088546752931908,
+          -0.057220458982154554
+        ],
+        [
+          -0.772476196286842,
+          1.3732910156272204
+        ],
+        [
+          1.3732910156272204,
+          -0.057220458982154554
+        ],
+        [
+          -0.057220458982154554,
+          1.3732910156272204
+        ],
+        [
+          1.3732910156272204,
+          -0.057220458982154554
+        ],
+        [
+          -0.057220458982154554,
+          1.3732910156272204
+        ]
+      ],
+      "positive_seconds": [
+        116,
+        116
+      ],
+      "study": "unknown",
+      "key": "demand_lps_2",
+      "arm": "case"
+    },
+    {
+      "max_stock_delta_m3": 2.1457672119140625e-06,
+      "max_flow_delta_m3_s": 9.31322575e-10,
+      "changes": [],
+      "study": "unknown",
+      "key": "demand_lps_6",
+      "arm": "reference"
+    },
+    {
+      "max_stock_delta_m3": 2.1457672119140625e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "translated",
+      "key": "base",
+      "arm": "reference"
+    },
+    {
+      "max_stock_delta_m3": 1.430511474609375e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": null,
+      "study": "translated",
+      "key": "capacity_m3_8",
+      "arm": "reference"
+    },
+    {
+      "max_stock_delta_m3": 2.86102294921875e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "translated",
+      "key": "capacity_m3_16",
+      "arm": "reference"
+    },
+    {
+      "max_stock_delta_m3": 2.1457672119140625e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "neutral",
+      "key": "base",
+      "arm": "reference"
+    },
+    {
+      "max_stock_delta_m3": 2.1457672119140625e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "neutral",
+      "key": "base",
+      "arm": "case"
+    },
+    {
+      "max_stock_delta_m3": 1.430511474609375e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "neutral",
+      "key": "capacity_m3_8",
+      "arm": "reference"
+    },
+    {
+      "max_stock_delta_m3": 1.430511474609375e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "neutral",
+      "key": "capacity_m3_8",
+      "arm": "case"
+    },
+    {
+      "max_stock_delta_m3": 2.86102294921875e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "neutral",
+      "key": "capacity_m3_16",
+      "arm": "reference"
+    },
+    {
+      "max_stock_delta_m3": 2.86102294921875e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "neutral",
+      "key": "capacity_m3_16",
+      "arm": "case"
+    },
+    {
+      "max_stock_delta_m3": 1.7881393432617188e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "low",
+      "key": "base",
+      "arm": "reference"
+    },
+    {
+      "max_stock_delta_m3": 2.9802322387695312e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "low",
+      "key": "base",
+      "arm": "case"
+    },
+    {
+      "max_stock_delta_m3": 1.7881393432617188e-06,
+      "max_flow_delta_m3_s": 0.0,
+      "changes": [],
+      "study": "middle",
+      "key": "base",
+      "arm": "reference"
+    },
+    {
+      "max_stock_delta_m3": 1.7881393432617188e-06,
+      "max_flow_delta_m3_s": 4.65661288e-10,
+      "changes": [],
+      "study": "high",
+      "key": "base",
+      "arm": "reference"
+    }
+  ],
+  "prior_exact_files": 110,
+  "repeat_exact_files": 334,
+  "water_decisions": 191160,
+  "robot_witness_late": [
+    0,
+    1
+  ],
+  "robot_decisions": 618,
+  "formal_rank": null,
+  "admitted": false
+}

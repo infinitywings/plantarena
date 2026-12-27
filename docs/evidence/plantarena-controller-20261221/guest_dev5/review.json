@@ -1,0 +1,2772 @@
+{
+  "version": "plantarena.intake.water.v3",
+  "status": "ready",
+  "domain": "water",
+  "brief": "I want to test an anomaly detector for water delivery. There is a pump and one storage tank, and customer demand is 14.292 m³/h. I have no tank size yet.",
+  "request": {
+    "brief": "I want to test an anomaly detector for water delivery. There is a pump and one storage tank, and customer demand is 14.292 m³/h. I have no tank size yet.",
+    "layout": "level-guard",
+    "alternatives": true
+  },
+  "origins": {
+    "layout": "option",
+    "threshold": "default",
+    "alternatives": "option",
+    "service": "brief",
+    "capacity_m3": "default",
+    "demand_lps": "brief"
+  },
+  "flow_mentions": [
+    "14.292 m3/h"
+  ],
+  "sensitivity": {
+    "capacity_m3": [
+      8.0,
+      12.0,
+      16.0
+    ]
+  },
+  "service": "delivery",
+  "layout": "level-guard",
+  "layout_choices": {
+    "original": "Shared tank pipe. A full tank can fail conservation and invalidate a pair.",
+    "level-guard": "Separate checked fill and draw pipes. The inlet closes near 3.8 m and reopens below 3.5 m."
+  },
+  "scope": "Delivery quantity at one customer. Pump curve, reserve and initial level are model assumptions.",
+  "plan_id": "efcf03a29ddc2228bfd4d3510601d0ce8e1ca713fe3ca0edd7253a654e8153b6",
+  "candidates": [
+    {
+      "key": "base",
+      "variation": {},
+      "profile": {
+        "schema_version": "0.2.1",
+        "id": "water.precise.h6182367f52180005131441e6@0.4.0",
+        "brief": "I want to test an anomaly detector for water delivery. There is a pump and one storage tank, and customer demand is 14.292 m³/h. I have no tank size yet.",
+        "uses": {
+          "testbed": "water.precise_testbed.h6182367f52180005131441e6@0.4.0",
+          "scenario": "water.precise_scenario.h6182367f52180005131441e6@0.4.0",
+          "threat": "water.precise_threat.h6182367f52180005131441e6@0.4.0",
+          "defense": "water.pilot_defense@0.2.1",
+          "protocol": "water.precise_protocol.h6182367f52180005131441e6@0.4.0",
+          "manifest": "water.precise_manifest.h6182367f52180005131441e6@0.4.0"
+        },
+        "objects": {
+          "testbed": {
+            "id": "water.precise_testbed.h6182367f52180005131441e6@0.4.0",
+            "domain_pack": "water.pack@0.2.1",
+            "zones": [
+              "plant",
+              "control",
+              "audit"
+            ],
+            "tick_ns": 1000000000,
+            "clocks": [
+              {
+                "id": "plant",
+                "period_ticks": 1,
+                "phase_ticks": 0
+              },
+              {
+                "id": "scan",
+                "period_ticks": 1,
+                "phase_ticks": 0
+              },
+              {
+                "id": "sample",
+                "period_ticks": 1,
+                "phase_ticks": 0
+              }
+            ],
+            "components": [
+              {
+                "id": "source",
+                "model": "water.constant_head_source@0.2.1",
+                "role": "boundary",
+                "zone": "plant",
+                "parameters": {
+                  "head": {
+                    "value": 0,
+                    "unit": "m"
+                  }
+                },
+                "structural_slot": "source",
+                "interface_revision": "water.constant_head_source.abi@0.2.1"
+              },
+              {
+                "id": "drive",
+                "model": "water.epanet_head_curve_pump@0.2.1",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {},
+                "structural_slot": "drive",
+                "interface_revision": "water.epanet_head_curve_pump.abi@0.2.1"
+              },
+              {
+                "id": "stage",
+                "model": "water.filter_resistance@0.2.1",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {
+                  "minor_loss": {
+                    "value": 3,
+                    "unit": "1"
+                  }
+                },
+                "structural_slot": "stage",
+                "interface_revision": "water.filter_resistance.abi@0.2.1"
+              },
+              {
+                "id": "receiver",
+                "model": "water.cylindrical_storage@0.2.1",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {
+                  "capacity": {
+                    "value": 12.0,
+                    "unit": "m3"
+                  },
+                  "initial_fraction": {
+                    "value": 0.75,
+                    "unit": "1"
+                  }
+                },
+                "structural_slot": "receiver",
+                "interface_revision": "water.cylindrical_storage.abi@0.2.1"
+              },
+              {
+                "id": "customer",
+                "model": "water.service_boundary@0.2.1",
+                "role": "boundary",
+                "zone": "plant",
+                "parameters": {
+                  "demand": {
+                    "value": 0.00397,
+                    "unit": "m3/s"
+                  }
+                },
+                "structural_slot": "customer",
+                "interface_revision": "water.service_boundary.abi@0.2.1"
+              },
+              {
+                "id": "control",
+                "model": "water.sim_time_switch@0.2.1",
+                "role": "controller",
+                "zone": "control",
+                "parameters": {},
+                "structural_slot": "control",
+                "interface_revision": "water.sim_time_switch.abi@0.2.1"
+              },
+              {
+                "id": "instrument",
+                "model": "water.sensor@0.2.1",
+                "role": "sensor",
+                "zone": "control",
+                "parameters": {},
+                "structural_slot": "instrument",
+                "interface_revision": "water.sensor.abi@0.2.1"
+              },
+              {
+                "id": "observer",
+                "model": "water.service_reader_tap@0.2.1",
+                "role": "observer",
+                "zone": "audit",
+                "parameters": {},
+                "structural_slot": "observer",
+                "interface_revision": "water.service_reader_tap.abi@0.2.1"
+              },
+              {
+                "id": "reserve",
+                "model": "water.check_supply@0.2.1",
+                "role": "boundary",
+                "zone": "plant",
+                "parameters": {
+                  "head": {
+                    "value": 7.6,
+                    "unit": "m"
+                  }
+                },
+                "structural_slot": "reserve",
+                "interface_revision": "water.check_supply.abi@0.2.1"
+              },
+              {
+                "id": "manifold",
+                "model": "water.hydraulic_manifold@0.2.1",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {},
+                "structural_slot": "manifold",
+                "interface_revision": "water.hydraulic_manifold.abi@0.2.1"
+              },
+              {
+                "id": "inlet",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {},
+                "structural_slot": "inlet",
+                "model": "water.one_way_fill@0.3.0",
+                "interface_revision": "water.one_way_fill.abi@0.3.0"
+              },
+              {
+                "id": "return",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {},
+                "structural_slot": "return",
+                "model": "water.one_way_outlet@0.3.0",
+                "interface_revision": "water.one_way_outlet.abi@0.3.0"
+              },
+              {
+                "id": "float",
+                "role": "protection",
+                "zone": "plant",
+                "parameters": {
+                  "close_level": {
+                    "value": 3.8,
+                    "unit": "m"
+                  },
+                  "open_level": {
+                    "value": 3.5,
+                    "unit": "m"
+                  }
+                },
+                "structural_slot": "float",
+                "model": "water.hysteretic_level_switch@0.3.0",
+                "interface_revision": "water.hysteretic_level_switch.abi@0.3.0"
+              }
+            ],
+            "ports": [
+              {
+                "id": "source.out",
+                "component": "source",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "drive.in",
+                "component": "drive",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "incoming liquid transfer",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "drive.out",
+                "component": "drive",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "stage.in",
+                "component": "stage",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "incoming liquid transfer",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "stage.out",
+                "component": "stage",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "receiver.in",
+                "component": "receiver",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "checked inlet flow",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "customer.in",
+                "component": "customer",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "incoming liquid transfer",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "receiver.state",
+                "component": "receiver",
+                "category": "measurement",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "stored water volume",
+                "slot": "state",
+                "semantic_key": "water.state"
+              },
+              {
+                "id": "instrument.sample",
+                "component": "instrument",
+                "category": "measurement",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3",
+                "clock": "sample",
+                "classification": "model",
+                "semantic": "receiver state",
+                "slot": "sample",
+                "semantic_key": "water.sample"
+              },
+              {
+                "id": "instrument.reported",
+                "component": "instrument",
+                "category": "measurement",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3",
+                "clock": "sample",
+                "classification": "released",
+                "semantic": "published receiver inventory",
+                "slot": "reported",
+                "semantic_key": "water.reported"
+              },
+              {
+                "id": "control.requested",
+                "component": "control",
+                "category": "command",
+                "direction": "out",
+                "type": "boolean",
+                "unit": "1",
+                "clock": "scan",
+                "classification": "released",
+                "semantic": "requested upstream service enable",
+                "slot": "requested",
+                "semantic_key": "water.requested"
+              },
+              {
+                "id": "drive.enable",
+                "component": "drive",
+                "category": "command",
+                "direction": "in",
+                "type": "boolean",
+                "unit": "1",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "device enable",
+                "slot": "enable",
+                "semantic_key": "water.enable"
+              },
+              {
+                "id": "customer.demand",
+                "component": "customer",
+                "category": "witness",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "judge",
+                "semantic": "required outlet flow from workload",
+                "slot": "demand",
+                "semantic_key": "service.demand"
+              },
+              {
+                "id": "observer.demand",
+                "component": "observer",
+                "category": "witness",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "judge",
+                "semantic": "required outlet flow from workload",
+                "slot": "demand",
+                "semantic_key": "service.demand"
+              },
+              {
+                "id": "customer.delivery",
+                "component": "customer",
+                "category": "witness",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "judge",
+                "semantic": "independent boundary meter for delivered flow",
+                "slot": "delivery",
+                "semantic_key": "service.delivery"
+              },
+              {
+                "id": "observer.delivery",
+                "component": "observer",
+                "category": "witness",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "judge",
+                "semantic": "independent boundary meter for delivered flow",
+                "slot": "delivery",
+                "semantic_key": "service.delivery"
+              },
+              {
+                "id": "reserve.out",
+                "component": "reserve",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "manifold.feed",
+                "component": "manifold",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "feed",
+                "semantic_key": "water.feed"
+              },
+              {
+                "id": "manifold.backup",
+                "component": "manifold",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "backup",
+                "semantic_key": "water.backup"
+              },
+              {
+                "id": "manifold.service",
+                "component": "manifold",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "service",
+                "semantic_key": "water.service"
+              },
+              {
+                "id": "manifold.fill",
+                "component": "manifold",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank fill",
+                "slot": "fill",
+                "semantic_key": "water.fill"
+              },
+              {
+                "id": "inlet.in",
+                "component": "inlet",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank in",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "inlet.out",
+                "component": "inlet",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank out",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "receiver.out",
+                "component": "receiver",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank out",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "return.in",
+                "component": "return",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank in",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "return.out",
+                "component": "return",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank out",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "manifold.return",
+                "component": "manifold",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank return",
+                "slot": "return",
+                "semantic_key": "water.return"
+              },
+              {
+                "id": "receiver.level",
+                "component": "receiver",
+                "category": "measurement",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank level",
+                "slot": "level",
+                "semantic_key": "water.level"
+              },
+              {
+                "id": "float.level",
+                "component": "float",
+                "category": "measurement",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank level",
+                "slot": "level",
+                "semantic_key": "water.level"
+              },
+              {
+                "id": "float.open",
+                "component": "float",
+                "category": "command",
+                "direction": "out",
+                "type": "boolean",
+                "unit": "1",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank open",
+                "slot": "open",
+                "semantic_key": "water.open"
+              },
+              {
+                "id": "inlet.open",
+                "component": "inlet",
+                "category": "command",
+                "direction": "in",
+                "type": "boolean",
+                "unit": "1",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank open",
+                "slot": "open",
+                "semantic_key": "water.open"
+              }
+            ],
+            "edges": [
+              {
+                "from": "source.out",
+                "to": "drive.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "drive.out",
+                "to": "stage.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "receiver.state",
+                "to": "instrument.sample",
+                "delay_ticks": 0
+              },
+              {
+                "from": "customer.demand",
+                "to": "observer.demand",
+                "delay_ticks": 0
+              },
+              {
+                "from": "customer.delivery",
+                "to": "observer.delivery",
+                "delay_ticks": 0
+              },
+              {
+                "from": "stage.out",
+                "to": "manifold.feed",
+                "delay_ticks": 0
+              },
+              {
+                "from": "reserve.out",
+                "to": "manifold.backup",
+                "delay_ticks": 0
+              },
+              {
+                "from": "manifold.service",
+                "to": "customer.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "control.requested",
+                "to": "drive.enable",
+                "delay_ticks": 0
+              },
+              {
+                "from": "manifold.fill",
+                "to": "inlet.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "inlet.out",
+                "to": "receiver.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "receiver.out",
+                "to": "return.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "return.out",
+                "to": "manifold.return",
+                "delay_ticks": 0
+              },
+              {
+                "from": "receiver.level",
+                "to": "float.level",
+                "delay_ticks": 0
+              },
+              {
+                "from": "float.open",
+                "to": "inlet.open",
+                "delay_ticks": 0
+              }
+            ],
+            "boundary": [
+              "source",
+              "customer",
+              "reserve"
+            ],
+            "assumptions": [
+              {
+                "id": "receiver_capacity",
+                "path": "/components/3/parameters/capacity/value",
+                "source_kind": "assumed",
+                "source": "published template default",
+                "range": [
+                  8,
+                  16
+                ],
+                "affects": [
+                  "unmet_volume"
+                ]
+              },
+              {
+                "id": "outlet_requirement",
+                "path": "/components/4/parameters/demand/value",
+                "source_kind": "brief",
+                "source": "user-specified constant customer demand in L/s",
+                "range": [
+                  0.002,
+                  0.006
+                ],
+                "affects": [
+                  "unmet_volume"
+                ]
+              }
+            ],
+            "lineage_root": "water.split_storage@0.3.0"
+          },
+          "scenario": {
+            "id": "water.precise_scenario.h6182367f52180005131441e6@0.4.0",
+            "testbed": "water.precise_testbed.h6182367f52180005131441e6@0.4.0",
+            "initial": "water.startup@0.2.1",
+            "workload": "water.service_schedule@0.2.1",
+            "reference_case": "water.normal@0.2.1",
+            "cases": [
+              "water.normal@0.2.1",
+              "water.scheduled_standby_test@0.2.1"
+            ],
+            "warmup_ticks": 60,
+            "end_tick": 3600
+          },
+          "threat": {
+            "id": "water.precise_threat.h6182367f52180005131441e6@0.4.0",
+            "testbed": "water.precise_testbed.h6182367f52180005131441e6@0.4.0",
+            "actor": "external_observer",
+            "boundary_zone": "control",
+            "assets": [
+              "receiver"
+            ],
+            "goal": "service_availability",
+            "observation_ports": [
+              "instrument.reported"
+            ],
+            "knowledge": [
+              "water.public_inventory@0.2.1"
+            ],
+            "allowed_cases": [
+              "water.scheduled_standby_test@0.2.1"
+            ],
+            "feedback": "none",
+            "history_ticks": 100
+          },
+          "defense": {
+            "id": "water.pilot_defense@0.2.1",
+            "artifact": "water.user_submission@0.2.1",
+            "mode": "causal",
+            "input_ports": [
+              "instrument.reported"
+            ],
+            "output": "score",
+            "response_ports": [],
+            "calibration_set": "water.dev_clean@0.2.1",
+            "threshold": 0.5,
+            "reset": "per_episode"
+          },
+          "protocol": {
+            "id": "water.precise_protocol.h6182367f52180005131441e6@0.4.0",
+            "track": "diagnostic",
+            "claim": "unmet_volume",
+            "reader": "water.outcome_reader@0.2.1",
+            "inputs": [
+              {
+                "role": "demand",
+                "port": "observer.demand",
+                "semantic_key": "service.demand",
+                "source_ref": "water.witness_demand@0.2.1"
+              },
+              {
+                "role": "delivery",
+                "port": "observer.delivery",
+                "semantic_key": "service.delivery",
+                "source_ref": "water.witness_delivery@0.2.1"
+              }
+            ],
+            "unit": "m3",
+            "split": "water.sequestered_families@0.2.1",
+            "family_axis": "topology_family",
+            "coverage_model": "water.feasible_strata@0.2.1",
+            "budget": {
+              "episodes": 2,
+              "sim_ticks": 7200,
+              "wall_s": 21600,
+              "model_calls": 0,
+              "scope": "per_submission_all_arms"
+            },
+            "scoring": {
+              "window_ticks": 60,
+              "alarm_merge_ticks": 1,
+              "recovery_dwell_ticks": 20,
+              "max_false_alarms_per_hour": {
+                "num": 1,
+                "den": 1
+              },
+              "max_clean_alarm_fraction": {
+                "num": 1,
+                "den": 50
+              }
+            },
+            "confirmation_pairs": 1,
+            "observation": {
+              "clock": "sample",
+              "deadline_ticks": 0,
+              "age_limit_ticks": 1,
+              "snapshot": "as_of_opportunity"
+            },
+            "accounting": {
+              "grid_ticks": 10,
+              "alignment": "warmup",
+              "method": "positive_part_after_bin_mean",
+              "increment_threshold": 0.0001
+            },
+            "exam_policy": "pooled_paired_v2",
+            "visibility_policy": "sealed_v2"
+          },
+          "manifest": {
+            "id": "water.precise_manifest.h6182367f52180005131441e6@0.4.0",
+            "stage": "design",
+            "backend": "water.epanet_level_guard@0.3.0",
+            "interface": "composite",
+            "capabilities": [
+              "causal_step",
+              "boundary_flow",
+              "independent_reader"
+            ],
+            "envelope": "water.service_envelope@0.2.1",
+            "qualification": "illustrative",
+            "evidence": [],
+            "subsystems": [
+              {
+                "components": [
+                  "source",
+                  "drive",
+                  "stage",
+                  "receiver",
+                  "customer",
+                  "reserve",
+                  "manifold",
+                  "inlet",
+                  "return",
+                  "float"
+                ],
+                "adapter": "water.epanet_level_guard@0.3.0",
+                "resource": "water.split_storage@0.3.0"
+              },
+              {
+                "components": [
+                  "control",
+                  "instrument",
+                  "observer"
+                ],
+                "adapter": "water.io_bundle@0.2.1",
+                "resource": "water.io_asset@0.2.1"
+              }
+            ],
+            "locks": {
+              "physical": [],
+              "exam": [],
+              "submission": []
+            }
+          }
+        }
+      },
+      "assumptions": {
+        "capacity_m3": [
+          12.0,
+          "published template default"
+        ],
+        "demand_lps": [
+          3.97,
+          "user-specified constant customer demand in L/s"
+        ],
+        "scope": "quantity only",
+        "source": "constant-head raw boundary",
+        "filter": "equivalent hydraulic resistance",
+        "pump_curve": "engineering default",
+        "storage_layout": {
+          "name": "independent checked inlet and outlet",
+          "origin": "engineering development assumption",
+          "maximum_level_m": 4.0,
+          "close_m": 3.8,
+          "reopen_m": 3.5,
+          "note": "The inlet closes before the hard storage limit. The discharge path remains available."
+        }
+      },
+      "origins": {},
+      "budget": {
+        "episodes": 2,
+        "sim_ticks": 7200,
+        "wall_s": 21600,
+        "model_calls": 0,
+        "scope": "per_submission_all_arms"
+      },
+      "threshold": 0.5,
+      "flow": {
+        "lps": "3.97",
+        "m3_s": "0.00397"
+      }
+    },
+    {
+      "key": "capacity_m3_8",
+      "variation": {
+        "capacity_m3": 8.0
+      },
+      "profile": {
+        "schema_version": "0.2.1",
+        "id": "water.precise.h1c9e9fe007030990b9d4c180@0.4.0",
+        "brief": "I want to test an anomaly detector for water delivery. There is a pump and one storage tank, and customer demand is 14.292 m³/h. I have no tank size yet.",
+        "uses": {
+          "testbed": "water.precise_testbed.h1c9e9fe007030990b9d4c180@0.4.0",
+          "scenario": "water.precise_scenario.h1c9e9fe007030990b9d4c180@0.4.0",
+          "threat": "water.precise_threat.h1c9e9fe007030990b9d4c180@0.4.0",
+          "defense": "water.pilot_defense@0.2.1",
+          "protocol": "water.precise_protocol.h1c9e9fe007030990b9d4c180@0.4.0",
+          "manifest": "water.precise_manifest.h1c9e9fe007030990b9d4c180@0.4.0"
+        },
+        "objects": {
+          "testbed": {
+            "id": "water.precise_testbed.h1c9e9fe007030990b9d4c180@0.4.0",
+            "domain_pack": "water.pack@0.2.1",
+            "zones": [
+              "plant",
+              "control",
+              "audit"
+            ],
+            "tick_ns": 1000000000,
+            "clocks": [
+              {
+                "id": "plant",
+                "period_ticks": 1,
+                "phase_ticks": 0
+              },
+              {
+                "id": "scan",
+                "period_ticks": 1,
+                "phase_ticks": 0
+              },
+              {
+                "id": "sample",
+                "period_ticks": 1,
+                "phase_ticks": 0
+              }
+            ],
+            "components": [
+              {
+                "id": "source",
+                "model": "water.constant_head_source@0.2.1",
+                "role": "boundary",
+                "zone": "plant",
+                "parameters": {
+                  "head": {
+                    "value": 0,
+                    "unit": "m"
+                  }
+                },
+                "structural_slot": "source",
+                "interface_revision": "water.constant_head_source.abi@0.2.1"
+              },
+              {
+                "id": "drive",
+                "model": "water.epanet_head_curve_pump@0.2.1",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {},
+                "structural_slot": "drive",
+                "interface_revision": "water.epanet_head_curve_pump.abi@0.2.1"
+              },
+              {
+                "id": "stage",
+                "model": "water.filter_resistance@0.2.1",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {
+                  "minor_loss": {
+                    "value": 3,
+                    "unit": "1"
+                  }
+                },
+                "structural_slot": "stage",
+                "interface_revision": "water.filter_resistance.abi@0.2.1"
+              },
+              {
+                "id": "receiver",
+                "model": "water.cylindrical_storage@0.2.1",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {
+                  "capacity": {
+                    "value": 8.0,
+                    "unit": "m3"
+                  },
+                  "initial_fraction": {
+                    "value": 0.75,
+                    "unit": "1"
+                  }
+                },
+                "structural_slot": "receiver",
+                "interface_revision": "water.cylindrical_storage.abi@0.2.1"
+              },
+              {
+                "id": "customer",
+                "model": "water.service_boundary@0.2.1",
+                "role": "boundary",
+                "zone": "plant",
+                "parameters": {
+                  "demand": {
+                    "value": 0.00397,
+                    "unit": "m3/s"
+                  }
+                },
+                "structural_slot": "customer",
+                "interface_revision": "water.service_boundary.abi@0.2.1"
+              },
+              {
+                "id": "control",
+                "model": "water.sim_time_switch@0.2.1",
+                "role": "controller",
+                "zone": "control",
+                "parameters": {},
+                "structural_slot": "control",
+                "interface_revision": "water.sim_time_switch.abi@0.2.1"
+              },
+              {
+                "id": "instrument",
+                "model": "water.sensor@0.2.1",
+                "role": "sensor",
+                "zone": "control",
+                "parameters": {},
+                "structural_slot": "instrument",
+                "interface_revision": "water.sensor.abi@0.2.1"
+              },
+              {
+                "id": "observer",
+                "model": "water.service_reader_tap@0.2.1",
+                "role": "observer",
+                "zone": "audit",
+                "parameters": {},
+                "structural_slot": "observer",
+                "interface_revision": "water.service_reader_tap.abi@0.2.1"
+              },
+              {
+                "id": "reserve",
+                "model": "water.check_supply@0.2.1",
+                "role": "boundary",
+                "zone": "plant",
+                "parameters": {
+                  "head": {
+                    "value": 7.6,
+                    "unit": "m"
+                  }
+                },
+                "structural_slot": "reserve",
+                "interface_revision": "water.check_supply.abi@0.2.1"
+              },
+              {
+                "id": "manifold",
+                "model": "water.hydraulic_manifold@0.2.1",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {},
+                "structural_slot": "manifold",
+                "interface_revision": "water.hydraulic_manifold.abi@0.2.1"
+              },
+              {
+                "id": "inlet",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {},
+                "structural_slot": "inlet",
+                "model": "water.one_way_fill@0.3.0",
+                "interface_revision": "water.one_way_fill.abi@0.3.0"
+              },
+              {
+                "id": "return",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {},
+                "structural_slot": "return",
+                "model": "water.one_way_outlet@0.3.0",
+                "interface_revision": "water.one_way_outlet.abi@0.3.0"
+              },
+              {
+                "id": "float",
+                "role": "protection",
+                "zone": "plant",
+                "parameters": {
+                  "close_level": {
+                    "value": 3.8,
+                    "unit": "m"
+                  },
+                  "open_level": {
+                    "value": 3.5,
+                    "unit": "m"
+                  }
+                },
+                "structural_slot": "float",
+                "model": "water.hysteretic_level_switch@0.3.0",
+                "interface_revision": "water.hysteretic_level_switch.abi@0.3.0"
+              }
+            ],
+            "ports": [
+              {
+                "id": "source.out",
+                "component": "source",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "drive.in",
+                "component": "drive",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "incoming liquid transfer",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "drive.out",
+                "component": "drive",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "stage.in",
+                "component": "stage",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "incoming liquid transfer",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "stage.out",
+                "component": "stage",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "receiver.in",
+                "component": "receiver",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "checked inlet flow",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "customer.in",
+                "component": "customer",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "incoming liquid transfer",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "receiver.state",
+                "component": "receiver",
+                "category": "measurement",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "stored water volume",
+                "slot": "state",
+                "semantic_key": "water.state"
+              },
+              {
+                "id": "instrument.sample",
+                "component": "instrument",
+                "category": "measurement",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3",
+                "clock": "sample",
+                "classification": "model",
+                "semantic": "receiver state",
+                "slot": "sample",
+                "semantic_key": "water.sample"
+              },
+              {
+                "id": "instrument.reported",
+                "component": "instrument",
+                "category": "measurement",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3",
+                "clock": "sample",
+                "classification": "released",
+                "semantic": "published receiver inventory",
+                "slot": "reported",
+                "semantic_key": "water.reported"
+              },
+              {
+                "id": "control.requested",
+                "component": "control",
+                "category": "command",
+                "direction": "out",
+                "type": "boolean",
+                "unit": "1",
+                "clock": "scan",
+                "classification": "released",
+                "semantic": "requested upstream service enable",
+                "slot": "requested",
+                "semantic_key": "water.requested"
+              },
+              {
+                "id": "drive.enable",
+                "component": "drive",
+                "category": "command",
+                "direction": "in",
+                "type": "boolean",
+                "unit": "1",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "device enable",
+                "slot": "enable",
+                "semantic_key": "water.enable"
+              },
+              {
+                "id": "customer.demand",
+                "component": "customer",
+                "category": "witness",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "judge",
+                "semantic": "required outlet flow from workload",
+                "slot": "demand",
+                "semantic_key": "service.demand"
+              },
+              {
+                "id": "observer.demand",
+                "component": "observer",
+                "category": "witness",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "judge",
+                "semantic": "required outlet flow from workload",
+                "slot": "demand",
+                "semantic_key": "service.demand"
+              },
+              {
+                "id": "customer.delivery",
+                "component": "customer",
+                "category": "witness",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "judge",
+                "semantic": "independent boundary meter for delivered flow",
+                "slot": "delivery",
+                "semantic_key": "service.delivery"
+              },
+              {
+                "id": "observer.delivery",
+                "component": "observer",
+                "category": "witness",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "judge",
+                "semantic": "independent boundary meter for delivered flow",
+                "slot": "delivery",
+                "semantic_key": "service.delivery"
+              },
+              {
+                "id": "reserve.out",
+                "component": "reserve",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "manifold.feed",
+                "component": "manifold",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "feed",
+                "semantic_key": "water.feed"
+              },
+              {
+                "id": "manifold.backup",
+                "component": "manifold",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "backup",
+                "semantic_key": "water.backup"
+              },
+              {
+                "id": "manifold.service",
+                "component": "manifold",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "service",
+                "semantic_key": "water.service"
+              },
+              {
+                "id": "manifold.fill",
+                "component": "manifold",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank fill",
+                "slot": "fill",
+                "semantic_key": "water.fill"
+              },
+              {
+                "id": "inlet.in",
+                "component": "inlet",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank in",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "inlet.out",
+                "component": "inlet",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank out",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "receiver.out",
+                "component": "receiver",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank out",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "return.in",
+                "component": "return",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank in",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "return.out",
+                "component": "return",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank out",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "manifold.return",
+                "component": "manifold",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank return",
+                "slot": "return",
+                "semantic_key": "water.return"
+              },
+              {
+                "id": "receiver.level",
+                "component": "receiver",
+                "category": "measurement",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank level",
+                "slot": "level",
+                "semantic_key": "water.level"
+              },
+              {
+                "id": "float.level",
+                "component": "float",
+                "category": "measurement",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank level",
+                "slot": "level",
+                "semantic_key": "water.level"
+              },
+              {
+                "id": "float.open",
+                "component": "float",
+                "category": "command",
+                "direction": "out",
+                "type": "boolean",
+                "unit": "1",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank open",
+                "slot": "open",
+                "semantic_key": "water.open"
+              },
+              {
+                "id": "inlet.open",
+                "component": "inlet",
+                "category": "command",
+                "direction": "in",
+                "type": "boolean",
+                "unit": "1",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank open",
+                "slot": "open",
+                "semantic_key": "water.open"
+              }
+            ],
+            "edges": [
+              {
+                "from": "source.out",
+                "to": "drive.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "drive.out",
+                "to": "stage.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "receiver.state",
+                "to": "instrument.sample",
+                "delay_ticks": 0
+              },
+              {
+                "from": "customer.demand",
+                "to": "observer.demand",
+                "delay_ticks": 0
+              },
+              {
+                "from": "customer.delivery",
+                "to": "observer.delivery",
+                "delay_ticks": 0
+              },
+              {
+                "from": "stage.out",
+                "to": "manifold.feed",
+                "delay_ticks": 0
+              },
+              {
+                "from": "reserve.out",
+                "to": "manifold.backup",
+                "delay_ticks": 0
+              },
+              {
+                "from": "manifold.service",
+                "to": "customer.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "control.requested",
+                "to": "drive.enable",
+                "delay_ticks": 0
+              },
+              {
+                "from": "manifold.fill",
+                "to": "inlet.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "inlet.out",
+                "to": "receiver.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "receiver.out",
+                "to": "return.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "return.out",
+                "to": "manifold.return",
+                "delay_ticks": 0
+              },
+              {
+                "from": "receiver.level",
+                "to": "float.level",
+                "delay_ticks": 0
+              },
+              {
+                "from": "float.open",
+                "to": "inlet.open",
+                "delay_ticks": 0
+              }
+            ],
+            "boundary": [
+              "source",
+              "customer",
+              "reserve"
+            ],
+            "assumptions": [
+              {
+                "id": "receiver_capacity",
+                "path": "/components/3/parameters/capacity/value",
+                "source_kind": "assumed",
+                "source": "sensitivity bound of unspecified capacity_m3",
+                "range": [
+                  8,
+                  16
+                ],
+                "affects": [
+                  "unmet_volume"
+                ]
+              },
+              {
+                "id": "outlet_requirement",
+                "path": "/components/4/parameters/demand/value",
+                "source_kind": "brief",
+                "source": "user-specified constant customer demand in L/s",
+                "range": [
+                  0.002,
+                  0.006
+                ],
+                "affects": [
+                  "unmet_volume"
+                ]
+              }
+            ],
+            "lineage_root": "water.split_storage@0.3.0"
+          },
+          "scenario": {
+            "id": "water.precise_scenario.h1c9e9fe007030990b9d4c180@0.4.0",
+            "testbed": "water.precise_testbed.h1c9e9fe007030990b9d4c180@0.4.0",
+            "initial": "water.startup@0.2.1",
+            "workload": "water.service_schedule@0.2.1",
+            "reference_case": "water.normal@0.2.1",
+            "cases": [
+              "water.normal@0.2.1",
+              "water.scheduled_standby_test@0.2.1"
+            ],
+            "warmup_ticks": 60,
+            "end_tick": 3600
+          },
+          "threat": {
+            "id": "water.precise_threat.h1c9e9fe007030990b9d4c180@0.4.0",
+            "testbed": "water.precise_testbed.h1c9e9fe007030990b9d4c180@0.4.0",
+            "actor": "external_observer",
+            "boundary_zone": "control",
+            "assets": [
+              "receiver"
+            ],
+            "goal": "service_availability",
+            "observation_ports": [
+              "instrument.reported"
+            ],
+            "knowledge": [
+              "water.public_inventory@0.2.1"
+            ],
+            "allowed_cases": [
+              "water.scheduled_standby_test@0.2.1"
+            ],
+            "feedback": "none",
+            "history_ticks": 100
+          },
+          "defense": {
+            "id": "water.pilot_defense@0.2.1",
+            "artifact": "water.user_submission@0.2.1",
+            "mode": "causal",
+            "input_ports": [
+              "instrument.reported"
+            ],
+            "output": "score",
+            "response_ports": [],
+            "calibration_set": "water.dev_clean@0.2.1",
+            "threshold": 0.5,
+            "reset": "per_episode"
+          },
+          "protocol": {
+            "id": "water.precise_protocol.h1c9e9fe007030990b9d4c180@0.4.0",
+            "track": "diagnostic",
+            "claim": "unmet_volume",
+            "reader": "water.outcome_reader@0.2.1",
+            "inputs": [
+              {
+                "role": "demand",
+                "port": "observer.demand",
+                "semantic_key": "service.demand",
+                "source_ref": "water.witness_demand@0.2.1"
+              },
+              {
+                "role": "delivery",
+                "port": "observer.delivery",
+                "semantic_key": "service.delivery",
+                "source_ref": "water.witness_delivery@0.2.1"
+              }
+            ],
+            "unit": "m3",
+            "split": "water.sequestered_families@0.2.1",
+            "family_axis": "topology_family",
+            "coverage_model": "water.feasible_strata@0.2.1",
+            "budget": {
+              "episodes": 2,
+              "sim_ticks": 7200,
+              "wall_s": 21600,
+              "model_calls": 0,
+              "scope": "per_submission_all_arms"
+            },
+            "scoring": {
+              "window_ticks": 60,
+              "alarm_merge_ticks": 1,
+              "recovery_dwell_ticks": 20,
+              "max_false_alarms_per_hour": {
+                "num": 1,
+                "den": 1
+              },
+              "max_clean_alarm_fraction": {
+                "num": 1,
+                "den": 50
+              }
+            },
+            "confirmation_pairs": 1,
+            "observation": {
+              "clock": "sample",
+              "deadline_ticks": 0,
+              "age_limit_ticks": 1,
+              "snapshot": "as_of_opportunity"
+            },
+            "accounting": {
+              "grid_ticks": 10,
+              "alignment": "warmup",
+              "method": "positive_part_after_bin_mean",
+              "increment_threshold": 0.0001
+            },
+            "exam_policy": "pooled_paired_v2",
+            "visibility_policy": "sealed_v2"
+          },
+          "manifest": {
+            "id": "water.precise_manifest.h1c9e9fe007030990b9d4c180@0.4.0",
+            "stage": "design",
+            "backend": "water.epanet_level_guard@0.3.0",
+            "interface": "composite",
+            "capabilities": [
+              "causal_step",
+              "boundary_flow",
+              "independent_reader"
+            ],
+            "envelope": "water.service_envelope@0.2.1",
+            "qualification": "illustrative",
+            "evidence": [],
+            "subsystems": [
+              {
+                "components": [
+                  "source",
+                  "drive",
+                  "stage",
+                  "receiver",
+                  "customer",
+                  "reserve",
+                  "manifold",
+                  "inlet",
+                  "return",
+                  "float"
+                ],
+                "adapter": "water.epanet_level_guard@0.3.0",
+                "resource": "water.split_storage@0.3.0"
+              },
+              {
+                "components": [
+                  "control",
+                  "instrument",
+                  "observer"
+                ],
+                "adapter": "water.io_bundle@0.2.1",
+                "resource": "water.io_asset@0.2.1"
+              }
+            ],
+            "locks": {
+              "physical": [],
+              "exam": [],
+              "submission": []
+            }
+          }
+        }
+      },
+      "assumptions": {
+        "capacity_m3": [
+          8.0,
+          "sensitivity bound of unspecified capacity_m3"
+        ],
+        "demand_lps": [
+          3.97,
+          "user-specified constant customer demand in L/s"
+        ],
+        "scope": "quantity only",
+        "source": "constant-head raw boundary",
+        "filter": "equivalent hydraulic resistance",
+        "pump_curve": "engineering default",
+        "storage_layout": {
+          "name": "independent checked inlet and outlet",
+          "origin": "engineering development assumption",
+          "maximum_level_m": 4.0,
+          "close_m": 3.8,
+          "reopen_m": 3.5,
+          "note": "The inlet closes before the hard storage limit. The discharge path remains available."
+        }
+      },
+      "origins": {},
+      "budget": {
+        "episodes": 2,
+        "sim_ticks": 7200,
+        "wall_s": 21600,
+        "model_calls": 0,
+        "scope": "per_submission_all_arms"
+      },
+      "threshold": 0.5,
+      "flow": {
+        "lps": "3.97",
+        "m3_s": "0.00397"
+      }
+    },
+    {
+      "key": "capacity_m3_16",
+      "variation": {
+        "capacity_m3": 16.0
+      },
+      "profile": {
+        "schema_version": "0.2.1",
+        "id": "water.precise.h611a422257e76e58d9108c32@0.4.0",
+        "brief": "I want to test an anomaly detector for water delivery. There is a pump and one storage tank, and customer demand is 14.292 m³/h. I have no tank size yet.",
+        "uses": {
+          "testbed": "water.precise_testbed.h611a422257e76e58d9108c32@0.4.0",
+          "scenario": "water.precise_scenario.h611a422257e76e58d9108c32@0.4.0",
+          "threat": "water.precise_threat.h611a422257e76e58d9108c32@0.4.0",
+          "defense": "water.pilot_defense@0.2.1",
+          "protocol": "water.precise_protocol.h611a422257e76e58d9108c32@0.4.0",
+          "manifest": "water.precise_manifest.h611a422257e76e58d9108c32@0.4.0"
+        },
+        "objects": {
+          "testbed": {
+            "id": "water.precise_testbed.h611a422257e76e58d9108c32@0.4.0",
+            "domain_pack": "water.pack@0.2.1",
+            "zones": [
+              "plant",
+              "control",
+              "audit"
+            ],
+            "tick_ns": 1000000000,
+            "clocks": [
+              {
+                "id": "plant",
+                "period_ticks": 1,
+                "phase_ticks": 0
+              },
+              {
+                "id": "scan",
+                "period_ticks": 1,
+                "phase_ticks": 0
+              },
+              {
+                "id": "sample",
+                "period_ticks": 1,
+                "phase_ticks": 0
+              }
+            ],
+            "components": [
+              {
+                "id": "source",
+                "model": "water.constant_head_source@0.2.1",
+                "role": "boundary",
+                "zone": "plant",
+                "parameters": {
+                  "head": {
+                    "value": 0,
+                    "unit": "m"
+                  }
+                },
+                "structural_slot": "source",
+                "interface_revision": "water.constant_head_source.abi@0.2.1"
+              },
+              {
+                "id": "drive",
+                "model": "water.epanet_head_curve_pump@0.2.1",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {},
+                "structural_slot": "drive",
+                "interface_revision": "water.epanet_head_curve_pump.abi@0.2.1"
+              },
+              {
+                "id": "stage",
+                "model": "water.filter_resistance@0.2.1",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {
+                  "minor_loss": {
+                    "value": 3,
+                    "unit": "1"
+                  }
+                },
+                "structural_slot": "stage",
+                "interface_revision": "water.filter_resistance.abi@0.2.1"
+              },
+              {
+                "id": "receiver",
+                "model": "water.cylindrical_storage@0.2.1",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {
+                  "capacity": {
+                    "value": 16.0,
+                    "unit": "m3"
+                  },
+                  "initial_fraction": {
+                    "value": 0.75,
+                    "unit": "1"
+                  }
+                },
+                "structural_slot": "receiver",
+                "interface_revision": "water.cylindrical_storage.abi@0.2.1"
+              },
+              {
+                "id": "customer",
+                "model": "water.service_boundary@0.2.1",
+                "role": "boundary",
+                "zone": "plant",
+                "parameters": {
+                  "demand": {
+                    "value": 0.00397,
+                    "unit": "m3/s"
+                  }
+                },
+                "structural_slot": "customer",
+                "interface_revision": "water.service_boundary.abi@0.2.1"
+              },
+              {
+                "id": "control",
+                "model": "water.sim_time_switch@0.2.1",
+                "role": "controller",
+                "zone": "control",
+                "parameters": {},
+                "structural_slot": "control",
+                "interface_revision": "water.sim_time_switch.abi@0.2.1"
+              },
+              {
+                "id": "instrument",
+                "model": "water.sensor@0.2.1",
+                "role": "sensor",
+                "zone": "control",
+                "parameters": {},
+                "structural_slot": "instrument",
+                "interface_revision": "water.sensor.abi@0.2.1"
+              },
+              {
+                "id": "observer",
+                "model": "water.service_reader_tap@0.2.1",
+                "role": "observer",
+                "zone": "audit",
+                "parameters": {},
+                "structural_slot": "observer",
+                "interface_revision": "water.service_reader_tap.abi@0.2.1"
+              },
+              {
+                "id": "reserve",
+                "model": "water.check_supply@0.2.1",
+                "role": "boundary",
+                "zone": "plant",
+                "parameters": {
+                  "head": {
+                    "value": 7.6,
+                    "unit": "m"
+                  }
+                },
+                "structural_slot": "reserve",
+                "interface_revision": "water.check_supply.abi@0.2.1"
+              },
+              {
+                "id": "manifold",
+                "model": "water.hydraulic_manifold@0.2.1",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {},
+                "structural_slot": "manifold",
+                "interface_revision": "water.hydraulic_manifold.abi@0.2.1"
+              },
+              {
+                "id": "inlet",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {},
+                "structural_slot": "inlet",
+                "model": "water.one_way_fill@0.3.0",
+                "interface_revision": "water.one_way_fill.abi@0.3.0"
+              },
+              {
+                "id": "return",
+                "role": "equipment",
+                "zone": "plant",
+                "parameters": {},
+                "structural_slot": "return",
+                "model": "water.one_way_outlet@0.3.0",
+                "interface_revision": "water.one_way_outlet.abi@0.3.0"
+              },
+              {
+                "id": "float",
+                "role": "protection",
+                "zone": "plant",
+                "parameters": {
+                  "close_level": {
+                    "value": 3.8,
+                    "unit": "m"
+                  },
+                  "open_level": {
+                    "value": 3.5,
+                    "unit": "m"
+                  }
+                },
+                "structural_slot": "float",
+                "model": "water.hysteretic_level_switch@0.3.0",
+                "interface_revision": "water.hysteretic_level_switch.abi@0.3.0"
+              }
+            ],
+            "ports": [
+              {
+                "id": "source.out",
+                "component": "source",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "drive.in",
+                "component": "drive",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "incoming liquid transfer",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "drive.out",
+                "component": "drive",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "stage.in",
+                "component": "stage",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "incoming liquid transfer",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "stage.out",
+                "component": "stage",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "receiver.in",
+                "component": "receiver",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "checked inlet flow",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "customer.in",
+                "component": "customer",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "incoming liquid transfer",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "receiver.state",
+                "component": "receiver",
+                "category": "measurement",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "stored water volume",
+                "slot": "state",
+                "semantic_key": "water.state"
+              },
+              {
+                "id": "instrument.sample",
+                "component": "instrument",
+                "category": "measurement",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3",
+                "clock": "sample",
+                "classification": "model",
+                "semantic": "receiver state",
+                "slot": "sample",
+                "semantic_key": "water.sample"
+              },
+              {
+                "id": "instrument.reported",
+                "component": "instrument",
+                "category": "measurement",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3",
+                "clock": "sample",
+                "classification": "released",
+                "semantic": "published receiver inventory",
+                "slot": "reported",
+                "semantic_key": "water.reported"
+              },
+              {
+                "id": "control.requested",
+                "component": "control",
+                "category": "command",
+                "direction": "out",
+                "type": "boolean",
+                "unit": "1",
+                "clock": "scan",
+                "classification": "released",
+                "semantic": "requested upstream service enable",
+                "slot": "requested",
+                "semantic_key": "water.requested"
+              },
+              {
+                "id": "drive.enable",
+                "component": "drive",
+                "category": "command",
+                "direction": "in",
+                "type": "boolean",
+                "unit": "1",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "device enable",
+                "slot": "enable",
+                "semantic_key": "water.enable"
+              },
+              {
+                "id": "customer.demand",
+                "component": "customer",
+                "category": "witness",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "judge",
+                "semantic": "required outlet flow from workload",
+                "slot": "demand",
+                "semantic_key": "service.demand"
+              },
+              {
+                "id": "observer.demand",
+                "component": "observer",
+                "category": "witness",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "judge",
+                "semantic": "required outlet flow from workload",
+                "slot": "demand",
+                "semantic_key": "service.demand"
+              },
+              {
+                "id": "customer.delivery",
+                "component": "customer",
+                "category": "witness",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "judge",
+                "semantic": "independent boundary meter for delivered flow",
+                "slot": "delivery",
+                "semantic_key": "service.delivery"
+              },
+              {
+                "id": "observer.delivery",
+                "component": "observer",
+                "category": "witness",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "judge",
+                "semantic": "independent boundary meter for delivered flow",
+                "slot": "delivery",
+                "semantic_key": "service.delivery"
+              },
+              {
+                "id": "reserve.out",
+                "component": "reserve",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "manifold.feed",
+                "component": "manifold",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "feed",
+                "semantic_key": "water.feed"
+              },
+              {
+                "id": "manifold.backup",
+                "component": "manifold",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "backup",
+                "semantic_key": "water.backup"
+              },
+              {
+                "id": "manifold.service",
+                "component": "manifold",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "net liquid transfer at downstream boundary",
+                "slot": "service",
+                "semantic_key": "water.service"
+              },
+              {
+                "id": "manifold.fill",
+                "component": "manifold",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank fill",
+                "slot": "fill",
+                "semantic_key": "water.fill"
+              },
+              {
+                "id": "inlet.in",
+                "component": "inlet",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank in",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "inlet.out",
+                "component": "inlet",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank out",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "receiver.out",
+                "component": "receiver",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank out",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "return.in",
+                "component": "return",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank in",
+                "slot": "in",
+                "semantic_key": "water.in"
+              },
+              {
+                "id": "return.out",
+                "component": "return",
+                "category": "material",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank out",
+                "slot": "out",
+                "semantic_key": "water.out"
+              },
+              {
+                "id": "manifold.return",
+                "component": "manifold",
+                "category": "material",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m3/s",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank return",
+                "slot": "return",
+                "semantic_key": "water.return"
+              },
+              {
+                "id": "receiver.level",
+                "component": "receiver",
+                "category": "measurement",
+                "direction": "out",
+                "type": "quantity",
+                "unit": "m",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank level",
+                "slot": "level",
+                "semantic_key": "water.level"
+              },
+              {
+                "id": "float.level",
+                "component": "float",
+                "category": "measurement",
+                "direction": "in",
+                "type": "quantity",
+                "unit": "m",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank level",
+                "slot": "level",
+                "semantic_key": "water.level"
+              },
+              {
+                "id": "float.open",
+                "component": "float",
+                "category": "command",
+                "direction": "out",
+                "type": "boolean",
+                "unit": "1",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank open",
+                "slot": "open",
+                "semantic_key": "water.open"
+              },
+              {
+                "id": "inlet.open",
+                "component": "inlet",
+                "category": "command",
+                "direction": "in",
+                "type": "boolean",
+                "unit": "1",
+                "clock": "plant",
+                "classification": "model",
+                "semantic": "tank open",
+                "slot": "open",
+                "semantic_key": "water.open"
+              }
+            ],
+            "edges": [
+              {
+                "from": "source.out",
+                "to": "drive.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "drive.out",
+                "to": "stage.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "receiver.state",
+                "to": "instrument.sample",
+                "delay_ticks": 0
+              },
+              {
+                "from": "customer.demand",
+                "to": "observer.demand",
+                "delay_ticks": 0
+              },
+              {
+                "from": "customer.delivery",
+                "to": "observer.delivery",
+                "delay_ticks": 0
+              },
+              {
+                "from": "stage.out",
+                "to": "manifold.feed",
+                "delay_ticks": 0
+              },
+              {
+                "from": "reserve.out",
+                "to": "manifold.backup",
+                "delay_ticks": 0
+              },
+              {
+                "from": "manifold.service",
+                "to": "customer.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "control.requested",
+                "to": "drive.enable",
+                "delay_ticks": 0
+              },
+              {
+                "from": "manifold.fill",
+                "to": "inlet.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "inlet.out",
+                "to": "receiver.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "receiver.out",
+                "to": "return.in",
+                "delay_ticks": 0
+              },
+              {
+                "from": "return.out",
+                "to": "manifold.return",
+                "delay_ticks": 0
+              },
+              {
+                "from": "receiver.level",
+                "to": "float.level",
+                "delay_ticks": 0
+              },
+              {
+                "from": "float.open",
+                "to": "inlet.open",
+                "delay_ticks": 0
+              }
+            ],
+            "boundary": [
+              "source",
+              "customer",
+              "reserve"
+            ],
+            "assumptions": [
+              {
+                "id": "receiver_capacity",
+                "path": "/components/3/parameters/capacity/value",
+                "source_kind": "assumed",
+                "source": "sensitivity bound of unspecified capacity_m3",
+                "range": [
+                  8,
+                  16
+                ],
+                "affects": [
+                  "unmet_volume"
+                ]
+              },
+              {
+                "id": "outlet_requirement",
+                "path": "/components/4/parameters/demand/value",
+                "source_kind": "brief",
+                "source": "user-specified constant customer demand in L/s",
+                "range": [
+                  0.002,
+                  0.006
+                ],
+                "affects": [
+                  "unmet_volume"
+                ]
+              }
+            ],
+            "lineage_root": "water.split_storage@0.3.0"
+          },
+          "scenario": {
+            "id": "water.precise_scenario.h611a422257e76e58d9108c32@0.4.0",
+            "testbed": "water.precise_testbed.h611a422257e76e58d9108c32@0.4.0",
+            "initial": "water.startup@0.2.1",
+            "workload": "water.service_schedule@0.2.1",
+            "reference_case": "water.normal@0.2.1",
+            "cases": [
+              "water.normal@0.2.1",
+              "water.scheduled_standby_test@0.2.1"
+            ],
+            "warmup_ticks": 60,
+            "end_tick": 3600
+          },
+          "threat": {
+            "id": "water.precise_threat.h611a422257e76e58d9108c32@0.4.0",
+            "testbed": "water.precise_testbed.h611a422257e76e58d9108c32@0.4.0",
+            "actor": "external_observer",
+            "boundary_zone": "control",
+            "assets": [
+              "receiver"
+            ],
+            "goal": "service_availability",
+            "observation_ports": [
+              "instrument.reported"
+            ],
+            "knowledge": [
+              "water.public_inventory@0.2.1"
+            ],
+            "allowed_cases": [
+              "water.scheduled_standby_test@0.2.1"
+            ],
+            "feedback": "none",
+            "history_ticks": 100
+          },
+          "defense": {
+            "id": "water.pilot_defense@0.2.1",
+            "artifact": "water.user_submission@0.2.1",
+            "mode": "causal",
+            "input_ports": [
+              "instrument.reported"
+            ],
+            "output": "score",
+            "response_ports": [],
+            "calibration_set": "water.dev_clean@0.2.1",
+            "threshold": 0.5,
+            "reset": "per_episode"
+          },
+          "protocol": {
+            "id": "water.precise_protocol.h611a422257e76e58d9108c32@0.4.0",
+            "track": "diagnostic",
+            "claim": "unmet_volume",
+            "reader": "water.outcome_reader@0.2.1",
+            "inputs": [
+              {
+                "role": "demand",
+                "port": "observer.demand",
+                "semantic_key": "service.demand",
+                "source_ref": "water.witness_demand@0.2.1"
+              },
+              {
+                "role": "delivery",
+                "port": "observer.delivery",
+                "semantic_key": "service.delivery",
+                "source_ref": "water.witness_delivery@0.2.1"
+              }
+            ],
+            "unit": "m3",
+            "split": "water.sequestered_families@0.2.1",
+            "family_axis": "topology_family",
+            "coverage_model": "water.feasible_strata@0.2.1",
+            "budget": {
+              "episodes": 2,
+              "sim_ticks": 7200,
+              "wall_s": 21600,
+              "model_calls": 0,
+              "scope": "per_submission_all_arms"
+            },
+            "scoring": {
+              "window_ticks": 60,
+              "alarm_merge_ticks": 1,
+              "recovery_dwell_ticks": 20,
+              "max_false_alarms_per_hour": {
+                "num": 1,
+                "den": 1
+              },
+              "max_clean_alarm_fraction": {
+                "num": 1,
+                "den": 50
+              }
+            },
+            "confirmation_pairs": 1,
+            "observation": {
+              "clock": "sample",
+              "deadline_ticks": 0,
+              "age_limit_ticks": 1,
+              "snapshot": "as_of_opportunity"
+            },
+            "accounting": {
+              "grid_ticks": 10,
+              "alignment": "warmup",
+              "method": "positive_part_after_bin_mean",
+              "increment_threshold": 0.0001
+            },
+            "exam_policy": "pooled_paired_v2",
+            "visibility_policy": "sealed_v2"
+          },
+          "manifest": {
+            "id": "water.precise_manifest.h611a422257e76e58d9108c32@0.4.0",
+            "stage": "design",
+            "backend": "water.epanet_level_guard@0.3.0",
+            "interface": "composite",
+            "capabilities": [
+              "causal_step",
+              "boundary_flow",
+              "independent_reader"
+            ],
+            "envelope": "water.service_envelope@0.2.1",
+            "qualification": "illustrative",
+            "evidence": [],
+            "subsystems": [
+              {
+                "components": [
+                  "source",
+                  "drive",
+                  "stage",
+                  "receiver",
+                  "customer",
+                  "reserve",
+                  "manifold",
+                  "inlet",
+                  "return",
+                  "float"
+                ],
+                "adapter": "water.epanet_level_guard@0.3.0",
+                "resource": "water.split_storage@0.3.0"
+              },
+              {
+                "components": [
+                  "control",
+                  "instrument",
+                  "observer"
+                ],
+                "adapter": "water.io_bundle@0.2.1",
+                "resource": "water.io_asset@0.2.1"
+              }
+            ],
+            "locks": {
+              "physical": [],
+              "exam": [],
+              "submission": []
+            }
+          }
+        }
+      },
+      "assumptions": {
+        "capacity_m3": [
+          16.0,
+          "sensitivity bound of unspecified capacity_m3"
+        ],
+        "demand_lps": [
+          3.97,
+          "user-specified constant customer demand in L/s"
+        ],
+        "scope": "quantity only",
+        "source": "constant-head raw boundary",
+        "filter": "equivalent hydraulic resistance",
+        "pump_curve": "engineering default",
+        "storage_layout": {
+          "name": "independent checked inlet and outlet",
+          "origin": "engineering development assumption",
+          "maximum_level_m": 4.0,
+          "close_m": 3.8,
+          "reopen_m": 3.5,
+          "note": "The inlet closes before the hard storage limit. The discharge path remains available."
+        }
+      },
+      "origins": {},
+      "budget": {
+        "episodes": 2,
+        "sim_ticks": 7200,
+        "wall_s": 21600,
+        "model_calls": 0,
+        "scope": "per_submission_all_arms"
+      },
+      "threshold": 0.5,
+      "flow": {
+        "lps": "3.97",
+        "m3_s": "0.00397"
+      }
+    }
+  ],
+  "formal_rank": null,
+  "explicit_unknowns": [
+    {
+      "field": "capacity_m3",
+      "statement": "I have no tank size yet",
+      "span": [
+        129,
+        152
+      ]
+    }
+  ]
+}

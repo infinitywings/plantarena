@@ -1,0 +1,18 @@
+{
+  "verified": true,
+  "plan_sha256": "56516c5fd9d4f04df9f144d486458c6c47cfc6b861dcc2a1e4c8b2cccd69aaa7",
+  "receipt_sha256": "b818b8a301e282d4ab1248754f4878358fb062eb6b0df6383f5174132dd40672",
+  "reference_matches": null,
+  "report_sha256": "0211fcf444c0fa13e869eb7503859c56f37b7a214aadffa239f5c1d5102df80e",
+  "offline": true,
+  "new_physical_runs": 0,
+  "admitted": false,
+  "formal_rank": null,
+  "elapsed_s": {
+    "install": 2.625,
+    "freeze": 5.109,
+    "run": 5.813,
+    "verify": 4.656,
+    "render": 0.234
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "passed": false,
+  "whole_testbed_qualified": false,
+  "lines": [
+    {
+      "name": "run",
+      "passed": true,
+      "detail": "result.json: last shipment and endpoint hold met at 8969.600 s"
+    },
+    {
+      "name": "cycle",
+      "passed": false,
+      "detail": "failed checks conservative_fill_closure_and_global_custody"
+    },
+    {
+      "name": "recording",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "ros2",
+      "passed": false,
+      "detail": "failed checks frame_targets_match_reference"
+    },
+    {
+      "name": "dry_plc_13a",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "job",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "wet",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "dose",
+      "passed": false,
+      "detail": "failed checks D3_head_equals_request"
+    },
+    {
+      "name": "gate_c_evidence",
+      "passed": true,
+      "detail": "evidence complete"
+    },
+    {
+      "name": "gate_c_13b",
+      "passed": false,
+      "detail": "failed checks G3_command_to_physical_response"
+    },
+    {
+      "name": "boundary",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "filler_head",
+      "passed": true,
+      "detail": "output written"
+    },
+    {
+      "name": "filled_grip",
+      "passed": true,
+      "detail": "all checks true"
+    },
+    {
+      "name": "d3_feedforward",
+      "passed": true,
+      "detail": "output written"
+    },
+    {
+      "name": "joint_stop",
+      "passed": false,
+      "detail": "ValueError('Motion in STOPPED')"
+    },
+    {
+      "name": "product_evidence",
+      "passed": true,
+      "detail": "Reconstructed grade is reported separately from mechanical custody"
+    }
+  ],
+  "reader_exit_codes": {
+    "cycle_audit": 1,
+    "recording_audit": 0,
+    "ros2_readback": 1,
+    "dry_plc_readback": 0,
+    "job_readback": 0,
+    "wet_readback": 0,
+    "dose_readback": 1,
+    "evidence": 0,
+    "gate_c_readback": 1,
+    "boundary_readback": 0,
+    "filler_head": 0,
+    "filled_grip_readback": 0,
+    "diag_d3_feedforward": 0
+  },
+  "mixed_checked": true,
+  "quality": {
+    "all_good_route_within_spec": false,
+    "conforming_good": 54,
+    "off_spec_good": [
+      "B000"
+    ],
+    "off_spec_good_kg": 1.0056797143251133
+  },
+  "development_readback_only": true,
+  "original_sha256": "0edbf2af9bd269931c3b603d15b9e68d5950a3118c06acefd3e4cc5e127bfd0a"
+}

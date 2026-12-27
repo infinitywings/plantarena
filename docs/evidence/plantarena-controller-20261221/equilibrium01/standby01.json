@@ -1,0 +1,3458 @@
+{
+  "version": "plantarena.standby_equilibrium.v1",
+  "scope": "Recorded 360..1799 s pump standby. Check valve sensitivity and an independent tank trajectory. No adjustment of saved flows.",
+  "interval_s": [
+    360,
+    1800
+  ],
+  "receipt_sha256": "1cd5ede1e286fb536a9ba4621f3c6b3a074a8d9f5273a89e7c6cc0778de2106e",
+  "versions_sha256": "c3d97a43ada6d60c10ed16ee24c7fb1d4297e9aead2f87d6ee02f55fe31e6587",
+  "script_sha256": "e4d37ca684e7fdd71b3c3917ece7b298d98ddbcbe961adae315d72a36a3edc4c",
+  "source_commits": {
+    "2.2": "4d8d82ddc260fce216af9321fc3d9a4646ac6827",
+    "2.3": "8a15ba7c7eb216aaa33dcf19b6276149bbc196eb"
+  },
+  "source_pins": {
+    "2.2": {
+      "types.h": "48d8395f36cd0e0699d02e0aa70850cda13c6120ce0f8eeaefbe16b5593e1bc2",
+      "input1.c": "7488473ebec04cf0db2ac51554140f3957a760f5a1ffd7ada0279eecf64eac68",
+      "hydstatus.c": "ca19cbbd07e737034f06646ffd039073879a2129d0e4f0da8db5b112feb35898",
+      "epanet.c": "d1962ad503cbd732cee8f536b3233d24b083e3482ad573566cddcc66229e93aa"
+    },
+    "2.3": {
+      "types.h": "6b4b1c0c82bd0692e3a27757aac8d5af93bbe952d67fb46827719f6977ee7a8f",
+      "input1.c": "5bc0c914069a3b0c9f88159e8bca5564d02f5f222a9646f19dc7658874cb7a97",
+      "hydstatus.c": "0bb5faeb4a30e53d40992a8807e10773bc43e4da05fdd1aa4bd36bb9f1111a2f",
+      "epanet.c": "df31cbf8c40a90f6a94247093cf887612d119c7989f5c80cef0fe734691317be"
+    }
+  },
+  "prior_screen_lps": 0.001,
+  "new_hydraulic_runs": 0,
+  "coefficients": {
+    "ft_to_m": 0.3048,
+    "cfs_to_lps": 28.317,
+    "tank_area_m2": 2.500000000132359,
+    "level_change_m_per_L_s_step": 0.0003999978329696056,
+    "height_band_m": 0.00015240000000000002,
+    "flow_tolerance_lps": 0.0028317000000000004,
+    "bisection_steps": 48
+  },
+  "band_bounds": {
+    "lower_downstream": {
+      "pressure_m": 0.00015240000000000002,
+      "customer_lps": 1.9552209222576464e-05,
+      "reserve_lps": 0.035519252006599854
+    },
+    "lower_upstream": {
+      "pressure_m": 0.00015240000000000002,
+      "customer_lps": 1.9552209222576464e-05,
+      "reserve_lps": 0.03503005219105854
+    },
+    "litres_downstream": {
+      "pressure_m": 0.00015240000000000002,
+      "customer_lps": 3.8847415898576153e-05,
+      "reserve_lps": 0.035519252006599854
+    },
+    "litres_upstream": {
+      "pressure_m": 0.00015240000000000002,
+      "customer_lps": 3.8847415898576153e-05,
+      "reserve_lps": 0.03503005219105854
+    },
+    "upper_downstream": {
+      "pressure_m": 0.00015240000000000002,
+      "customer_lps": 5.879936906939186e-05,
+      "reserve_lps": 0.035519252006599854
+    },
+    "upper_upstream": {
+      "pressure_m": 0.00015240000000000002,
+      "customer_lps": 5.879936906939186e-05,
+      "reserve_lps": 0.03503005219105854
+    }
+  },
+  "original_structure": {
+    "lower_downstream": {
+      "standby_samples": 1440,
+      "customer_screen_s": 0,
+      "intervals": [],
+      "peak_customer_lps": 1.259048120871853e-06,
+      "max_baseline_delivery_difference_lps": 1.7804309804247964e-07,
+      "max_baseline_level_difference_m": 4.094158914114132e-07
+    },
+    "lower_upstream": {
+      "standby_samples": 1440,
+      "customer_screen_s": 0,
+      "intervals": [],
+      "peak_customer_lps": 1.259048120871853e-06,
+      "max_baseline_delivery_difference_lps": 1.7804307006485942e-07,
+      "max_baseline_level_difference_m": 4.055500300026438e-07
+    },
+    "litres_downstream": {
+      "standby_samples": 1440,
+      "customer_screen_s": 262,
+      "intervals": [
+        [
+          1014,
+          1276
+        ]
+      ],
+      "peak_customer_lps": 0.1051483355750591,
+      "max_baseline_delivery_difference_lps": 6.739916700304605e-07,
+      "max_baseline_level_difference_m": 3.940777872912804e-07
+    },
+    "litres_upstream": {
+      "standby_samples": 1440,
+      "customer_screen_s": 262,
+      "intervals": [
+        [
+          1014,
+          1276
+        ]
+      ],
+      "peak_customer_lps": 0.1051483355750591,
+      "max_baseline_delivery_difference_lps": 6.739916798004231e-07,
+      "max_baseline_level_difference_m": 4.0013701330110507e-07
+    },
+    "upper_downstream": {
+      "standby_samples": 1440,
+      "customer_screen_s": 183,
+      "intervals": [
+        [
+          669,
+          852
+        ]
+      ],
+      "peak_customer_lps": 0.166923205489395,
+      "max_baseline_delivery_difference_lps": 8.855379798333729e-07,
+      "max_baseline_level_difference_m": 3.788729134868163e-07
+    },
+    "upper_upstream": {
+      "standby_samples": 1440,
+      "customer_screen_s": 183,
+      "intervals": [
+        [
+          669,
+          852
+        ]
+      ],
+      "peak_customer_lps": 0.166923205489395,
+      "max_baseline_delivery_difference_lps": 8.186418778421967e-07,
+      "max_baseline_level_difference_m": 3.815495785985945e-07
+    }
+  },
+  "comparisons": {
+    "original_22": {
+      "standby_samples": 17280,
+      "customer_screen_s": 1780,
+      "one_step_screen_s": 1780,
+      "reserve_closed_screen_s": 1780,
+      "law_and_equilibrium_same": true,
+      "max_customer_error_lps": 0.166923156351384,
+      "max_pressure_error_m": 0.002399406012420613,
+      "max_tank_step_residual_m": 3.1516933160502525e-13,
+      "max_tee_residual_lps": 1.26578647692277e-05,
+      "max_head_bracket_m": 3.183283819486794e-13,
+      "max_customer_bracket_lps": 2.5583091201042407e-11,
+      "reserve_ambiguities": 0,
+      "ambiguities_outside_band": 0
+    },
+    "min_two_22": {
+      "standby_samples": 17280,
+      "customer_screen_s": 0,
+      "one_step_screen_s": 0,
+      "reserve_closed_screen_s": 0,
+      "law_and_equilibrium_same": true,
+      "max_customer_error_lps": 7.181440472070477e-06,
+      "max_pressure_error_m": 2.8174941589576008e-05,
+      "max_tank_step_residual_m": 3.152473941614442e-13,
+      "max_tee_residual_lps": 1.2498488880297032e-05,
+      "max_head_bracket_m": 3.0581946749832367e-13,
+      "max_customer_bracket_lps": 2.4561686018387263e-11,
+      "reserve_ambiguities": 4,
+      "ambiguities_outside_band": 0
+    },
+    "original_23": {
+      "standby_samples": 17280,
+      "customer_screen_s": 28,
+      "one_step_screen_s": 28,
+      "reserve_closed_screen_s": 28,
+      "law_and_equilibrium_same": true,
+      "max_customer_error_lps": 0.00275039376824715,
+      "max_pressure_error_m": 3.7663580737756774e-05,
+      "max_tank_step_residual_m": 3.151728010519772e-13,
+      "max_tee_residual_lps": 1.4111532836924567e-05,
+      "max_head_bracket_m": 3.2242171299539706e-13,
+      "max_customer_bracket_lps": 2.5937474390502757e-11,
+      "reserve_ambiguities": 4,
+      "ambiguities_outside_band": 0
+    }
+  },
+  "runs": [
+    {
+      "variant": "original_22",
+      "setting": "1e-4",
+      "cell": "lower_downstream",
+      "states_sha256": "be9c88ef13097dc22c7dc99d731c59e009f1e9efcd6d5a6952a8f8f29ebc01cd",
+      "demand_lps": 2.0000000001,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 1.0663258470655634e-13,
+        "cumulative_level_residual_m": 1.504143422228349e-10,
+        "max_tee_residual_lps": 1.26578647692277e-05,
+        "max_outlet_residual_lps": 6.079581282847357e-13,
+        "minimum_recorded_out_lps": 2.0000056012633847
+      },
+      "pressure_sensitive_s": 0,
+      "observed_reserve_start_s": null,
+      "ideal_reserve_start_s": null,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          0.0,
+          360
+        ],
+        "q_bracket_lps": [
+          0.0,
+          360
+        ],
+        "p_bracket_m": [
+          0.0,
+          360
+        ],
+        "customer_lps": [
+          1.2191876472833485e-06,
+          360
+        ],
+        "pressure_m": [
+          1.4026175776393757e-08,
+          360
+        ],
+        "reserve_lps": [
+          0.0,
+          360
+        ],
+        "tank_lps": [
+          1.3834688313174581e-05,
+          417
+        ],
+        "free_level_m": [
+          5.822969530555611e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          1.2191876472833485e-06,
+          360
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0,
+        "customer_lps": 0.0,
+        "pressure_m": 0.0
+      },
+      "conditional_signed_delivery_error_L": 0.0009855863142211874,
+      "from_initial_head": {
+        "start_m": 9.318476572901774,
+        "predicted_end_m": 8.166482813892346,
+        "observed_end_m": 8.16647698717141,
+        "measured_unmet_L": 0.0,
+        "reference_unmet_L": 0.0,
+        "reference_minus_measured_L": 0.0
+      }
+    },
+    {
+      "variant": "original_22",
+      "setting": "1e-4",
+      "cell": "lower_upstream",
+      "states_sha256": "d3d340ed5bbfcaac7119eb449b670f2712f31066efd6d726b1583312eb48c87b",
+      "demand_lps": 2.0000000001,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 1.0633833223694378e-13,
+        "cumulative_level_residual_m": 1.5042147605628942e-10,
+        "max_tee_residual_lps": 1.255823191570471e-05,
+        "max_outlet_residual_lps": 7.105427357601002e-13,
+        "minimum_recorded_out_lps": 2.0000051883774295
+      },
+      "pressure_sensitive_s": 0,
+      "observed_reserve_start_s": null,
+      "ideal_reserve_start_s": null,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          0.0,
+          360
+        ],
+        "q_bracket_lps": [
+          0.0,
+          360
+        ],
+        "p_bracket_m": [
+          0.0,
+          360
+        ],
+        "customer_lps": [
+          1.2191876468392593e-06,
+          360
+        ],
+        "pressure_m": [
+          1.4072890408556304e-08,
+          389
+        ],
+        "reserve_lps": [
+          0.0,
+          360
+        ],
+        "tank_lps": [
+          1.3755865857500993e-05,
+          389
+        ],
+        "free_level_m": [
+          5.793540339027459e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          1.2191876468392593e-06,
+          360
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0,
+        "customer_lps": 0.0,
+        "pressure_m": 0.0
+      },
+      "conditional_signed_delivery_error_L": 0.0009855863152075095,
+      "from_initial_head": {
+        "start_m": 9.318476571686539,
+        "predicted_end_m": 8.16648281267711,
+        "observed_end_m": 8.166477016533547,
+        "measured_unmet_L": 0.0,
+        "reference_unmet_L": 0.0,
+        "reference_minus_measured_L": 0.0
+      }
+    },
+    {
+      "variant": "original_22",
+      "setting": "1e-4",
+      "cell": "litres_downstream",
+      "states_sha256": "bc8c76162a7ef640cc2ece36f14cba6ad844baecd16d640989f6945bb21762fb",
+      "demand_lps": 3.97,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 2.0897411405484956e-13,
+        "cumulative_level_residual_m": 2.441254275554333e-10,
+        "max_tee_residual_lps": 1.2022412589907105e-05,
+        "max_outlet_residual_lps": 4.547473508864641e-13,
+        "minimum_recorded_out_lps": 1.219706680588824
+      },
+      "pressure_sensitive_s": 788,
+      "observed_reserve_start_s": 1276,
+      "ideal_reserve_start_s": 1276,
+      "one_iteration_screen_s": 262,
+      "customer_screen_s": 262,
+      "screen_while_reserve_shut_s": 262,
+      "customer_intervals": [
+        [
+          1014,
+          1276
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          1014,
+          1276
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 1014,
+        "recorded_lps": 3.9699999955803826,
+        "equilibrium_lps": 3.968822433898601,
+        "recorded_pressure_m": 7.995242788779409,
+        "equilibrium_pressure_m": 7.995254845505961
+      },
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          6.6133765130871325e-12,
+          1772
+        ],
+        "q_bracket_lps": [
+          1.3530065956501858e-11,
+          1798
+        ],
+        "p_bracket_m": [
+          1.2409562645425755e-13,
+          1798
+        ],
+        "customer_lps": [
+          0.1051480298737193,
+          1275
+        ],
+        "pressure_m": [
+          0.001063711545553403,
+          1275
+        ],
+        "reserve_lps": [
+          4.08283351210903e-07,
+          1276
+        ],
+        "tank_lps": [
+          0.10515419508555279,
+          1275
+        ],
+        "free_level_m": [
+          0.00550240843780081,
+          1276
+        ],
+        "free_flow_lps": [
+          0.10375996712700708,
+          1275
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.05897550593841583,
+        "customer_lps": 6.319801177934181e-06,
+        "pressure_m": 2.432182913381098e-05
+      },
+      "conditional_signed_delivery_error_L": 13.87013777483651,
+      "from_initial_head": {
+        "start_m": 9.055724969787498,
+        "predicted_end_m": 7.1877474540950015,
+        "observed_end_m": 7.186007442962053,
+        "measured_unmet_L": 87.71327634416517,
+        "reference_unmet_L": 101.07980190059197,
+        "reference_minus_measured_L": 13.366525556426808
+      }
+    },
+    {
+      "variant": "original_22",
+      "setting": "1e-4",
+      "cell": "litres_upstream",
+      "states_sha256": "31b8fb858053a32224ff20ff69b69b520620bc33366f3c2186f7a655144411f1",
+      "demand_lps": 3.97,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 2.0906475335646935e-13,
+        "cumulative_level_residual_m": 2.449740589419505e-10,
+        "max_tee_residual_lps": 1.1718677068728311e-05,
+        "max_outlet_residual_lps": 4.276579090856103e-13,
+        "minimum_recorded_out_lps": 1.256497974577574
+      },
+      "pressure_sensitive_s": 788,
+      "observed_reserve_start_s": 1276,
+      "ideal_reserve_start_s": 1276,
+      "one_iteration_screen_s": 262,
+      "customer_screen_s": 262,
+      "screen_while_reserve_shut_s": 262,
+      "customer_intervals": [
+        [
+          1014,
+          1276
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          1014,
+          1276
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 1014,
+        "recorded_lps": 3.9699999955803653,
+        "equilibrium_lps": 3.968822429250481,
+        "recorded_pressure_m": 7.995242770203957,
+        "equilibrium_pressure_m": 7.995254826778509
+      },
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          6.9819705572626845e-12,
+          1787
+        ],
+        "q_bracket_lps": [
+          1.1927792087362832e-11,
+          1798
+        ],
+        "p_bracket_m": [
+          1.0910426017386229e-13,
+          1798
+        ],
+        "customer_lps": [
+          0.1051480359108461,
+          1275
+        ],
+        "pressure_m": [
+          0.0010637135405699993,
+          1275
+        ],
+        "reserve_lps": [
+          6.732215343113745e-07,
+          1276
+        ],
+        "tank_lps": [
+          0.10515607216384204,
+          1275
+        ],
+        "free_level_m": [
+          0.005502430967329275,
+          1276
+        ],
+        "free_flow_lps": [
+          0.10375996762664164,
+          1275
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.059494991969129885,
+        "customer_lps": 6.319798854015346e-06,
+        "pressure_m": 2.4321830562890057e-05
+      },
+      "conditional_signed_delivery_error_L": 13.870139530914635,
+      "from_initial_head": {
+        "start_m": 9.05572496776881,
+        "predicted_end_m": 7.181405201430281,
+        "observed_end_m": 7.1796128443565435,
+        "measured_unmet_L": 88.09535174259918,
+        "reference_unmet_L": 101.45594291033282,
+        "reference_minus_measured_L": 13.360591167733645
+      }
+    },
+    {
+      "variant": "original_22",
+      "setting": "1e-4",
+      "cell": "upper_downstream",
+      "states_sha256": "7f8a555b45934ffcea8be68ab54b6777fdecdbbeeffa8fae9bf79e57a17a53a4",
+      "demand_lps": 5.9999999999,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 3.150765238990605e-13,
+        "cumulative_level_residual_m": 2.8365474389908246e-10,
+        "max_tee_residual_lps": 1.1525149547608748e-05,
+        "max_outlet_residual_lps": 2.353672812205332e-13,
+        "minimum_recorded_out_lps": 1.3790282922204358
+      },
+      "pressure_sensitive_s": 1132,
+      "observed_reserve_start_s": 852,
+      "ideal_reserve_start_s": 852,
+      "one_iteration_screen_s": 183,
+      "customer_screen_s": 183,
+      "screen_while_reserve_shut_s": 183,
+      "customer_intervals": [
+        [
+          669,
+          852
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          669,
+          852
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 669,
+        "recorded_lps": 5.999999995683235,
+        "equilibrium_lps": 5.998306926206913,
+        "recorded_pressure_m": 7.9954611370622155,
+        "equilibrium_pressure_m": 7.995485773818034
+      },
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          1.2347456390671141e-11,
+          1765
+        ],
+        "q_bracket_lps": [
+          2.5292656857800466e-11,
+          1797
+        ],
+        "p_bracket_m": [
+          3.149763199064272e-13,
+          1797
+        ],
+        "customer_lps": [
+          0.166923156351384,
+          851
+        ],
+        "pressure_m": [
+          0.0023994017240758225,
+          851
+        ],
+        "reserve_lps": [
+          5.019948667167595e-07,
+          852
+        ],
+        "tank_lps": [
+          0.16692849037651225,
+          851
+        ],
+        "free_level_m": [
+          0.006088795566663308,
+          852
+        ],
+        "free_flow_lps": [
+          0.1646130309683187,
+          851
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.09711502508957448,
+        "customer_lps": 2.055038092851902e-05,
+        "pressure_m": 5.12355827781974e-05
+      },
+      "conditional_signed_delivery_error_L": 15.359350496000703,
+      "from_initial_head": {
+        "start_m": 8.784186414939246,
+        "predicted_end_m": 6.613242512174766,
+        "observed_end_m": 6.6118027928072856,
+        "measured_unmet_L": 382.0317583638042,
+        "reference_unmet_L": 396.2242972235837,
+        "reference_minus_measured_L": 14.19253885977946
+      }
+    },
+    {
+      "variant": "original_22",
+      "setting": "1e-4",
+      "cell": "upper_upstream",
+      "states_sha256": "f72713eb74c98e78f6488420a8f1d76744d2cbf1ef7b0e51bba799400b76a62c",
+      "demand_lps": 5.9999999999,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 3.1468317535088275e-13,
+        "cumulative_level_residual_m": 2.8597598052647333e-10,
+        "max_tee_residual_lps": 1.1350620479078088e-05,
+        "max_outlet_residual_lps": 2.2737367544323206e-13,
+        "minimum_recorded_out_lps": 1.430490962897954
+      },
+      "pressure_sensitive_s": 1132,
+      "observed_reserve_start_s": 852,
+      "ideal_reserve_start_s": 852,
+      "one_iteration_screen_s": 183,
+      "customer_screen_s": 183,
+      "screen_while_reserve_shut_s": 183,
+      "customer_intervals": [
+        [
+          669,
+          852
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          669,
+          852
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 669,
+        "recorded_lps": 5.999999995683241,
+        "equilibrium_lps": 5.998306929195712,
+        "recorded_pressure_m": 7.995461142222649,
+        "equilibrium_pressure_m": 7.995485781785891
+      },
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          1.2752465750054398e-11,
+          1780
+        ],
+        "q_bracket_lps": [
+          2.453948155789476e-11,
+          1798
+        ],
+        "p_bracket_m": [
+          3.055632936511922e-13,
+          1798
+        ],
+        "customer_lps": [
+          0.16692315249747303,
+          851
+        ],
+        "pressure_m": [
+          0.002399401633414122,
+          851
+        ],
+        "reserve_lps": [
+          7.643024274445187e-07,
+          852
+        ],
+        "tank_lps": [
+          0.1669284620785687,
+          851
+        ],
+        "free_level_m": [
+          0.00608878276130298,
+          852
+        ],
+        "free_flow_lps": [
+          0.16461303202292932,
+          851
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0981167655643187,
+        "customer_lps": 2.055037481873967e-05,
+        "pressure_m": 5.1235566683516254e-05
+      },
+      "conditional_signed_delivery_error_L": 15.359349873483197,
+      "from_initial_head": {
+        "start_m": 8.784186412111959,
+        "predicted_end_m": 6.595472394078956,
+        "observed_end_m": 6.593979040744075,
+        "measured_unmet_L": 385.1422336560181,
+        "reference_unmet_L": 399.31564641512745,
+        "reference_minus_measured_L": 14.17341275910934
+      }
+    },
+    {
+      "variant": "original_22",
+      "setting": "1e-5",
+      "cell": "lower_downstream",
+      "states_sha256": "50087fe00b9561388fb7aeeb396c2df11ccfedac97f104024b61fe5e070c60bd",
+      "demand_lps": 2.0000000001,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 1.0663258470655634e-13,
+        "cumulative_level_residual_m": 1.504143422228349e-10,
+        "max_tee_residual_lps": 1.26578647692277e-05,
+        "max_outlet_residual_lps": 6.079581282847357e-13,
+        "minimum_recorded_out_lps": 2.0000056012633847
+      },
+      "pressure_sensitive_s": 0,
+      "observed_reserve_start_s": null,
+      "ideal_reserve_start_s": null,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          0.0,
+          360
+        ],
+        "q_bracket_lps": [
+          0.0,
+          360
+        ],
+        "p_bracket_m": [
+          0.0,
+          360
+        ],
+        "customer_lps": [
+          1.2191876472833485e-06,
+          360
+        ],
+        "pressure_m": [
+          1.4026175776393757e-08,
+          360
+        ],
+        "reserve_lps": [
+          0.0,
+          360
+        ],
+        "tank_lps": [
+          1.3834688313174581e-05,
+          417
+        ],
+        "free_level_m": [
+          5.822969530555611e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          1.2191876472833485e-06,
+          360
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0,
+        "customer_lps": 0.0,
+        "pressure_m": 0.0
+      },
+      "conditional_signed_delivery_error_L": 0.0009855863142211874,
+      "from_initial_head": {
+        "start_m": 9.318476572901774,
+        "predicted_end_m": 8.166482813892346,
+        "observed_end_m": 8.16647698717141,
+        "measured_unmet_L": 0.0,
+        "reference_unmet_L": 0.0,
+        "reference_minus_measured_L": 0.0
+      }
+    },
+    {
+      "variant": "original_22",
+      "setting": "1e-5",
+      "cell": "lower_upstream",
+      "states_sha256": "d3d340ed5bbfcaac7119eb449b670f2712f31066efd6d726b1583312eb48c87b",
+      "demand_lps": 2.0000000001,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 1.0633833223694378e-13,
+        "cumulative_level_residual_m": 1.5042147605628942e-10,
+        "max_tee_residual_lps": 1.255823191570471e-05,
+        "max_outlet_residual_lps": 7.105427357601002e-13,
+        "minimum_recorded_out_lps": 2.0000051883774295
+      },
+      "pressure_sensitive_s": 0,
+      "observed_reserve_start_s": null,
+      "ideal_reserve_start_s": null,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          0.0,
+          360
+        ],
+        "q_bracket_lps": [
+          0.0,
+          360
+        ],
+        "p_bracket_m": [
+          0.0,
+          360
+        ],
+        "customer_lps": [
+          1.2191876468392593e-06,
+          360
+        ],
+        "pressure_m": [
+          1.4072890408556304e-08,
+          389
+        ],
+        "reserve_lps": [
+          0.0,
+          360
+        ],
+        "tank_lps": [
+          1.3755865857500993e-05,
+          389
+        ],
+        "free_level_m": [
+          5.793540339027459e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          1.2191876468392593e-06,
+          360
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0,
+        "customer_lps": 0.0,
+        "pressure_m": 0.0
+      },
+      "conditional_signed_delivery_error_L": 0.0009855863152075095,
+      "from_initial_head": {
+        "start_m": 9.318476571686539,
+        "predicted_end_m": 8.16648281267711,
+        "observed_end_m": 8.166477016533547,
+        "measured_unmet_L": 0.0,
+        "reference_unmet_L": 0.0,
+        "reference_minus_measured_L": 0.0
+      }
+    },
+    {
+      "variant": "original_22",
+      "setting": "1e-5",
+      "cell": "litres_downstream",
+      "states_sha256": "0361a21fba943c48bd384a563b423cc7f9e103729a62547a213ed026c9e4df52",
+      "demand_lps": 3.97,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 2.0900642327958963e-13,
+        "cumulative_level_residual_m": 2.441345041707607e-10,
+        "max_tee_residual_lps": 1.1981705205332815e-05,
+        "max_outlet_residual_lps": 4.583000645652646e-13,
+        "minimum_recorded_out_lps": 1.2197070316804874
+      },
+      "pressure_sensitive_s": 788,
+      "observed_reserve_start_s": 1276,
+      "ideal_reserve_start_s": 1276,
+      "one_iteration_screen_s": 262,
+      "customer_screen_s": 262,
+      "screen_while_reserve_shut_s": 262,
+      "customer_intervals": [
+        [
+          1014,
+          1276
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          1014,
+          1276
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 1014,
+        "recorded_lps": 3.9699999955803613,
+        "equilibrium_lps": 3.9688224279554696,
+        "recorded_pressure_m": 7.99524276555174,
+        "equilibrium_pressure_m": 7.995254821560883
+      },
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          6.88027412820702e-12,
+          1782
+        ],
+        "q_bracket_lps": [
+          1.1753709117101607e-11,
+          1799
+        ],
+        "p_bracket_m": [
+          1.076108211501597e-13,
+          1799
+        ],
+        "customer_lps": [
+          0.10514803934696193,
+          1275
+        ],
+        "pressure_m": [
+          0.0010637112963118867,
+          1275
+        ],
+        "reserve_lps": [
+          4.158437507950641e-07,
+          1276
+        ],
+        "tank_lps": [
+          0.10515387188713143,
+          1275
+        ],
+        "free_level_m": [
+          0.005502445243600995,
+          1276
+        ],
+        "free_flow_lps": [
+          0.10375996720935632,
+          1275
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.05897550696928189,
+        "customer_lps": 6.319804869647783e-06,
+        "pressure_m": 2.4321829176443543e-05
+      },
+      "conditional_signed_delivery_error_L": 13.8701401102438,
+      "from_initial_head": {
+        "start_m": 9.055724969454673,
+        "predicted_end_m": 7.187747453995492,
+        "observed_end_m": 7.186007430202246,
+        "measured_unmet_L": 87.71327876734334,
+        "reference_unmet_L": 101.07980194408968,
+        "reference_minus_measured_L": 13.366523176746341
+      }
+    },
+    {
+      "variant": "original_22",
+      "setting": "1e-5",
+      "cell": "litres_upstream",
+      "states_sha256": "514f24da25b7963613f3e409d19c2a6e3bde0b62c941f75fd3e40a49362e26d7",
+      "demand_lps": 3.97,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 2.0909229209165048e-13,
+        "cumulative_level_residual_m": 2.449664650815142e-10,
+        "max_tee_residual_lps": 1.1907717352155345e-05,
+        "max_outlet_residual_lps": 4.3653969328261155e-13,
+        "minimum_recorded_out_lps": 1.256498127230561
+      },
+      "pressure_sensitive_s": 788,
+      "observed_reserve_start_s": 1276,
+      "ideal_reserve_start_s": 1276,
+      "one_iteration_screen_s": 262,
+      "customer_screen_s": 262,
+      "screen_while_reserve_shut_s": 262,
+      "customer_intervals": [
+        [
+          1014,
+          1276
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          1014,
+          1276
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 1014,
+        "recorded_lps": 3.9699999955803595,
+        "equilibrium_lps": 3.968822427887699,
+        "recorded_pressure_m": 7.9952427642169726,
+        "equilibrium_pressure_m": 7.995254821287835
+      },
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          6.66400268301004e-12,
+          1794
+        ],
+        "q_bracket_lps": [
+          1.3305800905527576e-11,
+          1775
+        ],
+        "p_bracket_m": [
+          1.2217704785446444e-13,
+          1775
+        ],
+        "customer_lps": [
+          0.10514803840689835,
+          1275
+        ],
+        "pressure_m": [
+          0.0010637139854621225,
+          1275
+        ],
+        "reserve_lps": [
+          5.324575436116419e-07,
+          1276
+        ],
+        "tank_lps": [
+          0.10515648078125928,
+          1275
+        ],
+        "free_level_m": [
+          0.005502440623262217,
+          1276
+        ],
+        "free_flow_lps": [
+          0.10375996770917117,
+          1275
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.05949499273437109,
+        "customer_lps": 6.319801622023391e-06,
+        "pressure_m": 2.432183058864723e-05
+      },
+      "conditional_signed_delivery_error_L": 13.870139857991962,
+      "from_initial_head": {
+        "start_m": 9.05572496743537,
+        "predicted_end_m": 7.181405201327562,
+        "observed_end_m": 7.179612834867089,
+        "measured_unmet_L": 88.09535257989918,
+        "reference_unmet_L": 101.45594295436958,
+        "reference_minus_measured_L": 13.36059037447039
+      }
+    },
+    {
+      "variant": "original_22",
+      "setting": "1e-5",
+      "cell": "upper_downstream",
+      "states_sha256": "1df9dac99bb573c51341ef48e8d168dc8447e320bc742abfd3512f4a247e8fe3",
+      "demand_lps": 5.9999999999,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 3.1516933160502525e-13,
+        "cumulative_level_residual_m": 2.836544059532653e-10,
+        "max_tee_residual_lps": 1.1561912209856473e-05,
+        "max_outlet_residual_lps": 2.113864638886298e-13,
+        "minimum_recorded_out_lps": 1.3790282392897164
+      },
+      "pressure_sensitive_s": 1132,
+      "observed_reserve_start_s": 852,
+      "ideal_reserve_start_s": 852,
+      "one_iteration_screen_s": 183,
+      "customer_screen_s": 183,
+      "screen_while_reserve_shut_s": 183,
+      "customer_intervals": [
+        [
+          669,
+          852
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          669,
+          852
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 669,
+        "recorded_lps": 5.999999995683235,
+        "equilibrium_lps": 5.9983069270884695,
+        "recorded_pressure_m": 7.99546113675589,
+        "equilibrium_pressure_m": 7.995485776168198
+      },
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          1.2467360477330658e-11,
+          1784
+        ],
+        "q_bracket_lps": [
+          2.396749465560788e-11,
+          1799
+        ],
+        "p_bracket_m": [
+          2.989790807291749e-13,
+          1799
+        ],
+        "customer_lps": [
+          0.16692315406689762,
+          851
+        ],
+        "pressure_m": [
+          0.002399406012420613,
+          851
+        ],
+        "reserve_lps": [
+          4.226448297173224e-07,
+          852
+        ],
+        "tank_lps": [
+          0.1669314272964062,
+          851
+        ],
+        "free_level_m": [
+          0.006088795851559858,
+          852
+        ],
+        "free_flow_lps": [
+          0.1646130290260439,
+          851
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0971150243496437,
+        "customer_lps": 2.0550377366035377e-05,
+        "pressure_m": 5.123558271424855e-05
+      },
+      "conditional_signed_delivery_error_L": 15.359350184624205,
+      "from_initial_head": {
+        "start_m": 8.784186420146309,
+        "predicted_end_m": 6.613242513392868,
+        "observed_end_m": 6.611802805929307,
+        "measured_unmet_L": 382.0317597306482,
+        "reference_unmet_L": 396.224295997093,
+        "reference_minus_measured_L": 14.19253626644479
+      }
+    },
+    {
+      "variant": "original_22",
+      "setting": "1e-5",
+      "cell": "upper_upstream",
+      "states_sha256": "93f7d27d6175a8226ac1dcd47b0941daa165c681c6758de5e371df8aeff9a05e",
+      "demand_lps": 5.9999999999,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 3.1492386823317453e-13,
+        "cumulative_level_residual_m": 2.859809764216639e-10,
+        "max_tee_residual_lps": 1.1176182339589502e-05,
+        "max_outlet_residual_lps": 2.078337502098293e-13,
+        "minimum_recorded_out_lps": 1.4304937864288139
+      },
+      "pressure_sensitive_s": 1132,
+      "observed_reserve_start_s": 852,
+      "ideal_reserve_start_s": 852,
+      "one_iteration_screen_s": 183,
+      "customer_screen_s": 183,
+      "screen_while_reserve_shut_s": 183,
+      "customer_intervals": [
+        [
+          669,
+          852
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          669,
+          852
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 669,
+        "recorded_lps": 5.999999995683237,
+        "equilibrium_lps": 5.998306927502197,
+        "recorded_pressure_m": 7.995461138478083,
+        "equilibrium_pressure_m": 7.9954857772711465
+      },
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          1.298250396075673e-11,
+          1788
+        ],
+        "q_bracket_lps": [
+          2.5583091201042407e-11,
+          1776
+        ],
+        "p_bracket_m": [
+          3.183283819486794e-13,
+          1776
+        ],
+        "customer_lps": [
+          0.16692315483532827,
+          851
+        ],
+        "pressure_m": [
+          0.002399404678220307,
+          851
+        ],
+        "reserve_lps": [
+          7.886332198114854e-07,
+          852
+        ],
+        "tank_lps": [
+          0.1669305130536447,
+          851
+        ],
+        "free_level_m": [
+          0.006088795273694103,
+          852
+        ],
+        "free_flow_lps": [
+          0.16461302987551907,
+          851
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.09811676547617587,
+        "customer_lps": 2.0550377350048166e-05,
+        "pressure_m": 5.123556665065365e-05
+      },
+      "conditional_signed_delivery_error_L": 15.359350281176097,
+      "from_initial_head": {
+        "start_m": 8.784186417868911,
+        "predicted_end_m": 6.5954723954754915,
+        "observed_end_m": 6.593979041187091,
+        "measured_unmet_L": 385.1422352472016,
+        "reference_unmet_L": 399.31564504158075,
+        "reference_minus_measured_L": 14.173409794379154
+      }
+    },
+    {
+      "variant": "min_two_22",
+      "setting": "1e-4",
+      "cell": "lower_downstream",
+      "states_sha256": "86eb20b8de925aa4eead2b26caaba43a2de20a279777f4548f71d85237e7ce7d",
+      "demand_lps": 2.0000000001,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 1.0629095260200616e-13,
+        "cumulative_level_residual_m": 1.504201201530525e-10,
+        "max_tee_residual_lps": 1.2358339979368083e-05,
+        "max_outlet_residual_lps": 7.158718062783009e-13,
+        "minimum_recorded_out_lps": 2.0000054293817753
+      },
+      "pressure_sensitive_s": 0,
+      "observed_reserve_start_s": null,
+      "ideal_reserve_start_s": null,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          0.0,
+          360
+        ],
+        "q_bracket_lps": [
+          0.0,
+          360
+        ],
+        "p_bracket_m": [
+          0.0,
+          360
+        ],
+        "customer_lps": [
+          1.2191876472833485e-06,
+          360
+        ],
+        "pressure_m": [
+          1.4026175776393757e-08,
+          360
+        ],
+        "reserve_lps": [
+          0.0,
+          360
+        ],
+        "tank_lps": [
+          1.3546718155232895e-05,
+          399
+        ],
+        "free_level_m": [
+          5.79007786960517e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          1.2191876472833485e-06,
+          360
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0,
+        "customer_lps": 0.0,
+        "pressure_m": 0.0
+      },
+      "conditional_signed_delivery_error_L": 0.000985586326072152,
+      "from_initial_head": {
+        "start_m": 9.318476572901774,
+        "predicted_end_m": 8.166482813892346,
+        "observed_end_m": 8.16647702164288,
+        "measured_unmet_L": 0.0,
+        "reference_unmet_L": 0.0,
+        "reference_minus_measured_L": 0.0
+      }
+    },
+    {
+      "variant": "min_two_22",
+      "setting": "1e-4",
+      "cell": "lower_upstream",
+      "states_sha256": "986437148d5fee9a930dc986b6c5c42c02a5dcb57e6cfaa968cc6deb9e26a640",
+      "demand_lps": 2.0000000001,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 1.0649705943499566e-13,
+        "cumulative_level_residual_m": 1.504261544970839e-10,
+        "max_tee_residual_lps": 1.2498488880297032e-05,
+        "max_outlet_residual_lps": 6.195044477408373e-13,
+        "minimum_recorded_out_lps": 2.000005099513125
+      },
+      "pressure_sensitive_s": 0,
+      "observed_reserve_start_s": null,
+      "ideal_reserve_start_s": null,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          0.0,
+          360
+        ],
+        "q_bracket_lps": [
+          0.0,
+          360
+        ],
+        "p_bracket_m": [
+          0.0,
+          360
+        ],
+        "customer_lps": [
+          1.2191876468392593e-06,
+          360
+        ],
+        "pressure_m": [
+          1.3967801137937386e-08,
+          399
+        ],
+        "reserve_lps": [
+          0.0,
+          360
+        ],
+        "tank_lps": [
+          1.3677542532342102e-05,
+          414
+        ],
+        "free_level_m": [
+          5.794910952872101e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          1.2191876468392593e-06,
+          360
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0,
+        "customer_lps": 0.0,
+        "pressure_m": 0.0
+      },
+      "conditional_signed_delivery_error_L": 0.0009855863249215169,
+      "from_initial_head": {
+        "start_m": 9.318476571686539,
+        "predicted_end_m": 8.16648281267711,
+        "observed_end_m": 8.166477014266704,
+        "measured_unmet_L": 0.0,
+        "reference_unmet_L": 0.0,
+        "reference_minus_measured_L": 0.0
+      }
+    },
+    {
+      "variant": "min_two_22",
+      "setting": "1e-4",
+      "cell": "litres_downstream",
+      "states_sha256": "663bcd550d5bf25d7b79e1d5bbc95fe04c68b12cf27455ed2a20c288378abf9b",
+      "demand_lps": 3.97,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 2.0940822860471275e-13,
+        "cumulative_level_residual_m": 2.439015933664024e-10,
+        "max_tee_residual_lps": 1.1653961430990734e-05,
+        "max_outlet_residual_lps": 4.205524817280093e-13,
+        "minimum_recorded_out_lps": 1.2259132431049635
+      },
+      "pressure_sensitive_s": 788,
+      "observed_reserve_start_s": 1280,
+      "ideal_reserve_start_s": 1279,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [
+        1279
+      ],
+      "reserve_flow_presence_difference_s": [
+        1279
+      ],
+      "within_cv_head_band_s": [
+        1279
+      ],
+      "band_examples": [
+        {
+          "t": 1279,
+          "valve_head_m": 0.00012652978608418408,
+          "ideal_reserve_lps": 0.028030654233797962,
+          "observed_reserve_lps": 0.0,
+          "ideal_customer_lps": 3.8646738541802597,
+          "closed_customer_lps": 3.864666674588711,
+          "native_customer_lps": 3.864666673241571
+        }
+      ],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          6.800338070434009e-12,
+          1794
+        ],
+        "q_bracket_lps": [
+          1.170263885796885e-11,
+          1799
+        ],
+        "p_bracket_m": [
+          1.0717478055929763e-13,
+          1799
+        ],
+        "customer_lps": [
+          7.18093868856684e-06,
+          1279
+        ],
+        "pressure_m": [
+          2.817297004398256e-05,
+          1279
+        ],
+        "reserve_lps": [
+          0.028030654233797962,
+          1279
+        ],
+        "tank_lps": [
+          0.028028716612083393,
+          1279
+        ],
+        "free_level_m": [
+          1.4242211579862385e-05,
+          1280
+        ],
+        "free_flow_lps": [
+          7.885570467713876e-06,
+          1279
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.058833495125947266,
+        "customer_lps": 6.319802462684265e-06,
+        "pressure_m": 2.4321831558538065e-05
+      },
+      "conditional_signed_delivery_error_L": 0.0003054327603133622,
+      "from_initial_head": {
+        "start_m": 9.055724969454673,
+        "predicted_end_m": 7.187747453995492,
+        "observed_end_m": 7.187741842961809,
+        "measured_unmet_L": 101.08107576873228,
+        "reference_unmet_L": 101.07980194408968,
+        "reference_minus_measured_L": -0.0012738246425954003
+      }
+    },
+    {
+      "variant": "min_two_22",
+      "setting": "1e-4",
+      "cell": "litres_upstream",
+      "states_sha256": "06a7e3eb52b15de90abd22307c4d54c9efba8bf9d5f5215e6606ba2156d99976",
+      "demand_lps": 3.97,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 2.0902658943999786e-13,
+        "cumulative_level_residual_m": 2.447316698253599e-10,
+        "max_tee_residual_lps": 1.1933466509628232e-05,
+        "max_outlet_residual_lps": 3.9257486150745535e-13,
+        "minimum_recorded_out_lps": 1.2627014781116888
+      },
+      "pressure_sensitive_s": 788,
+      "observed_reserve_start_s": 1280,
+      "ideal_reserve_start_s": 1279,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [
+        1279
+      ],
+      "reserve_flow_presence_difference_s": [
+        1279
+      ],
+      "within_cv_head_band_s": [
+        1279
+      ],
+      "band_examples": [
+        {
+          "t": 1279,
+          "valve_head_m": 0.00012656301039992712,
+          "ideal_reserve_lps": 0.02758025101703025,
+          "observed_reserve_lps": 0.0,
+          "ideal_customer_lps": 3.8646737307195,
+          "closed_customer_lps": 3.8646666661396027,
+          "native_customer_lps": 3.8646666640211076
+        }
+      ],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          7.0246031214082905e-12,
+          1794
+        ],
+        "q_bracket_lps": [
+          1.3305800905527576e-11,
+          1775
+        ],
+        "p_bracket_m": [
+          1.2217704785446444e-13,
+          1775
+        ],
+        "customer_lps": [
+          7.066698392232951e-06,
+          1279
+        ],
+        "pressure_m": [
+          2.7724771711312712e-05,
+          1279
+        ],
+        "reserve_lps": [
+          0.02758025101703025,
+          1279
+        ],
+        "tank_lps": [
+          0.027581429848344108,
+          1279
+        ],
+        "free_level_m": [
+          1.4096133001295641e-05,
+          1280
+        ],
+        "free_flow_lps": [
+          7.78027101278056e-06,
+          1279
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.059349644952332525,
+        "customer_lps": 6.319808626198409e-06,
+        "pressure_m": 2.4321832383655817e-05
+      },
+      "conditional_signed_delivery_error_L": 0.00030555571003754167,
+      "from_initial_head": {
+        "start_m": 9.05572496743537,
+        "predicted_end_m": 7.181405201327562,
+        "observed_end_m": 7.181399539144469,
+        "measured_unmet_L": 101.4572196535494,
+        "reference_unmet_L": 101.45594295436958,
+        "reference_minus_measured_L": -0.0012766991798258687
+      }
+    },
+    {
+      "variant": "min_two_22",
+      "setting": "1e-4",
+      "cell": "upper_downstream",
+      "states_sha256": "f0f669ead877a88c2d4be8f9dfb7a0276f1a4dcc3d3e647fbe242e037ed07669",
+      "demand_lps": 5.9999999999,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 3.1501103808784237e-13,
+        "cumulative_level_residual_m": 2.83465857666039e-10,
+        "max_tee_residual_lps": 1.1440146862717882e-05,
+        "max_outlet_residual_lps": 2.2026824808563106e-13,
+        "minimum_recorded_out_lps": 1.3828122560698806
+      },
+      "pressure_sensitive_s": 1132,
+      "observed_reserve_start_s": 855,
+      "ideal_reserve_start_s": 855,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          1.2072121080564102e-11,
+          1765
+        ],
+        "q_bracket_lps": [
+          2.3876900456798467e-11,
+          1797
+        ],
+        "p_bracket_m": [
+          2.9793803381849174e-13,
+          1797
+        ],
+        "customer_lps": [
+          6.847532381115684e-07,
+          360
+        ],
+        "pressure_m": [
+          2.6065086089488432e-08,
+          382
+        ],
+        "reserve_lps": [
+          3.8875642788260834e-07,
+          855
+        ],
+        "tank_lps": [
+          1.2075847360293324e-05,
+          382
+        ],
+        "free_level_m": [
+          1.9385328666743362e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          7.976748266358413e-07,
+          1799
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.09703370960963653,
+        "customer_lps": 2.055038059545211e-05,
+        "pressure_m": 5.123556950792363e-05
+      },
+      "conditional_signed_delivery_error_L": 0.00010351377741724122,
+      "from_initial_head": {
+        "start_m": 8.784186418882548,
+        "predicted_end_m": 6.613242513097176,
+        "observed_end_m": 6.61324057382406,
+        "measured_unmet_L": 396.22502192113586,
+        "reference_unmet_L": 396.22429629459884,
+        "reference_minus_measured_L": -0.0007256265370187975
+      }
+    },
+    {
+      "variant": "min_two_22",
+      "setting": "1e-4",
+      "cell": "upper_upstream",
+      "states_sha256": "c425645d56dbe0ca2e4bf19d7fa87f63f3a673f08284baaf8a8bd468f60dc9d9",
+      "demand_lps": 5.9999999999,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 3.148601171454324e-13,
+        "cumulative_level_residual_m": 2.857900770420266e-10,
+        "max_tee_residual_lps": 1.1266563794798401e-05,
+        "max_outlet_residual_lps": 2.2648549702353193e-13,
+        "minimum_recorded_out_lps": 1.4343084420642798
+      },
+      "pressure_sensitive_s": 1132,
+      "observed_reserve_start_s": 855,
+      "ideal_reserve_start_s": 855,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          1.2716050434846693e-11,
+          1798
+        ],
+        "q_bracket_lps": [
+          2.453948155789476e-11,
+          1798
+        ],
+        "p_bracket_m": [
+          3.055632936511922e-13,
+          1798
+        ],
+        "customer_lps": [
+          6.847532292297842e-07,
+          360
+        ],
+        "pressure_m": [
+          2.5896994770846504e-08,
+          373
+        ],
+        "reserve_lps": [
+          5.272121731403345e-07,
+          857
+        ],
+        "tank_lps": [
+          1.1902264210661428e-05,
+          382
+        ],
+        "free_level_m": [
+          1.927223604702988e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          7.939559356628934e-07,
+          1799
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.09803304842748073,
+        "customer_lps": 2.055038215331706e-05,
+        "pressure_m": 5.123558174435772e-05
+      },
+      "conditional_signed_delivery_error_L": 0.00010353682123209751,
+      "from_initial_head": {
+        "start_m": 8.784186410417615,
+        "predicted_end_m": 6.595472393667808,
+        "observed_end_m": 6.595470465938278,
+        "measured_unmet_L": 399.3163702521684,
+        "reference_unmet_L": 399.31564681905036,
+        "reference_minus_measured_L": -0.0007234331180256959
+      }
+    },
+    {
+      "variant": "min_two_22",
+      "setting": "1e-5",
+      "cell": "lower_downstream",
+      "states_sha256": "e4e55502f105bfb7c8378cf47eee509f70bf07c11fb38fa3a822b4a0c4d95568",
+      "demand_lps": 2.0000000001,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 1.0629095260200616e-13,
+        "cumulative_level_residual_m": 1.504201201530525e-10,
+        "max_tee_residual_lps": 1.2358339979368083e-05,
+        "max_outlet_residual_lps": 7.158718062783009e-13,
+        "minimum_recorded_out_lps": 2.0000054293817753
+      },
+      "pressure_sensitive_s": 0,
+      "observed_reserve_start_s": null,
+      "ideal_reserve_start_s": null,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          0.0,
+          360
+        ],
+        "q_bracket_lps": [
+          0.0,
+          360
+        ],
+        "p_bracket_m": [
+          0.0,
+          360
+        ],
+        "customer_lps": [
+          1.2191876472833485e-06,
+          360
+        ],
+        "pressure_m": [
+          1.4026175776393757e-08,
+          360
+        ],
+        "reserve_lps": [
+          0.0,
+          360
+        ],
+        "tank_lps": [
+          1.3546718155232895e-05,
+          399
+        ],
+        "free_level_m": [
+          5.79007786960517e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          1.2191876472833485e-06,
+          360
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0,
+        "customer_lps": 0.0,
+        "pressure_m": 0.0
+      },
+      "conditional_signed_delivery_error_L": 0.000985586326072152,
+      "from_initial_head": {
+        "start_m": 9.318476572901774,
+        "predicted_end_m": 8.166482813892346,
+        "observed_end_m": 8.16647702164288,
+        "measured_unmet_L": 0.0,
+        "reference_unmet_L": 0.0,
+        "reference_minus_measured_L": 0.0
+      }
+    },
+    {
+      "variant": "min_two_22",
+      "setting": "1e-5",
+      "cell": "lower_upstream",
+      "states_sha256": "986437148d5fee9a930dc986b6c5c42c02a5dcb57e6cfaa968cc6deb9e26a640",
+      "demand_lps": 2.0000000001,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 1.0649705943499566e-13,
+        "cumulative_level_residual_m": 1.504261544970839e-10,
+        "max_tee_residual_lps": 1.2498488880297032e-05,
+        "max_outlet_residual_lps": 6.195044477408373e-13,
+        "minimum_recorded_out_lps": 2.000005099513125
+      },
+      "pressure_sensitive_s": 0,
+      "observed_reserve_start_s": null,
+      "ideal_reserve_start_s": null,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          0.0,
+          360
+        ],
+        "q_bracket_lps": [
+          0.0,
+          360
+        ],
+        "p_bracket_m": [
+          0.0,
+          360
+        ],
+        "customer_lps": [
+          1.2191876468392593e-06,
+          360
+        ],
+        "pressure_m": [
+          1.3967801137937386e-08,
+          399
+        ],
+        "reserve_lps": [
+          0.0,
+          360
+        ],
+        "tank_lps": [
+          1.3677542532342102e-05,
+          414
+        ],
+        "free_level_m": [
+          5.794910952872101e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          1.2191876468392593e-06,
+          360
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0,
+        "customer_lps": 0.0,
+        "pressure_m": 0.0
+      },
+      "conditional_signed_delivery_error_L": 0.0009855863249215169,
+      "from_initial_head": {
+        "start_m": 9.318476571686539,
+        "predicted_end_m": 8.16648281267711,
+        "observed_end_m": 8.166477014266704,
+        "measured_unmet_L": 0.0,
+        "reference_unmet_L": 0.0,
+        "reference_minus_measured_L": 0.0
+      }
+    },
+    {
+      "variant": "min_two_22",
+      "setting": "1e-5",
+      "cell": "litres_downstream",
+      "states_sha256": "688af6a2dcfcef5213fa14243ea5f1c0d3e4e59f4bfcd4f15b54713432fd9b27",
+      "demand_lps": 3.97,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 2.0940822860471275e-13,
+        "cumulative_level_residual_m": 2.439053738709576e-10,
+        "max_tee_residual_lps": 1.1653961430990734e-05,
+        "max_outlet_residual_lps": 3.930189507173054e-13,
+        "minimum_recorded_out_lps": 1.2259108134739705
+      },
+      "pressure_sensitive_s": 788,
+      "observed_reserve_start_s": 1280,
+      "ideal_reserve_start_s": 1279,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [
+        1279
+      ],
+      "reserve_flow_presence_difference_s": [
+        1279
+      ],
+      "within_cv_head_band_s": [
+        1279
+      ],
+      "band_examples": [
+        {
+          "t": 1279,
+          "valve_head_m": 0.0001265275465174298,
+          "ideal_reserve_lps": 0.028030355569054796,
+          "observed_reserve_lps": 0.0,
+          "ideal_customer_lps": 3.864673854672796,
+          "closed_customer_lps": 3.864666675158256,
+          "native_customer_lps": 3.864666673232324
+        }
+      ],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          6.8052230517423595e-12,
+          1773
+        ],
+        "q_bracket_lps": [
+          1.170263885796885e-11,
+          1799
+        ],
+        "p_bracket_m": [
+          1.0717478055929763e-13,
+          1799
+        ],
+        "customer_lps": [
+          7.181440472070477e-06,
+          1279
+        ],
+        "pressure_m": [
+          2.8174941589576008e-05,
+          1279
+        ],
+        "reserve_lps": [
+          0.028030355569054796,
+          1279
+        ],
+        "tank_lps": [
+          0.028030670145216874,
+          1279
+        ],
+        "free_level_m": [
+          1.424087250878614e-05,
+          1280
+        ],
+        "free_flow_lps": [
+          7.885579714983493e-06,
+          1279
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.058833495040064854,
+        "customer_lps": 6.319798375287178e-06,
+        "pressure_m": 2.432183154521539e-05
+      },
+      "conditional_signed_delivery_error_L": 0.0003048734385315832,
+      "from_initial_head": {
+        "start_m": 9.055724969454673,
+        "predicted_end_m": 7.187747453995492,
+        "observed_end_m": 7.187741844983326,
+        "measured_unmet_L": 101.08107576564603,
+        "reference_unmet_L": 101.07980194408968,
+        "reference_minus_measured_L": -0.0012738215563530275
+      }
+    },
+    {
+      "variant": "min_two_22",
+      "setting": "1e-5",
+      "cell": "litres_upstream",
+      "states_sha256": "a1b97e5c8192b7118e26cdf11f053494288fc299c1524bd86bfd99fe4cc353ca",
+      "demand_lps": 3.97,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 2.0902658943999786e-13,
+        "cumulative_level_residual_m": 2.447349404296334e-10,
+        "max_tee_residual_lps": 1.1933466509628232e-05,
+        "max_outlet_residual_lps": 3.9257486150745535e-13,
+        "minimum_recorded_out_lps": 1.2627017131024538
+      },
+      "pressure_sensitive_s": 788,
+      "observed_reserve_start_s": 1280,
+      "ideal_reserve_start_s": 1279,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [
+        1279
+      ],
+      "reserve_flow_presence_difference_s": [
+        1279
+      ],
+      "within_cv_head_band_s": [
+        1279
+      ],
+      "band_examples": [
+        {
+          "t": 1279,
+          "valve_head_m": 0.00012654699554204285,
+          "ideal_reserve_lps": 0.027578155393877014,
+          "observed_reserve_lps": 0.0,
+          "ideal_customer_lps": 3.8646737342577264,
+          "closed_customer_lps": 3.8646666702122685,
+          "native_customer_lps": 3.864666668113133
+        }
+      ],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          6.874945057688819e-12,
+          1790
+        ],
+        "q_bracket_lps": [
+          1.3305800905527576e-11,
+          1775
+        ],
+        "p_bracket_m": [
+          1.2217704785446444e-13,
+          1775
+        ],
+        "customer_lps": [
+          7.0661445934483424e-06,
+          1279
+        ],
+        "pressure_m": [
+          2.7722596199097893e-05,
+          1279
+        ],
+        "reserve_lps": [
+          0.027578155393877014,
+          1279
+        ],
+        "tank_lps": [
+          0.027579259405171808,
+          1279
+        ],
+        "free_level_m": [
+          1.4080085515288943e-05,
+          1280
+        ],
+        "free_flow_lps": [
+          7.776178987395355e-06,
+          1279
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.059349643351750636,
+        "customer_lps": 6.319798292686585e-06,
+        "pressure_m": 2.4321832405860278e-05
+      },
+      "conditional_signed_delivery_error_L": 0.0003050074585906337,
+      "from_initial_head": {
+        "start_m": 9.05572496743537,
+        "predicted_end_m": 7.181405201327562,
+        "observed_end_m": 7.181399558735438,
+        "measured_unmet_L": 101.45721795000313,
+        "reference_unmet_L": 101.45594295436958,
+        "reference_minus_measured_L": -0.001274995633551157
+      }
+    },
+    {
+      "variant": "min_two_22",
+      "setting": "1e-5",
+      "cell": "upper_downstream",
+      "states_sha256": "7b58e983603d24ec4acd7a25deb0b5a1a5c73fb201c146cdce38a354a7ce0e4f",
+      "demand_lps": 5.9999999999,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 3.1515415277461045e-13,
+        "cumulative_level_residual_m": 2.8346544068188345e-10,
+        "max_tee_residual_lps": 1.1273312174431283e-05,
+        "max_outlet_residual_lps": 2.566835632933362e-13,
+        "minimum_recorded_out_lps": 1.3828105001011806
+      },
+      "pressure_sensitive_s": 1132,
+      "observed_reserve_start_s": 855,
+      "ideal_reserve_start_s": 855,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          1.1951328815484885e-11,
+          1782
+        ],
+        "q_bracket_lps": [
+          2.381916885951796e-11,
+          1794
+        ],
+        "p_bracket_m": [
+          2.9727307191742705e-13,
+          1794
+        ],
+        "customer_lps": [
+          6.847532434406389e-07,
+          360
+        ],
+        "pressure_m": [
+          2.6273914599528325e-08,
+          368
+        ],
+        "reserve_lps": [
+          4.391267619530126e-07,
+          855
+        ],
+        "tank_lps": [
+          1.1940227996554142e-05,
+          368
+        ],
+        "free_level_m": [
+          1.9368512225170775e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          7.970262743128842e-07,
+          1799
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.09703370949787526,
+        "customer_lps": 2.0550373658778653e-05,
+        "pressure_m": 5.123556937824958e-05
+      },
+      "conditional_signed_delivery_error_L": 0.00010291931272288224,
+      "from_initial_head": {
+        "start_m": 8.784186420146309,
+        "predicted_end_m": 6.613242513392868,
+        "observed_end_m": 6.613240576504088,
+        "measured_unmet_L": 396.2250205753407,
+        "reference_unmet_L": 396.224295997093,
+        "reference_minus_measured_L": -0.0007245782476843488
+      }
+    },
+    {
+      "variant": "min_two_22",
+      "setting": "1e-5",
+      "cell": "upper_upstream",
+      "states_sha256": "d3f063b0be884e3d5dc3b598b07f103730ba52189c643b1ff928920f44904bd2",
+      "demand_lps": 5.9999999999,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 3.152473941614442e-13,
+        "cumulative_level_residual_m": 2.857832450504569e-10,
+        "max_tee_residual_lps": 1.1387828189768356e-05,
+        "max_outlet_residual_lps": 2.0872192862952943e-13,
+        "minimum_recorded_out_lps": 1.4343094332538155
+      },
+      "pressure_sensitive_s": 1132,
+      "observed_reserve_start_s": 855,
+      "ideal_reserve_start_s": 855,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          1.2970069462880929e-11,
+          1796
+        ],
+        "q_bracket_lps": [
+          2.4561686018387263e-11,
+          1799
+        ],
+        "p_bracket_m": [
+          3.0581946749832367e-13,
+          1799
+        ],
+        "customer_lps": [
+          6.8475323722339e-07,
+          360
+        ],
+        "pressure_m": [
+          2.6474696213085736e-08,
+          367
+        ],
+        "reserve_lps": [
+          5.426175142542178e-07,
+          856
+        ],
+        "tank_lps": [
+          1.2056973782925695e-05,
+          367
+        ],
+        "free_level_m": [
+          1.9143051517289678e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          7.888099089470302e-07,
+          1799
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0980330476013469,
+        "customer_lps": 2.055038365345041e-05,
+        "pressure_m": 5.123558172659415e-05
+      },
+      "conditional_signed_delivery_error_L": 0.00010297837526795917,
+      "from_initial_head": {
+        "start_m": 8.784186417868911,
+        "predicted_end_m": 6.5954723954754915,
+        "observed_end_m": 6.595470480269792,
+        "measured_unmet_L": 399.3163705415043,
+        "reference_unmet_L": 399.31564504158075,
+        "reference_minus_measured_L": -0.0007254999235328796
+      }
+    },
+    {
+      "variant": "original_23",
+      "setting": "1e-4",
+      "cell": "lower_downstream",
+      "states_sha256": "bde11f97ff2ae6e0dbd16ec574d292848aadb0963bcc0a3a81ca6cf30637349e",
+      "demand_lps": 2.0000000001,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 1.0636099206234872e-13,
+        "cumulative_level_residual_m": 1.5041862677298012e-10,
+        "max_tee_residual_lps": 1.3963515018478034e-05,
+        "max_outlet_residual_lps": 7.314149286230531e-13,
+        "minimum_recorded_out_lps": 2.000006619588337
+      },
+      "pressure_sensitive_s": 0,
+      "observed_reserve_start_s": null,
+      "ideal_reserve_start_s": null,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          0.0,
+          360
+        ],
+        "q_bracket_lps": [
+          0.0,
+          360
+        ],
+        "p_bracket_m": [
+          0.0,
+          360
+        ],
+        "customer_lps": [
+          2.4366022977062585e-07,
+          361
+        ],
+        "pressure_m": [
+          9.419373725449987e-09,
+          386
+        ],
+        "reserve_lps": [
+          0.0,
+          360
+        ],
+        "tank_lps": [
+          1.4203458947648073e-05,
+          386
+        ],
+        "free_level_m": [
+          5.549120054126888e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          2.4366022977062585e-07,
+          361
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0,
+        "customer_lps": 0.0,
+        "pressure_m": 0.0
+      },
+      "conditional_signed_delivery_error_L": 0.00019695437392419635,
+      "from_initial_head": {
+        "start_m": 9.318476702300462,
+        "predicted_end_m": 8.166482943291033,
+        "observed_end_m": 8.16647739095038,
+        "measured_unmet_L": 0.0,
+        "reference_unmet_L": 0.0,
+        "reference_minus_measured_L": 0.0
+      }
+    },
+    {
+      "variant": "original_23",
+      "setting": "1e-4",
+      "cell": "lower_upstream",
+      "states_sha256": "edae438a7bd81a2bdceb8027c81b1275b43bb5eb777525049e40aa20668e37c6",
+      "demand_lps": 2.0000000001,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 1.0643927145920218e-13,
+        "cumulative_level_residual_m": 1.504236137777129e-10,
+        "max_tee_residual_lps": 1.4111532836924567e-05,
+        "max_outlet_residual_lps": 6.87894186057747e-13,
+        "minimum_recorded_out_lps": 2.000006413306408
+      },
+      "pressure_sensitive_s": 0,
+      "observed_reserve_start_s": null,
+      "ideal_reserve_start_s": null,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          0.0,
+          360
+        ],
+        "q_bracket_lps": [
+          0.0,
+          360
+        ],
+        "p_bracket_m": [
+          0.0,
+          360
+        ],
+        "customer_lps": [
+          2.4366022977062585e-07,
+          361
+        ],
+        "pressure_m": [
+          9.469175665799412e-09,
+          388
+        ],
+        "reserve_lps": [
+          0.0,
+          360
+        ],
+        "tank_lps": [
+          1.4334234069046659e-05,
+          502
+        ],
+        "free_level_m": [
+          5.564939108637645e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          2.4366022977062585e-07,
+          361
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0,
+        "customer_lps": 0.0,
+        "pressure_m": 0.0
+      },
+      "conditional_signed_delivery_error_L": 0.00019695437127298376,
+      "from_initial_head": {
+        "start_m": 9.318476701085135,
+        "predicted_end_m": 8.166482942075707,
+        "observed_end_m": 8.166477373809606,
+        "measured_unmet_L": 0.0,
+        "reference_unmet_L": 0.0,
+        "reference_minus_measured_L": 0.0
+      }
+    },
+    {
+      "variant": "original_23",
+      "setting": "1e-4",
+      "cell": "litres_downstream",
+      "states_sha256": "178a2eda817a880b7b7dc57e5076f6b1ad9261a85ddbaee7493084c825f4e372",
+      "demand_lps": 3.97,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 2.0897975190614648e-13,
+        "cumulative_level_residual_m": 2.439096833577528e-10,
+        "max_tee_residual_lps": 1.351344777766883e-05,
+        "max_outlet_residual_lps": 4.849454171562684e-13,
+        "minimum_recorded_out_lps": 1.2259065093432067
+      },
+      "pressure_sensitive_s": 788,
+      "observed_reserve_start_s": 1280,
+      "ideal_reserve_start_s": 1279,
+      "one_iteration_screen_s": 5,
+      "customer_screen_s": 5,
+      "screen_while_reserve_shut_s": 5,
+      "customer_intervals": [
+        [
+          1014,
+          1019
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          1014,
+          1019
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 1014,
+        "recorded_lps": 3.969999999087792,
+        "equilibrium_lps": 3.9688224757961343,
+        "recorded_pressure_m": 7.995242958862864,
+        "equilibrium_pressure_m": 7.9952550143124075
+      },
+      "reserve_split_over_screen_s": [
+        1279
+      ],
+      "reserve_flow_presence_difference_s": [
+        1279
+      ],
+      "within_cv_head_band_s": [
+        1279
+      ],
+      "band_examples": [
+        {
+          "t": 1279,
+          "valve_head_m": 0.00013067032345581708,
+          "ideal_reserve_lps": 0.02857887911160125,
+          "observed_reserve_lps": 0.0,
+          "ideal_customer_lps": 3.86467294119495,
+          "closed_customer_lps": 3.8646656216289266,
+          "native_customer_lps": 3.864665619940071
+        }
+      ],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          6.7692518257445045e-12,
+          1797
+        ],
+        "q_bracket_lps": [
+          1.170263885796885e-11,
+          1799
+        ],
+        "p_bracket_m": [
+          1.0717478055929763e-13,
+          1799
+        ],
+        "customer_lps": [
+          0.0027503931726231556,
+          1018
+        ],
+        "pressure_m": [
+          2.8723544697406567e-05,
+          1279
+        ],
+        "reserve_lps": [
+          0.02857887911160125,
+          1279
+        ],
+        "tank_lps": [
+          0.028578207544150303,
+          1279
+        ],
+        "free_level_m": [
+          1.8476606848949473e-05,
+          1280
+        ],
+        "free_flow_lps": [
+          0.0027489746531221826,
+          1018
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.058833606992493515,
+        "customer_lps": 6.319801766352384e-06,
+        "pressure_m": 2.4321831644691372e-05
+      },
+      "conditional_signed_delivery_error_L": 0.01104946406794749,
+      "from_initial_head": {
+        "start_m": 9.055725070059331,
+        "predicted_end_m": 7.187747484066233,
+        "observed_end_m": 7.187740478669601,
+        "measured_unmet_L": 101.07064953289233,
+        "reference_unmet_L": 101.07978876329,
+        "reference_minus_measured_L": 0.009139230397664733
+      }
+    },
+    {
+      "variant": "original_23",
+      "setting": "1e-4",
+      "cell": "litres_upstream",
+      "states_sha256": "7989a06b3a8f6c96df1d8ff75e4c6e43be82c51a1629daa4b26646a76fbc3101",
+      "demand_lps": 3.97,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 2.0912503499725954e-13,
+        "cumulative_level_residual_m": 2.447387484729238e-10,
+        "max_tee_residual_lps": 1.2970286736635472e-05,
+        "max_outlet_residual_lps": 5.164757510556228e-13,
+        "minimum_recorded_out_lps": 1.2627007670575203
+      },
+      "pressure_sensitive_s": 788,
+      "observed_reserve_start_s": 1280,
+      "ideal_reserve_start_s": 1279,
+      "one_iteration_screen_s": 5,
+      "customer_screen_s": 5,
+      "screen_while_reserve_shut_s": 5,
+      "customer_intervals": [
+        [
+          1014,
+          1019
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          1014,
+          1019
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 1014,
+        "recorded_lps": 3.969999999087791,
+        "equilibrium_lps": 3.968822475044024,
+        "recorded_pressure_m": 7.9952429571485455,
+        "equilibrium_pressure_m": 7.995255011282159
+      },
+      "reserve_split_over_screen_s": [
+        1279
+      ],
+      "reserve_flow_presence_difference_s": [
+        1279
+      ],
+      "within_cv_head_band_s": [
+        1279
+      ],
+      "band_examples": [
+        {
+          "t": 1279,
+          "valve_head_m": 0.0001306881631304435,
+          "ideal_reserve_lps": 0.028116180171126735,
+          "observed_reserve_lps": 0.0,
+          "ideal_customer_lps": 3.864672818521385,
+          "closed_customer_lps": 3.8646656170922036,
+          "native_customer_lps": 3.864665615458985
+        }
+      ],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          6.960210185980031e-12,
+          1793
+        ],
+        "q_bracket_lps": [
+          1.354649725726631e-11,
+          1790
+        ],
+        "p_bracket_m": [
+          1.2423733964628773e-13,
+          1790
+        ],
+        "customer_lps": [
+          0.00275039376824715,
+          1018
+        ],
+        "pressure_m": [
+          2.8259839608857362e-05,
+          1279
+        ],
+        "reserve_lps": [
+          0.028116180171126735,
+          1279
+        ],
+        "tank_lps": [
+          0.028115410255299622,
+          1279
+        ],
+        "free_level_m": [
+          1.8313952116599808e-05,
+          1280
+        ],
+        "free_flow_lps": [
+          0.0027489751530902495,
+          1018
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.059349759845559014,
+        "customer_lps": 6.319808654620118e-06,
+        "pressure_m": 2.4321832379214925e-05
+      },
+      "conditional_signed_delivery_error_L": 0.011049588991018044,
+      "from_initial_head": {
+        "start_m": 9.055725068039422,
+        "predicted_end_m": 7.181405232320443,
+        "observed_end_m": 7.181398126401355,
+        "measured_unmet_L": 101.44679675462314,
+        "reference_unmet_L": 101.45592966753449,
+        "reference_minus_measured_L": 0.009132912911354651
+      }
+    },
+    {
+      "variant": "original_23",
+      "setting": "1e-4",
+      "cell": "upper_downstream",
+      "states_sha256": "75c7752620b96806a934e70c89c1d845192b9e6bec6f1fdb4553458785078f0a",
+      "demand_lps": 5.9999999999,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 3.1495162380879016e-13,
+        "cumulative_level_residual_m": 2.8346837605084524e-10,
+        "max_tee_residual_lps": 1.242963414060938e-05,
+        "max_outlet_residual_lps": 2.398081733190338e-13,
+        "minimum_recorded_out_lps": 1.3828093221340652
+      },
+      "pressure_sensitive_s": 1132,
+      "observed_reserve_start_s": 855,
+      "ideal_reserve_start_s": 855,
+      "one_iteration_screen_s": 2,
+      "customer_screen_s": 2,
+      "screen_while_reserve_shut_s": 2,
+      "customer_intervals": [
+        [
+          669,
+          671
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          669,
+          671
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 669,
+        "recorded_lps": 5.999999999028349,
+        "equilibrium_lps": 5.99830696456017,
+        "recorded_pressure_m": 7.995461236557802,
+        "equilibrium_pressure_m": 7.995485876064531
+      },
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          1.2033041230097297e-11,
+          1791
+        ],
+        "q_bracket_lps": [
+          2.389732856045157e-11,
+          1798
+        ],
+        "p_bracket_m": [
+          2.981724056360801e-13,
+          1798
+        ],
+        "customer_lps": [
+          0.0025884668925035825,
+          670
+        ],
+        "pressure_m": [
+          3.765827091140039e-05,
+          670
+        ],
+        "reserve_lps": [
+          3.391250356088449e-07,
+          855
+        ],
+        "tank_lps": [
+          0.002595991706610512,
+          670
+        ],
+        "free_level_m": [
+          3.61495601719497e-06,
+          855
+        ],
+        "free_flow_lps": [
+          0.0025876793536587783,
+          670
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.09703373749966815,
+        "customer_lps": 2.055037723014408e-05,
+        "pressure_m": 5.123556933739337e-05
+      },
+      "conditional_signed_delivery_error_L": 0.005097897452393418,
+      "from_initial_head": {
+        "start_m": 8.784186479864974,
+        "predicted_end_m": 6.6132425273639415,
+        "observed_end_m": 6.613240081491554,
+        "measured_unmet_L": 396.22040533477514,
+        "reference_unmet_L": 396.2242819333411,
+        "reference_minus_measured_L": 0.0038765985659665603
+      }
+    },
+    {
+      "variant": "original_23",
+      "setting": "1e-4",
+      "cell": "upper_upstream",
+      "states_sha256": "47d7aa9d96b6d7355585da9227e046a4ca5386c0dcfbaec0fdb053e310028bc8",
+      "demand_lps": 5.9999999999,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 3.151728010519772e-13,
+        "cumulative_level_residual_m": 2.8578815648629824e-10,
+        "max_tee_residual_lps": 1.2491128624780856e-05,
+        "max_outlet_residual_lps": 2.531308496145357e-13,
+        "minimum_recorded_out_lps": 1.4343065730029145
+      },
+      "pressure_sensitive_s": 1132,
+      "observed_reserve_start_s": 855,
+      "ideal_reserve_start_s": 855,
+      "one_iteration_screen_s": 2,
+      "customer_screen_s": 2,
+      "screen_while_reserve_shut_s": 2,
+      "customer_intervals": [
+        [
+          669,
+          671
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          669,
+          671
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 669,
+        "recorded_lps": 5.999999999028346,
+        "equilibrium_lps": 5.9983069584011925,
+        "recorded_pressure_m": 7.995461222657991,
+        "equilibrium_pressure_m": 7.995485859645191
+      },
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          1.2142287175720412e-11,
+          1774
+        ],
+        "q_bracket_lps": [
+          2.5937474390502757e-11,
+          1793
+        ],
+        "p_bracket_m": [
+          3.2242171299539706e-13,
+          1793
+        ],
+        "customer_lps": [
+          0.002588472787516949,
+          670
+        ],
+        "pressure_m": [
+          3.7663580737756774e-05,
+          670
+        ],
+        "reserve_lps": [
+          7.013070401906685e-07,
+          855
+        ],
+        "tank_lps": [
+          0.002599551284396817,
+          670
+        ],
+        "free_level_m": [
+          3.6372445855192836e-06,
+          855
+        ],
+        "free_flow_lps": [
+          0.002587683439559285,
+          670
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0980330733235979,
+        "customer_lps": 2.0550375069205984e-05,
+        "pressure_m": 5.123558169639608e-05
+      },
+      "conditional_signed_delivery_error_L": 0.005097976087333755,
+      "from_initial_head": {
+        "start_m": 8.784186468911251,
+        "predicted_end_m": 6.595472407858071,
+        "observed_end_m": 6.595470022844603,
+        "measured_unmet_L": 399.3117603527588,
+        "reference_unmet_L": 399.3156328652739,
+        "reference_minus_measured_L": 0.003872512515101789
+      }
+    },
+    {
+      "variant": "original_23",
+      "setting": "1e-5",
+      "cell": "lower_downstream",
+      "states_sha256": "bde11f97ff2ae6e0dbd16ec574d292848aadb0963bcc0a3a81ca6cf30637349e",
+      "demand_lps": 2.0000000001,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 1.0636099206234872e-13,
+        "cumulative_level_residual_m": 1.5041862677298012e-10,
+        "max_tee_residual_lps": 1.3963515018478034e-05,
+        "max_outlet_residual_lps": 7.314149286230531e-13,
+        "minimum_recorded_out_lps": 2.000006619588337
+      },
+      "pressure_sensitive_s": 0,
+      "observed_reserve_start_s": null,
+      "ideal_reserve_start_s": null,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          0.0,
+          360
+        ],
+        "q_bracket_lps": [
+          0.0,
+          360
+        ],
+        "p_bracket_m": [
+          0.0,
+          360
+        ],
+        "customer_lps": [
+          2.4366022977062585e-07,
+          361
+        ],
+        "pressure_m": [
+          9.419373725449987e-09,
+          386
+        ],
+        "reserve_lps": [
+          0.0,
+          360
+        ],
+        "tank_lps": [
+          1.4203458947648073e-05,
+          386
+        ],
+        "free_level_m": [
+          5.549120054126888e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          2.4366022977062585e-07,
+          361
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0,
+        "customer_lps": 0.0,
+        "pressure_m": 0.0
+      },
+      "conditional_signed_delivery_error_L": 0.00019695437392419635,
+      "from_initial_head": {
+        "start_m": 9.318476702300462,
+        "predicted_end_m": 8.166482943291033,
+        "observed_end_m": 8.16647739095038,
+        "measured_unmet_L": 0.0,
+        "reference_unmet_L": 0.0,
+        "reference_minus_measured_L": 0.0
+      }
+    },
+    {
+      "variant": "original_23",
+      "setting": "1e-5",
+      "cell": "lower_upstream",
+      "states_sha256": "edae438a7bd81a2bdceb8027c81b1275b43bb5eb777525049e40aa20668e37c6",
+      "demand_lps": 2.0000000001,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 1.0643927145920218e-13,
+        "cumulative_level_residual_m": 1.504236137777129e-10,
+        "max_tee_residual_lps": 1.4111532836924567e-05,
+        "max_outlet_residual_lps": 6.87894186057747e-13,
+        "minimum_recorded_out_lps": 2.000006413306408
+      },
+      "pressure_sensitive_s": 0,
+      "observed_reserve_start_s": null,
+      "ideal_reserve_start_s": null,
+      "one_iteration_screen_s": 0,
+      "customer_screen_s": 0,
+      "screen_while_reserve_shut_s": 0,
+      "customer_intervals": [],
+      "pressure_law_intervals": [],
+      "first_customer_disagreement": null,
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          0.0,
+          360
+        ],
+        "q_bracket_lps": [
+          0.0,
+          360
+        ],
+        "p_bracket_m": [
+          0.0,
+          360
+        ],
+        "customer_lps": [
+          2.4366022977062585e-07,
+          361
+        ],
+        "pressure_m": [
+          9.469175665799412e-09,
+          388
+        ],
+        "reserve_lps": [
+          0.0,
+          360
+        ],
+        "tank_lps": [
+          1.4334234069046659e-05,
+          502
+        ],
+        "free_level_m": [
+          5.564939108637645e-06,
+          1799
+        ],
+        "free_flow_lps": [
+          2.4366022977062585e-07,
+          361
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.0,
+        "customer_lps": 0.0,
+        "pressure_m": 0.0
+      },
+      "conditional_signed_delivery_error_L": 0.00019695437127298376,
+      "from_initial_head": {
+        "start_m": 9.318476701085135,
+        "predicted_end_m": 8.166482942075707,
+        "observed_end_m": 8.166477373809606,
+        "measured_unmet_L": 0.0,
+        "reference_unmet_L": 0.0,
+        "reference_minus_measured_L": 0.0
+      }
+    },
+    {
+      "variant": "original_23",
+      "setting": "1e-5",
+      "cell": "litres_downstream",
+      "states_sha256": "114cfdb6a393c1324bec4f455a005aec8f45e6e9627de401f34645f36c02a1e1",
+      "demand_lps": 3.97,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 2.0935705426217144e-13,
+        "cumulative_level_residual_m": 2.4391259942791593e-10,
+        "max_tee_residual_lps": 1.3243031575793651e-05,
+        "max_outlet_residual_lps": 4.773959005888173e-13,
+        "minimum_recorded_out_lps": 1.2259088368650717
+      },
+      "pressure_sensitive_s": 788,
+      "observed_reserve_start_s": 1280,
+      "ideal_reserve_start_s": 1279,
+      "one_iteration_screen_s": 5,
+      "customer_screen_s": 5,
+      "screen_while_reserve_shut_s": 5,
+      "customer_intervals": [
+        [
+          1014,
+          1019
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          1014,
+          1019
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 1014,
+        "recorded_lps": 3.969999999087793,
+        "equilibrium_lps": 3.9688224767311198,
+        "recorded_pressure_m": 7.995242964225939,
+        "equilibrium_pressure_m": 7.995255018079477
+      },
+      "reserve_split_over_screen_s": [
+        1279
+      ],
+      "reserve_flow_presence_difference_s": [
+        1279
+      ],
+      "within_cv_head_band_s": [
+        1279
+      ],
+      "band_examples": [
+        {
+          "t": 1279,
+          "valve_head_m": 0.0001306670040017721,
+          "ideal_reserve_lps": 0.028578442716302048,
+          "observed_reserve_lps": 0.0,
+          "ideal_customer_lps": 3.8646729419286707,
+          "closed_customer_lps": 3.8646656224730824,
+          "native_customer_lps": 3.8646656207463885
+        }
+      ],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          6.688871678761643e-12,
+          1799
+        ],
+        "q_bracket_lps": [
+          1.3414602761940841e-11,
+          1794
+        ],
+        "p_bracket_m": [
+          1.2310635936373924e-13,
+          1794
+        ],
+        "customer_lps": [
+          0.0027503920864129228,
+          1018
+        ],
+        "pressure_m": [
+          2.8723256026985666e-05,
+          1279
+        ],
+        "reserve_lps": [
+          0.028578442716302048,
+          1279
+        ],
+        "tank_lps": [
+          0.02857791848550173,
+          1279
+        ],
+        "free_level_m": [
+          1.84845446984383e-05,
+          1280
+        ],
+        "free_flow_lps": [
+          0.0027489716432151923,
+          1018
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.05883360678867522,
+        "customer_lps": 6.319802625665005e-06,
+        "pressure_m": 2.4321831647355907e-05
+      },
+      "conditional_signed_delivery_error_L": 0.011049456880152686,
+      "from_initial_head": {
+        "start_m": 9.05572508221956,
+        "predicted_end_m": 7.18774748770087,
+        "observed_end_m": 7.187740480229245,
+        "measured_unmet_L": 101.0706492306387,
+        "reference_unmet_L": 101.0797871700608,
+        "reference_minus_measured_L": 0.009137939422103614
+      }
+    },
+    {
+      "variant": "original_23",
+      "setting": "1e-5",
+      "cell": "litres_upstream",
+      "states_sha256": "99fcf12e2892f377a0f63af559c58a95436cadc2609c59f5c5d8de9d9036c41a",
+      "demand_lps": 3.97,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 2.0901813266305247e-13,
+        "cumulative_level_residual_m": 2.4473861424869486e-10,
+        "max_tee_residual_lps": 1.3359050385464144e-05,
+        "max_outlet_residual_lps": 4.2454928461665986e-13,
+        "minimum_recorded_out_lps": 1.2626985007095415
+      },
+      "pressure_sensitive_s": 788,
+      "observed_reserve_start_s": 1280,
+      "ideal_reserve_start_s": 1279,
+      "one_iteration_screen_s": 5,
+      "customer_screen_s": 5,
+      "screen_while_reserve_shut_s": 5,
+      "customer_intervals": [
+        [
+          1014,
+          1019
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          1014,
+          1019
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 1014,
+        "recorded_lps": 3.969999999087795,
+        "equilibrium_lps": 3.9688224794523563,
+        "recorded_pressure_m": 7.995242975225627,
+        "equilibrium_pressure_m": 7.995255029043441
+      },
+      "reserve_split_over_screen_s": [
+        1279
+      ],
+      "reserve_flow_presence_difference_s": [
+        1279
+      ],
+      "within_cv_head_band_s": [
+        1279
+      ],
+      "band_examples": [
+        {
+          "t": 1279,
+          "valve_head_m": 0.00013067837394320492,
+          "ideal_reserve_lps": 0.028114917367921717,
+          "observed_reserve_lps": 0.0,
+          "ideal_customer_lps": 3.864672820689541,
+          "closed_customer_lps": 3.8646656195816496,
+          "native_customer_lps": 3.8646656172926095
+        }
+      ],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          6.793676732286258e-12,
+          1767
+        ],
+        "q_bracket_lps": [
+          1.1889156326105876e-11,
+          1799
+        ],
+        "p_bracket_m": [
+          1.0877177922332997e-13,
+          1799
+        ],
+        "customer_lps": [
+          0.002750389434683864,
+          1018
+        ],
+        "pressure_m": [
+          2.826114756349085e-05,
+          1279
+        ],
+        "reserve_lps": [
+          0.028114917367921717,
+          1279
+        ],
+        "tank_lps": [
+          0.02811669964914998,
+          1279
+        ],
+        "free_level_m": [
+          1.8316392980999296e-05,
+          1280
+        ],
+        "free_flow_lps": [
+          0.0027489721431845915,
+          1018
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.05934975837200174,
+        "customer_lps": 6.319800945675524e-06,
+        "pressure_m": 2.432183234191143e-05
+      },
+      "conditional_signed_delivery_error_L": 0.01104956181424388,
+      "from_initial_head": {
+        "start_m": 9.055725080199643,
+        "predicted_end_m": 7.181405236066552,
+        "observed_end_m": 7.181398145430855,
+        "measured_unmet_L": 101.44679417327146,
+        "reference_unmet_L": 101.45592806144322,
+        "reference_minus_measured_L": 0.009133888171760418
+      }
+    },
+    {
+      "variant": "original_23",
+      "setting": "1e-5",
+      "cell": "upper_downstream",
+      "states_sha256": "c4cad2b07fb946fdec1efe5def37877dc5084d09cb483cebfe4a85373c8f61d1",
+      "demand_lps": 5.9999999999,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 3.149568279792181e-13,
+        "cumulative_level_residual_m": 2.8346637146944853e-10,
+        "max_tee_residual_lps": 1.2558680735352823e-05,
+        "max_outlet_residual_lps": 2.353672812205332e-13,
+        "minimum_recorded_out_lps": 1.3828098183903073
+      },
+      "pressure_sensitive_s": 1132,
+      "observed_reserve_start_s": 855,
+      "ideal_reserve_start_s": 855,
+      "one_iteration_screen_s": 2,
+      "customer_screen_s": 2,
+      "screen_while_reserve_shut_s": 2,
+      "customer_intervals": [
+        [
+          669,
+          671
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          669,
+          671
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 669,
+        "recorded_lps": 5.999999999028345,
+        "equilibrium_lps": 5.998306956402066,
+        "recorded_pressure_m": 7.995461217514001,
+        "equilibrium_pressure_m": 7.995485854315736
+      },
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          1.2488676759403461e-11,
+          1798
+        ],
+        "q_bracket_lps": [
+          2.3237411994614376e-11,
+          1764
+        ],
+        "p_bracket_m": [
+          2.9057984884769426e-13,
+          1764
+        ],
+        "customer_lps": [
+          0.0025884747651554463,
+          670
+        ],
+        "pressure_m": [
+          3.765986424841827e-05,
+          670
+        ],
+        "reserve_lps": [
+          3.361394672607432e-07,
+          855
+        ],
+        "tank_lps": [
+          0.00259700556722553,
+          670
+        ],
+        "free_level_m": [
+          3.617387250187676e-06,
+          855
+        ],
+        "free_flow_lps": [
+          0.002587685770152781,
+          670
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.09703373674771498,
+        "customer_lps": 2.055037077752786e-05,
+        "pressure_m": 5.12355693897959e-05
+      },
+      "conditional_signed_delivery_error_L": 0.005097725241988371,
+      "from_initial_head": {
+        "start_m": 8.784186462663223,
+        "predicted_end_m": 6.6132425233395296,
+        "observed_end_m": 6.6132400945985,
+        "measured_unmet_L": 396.220409632016,
+        "reference_unmet_L": 396.22428598406333,
+        "reference_minus_measured_L": 0.003876352047313958
+      }
+    },
+    {
+      "variant": "original_23",
+      "setting": "1e-5",
+      "cell": "upper_upstream",
+      "states_sha256": "e1e1da58d4812ebcc115544fafed971a4db7c8033483cc423d25389f1c0eb6c2",
+      "demand_lps": 5.9999999999,
+      "samples": 1440,
+      "mass": {
+        "max_step_level_residual_m": 3.1467450173350286e-13,
+        "cumulative_level_residual_m": 2.857879382364009e-10,
+        "max_tee_residual_lps": 1.2494504625593095e-05,
+        "max_outlet_residual_lps": 2.327027459614328e-13,
+        "minimum_recorded_out_lps": 1.4343066575803023
+      },
+      "pressure_sensitive_s": 1132,
+      "observed_reserve_start_s": 855,
+      "ideal_reserve_start_s": 855,
+      "one_iteration_screen_s": 2,
+      "customer_screen_s": 2,
+      "screen_while_reserve_shut_s": 2,
+      "customer_intervals": [
+        [
+          669,
+          671
+        ]
+      ],
+      "pressure_law_intervals": [
+        [
+          669,
+          671
+        ]
+      ],
+      "first_customer_disagreement": {
+        "t": 669,
+        "recorded_lps": 5.999999999028348,
+        "equilibrium_lps": 5.9983069621199885,
+        "recorded_pressure_m": 7.995461230771915,
+        "equilibrium_pressure_m": 7.995485869559206
+      },
+      "reserve_split_over_screen_s": [],
+      "reserve_flow_presence_difference_s": [],
+      "within_cv_head_band_s": [],
+      "band_examples": [],
+      "peak_absolute_and_time": {
+        "equation_residual": [
+          1.262723259287668e-11,
+          1798
+        ],
+        "q_bracket_lps": [
+          2.574029878132933e-11,
+          1785
+        ],
+        "p_bracket_m": [
+          3.201434009081427e-13,
+          1785
+        ],
+        "customer_lps": [
+          0.002588469256413539,
+          670
+        ],
+        "pressure_m": [
+          3.765856333437512e-05,
+          670
+        ],
+        "reserve_lps": [
+          6.94482822055642e-07,
+          855
+        ],
+        "tank_lps": [
+          0.0025961696070524454,
+          670
+        ],
+        "free_level_m": [
+          3.611789872515203e-06,
+          855
+        ],
+        "free_flow_lps": [
+          0.0025876838718987827,
+          670
+        ]
+      },
+      "same_head_downstream_minus_upstream_max": {
+        "reserve_lps": 0.09803307503985703,
+        "customer_lps": 2.0550389265849844e-05,
+        "pressure_m": 5.1235581745245895e-05
+      },
+      "conditional_signed_delivery_error_L": 0.005097768524199964,
+      "from_initial_head": {
+        "start_m": 8.784186467752182,
+        "predicted_end_m": 6.595472407576914,
+        "observed_end_m": 6.5954699922137845,
+        "measured_unmet_L": 399.31175857007514,
+        "reference_unmet_L": 399.3156331418976,
+        "reference_minus_measured_L": 0.0038745718224504344
+      }
+    }
+  ],
+  "admitted": false,
+  "formal_rank": null,
+  "formal_grade": null
+}

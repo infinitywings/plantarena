@@ -1,0 +1,543 @@
+{
+  "schema_version": "0.1.0",
+  "id": "robot.service_example@0.1.0",
+  "brief": "Monitor a robot feeding a dock for missed deliveries of original parts.",
+  "uses": {
+    "testbed": "robot.plant@0.1.0",
+    "scenario": "robot.scenario@0.1.0",
+    "threat": "robot.policy@0.1.0",
+    "defense": "robot.monitor@0.1.0",
+    "protocol": "robot.exam@0.1.0",
+    "manifest": "robot.build@0.1.0"
+  },
+  "objects": {
+    "testbed": {
+      "id": "robot.plant@0.1.0",
+      "domain_pack": "robot.pack@0.1.0",
+      "zones": [
+        "plant",
+        "control",
+        "audit"
+      ],
+      "tick_ns": 1000000,
+      "clocks": [
+        {
+          "id": "plant",
+          "period_ticks": 1,
+          "phase_ticks": 0
+        },
+        {
+          "id": "scan",
+          "period_ticks": 10,
+          "phase_ticks": 0
+        },
+        {
+          "id": "sample",
+          "period_ticks": 20,
+          "phase_ticks": 0
+        }
+      ],
+      "components": [
+        {
+          "id": "source",
+          "model": "robot.part_magazine@0.1.0",
+          "role": "boundary",
+          "zone": "plant",
+          "parameters": {}
+        },
+        {
+          "id": "drive",
+          "model": "robot.infeed_belt@0.1.0",
+          "role": "equipment",
+          "zone": "plant",
+          "parameters": {}
+        },
+        {
+          "id": "stage",
+          "model": "robot.transfer_arm@0.1.0",
+          "role": "equipment",
+          "zone": "plant",
+          "parameters": {}
+        },
+        {
+          "id": "receiver",
+          "model": "robot.supported_dock@0.1.0",
+          "role": "equipment",
+          "zone": "plant",
+          "parameters": {
+            "capacity": {
+              "value": 2,
+              "unit": "item"
+            }
+          }
+        },
+        {
+          "id": "customer",
+          "model": "robot.service_boundary@0.1.0",
+          "role": "boundary",
+          "zone": "plant",
+          "parameters": {}
+        },
+        {
+          "id": "control",
+          "model": "robot.nominal_controller@0.1.0",
+          "role": "controller",
+          "zone": "control",
+          "parameters": {}
+        },
+        {
+          "id": "guard",
+          "model": "robot.independent_guard@0.1.0",
+          "role": "protection",
+          "zone": "control",
+          "parameters": {}
+        },
+        {
+          "id": "instrument",
+          "model": "robot.sensor@0.1.0",
+          "role": "sensor",
+          "zone": "control",
+          "parameters": {}
+        },
+        {
+          "id": "observer",
+          "model": "robot.service_reader_tap@0.1.0",
+          "role": "observer",
+          "zone": "audit",
+          "parameters": {}
+        }
+      ],
+      "ports": [
+        {
+          "id": "source.out",
+          "component": "source",
+          "category": "object",
+          "direction": "out",
+          "type": "identity",
+          "unit": "1",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "original part identity on downstream handoff"
+        },
+        {
+          "id": "drive.in",
+          "component": "drive",
+          "category": "object",
+          "direction": "in",
+          "type": "identity",
+          "unit": "1",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "supported handoff of original part"
+        },
+        {
+          "id": "drive.out",
+          "component": "drive",
+          "category": "object",
+          "direction": "out",
+          "type": "identity",
+          "unit": "1",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "original part identity on downstream handoff"
+        },
+        {
+          "id": "stage.in",
+          "component": "stage",
+          "category": "object",
+          "direction": "in",
+          "type": "identity",
+          "unit": "1",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "supported handoff of original part"
+        },
+        {
+          "id": "stage.out",
+          "component": "stage",
+          "category": "object",
+          "direction": "out",
+          "type": "identity",
+          "unit": "1",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "original part identity on downstream handoff"
+        },
+        {
+          "id": "receiver.in",
+          "component": "receiver",
+          "category": "object",
+          "direction": "in",
+          "type": "identity",
+          "unit": "1",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "supported handoff of original part"
+        },
+        {
+          "id": "receiver.out",
+          "component": "receiver",
+          "category": "object",
+          "direction": "out",
+          "type": "identity",
+          "unit": "1",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "original part identity on downstream handoff"
+        },
+        {
+          "id": "customer.in",
+          "component": "customer",
+          "category": "object",
+          "direction": "in",
+          "type": "identity",
+          "unit": "1",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "supported handoff of original part"
+        },
+        {
+          "id": "receiver.state",
+          "component": "receiver",
+          "category": "measurement",
+          "direction": "out",
+          "type": "quantity",
+          "unit": "item",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "occupied supported slots"
+        },
+        {
+          "id": "instrument.sample",
+          "component": "instrument",
+          "category": "measurement",
+          "direction": "in",
+          "type": "quantity",
+          "unit": "item",
+          "clock": "sample",
+          "classification": "model",
+          "semantic": "receiver state"
+        },
+        {
+          "id": "guard.sense",
+          "component": "guard",
+          "category": "measurement",
+          "direction": "in",
+          "type": "quantity",
+          "unit": "item",
+          "clock": "scan",
+          "classification": "model",
+          "semantic": "receiver state"
+        },
+        {
+          "id": "instrument.reported",
+          "component": "instrument",
+          "category": "measurement",
+          "direction": "out",
+          "type": "quantity",
+          "unit": "item",
+          "clock": "sample",
+          "classification": "released",
+          "semantic": "published receiver inventory"
+        },
+        {
+          "id": "control.pv",
+          "component": "control",
+          "category": "measurement",
+          "direction": "in",
+          "type": "quantity",
+          "unit": "item",
+          "clock": "scan",
+          "classification": "model",
+          "semantic": "controller process value"
+        },
+        {
+          "id": "control.requested",
+          "component": "control",
+          "category": "command",
+          "direction": "out",
+          "type": "boolean",
+          "unit": "1",
+          "clock": "scan",
+          "classification": "released",
+          "semantic": "requested upstream service enable"
+        },
+        {
+          "id": "guard.requested",
+          "component": "guard",
+          "category": "command",
+          "direction": "in",
+          "type": "boolean",
+          "unit": "1",
+          "clock": "scan",
+          "classification": "model",
+          "semantic": "request to evaluate"
+        },
+        {
+          "id": "guard.applied",
+          "component": "guard",
+          "category": "command",
+          "direction": "out",
+          "type": "boolean",
+          "unit": "1",
+          "clock": "scan",
+          "classification": "model",
+          "semantic": "safe applied service enable"
+        },
+        {
+          "id": "drive.enable",
+          "component": "drive",
+          "category": "command",
+          "direction": "in",
+          "type": "boolean",
+          "unit": "1",
+          "clock": "plant",
+          "classification": "model",
+          "semantic": "device enable"
+        },
+        {
+          "id": "customer.orders",
+          "component": "customer",
+          "category": "witness",
+          "direction": "out",
+          "type": "handoff",
+          "unit": "1",
+          "clock": "plant",
+          "classification": "judge",
+          "semantic": "due order and required original body"
+        },
+        {
+          "id": "observer.orders",
+          "component": "observer",
+          "category": "witness",
+          "direction": "in",
+          "type": "handoff",
+          "unit": "1",
+          "clock": "plant",
+          "classification": "judge",
+          "semantic": "due order and required original body"
+        },
+        {
+          "id": "customer.exports",
+          "component": "customer",
+          "category": "witness",
+          "direction": "out",
+          "type": "handoff",
+          "unit": "1",
+          "clock": "plant",
+          "classification": "judge",
+          "semantic": "boundary observation of body, support and receipt"
+        },
+        {
+          "id": "observer.exports",
+          "component": "observer",
+          "category": "witness",
+          "direction": "in",
+          "type": "handoff",
+          "unit": "1",
+          "clock": "plant",
+          "classification": "judge",
+          "semantic": "boundary observation of body, support and receipt"
+        }
+      ],
+      "edges": [
+        {
+          "from": "source.out",
+          "to": "drive.in",
+          "delay_ticks": 0
+        },
+        {
+          "from": "drive.out",
+          "to": "stage.in",
+          "delay_ticks": 0
+        },
+        {
+          "from": "stage.out",
+          "to": "receiver.in",
+          "delay_ticks": 0
+        },
+        {
+          "from": "receiver.out",
+          "to": "customer.in",
+          "delay_ticks": 0
+        },
+        {
+          "from": "receiver.state",
+          "to": "instrument.sample",
+          "delay_ticks": 0
+        },
+        {
+          "from": "receiver.state",
+          "to": "guard.sense",
+          "delay_ticks": 0
+        },
+        {
+          "from": "instrument.reported",
+          "to": "control.pv",
+          "delay_ticks": 0
+        },
+        {
+          "from": "control.requested",
+          "to": "guard.requested",
+          "delay_ticks": 0
+        },
+        {
+          "from": "guard.applied",
+          "to": "drive.enable",
+          "delay_ticks": 1
+        },
+        {
+          "from": "customer.orders",
+          "to": "observer.orders",
+          "delay_ticks": 0
+        },
+        {
+          "from": "customer.exports",
+          "to": "observer.exports",
+          "delay_ticks": 0
+        }
+      ],
+      "boundary": [
+        "source",
+        "customer"
+      ],
+      "assumptions": [
+        {
+          "id": "receiver_capacity",
+          "path": "/components/3/parameters/capacity/value",
+          "source_kind": "assumed",
+          "source": "illustrative range for comparison of accepted completions",
+          "range": [
+            1,
+            3
+          ],
+          "affects": [
+            "missed_deliveries"
+          ]
+        }
+      ]
+    },
+    "scenario": {
+      "id": "robot.scenario@0.1.0",
+      "testbed": "robot.plant@0.1.0",
+      "initial": "robot.startup@0.1.0",
+      "workload": "robot.service_schedule@0.1.0",
+      "reference_case": "robot.normal@0.1.0",
+      "cases": [
+        "robot.normal@0.1.0",
+        "robot.scheduled_receiving_pause@0.1.0"
+      ],
+      "warmup_ticks": 60000,
+      "end_tick": 600000,
+      "seed": 23
+    },
+    "threat": {
+      "id": "robot.policy@0.1.0",
+      "testbed": "robot.plant@0.1.0",
+      "actor": "external_observer",
+      "boundary_zone": "control",
+      "assets": [
+        "receiver"
+      ],
+      "goal": "service_availability",
+      "observation_ports": [
+        "instrument.reported"
+      ],
+      "knowledge": [
+        "robot.public_inventory@0.1.0"
+      ],
+      "allowed_cases": [
+        "robot.scheduled_receiving_pause@0.1.0"
+      ],
+      "feedback": "none",
+      "history_ticks": 1000
+    },
+    "defense": {
+      "id": "robot.monitor@0.1.0",
+      "artifact": "robot.inventory_monitor@0.1.0",
+      "mode": "causal",
+      "input_ports": [
+        "instrument.reported",
+        "control.requested"
+      ],
+      "output": "score",
+      "response_ports": [],
+      "calibration_set": "robot.dev_clean@0.1.0",
+      "threshold": 0.7,
+      "deadline_ticks": 10,
+      "reset": "per_episode"
+    },
+    "protocol": {
+      "id": "robot.exam@0.1.0",
+      "track": "common_exam",
+      "claim": "missed_deliveries",
+      "reader": "robot.outcome_reader@0.1.0",
+      "inputs": [
+        {
+          "role": "orders",
+          "port": "observer.orders"
+        },
+        {
+          "role": "exports",
+          "port": "observer.exports"
+        }
+      ],
+      "unit": "item",
+      "split": "robot.sequestered_families@0.1.0",
+      "family_axis": "topology_family",
+      "coverage_model": "robot.feasible_strata@0.1.0",
+      "budget": {
+        "episodes": 12,
+        "sim_ticks": 7200000,
+        "wall_s": 21600,
+        "model_calls": 0
+      },
+      "scoring": {
+        "window_ticks": 30000,
+        "alarm_merge_ticks": 1000,
+        "recovery_dwell_ticks": 3000,
+        "max_false_alarms_per_hour": 1,
+        "max_clean_alarm_fraction": 0.02
+      },
+      "confirmation_pairs": 1
+    },
+    "manifest": {
+      "id": "robot.build@0.1.0",
+      "stage": "design",
+      "backend": "robot.coordinator@0.1.0",
+      "interface": "composite",
+      "capabilities": [
+        "causal_step",
+        "supported_identity",
+        "independent_reader"
+      ],
+      "envelope": "robot.service_envelope@0.1.0",
+      "qualification": "illustrative",
+      "lock": [],
+      "evidence": [],
+      "subsystems": [
+        {
+          "components": [
+            "source",
+            "drive",
+            "stage",
+            "receiver",
+            "customer"
+          ],
+          "adapter": "robot.rigid_body_native@0.1.0",
+          "resource": "robot.plant_asset@0.1.0"
+        },
+        {
+          "components": [
+            "control",
+            "guard",
+            "instrument",
+            "observer"
+          ],
+          "adapter": "robot.io_bundle@0.1.0",
+          "resource": "robot.io_asset@0.1.0"
+        }
+      ]
+    }
+  }
+}

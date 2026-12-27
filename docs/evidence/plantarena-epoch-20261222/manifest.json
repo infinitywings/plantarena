@@ -1,0 +1,15 @@
+{
+  "files": {
+    "rebuild01.json": "da06eae9e43ff24aff538359b247ce9200dda240145ab2c5ca84e38890111e4a",
+    "tests.txt": "f186675bd1fba33c3c19d18aa6178ae79867d29dc581444ef95765a303532051",
+    "band400/force.json": "03a743e01baebec78fa285c31c82da3734d1412e84c5d85fa217bb03a82f1a50",
+    "band400/report.json": "b6daa27a92b1cbc29c79c19b704562b96a1c0ab0bd2d630b1d342ea729a01eb6",
+    "preview/preview_gate.py": "4c4f25109bc0363eb28cdc260381ce1fe0c9a301b9b88350c50f25bddb7f4e92",
+    "preview/README.md": "58bdf3e6530cd68eba4942ed09bf558e3dc1a5f232bae7ca8baff22a90a0f418",
+    "preview/control01/historical.json": "b57f091f3dc365f47f133fff8b76e00941a58522f90f80dae1cbd14e3a45520a",
+    "preview/control01/summary.json": "3d98aa5d92a32c0626568382ff7485888664a22e2f55e7469b94813eedbf5f9b"
+  },
+  "formal_rank": null,
+  "admitted": false,
+  "scope": "Registration rebuild and synthetic liveness probes. Native band interval through 400 s only. No measured synchronized arm yet."
+}

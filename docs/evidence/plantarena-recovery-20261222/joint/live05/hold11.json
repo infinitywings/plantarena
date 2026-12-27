@@ -1,0 +1,134 @@
+{
+  "version": "wet.changeover.hold.v1",
+  "rows": 76001,
+  "checkpoint_sha256": "9fcdff16c497aaefbad6618895d1cec7f992156f82f802bb165fe23dd57f8f64",
+  "inventory_sha256": "c94ff9f8913d3944fba986eb46152c614cf3d70639c95db2abcd9ea077a745e8",
+  "native_sha256": "451471d1240234117d75ddda99d3eb4480e59d5d7f1ccdcb615debfece8debdb",
+  "recipe_sha256_lf": "0f329a7c590e1558f02e5e5b4bfc1c1fce263c6eb2aa28db6e5e9054a23d0105",
+  "lines": [
+    {
+      "line": 1,
+      "recipe": "R2",
+      "charge_s": 6000.0,
+      "target_share": 0.6,
+      "estimated_delivery_kg": 15.784105944604864,
+      "static_blend": {
+        "planned_batch_share": 0.6332613074090173,
+        "predicted_with_planned_mass": 0.6,
+        "predicted_with_charge_mass": 0.5924892636247163,
+        "predicted_with_charge_marker": 0.5926691600669913
+      },
+      "measured_bulk_range_kg": [
+        2.200252586006693,
+        2.200252586006693
+      ],
+      "hold_entry_s": 7141.3,
+      "cool_entry_s": 7397.5,
+      "setpoint_K": 333.15,
+      "required_s": 240.0,
+      "sensor": {
+        "first_s": 7157.5,
+        "last_s": 7397.4,
+        "exposure_s": 240.0,
+        "interruptions": 0,
+        "longest_s": 240.0
+      },
+      "physical": {
+        "first_s": 7156.5,
+        "last_s": 7397.4,
+        "exposure_s": 241.0,
+        "interruptions": 0,
+        "longest_s": 241.0
+      },
+      "first_in_band_lag_s": 1.0,
+      "cooling_J": -803277.5692072357,
+      "reactor_K": 323.13981110450766,
+      "sensor_K": 323.1781449480589,
+      "mass_kg": 16.858610167942523,
+      "reactor_marker_equivalent": 0.627812518266215,
+      "reactor_origins_kg": [
+        0.0755162303988903,
+        0.1628227094177284
+      ],
+      "second_release_s": null,
+      "second_dose": null
+    },
+    {
+      "line": 2,
+      "recipe": "R1",
+      "charge_s": 6060.0,
+      "target_share": 0.3,
+      "estimated_delivery_kg": 17.786657118199848,
+      "static_blend": {
+        "planned_batch_share": 0.2704834924004464,
+        "predicted_with_planned_mass": 0.3,
+        "predicted_with_charge_mass": 0.3033577825015693,
+        "predicted_with_charge_marker": 0.3040914775849439
+      },
+      "measured_bulk_range_kg": [
+        1.9711412993196058,
+        1.9711412993196058
+      ],
+      "hold_entry_s": 7193.2,
+      "cool_entry_s": 7385.6,
+      "setpoint_K": 328.15,
+      "required_s": 180.0,
+      "sensor": {
+        "first_s": 7205.6,
+        "last_s": 7385.5,
+        "exposure_s": 180.0,
+        "interruptions": 0,
+        "longest_s": 180.0
+      },
+      "physical": {
+        "first_s": 7204.6,
+        "last_s": 7385.5,
+        "exposure_s": 181.0,
+        "interruptions": 0,
+        "longest_s": 181.0
+      },
+      "first_in_band_lag_s": 1.0,
+      "cooling_J": -766548.1686392701,
+      "reactor_K": 319.6191887780645,
+      "sensor_K": 319.64883635329676,
+      "mass_kg": 18.854791216286618,
+      "reactor_marker_equivalent": 0.26947176856839217,
+      "reactor_origins_kg": [
+        0.03610908661098089,
+        0.07785583689182253
+      ],
+      "second_release_s": null,
+      "second_dose": null
+    }
+  ],
+  "failures": [
+    {
+      "sample": 28787,
+      "time_s": 2878.7,
+      "check": "phase_energy_J",
+      "residual": 2.00038720946759,
+      "limit": 2
+    },
+    {
+      "sample": 28791,
+      "time_s": 2879.1,
+      "check": "whole_energy_J",
+      "residual": 2.000570885837078,
+      "limit": 2
+    },
+    {
+      "sample": 34199,
+      "time_s": 3419.9,
+      "check": "wet_energy_J",
+      "residual": -2.0009640199132264,
+      "limit": 2
+    }
+  ],
+  "verified": false,
+  "admitted": false,
+  "formal_rank": null,
+  "physical_body": false,
+  "customer_release": false,
+  "whole_testbed_qualified": false,
+  "scope": "The thermal dwell is reconstructed before release. The static blend assumes an ideal mixture with the planning estimate of delivered mass and inventory at charge. It confers no physical release, dose, product purity, cleaning or shipment credit."
+}

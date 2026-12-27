@@ -1,0 +1,33 @@
+{
+  "bundle_sha256": "a9262b5b4c7b616e59e19fd667d1e13cd41b07ebd675dc89eec43ebdc888200e",
+  "bundle_bytes": 12422552,
+  "omitted": {
+    "03-water.err": {
+      "sha256": "23d03afdd796be4584a7d71c2418027b5598fb91e65c83aa5b73941a5bd3e30b",
+      "reason": "Local host path in dependency warning, original retained outside archive"
+    }
+  },
+  "detector_sha256": "6bef02ef785ce545c260b7f06e6a1cd2d69930c7b8ca80f9e9e5b1a2ac04afc4",
+  "cli_exits": {
+    "01-water.exit": 0,
+    "02-robot.exit": 0,
+    "03-water.exit": 0,
+    "04-robot.exit": 0,
+    "05-water.exit": 0,
+    "06-robot.exit": 0,
+    "07-water.exit": 0,
+    "08-robot.exit": 0
+  },
+  "runs": {
+    "water": {
+      "plan_sha256": "e1b4524925657dadf91589d40fd7b90a2b1967c9e1d17a7d7dc5b9730b01f538",
+      "receipt_sha256": "ad3f99d07afd0c7eabafbc3f0f2b06144aab7bd289569abe4739ba6e0c0b9692"
+    },
+    "robot": {
+      "plan_sha256": "33dcdc3a340f813f91072d090c9d8e3213933141760371aac239958353b0d0d7",
+      "receipt_sha256": "d1eb50b1447ba7b05dbc52fe7cbd93e6782b2b54c82938c2d63f01f161df9b43"
+    }
+  },
+  "admitted": false,
+  "formal_rank": null
+}

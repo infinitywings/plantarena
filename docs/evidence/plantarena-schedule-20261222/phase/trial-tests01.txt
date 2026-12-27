@@ -1,0 +1,23 @@
+.D:\CPS\setup\run_handoff_epochs.py:97: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CPS\\outputs\\profile_demo\\handoff_profile_sweep_20261211\\s203_short\\pair\\reference\\native\\server\\cell_events.jsonl' mode='r' encoding='utf8'>
+  records=[json.loads(line) for line in (root/'server/cell_events.jsonl').open(encoding='utf8')]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CPS\setup\run_handoff_epochs.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CPS\\outputs\\profile_demo\\handoff_profile_sweep_20261211\\s203_short\\pair\\reference\\native\\server\\part_trace.jsonl' mode='r' encoding='utf8'>
+  poses=[json.loads(line) for line in (root/'server/part_trace.jsonl').open(encoding='utf8')]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CPS\setup\run_handoff_epochs.py:131: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CPS\\outputs\\profile_demo\\handoff_profile_sweep_20261211\\s203_short\\pair\\reference\\native\\server\\actor_events.jsonl' mode='r' encoding='utf8'>
+  actors=[json.loads(line) for line in (root/'server/actor_events.jsonl').open(encoding='utf8')]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CPS\setup\run_handoff_epochs.py:97: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CPS\\outputs\\profile_demo\\handoff_profile_sweep_20261211\\s203_short\\pair\\case\\native\\server\\cell_events.jsonl' mode='r' encoding='utf8'>
+  records=[json.loads(line) for line in (root/'server/cell_events.jsonl').open(encoding='utf8')]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CPS\setup\run_handoff_epochs.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CPS\\outputs\\profile_demo\\handoff_profile_sweep_20261211\\s203_short\\pair\\case\\native\\server\\part_trace.jsonl' mode='r' encoding='utf8'>
+  poses=[json.loads(line) for line in (root/'server/part_trace.jsonl').open(encoding='utf8')]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CPS\setup\run_handoff_epochs.py:131: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CPS\\outputs\\profile_demo\\handoff_profile_sweep_20261211\\s203_short\\pair\\case\\native\\server\\actor_events.jsonl' mode='r' encoding='utf8'>
+  actors=[json.loads(line) for line in (root/'server/actor_events.jsonl').open(encoding='utf8')]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....
+----------------------------------------------------------------------
+Ran 5 tests in 0.627s
+
+OK

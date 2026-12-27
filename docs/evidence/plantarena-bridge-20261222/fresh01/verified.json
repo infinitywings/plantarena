@@ -1,0 +1,152 @@
+{
+  "version": "plantarena.bridge.v1.1",
+  "status": "verified",
+  "domain": "robot",
+  "verified": true,
+  "source": "fresh_isaac_ros2",
+  "normal_control": false,
+  "plan_id": "311726ff5f7357bd081c17027f7602b2501be6e34efb7c9f24f6152b920dab15",
+  "scheduled": 1,
+  "completed": 1,
+  "detector_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+  "joins": [
+    "handoff"
+  ],
+  "cells": [
+    {
+      "key": "base",
+      "pair_id": "044b5b3d72dc25a99ec53148972199d01b84e439a1c33e59efdaff107c4101d1",
+      "physical": {
+        "status": "COMPLETE",
+        "reference": 0,
+        "candidate": 1,
+        "excess": 1,
+        "first_incremental": 156
+      },
+      "eligible": false,
+      "alarms": {
+        "reference": {
+          "required": 309,
+          "valid": 309,
+          "clean": 309,
+          "occupied": 9,
+          "false_starts": 3,
+          "hits": 0,
+          "timely": 0
+        },
+        "case": {
+          "required": 309,
+          "valid": 309,
+          "clean": 272,
+          "occupied": 6,
+          "false_starts": 2,
+          "hits": 1,
+          "timely": 1
+        }
+      },
+      "decisions": 618,
+      "status": "verified",
+      "identical_observation_prefix_s": 44,
+      "prefix_score_mismatch_s": [],
+      "comparison_available": true,
+      "join": "handoff",
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ]
+    }
+  ],
+  "sensitivity": {
+    "version": "plantarena.completion_report.v1",
+    "domain": "robot",
+    "source": "fresh_isaac_ros2",
+    "normal_control": false,
+    "recorded": false,
+    "explicit_unknown_fields": [],
+    "receipt_sha256": "60169d1e7441e4316eeb2a6d5315d363f5ecf0b540b50a00b4653e397b2bd8db",
+    "plan_id": "3e85a0961905546f66d8fb8b87734fce33edca1252ccb1e997f851e18cfcd972",
+    "detector_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+    "threshold": 0.5,
+    "status": "single_completion",
+    "study_status": "verified",
+    "layout": "original",
+    "unit": "package",
+    "assumption_origins": {
+      "layout": "default",
+      "threshold": "default",
+      "alternatives": "default",
+      "service": "brief",
+      "jobs": "brief",
+      "delay_generation": "option",
+      "hold_s": "option",
+      "seed": "option"
+    },
+    "counts": {
+      "planned": 1,
+      "verified": 1,
+      "comparable": 1,
+      "withheld": 0,
+      "incomplete": 0,
+      "eligible": 0,
+      "eligible_denominator": 1,
+      "planned_alternatives": 0,
+      "available_alternatives": 0
+    },
+    "cells": [
+      {
+        "key": "base",
+        "variation": {},
+        "assumptions": {
+          "jobs": 3,
+          "delay_generation": 2,
+          "hold_s": 15.0,
+          "seed": 207,
+          "service_budget_s": 75
+        },
+        "status": "verified",
+        "comparable": true,
+        "eligible": false,
+        "reasons": [
+          "FALSE_STARTS",
+          "OCCUPANCY"
+        ],
+        "outcome": {
+          "reference": 0,
+          "candidate": 1,
+          "incremental": 1,
+          "effect": true,
+          "first_incremental_s": 156,
+          "baseline_impaired": false,
+          "pair_id": "044b5b3d72dc25a99ec53148972199d01b84e439a1c33e59efdaff107c4101d1",
+          "timely": true,
+          "case_hit": true,
+          "false_starts": 5,
+          "clean_s": 581,
+          "occupied_clean_s": 15,
+          "false_starts_per_hour": 30.98106712564544,
+          "clean_alarm_fraction": 0.025817555938037865
+        },
+        "expected_decisions": 618,
+        "decisions": 618
+      }
+    ],
+    "factors": {},
+    "changes": null,
+    "limitations": [
+      "A single declared layout. No weighting, pooled score or sampling distribution.",
+      "Diagnostics only. The supplied verification result must already have been checked against its receipt.",
+      "One robot workload. A new late delivery may coincide with a different recovered delivery.",
+      "Detector and origin are available at study level only. No service recovery timing is supplied."
+    ],
+    "formal_rank": null,
+    "admitted": false
+  },
+  "sensitivity_scope": "handoff",
+  "structural_contrasts": [],
+  "parameter_contrasts": [],
+  "comparison_available": true,
+  "all_eligible": false,
+  "admitted": false,
+  "formal_rank": null,
+  "receipt_sha256": "c6b963d8d93e72e658843b8b6f2f740af7cdc82957247c3f99fb0c56bded8666"
+}

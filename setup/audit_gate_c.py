@@ -33,10 +33,13 @@ ORDER = ['physics', 'dry:K', 'dry:C', 'job', 'goal', 'wet', 'native', 'plant', '
 LAYERS = {'L0_physics', 'L1_instruments_actuators', 'L2_io_transport', 'L3_control', 'L4_supervision', 'L5_orchestration'}
 
 
+def iter_records(path):
+    from sim.materialflow.s1_delta import records as read_rows
+    yield from read_rows(path)
+
+
 def jl(path):
-    opener = gzip.open if str(path).endswith('.gz') else open
-    with opener(path, 'rt', encoding='utf-8') as f:
-        return [json.loads(x) for x in f if x.strip()]
+    return list(iter_records(path))
 
 
 def main():
@@ -61,23 +64,24 @@ def main():
         raise SystemExit(1)
     # ---------------------------------------------------------------- G1
     raw = {'dry:K': 0, 'dry:C': 0, 'dry:S': 0}
-    for r in jl(c / 'dry_plc_trace.jsonl.gz'):
+    for r in iter_records(c / 'dry_plc_trace.jsonl.gz'):
         raw['dry:' + r['block']] += 1
-    raw['wet'] = len(jl(c / 'native_line/wet_plc_trace.jsonl'))
+    raw['wet'] = sum(1 for _ in iter_records(c / 'native_line/wet_plc_trace.jsonl'))
     raw['native'] = len(json.loads((c / 'native_line/result.json').read_text())['transactions'])
     with (c / 'native_line/line_res.csv').open() as f:
         raw['plant'] = sum(1 for _ in f) - 1
     jobs = [e for e in jl(a.client_trace) if e.get('event') == 'job_reply']
     raw['job'] = len(jobs)
     raw['goal'] = sum(1 for e in jobs if (e.get('job') or {}).get('points'))
-    raw['physics'] = len(jl(c / 'trace.jsonl.gz'))
+    raw['physics'] = sum(1 for _ in iter_records(c / 'trace.jsonl.gz'))
     recs = []
     chain = hashlib.sha256()
     with gzip.open(ev / 'causal_trace.jsonl.gz', 'rt', encoding='utf-8') as f:
         for line in f:
             line = line.rstrip('\n')
             chain.update(line.encode())
-            recs.append(json.loads(line))
+            record=json.loads(line)
+            recs.append({key:record[key] for key in ('frame','kind','id','parents')})
     counts = {}
     for x in recs:
         counts[x['kind']] = counts.get(x['kind'], 0) + 1
@@ -122,7 +126,8 @@ def main():
     # ---------------------------------------------------------------- G3
     w = json.loads((ev / 'witnesses.json').read_text())
     pairs = w['pairs']
-    samples = jl(c / 'trace.jsonl.gz')
+    samples = [{key:r[key] for key in ('commands_m_s','joint_goals_m','feed_commands_next')}
+               for r in iter_records(c / 'trace.jsonl.gz')]
     n_belt = sum(1 for z in samples[0]['commands_m_s'] for i in range(1, len(samples))
                  if samples[i - 1]['commands_m_s'][z] != samples[i]['commands_m_s'][z])
     n_mech = sum(1 for k in samples[0]['joint_goals_m'] for i in range(1, len(samples))

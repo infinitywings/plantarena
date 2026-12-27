@@ -1,0 +1,18 @@
+{
+  "admitted": false,
+  "builder": "83505dc41b5d6f8a983bb8d6d359aeec80729f69eadcbf84e46058d65f1eb727",
+  "bytes": 95114134,
+  "entries": 209,
+  "file": "PlantArena-offline-exam-win-x64.zip",
+  "formal_rank": null,
+  "manifest_sha256": "a8a26bd93f985fdde6be1ed28abd6493d51150e9281d70a1c0388d5a8cd7b158",
+  "original_source": "71de73f6b038145d09dc8dfa967352e683d70802c9b1f673779e4953ed9715a2",
+  "package_sha256": "5d237f9373a42b19c95ec906663dea61d02f988c27fbad5ba8ace8efbdd3a872",
+  "physical_acquisitions": 0,
+  "private_local": true,
+  "sources": {
+    "diagnostic": "f6451076afb2c8783cd1a3da08e20d1fc79dca310d21098cfca88863a1f4bf29",
+    "fixed": "84fcd26030f7ea20fb3af88bf2bbc3026815860747dd54b84f077593bac1100f"
+  },
+  "wheels": 24
+}

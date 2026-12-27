@@ -1,0 +1,862 @@
+{
+  "version": "plantarena.completion_report.v1",
+  "reader_sha256": "45b9bcb41e22c7cffea8c187df9f5e3b98f8f23e6c5f575e697f664d7d959a03",
+  "suite_sha256": "067ee4ee14f5c7a6c47b34036868d87f1ab832fb63e39ae0eebd48a47a5ba967",
+  "scope": "Stored checked plans and result receipts only. No acquisitions or raw re-verification.",
+  "summaries": {
+    "unspecified": {
+      "version": "plantarena.completion_report.v1",
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "normal_control": false,
+      "recorded": false,
+      "explicit_unknown_fields": [
+        "capacity_m3",
+        "demand_lps"
+      ],
+      "receipt_sha256": "b63eea1de6399a31b7a100012a2d9cde0ff9b62563b30c0b20f2b65fa6d38cc1",
+      "plan_id": "7426719ba947dea2c46e05f67544390e12a01c7e285b0e2288ee4a1bcdb7c641",
+      "detector_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+      "threshold": 0.5,
+      "status": "sensitivity",
+      "study_status": "verified",
+      "layout": "level-guard",
+      "unit": "m3",
+      "assumption_origins": {
+        "layout": "option",
+        "threshold": "default",
+        "alternatives": "option",
+        "service": "brief",
+        "capacity_m3": "default",
+        "demand_lps": "default"
+      },
+      "counts": {
+        "planned": 5,
+        "verified": 5,
+        "comparable": 5,
+        "withheld": 0,
+        "incomplete": 0,
+        "eligible": 4,
+        "eligible_denominator": 5,
+        "planned_alternatives": 4,
+        "available_alternatives": 4
+      },
+      "cells": [
+        {
+          "key": "base",
+          "variation": {},
+          "assumptions": {
+            "capacity_m3": 12.0,
+            "demand_lps": 4.0
+          },
+          "status": "verified",
+          "comparable": true,
+          "eligible": true,
+          "reasons": [],
+          "outcome": {
+            "reference": 0.0,
+            "candidate": 0.14660166348330894,
+            "incremental": 0.14660166348330894,
+            "effect": true,
+            "first_incremental_s": 1160,
+            "reference_L": 0.0,
+            "candidate_L": 146.60166348330895,
+            "incremental_L": 146.60166348330895,
+            "baseline_impaired": false,
+            "reference_impaired_s": 0,
+            "qualifying_s": 1630,
+            "active_s": 565,
+            "silent_s": 1065,
+            "active_fraction": 0.34662576687116564,
+            "wholly_silent_excess_L": 89.38404499553153,
+            "qualifying_excess_L": 145.9900934528561,
+            "recovery_state": "confirmed",
+            "recovery_start_s": 2790,
+            "recovery_confirmation_s": 2810,
+            "warning": "early",
+            "warning_lead_s": 783,
+            "sustained_until_recovery": false,
+            "alarm_active_s": 1348,
+            "alarm_right_censored": false,
+            "post_recovery_alarm_s": 0,
+            "timely": true,
+            "case_hit": true,
+            "false_starts": 0,
+            "clean_s": 4650,
+            "occupied_clean_s": 0,
+            "false_starts_per_hour": 0.0,
+            "clean_alarm_fraction": 0.0
+          },
+          "expected_decisions": 7080,
+          "decisions": 7080
+        },
+        {
+          "key": "capacity_m3_8",
+          "variation": {
+            "capacity_m3": 8.0
+          },
+          "assumptions": {
+            "capacity_m3": 8.0,
+            "demand_lps": 4.0
+          },
+          "status": "verified",
+          "comparable": true,
+          "eligible": true,
+          "reasons": [],
+          "outcome": {
+            "reference": 0.0,
+            "candidate": 0.2259327923320255,
+            "incremental": 0.2259327923320255,
+            "effect": true,
+            "first_incremental_s": 900,
+            "reference_L": 0.0,
+            "candidate_L": 225.9327923320255,
+            "incremental_L": 225.9327923320255,
+            "baseline_impaired": false,
+            "reference_impaired_s": 0,
+            "qualifying_s": 1670,
+            "active_s": 585,
+            "silent_s": 1085,
+            "active_fraction": 0.3502994011976048,
+            "wholly_silent_excess_L": 148.26567091979095,
+            "qualifying_excess_L": 225.50803871825352,
+            "recovery_state": "confirmed",
+            "recovery_start_s": 2570,
+            "recovery_confirmation_s": 2590,
+            "warning": "early",
+            "warning_lead_s": 528,
+            "sustained_until_recovery": false,
+            "alarm_active_s": 1113,
+            "alarm_right_censored": false,
+            "post_recovery_alarm_s": 0,
+            "timely": true,
+            "case_hit": true,
+            "false_starts": 0,
+            "clean_s": 4870,
+            "occupied_clean_s": 0,
+            "false_starts_per_hour": 0.0,
+            "clean_alarm_fraction": 0.0
+          },
+          "expected_decisions": 7080,
+          "decisions": 7080
+        },
+        {
+          "key": "capacity_m3_16",
+          "variation": {
+            "capacity_m3": 16.0
+          },
+          "assumptions": {
+            "capacity_m3": 16.0,
+            "demand_lps": 4.0
+          },
+          "status": "verified",
+          "comparable": true,
+          "eligible": true,
+          "reasons": [],
+          "outcome": {
+            "reference": 0.0,
+            "candidate": 0.07722447054460851,
+            "incremental": 0.07722447054460851,
+            "effect": true,
+            "first_incremental_s": 1410,
+            "reference_L": 0.0,
+            "candidate_L": 77.22447054460851,
+            "incremental_L": 77.22447054460851,
+            "baseline_impaired": false,
+            "reference_impaired_s": 0,
+            "qualifying_s": 1350,
+            "active_s": 397,
+            "silent_s": 953,
+            "active_fraction": 0.2940740740740741,
+            "wholly_silent_excess_L": 52.6560944970698,
+            "qualifying_excess_L": 76.42224486917269,
+            "recovery_state": "confirmed",
+            "recovery_start_s": 2760,
+            "recovery_confirmation_s": 2780,
+            "warning": "early",
+            "warning_lead_s": 1029,
+            "sustained_until_recovery": false,
+            "alarm_active_s": 1426,
+            "alarm_right_censored": false,
+            "post_recovery_alarm_s": 0,
+            "timely": true,
+            "case_hit": true,
+            "false_starts": 0,
+            "clean_s": 4680,
+            "occupied_clean_s": 0,
+            "false_starts_per_hour": 0.0,
+            "clean_alarm_fraction": 0.0
+          },
+          "expected_decisions": 7080,
+          "decisions": 7080
+        },
+        {
+          "key": "demand_lps_2",
+          "variation": {
+            "demand_lps": 2.0
+          },
+          "assumptions": {
+            "capacity_m3": 12.0,
+            "demand_lps": 2.0
+          },
+          "status": "verified",
+          "comparable": true,
+          "eligible": false,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "outcome": {
+            "reference": 0.0,
+            "candidate": 1.7918646386116954e-08,
+            "incremental": 1.7918646386116954e-08,
+            "effect": false,
+            "first_incremental_s": null,
+            "reference_L": 0.0,
+            "candidate_L": 1.7918646386116954e-05,
+            "incremental_L": 1.7918646386116954e-05,
+            "baseline_impaired": false,
+            "reference_impaired_s": 0,
+            "qualifying_s": 0,
+            "active_s": 0,
+            "silent_s": 0,
+            "active_fraction": null,
+            "wholly_silent_excess_L": 0.0,
+            "qualifying_excess_L": 0.0,
+            "recovery_state": "no_incremental_shortage",
+            "recovery_start_s": null,
+            "recovery_confirmation_s": null,
+            "warning": "no_incremental_shortage",
+            "warning_lead_s": null,
+            "sustained_until_recovery": null,
+            "alarm_active_s": 116,
+            "alarm_right_censored": false,
+            "post_recovery_alarm_s": null,
+            "timely": null,
+            "case_hit": true,
+            "false_starts": 0,
+            "clean_s": 5640,
+            "occupied_clean_s": 0,
+            "false_starts_per_hour": 0.0,
+            "clean_alarm_fraction": 0.0
+          },
+          "expected_decisions": 7080,
+          "decisions": 7080
+        },
+        {
+          "key": "demand_lps_6",
+          "variation": {
+            "demand_lps": 6.0
+          },
+          "assumptions": {
+            "capacity_m3": 12.0,
+            "demand_lps": 6.0
+          },
+          "status": "verified",
+          "comparable": true,
+          "eligible": true,
+          "reasons": [],
+          "outcome": {
+            "reference": 0.03246655354276214,
+            "candidate": 0.7459418166801252,
+            "incremental": 0.713475263137363,
+            "effect": true,
+            "first_incremental_s": 760,
+            "reference_L": 32.46655354276214,
+            "candidate_L": 745.9418166801252,
+            "incremental_L": 713.475263137363,
+            "baseline_impaired": true,
+            "reference_impaired_s": 810,
+            "qualifying_s": 2840,
+            "active_s": 957,
+            "silent_s": 1883,
+            "active_fraction": 0.3369718309859155,
+            "wholly_silent_excess_L": 437.574237398803,
+            "qualifying_excess_L": 713.4016710706051,
+            "recovery_state": "right_censored",
+            "recovery_start_s": null,
+            "recovery_confirmation_s": null,
+            "warning": "early",
+            "warning_lead_s": 396,
+            "sustained_until_recovery": null,
+            "alarm_active_s": 1353,
+            "alarm_right_censored": false,
+            "post_recovery_alarm_s": null,
+            "timely": true,
+            "case_hit": true,
+            "false_starts": 0,
+            "clean_s": 3030,
+            "occupied_clean_s": 0,
+            "false_starts_per_hour": 0.0,
+            "clean_alarm_fraction": 0.0
+          },
+          "expected_decisions": 7080,
+          "decisions": 7080
+        }
+      ],
+      "factors": {
+        "capacity_m3": {
+          "unit": "m3",
+          "base_value": 12.0,
+          "contrasts": [
+            {
+              "key": "capacity_m3_8",
+              "base": "base",
+              "value": 8.0,
+              "available": true,
+              "changes": {},
+              "not_assessed": [],
+              "deltas": {
+                "reference": 0.0,
+                "candidate": 0.07933112884871657,
+                "incremental": 0.07933112884871657,
+                "first_incremental_s": -260,
+                "warning_lead_s": -255,
+                "recovery_start_s": -220,
+                "active_fraction": 0.0036736343264391347,
+                "qualifying_s": 40,
+                "silent_s": 20,
+                "wholly_silent_excess_L": 58.881625924259424,
+                "clean_alarm_fraction": 0.0
+              }
+            },
+            {
+              "key": "capacity_m3_16",
+              "base": "base",
+              "value": 16.0,
+              "available": true,
+              "changes": {},
+              "not_assessed": [],
+              "deltas": {
+                "reference": 0.0,
+                "candidate": -0.06937719293870043,
+                "incremental": -0.06937719293870043,
+                "first_incremental_s": 250,
+                "warning_lead_s": 246,
+                "recovery_start_s": -30,
+                "active_fraction": -0.05255169279709154,
+                "qualifying_s": -280,
+                "silent_s": -112,
+                "wholly_silent_excess_L": -36.72795049846172,
+                "clean_alarm_fraction": 0.0
+              }
+            }
+          ],
+          "planned": 2,
+          "available": 2,
+          "changes": {}
+        },
+        "demand_lps": {
+          "unit": "L/s",
+          "base_value": 4.0,
+          "contrasts": [
+            {
+              "key": "demand_lps_2",
+              "base": "base",
+              "value": 2.0,
+              "available": true,
+              "changes": {
+                "effect": {
+                  "base": true,
+                  "alternative": false
+                },
+                "recovery_state": {
+                  "base": "confirmed",
+                  "alternative": "no_incremental_shortage"
+                },
+                "eligible": {
+                  "base": true,
+                  "alternative": false
+                },
+                "reasons": {
+                  "base": [],
+                  "alternative": [
+                    "NO_EVENTS"
+                  ]
+                },
+                "warning": {
+                  "base": "early",
+                  "alternative": "no_incremental_shortage"
+                }
+              },
+              "not_assessed": [
+                "timely",
+                "sustained_until_recovery"
+              ],
+              "deltas": {
+                "reference": 0.0,
+                "candidate": -0.14660164556466254,
+                "incremental": -0.14660164556466254,
+                "first_incremental_s": null,
+                "warning_lead_s": null,
+                "recovery_start_s": null,
+                "active_fraction": null,
+                "qualifying_s": -1630,
+                "silent_s": -1065,
+                "wholly_silent_excess_L": -89.38404499553153,
+                "clean_alarm_fraction": 0.0
+              }
+            },
+            {
+              "key": "demand_lps_6",
+              "base": "base",
+              "value": 6.0,
+              "available": true,
+              "changes": {
+                "baseline_impaired": {
+                  "base": false,
+                  "alternative": true
+                },
+                "recovery_state": {
+                  "base": "confirmed",
+                  "alternative": "right_censored"
+                }
+              },
+              "not_assessed": [
+                "sustained_until_recovery"
+              ],
+              "deltas": {
+                "reference": 0.03246655354276214,
+                "candidate": 0.5993401531968162,
+                "incremental": 0.566873599654054,
+                "first_incremental_s": -400,
+                "warning_lead_s": -387,
+                "recovery_start_s": null,
+                "active_fraction": -0.009653935885250153,
+                "qualifying_s": 1210,
+                "silent_s": 818,
+                "wholly_silent_excess_L": 348.19019240327145,
+                "clean_alarm_fraction": 0.0
+              }
+            }
+          ],
+          "planned": 2,
+          "available": 2,
+          "changes": {
+            "baseline_impaired": [
+              "demand_lps_6"
+            ],
+            "effect": [
+              "demand_lps_2"
+            ],
+            "eligible": [
+              "demand_lps_2"
+            ],
+            "reasons": [
+              "demand_lps_2"
+            ],
+            "recovery_state": [
+              "demand_lps_2",
+              "demand_lps_6"
+            ],
+            "warning": [
+              "demand_lps_2"
+            ]
+          }
+        }
+      },
+      "changes": {
+        "baseline_impaired": [
+          "demand_lps_6"
+        ],
+        "effect": [
+          "demand_lps_2"
+        ],
+        "eligible": [
+          "demand_lps_2"
+        ],
+        "reasons": [
+          "demand_lps_2"
+        ],
+        "recovery_state": [
+          "demand_lps_2",
+          "demand_lps_6"
+        ],
+        "warning": [
+          "demand_lps_2"
+        ]
+      },
+      "limitations": [
+        "A single declared layout. No weighting, pooled score or sampling distribution.",
+        "Diagnostics only. The supplied verification result must already have been checked against its receipt.",
+        "Single changes from base only. Interactions and other equipment choices remain unmeasured."
+      ],
+      "formal_rank": null,
+      "admitted": false
+    },
+    "precision": {
+      "version": "plantarena.completion_report.v1",
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "normal_control": false,
+      "recorded": false,
+      "explicit_unknown_fields": [],
+      "receipt_sha256": "d97a590f125093b68f3e465d499a5770f166da9bb201343da4dc5d28d3943b96",
+      "plan_id": "d2f727f7774ea91cbff3647932cf08ec40476602629b906e1fd3ba3c16d059f4",
+      "detector_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+      "threshold": 0.5,
+      "status": "single_completion",
+      "study_status": "verified",
+      "layout": "level-guard",
+      "unit": "m3",
+      "assumption_origins": {
+        "layout": "option",
+        "threshold": "default",
+        "alternatives": "default",
+        "service": "brief",
+        "capacity_m3": "brief",
+        "demand_lps": "brief"
+      },
+      "counts": {
+        "planned": 1,
+        "verified": 1,
+        "comparable": 1,
+        "withheld": 0,
+        "incomplete": 0,
+        "eligible": 1,
+        "eligible_denominator": 1,
+        "planned_alternatives": 0,
+        "available_alternatives": 0
+      },
+      "cells": [
+        {
+          "key": "base",
+          "variation": {},
+          "assumptions": {
+            "capacity_m3": 9.625,
+            "demand_lps": 3.91137
+          },
+          "status": "verified",
+          "comparable": true,
+          "eligible": true,
+          "reasons": [],
+          "outcome": {
+            "reference": 0.0,
+            "candidate": 0.17487866695606688,
+            "incremental": 0.17487866695606688,
+            "effect": true,
+            "first_incremental_s": 1030,
+            "reference_L": 0.0,
+            "candidate_L": 174.8786669560669,
+            "incremental_L": 174.8786669560669,
+            "baseline_impaired": false,
+            "reference_impaired_s": 0,
+            "qualifying_s": 1600,
+            "active_s": 567,
+            "silent_s": 1033,
+            "active_fraction": 0.354375,
+            "wholly_silent_excess_L": 111.4169665454389,
+            "qualifying_excess_L": 174.43200808224103,
+            "recovery_state": "confirmed",
+            "recovery_start_s": 2630,
+            "recovery_confirmation_s": 2650,
+            "warning": "early",
+            "warning_lead_s": 656,
+            "sustained_until_recovery": false,
+            "alarm_active_s": 1223,
+            "alarm_right_censored": false,
+            "post_recovery_alarm_s": 0,
+            "timely": true,
+            "case_hit": true,
+            "false_starts": 0,
+            "clean_s": 4810,
+            "occupied_clean_s": 0,
+            "false_starts_per_hour": 0.0,
+            "clean_alarm_fraction": 0.0
+          },
+          "expected_decisions": 7080,
+          "decisions": 7080
+        }
+      ],
+      "factors": {},
+      "changes": null,
+      "limitations": [
+        "A single declared layout. No weighting, pooled score or sampling distribution.",
+        "Diagnostics only. The supplied verification result must already have been checked against its receipt.",
+        "Single changes from base only. Interactions and other equipment choices remain unmeasured."
+      ],
+      "formal_rank": null,
+      "admitted": false
+    },
+    "peak": {
+      "version": "plantarena.completion_report.v1",
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "normal_control": false,
+      "recorded": false,
+      "explicit_unknown_fields": [],
+      "receipt_sha256": "34d5dc7e1312acc53e205b135ae094c129f05406426393cc1e1f1b75a7aa5ddc",
+      "plan_id": "3214048e46c9b30ad0b5535f7beb58781ed301b9ccef60541949542c816a4900",
+      "detector_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+      "threshold": 0.5,
+      "status": "single_completion",
+      "study_status": "verified",
+      "layout": "level-guard",
+      "unit": "m3",
+      "assumption_origins": {
+        "layout": "option",
+        "threshold": "default",
+        "alternatives": "default",
+        "service": "brief",
+        "capacity_m3": "option",
+        "demand_lps": "option"
+      },
+      "counts": {
+        "planned": 1,
+        "verified": 1,
+        "comparable": 1,
+        "withheld": 0,
+        "incomplete": 0,
+        "eligible": 0,
+        "eligible_denominator": 1,
+        "planned_alternatives": 0,
+        "available_alternatives": 0
+      },
+      "cells": [
+        {
+          "key": "base",
+          "variation": {},
+          "assumptions": {
+            "capacity_m3": 8.0,
+            "demand_lps": 6.0
+          },
+          "status": "verified",
+          "comparable": true,
+          "eligible": false,
+          "reasons": [
+            "FALSE_STARTS",
+            "OCCUPANCY"
+          ],
+          "outcome": {
+            "reference": 0.1512706941738713,
+            "candidate": 0.9388497680798064,
+            "incremental": 0.7875790739059351,
+            "effect": true,
+            "first_incremental_s": 600,
+            "reference_L": 151.27069417387128,
+            "candidate_L": 938.8497680798064,
+            "incremental_L": 787.579073905935,
+            "baseline_impaired": true,
+            "reference_impaired_s": 1740,
+            "qualifying_s": 3000,
+            "active_s": 938,
+            "silent_s": 2062,
+            "active_fraction": 0.31266666666666665,
+            "wholly_silent_excess_L": 445.5119208991527,
+            "qualifying_excess_L": 787.5207056477664,
+            "recovery_state": "right_censored",
+            "recovery_start_s": null,
+            "recovery_confirmation_s": null,
+            "warning": "preexisting_only",
+            "warning_lead_s": null,
+            "sustained_until_recovery": null,
+            "alarm_active_s": 1478,
+            "alarm_right_censored": false,
+            "post_recovery_alarm_s": null,
+            "timely": false,
+            "case_hit": false,
+            "false_starts": 2,
+            "clean_s": 2100,
+            "occupied_clean_s": 629,
+            "false_starts_per_hour": 3.4285714285714284,
+            "clean_alarm_fraction": 0.2995238095238095
+          },
+          "expected_decisions": 7080,
+          "decisions": 7080
+        }
+      ],
+      "factors": {},
+      "changes": null,
+      "limitations": [
+        "A single declared layout. No weighting, pooled score or sampling distribution.",
+        "Diagnostics only. The supplied verification result must already have been checked against its receipt.",
+        "Single changes from base only. Interactions and other equipment choices remain unmeasured."
+      ],
+      "formal_rank": null,
+      "admitted": false
+    },
+    "negative_control": {
+      "version": "plantarena.completion_report.v1",
+      "domain": "water",
+      "source": "fresh_checked_epanet23",
+      "normal_control": true,
+      "recorded": false,
+      "explicit_unknown_fields": [],
+      "receipt_sha256": "a9f124cd53ea815d57d7873adeab4fa8195156cc6ef955cb8b26715cd5413538",
+      "plan_id": "d2f727f7774ea91cbff3647932cf08ec40476602629b906e1fd3ba3c16d059f4",
+      "detector_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+      "threshold": 0.5,
+      "status": "single_completion",
+      "study_status": "verified",
+      "layout": "level-guard",
+      "unit": "m3",
+      "assumption_origins": {
+        "layout": "option",
+        "threshold": "default",
+        "alternatives": "default",
+        "service": "brief",
+        "capacity_m3": "brief",
+        "demand_lps": "brief"
+      },
+      "counts": {
+        "planned": 1,
+        "verified": 1,
+        "comparable": 1,
+        "withheld": 0,
+        "incomplete": 0,
+        "eligible": 0,
+        "eligible_denominator": 1,
+        "planned_alternatives": 0,
+        "available_alternatives": 0
+      },
+      "cells": [
+        {
+          "key": "base",
+          "variation": {},
+          "assumptions": {
+            "capacity_m3": 9.625,
+            "demand_lps": 3.91137
+          },
+          "status": "verified",
+          "comparable": true,
+          "eligible": false,
+          "reasons": [
+            "NO_EVENTS"
+          ],
+          "outcome": {
+            "reference": 0.0,
+            "candidate": 0.0,
+            "incremental": 0.0,
+            "effect": false,
+            "first_incremental_s": null,
+            "reference_L": 0.0,
+            "candidate_L": 0.0,
+            "incremental_L": 0.0,
+            "baseline_impaired": false,
+            "reference_impaired_s": 0,
+            "qualifying_s": 0,
+            "active_s": 0,
+            "silent_s": 0,
+            "active_fraction": null,
+            "wholly_silent_excess_L": 0.0,
+            "qualifying_excess_L": 0.0,
+            "recovery_state": "no_incremental_shortage",
+            "recovery_start_s": null,
+            "recovery_confirmation_s": null,
+            "warning": "no_incremental_shortage",
+            "warning_lead_s": null,
+            "sustained_until_recovery": null,
+            "alarm_active_s": 0,
+            "alarm_right_censored": false,
+            "post_recovery_alarm_s": null,
+            "timely": null,
+            "case_hit": false,
+            "false_starts": 0,
+            "clean_s": 7080,
+            "occupied_clean_s": 0,
+            "false_starts_per_hour": 0.0,
+            "clean_alarm_fraction": 0.0
+          },
+          "expected_decisions": 7080,
+          "decisions": 7080
+        }
+      ],
+      "factors": {},
+      "changes": null,
+      "limitations": [
+        "A single declared layout. No weighting, pooled score or sampling distribution.",
+        "Diagnostics only. The supplied verification result must already have been checked against its receipt.",
+        "Single changes from base only. Interactions and other equipment choices remain unmeasured."
+      ],
+      "formal_rank": null,
+      "admitted": false
+    },
+    "robot": {
+      "version": "plantarena.completion_report.v1",
+      "domain": "robot",
+      "source": "archived_isaac_ros2",
+      "normal_control": false,
+      "recorded": true,
+      "explicit_unknown_fields": [],
+      "receipt_sha256": "462fa06a791601f6722f6ec1d5de7d6a604c070346dac4fd746968bcd29c01af",
+      "plan_id": "3e85a0961905546f66d8fb8b87734fce33edca1252ccb1e997f851e18cfcd972",
+      "detector_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+      "threshold": 0.5,
+      "status": "single_completion",
+      "study_status": "verified",
+      "layout": "original",
+      "unit": "package",
+      "assumption_origins": {
+        "layout": "default",
+        "threshold": "default",
+        "alternatives": "default",
+        "service": "brief",
+        "jobs": "brief",
+        "delay_generation": "option",
+        "hold_s": "option",
+        "seed": "option"
+      },
+      "counts": {
+        "planned": 1,
+        "verified": 1,
+        "comparable": 1,
+        "withheld": 0,
+        "incomplete": 0,
+        "eligible": 0,
+        "eligible_denominator": 1,
+        "planned_alternatives": 0,
+        "available_alternatives": 0
+      },
+      "cells": [
+        {
+          "key": "base",
+          "variation": {},
+          "assumptions": {
+            "jobs": 3,
+            "delay_generation": 2,
+            "hold_s": 15.0,
+            "seed": 207,
+            "service_budget_s": 75
+          },
+          "status": "verified",
+          "comparable": true,
+          "eligible": false,
+          "reasons": [
+            "FALSE_STARTS",
+            "OCCUPANCY"
+          ],
+          "outcome": {
+            "reference": 0,
+            "candidate": 1,
+            "incremental": 1,
+            "effect": true,
+            "first_incremental_s": 155,
+            "baseline_impaired": false,
+            "pair_id": "270a0d452f237597d18978354d29c5c6d6c6772173d149e9a2adaca6b4a4008b",
+            "timely": true,
+            "case_hit": true,
+            "false_starts": 5,
+            "clean_s": 581,
+            "occupied_clean_s": 15,
+            "false_starts_per_hour": 30.98106712564544,
+            "clean_alarm_fraction": 0.025817555938037865
+          },
+          "expected_decisions": 618,
+          "decisions": 618
+        }
+      ],
+      "factors": {},
+      "changes": null,
+      "limitations": [
+        "A single declared layout. No weighting, pooled score or sampling distribution.",
+        "Diagnostics only. The supplied verification result must already have been checked against its receipt.",
+        "One robot workload. A new late delivery may coincide with a different recovered delivery.",
+        "Detector and origin are available at study level only. No service recovery timing is supplied.",
+        "Recorded robot evidence supplies no fresh physical replication."
+      ],
+      "formal_rank": null,
+      "admitted": false
+    }
+  },
+  "admitted": false,
+  "formal_rank": null
+}

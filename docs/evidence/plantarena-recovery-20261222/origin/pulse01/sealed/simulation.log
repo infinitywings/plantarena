@@ -1,0 +1,4 @@
+LOG_STDOUT        | warning | You are overriding arm with a small value or zero.
+|                 | |       | This could lead to numerically dirty solutions or divisions by zero if not tearingStrictness=veryStrict.
+LOG_ASSERT        | debug   | Could not open sparsity pattern file pulse_JacLSJac3.bin.
+Execution failed!

@@ -1,0 +1,13 @@
+..F.................................................
+======================================================================
+FAIL: test_exact_decimal_file_and_override (tests.test_scheduled.CalendarStudy.test_exact_decimal_file_and_override)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\CPS\tests\test_scheduled.py", line 71, in test_exact_decimal_file_and_override
+    self.assertNotEqual(pin,app.digest(file))
+AssertionError: '244a13b1a033e75922841364d7acb104f2c8327ecb1d5d818d67bf586e5b4f7e' == '244a13b1a033e75922841364d7acb104f2c8327ecb1d5d818d67bf586e5b4f7e'
+
+----------------------------------------------------------------------
+Ran 52 tests in 27.193s
+
+FAILED (failures=1)

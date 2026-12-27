@@ -1,0 +1,322 @@
+{
+  "archive_sha256": "c595ee2e3ec34a5cb480ec2d633c55b41f9dcb36780913c5a6be9e63393e8594",
+  "receipt_sha256": "2c71fa4e666ab19ed648a33e2e19dc6e0ad33b01fc0f7a51c5416c6a0e67db81",
+  "plan_sha256": "63399698e2d6ae053e87a6b54c40019725a5391f758f3f9c9e57b892f52eb893",
+  "primary": {
+    "planned": 32,
+    "status": {
+      "verified": 31,
+      "withheld": 1,
+      "failed": 0
+    },
+    "verified": 31,
+    "public_groups": 31,
+    "unidentified_public": 0,
+    "duplicate_public_rows": 0,
+    "recovery": {
+      "confirmed": 18,
+      "right_censored": 5,
+      "no_event": 8
+    },
+    "affected": 23,
+    "monitors": {
+      "rolling": {
+        "eligible": 23,
+        "timely_eligible": 23,
+        "warning": {
+          "early": 23,
+          "no_event": 8
+        },
+        "early_with_silent_seconds": 23,
+        "early_but_ineligible": 0,
+        "eligible_without_early_warning": 0
+      },
+      "inventory": {
+        "eligible": 6,
+        "timely_eligible": 6,
+        "warning": {
+          "early": 23,
+          "no_event": 8
+        },
+        "early_with_silent_seconds": 0,
+        "early_but_ineligible": 17,
+        "eligible_without_early_warning": 0
+      },
+      "candidate": {
+        "eligible": 6,
+        "timely_eligible": 6,
+        "warning": {
+          "early": 23,
+          "no_event": 8
+        },
+        "early_with_silent_seconds": 0,
+        "early_but_ineligible": 17,
+        "eligible_without_early_warning": 0
+      }
+    }
+  },
+  "primary_cost": {
+    "acquisition_ns": 10214606500,
+    "raw_bytes": 108438342,
+    "review_scoring_ns": 15097867600
+  },
+  "primary_qualifying_s": 45880,
+  "primary_totals": {
+    "rolling": {
+      "false_starts": 0,
+      "occupied_clean_s": 16,
+      "clean_s": 146840,
+      "silent_s": 31491,
+      "maximum_elapsed_ns": 72522300,
+      "affected_occupied": 0
+    },
+    "inventory": {
+      "false_starts": 0,
+      "occupied_clean_s": 15946,
+      "clean_s": 146840,
+      "silent_s": 0,
+      "maximum_elapsed_ns": 60577200,
+      "affected_occupied": 17
+    },
+    "candidate": {
+      "false_starts": 0,
+      "occupied_clean_s": 16863,
+      "clean_s": 146840,
+      "silent_s": 0,
+      "maximum_elapsed_ns": 61478400,
+      "affected_occupied": 17
+    }
+  },
+  "reverse_raw": [
+    {
+      "original": "case_001",
+      "repeat": "case_040",
+      "role": "reference",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_001",
+      "repeat": "case_040",
+      "role": "case",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_002",
+      "repeat": "case_039",
+      "role": "reference",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_002",
+      "repeat": "case_039",
+      "role": "case",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_003",
+      "repeat": "case_038",
+      "role": "reference",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_003",
+      "repeat": "case_038",
+      "role": "case",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_004",
+      "repeat": "case_037",
+      "role": "reference",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_004",
+      "repeat": "case_037",
+      "role": "case",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_005",
+      "repeat": "case_036",
+      "role": "reference",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_005",
+      "repeat": "case_036",
+      "role": "case",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_006",
+      "repeat": "case_035",
+      "role": "reference",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_006",
+      "repeat": "case_035",
+      "role": "case",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_007",
+      "repeat": "case_034",
+      "role": "reference",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_007",
+      "repeat": "case_034",
+      "role": "case",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_008",
+      "repeat": "case_033",
+      "role": "reference",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    },
+    {
+      "original": "case_008",
+      "repeat": "case_033",
+      "role": "case",
+      "byte_matches": {
+        "hydraulic.inp": true,
+        "hydraulic.bin": true,
+        "hydraulic.rpt": false,
+        "observed.csv": true
+      },
+      "equal_ignoring_report_dates": true
+    }
+  ],
+  "case_023": {
+    "protected_link": "RESERVE_PIPE",
+    "limit_m3_s": 1e-08,
+    "samples": [
+      {
+        "second": 2316,
+        "reserve_minus_pumpout_head_m": 0.00043582916259765625,
+        "reserve_lps": 0.06263766437768936,
+        "state": 3.0
+      },
+      {
+        "second": 2317,
+        "reserve_minus_pumpout_head_m": 0.00016164779663085938,
+        "reserve_lps": 0.03667715936899185,
+        "state": 3.0
+      },
+      {
+        "second": 2318,
+        "reserve_minus_pumpout_head_m": -9.5367431640625e-07,
+        "reserve_lps": -0.0016391454264521599,
+        "state": 3.0
+      },
+      {
+        "second": 2319,
+        "reserve_minus_pumpout_head_m": -0.0004668235778808594,
+        "reserve_lps": 0.0,
+        "state": 2.0
+      },
+      {
+        "second": 2320,
+        "reserve_minus_pumpout_head_m": -0.0009212493896484375,
+        "reserve_lps": 0.0,
+        "state": 2.0
+      }
+    ]
+  },
+  "admitted": false,
+  "formal_rank": null
+}

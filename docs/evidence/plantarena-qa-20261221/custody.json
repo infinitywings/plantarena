@@ -1,0 +1,121 @@
+{
+  "passed": true,
+  "scope": "Two-order commissioning only. External QA slot is a custody record. Physical evidence ends at the terminal. No assay, release, replenishment or purity qualification.",
+  "dry_transactions": 33960,
+  "wet_join_tick": 29318,
+  "physical_grants": 14,
+  "stop_ticks": [
+    [
+      240000,
+      1
+    ],
+    [
+      400830,
+      2
+    ],
+    [
+      406830,
+      3
+    ],
+    [
+      406890,
+      0
+    ]
+  ],
+  "first_per_batch": [
+    "A000",
+    "B000"
+  ],
+  "receipts": {
+    "A000": {
+      "removed_tick": 292200,
+      "received_tick": 292230,
+      "route": "REJECT",
+      "requested_tick": 292200,
+      "destination": "REJECT",
+      "slot": null
+    },
+    "B000": {
+      "removed_tick": 386940,
+      "received_tick": 386970,
+      "route": "GOOD",
+      "requested_tick": 380940,
+      "destination": "QA",
+      "slot": 1
+    }
+  },
+  "mechanical_exits": 2,
+  "quarantine_stock": {
+    "1": "B000"
+  },
+  "reject_stock": [
+    "A000"
+  ],
+  "customer_released": [],
+  "assay_performed": false,
+  "grade_certified": false,
+  "physical": {
+    "mechanical": {
+      "A000": {
+        "start_tick": 256200,
+        "removal_tick": 292200,
+        "receipt_tick": 292230
+      },
+      "B000": {
+        "start_tick": 344940,
+        "removal_tick": 386940,
+        "receipt_tick": 386970
+      }
+    },
+    "support_minimum_fraction": {
+      "A000": 1.0001483476817097,
+      "B000": 1.0123471118113176
+    },
+    "hold_scan_endpoints": {
+      "A000": 1,
+      "B000": 201
+    },
+    "hold_frame_endpoints": {
+      "A000": 1,
+      "B000": 1201
+    },
+    "physics_frames": 81504
+  },
+  "evaluator_only_packet_grades": {
+    "A000": {
+      "kg": 1.0065223796262088,
+      "share": 0.28393651051821567,
+      "inside_candidate_limits": true
+    },
+    "B000": {
+      "kg": 1.0056797143251133,
+      "share": 0.5687464562087451,
+      "inside_candidate_limits": false
+    }
+  },
+  "whole_testbed_qualified": false,
+  "formal_rank": null,
+  "reader_sha256": "a92d067fe003c6ebffd90781a7a60c61e7757cd8e1ac5436ad51c80fef1ea5e6",
+  "geometry_reader_sha256": "05d1c79b0561885d143248ebe08caebac59f5564563b59cf78de4cb027684a6b",
+  "input_sha256": {
+    "manifest.json": "91a3b651a3c5a3f0398b6cc65e78015d9b94603c8a00e87c4b480103feb75dc0",
+    "result.json": "c1a692a074c63d74f54cae918011e2358f80ea9a4cb7ebbb90a9d850429fc3b5",
+    "native_line/join.json": "057fd015e5eef80312a2c55b56bac996ad5ad247abb98ca3ef557c1ed29860d5",
+    "native_line/result.json": "8915e87b4140731b45c161dee7974cf617a2b40ab3f716ae0804f9ac57645436",
+    "native_line/line_res.csv": "3b4d77781b1f308e6c751a2b632826607487fab7e12a6a762d9c279810ccb32b",
+    "dry_plc_trace.jsonl.gz": "d0d55371e293669e1efa1d09992fcc8df89c2d749908a790b603780ff215bc18",
+    "dry_plc_journal.jsonl": "1440e8a8457d6ec3b9d43800c39bfdfdbf23c3d183e1a8a4c1ba5e73b27bdea4",
+    "native_line/wet_plc_trace.jsonl": "3af046145967508566c66d8f2ea0a660b2804e4f0e9a89cca9ccb1f350391d43",
+    "wet_transactions.jsonl": "6ea567928be801105e9dfe17b36e091c1a7d29052aa259d5068fb44ca6ecaae9",
+    "boundary_removals.json": "8b136e1591c5e2442e83e29a75238b9ad44d1bf3deb4ef7a8ab5c85e5fa1fd9b",
+    "outbound_control_events.json": "cb7d2d99e8134860cf111fc3585a06ebf0315507badb3d1a09d43810358a1289",
+    "physical_events.json": "df2f40f315df9775e470d655a810ca680ac6329c7c74d7b64b659d8d5b927c86",
+    "closure_formation.json": "57cb7a8eb2501d6ff167f1b9d36b540204f2233c527890816a06d3398a5e1555",
+    "liquid_transfer_events.json": "5f24ef06a8a68585cf355e7aa7604ffa6d29ba6d1a99e74a9d2b7f4b2763879d",
+    "outbound_physics_witnesses.jsonl.gz": "256e8d24c0d2d24abc2146816cc83449c9c8c42efe78c37a400017cd1137c0a1",
+    "capper_physics_witnesses.jsonl.gz": "b5492465cb2b1ecb02cf84d8391148c2c8708387c11eadfd43dc0c497e8ce65a",
+    "quality_summary.json": "c74845fd9b0c78a7d8dc3fe50284bee350b0750736768cfed97f35ecf0dad484",
+    "quality_events.jsonl": "4dca7a7605e1f03d0f102e4942ef9560d2b4ad530caea1d20dbd846df1da03d6",
+    "planned_stop_restart.json": "446c73be6e935567d117d5f974dbf5a92373db2f8fe0758eb89f1b89b00a1e71"
+  }
+}

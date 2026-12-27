@@ -1,0 +1,7 @@
+# Python 3.12 tested. The v1.3.2 WNTR wheel imports six and pkg_resources.
+wntr==1.3.2
+numpy==1.26.4
+pandas==2.2.3
+six==1.17.0
+setuptools==80.10.2
+jsonschema==4.25.1

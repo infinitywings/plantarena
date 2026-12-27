@@ -1,0 +1,281 @@
+{
+  "source_sha256": {
+    "docs/evidence/rq-hfix-20261130/dc1_audit_v1_readback.json": "876e2ea25e9578d6a8eb204ef6c67cbffa7d01a4440e32df541748b95b566ddc",
+    "outputs/s1_diagnostics_20261220/long1.json": "a5f78967694fad08b317bef337244a84dbdd832300f0fa839fca64ab4a018abf",
+    "outputs/s1_speed_20261213/optimized/campaign/run02/attempt_1/manifest.json": "225c607fa2065d4e0e66d221e3e54bde02de3bae7204f8d3ca25e373c23301a0",
+    "outputs/s1_speed_20261213/optimized/campaign/run02/series.json": "6cf024fb150803a4703220b30cc716c9349626d43bf456236b09776d9a5e46a7",
+    "outputs/processnet_phase_qualification_v1/plan.json": "2ea3981b8b522af2aa38100e80b51d99b2e5c1f168c8bc9e8a00a2e051114dee",
+    "outputs/processnet_phase_qualification_v1/active/result.json": "10352a00f1114655feac91a39d4dd1719ed0c98c9487ad6b627a01d7a3163a72",
+    "outputs/processnet_phase_qualification_v1/active/manifest.json": "f789426cd536013f859f7e54a21efe60d2607c70277144aad349a6d5acb4c46c",
+    "outputs/processnet_phase_qualification_v1/audit_v2.json": "b7b309188e30138363f6f2ba5360135569c69c3e1031550bf0e83c6c183d7c7b",
+    "outputs/processnet_phase_qualification_v1/compiled_source/CPSProcess.mo": "b1c610b42a362e3e52db876065957fbb06dfd3771a3d38c29ad3635d13cecb64",
+    "outputs/processnet_factory_recovery_v2/compiled_source/CPSProcess.mo": "f1fabee387715e600de92665256181f6e57e23c1dbc6a4d3001b02117665e8c5",
+    "outputs/rq_hfix_20261204/dual_build_v2/manifest.json": "f7f86e2d63591464638d5136c82430d5556af38b0fc3af0b7e0199d91fce73ce"
+  },
+  "model_sources": {
+    "models/materialflow/CPSNativeIO.mo": "959c766e310c69487dc7c27d1799e8a4f0a8ddb7e3f2303e04e446cf1f0a50a0",
+    "models/materialflow/CPSNativeLine.mo": "065d658f8897c0b70b9bbcdd728559854a62a793abc6f0925cb00e7c065f9b75",
+    "models/processnet/CPSProcess.mo": "f1fabee387715e600de92665256181f6e57e23c1dbc6a4d3001b02117665e8c5",
+    "models/materialflow/vendor/CPSTraceMachines.mo": "27b0f212a8ee4b77289ca9b9a2f450cf2b7b1ee4937f317cb832f37633d8f25b",
+    "models/materialflow/vendor/CPSTraceVessels.mo": "65084261d297e59c9bd0c8a30c55a9ac065abd2745e11e4efc8da7ff2a928996",
+    "models/materialflow/CPSWetBuildings.mo": "8200694e444078bd8491b7164362d6e1c9f776feb24807f4beae26ab28d665b1",
+    "models/materialflow/CPSWetDiagnostics.mo": "518fa948052256b42005ca72baaf734ac5da489b7d1c00e7d41c57efe8f465e7",
+    "models/materialflow/CPSWetHFix.mo": "bdb721cceb185c7206a98b77be14678ff87900d2588bfe2d4d90d3693c007f4a",
+    "models/materialflow/CPSWetMaterial.mo": "306062a543a99f13e41916844a95651d4b893a6a75c41d696e94d12fda110917",
+    "models/materialflow/CPSWetProduction.mo": "3b544a0a1dd6471cc0471ca4ec843a39bdd66c357ef9b4f4263b75edb0d85d48",
+    "models/materialflow/CPSWetPump.mo": "76158e680cabe36d449da014ccd8a582a4a9470f8aca8667b8ec9d4828033aeb",
+    "models/materialflow/CPSWetSmoothCheck.mo": "a727d7e04533ac35d6d1a7c14718f439a4d6c59a7d878466018d1008a51be9bb",
+    "models/materialflow/CPSWetSmoothFriction.mo": "f5e83dcd8da62e63efa09b8935849986f36c0e9d09e25aff2b6e190864cf9156",
+    "models/materialflow/CPSWetThermal.mo": "5ae93936e2f8c5fe8ca733a3380718061bd539e28f855cc236c56c5a8d0781b8",
+    "models/materialflow/CPSWetThermalSLM.mo": "8aa13ffa58558e753cf81d61852e096a50313fa7cce2e507a367b6a01f307e07"
+  },
+  "phase": {
+    "opening": {
+      "concentration.evaporator.V_t": 0.005,
+      "concentration.evaporator.m_D": 2.0,
+      "concentration.evaporator.cp_D": 500.0,
+      "concentration.condenser.V_t": 0.01,
+      "concentration.condenser.m_D": 2.0,
+      "concentration.condenser.cp_D": 500.0,
+      "initial_cond_total_mass_kg": 0.9870626590572882,
+      "initial_total_mass_kg": 1.9707306393793615,
+      "initial_energy_j": 587448.6985502632,
+      "initial_tracer_kg": 3e-06
+    },
+    "final": {
+      "phaseProductM": 1.157142007829455,
+      "phaseProductTracer": 2.315613378146304e-06,
+      "phaseProductE": 303304.9127785402,
+      "phaseM": 3.0397573428161087,
+      "phaseE": 716930.4979119934,
+      "phaseTracer": 6.843866218537106e-07,
+      "phaseLiquidM": 0.34194461416196675,
+      "phaseCondensateM": 2.6966293554461713,
+      "phaseCondM": 2.6971208469221004,
+      "phaseVapourM": 0.0011833732079710034,
+      "phasePumpWork": 138.00643549229432,
+      "phaseSteamM": 1.710059469077146,
+      "phaseSteamE": 4462603.859171198,
+      "waterCumOutM[3]": 2.2261701375951923,
+      "waterCumOutE[3]": 233165.0181380438,
+      "hotCumHeat[3]": 4379129.091202959,
+      "coldCumHeat[3]": -4179642.375640451
+    },
+    "residual_kg": -1.4263289904725696e-06,
+    "residual_j": -3.0279957738094367,
+    "hypothetical_1ppm_input_mg": 2.2261701375951923,
+    "hypothetical_1ppm_shortfall_against_export_mg": 0.08944324055111164
+  },
+  "project_phase_block_normalized_text_matches_legacy": true,
+  "phase_fmu_sha256": "ef1b826e16054dd9b3517d239e6020865c751a5f205bf796c409d87f9b492627",
+  "historical": {
+    "line_res_sha256": "0b122c0511f94cd4f9eff26c38a3e592ec73f4f59d929a444f8c0253379af946",
+    "rows": 119015,
+    "columns": 388,
+    "snapshots": [
+      {
+        "time_s": 0.0,
+        "process_kg": 262.12392551217846,
+        "marker_kg": 0.000201411457098091,
+        "water_raw_kg": 150.0,
+        "stock_raw_kg": 100.0,
+        "water_supply_kg": 150.70572880955478,
+        "stock_supply_kg": 100.70572854904552,
+        "utility_water_kg": [
+          41.50000000000001,
+          31.5
+        ],
+        "line[1]": {
+          "tanks_kg": 4.5,
+          "retained_kg": 0.8562340767890756,
+          "meters": {
+            "waterFeed": 0.0,
+            "stockFeed": 0.0,
+            "toWaste": 0.0,
+            "fillA": 0.0,
+            "fillB": 0.0
+          },
+          "waste_kg": 0.49999999999999994,
+          "receiver_kg": 0.9999999999999999,
+          "buffer_kg": 1.0,
+          "head_kg": [
+            0.03508190278051253,
+            0.03508190278051253
+          ]
+        },
+        "line[2]": {
+          "tanks_kg": 4.5,
+          "retained_kg": 0.8562340767890756,
+          "meters": {
+            "waterFeed": 0.0,
+            "stockFeed": 0.0,
+            "toWaste": 0.0,
+            "fillA": 0.0,
+            "fillB": 0.0
+          },
+          "waste_kg": 0.49999999999999994,
+          "receiver_kg": 0.9999999999999999,
+          "buffer_kg": 1.0,
+          "head_kg": [
+            0.03508190278051253,
+            0.03508190278051253
+          ]
+        }
+      },
+      {
+        "time_s": 2931.8,
+        "process_kg": 262.1239255270615,
+        "marker_kg": 0.00020141145712039598,
+        "water_raw_kg": 126.78515335229781,
+        "stock_raw_kg": 80.22000008513929,
+        "water_supply_kg": 127.49088203098577,
+        "stock_supply_kg": 80.92572812572095,
+        "utility_water_kg": [
+          41.50000000000001,
+          31.5
+        ],
+        "line[1]": {
+          "tanks_kg": 26.99049191250737,
+          "retained_kg": 0.8559437163446534,
+          "meters": {
+            "waterFeed": 15.525683284800197,
+            "stockFeed": 6.964518325154282,
+            "toWaste": 1.5233183442366232,
+            "fillA": 0.0,
+            "fillB": 0.0
+          },
+          "waste_kg": 2.0233183502051566,
+          "receiver_kg": 19.7772636211934,
+          "buffer_kg": 0.4952747971763643,
+          "head_kg": [
+            0.03508190278051253,
+            0.03508190278051253
+          ]
+        },
+        "line[2]": {
+          "tanks_kg": 25.004783960379235,
+          "retained_kg": 0.8560957811234766,
+          "meters": {
+            "waterFeed": 7.689163599471602,
+            "stockFeed": 12.815482146320067,
+            "toWaste": 0.0,
+            "fillA": 0.0,
+            "fillB": 0.0
+          },
+          "waste_kg": 0.49999999999999994,
+          "receiver_kg": 17.802492042674242,
+          "buffer_kg": 0.4938192444144243,
+          "head_kg": [
+            0.03508190278051253,
+            0.03508190278051253
+          ]
+        }
+      },
+      {
+        "time_s": 11901.4,
+        "process_kg": 201.8865375727984,
+        "marker_kg": 0.00014910356408040954,
+        "water_raw_kg": 93.34133763336708,
+        "stock_raw_kg": 62.8901538821664,
+        "water_supply_kg": 94.04706376363411,
+        "stock_supply_kg": 63.595878556589135,
+        "utility_water_kg": [
+          41.50000000000001,
+          31.5
+        ],
+        "line[1]": {
+          "tanks_kg": 21.284970617997796,
+          "retained_kg": 0.8561461266034669,
+          "meters": {
+            "waterFeed": 28.17176198388262,
+            "stockFeed": 18.731801172497804,
+            "toWaste": 12.599456565994792,
+            "fillA": 30.118680405009414,
+            "fillB": -3.0401318499339455e-21
+          },
+          "waste_kg": 13.099456584880274,
+          "receiver_kg": 5.544486213882948,
+          "buffer_kg": 0.4900915487328454,
+          "head_kg": [
+            0.03505835631131761,
+            0.03508190278051253
+          ]
+        },
+        "line[2]": {
+          "tanks_kg": 21.246456725649697,
+          "retained_kg": 0.8560217823241971,
+          "meters": {
+            "waterFeed": 28.486903169785826,
+            "stockFeed": 18.378048942735248,
+            "toWaste": 12.54290247492424,
+            "fillA": 1.5752984499717688e-20,
+            "fillB": 30.118707588514788
+          },
+          "waste_kg": 13.042902487738258,
+          "receiver_kg": 5.555780921301604,
+          "buffer_kg": 0.4939474886328929,
+          "head_kg": [
+            0.03508190278051253,
+            0.03501158741058266
+          ]
+        }
+      }
+    ],
+    "inclusive_active_intervals_s_over_1e_5_kg_s": {
+      "line[1].stockFeed.massFlow": [
+        [
+          121.7,
+          237.9
+        ],
+        [
+          3462.4,
+          3584.1
+        ]
+      ],
+      "line[2].stockFeed.massFlow": [
+        [
+          105.4,
+          267.4
+        ],
+        [
+          3720.4,
+          3781.9
+        ]
+      ],
+      "line[1].toWaste.massFlow": [
+        [
+          2901.9,
+          2999.6
+        ],
+        [
+          3098.0,
+          3198.1
+        ],
+        [
+          3305.9,
+          3421.8
+        ]
+      ],
+      "line[2].toWaste.massFlow": [
+        [
+          3082.5,
+          3180.1
+        ],
+        [
+          3287.5,
+          3387.0
+        ],
+        [
+          3486.3,
+          3601.3
+        ]
+      ]
+    },
+    "wall_s": 98184.846902,
+    "admitted": false
+  },
+  "separate_dc1_waste_kg": [
+    12.591866686934422,
+    12.535288306476815
+  ]
+}

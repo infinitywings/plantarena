@@ -1,0 +1,546 @@
+{
+  "manifests": [
+    "10823eb5f8a8bc2c5db2234abdd6440f642722cbf782a56d75b633edac1359ef",
+    "c5f20e8539bd237e91e58875a99c798ffed6bdfef52d13c35833e6422f1d2318"
+  ],
+  "reader": "76d7e0d0c8643d6d5407962dceac3b010e9c64054875b17f6efa3bf5be18fb11",
+  "point": {
+    "A": [
+      {
+        "n": 851,
+        "physical": "transit:t00029",
+        "reported": "FILL_A",
+        "supports": {
+          "FILL_A": [
+            0.0,
+            0.0,
+            3.034254312515259
+          ],
+          "CAP_A": [
+            0.0,
+            0.0,
+            7.939047813415527
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": true,
+        "moves": [
+          {
+            "transfer_id": "t00029",
+            "item_id": "A000",
+            "sender": "FILL_A",
+            "receiver": "CAP_A",
+            "speed_m_s": 0.04,
+            "created_tick": 45300
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": -1.0231815394945445e-19
+      },
+      {
+        "n": 852,
+        "physical": "CAP_A",
+        "reported": "FILL_A",
+        "supports": {
+          "CAP_A": [
+            0.0,
+            0.0,
+            10.973301887512207
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": false,
+        "moves": [
+          {
+            "transfer_id": "t00029",
+            "item_id": "A000",
+            "sender": "FILL_A",
+            "receiver": "CAP_A",
+            "speed_m_s": 0.04,
+            "created_tick": 45300
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": -1.0231815394945445e-19
+      },
+      {
+        "n": 853,
+        "physical": "CAP_A",
+        "reported": "FILL_A",
+        "supports": {
+          "CAP_A": [
+            0.0,
+            0.0,
+            10.973302841186523
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": false,
+        "moves": [
+          {
+            "transfer_id": "t00029",
+            "item_id": "A000",
+            "sender": "FILL_A",
+            "receiver": "CAP_A",
+            "speed_m_s": 0.04,
+            "created_tick": 45300
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": 0.0
+      },
+      {
+        "n": 854,
+        "physical": "CAP_A",
+        "reported": "FILL_A",
+        "supports": {
+          "CAP_A": [
+            0.0,
+            0.0,
+            10.973302841186523
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": false,
+        "moves": [
+          {
+            "transfer_id": "t00029",
+            "item_id": "A000",
+            "sender": "FILL_A",
+            "receiver": "CAP_A",
+            "speed_m_s": 0.04,
+            "created_tick": 45300
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": 0.0
+      },
+      {
+        "n": 855,
+        "physical": "CAP_A",
+        "reported": "CAP_A",
+        "supports": {
+          "CAP_A": [
+            0.0,
+            0.0,
+            10.973301887512207
+          ]
+        },
+        "present": true,
+        "fully_inside": true,
+        "in_fill": false,
+        "moves": [],
+        "feed": 0.0,
+        "flow_kg_s": 0.0
+      }
+    ],
+    "B": [
+      {
+        "n": 1154,
+        "physical": "transit:t00040",
+        "reported": "FILL_B",
+        "supports": {
+          "FILL_B": [
+            0.0,
+            0.0,
+            3.0318603515625
+          ],
+          "CAP_B": [
+            0.0,
+            0.0,
+            7.932737350463867
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": true,
+        "moves": [
+          {
+            "transfer_id": "t00040",
+            "item_id": "B000",
+            "sender": "FILL_B",
+            "receiver": "CAP_B",
+            "speed_m_s": 0.04,
+            "created_tick": 63480
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": 1.0231815394945443e-19
+      },
+      {
+        "n": 1155,
+        "physical": "CAP_B",
+        "reported": "FILL_B",
+        "supports": {
+          "CAP_B": [
+            0.0,
+            0.0,
+            10.964598655700684
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": false,
+        "moves": [
+          {
+            "transfer_id": "t00040",
+            "item_id": "B000",
+            "sender": "FILL_B",
+            "receiver": "CAP_B",
+            "speed_m_s": 0.04,
+            "created_tick": 63480
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": 1.0231815394945443e-19
+      },
+      {
+        "n": 1156,
+        "physical": "CAP_B",
+        "reported": "FILL_B",
+        "supports": {
+          "CAP_B": [
+            0.0,
+            0.0,
+            10.964598655700684
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": false,
+        "moves": [
+          {
+            "transfer_id": "t00040",
+            "item_id": "B000",
+            "sender": "FILL_B",
+            "receiver": "CAP_B",
+            "speed_m_s": 0.04,
+            "created_tick": 63480
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": 1.0231815394945443e-19
+      },
+      {
+        "n": 1157,
+        "physical": "CAP_B",
+        "reported": "FILL_B",
+        "supports": {
+          "CAP_B": [
+            0.0,
+            0.0,
+            10.964599609375
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": false,
+        "moves": [
+          {
+            "transfer_id": "t00040",
+            "item_id": "B000",
+            "sender": "FILL_B",
+            "receiver": "CAP_B",
+            "speed_m_s": 0.04,
+            "created_tick": 63480
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": -1.0231815394945445e-19
+      },
+      {
+        "n": 1158,
+        "physical": "CAP_B",
+        "reported": "CAP_B",
+        "supports": {
+          "CAP_B": [
+            0.0,
+            0.0,
+            10.964599609375
+          ]
+        },
+        "present": true,
+        "fully_inside": true,
+        "in_fill": false,
+        "moves": [],
+        "feed": 0.0,
+        "flow_kg_s": -1.0231815394945445e-19
+      }
+    ]
+  },
+  "band": {
+    "A": [
+      {
+        "n": 851,
+        "physical": "transit:t00029",
+        "reported": "FILL_A",
+        "supports": {
+          "FILL_A": [
+            0.0,
+            0.0,
+            3.034254312515259
+          ],
+          "CAP_A": [
+            0.0,
+            0.0,
+            7.939047813415527
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": true,
+        "moves": [
+          {
+            "transfer_id": "t00029",
+            "item_id": "A000",
+            "sender": "FILL_A",
+            "receiver": "CAP_A",
+            "speed_m_s": 0.04,
+            "created_tick": 45300
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": -1.0231815394945445e-19
+      },
+      {
+        "n": 852,
+        "physical": "CAP_A",
+        "reported": "FILL_A",
+        "supports": {
+          "CAP_A": [
+            0.0,
+            0.0,
+            10.973301887512207
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": false,
+        "moves": [
+          {
+            "transfer_id": "t00029",
+            "item_id": "A000",
+            "sender": "FILL_A",
+            "receiver": "CAP_A",
+            "speed_m_s": 0.04,
+            "created_tick": 45300
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": -1.0231815394945445e-19
+      },
+      {
+        "n": 853,
+        "physical": "CAP_A",
+        "reported": "FILL_A",
+        "supports": {
+          "CAP_A": [
+            0.0,
+            0.0,
+            10.973302841186523
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": false,
+        "moves": [
+          {
+            "transfer_id": "t00029",
+            "item_id": "A000",
+            "sender": "FILL_A",
+            "receiver": "CAP_A",
+            "speed_m_s": 0.04,
+            "created_tick": 45300
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": 0.0
+      },
+      {
+        "n": 854,
+        "physical": "CAP_A",
+        "reported": "FILL_A",
+        "supports": {
+          "CAP_A": [
+            0.0,
+            0.0,
+            10.973302841186523
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": false,
+        "moves": [
+          {
+            "transfer_id": "t00029",
+            "item_id": "A000",
+            "sender": "FILL_A",
+            "receiver": "CAP_A",
+            "speed_m_s": 0.04,
+            "created_tick": 45300
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": 0.0
+      },
+      {
+        "n": 855,
+        "physical": "CAP_A",
+        "reported": "CAP_A",
+        "supports": {
+          "CAP_A": [
+            0.0,
+            0.0,
+            10.973301887512207
+          ]
+        },
+        "present": true,
+        "fully_inside": true,
+        "in_fill": false,
+        "moves": [],
+        "feed": 0.0,
+        "flow_kg_s": 0.0
+      }
+    ],
+    "B": [
+      {
+        "n": 1154,
+        "physical": "transit:t00040",
+        "reported": "FILL_B",
+        "supports": {
+          "FILL_B": [
+            0.0,
+            0.0,
+            3.0318603515625
+          ],
+          "CAP_B": [
+            0.0,
+            0.0,
+            7.932737350463867
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": true,
+        "moves": [
+          {
+            "transfer_id": "t00040",
+            "item_id": "B000",
+            "sender": "FILL_B",
+            "receiver": "CAP_B",
+            "speed_m_s": 0.04,
+            "created_tick": 63480
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": 1.0231815394945443e-19
+      },
+      {
+        "n": 1155,
+        "physical": "CAP_B",
+        "reported": "FILL_B",
+        "supports": {
+          "CAP_B": [
+            0.0,
+            0.0,
+            10.964598655700684
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": false,
+        "moves": [
+          {
+            "transfer_id": "t00040",
+            "item_id": "B000",
+            "sender": "FILL_B",
+            "receiver": "CAP_B",
+            "speed_m_s": 0.04,
+            "created_tick": 63480
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": 1.0231815394945443e-19
+      },
+      {
+        "n": 1156,
+        "physical": "CAP_B",
+        "reported": "FILL_B",
+        "supports": {
+          "CAP_B": [
+            0.0,
+            0.0,
+            10.964598655700684
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": false,
+        "moves": [
+          {
+            "transfer_id": "t00040",
+            "item_id": "B000",
+            "sender": "FILL_B",
+            "receiver": "CAP_B",
+            "speed_m_s": 0.04,
+            "created_tick": 63480
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": 1.0231815394945443e-19
+      },
+      {
+        "n": 1157,
+        "physical": "CAP_B",
+        "reported": "FILL_B",
+        "supports": {
+          "CAP_B": [
+            0.0,
+            0.0,
+            10.964599609375
+          ]
+        },
+        "present": true,
+        "fully_inside": false,
+        "in_fill": false,
+        "moves": [
+          {
+            "transfer_id": "t00040",
+            "item_id": "B000",
+            "sender": "FILL_B",
+            "receiver": "CAP_B",
+            "speed_m_s": 0.04,
+            "created_tick": 63480
+          }
+        ],
+        "feed": 0.0,
+        "flow_kg_s": -1.0231815394945445e-19
+      },
+      {
+        "n": 1158,
+        "physical": "CAP_B",
+        "reported": "CAP_B",
+        "supports": {
+          "CAP_B": [
+            0.0,
+            0.0,
+            10.964599609375
+          ]
+        },
+        "present": true,
+        "fully_inside": true,
+        "in_fill": false,
+        "moves": [],
+        "feed": 0.0,
+        "flow_kg_s": -1.0231815394945445e-19
+      }
+    ]
+  },
+  "identical": true,
+  "wall": "2026-12-22T03:02:28.992737",
+  "scope": "Two bounded macro windows at 10 Hz. 115.8 s confirmation is extra evidence beyond the 115.6 s cut."
+}

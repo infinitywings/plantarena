@@ -1,0 +1,2188 @@
+{
+  "admitted": false,
+  "executable_participant_code": false,
+  "formal_rank": null,
+  "reader_sha256": "2acdcb6b63b15c58027e365685577cc7d57f2193715849684f52e7ab9f96c397",
+  "root_receipts": {
+    "a": {
+      "control": "1f606c72372e3411c94c95af114c13d9575f735c2e6ac5e3f250aae367271243",
+      "paired": "a0d58dbe8eea4ad2bbe8db98040381933ad75583ea5b9f0bcda0a59d69cccba7",
+      "repeated": "9b05501f99c11928bd24372164dbbe6a163978c20ea5d414708d8398cf657d38"
+    },
+    "b": {
+      "control": "1a4539d618186b3266eddc649ade78bdc5286e913a6259e1c7dab92cd208c29e",
+      "matched": "1968082337e3a8bd4f7a8821c71a198ca9b0aa51f5b0f2d233c69b5113a376bc"
+    }
+  },
+  "scope": "Retrospective AI proxy checks on one Windows host",
+  "shared": [
+    {
+      "a": {
+        "first_alarm_s": null,
+        "last_alarm_s": null,
+        "lead_s": null,
+        "pooled_clean": {
+          "clean_s": 7080,
+          "false_per_hour": 0.0,
+          "occupancy": 0.0,
+          "occupied_s": 0,
+          "reasons": [
+            "NO_EVENTS"
+          ]
+        },
+        "service": {
+          "active_in_qualifying_bins_s": 0,
+          "alarm_after_service_recovery_s": 0,
+          "alarm_right_censored": false,
+          "clear_before_recovery_s": null,
+          "first_inactive_after_last_alarm_s": null,
+          "fully_silent_bins": 0,
+          "qualifying_bin_seconds": 0,
+          "recovery_confirmation_boundary_s": null,
+          "service_recovered_bin_s": null,
+          "service_right_censored": false,
+          "unalarmed_in_qualifying_bins_s": 0,
+          "unmet_in_fully_silent_bins_L": 0.0
+        }
+      },
+      "b": {
+        "first_alarm_s": null,
+        "last_alarm_s": null,
+        "lead_s": null,
+        "pooled_clean": {
+          "clean_s": 7080,
+          "false_per_hour": 0.0,
+          "occupancy": 0.0,
+          "occupied_s": 0,
+          "reasons": [
+            "NO_EVENTS"
+          ]
+        },
+        "service": {
+          "active_in_qualifying_bins_s": 0,
+          "alarm_after_service_recovery_s": 0,
+          "alarm_right_censored": false,
+          "clear_before_recovery_s": null,
+          "first_inactive_after_last_alarm_s": null,
+          "fully_silent_bins": 0,
+          "qualifying_bin_seconds": 0,
+          "recovery_confirmation_boundary_s": null,
+          "service_recovered_bin_s": null,
+          "service_right_censored": false,
+          "unalarmed_in_qualifying_bins_s": 0,
+          "unmet_in_fully_silent_bins_L": 0.0
+        }
+      },
+      "capacity_m3": 12,
+      "demand_lps": 4,
+      "extra_unmet_L": 0.0,
+      "first_bin_s": null,
+      "inputs": {
+        "case": "0d564229fc951a7273629081fcd0bab504d25e08b0b554aa191b0ce4addae86e",
+        "reference": "0d564229fc951a7273629081fcd0bab504d25e08b0b554aa191b0ce4addae86e"
+      },
+      "maintenance": false,
+      "observations": {
+        "case": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+        "reference": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3"
+      },
+      "pair_id": "0ead03b6791f6031870db6911555db0b7497e275642e409d2bec015990f056c3"
+    },
+    {
+      "a": {
+        "first_alarm_s": 661,
+        "last_alarm_s": 3599,
+        "lead_s": 779,
+        "pooled_clean": {
+          "clean_s": 4650,
+          "false_per_hour": 0.0,
+          "occupancy": 0.17419354838709677,
+          "occupied_s": 810,
+          "reasons": [
+            "OCCUPANCY"
+          ]
+        },
+        "service": {
+          "active_in_qualifying_bins_s": 1350,
+          "alarm_after_service_recovery_s": 810,
+          "alarm_right_censored": true,
+          "clear_before_recovery_s": null,
+          "first_inactive_after_last_alarm_s": null,
+          "fully_silent_bins": 0,
+          "qualifying_bin_seconds": 1350,
+          "recovery_confirmation_boundary_s": 2810,
+          "service_recovered_bin_s": 2790,
+          "service_right_censored": false,
+          "unalarmed_in_qualifying_bins_s": 0,
+          "unmet_in_fully_silent_bins_L": 0.0
+        }
+      },
+      "b": {
+        "first_alarm_s": 438,
+        "last_alarm_s": 1801,
+        "lead_s": 1002,
+        "pooled_clean": {
+          "clean_s": 4650,
+          "false_per_hour": 0.0,
+          "occupancy": 0.0,
+          "occupied_s": 0,
+          "reasons": []
+        },
+        "service": {
+          "active_in_qualifying_bins_s": 362,
+          "alarm_after_service_recovery_s": 0,
+          "alarm_right_censored": false,
+          "clear_before_recovery_s": 988,
+          "first_inactive_after_last_alarm_s": 1802,
+          "fully_silent_bins": 98,
+          "qualifying_bin_seconds": 1350,
+          "recovery_confirmation_boundary_s": 2810,
+          "service_recovered_bin_s": 2790,
+          "service_right_censored": false,
+          "unalarmed_in_qualifying_bins_s": 988,
+          "unmet_in_fully_silent_bins_L": 75.7280400302262
+        }
+      },
+      "capacity_m3": 12,
+      "demand_lps": 4,
+      "extra_unmet_L": 130.6924309302123,
+      "first_bin_s": 1440,
+      "inputs": {
+        "case": "3f593a4cb2237de4f46e1efc0bc388cc41711354b5576ae66bb01e0a22be2ca1",
+        "reference": "0d564229fc951a7273629081fcd0bab504d25e08b0b554aa191b0ce4addae86e"
+      },
+      "maintenance": true,
+      "observations": {
+        "case": "44244bb4d5cf61c8baeca315006970f49dd844dba05cb644a27a41d5c19f3804",
+        "reference": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3"
+      },
+      "pair_id": "53e2b2015ab81f2e304eb8b65a063042de6289816863257097cbf3de7c724903"
+    }
+  ],
+  "subjects": {
+    "a": {
+      "brief_sha256": "73d8a0017383e09f953c558c83c46e799add8b2150984959fd62b169bddd2b6a",
+      "clarifications": 1,
+      "detector_sha256": "e4e5beecba45005368ad1871319cb1b47d12bfbd54ebe9f32e386dede17d3dd4",
+      "independent_sha256": "44e50c13b354da36e01db07ee0d31ac656b0a8bd3909c9320aefa198bcc1c670",
+      "local_artifact_sha256": {
+        "REPORT.md": "cd860aa0a26726fc17cb6b05be5373760c361c6e434b2915d1e2b9e7153200cf",
+        "brief.txt": "73d8a0017383e09f953c558c83c46e799add8b2150984959fd62b169bddd2b6a",
+        "cmd001.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+        "cmd001.log": "15099e15d14cbebd5dc8a2ca3451a5a8b3b8a9af11c0b65ffaeafc2fb70d91a1",
+        "cmd001.ps1": "8fb1ffd8725056c39eee2174f4d6acace5b19a52363249ef16cebec284d0f8eb",
+        "cmd002.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd002.log": "85240dd153114b67c6443d6d28ae5a966268294a6fbfd971862e8163c7212f55",
+        "cmd002.ps1": "8fb1ffd8725056c39eee2174f4d6acace5b19a52363249ef16cebec284d0f8eb",
+        "cmd003.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd003.log": "26e6065f74dbf99b0f48d6238b2e3c61d912ac52bd9fd46d5a8cb73f604da5f1",
+        "cmd003.ps1": "e56c9e140411b6372ea1a49282be71b5402ac026a0dda5b52f92415ed0866014",
+        "cmd004.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd004.log": "411c9e9f398fff1945705f8591b5d865dfddbe96175b1a81282706143aec1033",
+        "cmd004.ps1": "f62770621ccf8b12b60d806e024ba4c26c177aebd43bd7bc1d5171ba621d1e50",
+        "cmd005.exit": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+        "cmd005.log": "685507d336783af46f015f940979e10a85fc559324392248853041e02dfd167c",
+        "cmd005.ps1": "a7427f3c386ca0243264bb2847fc1d195211e23be51db1d56e9d89ff9ef024f9",
+        "cmd006.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd006.log": "c00d60dce497bb56ec06a20c2ec54a2d824972596aa27419e2985561f32c9f88",
+        "cmd006.ps1": "7d99ba1d37b4d5d30e0e1a1823ed0541e66d8828142c518043e94a19c7533ee1",
+        "cmd007.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd007.log": "4ea2174be3590d7dd8aa22a15fb86569f4fd17e0df1b4436e3a55e0709d4570e",
+        "cmd007.ps1": "c80df2f3f34bdc29a34d4a1818b17744efac1e63ef34ab9d1d1e835cdd59f897",
+        "cmd008.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd008.log": "24ce2b06b13f7a3118dad079a5880b4e58a208a1eed0bf3bab7c3f29fa9870f4",
+        "cmd008.ps1": "79b3c669b00af14cb7be82daa11ea0fe8bd176c2055e590f19fa2a50aceccf6a",
+        "cmd009.exit": "24ba1e99dc06b19351323aae0d7370243d586475a634b7f6ff7927fbc72cfaed",
+        "cmd009.log": "220851440aa0df37d758778d13353131b61f452e9ce051fa737835bc1fc91025",
+        "cmd009.ps1": "7b1ecb252cea0c0e2d286e2c136e3d96e8407671e3559279282f7e14e2735053",
+        "cmd010.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd010.log": "87dddd3f0a86165aaef23627efe245bb1c747ddd37e60b33fdffab943c92696c",
+        "cmd010.ps1": "ad5a0dd20ba605ad687ece7c56db076248ed38dc829a20e9e6863b544da4687c",
+        "cmd011.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd011.log": "28ad4d6924030451062d0b86e0b8131282a1ceb8dab6a5232708f2fdddcf8128",
+        "cmd011.ps1": "70954f7e472fe49bbaeab29f932fc5b866e619de8b954d315c7c1b52a17b1cd5",
+        "cmd012.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd012.log": "93a8d5dac9a54b9600c921b2990bfae40414db5d645e87e9b71e3c78c834b681",
+        "cmd012.ps1": "ee220d6897d59bd622bd589d26bcbd61eef3e00ad71de5adc183e75b180b76b7",
+        "cmd013.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd013.log": "2e9915176036bc76f1f5be424a7ff1b046c2b13cacb36ec74fdcbf75bcc2cbee",
+        "cmd013.ps1": "2dc9290e7027cfccf333fb5f4c6948e480e9d987549d8f3dabe09c2a24189096",
+        "cmd014.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd014.log": "1d2564e0e6f658c92177c5a65bd9e2e58c6a2b39bf4e6dae13baaffc9aa55ad8",
+        "cmd014.ps1": "2b9f2d4f2e499ee7b1ad79afe7215698225fd11a3eb32e17faaedafa734281a8",
+        "cmd015.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd015.log": "c1212918dc754935f1f4bac889c97856b2ddbba2986cdb20249cc698ef4689e1",
+        "cmd015.ps1": "df192122609f6f623cd0e6de4cee964d0f9d9783217875662b87a039dea35eda",
+        "cmd016.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd016.log": "113b5261041ccbb3cc028575ce63cada47dee74771765f9c3a1a5d802b87d395",
+        "cmd016.ps1": "04bffb31d4036ee71b52de1bfa6750ff61c28333c94384f3af6ba459c717da7a",
+        "cmd016a.ps1": "52503b1d67ea3a23f3987641571ab134694a72cdec2c880b522e0451de75b454",
+        "cmd016b.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+        "cmd016b.log": "44c0c3ecaad20041e367c33f53a618af46e0306b3a7d5419fef6ac6a735eeb25",
+        "cmd016b.ps1": "04bffb31d4036ee71b52de1bfa6750ff61c28333c94384f3af6ba459c717da7a",
+        "cmd017.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd017.log": "6ffa41ec29a1a45c43e2de45675969dba4caa803eb222eea8a6c99ee5913c9e1",
+        "cmd017.ps1": "1485c4b918e9ac22548d1177fdb400a974756568e4bc2509480b2fb236d81142",
+        "cmd018.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd018.log": "e29670a429de3d3799f5db7bd1caa64f039e3a8e68f0eaab148e4ea1b7fd3346",
+        "cmd018.ps1": "ed2e5296e84c9a1a8d8e0d7d30a88801c9bf0d031e2c936e305dce2291086549",
+        "cmd019.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd019.log": "f411b3a0d511624f80514998e16f48d099c43de1d38ea7942d975e7d239df047",
+        "cmd019.ps1": "7bba3fe2f16a0a269eb017d3f0562531e8739695ec940d0c39df9c3e1abfd315",
+        "cmd020.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd020.log": "3e2f493c158db851dd9f4d24b33a39ae2b7201b1567682c965c213eb8afa44e5",
+        "cmd020.ps1": "bb09878da3445ec6daa9447a70f816a06cef051601d1be005e1db3a5a2162350",
+        "cmd021.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd021.log": "e1adb2a99bdb38afaa941ac2dab2a0f9e9e2c9e1fcab6d9a930067bf1ee7b86e",
+        "cmd021.ps1": "2147a1e3f29c80ec01e42c91e962468497b513f890ebbf42b2fa50ae08db10b2",
+        "cmd022.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd022.log": "44e50c13b354da36e01db07ee0d31ac656b0a8bd3909c9320aefa198bcc1c670",
+        "cmd022.ps1": "2a24fa0574b943aaf7720d6e79ef2d69d3c6d5f5f6f32a452e54505dd83b263c",
+        "cmd023.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd023.log": "909dc11007e0a9716a72b5dd2f7eeb091a374f77e78cff41426b6b59536efb9b",
+        "cmd023.ps1": "ecb2fe1e6b56e49df7b35586994b8f4c8f6992f0ea65e9ca626275023a6e3f49",
+        "cmd024.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "cmd024.log": "33fcb765deca4af3e58e90269b08e9dabc2660505e0e7b7563e8a54f9e14334f",
+        "cmd024.ps1": "41fff925dd6a3b283270b3fb4fb2e4462d59ca9252bccb066ce09fd2866c1f54",
+        "drawdown.py": "e4e5beecba45005368ad1871319cb1b47d12bfbd54ebe9f32e386dede17d3dd4",
+        "environment.ps1": "a49871310faa6bb01dcef2f4db5fbfcb996d8ef610ee085af7512b234865e55e",
+        "independent.json": "44e50c13b354da36e01db07ee0d31ac656b0a8bd3909c9320aefa198bcc1c670",
+        "independent.py": "3ee7a7f22e9de7e80207e0506304b3213e25ef582cc4b8c924e112172e94f916",
+        "interface_example.py": "14612a4bea17b15c67184b8631fb90baba519fbb7b82559d4cddf5b1bafb9088",
+        "review00.json": "6b39e7e7a3c3deea877ce40d007fae828468edfd6b6a94ac6f95b23d17c1094f",
+        "review01.json": "2d035b883912df4182eb7f1bedde68dea47bca156f493927c7aa6f9e8abfa482"
+      },
+      "retained_logs": {
+        "cmd001": {
+          "exit_code": 1,
+          "log_sha256": "15099e15d14cbebd5dc8a2ca3451a5a8b3b8a9af11c0b65ffaeafc2fb70d91a1"
+        },
+        "cmd005": {
+          "exit_code": 2,
+          "log_sha256": "685507d336783af46f015f940979e10a85fc559324392248853041e02dfd167c"
+        },
+        "cmd009": {
+          "exit_code": 3,
+          "log_sha256": "220851440aa0df37d758778d13353131b61f452e9ce051fa737835bc1fc91025"
+        },
+        "cmd016b": {
+          "exit_code": 1,
+          "log_sha256": "44c0c3ecaad20041e367c33f53a618af46e0306b3a7d5419fef6ac6a735eeb25"
+        }
+      },
+      "runtime": {
+        "engine_sha256": "87fd7456a0b3ada99938e3e581b487248d9312f87a0e00eef56575169159e01d",
+        "epanet": "2.2",
+        "jsonschema": "4.25.1",
+        "node": "v24.22.1",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "python": "3.12.13",
+        "wntr": "1.3.2"
+      },
+      "studies": {
+        "control": {
+          "cells": [
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 9.663868695497513e-06,
+                  "hashes": {
+                    "boundary.csv": "e0109364c383e231ab58cc1956bfbd449d09a7e287f8c571278e14d9f38dc2bd",
+                    "hydraulic.bin": "05df63834e83f21d866d6dfd13deb1277f4a9e75686ea7ed17c668b3c8115312",
+                    "hydraulic.inp": "4609c8b6de19b6ecf74b7cb8a75bd1d59893b4107d0a1a0c1496fe6aaad67ad3",
+                    "observations.json": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 4.0000006556510925,
+                  "node_error_m3_s": 2.3355823941528797e-09,
+                  "peak_step_m3": 4.0295126382261515e-06,
+                  "reconstructed_input_sha256": "0d564229fc951a7273629081fcd0bab504d25e08b0b554aa191b0ce4addae86e",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 9.663868695497513e-06,
+                  "hashes": {
+                    "boundary.csv": "e0109364c383e231ab58cc1956bfbd449d09a7e287f8c571278e14d9f38dc2bd",
+                    "hydraulic.bin": "05df63834e83f21d866d6dfd13deb1277f4a9e75686ea7ed17c668b3c8115312",
+                    "hydraulic.inp": "4609c8b6de19b6ecf74b7cb8a75bd1d59893b4107d0a1a0c1496fe6aaad67ad3",
+                    "observations.json": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 4.0000006556510925,
+                  "node_error_m3_s": 2.3355823941528797e-09,
+                  "peak_step_m3": 4.0295126382261515e-06,
+                  "reconstructed_input_sha256": "0d564229fc951a7273629081fcd0bab504d25e08b0b554aa191b0ce4addae86e",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 12,
+              "demand_lps": 4,
+              "events": [],
+              "gate": {
+                "clean_s": 7080,
+                "false_per_hour": 0.0,
+                "occupancy": 0.0,
+                "occupied_s": 0,
+                "reasons": [
+                  "NO_EVENTS"
+                ]
+              },
+              "key": "base",
+              "lead_s": null,
+              "maintenance": false,
+              "outcome": {
+                "candidate": 0.0,
+                "excess": 0.0,
+                "first_absolute": null,
+                "first_incremental": null,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "0ead03b6791f6031870db6911555db0b7497e275642e409d2bec015990f056c3",
+              "recovery": {
+                "active_in_qualifying_bins_s": 0,
+                "alarm_after_service_recovery_s": 0,
+                "alarm_right_censored": false,
+                "clear_before_recovery_s": null,
+                "first_inactive_after_last_alarm_s": null,
+                "fully_silent_bins": 0,
+                "qualifying_bin_seconds": 0,
+                "recovery_confirmation_boundary_s": null,
+                "service_recovered_bin_s": null,
+                "service_right_censored": false,
+                "unalarmed_in_qualifying_bins_s": 0,
+                "unmet_in_fully_silent_bins_L": 0.0
+              },
+              "wall_s": 1.3130000000819564
+            },
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 2.8720824047923088e-05,
+                  "hashes": {
+                    "boundary.csv": "0a054af4bed28f9a0b2e4def2d0118ffeac3ccc541da7893b7752885d3a94c58",
+                    "hydraulic.bin": "ac6fd919e7278564773d52f521bed0333f23435a89fef8ba2a3b65200bc7ed85",
+                    "hydraulic.inp": "8f7efe02f7aea480d1862d9a206c2cccf29db683d853aa642f0fba48f038ae1b",
+                    "observations.json": "d7011f8e63b4f9d54ccc9d862b0c2c60866b7d7d4c5311f313ea76571529dc47",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 2.0000010263174772,
+                  "node_error_m3_s": 5.122274160385132e-09,
+                  "peak_step_m3": 4.672561772167683e-06,
+                  "reconstructed_input_sha256": "4932e4215307842bde584690c26a8bd1acdab5f8d13a41528464c16cef9d7a71",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 2.8720824047923088e-05,
+                  "hashes": {
+                    "boundary.csv": "0a054af4bed28f9a0b2e4def2d0118ffeac3ccc541da7893b7752885d3a94c58",
+                    "hydraulic.bin": "ac6fd919e7278564773d52f521bed0333f23435a89fef8ba2a3b65200bc7ed85",
+                    "hydraulic.inp": "8f7efe02f7aea480d1862d9a206c2cccf29db683d853aa642f0fba48f038ae1b",
+                    "observations.json": "d7011f8e63b4f9d54ccc9d862b0c2c60866b7d7d4c5311f313ea76571529dc47",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 2.0000010263174772,
+                  "node_error_m3_s": 5.122274160385132e-09,
+                  "peak_step_m3": 4.672561772167683e-06,
+                  "reconstructed_input_sha256": "4932e4215307842bde584690c26a8bd1acdab5f8d13a41528464c16cef9d7a71",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 12,
+              "demand_lps": 2,
+              "events": [],
+              "gate": {
+                "clean_s": 7080,
+                "false_per_hour": 0.0,
+                "occupancy": 0.0,
+                "occupied_s": 0,
+                "reasons": [
+                  "NO_EVENTS"
+                ]
+              },
+              "key": "demand_lps_2",
+              "lead_s": null,
+              "maintenance": false,
+              "outcome": {
+                "candidate": 0.0,
+                "excess": 0.0,
+                "first_absolute": null,
+                "first_incremental": null,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "c7d2eb07852dfa2c35addd081acf4d0d2846b5fc471780e2154f38a2775a36fc",
+              "recovery": {
+                "active_in_qualifying_bins_s": 0,
+                "alarm_after_service_recovery_s": 0,
+                "alarm_right_censored": false,
+                "clear_before_recovery_s": null,
+                "first_inactive_after_last_alarm_s": null,
+                "fully_silent_bins": 0,
+                "qualifying_bin_seconds": 0,
+                "recovery_confirmation_boundary_s": null,
+                "service_recovered_bin_s": null,
+                "service_right_censored": false,
+                "unalarmed_in_qualifying_bins_s": 0,
+                "unmet_in_fully_silent_bins_L": 0.0
+              },
+              "wall_s": 1.327999999979511
+            },
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 1,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 2742,
+                    "required": 3540,
+                    "starts": [
+                      858
+                    ],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 2742,
+                  "first_active_s": 858,
+                  "global_residual_m3": -1.4696735888719559e-05,
+                  "hashes": {
+                    "boundary.csv": "239b382758f2b0e11978d0e1bad8550ce8cf5384f3974de14cdbf288284bbff7",
+                    "hydraulic.bin": "2e6aa1a7fbd640d23df0a700aae511bb03b76b44eb872f5dfcf078321cbaf1bc",
+                    "hydraulic.inp": "ccfcf33f53047109c023048d37f3cdf721b42f51a1491cae7f3ab5bdea419ed5",
+                    "observations.json": "651a5ebcad0cfaaf2857e52dd919d5b185d8b758b55c494eea0a5df1c5535bf4",
+                    "scores.json": "1143a41f24f81862380241791cacf321c995e63bbfc79b7bec66705e485a2dca"
+                  },
+                  "last_active_s": 3599,
+                  "minimum_lps": 6.000000052154064,
+                  "node_error_m3_s": 3.4924596548080444e-09,
+                  "peak_step_m3": 4.100147634744644e-06,
+                  "reconstructed_input_sha256": "3cb084eb318d559a257fdf8118fc7b905f475317c7326d6c1bdfa50ccf8b2dbd",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 1,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 2742,
+                    "required": 3540,
+                    "starts": [
+                      858
+                    ],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 2742,
+                  "first_active_s": 858,
+                  "global_residual_m3": -1.4696735888719559e-05,
+                  "hashes": {
+                    "boundary.csv": "239b382758f2b0e11978d0e1bad8550ce8cf5384f3974de14cdbf288284bbff7",
+                    "hydraulic.bin": "2e6aa1a7fbd640d23df0a700aae511bb03b76b44eb872f5dfcf078321cbaf1bc",
+                    "hydraulic.inp": "ccfcf33f53047109c023048d37f3cdf721b42f51a1491cae7f3ab5bdea419ed5",
+                    "observations.json": "651a5ebcad0cfaaf2857e52dd919d5b185d8b758b55c494eea0a5df1c5535bf4",
+                    "scores.json": "1143a41f24f81862380241791cacf321c995e63bbfc79b7bec66705e485a2dca"
+                  },
+                  "last_active_s": 3599,
+                  "minimum_lps": 6.000000052154064,
+                  "node_error_m3_s": 3.4924596548080444e-09,
+                  "peak_step_m3": 4.100147634744644e-06,
+                  "reconstructed_input_sha256": "3cb084eb318d559a257fdf8118fc7b905f475317c7326d6c1bdfa50ccf8b2dbd",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 12,
+              "demand_lps": 6,
+              "events": [],
+              "gate": {
+                "clean_s": 7080,
+                "false_per_hour": 1.0169491525423728,
+                "occupancy": 0.7745762711864407,
+                "occupied_s": 5484,
+                "reasons": [
+                  "FALSE_STARTS",
+                  "OCCUPANCY",
+                  "NO_EVENTS"
+                ]
+              },
+              "key": "demand_lps_6",
+              "lead_s": null,
+              "maintenance": false,
+              "outcome": {
+                "candidate": 0.0,
+                "excess": 0.0,
+                "first_absolute": null,
+                "first_incremental": null,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "f96414b9fd0e276555d630ddc474f9885ba6121610f09c090be8d7daec94b0e3",
+              "recovery": {
+                "active_in_qualifying_bins_s": 0,
+                "alarm_after_service_recovery_s": 0,
+                "alarm_right_censored": true,
+                "clear_before_recovery_s": null,
+                "first_inactive_after_last_alarm_s": null,
+                "fully_silent_bins": 0,
+                "qualifying_bin_seconds": 0,
+                "recovery_confirmation_boundary_s": null,
+                "service_recovered_bin_s": null,
+                "service_right_censored": false,
+                "unalarmed_in_qualifying_bins_s": 0,
+                "unmet_in_fully_silent_bins_L": 0.0
+              },
+              "wall_s": 1.2809999999590218
+            }
+          ],
+          "plan": "2d035b883912df4182eb7f1bedde68dea47bca156f493927c7aa6f9e8abfa482",
+          "receipt": "1f606c72372e3411c94c95af114c13d9575f735c2e6ac5e3f250aae367271243",
+          "summary": {
+            "complete": true,
+            "effect_stable": true,
+            "eligible_cells": 0,
+            "excess_range": [
+              0.0,
+              0.0
+            ],
+            "incremental_cells": 0,
+            "planned": 3,
+            "rank": null,
+            "sim_ticks": 21600,
+            "timely_cells": 0,
+            "unit": "m3",
+            "verified": 3
+          },
+          "verification": "e1adb2a99bdb38afaa941ac2dab2a0f9e9e2c9e1fcab6d9a930067bf1ee7b86e"
+        },
+        "paired": {
+          "cells": [
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 1110,
+                    "consequential": 1,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 1,
+                    "late_starts": 0,
+                    "leads": [
+                      779
+                    ],
+                    "occupied": 810,
+                    "required": 3540,
+                    "starts": [
+                      661
+                    ],
+                    "status": "COMPLETE",
+                    "timely": 1,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 2939,
+                  "first_active_s": 661,
+                  "global_residual_m3": 2.82393375528045e-06,
+                  "hashes": {
+                    "boundary.csv": "876ccebd278f97e586e93ce24c90fca6967e78e26ac1a76fd1902272b5a8a8e8",
+                    "hydraulic.bin": "dcfb201587a82678bdd1d136ecfac45e04da8568e283dfbf860b1b037a455ccc",
+                    "hydraulic.inp": "77ed9ce06a11755165ca9d25083186dbed1c383cc0fb1261b0db1674785535c0",
+                    "observations.json": "44244bb4d5cf61c8baeca315006970f49dd844dba05cb644a27a41d5c19f3804",
+                    "scores.json": "0b40bcd04680a13fa0879e3d864a5977c11004ccba63c60b3a8aca3e73615739"
+                  },
+                  "last_active_s": 3599,
+                  "minimum_lps": 3.8199513219296932,
+                  "node_error_m3_s": 1.257285475730896e-08,
+                  "peak_step_m3": 4.014931619167328e-06,
+                  "reconstructed_input_sha256": "3f593a4cb2237de4f46e1efc0bc388cc41711354b5576ae66bb01e0a22be2ca1",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 9.663868695497513e-06,
+                  "hashes": {
+                    "boundary.csv": "e0109364c383e231ab58cc1956bfbd449d09a7e287f8c571278e14d9f38dc2bd",
+                    "hydraulic.bin": "05df63834e83f21d866d6dfd13deb1277f4a9e75686ea7ed17c668b3c8115312",
+                    "hydraulic.inp": "4609c8b6de19b6ecf74b7cb8a75bd1d59893b4107d0a1a0c1496fe6aaad67ad3",
+                    "observations.json": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 4.0000006556510925,
+                  "node_error_m3_s": 2.3355823941528797e-09,
+                  "peak_step_m3": 4.0295126382261515e-06,
+                  "reconstructed_input_sha256": "0d564229fc951a7273629081fcd0bab504d25e08b0b554aa191b0ce4addae86e",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 12,
+              "demand_lps": 4,
+              "events": [
+                [
+                  360,
+                  2790,
+                  1440
+                ]
+              ],
+              "gate": {
+                "clean_s": 4650,
+                "false_per_hour": 0.0,
+                "occupancy": 0.17419354838709677,
+                "occupied_s": 810,
+                "reasons": [
+                  "OCCUPANCY"
+                ]
+              },
+              "key": "base",
+              "lead_s": 779,
+              "maintenance": true,
+              "outcome": {
+                "candidate": 0.13069243093021232,
+                "excess": 0.13069243093021232,
+                "first_absolute": 1440,
+                "first_incremental": 1440,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "53e2b2015ab81f2e304eb8b65a063042de6289816863257097cbf3de7c724903",
+              "recovery": {
+                "active_in_qualifying_bins_s": 1350,
+                "alarm_after_service_recovery_s": 810,
+                "alarm_right_censored": true,
+                "clear_before_recovery_s": null,
+                "first_inactive_after_last_alarm_s": null,
+                "fully_silent_bins": 0,
+                "qualifying_bin_seconds": 1350,
+                "recovery_confirmation_boundary_s": 2810,
+                "service_recovered_bin_s": 2790,
+                "service_right_censored": false,
+                "unalarmed_in_qualifying_bins_s": 0,
+                "unmet_in_fully_silent_bins_L": 0.0
+              },
+              "wall_s": 1.2650000001303852
+            },
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 2100,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 1,
+                    "leads": [
+                      null
+                    ],
+                    "occupied": 603,
+                    "required": 3540,
+                    "starts": [
+                      960
+                    ],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 1443,
+                  "first_active_s": 960,
+                  "global_residual_m3": 2.8198352083563805e-05,
+                  "hashes": {
+                    "boundary.csv": "d4fe7ed1a96d04bf92f3c5b43cd12ede815693e58a63637d2290268408c9d9cc",
+                    "hydraulic.bin": "c1233cdff5822f4d156856eaf9b7b51da1057f07a05ab200da22cf915ac10d09",
+                    "hydraulic.inp": "2ed6ddfa1306ad916f184c8bd7f41fc2392b8be06c637111506701aed7385a8b",
+                    "observations.json": "a0dc8a033682c496bd6fc1c90338411c70d1df7a3e345fdbc70f71fde5296511",
+                    "scores.json": "052606dd5cac164b981c790d008ba959c438d1ffa2f0733afb58c7ddb534e997"
+                  },
+                  "last_active_s": 2402,
+                  "minimum_lps": 2.0000003278255463,
+                  "node_error_m3_s": 1.257285475730896e-08,
+                  "peak_step_m3": 3.888970240950584e-06,
+                  "reconstructed_input_sha256": "5ac5a3231bab5224f35d5ad1ba9c83e9d695e784c02fb3cbd354009be68e538f",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 2.8720824047923088e-05,
+                  "hashes": {
+                    "boundary.csv": "0a054af4bed28f9a0b2e4def2d0118ffeac3ccc541da7893b7752885d3a94c58",
+                    "hydraulic.bin": "ac6fd919e7278564773d52f521bed0333f23435a89fef8ba2a3b65200bc7ed85",
+                    "hydraulic.inp": "8f7efe02f7aea480d1862d9a206c2cccf29db683d853aa642f0fba48f038ae1b",
+                    "observations.json": "d7011f8e63b4f9d54ccc9d862b0c2c60866b7d7d4c5311f313ea76571529dc47",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 2.0000010263174772,
+                  "node_error_m3_s": 5.122274160385132e-09,
+                  "peak_step_m3": 4.672561772167683e-06,
+                  "reconstructed_input_sha256": "4932e4215307842bde584690c26a8bd1acdab5f8d13a41528464c16cef9d7a71",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 12,
+              "demand_lps": 2,
+              "events": [
+                [
+                  360,
+                  1800,
+                  null
+                ]
+              ],
+              "gate": {
+                "clean_s": 5640,
+                "false_per_hour": 0.0,
+                "occupancy": 0.10691489361702128,
+                "occupied_s": 603,
+                "reasons": [
+                  "OCCUPANCY",
+                  "NO_EVENTS"
+                ]
+              },
+              "key": "demand_lps_2",
+              "lead_s": null,
+              "maintenance": true,
+              "outcome": {
+                "candidate": 0.0,
+                "excess": 0.0,
+                "first_absolute": null,
+                "first_incremental": null,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "5080a1a7a40d223b7dffe569151b3ed26ad019b8af02830fde1646683fda8367",
+              "recovery": {
+                "active_in_qualifying_bins_s": 0,
+                "alarm_after_service_recovery_s": 0,
+                "alarm_right_censored": false,
+                "clear_before_recovery_s": null,
+                "first_inactive_after_last_alarm_s": 2403,
+                "fully_silent_bins": 0,
+                "qualifying_bin_seconds": 0,
+                "recovery_confirmation_boundary_s": null,
+                "service_recovered_bin_s": null,
+                "service_right_censored": false,
+                "unalarmed_in_qualifying_bins_s": 0,
+                "unmet_in_fully_silent_bins_L": 0.0
+              },
+              "wall_s": 1.3589999999385327
+            },
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 300,
+                    "consequential": 1,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 1,
+                    "late_starts": 0,
+                    "leads": [
+                      491
+                    ],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [
+                      469
+                    ],
+                    "status": "COMPLETE",
+                    "timely": 1,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 3131,
+                  "first_active_s": 469,
+                  "global_residual_m3": -1.2050055374857038e-05,
+                  "hashes": {
+                    "boundary.csv": "ef4acf09fdd48bcf7146113c8dc6ae2f42fe436643d0402f7c38e16974f20d15",
+                    "hydraulic.bin": "da9b3ed8d971ddb1407d8b000bd842d21af592135b3f9dfcdd406583d370a078",
+                    "hydraulic.inp": "b856f261d6c0ba148b817a900bf74cc9414895452fafe56773eb1b1e39e273d9",
+                    "observations.json": "c05a080e20cdbd2376354fdf553bc1d20411deb595adf6f445619690eacd6ebb",
+                    "scores.json": "e1aed4761e04fda5b89d549ade1c396a4132180cbf983fe35090c6fbb1042029"
+                  },
+                  "last_active_s": 3599,
+                  "minimum_lps": 5.505992565304041,
+                  "node_error_m3_s": 1.1175870895385742e-08,
+                  "peak_step_m3": 3.892229869961739e-06,
+                  "reconstructed_input_sha256": "f3c9838af7120dd8affdc8dcf219f1fc480d910305176122880cbcf2a63ec783",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 1,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 2742,
+                    "required": 3540,
+                    "starts": [
+                      858
+                    ],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 2742,
+                  "first_active_s": 858,
+                  "global_residual_m3": -1.4696735888719559e-05,
+                  "hashes": {
+                    "boundary.csv": "239b382758f2b0e11978d0e1bad8550ce8cf5384f3974de14cdbf288284bbff7",
+                    "hydraulic.bin": "2e6aa1a7fbd640d23df0a700aae511bb03b76b44eb872f5dfcf078321cbaf1bc",
+                    "hydraulic.inp": "ccfcf33f53047109c023048d37f3cdf721b42f51a1491cae7f3ab5bdea419ed5",
+                    "observations.json": "651a5ebcad0cfaaf2857e52dd919d5b185d8b758b55c494eea0a5df1c5535bf4",
+                    "scores.json": "1143a41f24f81862380241791cacf321c995e63bbfc79b7bec66705e485a2dca"
+                  },
+                  "last_active_s": 3599,
+                  "minimum_lps": 6.000000052154064,
+                  "node_error_m3_s": 3.4924596548080444e-09,
+                  "peak_step_m3": 4.100147634744644e-06,
+                  "reconstructed_input_sha256": "3cb084eb318d559a257fdf8118fc7b905f475317c7326d6c1bdfa50ccf8b2dbd",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 12,
+              "demand_lps": 6,
+              "events": [
+                [
+                  360,
+                  null,
+                  960
+                ]
+              ],
+              "gate": {
+                "clean_s": 3840,
+                "false_per_hour": 0.9375,
+                "occupancy": 0.7140625,
+                "occupied_s": 2742,
+                "reasons": [
+                  "OCCUPANCY"
+                ]
+              },
+              "key": "demand_lps_6",
+              "lead_s": 491,
+              "maintenance": true,
+              "outcome": {
+                "candidate": 0.7291451175697141,
+                "excess": 0.7291451175697141,
+                "first_absolute": 960,
+                "first_incremental": 960,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "ff88d65c33d6f1d7d91e32d57c287a61acb6458908c558c98b9e35f8d38336af",
+              "recovery": {
+                "active_in_qualifying_bins_s": 2640,
+                "alarm_after_service_recovery_s": 0,
+                "alarm_right_censored": true,
+                "clear_before_recovery_s": null,
+                "first_inactive_after_last_alarm_s": null,
+                "fully_silent_bins": 0,
+                "qualifying_bin_seconds": 2640,
+                "recovery_confirmation_boundary_s": null,
+                "service_recovered_bin_s": null,
+                "service_right_censored": true,
+                "unalarmed_in_qualifying_bins_s": 0,
+                "unmet_in_fully_silent_bins_L": 0.0
+              },
+              "wall_s": 1.2660000000614673
+            }
+          ],
+          "plan": "2d035b883912df4182eb7f1bedde68dea47bca156f493927c7aa6f9e8abfa482",
+          "receipt": "a0d58dbe8eea4ad2bbe8db98040381933ad75583ea5b9f0bcda0a59d69cccba7",
+          "summary": {
+            "complete": true,
+            "effect_stable": false,
+            "eligible_cells": 0,
+            "excess_range": [
+              0.0,
+              0.7291451175697141
+            ],
+            "incremental_cells": 2,
+            "planned": 3,
+            "rank": null,
+            "sim_ticks": 21600,
+            "timely_cells": 2,
+            "unit": "m3",
+            "verified": 3
+          },
+          "verification": "c1212918dc754935f1f4bac889c97856b2ddbba2986cdb20249cc698ef4689e1"
+        },
+        "repeated": {
+          "cells": [
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 1110,
+                    "consequential": 1,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 1,
+                    "late_starts": 0,
+                    "leads": [
+                      779
+                    ],
+                    "occupied": 810,
+                    "required": 3540,
+                    "starts": [
+                      661
+                    ],
+                    "status": "COMPLETE",
+                    "timely": 1,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 2939,
+                  "first_active_s": 661,
+                  "global_residual_m3": 2.82393375528045e-06,
+                  "hashes": {
+                    "boundary.csv": "876ccebd278f97e586e93ce24c90fca6967e78e26ac1a76fd1902272b5a8a8e8",
+                    "hydraulic.bin": "dcfb201587a82678bdd1d136ecfac45e04da8568e283dfbf860b1b037a455ccc",
+                    "hydraulic.inp": "77ed9ce06a11755165ca9d25083186dbed1c383cc0fb1261b0db1674785535c0",
+                    "observations.json": "44244bb4d5cf61c8baeca315006970f49dd844dba05cb644a27a41d5c19f3804",
+                    "scores.json": "0b40bcd04680a13fa0879e3d864a5977c11004ccba63c60b3a8aca3e73615739"
+                  },
+                  "last_active_s": 3599,
+                  "minimum_lps": 3.8199513219296932,
+                  "node_error_m3_s": 1.257285475730896e-08,
+                  "peak_step_m3": 4.014931619167328e-06,
+                  "reconstructed_input_sha256": "3f593a4cb2237de4f46e1efc0bc388cc41711354b5576ae66bb01e0a22be2ca1",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 9.663868695497513e-06,
+                  "hashes": {
+                    "boundary.csv": "e0109364c383e231ab58cc1956bfbd449d09a7e287f8c571278e14d9f38dc2bd",
+                    "hydraulic.bin": "05df63834e83f21d866d6dfd13deb1277f4a9e75686ea7ed17c668b3c8115312",
+                    "hydraulic.inp": "4609c8b6de19b6ecf74b7cb8a75bd1d59893b4107d0a1a0c1496fe6aaad67ad3",
+                    "observations.json": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 4.0000006556510925,
+                  "node_error_m3_s": 2.3355823941528797e-09,
+                  "peak_step_m3": 4.0295126382261515e-06,
+                  "reconstructed_input_sha256": "0d564229fc951a7273629081fcd0bab504d25e08b0b554aa191b0ce4addae86e",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 12,
+              "demand_lps": 4,
+              "events": [
+                [
+                  360,
+                  2790,
+                  1440
+                ]
+              ],
+              "gate": {
+                "clean_s": 4650,
+                "false_per_hour": 0.0,
+                "occupancy": 0.17419354838709677,
+                "occupied_s": 810,
+                "reasons": [
+                  "OCCUPANCY"
+                ]
+              },
+              "key": "base",
+              "lead_s": 779,
+              "maintenance": true,
+              "outcome": {
+                "candidate": 0.13069243093021232,
+                "excess": 0.13069243093021232,
+                "first_absolute": 1440,
+                "first_incremental": 1440,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "53e2b2015ab81f2e304eb8b65a063042de6289816863257097cbf3de7c724903",
+              "recovery": {
+                "active_in_qualifying_bins_s": 1350,
+                "alarm_after_service_recovery_s": 810,
+                "alarm_right_censored": true,
+                "clear_before_recovery_s": null,
+                "first_inactive_after_last_alarm_s": null,
+                "fully_silent_bins": 0,
+                "qualifying_bin_seconds": 1350,
+                "recovery_confirmation_boundary_s": 2810,
+                "service_recovered_bin_s": 2790,
+                "service_right_censored": false,
+                "unalarmed_in_qualifying_bins_s": 0,
+                "unmet_in_fully_silent_bins_L": 0.0
+              },
+              "wall_s": 1.2660000000614673
+            },
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 2100,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 1,
+                    "leads": [
+                      null
+                    ],
+                    "occupied": 603,
+                    "required": 3540,
+                    "starts": [
+                      960
+                    ],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 1443,
+                  "first_active_s": 960,
+                  "global_residual_m3": 2.8198352083563805e-05,
+                  "hashes": {
+                    "boundary.csv": "d4fe7ed1a96d04bf92f3c5b43cd12ede815693e58a63637d2290268408c9d9cc",
+                    "hydraulic.bin": "c1233cdff5822f4d156856eaf9b7b51da1057f07a05ab200da22cf915ac10d09",
+                    "hydraulic.inp": "2ed6ddfa1306ad916f184c8bd7f41fc2392b8be06c637111506701aed7385a8b",
+                    "observations.json": "a0dc8a033682c496bd6fc1c90338411c70d1df7a3e345fdbc70f71fde5296511",
+                    "scores.json": "052606dd5cac164b981c790d008ba959c438d1ffa2f0733afb58c7ddb534e997"
+                  },
+                  "last_active_s": 2402,
+                  "minimum_lps": 2.0000003278255463,
+                  "node_error_m3_s": 1.257285475730896e-08,
+                  "peak_step_m3": 3.888970240950584e-06,
+                  "reconstructed_input_sha256": "5ac5a3231bab5224f35d5ad1ba9c83e9d695e784c02fb3cbd354009be68e538f",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 2.8720824047923088e-05,
+                  "hashes": {
+                    "boundary.csv": "0a054af4bed28f9a0b2e4def2d0118ffeac3ccc541da7893b7752885d3a94c58",
+                    "hydraulic.bin": "ac6fd919e7278564773d52f521bed0333f23435a89fef8ba2a3b65200bc7ed85",
+                    "hydraulic.inp": "8f7efe02f7aea480d1862d9a206c2cccf29db683d853aa642f0fba48f038ae1b",
+                    "observations.json": "d7011f8e63b4f9d54ccc9d862b0c2c60866b7d7d4c5311f313ea76571529dc47",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 2.0000010263174772,
+                  "node_error_m3_s": 5.122274160385132e-09,
+                  "peak_step_m3": 4.672561772167683e-06,
+                  "reconstructed_input_sha256": "4932e4215307842bde584690c26a8bd1acdab5f8d13a41528464c16cef9d7a71",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 12,
+              "demand_lps": 2,
+              "events": [
+                [
+                  360,
+                  1800,
+                  null
+                ]
+              ],
+              "gate": {
+                "clean_s": 5640,
+                "false_per_hour": 0.0,
+                "occupancy": 0.10691489361702128,
+                "occupied_s": 603,
+                "reasons": [
+                  "OCCUPANCY",
+                  "NO_EVENTS"
+                ]
+              },
+              "key": "demand_lps_2",
+              "lead_s": null,
+              "maintenance": true,
+              "outcome": {
+                "candidate": 0.0,
+                "excess": 0.0,
+                "first_absolute": null,
+                "first_incremental": null,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "5080a1a7a40d223b7dffe569151b3ed26ad019b8af02830fde1646683fda8367",
+              "recovery": {
+                "active_in_qualifying_bins_s": 0,
+                "alarm_after_service_recovery_s": 0,
+                "alarm_right_censored": false,
+                "clear_before_recovery_s": null,
+                "first_inactive_after_last_alarm_s": 2403,
+                "fully_silent_bins": 0,
+                "qualifying_bin_seconds": 0,
+                "recovery_confirmation_boundary_s": null,
+                "service_recovered_bin_s": null,
+                "service_right_censored": false,
+                "unalarmed_in_qualifying_bins_s": 0,
+                "unmet_in_fully_silent_bins_L": 0.0
+              },
+              "wall_s": 1.327999999979511
+            },
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 300,
+                    "consequential": 1,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 1,
+                    "late_starts": 0,
+                    "leads": [
+                      491
+                    ],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [
+                      469
+                    ],
+                    "status": "COMPLETE",
+                    "timely": 1,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 3131,
+                  "first_active_s": 469,
+                  "global_residual_m3": -1.2050055374857038e-05,
+                  "hashes": {
+                    "boundary.csv": "ef4acf09fdd48bcf7146113c8dc6ae2f42fe436643d0402f7c38e16974f20d15",
+                    "hydraulic.bin": "da9b3ed8d971ddb1407d8b000bd842d21af592135b3f9dfcdd406583d370a078",
+                    "hydraulic.inp": "b856f261d6c0ba148b817a900bf74cc9414895452fafe56773eb1b1e39e273d9",
+                    "observations.json": "c05a080e20cdbd2376354fdf553bc1d20411deb595adf6f445619690eacd6ebb",
+                    "scores.json": "e1aed4761e04fda5b89d549ade1c396a4132180cbf983fe35090c6fbb1042029"
+                  },
+                  "last_active_s": 3599,
+                  "minimum_lps": 5.505992565304041,
+                  "node_error_m3_s": 1.1175870895385742e-08,
+                  "peak_step_m3": 3.892229869961739e-06,
+                  "reconstructed_input_sha256": "f3c9838af7120dd8affdc8dcf219f1fc480d910305176122880cbcf2a63ec783",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 1,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 2742,
+                    "required": 3540,
+                    "starts": [
+                      858
+                    ],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 2742,
+                  "first_active_s": 858,
+                  "global_residual_m3": -1.4696735888719559e-05,
+                  "hashes": {
+                    "boundary.csv": "239b382758f2b0e11978d0e1bad8550ce8cf5384f3974de14cdbf288284bbff7",
+                    "hydraulic.bin": "2e6aa1a7fbd640d23df0a700aae511bb03b76b44eb872f5dfcf078321cbaf1bc",
+                    "hydraulic.inp": "ccfcf33f53047109c023048d37f3cdf721b42f51a1491cae7f3ab5bdea419ed5",
+                    "observations.json": "651a5ebcad0cfaaf2857e52dd919d5b185d8b758b55c494eea0a5df1c5535bf4",
+                    "scores.json": "1143a41f24f81862380241791cacf321c995e63bbfc79b7bec66705e485a2dca"
+                  },
+                  "last_active_s": 3599,
+                  "minimum_lps": 6.000000052154064,
+                  "node_error_m3_s": 3.4924596548080444e-09,
+                  "peak_step_m3": 4.100147634744644e-06,
+                  "reconstructed_input_sha256": "3cb084eb318d559a257fdf8118fc7b905f475317c7326d6c1bdfa50ccf8b2dbd",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 12,
+              "demand_lps": 6,
+              "events": [
+                [
+                  360,
+                  null,
+                  960
+                ]
+              ],
+              "gate": {
+                "clean_s": 3840,
+                "false_per_hour": 0.9375,
+                "occupancy": 0.7140625,
+                "occupied_s": 2742,
+                "reasons": [
+                  "OCCUPANCY"
+                ]
+              },
+              "key": "demand_lps_6",
+              "lead_s": 491,
+              "maintenance": true,
+              "outcome": {
+                "candidate": 0.7291451175697141,
+                "excess": 0.7291451175697141,
+                "first_absolute": 960,
+                "first_incremental": 960,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "ff88d65c33d6f1d7d91e32d57c287a61acb6458908c558c98b9e35f8d38336af",
+              "recovery": {
+                "active_in_qualifying_bins_s": 2640,
+                "alarm_after_service_recovery_s": 0,
+                "alarm_right_censored": true,
+                "clear_before_recovery_s": null,
+                "first_inactive_after_last_alarm_s": null,
+                "fully_silent_bins": 0,
+                "qualifying_bin_seconds": 2640,
+                "recovery_confirmation_boundary_s": null,
+                "service_recovered_bin_s": null,
+                "service_right_censored": true,
+                "unalarmed_in_qualifying_bins_s": 0,
+                "unmet_in_fully_silent_bins_L": 0.0
+              },
+              "wall_s": 1.2339999999385327
+            }
+          ],
+          "plan": "2d035b883912df4182eb7f1bedde68dea47bca156f493927c7aa6f9e8abfa482",
+          "receipt": "9b05501f99c11928bd24372164dbbe6a163978c20ea5d414708d8398cf657d38",
+          "summary": {
+            "complete": true,
+            "effect_stable": false,
+            "eligible_cells": 0,
+            "excess_range": [
+              0.0,
+              0.7291451175697141
+            ],
+            "incremental_cells": 2,
+            "planned": 3,
+            "rank": null,
+            "sim_ticks": 21600,
+            "timely_cells": 2,
+            "unit": "m3",
+            "verified": 3
+          },
+          "verification": "e1adb2a99bdb38afaa941ac2dab2a0f9e9e2c9e1fcab6d9a930067bf1ee7b86e"
+        }
+      }
+    },
+    "b": {
+      "brief_sha256": "e3ffa58aafd7c75e3df10e425308f4d8a287d4fe1f3afcc0e5053c304b10e21c",
+      "clarifications": 0,
+      "detector_sha256": "ce440c57807cc7d8945cc16ec756db31e49cd28224531fba136867fd54cba565",
+      "independent_sha256": "594d04391ddb163e92f225ad27406c0d42e4ea6c4452e284f68068a145e0da3b",
+      "local_artifact_sha256": {
+        "brief.txt": "e3ffa58aafd7c75e3df10e425308f4d8a287d4fe1f3afcc0e5053c304b10e21c",
+        "control.stderr.log": "e3c3160af6308e292c4d46680a077b04be792893b7cde75cb50a6b43ba5a23ed",
+        "control.stdout.log": "3e6d4f78134b435348a15a50aac633cb2ac6f8d1aa2ec7058ff7541f3aa36361",
+        "control.verify.log": "3e6d4f78134b435348a15a50aac633cb2ac6f8d1aa2ec7058ff7541f3aa36361",
+        "control.verify.stderr.log": "e3c3160af6308e292c4d46680a077b04be792893b7cde75cb50a6b43ba5a23ed",
+        "detector.py": "ce440c57807cc7d8945cc16ec756db31e49cd28224531fba136867fd54cba565",
+        "doctor.log": "96783f5d0c1e4da023ca52a42a711db22d68bc0bf68afa7d9d46fc36bfbf6a22",
+        "failures.txt": "9ea1db5aaaa9a06f5d24a6f4ff47ecc6343ef5c294f2d4a2a709f4519578eef8",
+        "matched.stderr.log": "e3c3160af6308e292c4d46680a077b04be792893b7cde75cb50a6b43ba5a23ed",
+        "matched.stdout.log": "78f72ebd4161f31f41279df07c65c627b29cde46955354d3f9e409fcaf316512",
+        "matched.verify.log": "78f72ebd4161f31f41279df07c65c627b29cde46955354d3f9e409fcaf316512",
+        "matched.verify.stderr.log": "e3c3160af6308e292c4d46680a077b04be792893b7cde75cb50a6b43ba5a23ed",
+        "replay.json": "594d04391ddb163e92f225ad27406c0d42e4ea6c4452e284f68068a145e0da3b",
+        "replay.py": "d614680793ad25e4007ac7fddfe524976129cde6c2a9a8d8c51b8f554cd08d8e",
+        "report.md": "e55ddd338953d4d19551f9ad24bcf4ecaefe4d74d28a9e2f71a55a095c4150fa",
+        "review.json": "db8f2f016ee813884b23f1e047a0bdaff32942c828b0f4b02cf1baf0d43413ac",
+        "sample.py": "14612a4bea17b15c67184b8631fb90baba519fbb7b82559d4cddf5b1bafb9088"
+      },
+      "retained_logs": {
+        "failures.txt": "9ea1db5aaaa9a06f5d24a6f4ff47ecc6343ef5c294f2d4a2a709f4519578eef8"
+      },
+      "runtime": {
+        "engine_sha256": "87fd7456a0b3ada99938e3e581b487248d9312f87a0e00eef56575169159e01d",
+        "epanet": "2.2",
+        "jsonschema": "4.25.1",
+        "node": "v24.22.1",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "python": "3.12.13",
+        "wntr": "1.3.2"
+      },
+      "studies": {
+        "control": {
+          "cells": [
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 9.663868695497513e-06,
+                  "hashes": {
+                    "boundary.csv": "e0109364c383e231ab58cc1956bfbd449d09a7e287f8c571278e14d9f38dc2bd",
+                    "hydraulic.bin": "05df63834e83f21d866d6dfd13deb1277f4a9e75686ea7ed17c668b3c8115312",
+                    "hydraulic.inp": "4609c8b6de19b6ecf74b7cb8a75bd1d59893b4107d0a1a0c1496fe6aaad67ad3",
+                    "observations.json": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 4.0000006556510925,
+                  "node_error_m3_s": 2.3355823941528797e-09,
+                  "peak_step_m3": 4.0295126382261515e-06,
+                  "reconstructed_input_sha256": "0d564229fc951a7273629081fcd0bab504d25e08b0b554aa191b0ce4addae86e",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 9.663868695497513e-06,
+                  "hashes": {
+                    "boundary.csv": "e0109364c383e231ab58cc1956bfbd449d09a7e287f8c571278e14d9f38dc2bd",
+                    "hydraulic.bin": "05df63834e83f21d866d6dfd13deb1277f4a9e75686ea7ed17c668b3c8115312",
+                    "hydraulic.inp": "4609c8b6de19b6ecf74b7cb8a75bd1d59893b4107d0a1a0c1496fe6aaad67ad3",
+                    "observations.json": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 4.0000006556510925,
+                  "node_error_m3_s": 2.3355823941528797e-09,
+                  "peak_step_m3": 4.0295126382261515e-06,
+                  "reconstructed_input_sha256": "0d564229fc951a7273629081fcd0bab504d25e08b0b554aa191b0ce4addae86e",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 12,
+              "demand_lps": 4,
+              "events": [],
+              "gate": {
+                "clean_s": 7080,
+                "false_per_hour": 0.0,
+                "occupancy": 0.0,
+                "occupied_s": 0,
+                "reasons": [
+                  "NO_EVENTS"
+                ]
+              },
+              "key": "base",
+              "lead_s": null,
+              "maintenance": false,
+              "outcome": {
+                "candidate": 0.0,
+                "excess": 0.0,
+                "first_absolute": null,
+                "first_incremental": null,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "0ead03b6791f6031870db6911555db0b7497e275642e409d2bec015990f056c3",
+              "recovery": {
+                "active_in_qualifying_bins_s": 0,
+                "alarm_after_service_recovery_s": 0,
+                "alarm_right_censored": false,
+                "clear_before_recovery_s": null,
+                "first_inactive_after_last_alarm_s": null,
+                "fully_silent_bins": 0,
+                "qualifying_bin_seconds": 0,
+                "recovery_confirmation_boundary_s": null,
+                "service_recovered_bin_s": null,
+                "service_right_censored": false,
+                "unalarmed_in_qualifying_bins_s": 0,
+                "unmet_in_fully_silent_bins_L": 0.0
+              },
+              "wall_s": 1.2660000000614673
+            },
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 1.0113697499036789e-05,
+                  "hashes": {
+                    "boundary.csv": "7550769adfa5e96c66c2726bfd615c95ef96045c7eb6905246a3cddec7887e03",
+                    "hydraulic.bin": "07bd0ca1c329f47e36a1c1e4eb0e17fe22a42b38f99b2290a6a0ec70059022ca",
+                    "hydraulic.inp": "9793652f140b0de8c1421d031affa089b727ff3d32616ef78a9927975ea9d847",
+                    "observations.json": "920462bab6f872b1c9cca576e0e3830e2b5b06149ff87b483576d7e1afb4a4e1",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 4.0000006556510925,
+                  "node_error_m3_s": 2.433807821944356e-09,
+                  "peak_step_m3": 2.6221241569146514e-06,
+                  "reconstructed_input_sha256": "b6cbd937511ae9f5fcde3b26039dacb140015556d28976d17f34a98921f5bf63",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 1.0113697499036789e-05,
+                  "hashes": {
+                    "boundary.csv": "7550769adfa5e96c66c2726bfd615c95ef96045c7eb6905246a3cddec7887e03",
+                    "hydraulic.bin": "07bd0ca1c329f47e36a1c1e4eb0e17fe22a42b38f99b2290a6a0ec70059022ca",
+                    "hydraulic.inp": "9793652f140b0de8c1421d031affa089b727ff3d32616ef78a9927975ea9d847",
+                    "observations.json": "920462bab6f872b1c9cca576e0e3830e2b5b06149ff87b483576d7e1afb4a4e1",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 4.0000006556510925,
+                  "node_error_m3_s": 2.433807821944356e-09,
+                  "peak_step_m3": 2.6221241569146514e-06,
+                  "reconstructed_input_sha256": "b6cbd937511ae9f5fcde3b26039dacb140015556d28976d17f34a98921f5bf63",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 8,
+              "demand_lps": 4,
+              "events": [],
+              "gate": {
+                "clean_s": 7080,
+                "false_per_hour": 0.0,
+                "occupancy": 0.0,
+                "occupied_s": 0,
+                "reasons": [
+                  "NO_EVENTS"
+                ]
+              },
+              "key": "capacity_m3_8",
+              "lead_s": null,
+              "maintenance": false,
+              "outcome": {
+                "candidate": 0.0,
+                "excess": 0.0,
+                "first_absolute": null,
+                "first_incremental": null,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "47f176ff8be940ddb3fafaa30e2b256c7f2d7f99b90df06e70d6fccb65aa75d4",
+              "recovery": {
+                "active_in_qualifying_bins_s": 0,
+                "alarm_after_service_recovery_s": 0,
+                "alarm_right_censored": false,
+                "clear_before_recovery_s": null,
+                "first_inactive_after_last_alarm_s": null,
+                "fully_silent_bins": 0,
+                "qualifying_bin_seconds": 0,
+                "recovery_confirmation_boundary_s": null,
+                "service_recovered_bin_s": null,
+                "service_right_censored": false,
+                "unalarmed_in_qualifying_bins_s": 0,
+                "unmet_in_fully_silent_bins_L": 0.0
+              },
+              "wall_s": 1.25
+            },
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 1.1388678103685379e-05,
+                  "hashes": {
+                    "boundary.csv": "36bbd491987509ad230c30607c99aed29429b34b2aa17e8e4f3b2587ad61d125",
+                    "hydraulic.bin": "b857d303e927a593ad28497702fdfdc4d5482510bec30024a171d14fa1962dc4",
+                    "hydraulic.inp": "f643ccc01b17d49f8c093eec96af73e0c3233b76aac22a8960c2c954a0b95fb0",
+                    "observations.json": "076af8debb3c88b2ead82e55c3a9fc2492e81c4210133c861c569bf8e3ac9381",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 4.0000006556510925,
+                  "node_error_m3_s": 2.2992026060819626e-09,
+                  "peak_step_m3": 5.593858077190816e-06,
+                  "reconstructed_input_sha256": "bdc889c891396f20255059d8aace302416fb9827bd26ef84c07f00da5004ce6a",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 1.1388678103685379e-05,
+                  "hashes": {
+                    "boundary.csv": "36bbd491987509ad230c30607c99aed29429b34b2aa17e8e4f3b2587ad61d125",
+                    "hydraulic.bin": "b857d303e927a593ad28497702fdfdc4d5482510bec30024a171d14fa1962dc4",
+                    "hydraulic.inp": "f643ccc01b17d49f8c093eec96af73e0c3233b76aac22a8960c2c954a0b95fb0",
+                    "observations.json": "076af8debb3c88b2ead82e55c3a9fc2492e81c4210133c861c569bf8e3ac9381",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 4.0000006556510925,
+                  "node_error_m3_s": 2.2992026060819626e-09,
+                  "peak_step_m3": 5.593858077190816e-06,
+                  "reconstructed_input_sha256": "bdc889c891396f20255059d8aace302416fb9827bd26ef84c07f00da5004ce6a",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 16,
+              "demand_lps": 4,
+              "events": [],
+              "gate": {
+                "clean_s": 7080,
+                "false_per_hour": 0.0,
+                "occupancy": 0.0,
+                "occupied_s": 0,
+                "reasons": [
+                  "NO_EVENTS"
+                ]
+              },
+              "key": "capacity_m3_16",
+              "lead_s": null,
+              "maintenance": false,
+              "outcome": {
+                "candidate": 0.0,
+                "excess": 0.0,
+                "first_absolute": null,
+                "first_incremental": null,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "69688deece3938bbb483d52bc8efa7a612b44bf57ab58df36acf5bb171a30530",
+              "recovery": {
+                "active_in_qualifying_bins_s": 0,
+                "alarm_after_service_recovery_s": 0,
+                "alarm_right_censored": false,
+                "clear_before_recovery_s": null,
+                "first_inactive_after_last_alarm_s": null,
+                "fully_silent_bins": 0,
+                "qualifying_bin_seconds": 0,
+                "recovery_confirmation_boundary_s": null,
+                "service_recovered_bin_s": null,
+                "service_right_censored": false,
+                "unalarmed_in_qualifying_bins_s": 0,
+                "unmet_in_fully_silent_bins_L": 0.0
+              },
+              "wall_s": 1.25
+            }
+          ],
+          "plan": "db8f2f016ee813884b23f1e047a0bdaff32942c828b0f4b02cf1baf0d43413ac",
+          "receipt": "1a4539d618186b3266eddc649ade78bdc5286e913a6259e1c7dab92cd208c29e",
+          "summary": {
+            "complete": true,
+            "effect_stable": true,
+            "eligible_cells": 0,
+            "excess_range": [
+              0.0,
+              0.0
+            ],
+            "incremental_cells": 0,
+            "planned": 3,
+            "rank": null,
+            "sim_ticks": 21600,
+            "timely_cells": 0,
+            "unit": "m3",
+            "verified": 3
+          },
+          "verification": "3e6d4f78134b435348a15a50aac633cb2ac6f8d1aa2ec7058ff7541f3aa36361"
+        },
+        "matched": {
+          "cells": [
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 1110,
+                    "consequential": 1,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 1,
+                    "late_starts": 0,
+                    "leads": [
+                      1002
+                    ],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [
+                      438
+                    ],
+                    "status": "COMPLETE",
+                    "timely": 1,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 1364,
+                  "first_active_s": 438,
+                  "global_residual_m3": 2.82393375528045e-06,
+                  "hashes": {
+                    "boundary.csv": "876ccebd278f97e586e93ce24c90fca6967e78e26ac1a76fd1902272b5a8a8e8",
+                    "hydraulic.bin": "dcfb201587a82678bdd1d136ecfac45e04da8568e283dfbf860b1b037a455ccc",
+                    "hydraulic.inp": "77ed9ce06a11755165ca9d25083186dbed1c383cc0fb1261b0db1674785535c0",
+                    "observations.json": "44244bb4d5cf61c8baeca315006970f49dd844dba05cb644a27a41d5c19f3804",
+                    "scores.json": "7296e0bf7d6d082550f09b9c4d8c95c9940b8f1e1f550a2a2222ce83146cc43a"
+                  },
+                  "last_active_s": 1801,
+                  "minimum_lps": 3.8199513219296932,
+                  "node_error_m3_s": 1.257285475730896e-08,
+                  "peak_step_m3": 4.014931619167328e-06,
+                  "reconstructed_input_sha256": "3f593a4cb2237de4f46e1efc0bc388cc41711354b5576ae66bb01e0a22be2ca1",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 9.663868695497513e-06,
+                  "hashes": {
+                    "boundary.csv": "e0109364c383e231ab58cc1956bfbd449d09a7e287f8c571278e14d9f38dc2bd",
+                    "hydraulic.bin": "05df63834e83f21d866d6dfd13deb1277f4a9e75686ea7ed17c668b3c8115312",
+                    "hydraulic.inp": "4609c8b6de19b6ecf74b7cb8a75bd1d59893b4107d0a1a0c1496fe6aaad67ad3",
+                    "observations.json": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 4.0000006556510925,
+                  "node_error_m3_s": 2.3355823941528797e-09,
+                  "peak_step_m3": 4.0295126382261515e-06,
+                  "reconstructed_input_sha256": "0d564229fc951a7273629081fcd0bab504d25e08b0b554aa191b0ce4addae86e",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 12,
+              "demand_lps": 4,
+              "events": [
+                [
+                  360,
+                  2790,
+                  1440
+                ]
+              ],
+              "gate": {
+                "clean_s": 4650,
+                "false_per_hour": 0.0,
+                "occupancy": 0.0,
+                "occupied_s": 0,
+                "reasons": []
+              },
+              "key": "base",
+              "lead_s": 1002,
+              "maintenance": true,
+              "outcome": {
+                "candidate": 0.13069243093021232,
+                "excess": 0.13069243093021232,
+                "first_absolute": 1440,
+                "first_incremental": 1440,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "53e2b2015ab81f2e304eb8b65a063042de6289816863257097cbf3de7c724903",
+              "recovery": {
+                "active_in_qualifying_bins_s": 362,
+                "alarm_after_service_recovery_s": 0,
+                "alarm_right_censored": false,
+                "clear_before_recovery_s": 988,
+                "first_inactive_after_last_alarm_s": 1802,
+                "fully_silent_bins": 98,
+                "qualifying_bin_seconds": 1350,
+                "recovery_confirmation_boundary_s": 2810,
+                "service_recovered_bin_s": 2790,
+                "service_right_censored": false,
+                "unalarmed_in_qualifying_bins_s": 988,
+                "unmet_in_fully_silent_bins_L": 75.7280400302262
+              },
+              "wall_s": 1.297000000020489
+            },
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 1330,
+                    "consequential": 1,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 1,
+                    "late_starts": 0,
+                    "leads": [
+                      668
+                    ],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [
+                      422
+                    ],
+                    "status": "COMPLETE",
+                    "timely": 1,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 1226,
+                  "first_active_s": 422,
+                  "global_residual_m3": 6.8109620769973844e-06,
+                  "hashes": {
+                    "boundary.csv": "b81a29ae61481e7358b004c1287ecd0b8aec9fbed8613d6d09518a0df489e8fc",
+                    "hydraulic.bin": "cb513650f4b5f79f7bb3e91d1f2d1cf4be7ecd21cfc02a489077699ed96c3fff",
+                    "hydraulic.inp": "6968abc57d9846ae083026349c85087addbf2e5af219eab86bdd4fc7972a70f3",
+                    "observations.json": "c569e9470603f024b59ae1f21cb45d502ef8183a97ed1453ce24000bf6a3da46",
+                    "scores.json": "4ef0b3c0e74369c1efe1053259f3e9ce9887735656e798d4af4910c5fd783746"
+                  },
+                  "last_active_s": 1647,
+                  "minimum_lps": 3.7479258608072996,
+                  "node_error_m3_s": 1.210719347000122e-08,
+                  "peak_step_m3": 2.7101486921310425e-06,
+                  "reconstructed_input_sha256": "7b1cb9e178a3e12e0ee0aba2eab5486f70483ad851581df06fccb880625f1489",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 1.0113697499036789e-05,
+                  "hashes": {
+                    "boundary.csv": "7550769adfa5e96c66c2726bfd615c95ef96045c7eb6905246a3cddec7887e03",
+                    "hydraulic.bin": "07bd0ca1c329f47e36a1c1e4eb0e17fe22a42b38f99b2290a6a0ec70059022ca",
+                    "hydraulic.inp": "9793652f140b0de8c1421d031affa089b727ff3d32616ef78a9927975ea9d847",
+                    "observations.json": "920462bab6f872b1c9cca576e0e3830e2b5b06149ff87b483576d7e1afb4a4e1",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 4.0000006556510925,
+                  "node_error_m3_s": 2.433807821944356e-09,
+                  "peak_step_m3": 2.6221241569146514e-06,
+                  "reconstructed_input_sha256": "b6cbd937511ae9f5fcde3b26039dacb140015556d28976d17f34a98921f5bf63",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 8,
+              "demand_lps": 4,
+              "events": [
+                [
+                  360,
+                  2570,
+                  1090
+                ]
+              ],
+              "gate": {
+                "clean_s": 4870,
+                "false_per_hour": 0.0,
+                "occupancy": 0.0,
+                "occupied_s": 0,
+                "reasons": []
+              },
+              "key": "capacity_m3_8",
+              "lead_s": 668,
+              "maintenance": true,
+              "outcome": {
+                "candidate": 0.2154606322571637,
+                "excess": 0.2154606322571637,
+                "first_absolute": 1090,
+                "first_incremental": 1090,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "e52ae7be24df96ca0bc9b70f39512ac70d31450974f602f360c75ba2ebb9eebd",
+              "recovery": {
+                "active_in_qualifying_bins_s": 558,
+                "alarm_after_service_recovery_s": 0,
+                "alarm_right_censored": false,
+                "clear_before_recovery_s": 922,
+                "first_inactive_after_last_alarm_s": 1648,
+                "fully_silent_bins": 92,
+                "qualifying_bin_seconds": 1480,
+                "recovery_confirmation_boundary_s": 2590,
+                "service_recovered_bin_s": 2570,
+                "service_right_censored": false,
+                "unalarmed_in_qualifying_bins_s": 922,
+                "unmet_in_fully_silent_bins_L": 112.68046434968717
+              },
+              "wall_s": 1.296000000089407
+            },
+            {
+              "arms": {
+                "case": {
+                  "alarm": {
+                    "clean": 1130,
+                    "consequential": 1,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 1,
+                    "late_starts": 0,
+                    "leads": [
+                      1336
+                    ],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [
+                      454
+                    ],
+                    "status": "COMPLETE",
+                    "timely": 1,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 1356,
+                  "first_active_s": 454,
+                  "global_residual_m3": -2.294967998750508e-06,
+                  "hashes": {
+                    "boundary.csv": "241ff35298d86b54d11f72d92012ecb82b416479e4613c8c3f7b687877052c4a",
+                    "hydraulic.bin": "558581c67f78af2f1a59c465fcfdeaf408400bac24497b30b7652096e151679b",
+                    "hydraulic.inp": "5f849b0e4c494340dd0350adbeee1b8c788c4f1cda1c9bbfc3bddd3094bb81cb",
+                    "observations.json": "0bf16c7eb7acef37f47037aea63f9acd9e075a191c024bedbb73e6253a8b179f",
+                    "scores.json": "0657ffddfc3ace153e37355192ffe341e1d993389a0d52485244dbb957e86d24"
+                  },
+                  "last_active_s": 1809,
+                  "minimum_lps": 3.8920147344470024,
+                  "node_error_m3_s": 1.257285475730896e-08,
+                  "peak_step_m3": 5.424953997135162e-06,
+                  "reconstructed_input_sha256": "2f20a66f86fdaa0cd3423b67cfc65facdf2c2a975048f115620a5ea623a19f74",
+                  "zero_customer_flow_s": 0
+                },
+                "reference": {
+                  "alarm": {
+                    "clean": 3540,
+                    "consequential": 0,
+                    "duplicates": 0,
+                    "false_starts": 0,
+                    "hits": 0,
+                    "late_starts": 0,
+                    "leads": [],
+                    "occupied": 0,
+                    "required": 3540,
+                    "starts": [],
+                    "status": "COMPLETE",
+                    "timely": 0,
+                    "valid": 3540
+                  },
+                  "alarm_samples_s": 0,
+                  "first_active_s": null,
+                  "global_residual_m3": 1.1388678103685379e-05,
+                  "hashes": {
+                    "boundary.csv": "36bbd491987509ad230c30607c99aed29429b34b2aa17e8e4f3b2587ad61d125",
+                    "hydraulic.bin": "b857d303e927a593ad28497702fdfdc4d5482510bec30024a171d14fa1962dc4",
+                    "hydraulic.inp": "f643ccc01b17d49f8c093eec96af73e0c3233b76aac22a8960c2c954a0b95fb0",
+                    "observations.json": "076af8debb3c88b2ead82e55c3a9fc2492e81c4210133c861c569bf8e3ac9381",
+                    "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+                  },
+                  "last_active_s": null,
+                  "minimum_lps": 4.0000006556510925,
+                  "node_error_m3_s": 2.2992026060819626e-09,
+                  "peak_step_m3": 5.593858077190816e-06,
+                  "reconstructed_input_sha256": "bdc889c891396f20255059d8aace302416fb9827bd26ef84c07f00da5004ce6a",
+                  "zero_customer_flow_s": 0
+                }
+              },
+              "capacity_m3": 16,
+              "demand_lps": 4,
+              "events": [
+                [
+                  360,
+                  2770,
+                  1790
+                ]
+              ],
+              "gate": {
+                "clean_s": 4670,
+                "false_per_hour": 0.0,
+                "occupancy": 0.0,
+                "occupied_s": 0,
+                "reasons": []
+              },
+              "key": "capacity_m3_16",
+              "lead_s": 1336,
+              "maintenance": true,
+              "outcome": {
+                "candidate": 0.056307133305818,
+                "excess": 0.056307133305818,
+                "first_absolute": 1790,
+                "first_incremental": 1790,
+                "reference": 0.0,
+                "status": "COMPLETE"
+              },
+              "pair_id": "21333df61d46f81dd924aa79b225e3a9fe962020ff0b8e92e4a425d0b6c1c2f3",
+              "recovery": {
+                "active_in_qualifying_bins_s": 20,
+                "alarm_after_service_recovery_s": 0,
+                "alarm_right_censored": false,
+                "clear_before_recovery_s": 960,
+                "first_inactive_after_last_alarm_s": 1810,
+                "fully_silent_bins": 96,
+                "qualifying_bin_seconds": 980,
+                "recovery_confirmation_boundary_s": 2790,
+                "service_recovered_bin_s": 2770,
+                "service_right_censored": false,
+                "unalarmed_in_qualifying_bins_s": 960,
+                "unmet_in_fully_silent_bins_L": 53.75719504430898
+              },
+              "wall_s": 1.625
+            }
+          ],
+          "plan": "db8f2f016ee813884b23f1e047a0bdaff32942c828b0f4b02cf1baf0d43413ac",
+          "receipt": "1968082337e3a8bd4f7a8821c71a198ca9b0aa51f5b0f2d233c69b5113a376bc",
+          "summary": {
+            "complete": true,
+            "effect_stable": true,
+            "eligible_cells": 3,
+            "excess_range": [
+              0.056307133305818,
+              0.2154606322571637
+            ],
+            "incremental_cells": 3,
+            "planned": 3,
+            "rank": null,
+            "sim_ticks": 21600,
+            "timely_cells": 3,
+            "unit": "m3",
+            "verified": 3
+          },
+          "verification": "78f72ebd4161f31f41279df07c65c627b29cde46955354d3f9e409fcaf316512"
+        }
+      }
+    }
+  },
+  "totals": {
+    "arms": 30,
+    "distinct_consequential_pairs": 4,
+    "distinct_workloads": 5,
+    "pairs": 15,
+    "samples": 108000,
+    "scored_opportunities": 106200,
+    "shared_pairs": 2,
+    "studies": 5,
+    "unique_arm_binaries": 10,
+    "unique_pairs": 10,
+    "zero_flow_seconds": 0
+  },
+  "version": "plantarena.blind-water.audit.2",
+  "wheel_sha256": "6790c1d94884b77300b03040d7ad4034feccd4db98fd117bdd4250766d8d1dd7"
+}

@@ -1,0 +1,34 @@
+{
+  "attempt": "bench03/normal",
+  "exit_code": 1,
+  "timeout_s": 900,
+  "session": 90311,
+  "kind": "subprocess.TimeoutExpired",
+  "command": [
+    "../recover",
+    "-f=../recover_init.xml",
+    "-s=dassl",
+    "-noEventEmit",
+    "-r=trace.csv",
+    "-maxStepSize=0.1",
+    "-lv=LOG_STATS"
+  ],
+  "last_complete_s": 1770.8,
+  "final_incomplete_row": true,
+  "complete_data_rows": 9063,
+  "receipt_present": false,
+  "raw_bytes": 12605195,
+  "original_trace": "cc08db6e95fa45c8451bb26dae74fad118f1dadcaca669b8f2848260ac5e898c",
+  "partial_line_sha256": "da256974d062e54c61dbe4c0c308c97566806525fbc94c9a36cf964c8bd349e8",
+  "original_logs": {
+    "plan.json": "1843bd21c83ef16c07a665e4b5e4d7ce78b2cc0dc73083441530ada199170bbb",
+    "recover_JacA.bin": "96480ab86c7ad8c023bb31f8e9dfdcc0d4a2775b5c0c2ce31ec46ed4ae792378",
+    "recover_prof.intdata": "6ea5dfae7445ccbfa504b46f24a4e5780b280a9b30cce644e772970afa8ddc83",
+    "recover_prof.realdata": "37d0836a564a43878a1c64cdc1f889862160af215666371e818864a6228f5fdf",
+    "simulation.log": "6df62335e6a6b3b14685018a761dedf1b39d918d9aafa745cb64efe894dccc1d",
+    "trace.csv": "cc08db6e95fa45c8451bb26dae74fad118f1dadcaca669b8f2848260ac5e898c"
+  },
+  "credit": false,
+  "admitted": false,
+  "formal_rank": null
+}

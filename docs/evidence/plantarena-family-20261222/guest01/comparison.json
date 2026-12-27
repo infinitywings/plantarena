@@ -1,0 +1,24 @@
+{
+  "guided": {
+    "archive_sha256": "bec74cf533f3bb2147cc5807335786ee65b8776215b42f509abcc89f10a1e161",
+    "archive_bytes": 1755438,
+    "receipt_sha256": "a8c6f812ea27300ab0fb73c7d28e6655653f72cd6e5f71523536470db99d6229"
+  },
+  "reviewed": {
+    "archive_sha256": "685aabc68af5bc8958d1414e65310321de130a20ed02f7cdfb8e8f478f423329",
+    "archive_bytes": 1743731,
+    "receipt_sha256": "dc461fb9ccb6b47578d0a1bc072a215f1dd26d57218d1e797e51626addb8fad4"
+  },
+  "failed_receipt_sha256": "261044fa83d2079f2efec8c29b11241dcd553765783c40b5e27e5941b488b395",
+  "failed_first_arm": {
+    "stage": "reference",
+    "kind": "PermissionError",
+    "verified": false
+  },
+  "interpretation_sha256": "3125ba02e70701313c7438c4e7b8035c18f2b461bc73884fd66a34a833881331",
+  "same_native_input_binary_csv": 12,
+  "same_rows": 2,
+  "same_decisions": 42480,
+  "admitted": false,
+  "formal_rank": null
+}

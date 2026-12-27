@@ -31,8 +31,8 @@ EPS_N=1e-6
 
 
 def rows(path):
-    with gzip.open(path,'rt',encoding='utf-8') as stream:
-        for line in stream:yield json.loads(line)
+    from sim.materialflow.s1_delta import records as read_rows
+    yield from read_rows(path)
 
 
 def norm(v):return math.sqrt(sum(x*x for x in v))

@@ -1,0 +1,2 @@
+# Preserve the exact terminal newline sequence in the acquired ASCII carriage scene.
+generated/outputs/plantarena_diag_20261221/carriage01/scene.usda -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

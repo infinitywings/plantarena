@@ -1,0 +1,4651 @@
+{
+  "status": "observed_discrepancy",
+  "issues": [
+    "balance"
+  ],
+  "through_tick": 45700,
+  "through_s": 4570.0,
+  "latest_initial_checkpoint": 45800,
+  "age_s": 17.325,
+  "partial_progress_bytes": 0,
+  "join": {
+    "state": "opportunity_observed",
+    "deadline_s": 4000.0,
+    "through_s": 4570.0,
+    "remaining_s": 0,
+    "first_joint_ready_s": 3902.8,
+    "observed_margin_s": 97.2,
+    "inferred_timeout": false,
+    "at_deadline_if_unjoined": [
+      [],
+      []
+    ],
+    "first_applied_head_tick": 39029
+  },
+  "first_recovery_trip_tick": null,
+  "energy": {
+    "phase_energy_J": {
+      "peak_J": 7.4097304926253855,
+      "first_peak_s": 4014.6,
+      "remaining_J": -5.4097304926253855
+    },
+    "whole_energy_J": {
+      "peak_J": 4.855947531759739,
+      "first_peak_s": 4568.5,
+      "remaining_J": -2.855947531759739
+    }
+  },
+  "balance_failures": [
+    {
+      "sample": 28787,
+      "time_s": 2878.7,
+      "check": "phase_energy_J",
+      "residual": 2.00038720946759,
+      "limit": 2
+    },
+    {
+      "sample": 28791,
+      "time_s": 2879.1,
+      "check": "whole_energy_J",
+      "residual": 2.000570885837078,
+      "limit": 2
+    },
+    {
+      "sample": 34199,
+      "time_s": 3419.9,
+      "check": "wet_energy_J",
+      "residual": -2.0009640199132264,
+      "limit": 2
+    }
+  ],
+  "recipe_errors": {},
+  "lines": [
+    {
+      "lane": 1,
+      "failures": {},
+      "changes": [
+        {
+          "line": 1,
+          "step": 0,
+          "time_s": 2.0,
+          "program_step": "R1",
+          "from": "wait",
+          "to": "water"
+        },
+        {
+          "line": 1,
+          "step": 0,
+          "time_s": 121.6,
+          "program_step": "R1",
+          "from": "water",
+          "to": "stock"
+        },
+        {
+          "line": 1,
+          "step": 0,
+          "time_s": 236.1,
+          "program_step": "R1",
+          "from": "stock",
+          "to": "mix"
+        },
+        {
+          "line": 1,
+          "step": 0,
+          "time_s": 388.1,
+          "program_step": "R1",
+          "from": "mix",
+          "to": "transfer"
+        },
+        {
+          "line": 1,
+          "step": 0,
+          "time_s": 693.1,
+          "program_step": "R1",
+          "from": "transfer",
+          "to": "heat"
+        },
+        {
+          "line": 1,
+          "step": 0,
+          "time_s": 1291.4,
+          "program_step": "R1",
+          "from": "heat",
+          "to": "hold"
+        },
+        {
+          "line": 1,
+          "step": 0,
+          "time_s": 1488.2,
+          "program_step": "R1",
+          "from": "hold",
+          "to": "cool"
+        },
+        {
+          "line": 1,
+          "step": 0,
+          "time_s": 3354.4,
+          "program_step": "R1",
+          "from": "cool",
+          "to": "release"
+        },
+        {
+          "line": 1,
+          "step": 1,
+          "time_s": 3699.8,
+          "program_step": "CIP",
+          "from": "release",
+          "to": "wait"
+        },
+        {
+          "line": 1,
+          "step": 1,
+          "time_s": 3699.8,
+          "program_step": "CIP",
+          "from": "wait",
+          "to": "cip_fill"
+        },
+        {
+          "line": 1,
+          "step": 1,
+          "time_s": 3748.8,
+          "program_step": "CIP",
+          "from": "cip_fill",
+          "to": "cip_transfer"
+        },
+        {
+          "line": 1,
+          "step": 1,
+          "time_s": 3812.7,
+          "program_step": "CIP",
+          "from": "cip_transfer",
+          "to": "cip_heat"
+        },
+        {
+          "line": 1,
+          "step": 1,
+          "time_s": 3964.5,
+          "program_step": "CIP",
+          "from": "cip_heat",
+          "to": "cip_circulate"
+        },
+        {
+          "line": 1,
+          "step": 1,
+          "time_s": 4024.5,
+          "program_step": "CIP",
+          "from": "cip_circulate",
+          "to": "cip_drain"
+        },
+        {
+          "line": 1,
+          "step": 1,
+          "time_s": 4120.2,
+          "program_step": "CIP",
+          "from": "cip_drain",
+          "to": "cip_fill"
+        },
+        {
+          "line": 1,
+          "step": 1,
+          "time_s": 4168.7,
+          "program_step": "CIP",
+          "from": "cip_fill",
+          "to": "cip_transfer"
+        },
+        {
+          "line": 1,
+          "step": 1,
+          "time_s": 4231.9,
+          "program_step": "CIP",
+          "from": "cip_transfer",
+          "to": "cip_drain"
+        },
+        {
+          "line": 1,
+          "step": 1,
+          "time_s": 4329.7,
+          "program_step": "CIP",
+          "from": "cip_drain",
+          "to": "cip_fill"
+        },
+        {
+          "line": 1,
+          "step": 1,
+          "time_s": 4378.3,
+          "program_step": "CIP",
+          "from": "cip_fill",
+          "to": "cip_transfer"
+        },
+        {
+          "line": 1,
+          "step": 1,
+          "time_s": 4441.6,
+          "program_step": "CIP",
+          "from": "cip_transfer",
+          "to": "cip_drain"
+        },
+        {
+          "line": 1,
+          "step": 2,
+          "time_s": 4555.1,
+          "program_step": "R2",
+          "from": "cip_drain",
+          "to": "wait"
+        }
+      ],
+      "cleaning": {
+        "start_s": 3699.8,
+        "rinses": [
+          {
+            "start_s": 3699.8,
+            "transfer_s": 3748.8,
+            "measured_charge_kg": 4.002729134120067,
+            "circulate_s": 3964.5,
+            "drain_s": 4024.5,
+            "end_s": 4120.2,
+            "water_kg": 4.040090668531434,
+            "reactor_receipt_kg": 4.051928263976002,
+            "waste_receipt_kg": 4.443151724812165,
+            "remaining_reactor_kg": 0.5889850463319738
+          },
+          {
+            "start_s": 4120.2,
+            "transfer_s": 4168.7,
+            "measured_charge_kg": 4.002345086488486,
+            "drain_s": 4231.9,
+            "end_s": 4329.7,
+            "water_kg": 4.039409883773713,
+            "reactor_receipt_kg": 4.035954941022965,
+            "waste_receipt_kg": 4.032880075115787,
+            "remaining_reactor_kg": 0.5919860694492225
+          },
+          {
+            "start_s": 4329.7,
+            "transfer_s": 4378.3,
+            "measured_charge_kg": 4.00593284363922,
+            "drain_s": 4441.6,
+            "end_s": 4555.1,
+            "water_kg": 4.042698403765868,
+            "reactor_receipt_kg": 4.042144215472085,
+            "waste_receipt_kg": 4.042368582633415,
+            "remaining_reactor_kg": 0.5917277907324247
+          }
+        ],
+        "true_hot_samples": 600,
+        "complete": true,
+        "end_s": 4555.1,
+        "hot_s": 60.0,
+        "reactor_heel_fraction": 1.6518891121444145e-08,
+        "prior_marker_fraction": 6.554295814267616e-07,
+        "drained_kg": 12.518400382561367,
+        "to_buffer_tail_kg": 0.009672997432868868,
+        "stock_feed_tail_kg": 2.865085946268664e-11
+      }
+    },
+    {
+      "lane": 2,
+      "failures": {},
+      "changes": [
+        {
+          "line": 2,
+          "step": 0,
+          "time_s": 60.0,
+          "program_step": "R2",
+          "from": "wait",
+          "to": "water"
+        },
+        {
+          "line": 2,
+          "step": 0,
+          "time_s": 105.3,
+          "program_step": "R2",
+          "from": "water",
+          "to": "stock"
+        },
+        {
+          "line": 2,
+          "step": 0,
+          "time_s": 265.5,
+          "program_step": "R2",
+          "from": "stock",
+          "to": "mix"
+        },
+        {
+          "line": 2,
+          "step": 0,
+          "time_s": 385.5,
+          "program_step": "R2",
+          "from": "mix",
+          "to": "transfer"
+        },
+        {
+          "line": 2,
+          "step": 0,
+          "time_s": 653.8,
+          "program_step": "R2",
+          "from": "transfer",
+          "to": "heat"
+        },
+        {
+          "line": 2,
+          "step": 0,
+          "time_s": 1396.6,
+          "program_step": "R2",
+          "from": "heat",
+          "to": "hold"
+        },
+        {
+          "line": 2,
+          "step": 0,
+          "time_s": 1655.0,
+          "program_step": "R2",
+          "from": "hold",
+          "to": "cool"
+        },
+        {
+          "line": 2,
+          "step": 0,
+          "time_s": 3398.9,
+          "program_step": "R2",
+          "from": "cool",
+          "to": "release"
+        },
+        {
+          "line": 2,
+          "step": 1,
+          "time_s": 3709.7,
+          "program_step": "CIP",
+          "from": "release",
+          "to": "wait"
+        },
+        {
+          "line": 2,
+          "step": 1,
+          "time_s": 3709.7,
+          "program_step": "CIP",
+          "from": "wait",
+          "to": "cip_fill"
+        },
+        {
+          "line": 2,
+          "step": 1,
+          "time_s": 3758.6,
+          "program_step": "CIP",
+          "from": "cip_fill",
+          "to": "cip_transfer"
+        },
+        {
+          "line": 2,
+          "step": 1,
+          "time_s": 3822.9,
+          "program_step": "CIP",
+          "from": "cip_transfer",
+          "to": "cip_heat"
+        },
+        {
+          "line": 2,
+          "step": 1,
+          "time_s": 3975.8,
+          "program_step": "CIP",
+          "from": "cip_heat",
+          "to": "cip_circulate"
+        },
+        {
+          "line": 2,
+          "step": 1,
+          "time_s": 4035.8,
+          "program_step": "CIP",
+          "from": "cip_circulate",
+          "to": "cip_drain"
+        },
+        {
+          "line": 2,
+          "step": 1,
+          "time_s": 4132.0,
+          "program_step": "CIP",
+          "from": "cip_drain",
+          "to": "cip_fill"
+        },
+        {
+          "line": 2,
+          "step": 1,
+          "time_s": 4180.3,
+          "program_step": "CIP",
+          "from": "cip_fill",
+          "to": "cip_transfer"
+        },
+        {
+          "line": 2,
+          "step": 1,
+          "time_s": 4243.9,
+          "program_step": "CIP",
+          "from": "cip_transfer",
+          "to": "cip_drain"
+        },
+        {
+          "line": 2,
+          "step": 1,
+          "time_s": 4342.3,
+          "program_step": "CIP",
+          "from": "cip_drain",
+          "to": "cip_fill"
+        },
+        {
+          "line": 2,
+          "step": 1,
+          "time_s": 4390.7,
+          "program_step": "CIP",
+          "from": "cip_fill",
+          "to": "cip_transfer"
+        },
+        {
+          "line": 2,
+          "step": 1,
+          "time_s": 4454.4,
+          "program_step": "CIP",
+          "from": "cip_transfer",
+          "to": "cip_drain"
+        },
+        {
+          "line": 2,
+          "step": 2,
+          "time_s": 4568.6,
+          "program_step": "R1",
+          "from": "cip_drain",
+          "to": "wait"
+        }
+      ],
+      "cleaning": {
+        "start_s": 3709.7,
+        "rinses": [
+          {
+            "start_s": 3709.7,
+            "transfer_s": 3758.6,
+            "measured_charge_kg": 4.010994712240069,
+            "circulate_s": 3975.8,
+            "drain_s": 4035.8,
+            "end_s": 4132.0,
+            "water_kg": 4.066008918449393,
+            "reactor_receipt_kg": 4.073883510100288,
+            "waste_receipt_kg": 4.466570866737102,
+            "remaining_reactor_kg": 0.5881588019303027
+          },
+          {
+            "start_s": 4132.0,
+            "transfer_s": 4180.3,
+            "measured_charge_kg": 4.0029886085867155,
+            "drain_s": 4243.9,
+            "end_s": 4342.3,
+            "water_kg": 4.05753810596405,
+            "reactor_receipt_kg": 4.05757614790668,
+            "waste_receipt_kg": 4.054693972325359,
+            "remaining_reactor_kg": 0.5909667761116159
+          },
+          {
+            "start_s": 4342.3,
+            "transfer_s": 4390.7,
+            "measured_charge_kg": 4.008383505617158,
+            "drain_s": 4454.4,
+            "end_s": 4568.6,
+            "water_kg": 4.062471476701452,
+            "reactor_receipt_kg": 4.06353203642723,
+            "waste_receipt_kg": 4.060212312286673,
+            "remaining_reactor_kg": 0.5942524033343639
+          }
+        ],
+        "true_hot_samples": 600,
+        "complete": true,
+        "end_s": 4568.6,
+        "hot_s": 60.0,
+        "reactor_heel_fraction": 2.9012989897279037e-08,
+        "prior_marker_fraction": 1.3296544268659146e-06,
+        "drained_kg": 12.581477151349134,
+        "to_buffer_tail_kg": 0.009966923830461383,
+        "stock_feed_tail_kg": 3.346656285430072e-11
+      }
+    }
+  ],
+  "latest_trend": {
+    "start_s": 4400.0,
+    "end_s": 4570.0,
+    "measured_cooling_K_per_s": [
+      null,
+      null
+    ],
+    "reservoir_K_per_s": -0.004340626864863265
+  },
+  "track": [
+    {
+      "second": 0.0,
+      "cold_reservoir_K": 293.15,
+      "evaporator_pressure_Pa": 20000.0,
+      "condensing_pressure_Pa": 15000.0,
+      "measured_evap_ppm": 0.0,
+      "measured_evap_kg": 1.0,
+      "condensate_receiver_kg": 0.0,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.15,
+      "bank_minus_transfer_entry_K": -8.0,
+      "bank_ppm": 0.0,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 100.0,
+      "stock_headroom_kg": -0.20000000000000284,
+      "recovery_trip": false,
+      "phase_last_transition_s": 0.0,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 2.3283064365386963e-10,
+        "whole_energy_J": 0.0
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "wait",
+          "program_index": 0,
+          "measured_K": 298.15,
+          "reactor_K": 298.15,
+          "sensor_minus_reservoir_K": 5.0,
+          "sensor_minus_release_K": null,
+          "cold_W": 0.0,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 1.0,
+          "measured_reactor_kg": 1.0,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "wait",
+          "program_index": 0,
+          "measured_K": 298.15,
+          "reactor_K": 298.15,
+          "sensor_minus_reservoir_K": 5.0,
+          "sensor_minus_release_K": null,
+          "cold_W": 0.0,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 1.0,
+          "measured_reactor_kg": 1.0,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 100.0,
+      "cold_reservoir_K": 293.16920248982944,
+      "evaporator_pressure_Pa": 7282.913703975034,
+      "condensing_pressure_Pa": 6364.833952027442,
+      "measured_evap_ppm": -8.422629073817073e-115,
+      "measured_evap_kg": 0.9834652385711848,
+      "condensate_receiver_kg": 0.0,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.15033350895294,
+      "bank_minus_transfer_entry_K": -7.999666491047037,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 99.99999932814707,
+      "stock_headroom_kg": -0.19999932814707222,
+      "recovery_trip": false,
+      "phase_last_transition_s": 0.0,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 0.06017615948803723,
+        "whole_energy_J": 0.06023181974887848
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "water",
+          "program_index": 0,
+          "measured_K": 298.15,
+          "reactor_K": 298.15,
+          "sensor_minus_reservoir_K": 4.980797510170532,
+          "sensor_minus_release_K": null,
+          "cold_W": 0.0,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 1.0,
+          "measured_reactor_kg": 1.0,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "water",
+          "program_index": 0,
+          "measured_K": 298.15,
+          "reactor_K": 298.15,
+          "sensor_minus_reservoir_K": 4.980797510170532,
+          "sensor_minus_release_K": null,
+          "cold_W": 0.0,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 1.0,
+          "measured_reactor_kg": 1.0,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 200.0,
+      "cold_reservoir_K": 293.18834773770055,
+      "evaporator_pressure_Pa": 7282.906110176485,
+      "condensing_pressure_Pa": 6364.82816176455,
+      "measured_evap_ppm": -1.0123787876623438e-201,
+      "measured_evap_kg": 0.983465238774095,
+      "condensate_receiver_kg": 0.0,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 87.65735001971544,
+      "stock_headroom_kg": 12.14264998028456,
+      "recovery_trip": false,
+      "phase_last_transition_s": 200.0,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 0.06017615948803723,
+        "whole_energy_J": 0.06023181974887848
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "stock",
+          "program_index": 0,
+          "measured_K": 298.15,
+          "reactor_K": 298.15,
+          "sensor_minus_reservoir_K": 4.961652262299424,
+          "sensor_minus_release_K": null,
+          "cold_W": 0.0,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 1.0,
+          "measured_reactor_kg": 1.0,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "stock",
+          "program_index": 0,
+          "measured_K": 298.15,
+          "reactor_K": 298.15,
+          "sensor_minus_reservoir_K": 4.961652262299424,
+          "sensor_minus_release_K": null,
+          "cold_W": 0.0,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 1.0,
+          "measured_reactor_kg": 1.0,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 300.0,
+      "cold_reservoir_K": 294.0213721538473,
+      "evaporator_pressure_Pa": 11360.641105913552,
+      "condensing_pressure_Pa": 3646.1342853819756,
+      "measured_evap_ppm": 0.6745969342968858,
+      "measured_evap_kg": 3.0224645579731058,
+      "condensate_receiver_kg": 0.0,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000657164288,
+      "stock_headroom_kg": 19.579993428357113,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 0.8309864231850952,
+        "whole_energy_J": 0.8291958793997765
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "mix",
+          "program_index": 0,
+          "measured_K": 298.15,
+          "reactor_K": 298.15,
+          "sensor_minus_reservoir_K": 4.1286278461526535,
+          "sensor_minus_release_K": null,
+          "cold_W": 0.0,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 1.0,
+          "measured_reactor_kg": 1.0,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "mix",
+          "program_index": 0,
+          "measured_K": 298.15,
+          "reactor_K": 298.15,
+          "sensor_minus_reservoir_K": 4.1286278461526535,
+          "sensor_minus_release_K": null,
+          "cold_W": 0.0,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 1.0,
+          "measured_reactor_kg": 1.0,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 400.0,
+      "cold_reservoir_K": 292.24001352868265,
+      "evaporator_pressure_Pa": 22450.18240882345,
+      "condensing_pressure_Pa": 3200.4431140995616,
+      "measured_evap_ppm": 0.6780917902256277,
+      "measured_evap_kg": 3.0066468538215534,
+      "condensate_receiver_kg": 0.0,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000666341451,
+      "stock_headroom_kg": 19.57999333658549,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.8263281229883432,
+        "whole_energy_J": 1.8245136588811874
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "transfer",
+          "program_index": 0,
+          "measured_K": 298.1537589749644,
+          "reactor_K": 298.15394364122096,
+          "sensor_minus_reservoir_K": 5.913745446281723,
+          "sensor_minus_release_K": null,
+          "cold_W": -0.1848698986149014,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 1.9618519104444914,
+          "measured_reactor_kg": 1.94577251903554,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "transfer",
+          "program_index": 0,
+          "measured_K": 298.1539738589614,
+          "reactor_K": 298.1541081176534,
+          "sensor_minus_reservoir_K": 5.913960330278769,
+          "sensor_minus_release_K": null,
+          "cold_W": -0.20732009088569253,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 2.1455608552450904,
+          "measured_reactor_kg": 2.1299590220089697,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 500.0,
+      "cold_reservoir_K": 293.1951317237645,
+      "evaporator_pressure_Pa": 21937.56975715375,
+      "condensing_pressure_Pa": 4713.778692355029,
+      "measured_evap_ppm": 0.6972208855125802,
+      "measured_evap_kg": 2.924093429339199,
+      "condensate_receiver_kg": 0.0,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000669195108,
+      "stock_headroom_kg": 19.579993308048913,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.8311599327716976,
+        "whole_energy_J": 1.8291636928915977
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "transfer",
+          "program_index": 0,
+          "measured_K": 298.1559845975563,
+          "reactor_K": 298.1559915988432,
+          "sensor_minus_reservoir_K": 4.960852873791794,
+          "sensor_minus_release_K": null,
+          "cold_W": -0.21733530478475557,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 9.191647807577624,
+          "measured_reactor_kg": 9.178599413412876,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "transfer",
+          "program_index": 0,
+          "measured_K": 298.1557325083089,
+          "reactor_K": 298.15573915335057,
+          "sensor_minus_reservoir_K": 4.960600784544397,
+          "sensor_minus_release_K": null,
+          "cold_W": -0.20042437519256612,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 9.164795842361748,
+          "measured_reactor_kg": 9.152160154202424,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 600.0,
+      "cold_reservoir_K": 293.9374832766649,
+      "evaporator_pressure_Pa": 21547.971135767588,
+      "condensing_pressure_Pa": 5606.151836601417,
+      "measured_evap_ppm": 0.719349339562831,
+      "measured_evap_kg": 2.834098311891644,
+      "condensate_receiver_kg": 0.12271668202135311,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000671891823,
+      "stock_headroom_kg": 19.57999328108177,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.837840064894408,
+        "whole_energy_J": 1.8357848525047302
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "transfer",
+          "program_index": 0,
+          "measured_K": 298.1565907809932,
+          "reactor_K": 298.15659507144187,
+          "sensor_minus_reservoir_K": 4.219107504328292,
+          "sensor_minus_release_K": null,
+          "cold_W": -0.04487625923796774,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 15.027465347938007,
+          "measured_reactor_kg": 15.017152872389387,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "transfer",
+          "program_index": 0,
+          "measured_K": 298.1563040888612,
+          "reactor_K": 298.15630814472934,
+          "sensor_minus_reservoir_K": 4.21882081219627,
+          "sensor_minus_release_K": null,
+          "cold_W": -0.042336388430721066,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 14.795683330597438,
+          "measured_reactor_kg": 14.785775993492123,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 700.0,
+      "cold_reservoir_K": 293.3830272208448,
+      "evaporator_pressure_Pa": 20699.962593371605,
+      "condensing_pressure_Pa": 5612.724910462349,
+      "measured_evap_ppm": 0.7433967443553616,
+      "measured_evap_kg": 2.742444316569924,
+      "condensate_receiver_kg": 0.16479999823930258,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000674584339,
+      "stock_headroom_kg": 19.579993254156605,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.8403388275764883,
+        "whole_energy_J": 1.8382755443453789
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "heat",
+          "program_index": 0,
+          "measured_K": 298.2559220031242,
+          "reactor_K": 298.29439746332605,
+          "sensor_minus_reservoir_K": 4.872894782279445,
+          "sensor_minus_release_K": null,
+          "cold_W": -56.08534675846133,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 19.252356838052073,
+          "measured_reactor_kg": 19.25235683805207,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "heat",
+          "program_index": 0,
+          "measured_K": 301.53369347744706,
+          "reactor_K": 301.62015001156766,
+          "sensor_minus_reservoir_K": 8.150666256602278,
+          "sensor_minus_release_K": null,
+          "cold_W": -547.7147826688044,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 17.27652809763552,
+          "measured_reactor_kg": 17.276528097635488,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 800.0,
+      "cold_reservoir_K": 292.7249254900384,
+      "evaporator_pressure_Pa": 19813.150622531688,
+      "condensing_pressure_Pa": 4725.909673533482,
+      "measured_evap_ppm": 0.7638502187301343,
+      "measured_evap_kg": 2.6690770588492954,
+      "condensate_receiver_kg": 0.3231999929505212,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000677276667,
+      "stock_headroom_kg": 19.57999322723333,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.8403388275764883,
+        "whole_energy_J": 1.8382755443453789
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "heat",
+          "program_index": 0,
+          "measured_K": 305.52160702059336,
+          "reactor_K": 305.587666593435,
+          "sensor_minus_reservoir_K": 12.796681530554963,
+          "sensor_minus_release_K": null,
+          "cold_W": -485.72765291905745,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 19.252356838097704,
+          "measured_reactor_kg": 19.252356838097654,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "heat",
+          "program_index": 0,
+          "measured_K": 308.8877592912326,
+          "reactor_K": 308.9516471655382,
+          "sensor_minus_reservoir_K": 16.16283380119421,
+          "sensor_minus_release_K": null,
+          "cold_W": -474.77828477616765,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 17.27652809767686,
+          "measured_reactor_kg": 17.276528097676817,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 900.0,
+      "cold_reservoir_K": 292.5699233473294,
+      "evaporator_pressure_Pa": 19545.42646474934,
+      "condensing_pressure_Pa": 3995.4933998316956,
+      "measured_evap_ppm": 0.7807407238243951,
+      "measured_evap_kg": 2.61136731705202,
+      "condensate_receiver_kg": 0.32319999672297833,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000679969092,
+      "stock_headroom_kg": 19.579993200309076,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.8411187536548823,
+        "whole_energy_J": 1.8389689102768898
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "heat",
+          "program_index": 0,
+          "measured_K": 311.4288769479741,
+          "reactor_K": 311.4817876359436,
+          "sensor_minus_reservoir_K": 18.858953600644725,
+          "sensor_minus_release_K": null,
+          "cold_W": -388.286719248701,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 19.25235683817163,
+          "measured_reactor_kg": 19.25235683817147,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "heat",
+          "program_index": 0,
+          "measured_K": 314.55681180387245,
+          "reactor_K": 314.6071814947572,
+          "sensor_minus_reservoir_K": 21.986888456543056,
+          "sensor_minus_release_K": null,
+          "cold_W": -372.06263311719465,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 17.276528097737486,
+          "measured_reactor_kg": 17.276528097737366,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 1000.0,
+      "cold_reservoir_K": 293.63460559944957,
+      "evaporator_pressure_Pa": 19588.614297581225,
+      "condensing_pressure_Pa": 3856.471685807501,
+      "measured_evap_ppm": 0.7961551015813854,
+      "measured_evap_kg": 2.5608189453239922,
+      "condensate_receiver_kg": 0.32319999672297833,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.2200068266155,
+      "stock_headroom_kg": 19.579993173384494,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.8420505789108574,
+        "whole_energy_J": 1.839940957725048
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "heat",
+          "program_index": 0,
+          "measured_K": 316.2379477068885,
+          "reactor_K": 316.2817666334187,
+          "sensor_minus_reservoir_K": 22.603342107438948,
+          "sensor_minus_release_K": null,
+          "cold_W": -319.82261385062577,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 19.25235683829642,
+          "measured_reactor_kg": 19.25235683829626,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "heat",
+          "program_index": 0,
+          "measured_K": 319.10549435746793,
+          "reactor_K": 319.1466839837126,
+          "sensor_minus_reservoir_K": 25.47088875801836,
+          "sensor_minus_release_K": null,
+          "cold_W": -302.2094974839544,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 17.276528097837538,
+          "measured_reactor_kg": 17.27652809783741,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 1100.0,
+      "cold_reservoir_K": 293.56616774915017,
+      "evaporator_pressure_Pa": 19771.098890200188,
+      "condensing_pressure_Pa": 3940.3581983371887,
+      "measured_evap_ppm": 0.8117262407107356,
+      "measured_evap_kg": 2.5116892276743203,
+      "condensate_receiver_kg": 0.4767999947444918,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.2200068535394,
+      "stock_headroom_kg": 19.579993146460595,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.8421875901985914,
+        "whole_energy_J": 1.8403106406331062
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "heat",
+          "program_index": 0,
+          "measured_K": 320.28304173706823,
+          "reactor_K": 320.32049443612226,
+          "sensor_minus_reservoir_K": 26.716873987918063,
+          "sensor_minus_release_K": null,
+          "cold_W": -271.98920631864615,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 19.252356838969185,
+          "measured_reactor_kg": 19.252356838969057,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "heat",
+          "program_index": 0,
+          "measured_K": 322.8907988195284,
+          "reactor_K": 322.92570585216885,
+          "sensor_minus_reservoir_K": 29.324631070378246,
+          "sensor_minus_release_K": null,
+          "cold_W": -254.49222679787698,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 17.276528098367347,
+          "measured_reactor_kg": 17.276528098367237,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 1200.0,
+      "cold_reservoir_K": 292.2970897308808,
+      "evaporator_pressure_Pa": 19991.988608668205,
+      "condensing_pressure_Pa": 3852.665074773429,
+      "measured_evap_ppm": 0.8287948660656697,
+      "measured_evap_kg": 2.4599440658446388,
+      "condensate_receiver_kg": 0.4767999947444918,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000688046288,
+      "stock_headroom_kg": 19.57999311953712,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.8427568632178009,
+        "whole_energy_J": 1.8409037664532661
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "heat",
+          "program_index": 0,
+          "measured_K": 323.7893385542564,
+          "reactor_K": 323.8222603397929,
+          "sensor_minus_reservoir_K": 31.492248823375576,
+          "sensor_minus_release_K": null,
+          "cold_W": -238.05303692525277,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 19.252356839034686,
+          "measured_reactor_kg": 19.25235683903465,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "heat",
+          "program_index": 0,
+          "measured_K": 326.1507662769822,
+          "reactor_K": 326.18131744638936,
+          "sensor_minus_reservoir_K": 33.85367654610138,
+          "sensor_minus_release_K": null,
+          "cold_W": -221.5057079571666,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 17.27652809841767,
+          "measured_reactor_kg": 17.276528098417643,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 1300.0,
+      "cold_reservoir_K": 293.07491797243966,
+      "evaporator_pressure_Pa": 20199.58283001474,
+      "condensing_pressure_Pa": 3973.704379302877,
+      "measured_evap_ppm": 0.8484836118715535,
+      "measured_evap_kg": 2.402835245199703,
+      "condensate_receiver_kg": 0.4767999947444918,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000690738948,
+      "stock_headroom_kg": 19.579993092610522,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.8428288034629077,
+        "whole_energy_J": 1.840979740023613
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "hold",
+          "program_index": 0,
+          "measured_K": 326.9082971668705,
+          "reactor_K": 326.93792149091075,
+          "sensor_minus_reservoir_K": 33.83337919443085,
+          "sensor_minus_release_K": null,
+          "cold_W": -213.45753317160796,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 19.25235683906561,
+          "measured_reactor_kg": 19.25235683906556,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "heat",
+          "program_index": 0,
+          "measured_K": 329.0432809090339,
+          "reactor_K": 329.0707508128793,
+          "sensor_minus_reservoir_K": 35.96836293659425,
+          "sensor_minus_release_K": null,
+          "cold_W": -198.27143858680137,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 17.27652809844165,
+          "measured_reactor_kg": 17.27652809844161,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 1400.0,
+      "cold_reservoir_K": 294.13635239970324,
+      "evaporator_pressure_Pa": 20551.138488833083,
+      "condensing_pressure_Pa": 4541.72675276041,
+      "measured_evap_ppm": 0.8723869807227176,
+      "measured_evap_kg": 2.3369459978064744,
+      "condensate_receiver_kg": 0.635199989891106,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000693431276,
+      "stock_headroom_kg": 19.579993065687233,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.8438610474113375,
+        "whole_energy_J": 1.8420267328619957
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "hold",
+          "program_index": 0,
+          "measured_K": 328.48943588131283,
+          "reactor_K": 328.48998159212016,
+          "sensor_minus_reservoir_K": 34.35308348160959,
+          "sensor_minus_release_K": null,
+          "cold_W": -21.877924162662264,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 19.252356839079802,
+          "measured_reactor_kg": 19.2523568390798,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "hold",
+          "program_index": 0,
+          "measured_K": 331.7448669308565,
+          "reactor_K": 331.7720076731179,
+          "sensor_minus_reservoir_K": 37.608514531153276,
+          "sensor_minus_release_K": null,
+          "cold_W": -192.23432626511158,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 17.276528098455124,
+          "measured_reactor_kg": 17.27652809845512,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 1500.0,
+      "cold_reservoir_K": 294.256936507922,
+      "evaporator_pressure_Pa": 20985.36733493287,
+      "condensing_pressure_Pa": 5301.1216218115915,
+      "measured_evap_ppm": 0.9044586935230906,
+      "measured_evap_kg": 2.253997586798992,
+      "condensate_receiver_kg": 0.635199989891106,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000696123756,
+      "stock_headroom_kg": 19.57999303876244,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.8440209499094635,
+        "whole_energy_J": 1.8421379998326302
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 328.225018955801,
+          "reactor_K": 328.1774625293542,
+          "sensor_minus_reservoir_K": 33.968082447879,
+          "sensor_minus_release_K": 19.075018955801,
+          "cold_W": -4136.852938083768,
+          "cold_kg_s": 0.3161665094266573,
+          "reactor_kg": 19.252356839080548,
+          "measured_reactor_kg": 19.2523568390805,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "hold",
+          "program_index": 0,
+          "measured_K": 333.4797822025439,
+          "reactor_K": 333.4809280878241,
+          "sensor_minus_reservoir_K": 39.222845694621924,
+          "sensor_minus_release_K": null,
+          "cold_W": -37.69559110464815,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 17.276528098457366,
+          "measured_reactor_kg": 17.276528098457373,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 1600.0,
+      "cold_reservoir_K": 297.28502748782034,
+      "evaporator_pressure_Pa": 20608.42404872192,
+      "condensing_pressure_Pa": 6579.569660890779,
+      "measured_evap_ppm": 0.9446908974630976,
+      "measured_evap_kg": 2.1579917869145775,
+      "condensate_receiver_kg": 0.7999999850507006,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000698816211,
+      "stock_headroom_kg": 19.579993011837885,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.8712779483757913,
+        "whole_energy_J": 1.869456261396408
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 322.89173050695416,
+          "reactor_K": 322.8451755216697,
+          "sensor_minus_reservoir_K": 25.606703019133818,
+          "sensor_minus_release_K": 13.741730506954184,
+          "cold_W": -4082.196613538627,
+          "cold_kg_s": 0.316166509446549,
+          "reactor_kg": 19.25235683940211,
+          "measured_reactor_kg": 19.252356839401962,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "hold",
+          "program_index": 0,
+          "measured_K": 333.49813037640723,
+          "reactor_K": 333.49813262671427,
+          "sensor_minus_reservoir_K": 36.21310288858689,
+          "sensor_minus_release_K": null,
+          "cold_W": -0.3203376054661819,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 17.276528098457263,
+          "measured_reactor_kg": 17.276528098457266,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 1700.0,
+      "cold_reservoir_K": 301.48341727511576,
+      "evaporator_pressure_Pa": 20499.10323902147,
+      "condensing_pressure_Pa": 7754.7589557391575,
+      "measured_evap_ppm": 0.9868560784076238,
+      "measured_evap_kg": 2.0657670877049537,
+      "condensate_receiver_kg": 0.7999999850507006,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000701508634,
+      "stock_headroom_kg": 19.57999298491366,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.8712779483757913,
+        "whole_energy_J": 1.869456261396408
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 318.9299390253382,
+          "reactor_K": 318.8984585293361,
+          "sensor_minus_reservoir_K": 17.446521750222416,
+          "sensor_minus_release_K": 9.779939025338194,
+          "cold_W": -2764.340775394795,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 19.252356839469293,
+          "measured_reactor_kg": 19.252356839469293,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 331.3091707061172,
+          "reactor_K": 331.25169887850313,
+          "sensor_minus_reservoir_K": 29.82575343100143,
+          "sensor_minus_release_K": 22.15917070611721,
+          "cold_W": -4498.686792740269,
+          "cold_kg_s": 0.2704593776446168,
+          "reactor_kg": 17.276528098475172,
+          "measured_reactor_kg": 17.276528098475154,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 1800.0,
+      "cold_reservoir_K": 305.3264314901225,
+      "evaporator_pressure_Pa": 20289.27017779106,
+      "condensing_pressure_Pa": 10073.094378480646,
+      "measured_evap_ppm": 1.035940035076356,
+      "measured_evap_kg": 1.9678735949199258,
+      "condensate_receiver_kg": 0.9647999802104877,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.2200070420098,
+      "stock_headroom_kg": 19.5799929579902,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.9502502854447812,
+        "whole_energy_J": 1.9485095143318176
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 316.39978267797767,
+          "reactor_K": 316.37981056422194,
+          "sensor_minus_reservoir_K": 11.073351187855167,
+          "sensor_minus_release_K": 7.2497826779776915,
+          "cold_W": -1753.2910037556514,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 19.25235683953041,
+          "measured_reactor_kg": 19.2523568395304,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 326.49828570209854,
+          "reactor_K": 326.45805349807705,
+          "sensor_minus_reservoir_K": 21.17185421197604,
+          "sensor_minus_release_K": 17.348285702098565,
+          "cold_W": -3199.92070862488,
+          "cold_kg_s": 0.2704593776446168,
+          "reactor_kg": 17.276528098672294,
+          "measured_reactor_kg": 17.276528098672248,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 1900.0,
+      "cold_reservoir_K": 307.76457817754766,
+      "evaporator_pressure_Pa": 20279.08904076119,
+      "condensing_pressure_Pa": 11587.307700694304,
+      "measured_evap_ppm": 1.0875442320471251,
+      "measured_evap_kg": 1.874479248289759,
+      "condensate_receiver_kg": 1.0395166617698448,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000706893282,
+      "stock_headroom_kg": 19.57999293106718,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.951430365210399,
+        "whole_energy_J": 1.9496980234980583
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 314.7965488155476,
+          "reactor_K": 314.78388548277445,
+          "sensor_minus_reservoir_K": 7.031970637999962,
+          "sensor_minus_release_K": 5.646548815547646,
+          "cold_W": -1111.679938068964,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 19.25235683953785,
+          "measured_reactor_kg": 19.25235683953786,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 323.0723104242732,
+          "reactor_K": 323.04329064053337,
+          "sensor_minus_reservoir_K": 15.30773224672555,
+          "sensor_minus_release_K": 13.922310424273235,
+          "cold_W": -2307.971543770025,
+          "cold_kg_s": 0.2704593776446168,
+          "reactor_kg": 17.276528098702723,
+          "measured_reactor_kg": 17.276528098702713,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 2000.0,
+      "cold_reservoir_K": 309.3190359079067,
+      "evaporator_pressure_Pa": 20218.215008104064,
+      "condensing_pressure_Pa": 13185.767245874948,
+      "measured_evap_ppm": 1.147582705245797,
+      "measured_evap_kg": 1.7763967571598236,
+      "condensate_receiver_kg": 1.129599975370732,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000709585677,
+      "stock_headroom_kg": 19.579992904143225,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.9523398184683174,
+        "whole_energy_J": 1.9506093487143517
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 313.7789790994666,
+          "reactor_K": 313.77095599359563,
+          "sensor_minus_reservoir_K": 4.459943191559887,
+          "sensor_minus_release_K": 4.628979099466619,
+          "cold_W": -704.3451296774867,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 19.252356839554587,
+          "measured_reactor_kg": 19.252356839554576,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 320.5786571397832,
+          "reactor_K": 320.55735078172376,
+          "sensor_minus_reservoir_K": 11.259621231876508,
+          "sensor_minus_release_K": 11.42865713978324,
+          "cold_W": -1694.2989972171067,
+          "cold_kg_s": 0.2704593776446168,
+          "reactor_kg": 17.276528098791445,
+          "measured_reactor_kg": 17.276528098791417,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 2100.0,
+      "cold_reservoir_K": 310.2597410070832,
+      "evaporator_pressure_Pa": 20262.105540924455,
+      "condensing_pressure_Pa": 13782.04994517927,
+      "measured_evap_ppm": 1.2111894209974157,
+      "measured_evap_kg": 1.683087634248088,
+      "condensate_receiver_kg": 1.2927999733904882,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.2200071227828,
+      "stock_headroom_kg": 19.579992877217194,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.9523398184683174,
+        "whole_energy_J": 1.9506093487143517
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 313.1332034379841,
+          "reactor_K": 313.12806029674687,
+          "sensor_minus_reservoir_K": 2.8734624309008723,
+          "sensor_minus_release_K": 3.983203437984116,
+          "cold_W": -451.476270418152,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 19.252356839556565,
+          "measured_reactor_kg": 19.252356839556573,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 318.73135007854705,
+          "reactor_K": 318.71536682438807,
+          "sensor_minus_reservoir_K": 8.471609071463831,
+          "sensor_minus_release_K": 9.581350078547075,
+          "cold_W": -1270.7567039147089,
+          "cold_kg_s": 0.2704593776446168,
+          "reactor_kg": 17.276528098804107,
+          "measured_reactor_kg": 17.276528098804096,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 2200.0,
+      "cold_reservoir_K": 310.82215246224763,
+      "evaporator_pressure_Pa": 20229.913884616868,
+      "condensing_pressure_Pa": 14648.728961566861,
+      "measured_evap_ppm": 1.2860107858630878,
+      "measured_evap_kg": 1.5851467579498595,
+      "condensate_receiver_kg": 1.2927999733904882,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000714970724,
+      "stock_headroom_kg": 19.579992850292754,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.9523398184683174,
+        "whole_energy_J": 1.9506093487143517
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 312.71395165003787,
+          "reactor_K": 312.71058068096585,
+          "sensor_minus_reservoir_K": 1.891799187790241,
+          "sensor_minus_release_K": 3.563951650037893,
+          "cold_W": -295.88646854673146,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 19.252356839560072,
+          "measured_reactor_kg": 19.25235683956006,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 317.32953043999026,
+          "reactor_K": 317.31727863920446,
+          "sensor_minus_reservoir_K": 6.507377977742635,
+          "sensor_minus_release_K": 8.179530439990288,
+          "cold_W": -973.9399131188609,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 17.276528098838675,
+          "measured_reactor_kg": 17.27652809883866,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 2300.0,
+      "cold_reservoir_K": 311.1060254642468,
+      "evaporator_pressure_Pa": 20232.063211606626,
+      "condensing_pressure_Pa": 14699.963968683634,
+      "measured_evap_ppm": 1.3666219864735671,
+      "measured_evap_kg": 1.491622729314369,
+      "condensate_receiver_kg": 1.455999971626156,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.220007176632,
+      "stock_headroom_kg": 19.579992823368002,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.9523398184683174,
+        "whole_energy_J": 1.9506093487143517
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 312.43417725370693,
+          "reactor_K": 312.43183976123686,
+          "sensor_minus_reservoir_K": 1.3281517894601507,
+          "sensor_minus_release_K": 3.2841772537069573,
+          "cold_W": -205.10214323580212,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 19.252356839560203,
+          "measured_reactor_kg": 19.252356839560196,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 316.24355261112186,
+          "reactor_K": 316.23391513943216,
+          "sensor_minus_reservoir_K": 5.1375271468750725,
+          "sensor_minus_release_K": 7.093552611121879,
+          "cold_W": -765.9391442684763,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 17.27652809884242,
+          "measured_reactor_kg": 17.276528098842412,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 2400.0,
+      "cold_reservoir_K": 311.234511072972,
+      "evaporator_pressure_Pa": 20190.47259748158,
+      "condensing_pressure_Pa": 15196.909734885488,
+      "measured_evap_ppm": 1.4629490862222605,
+      "measured_evap_kg": 1.393387394515599,
+      "condensate_receiver_kg": 1.455999971626156,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000720355611,
+      "stock_headroom_kg": 19.57999279644389,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.9523398184683174,
+        "whole_energy_J": 1.9506093487143517
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 312.2322375029667,
+          "reactor_K": 312.23049602135256,
+          "sensor_minus_reservoir_K": 0.9977264299947137,
+          "sensor_minus_release_K": 3.082237502966734,
+          "cold_W": -152.7611651702032,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 19.252356839561056,
+          "measured_reactor_kg": 19.252356839561045,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 315.37796542021647,
+          "reactor_K": 315.37020827880053,
+          "sensor_minus_reservoir_K": 4.143454347244472,
+          "sensor_minus_release_K": 6.227965420216492,
+          "cold_W": -616.412454536632,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 17.276528098854076,
+          "measured_reactor_kg": 17.276528098854065,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 2500.0,
+      "cold_reservoir_K": 311.23304651687056,
+      "evaporator_pressure_Pa": 20167.673707098264,
+      "condensing_pressure_Pa": 14985.458143313543,
+      "measured_evap_ppm": 1.5687216710341154,
+      "measured_evap_kg": 1.299410550212887,
+      "condensate_receiver_kg": 1.620799968278278,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000723048038,
+      "stock_headroom_kg": 19.57999276951962,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.9523398184683174,
+        "whole_energy_J": 1.9506093487143517
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 312.07555651938605,
+          "reactor_K": 312.0741097371359,
+          "sensor_minus_reservoir_K": 0.8425100025154961,
+          "sensor_minus_release_K": 2.9255565193860775,
+          "cold_W": -126.83632585688838,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 19.252356839561063,
+          "measured_reactor_kg": 19.252356839561063,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 314.67389171778257,
+          "reactor_K": 314.6674764691245,
+          "sensor_minus_reservoir_K": 3.4408452009120083,
+          "sensor_minus_release_K": 5.52389171778259,
+          "cold_W": -509.6537962165313,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 17.276528098855625,
+          "measured_reactor_kg": 17.27652809885562,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 2600.0,
+      "cold_reservoir_K": 311.17451933169843,
+      "evaporator_pressure_Pa": 20121.7784511272,
+      "condensing_pressure_Pa": 15303.594315279492,
+      "measured_evap_ppm": 1.6976584755600792,
+      "measured_evap_kg": 1.2006970056108417,
+      "condensate_receiver_kg": 1.7855999662086892,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.2200072574044,
+      "stock_headroom_kg": 19.579992742595593,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.9523398184683174,
+        "whole_energy_J": 1.9506093487143517
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 311.93805244329855,
+          "reactor_K": 311.9367462489314,
+          "sensor_minus_reservoir_K": 0.7635331116001112,
+          "sensor_minus_release_K": 2.788052443298568,
+          "cold_W": -114.48275805365937,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 19.252356839561386,
+          "measured_reactor_kg": 19.252356839561383,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 314.0838208296259,
+          "reactor_K": 314.0784048008644,
+          "sensor_minus_reservoir_K": 2.9093014979274585,
+          "sensor_minus_release_K": 4.933820829625915,
+          "cold_W": -430.22862829241865,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 17.27652809885998,
+          "measured_reactor_kg": 17.276528098859973,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 2700.0,
+      "cold_reservoir_K": 311.05037223479275,
+      "evaporator_pressure_Pa": 20101.331168372908,
+      "condensing_pressure_Pa": 14976.025396956553,
+      "measured_evap_ppm": 1.842515081352376,
+      "measured_evap_kg": 1.1062689234955252,
+      "condensate_receiver_kg": 1.7855999662086892,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000728432856,
+      "stock_headroom_kg": 19.579992715671438,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.9523398184683174,
+        "whole_energy_J": 1.9506093487143517
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 311.80996493533195,
+          "reactor_K": 311.80867871775916,
+          "sensor_minus_reservoir_K": 0.7595927005392014,
+          "sensor_minus_release_K": 2.6599649353319705,
+          "cold_W": -112.68202957004229,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 19.2523568395613,
+          "measured_reactor_kg": 19.252356839561305,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 313.58119818480526,
+          "reactor_K": 313.57650707329384,
+          "sensor_minus_reservoir_K": 2.530825950012513,
+          "sensor_minus_release_K": 4.431198184805282,
+          "cold_W": -372.5518757451163,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 17.27652809886116,
+          "measured_reactor_kg": 17.276528098861156,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 2800.0,
+      "cold_reservoir_K": 310.91217003993586,
+      "evaporator_pressure_Pa": 20054.465496221066,
+      "condensing_pressure_Pa": 15208.48790292084,
+      "measured_evap_ppm": 2.023863746830672,
+      "measured_evap_kg": 1.0071138568914593,
+      "condensate_receiver_kg": 1.9503999801401932,
+      "bank_kg": 0.025,
+      "measured_bank_K": 298.1503335089518,
+      "bank_minus_transfer_entry_K": -7.999666491048174,
+      "bank_ppm": -2.6512482025065562e-21,
+      "bank_ppm_in_entry_range": false,
+      "measured_stock_kg": 80.22000731125318,
+      "stock_headroom_kg": 19.579992688746813,
+      "recovery_trip": false,
+      "phase_last_transition_s": 242.60000000000002,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 1.9523398184683174,
+        "whole_energy_J": 1.9506093487143517
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 311.67983825443156,
+          "reactor_K": 311.67853398145013,
+          "sensor_minus_reservoir_K": 0.7676682144956999,
+          "sensor_minus_release_K": 2.5298382544315814,
+          "cold_W": -114.2634878491497,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 19.252356839561713,
+          "measured_reactor_kg": 19.25235683956171,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 313.1405357329998,
+          "reactor_K": 313.1364082989581,
+          "sensor_minus_reservoir_K": 2.2283656930639495,
+          "sensor_minus_release_K": 3.990535732999831,
+          "cold_W": -327.7730940781573,
+          "cold_kg_s": 0.27045937764461686,
+          "reactor_kg": 17.276528098863224,
+          "measured_reactor_kg": 17.276528098863214,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 2900.0,
+      "cold_reservoir_K": 310.18270867599495,
+      "evaporator_pressure_Pa": 23433.341119323693,
+      "condensing_pressure_Pa": 8607.619734118558,
+      "measured_evap_ppm": 2.087537716035991,
+      "measured_evap_kg": 0.33879744902396186,
+      "condensate_receiver_kg": 1.9503999801401932,
+      "bank_kg": 0.6629999826445229,
+      "measured_bank_K": 311.58591359913106,
+      "bank_minus_transfer_entry_K": 5.435913599131084,
+      "bank_ppm": 1.9771011837492032,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.22000733817734,
+      "stock_headroom_kg": 19.579992661822658,
+      "recovery_trip": false,
+      "phase_last_transition_s": 2865.0,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 2.3435895973816514,
+        "whole_energy_J": 2.3418890982866287
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 311.515526561533,
+          "reactor_K": 311.51334524723694,
+          "sensor_minus_reservoir_K": 1.332817885538077,
+          "sensor_minus_release_K": 2.365526561533045,
+          "cold_W": -190.86006862185414,
+          "cold_kg_s": 0.2518728077220031,
+          "reactor_kg": 19.252356839563316,
+          "measured_reactor_kg": 19.252356839563294,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 312.71826052798207,
+          "reactor_K": 312.7137098743824,
+          "sensor_minus_reservoir_K": 2.5355518519871225,
+          "sensor_minus_release_K": 3.5682605279820905,
+          "cold_W": -360.82936327874506,
+          "cold_kg_s": 0.2518728077220031,
+          "reactor_kg": 17.276528098870223,
+          "measured_reactor_kg": 17.276528098870152,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 3000.0,
+      "cold_reservoir_K": 308.9922997703673,
+      "evaporator_pressure_Pa": 23433.440251988482,
+      "condensing_pressure_Pa": 6566.628263827869,
+      "measured_evap_ppm": 2.087537734856606,
+      "measured_evap_kg": 0.33879744615195784,
+      "condensate_receiver_kg": 1.9503999801401932,
+      "bank_kg": 0.6629999826445229,
+      "measured_bank_K": 309.7447047170468,
+      "bank_minus_transfer_entry_K": 3.5947047170467954,
+      "bank_ppm": 1.9771011837492036,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.22000736510172,
+      "stock_headroom_kg": 19.579992634898275,
+      "recovery_trip": false,
+      "phase_last_transition_s": 2865.0,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 3.6883721104823053,
+        "whole_energy_J": 3.6867020577192307
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 311.2259693179304,
+          "reactor_K": 311.2222777000303,
+          "sensor_minus_reservoir_K": 2.2336695475630677,
+          "sensor_minus_release_K": 2.075969317930401,
+          "cold_W": -322.8948826600259,
+          "cold_kg_s": 0.2518728077220031,
+          "reactor_kg": 19.252356839616493,
+          "measured_reactor_kg": 19.25235683961629,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 312.20843029201984,
+          "reactor_K": 312.20268587881463,
+          "sensor_minus_reservoir_K": 3.2161305216525307,
+          "sensor_minus_release_K": 3.058430292019864,
+          "cold_W": -455.097849523981,
+          "cold_kg_s": 0.2518728077220031,
+          "reactor_kg": 17.276528099010328,
+          "measured_reactor_kg": 17.276528099009894,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 3100.0,
+      "cold_reservoir_K": 307.7253197384548,
+      "evaporator_pressure_Pa": 23433.440247041726,
+      "condensing_pressure_Pa": 5858.050170480829,
+      "measured_evap_ppm": 2.0875377348557063,
+      "measured_evap_kg": 0.33879744615209967,
+      "condensate_receiver_kg": 1.9503999801401932,
+      "bank_kg": 0.6629999826445229,
+      "measured_bank_K": 308.40914771321695,
+      "bank_minus_transfer_entry_K": 2.2591477132169757,
+      "bank_ppm": 1.9771011837492038,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.22000739202508,
+      "stock_headroom_kg": 19.579992607974916,
+      "recovery_trip": false,
+      "phase_last_transition_s": 2865.0,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 3.897988683078438,
+        "whole_energy_J": 3.8963569328188896
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 310.7814580258848,
+          "reactor_K": 310.7763203617425,
+          "sensor_minus_reservoir_K": 3.056138287429974,
+          "sensor_minus_release_K": 1.6314580258847968,
+          "cold_W": -449.61700202441244,
+          "cold_kg_s": 0.25187280772200304,
+          "reactor_kg": 19.252356839704436,
+          "measured_reactor_kg": 19.252356839703975,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 311.57210465666634,
+          "reactor_K": 311.56517903073745,
+          "sensor_minus_reservoir_K": 3.84678491821154,
+          "sensor_minus_release_K": 2.422104656666363,
+          "cold_W": -548.8909807016767,
+          "cold_kg_s": 0.2518728077220031,
+          "reactor_kg": 17.276528099171234,
+          "measured_reactor_kg": 17.276528099170495,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 3200.0,
+      "cold_reservoir_K": 306.54827193888343,
+      "evaporator_pressure_Pa": 23433.440256524078,
+      "condensing_pressure_Pa": 5419.506552508509,
+      "measured_evap_ppm": 2.0875377348573636,
+      "measured_evap_kg": 0.33879744615182616,
+      "condensate_receiver_kg": 1.9503999801401932,
+      "bank_kg": 0.6629999826445229,
+      "measured_bank_K": 307.18099476027146,
+      "bank_minus_transfer_entry_K": 1.0309947602714828,
+      "bank_ppm": 1.9771011837492038,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.2200074189499,
+      "stock_headroom_kg": 19.579992581050092,
+      "recovery_trip": false,
+      "phase_last_transition_s": 2865.0,
+      "diverted": true,
+      "admitted_kg": 0.0,
+      "accepted_origin_kg": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 4.062977297930047,
+        "whole_energy_J": 4.061448149383068
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 310.2110502010111,
+          "reactor_K": 310.2048393861687,
+          "sensor_minus_reservoir_K": 3.662778262127688,
+          "sensor_minus_release_K": 1.0610502010111418,
+          "cold_W": -543.7502825236868,
+          "cold_kg_s": 0.25187280772200304,
+          "reactor_kg": 19.252356839969845,
+          "measured_reactor_kg": 19.2523568399691,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 310.835168518394,
+          "reactor_K": 310.8274112108154,
+          "sensor_minus_reservoir_K": 4.286896579510596,
+          "sensor_minus_release_K": 1.6851685183940504,
+          "cold_W": -615.0599484103153,
+          "cold_kg_s": 0.2518728077220031,
+          "reactor_kg": 17.276528099567223,
+          "measured_reactor_kg": 17.27652809956618,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 3300.0,
+      "cold_reservoir_K": 305.4423992795716,
+      "evaporator_pressure_Pa": 23433.44026196203,
+      "condensing_pressure_Pa": 5077.46775161172,
+      "measured_evap_ppm": 2.0875377348584165,
+      "measured_evap_kg": 0.3387974461516553,
+      "condensate_receiver_kg": 1.9503999801401932,
+      "bank_kg": 0.5526599829420091,
+      "measured_bank_K": 306.06520918854767,
+      "bank_minus_transfer_entry_K": -0.08479081145230793,
+      "bank_ppm": 1.9771011837491999,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.2746075021446,
+      "stock_headroom_kg": 19.525392497855393,
+      "recovery_trip": false,
+      "phase_last_transition_s": 3290.6000000000004,
+      "diverted": false,
+      "admitted_kg": 0.057599999766966864,
+      "accepted_origin_kg": [
+        0.054510902522444886,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 4.179076145868748,
+        "whole_energy_J": 4.177620947360992
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 309.54915185371743,
+          "reactor_K": 309.542081831069,
+          "sensor_minus_reservoir_K": 4.106752574145844,
+          "sensor_minus_release_K": 0.39915185371745565,
+          "cold_W": -619.4345789530836,
+          "cold_kg_s": 0.29010773004995744,
+          "reactor_kg": 19.252356840309954,
+          "measured_reactor_kg": 19.252356840309893,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            3.1223766601073233e-102,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cool",
+          "program_index": 0,
+          "measured_K": 310.02970323968765,
+          "reactor_K": 310.0212946364574,
+          "sensor_minus_reservoir_K": 4.58730396011606,
+          "sensor_minus_release_K": 0.8797032396876716,
+          "cold_W": -667.1327604186465,
+          "cold_kg_s": 0.29010773004995744,
+          "reactor_kg": 17.276528100020247,
+          "measured_reactor_kg": 17.276528100020176,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.0,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 3400.0,
+      "cold_reservoir_K": 304.01087148915474,
+      "evaporator_pressure_Pa": 8539.363052530602,
+      "condensing_pressure_Pa": 5063.953121332809,
+      "measured_evap_ppm": 1.1357173719885443,
+      "measured_evap_kg": 2.7272837041124736,
+      "condensate_receiver_kg": 1.9503999801401932,
+      "bank_kg": 0.048599991398305085,
+      "measured_bank_K": 306.03387790203413,
+      "bank_minus_transfer_entry_K": -0.11612209796584239,
+      "bank_ppm": 1.9771011837492054,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.77921664885955,
+      "stock_headroom_kg": 19.02078335114045,
+      "recovery_trip": false,
+      "phase_last_transition_s": 3347.8,
+      "diverted": true,
+      "admitted_kg": 0.5591999976865575,
+      "accepted_origin_kg": [
+        0.5296311083569047,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 5.9140505525283515,
+        "whole_energy_J": 4.580472745001316
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "release",
+          "program_index": 0,
+          "measured_K": 308.99455784181015,
+          "reactor_K": 308.9938671823776,
+          "sensor_minus_reservoir_K": 4.983686352655411,
+          "sensor_minus_release_K": null,
+          "cold_W": -59.44971821141369,
+          "cold_kg_s": 1.164232513331838e-40,
+          "reactor_kg": 16.128534849253242,
+          "measured_reactor_kg": 16.14174980967058,
+          "above_release_heel_kg": 15.141749809670578,
+          "buffer_kg": 2.6550574257394612,
+          "receiver_kg": 2.4556750371286116,
+          "first_join_mass_margin_kg": -3.5443249628713884,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "buffer_transfer_requested",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 1.4651048515092324,
+          "origin_meter_kg": [
+            2.4973419529005043e-93,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "release",
+          "program_index": 0,
+          "measured_K": 309.1394564177743,
+          "reactor_K": 309.1298844675837,
+          "sensor_minus_reservoir_K": 5.128584928619546,
+          "sensor_minus_release_K": null,
+          "cold_W": -754.5438497704305,
+          "cold_kg_s": 0.05627593922508143,
+          "reactor_kg": 17.212574604014275,
+          "measured_reactor_kg": 17.226175123017736,
+          "above_release_heel_kg": 16.226175123017736,
+          "buffer_kg": 1.0504177042300868,
+          "receiver_kg": 1.0,
+          "first_join_mass_margin_kg": -5.0,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 0.0,
+          "origin_meter_kg": [
+            2.087175879935075e-55,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 3500.0,
+      "cold_reservoir_K": 301.92643249477874,
+      "evaporator_pressure_Pa": 19858.55794087476,
+      "condensing_pressure_Pa": 4344.561338512785,
+      "measured_evap_ppm": 1.1215197756984756,
+      "measured_evap_kg": 3.028294700080786,
+      "condensate_receiver_kg": 1.9503999801401932,
+      "bank_kg": 0.048599991398305085,
+      "measured_bank_K": 306.0338779017108,
+      "bank_minus_transfer_entry_K": -0.11612209828916775,
+      "bank_ppm": 1.9771011837492054,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.77921726713829,
+      "stock_headroom_kg": 19.020782732861704,
+      "recovery_trip": false,
+      "phase_last_transition_s": 3406.0,
+      "diverted": true,
+      "admitted_kg": 0.5591999976865575,
+      "accepted_origin_kg": [
+        0.5296311083569047,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 7.355685679242015,
+        "whole_energy_J": 4.580472745001316
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "release",
+          "program_index": 0,
+          "measured_K": 308.98217670099893,
+          "reactor_K": 308.98217174248396,
+          "sensor_minus_reservoir_K": 7.055744206220197,
+          "sensor_minus_release_K": null,
+          "cold_W": -0.4967668625816944,
+          "cold_kg_s": 1.615578201930067e-127,
+          "reactor_kg": 10.071560859886503,
+          "measured_reactor_kg": 10.082611915630808,
+          "above_release_heel_kg": 9.082611915630808,
+          "buffer_kg": 4.111982556354818,
+          "receiver_kg": 7.0578997749289165,
+          "first_join_mass_margin_kg": 1.0578997749289165,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "buffer_transfer_requested"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 6.066833214382312,
+          "origin_meter_kg": [
+            8.09893610495607e-52,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "release",
+          "program_index": 0,
+          "measured_K": 308.9259749617169,
+          "reactor_K": 308.9259080879768,
+          "sensor_minus_reservoir_K": 6.9995424669381805,
+          "sensor_minus_release_K": null,
+          "cold_W": -5.937491245246082,
+          "cold_kg_s": 7.814921979133756e-89,
+          "reactor_kg": 10.898669092187133,
+          "measured_reactor_kg": 10.91020537561344,
+          "above_release_heel_kg": 9.91020537561344,
+          "buffer_kg": 3.367936624968149,
+          "receiver_kg": 4.998520461022031,
+          "first_join_mass_margin_kg": -1.0014795389779687,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "buffer_transfer_requested",
+            "receiver_below_minimum"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 4.007643309403052,
+          "origin_meter_kg": [
+            3.889004342803702e-55,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 3600.0,
+      "cold_reservoir_K": 300.277033690005,
+      "evaporator_pressure_Pa": 22421.214351361767,
+      "condensing_pressure_Pa": 6808.2380995006,
+      "measured_evap_ppm": 1.1465862918292227,
+      "measured_evap_kg": 2.9617803067272055,
+      "condensate_receiver_kg": 1.9503999801401932,
+      "bank_kg": 0.048599991398305085,
+      "measured_bank_K": 306.0338779017108,
+      "bank_minus_transfer_entry_K": -0.11612209828916775,
+      "bank_ppm": 1.9771011837492054,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.77921730850775,
+      "stock_headroom_kg": 19.020782691492244,
+      "recovery_trip": false,
+      "phase_last_transition_s": 3406.0,
+      "diverted": true,
+      "admitted_kg": 0.5591999976865575,
+      "accepted_origin_kg": [
+        0.5296311083569047,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 7.386630160734057,
+        "whole_energy_J": 4.580472745001316
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "release",
+          "program_index": 0,
+          "measured_K": 308.9820060873009,
+          "reactor_K": 308.9820053075285,
+          "sensor_minus_reservoir_K": 8.704972397295876,
+          "sensor_minus_release_K": null,
+          "cold_W": -0.015943182198874847,
+          "cold_kg_s": 2.261642269314527e-214,
+          "reactor_kg": 5.05211264537117,
+          "measured_reactor_kg": 5.061176960230216,
+          "above_release_heel_kg": 4.061176960230216,
+          "buffer_kg": 4.843427181117005,
+          "receiver_kg": 11.347891726649053,
+          "first_join_mass_margin_kg": 5.347891726649053,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "buffer_transfer_requested"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 10.356080842660885,
+          "origin_meter_kg": [
+            1.6882943356574675e-49,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "release",
+          "program_index": 0,
+          "measured_K": 308.92435844257966,
+          "reactor_K": 308.9243562247213,
+          "sensor_minus_reservoir_K": 8.647324752574661,
+          "sensor_minus_release_K": null,
+          "cold_W": -0.17803091386052536,
+          "cold_kg_s": 1.0940081921314102e-175,
+          "reactor_kg": 5.6451329336971785,
+          "measured_reactor_kg": 5.6546482147638795,
+          "above_release_heel_kg": 4.6546482147638795,
+          "buffer_kg": 4.227948413177495,
+          "receiver_kg": 9.394069351788128,
+          "first_join_mass_margin_kg": 3.3940693517881275,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "buffer_transfer_requested"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 8.402490467468652,
+          "origin_meter_kg": [
+            7.833627816891632e-55,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 3700.0,
+      "cold_reservoir_K": 299.48099016590123,
+      "evaporator_pressure_Pa": 21490.970891343353,
+      "condensing_pressure_Pa": 7477.690392123443,
+      "measured_evap_ppm": 1.181623317641733,
+      "measured_evap_kg": 2.8739589210740277,
+      "condensate_receiver_kg": 2.1135999772461282,
+      "bank_kg": 0.048599991398305085,
+      "measured_bank_K": 306.0338779017108,
+      "bank_minus_transfer_entry_K": -0.11612209828916775,
+      "bank_ppm": 1.9771011837492054,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.77921733561136,
+      "stock_headroom_kg": 19.020782664388634,
+      "recovery_trip": false,
+      "phase_last_transition_s": 3406.0,
+      "diverted": true,
+      "admitted_kg": 0.5591999976865575,
+      "accepted_origin_kg": [
+        0.5296311083569047,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 7.405699047259986,
+        "whole_energy_J": 4.580472745001316
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cip_fill",
+          "program_index": 1,
+          "measured_K": 308.9819121261825,
+          "reactor_K": 308.9819105534469,
+          "sensor_minus_reservoir_K": 9.500921960281289,
+          "sensor_minus_release_K": null,
+          "cold_W": 0.0005692244252558014,
+          "cold_kg_s": 3.943673015360815e-301,
+          "reactor_kg": 0.9838311168584779,
+          "measured_reactor_kg": 0.9900377894506948,
+          "above_release_heel_kg": null,
+          "buffer_kg": 5.049929751344242,
+          "receiver_kg": 15.212528797545767,
+          "first_join_mass_margin_kg": 9.212528797545767,
+          "first_join_blockers": [
+            "buffer_transfer_requested"
+          ],
+          "completed_releases": 1,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 14.219766742159111,
+          "origin_meter_kg": [
+            7.317301835610371e-48,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "release",
+          "program_index": 0,
+          "measured_K": 308.9242179357593,
+          "reactor_K": 308.92421634022816,
+          "sensor_minus_reservoir_K": 9.443227769858083,
+          "sensor_minus_release_K": null,
+          "cold_W": -0.010677692344708379,
+          "cold_kg_s": 1.9076450084212518e-262,
+          "reactor_kg": 1.3581545355283757,
+          "measured_reactor_kg": 1.3658210295903896,
+          "above_release_heel_kg": 0.36582102959038965,
+          "buffer_kg": 4.526234626836715,
+          "receiver_kg": 13.384611093207885,
+          "first_join_mass_margin_kg": 7.3846110932078854,
+          "first_join_blockers": [
+            "first_release_unfinished",
+            "buffer_transfer_requested"
+          ],
+          "completed_releases": 0,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 12.392119426433744,
+          "origin_meter_kg": [
+            1.593995155844571e-51,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 3800.0,
+      "cold_reservoir_K": 298.86875214628236,
+      "evaporator_pressure_Pa": 21227.960571978365,
+      "condensing_pressure_Pa": 7721.055694627647,
+      "measured_evap_ppm": 1.22076463025674,
+      "measured_evap_kg": 2.7817683729100278,
+      "condensate_receiver_kg": 2.148316705107377,
+      "bank_kg": 0.048599991398305085,
+      "measured_bank_K": 306.0338779017108,
+      "bank_minus_transfer_entry_K": -0.11612209828916775,
+      "bank_ppm": 1.9771011837492054,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.77921736235567,
+      "stock_headroom_kg": 19.02078263764433,
+      "recovery_trip": false,
+      "phase_last_transition_s": 3406.0,
+      "diverted": true,
+      "admitted_kg": 0.5591999976865575,
+      "accepted_origin_kg": [
+        0.5296311083569047,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 7.405699047259986,
+        "whole_energy_J": 4.580472745001316
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cip_transfer",
+          "program_index": 1,
+          "measured_K": 302.41440704001445,
+          "reactor_K": 302.404575466808,
+          "sensor_minus_reservoir_K": 3.5456548937320918,
+          "sensor_minus_release_K": null,
+          "cold_W": 453.89549883417743,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 4.25831317637441,
+          "measured_reactor_kg": 4.246211630372826,
+          "above_release_heel_kg": null,
+          "buffer_kg": 2.1303914968049233,
+          "receiver_kg": 18.142046538182303,
+          "first_join_mass_margin_kg": 12.142046538182303,
+          "first_join_blockers": [
+            "buffer_transfer_requested"
+          ],
+          "completed_releases": 1,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 17.146530668590813,
+          "origin_meter_kg": [
+            6.75985721618972e-35,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cip_transfer",
+          "program_index": 1,
+          "measured_K": 302.52330011640106,
+          "reactor_K": 302.50525843702593,
+          "sensor_minus_reservoir_K": 3.654547970118699,
+          "sensor_minus_release_K": null,
+          "cold_W": 433.88909276454103,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 3.657473119115815,
+          "measured_reactor_kg": 3.645092259916141,
+          "above_release_heel_kg": null,
+          "buffer_kg": 1.7652852416453726,
+          "receiver_kg": 16.530685952322475,
+          "first_join_mass_margin_kg": 10.530685952322475,
+          "first_join_blockers": [
+            "buffer_transfer_requested"
+          ],
+          "completed_releases": 1,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 15.535606939670831,
+          "origin_meter_kg": [
+            8.613033645769462e-36,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 3900.0,
+      "cold_reservoir_K": 298.31848105153,
+      "evaporator_pressure_Pa": 20284.086757604873,
+      "condensing_pressure_Pa": 7009.632539362053,
+      "measured_evap_ppm": 1.2598132444671595,
+      "measured_evap_kg": 2.695597785672523,
+      "condensate_receiver_kg": 2.2783999741513785,
+      "bank_kg": 0.048599991398305085,
+      "measured_bank_K": 306.0338779017108,
+      "bank_minus_transfer_entry_K": -0.11612209828916775,
+      "bank_ppm": 1.9771011837492054,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.77921738909349,
+      "stock_headroom_kg": 19.020782610906508,
+      "recovery_trip": false,
+      "phase_last_transition_s": 3406.0,
+      "diverted": true,
+      "admitted_kg": 0.5591999976865575,
+      "accepted_origin_kg": [
+        0.5296311083569047,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 7.405699047259986,
+        "whole_energy_J": 4.580472745001316
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cip_heat",
+          "program_index": 1,
+          "measured_K": 312.3032568596636,
+          "reactor_K": 312.4067419643896,
+          "sensor_minus_reservoir_K": 13.984775808133577,
+          "sensor_minus_release_K": null,
+          "cold_W": -540.3131751240421,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 5.031986530670069,
+          "measured_reactor_kg": 5.0319865306697755,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.524326423778096,
+          "receiver_kg": 19.74811161472513,
+          "first_join_mass_margin_kg": 13.74811161472513,
+          "first_join_blockers": [
+            "buffer_transfer_requested"
+          ],
+          "completed_releases": 1,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 18.749962005684456,
+          "origin_meter_kg": [
+            9.216083163736689e-35,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cip_heat",
+          "program_index": 1,
+          "measured_K": 311.09310587042404,
+          "reactor_K": 311.2026338885216,
+          "sensor_minus_reservoir_K": 12.77462481889404,
+          "sensor_minus_release_K": null,
+          "cold_W": -499.1944180732145,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 5.054579065665758,
+          "measured_reactor_kg": 5.0545790656654255,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.490669802292952,
+          "receiver_kg": 17.805301395801926,
+          "first_join_mass_margin_kg": 11.805301395801926,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 16.80530128625532,
+          "origin_meter_kg": [
+            1.6865877010539917e-35,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 4000.0,
+      "cold_reservoir_K": 297.60540727887764,
+      "evaporator_pressure_Pa": 20450.565576330155,
+      "condensing_pressure_Pa": 6601.447466734701,
+      "measured_evap_ppm": 1.2979459683998607,
+      "measured_evap_kg": 2.6163691248509027,
+      "condensate_receiver_kg": 2.3243167022100546,
+      "bank_kg": 0.048599991398305085,
+      "measured_bank_K": 306.0338779017108,
+      "bank_minus_transfer_entry_K": -0.11612209828916775,
+      "bank_ppm": 1.9771011837492054,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.7792174158292,
+      "stock_headroom_kg": 19.020782584170803,
+      "recovery_trip": false,
+      "phase_last_transition_s": 3406.0,
+      "diverted": true,
+      "admitted_kg": 0.5591999976865575,
+      "accepted_origin_kg": [
+        0.5296311083569047,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 7.409519547596574,
+        "whole_energy_J": 4.580472745001316
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cip_circulate",
+          "program_index": 1,
+          "measured_K": 320.21465447847766,
+          "reactor_K": 320.24937846204335,
+          "sensor_minus_reservoir_K": 22.60924719960002,
+          "sensor_minus_release_K": null,
+          "cold_W": -500.2232585626553,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 5.03198653087336,
+          "measured_reactor_kg": 5.031986530873358,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.4952947862868869,
+          "receiver_kg": 17.866112927282323,
+          "first_join_mass_margin_kg": 11.866112927282323,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 18.777143160581744,
+          "origin_meter_kg": [
+            9.216085984023545e-35,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cip_circulate",
+          "program_index": 1,
+          "measured_K": 319.7829565271945,
+          "reactor_K": 319.83167944663023,
+          "sensor_minus_reservoir_K": 22.177549248316836,
+          "sensor_minus_release_K": null,
+          "cold_W": -551.5402197566654,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 5.054579065892207,
+          "measured_reactor_kg": 5.054579065892205,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.490669802292952,
+          "receiver_kg": 16.651043752342712,
+          "first_join_mass_margin_kg": 10.651043752342712,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 0,
+          "waste_kg": 0.49999999999999994,
+          "transferred_to_receiver_kg": 16.805301288801953,
+          "origin_meter_kg": [
+            1.686587978338478e-35,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 4100.0,
+      "cold_reservoir_K": 296.9962840271089,
+      "evaporator_pressure_Pa": 20605.67107689174,
+      "condensing_pressure_Pa": 7093.184004802296,
+      "measured_evap_ppm": 1.3466310072097738,
+      "measured_evap_kg": 2.521725582315035,
+      "condensate_receiver_kg": 2.440000000203174,
+      "bank_kg": 0.048599991398305085,
+      "measured_bank_K": 306.0338779017108,
+      "bank_minus_transfer_entry_K": -0.11612209828916775,
+      "bank_ppm": 1.9771011837492054,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.77921744256372,
+      "stock_headroom_kg": 19.020782557436277,
+      "recovery_trip": false,
+      "phase_last_transition_s": 3406.0,
+      "diverted": true,
+      "admitted_kg": 0.5591999976865575,
+      "accepted_origin_kg": [
+        0.5296311083569047,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 7.4097304926253855,
+        "whole_energy_J": 4.580472745001316
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cip_drain",
+          "program_index": 1,
+          "measured_K": 321.4076788471279,
+          "reactor_K": 321.4108370946837,
+          "sensor_minus_reservoir_K": 24.411394820018984,
+          "sensor_minus_release_K": null,
+          "cold_W": -62.171292059233494,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 1.4235991096497254,
+          "measured_reactor_kg": 1.4321465787892862,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.49529478628688683,
+          "receiver_kg": 16.713423968288883,
+          "first_join_mass_margin_kg": 10.713423968288883,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 0,
+          "waste_kg": 4.108537343242246,
+          "transferred_to_receiver_kg": 18.777143163111955,
+          "origin_meter_kg": [
+            9.216087166727714e-35,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cip_drain",
+          "program_index": 1,
+          "measured_K": 321.42268676396344,
+          "reactor_K": 321.42657220829796,
+          "sensor_minus_reservoir_K": 24.426402736854527,
+          "sensor_minus_release_K": null,
+          "cold_W": -88.07809266480099,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 1.9352939787210222,
+          "measured_reactor_kg": 1.9441602508836127,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.49066980229295193,
+          "receiver_kg": 15.485685204508043,
+          "first_join_mass_margin_kg": 9.485685204508043,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 0,
+          "waste_kg": 3.619435122845702,
+          "transferred_to_receiver_kg": 16.80530129136044,
+          "origin_meter_kg": [
+            1.6865881669157434e-35,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 4200.0,
+      "cold_reservoir_K": 296.5223598941213,
+      "evaporator_pressure_Pa": 20222.12960328456,
+      "condensing_pressure_Pa": 6858.87891516145,
+      "measured_evap_ppm": 1.3989044488750029,
+      "measured_evap_kg": 2.427503872367716,
+      "condensate_receiver_kg": 2.6031999774958408,
+      "bank_kg": 0.048599991398305085,
+      "measured_bank_K": 306.0338779017108,
+      "bank_minus_transfer_entry_K": -0.11612209828916775,
+      "bank_ppm": 1.9771011837492054,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.7792174692962,
+      "stock_headroom_kg": 19.020782530703798,
+      "recovery_trip": false,
+      "phase_last_transition_s": 3406.0,
+      "diverted": true,
+      "admitted_kg": 0.5591999976865575,
+      "accepted_origin_kg": [
+        0.5296311083569047,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 7.4097304926253855,
+        "whole_energy_J": 4.580472745001316
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cip_transfer",
+          "program_index": 1,
+          "measured_K": 306.1661983535255,
+          "reactor_K": 306.12568014054506,
+          "sensor_minus_reservoir_K": 9.643838459404208,
+          "sensor_minus_release_K": null,
+          "cold_W": 774.5972467604292,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 2.6376285521263454,
+          "measured_reactor_kg": 2.6248816163433446,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.49529478628688683,
+          "receiver_kg": 14.753931142130172,
+          "first_join_mass_margin_kg": 8.753931142130172,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 1,
+          "waste_kg": 4.953703557355726,
+          "transferred_to_receiver_kg": 18.777143167400947,
+          "origin_meter_kg": [
+            2.9882182178747783e-34,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cip_transfer",
+          "program_index": 1,
+          "measured_K": 307.23033057340365,
+          "reactor_K": 307.06446044447836,
+          "sensor_minus_reservoir_K": 10.707970679282369,
+          "sensor_minus_release_K": null,
+          "cold_W": 568.1193402585425,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 1.8853103660751944,
+          "measured_reactor_kg": 1.8722190503311265,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.49066980229295193,
+          "receiver_kg": 13.529558152498593,
+          "first_join_mass_margin_kg": 7.529558152498593,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 1,
+          "waste_kg": 4.977114807916048,
+          "transferred_to_receiver_kg": 16.805301295649645,
+          "origin_meter_kg": [
+            5.843757858989222e-34,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 4300.0,
+      "cold_reservoir_K": 296.04740899729416,
+      "evaporator_pressure_Pa": 20342.449487459297,
+      "condensing_pressure_Pa": 6915.598264479684,
+      "measured_evap_ppm": 1.456981980157346,
+      "measured_evap_kg": 2.330701006840841,
+      "condensate_receiver_kg": 2.6031999774958408,
+      "bank_kg": 0.048599991398305085,
+      "measured_bank_K": 306.0338779017108,
+      "bank_minus_transfer_entry_K": -0.11612209828916775,
+      "bank_ppm": 1.9771011837492054,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.77921749603134,
+      "stock_headroom_kg": 19.02078250396866,
+      "recovery_trip": false,
+      "phase_last_transition_s": 3406.0,
+      "diverted": true,
+      "admitted_kg": 0.5591999976865575,
+      "accepted_origin_kg": [
+        0.5296311083569047,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 7.4097304926253855,
+        "whole_energy_J": 4.580472745001316
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cip_drain",
+          "program_index": 1,
+          "measured_K": 309.44458150519023,
+          "reactor_K": 309.46830786314854,
+          "sensor_minus_reservoir_K": 13.397172507896073,
+          "sensor_minus_release_K": null,
+          "cold_W": 62.53708726280413,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 1.6756735195602406,
+          "measured_reactor_kg": 1.6833904117570442,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.49529478628688683,
+          "receiver_kg": 13.564238038933595,
+          "first_join_mass_margin_kg": 7.5642380389335955,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 1,
+          "waste_kg": 7.892340798920903,
+          "transferred_to_receiver_kg": 18.777143170023667,
+          "origin_meter_kg": [
+            5.177264004031692e-34,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cip_drain",
+          "program_index": 1,
+          "measured_K": 309.1287993866777,
+          "reactor_K": 309.1581373938688,
+          "sensor_minus_reservoir_K": 13.081390389383557,
+          "sensor_minus_release_K": null,
+          "cold_W": 104.02516933056582,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 2.1685034922701876,
+          "measured_reactor_kg": 2.176556839277278,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.49066980229295193,
+          "receiver_kg": 12.339427095411377,
+          "first_join_mass_margin_kg": 6.339427095411377,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 1,
+          "waste_kg": 7.443722547010986,
+          "transferred_to_receiver_kg": 16.805301298267526,
+          "origin_meter_kg": [
+            3.22647495822098e-33,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 4400.0,
+      "cold_reservoir_K": 295.61638262874203,
+      "evaporator_pressure_Pa": 20031.56417323111,
+      "condensing_pressure_Pa": 6603.8435133962685,
+      "measured_evap_ppm": 1.5191117027120693,
+      "measured_evap_kg": 2.2353874940999896,
+      "condensate_receiver_kg": 2.7680000343096878,
+      "bank_kg": 0.048599991398305085,
+      "measured_bank_K": 306.0338779017108,
+      "bank_minus_transfer_entry_K": -0.11612209828916775,
+      "bank_ppm": 1.9771011837492054,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.77921752277139,
+      "stock_headroom_kg": 19.020782477228607,
+      "recovery_trip": false,
+      "phase_last_transition_s": 3406.0,
+      "diverted": true,
+      "admitted_kg": 0.5591999976865575,
+      "accepted_origin_kg": [
+        0.5296311083569047,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 7.4097304926253855,
+        "whole_energy_J": 4.580472745001316
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cip_transfer",
+          "program_index": 1,
+          "measured_K": 302.88791811652357,
+          "reactor_K": 302.8210474549173,
+          "sensor_minus_reservoir_K": 7.271535487781534,
+          "sensor_minus_release_K": null,
+          "cold_W": 368.8447746773641,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 2.023708682142619,
+          "measured_reactor_kg": 2.010674275801219,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.49529478628688683,
+          "receiver_kg": 11.739337084233865,
+          "first_join_mass_margin_kg": 5.739337084233865,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 2,
+          "waste_kg": 8.98526596354641,
+          "transferred_to_receiver_kg": 18.77714317401847,
+          "origin_meter_kg": [
+            9.02308902437522e-34,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cip_transfer",
+          "program_index": 1,
+          "measured_K": 304.8613992975288,
+          "reactor_K": 304.53440000215005,
+          "sensor_minus_reservoir_K": 9.245016668786775,
+          "sensor_minus_release_K": null,
+          "cold_W": 183.53618798666062,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 1.2006042249619022,
+          "measured_reactor_kg": 1.1871836994837157,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.49066980229295193,
+          "receiver_kg": 10.51230597466913,
+          "first_join_mass_margin_kg": 4.512305974669131,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 2,
+          "waste_kg": 9.030481917404451,
+          "transferred_to_receiver_kg": 16.805301302266532,
+          "origin_meter_kg": [
+            4.944537520932002e-33,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 4500.0,
+      "cold_reservoir_K": 295.1634827690737,
+      "evaporator_pressure_Pa": 20212.99689595069,
+      "condensing_pressure_Pa": 6638.734401510437,
+      "measured_evap_ppm": 1.5883472856511807,
+      "measured_evap_kg": 2.137908103158167,
+      "condensate_receiver_kg": 2.7680000343096878,
+      "bank_kg": 0.048599991398305085,
+      "measured_bank_K": 306.0338779017108,
+      "bank_minus_transfer_entry_K": -0.11612209828916775,
+      "bank_ppm": 1.9771011837492054,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.77921754950513,
+      "stock_headroom_kg": 19.020782450494863,
+      "recovery_trip": false,
+      "phase_last_transition_s": 3406.0,
+      "diverted": true,
+      "admitted_kg": 0.5591999976865575,
+      "accepted_origin_kg": [
+        0.5296311083569047,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 7.4097304926253855,
+        "whole_energy_J": 4.706540122628212
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "cip_drain",
+          "program_index": 1,
+          "measured_K": 304.21435960895286,
+          "reactor_K": 304.2295684163594,
+          "sensor_minus_reservoir_K": 9.050876839879152,
+          "sensor_minus_release_K": null,
+          "cold_W": 66.6603459960454,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 2.3298071802005893,
+          "measured_reactor_kg": 2.336887817186662,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.49529478628688683,
+          "receiver_kg": 10.42762415843696,
+          "first_join_mass_margin_kg": 4.427624158436959,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 2,
+          "waste_kg": 11.280317581254554,
+          "transferred_to_receiver_kg": 18.777143176909277,
+          "origin_meter_kg": [
+            1.431575531366314e-33,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "cip_drain",
+          "program_index": 1,
+          "measured_K": 303.9737400402758,
+          "reactor_K": 303.99329456317446,
+          "sensor_minus_reservoir_K": 8.81025727120209,
+          "sensor_minus_release_K": null,
+          "cold_W": 104.7793275837312,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 2.8150274787773797,
+          "measured_reactor_kg": 2.822462554266421,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.49066980229295193,
+          "receiver_kg": 9.205072805121015,
+          "first_join_mass_margin_kg": 3.2050728051210147,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 2,
+          "waste_kg": 10.860697287514332,
+          "transferred_to_receiver_kg": 16.80530130514827,
+          "origin_meter_kg": [
+            1.279595621496226e-32,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "second": 4570.0,
+      "cold_reservoir_K": 294.8784760617153,
+      "evaporator_pressure_Pa": 19996.647330760035,
+      "condensing_pressure_Pa": 6458.511620227536,
+      "measured_evap_ppm": 1.6404050944459154,
+      "measured_evap_kg": 2.0700689414986644,
+      "condensate_receiver_kg": 2.932800093415883,
+      "bank_kg": 0.048599991398305085,
+      "measured_bank_K": 306.0338779017108,
+      "bank_minus_transfer_entry_K": -0.11612209828916775,
+      "bank_ppm": 1.9771011837492054,
+      "bank_ppm_in_entry_range": true,
+      "measured_stock_kg": 80.77921756821996,
+      "stock_headroom_kg": 19.020782431780034,
+      "recovery_trip": false,
+      "phase_last_transition_s": 3406.0,
+      "diverted": true,
+      "admitted_kg": 0.5591999976865575,
+      "accepted_origin_kg": [
+        0.5296311083569047,
+        0.0
+      ],
+      "peak_abs_energy_J": {
+        "phase_energy_J": 7.4097304926253855,
+        "whole_energy_J": 4.855947531759739
+      },
+      "lanes": [
+        {
+          "lane": 1,
+          "phase": "wait",
+          "program_index": 2,
+          "measured_K": 304.8299514962528,
+          "reactor_K": 304.83488264138686,
+          "sensor_minus_reservoir_K": 9.951475434537542,
+          "sensor_minus_release_K": null,
+          "cold_W": 4.817389349471286,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 0.5841059446052784,
+          "measured_reactor_kg": 0.5841059446052791,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.49529478628688683,
+          "receiver_kg": 9.298880972079544,
+          "first_join_mass_margin_kg": 3.2988809720795444,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 3,
+          "waste_kg": 13.02602224547828,
+          "transferred_to_receiver_kg": 18.77714317938713,
+          "origin_meter_kg": [
+            1.4315755826994007e-33,
+            0.0
+          ]
+        },
+        {
+          "lane": 2,
+          "phase": "wait",
+          "program_index": 2,
+          "measured_K": 304.7331870045126,
+          "reactor_K": 304.73899309015934,
+          "sensor_minus_reservoir_K": 9.85471094279734,
+          "sensor_minus_release_K": null,
+          "cold_W": 5.900941159097826,
+          "cold_kg_s": 0.0,
+          "reactor_kg": 0.586663868712337,
+          "measured_reactor_kg": 0.5867175525319079,
+          "above_release_heel_kg": null,
+          "buffer_kg": 0.49066980229295193,
+          "receiver_kg": 8.078745788815642,
+          "first_join_mass_margin_kg": 2.0787457888156418,
+          "first_join_blockers": [],
+          "completed_releases": 1,
+          "closed_rinses": 3,
+          "waste_kg": 13.089065710519748,
+          "transferred_to_receiver_kg": 16.805301307621143,
+          "origin_meter_kg": [
+            1.2795956926179772e-32,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "registered_limits": {
+    "release_K": 309.15,
+    "join_each_kg": 6.0,
+    "join_by_s": 4000.0,
+    "energy_J": 2,
+    "second_charge_earliest_s": [
+      6000,
+      6060
+    ],
+    "transfer_entry_bank_K": 306.15,
+    "evap_thresholds_ppm": [
+      2.085,
+      2.015
+    ],
+    "return_max_K": 309.15,
+    "phase_ppm": [
+      1.95,
+      2.1
+    ]
+  },
+  "source_prefixes": {
+    "native.csv": {
+      "sha256": "27c2999fa00d3ec8a8c1f44b06b60436c64ea5c5d1daffa94d34296d099ec8df",
+      "bytes": 339829415
+    },
+    "progress.jsonl": {
+      "sha256": "3a77b95846cf84105b209b45ecc52e017632e9b791cc6ae5f1a9e0cf5712cb92",
+      "bytes": 81846
+    }
+  },
+  "registration_sha256": "562c88441021ff0f04546acd77a5f1f9235751502e199104fe6a7c99106551c1",
+  "reader_sha256": "a467d30b37388e9df5b338fcc0196be13d4d8779f1f4c288b0ae07cec22454d5",
+  "progress_helpers_sha256": "68bf42d80d120d1b1aeb91a522ecf3a064a7a8c40222a620f922b2d787155123",
+  "recipe_sha256": "59ec956f027002703b854f9a7f518f39425520b8fd807950d7664ef0a89b3f99",
+  "balance_sha256": "40d8a479b20ed81a0bb9cd8f65011f215f2d9f0fbb0de73e3e1c806635209033",
+  "scope": "Pre-scan measurements and replayed eligibility only. No owner or phase-scan audit, confirmed stand action, forecast, terminal, dry or shipment credit.",
+  "verified": false,
+  "admitted": false,
+  "eligible": false,
+  "formal_rank": null,
+  "physical_body": false,
+  "customer_release": false,
+  "whole_testbed_qualified": false
+}

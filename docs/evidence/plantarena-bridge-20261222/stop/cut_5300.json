@@ -1,0 +1,24 @@
+{
+  "intervals": 5300,
+  "frames": 63600,
+  "time_s": 530.0,
+  "attempts": {},
+  "failures": {
+    "plant01": {
+      "error": "NameError",
+      "message": "name 'struct' is not defined"
+    },
+    "plant02": {
+      "error": "NameError",
+      "message": "name 'struct' is not defined"
+    }
+  },
+  "protocol": "ecc93ac3489c01987c553f5fa3497301b682e6a818a7e21ed27abbbac4467e3b",
+  "reader": "5af14c3349d7e7d59367e0a761a3f9a9eeff3d6bdf7b912c53a89ae08533a663",
+  "compatible_prefix_verified": false,
+  "whole_testbed_qualified": false,
+  "customer_release": false,
+  "assay": false,
+  "formal_rank": null,
+  "complete_campaign": false
+}

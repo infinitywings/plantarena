@@ -1,0 +1,296 @@
+{
+  "scope": "Read-only numerical diagnostic using plant02 before the isolated dwell trial. No simulation, no correction, no sensor substitution, no new physical evidence.",
+  "inputs": {
+    "registration": "e4b97d2f321f4644e4b260bb93a87672a3ce8a89c3f37a0ea7639e3d00aa8dfc",
+    "actuator": "7cff3e2d9c5e1a837a21c3718b3b89de7608cd18117d7d59cfec65150e1bd6b7",
+    "prefix_sha256": "66981aa2c2864ceec32640db644053cd77ecf9cf076876b18d9536cf9fe426cc",
+    "plant_manifest": "10823eb5f8a8bc2c5db2234abdd6440f642722cbf782a56d75b633edac1359ef",
+    "frame_action_chain_sha256": "c54c601718d690add7c8071925f43ebc3362ebb9a26fc0855863e97c29dbab36",
+    "order": "frame 0, then frame n followed by its pre-step force record for n=1..69600"
+  },
+  "measured": {
+    "first": 3552,
+    "last": 69600,
+    "endpoints": 66049,
+    "unique_pose_velocity_mass_target_count": 1,
+    "unique_post_clearance_force_count": 1,
+    "y_m": -1.0199962854385376,
+    "anchor_m": -1.0199999809265137,
+    "initial_v_m_s": -0.00013042899081483483,
+    "offset_m": 3.6954879760742188e-06,
+    "ulp_m": 1.1920928955078125e-07,
+    "offset_ulps": 31.0,
+    "force_N": 5.142452089157423e-11,
+    "mass_kg": 0.14000000059604645,
+    "step_displacement_at_reported_speed_m": -1.0869082567902902e-06,
+    "reconstructed_signed_drift_m": -0.0717881165444851,
+    "zero_force_speed_m_s": -0.0001304289873908548,
+    "substep_speed_floor_32_m_s": 0.0002288818359375,
+    "motion_criterion_m": 0.002,
+    "peak_step_gap_criterion_m_s": 0.005
+  },
+  "observations": {
+    "method": "Compute N binary32 additions of v_right/(120*N) from the stored left Y using N additions for each candidate N. Compare final Y to the next stored pose. No fitted scale or clock replacement.",
+    "substeps": {
+      "1": {
+        "matched_3720": 30,
+        "matched_600_in_travel_windows": 18,
+        "max_error_m": 1.9073486328125e-06
+      },
+      "2": {
+        "matched_3720": 49,
+        "matched_600_in_travel_windows": 37,
+        "max_error_m": 1.9073486328125e-06
+      },
+      "4": {
+        "matched_3720": 90,
+        "matched_600_in_travel_windows": 78,
+        "max_error_m": 1.9073486328125e-06
+      },
+      "8": {
+        "matched_3720": 149,
+        "matched_600_in_travel_windows": 137,
+        "max_error_m": 1.9073486328125e-06
+      },
+      "16": {
+        "matched_3720": 2104,
+        "matched_600_in_travel_windows": 292,
+        "max_error_m": 1.9073486328125e-06
+      },
+      "24": {
+        "matched_3720": 3319,
+        "matched_600_in_travel_windows": 199,
+        "max_error_m": 2.86102294921875e-06
+      },
+      "31": {
+        "matched_3720": 3205,
+        "matched_600_in_travel_windows": 85,
+        "max_error_m": 3.2186508178710938e-06
+      },
+      "32": {
+        "matched_3720": 3720,
+        "matched_600_in_travel_windows": 600,
+        "max_error_m": 0.0
+      },
+      "33": {
+        "matched_3720": 3204,
+        "matched_600_in_travel_windows": 84,
+        "max_error_m": 3.814697265625e-06
+      },
+      "40": {
+        "matched_3720": 3301,
+        "matched_600_in_travel_windows": 181,
+        "max_error_m": 3.814697265625e-06
+      },
+      "64": {
+        "matched_3720": 3446,
+        "matched_600_in_travel_windows": 326,
+        "max_error_m": 3.814697265625e-06
+      }
+    }
+  },
+  "prediction": {
+    "method": "Open numerical transcription. Start only from frame 0 and the recorded masses and targets. With f32 rounding after each operation, v_next=f32(v+f32(f32(F*f32(1/m))*f32(1/120))). Make 32 separately rounded additions y=f32(y+v_next/3840). Use exact registered force request law and hold the input after end of the frozen prefix. No contact, friction, solver correction or external acceleration in this calculation.",
+    "control": {
+      "first_different_y_frame": null,
+      "count_different_positions": 0,
+      "peak_position_delta_m": 0.0,
+      "peak_velocity_delta_m_s": 7.275957614183426e-12,
+      "peak_step_gap_m_s": 0.00022449088282883167,
+      "band_transitions": [],
+      "samples": {
+        "231": {
+          "v_m_s": 0.0004773152177222073,
+          "position_error_m": -9.08970832824707e-06,
+          "request_N": -0.0030976315028965473
+        },
+        "232": {
+          "v_m_s": 0.00033525339676998556,
+          "position_error_m": -7.18235969543457e-06,
+          "request_N": -0.002045690082013607
+        },
+        "252": {
+          "v_m_s": 5.1540486310841516e-05,
+          "position_error_m": -1.4603137969970703e-06,
+          "request_N": 8.391749101166468e-12
+        },
+        "2052": {
+          "v_m_s": 5.1540486310841516e-05,
+          "position_error_m": -1.4603137969970703e-06,
+          "request_N": 2.1958233842322983e-11
+        },
+        "2364": {
+          "v_m_s": -0.0004525897675193846,
+          "position_error_m": 7.510185241699219e-06,
+          "request_N": 0.007492474280297756
+        },
+        "2365": {
+          "v_m_s": -0.0003103399940300733,
+          "position_error_m": 3.6954879760742188e-06,
+          "request_N": 0.006413907743990421
+        },
+        "2376": {
+          "v_m_s": -0.0001304290199186653,
+          "position_error_m": 3.6954879760742188e-06,
+          "request_N": 4.098870132196453e-09
+        },
+        "2412": {
+          "v_m_s": -0.00013042899081483483,
+          "position_error_m": 3.6954879760742188e-06,
+          "request_N": 1.171105851183185e-10
+        },
+        "3540": {
+          "v_m_s": -0.00013042899081483483,
+          "position_error_m": 3.6954879760742188e-06,
+          "request_N": 5.166808647594223e-11
+        },
+        "3552": {
+          "v_m_s": -0.00013042899081483483,
+          "position_error_m": 3.6954879760742188e-06,
+          "request_N": 5.142452089157423e-11
+        },
+        "3720": {
+          "v_m_s": -0.00013042899081483483,
+          "position_error_m": 3.6954879760742188e-06,
+          "request_N": 5.142452089157423e-11
+        }
+      }
+    },
+    "band": {
+      "first_different_y_frame": 232,
+      "count_different_positions": 3180,
+      "peak_position_delta_m": 7.62939453125e-06,
+      "peak_velocity_delta_m_s": 0.0002751717693172395,
+      "peak_step_gap_m_s": 0.00022449088282883167,
+      "band_transitions": [
+        [
+          1,
+          true
+        ],
+        [
+          13,
+          false
+        ],
+        [
+          232,
+          true
+        ],
+        [
+          2053,
+          false
+        ],
+        [
+          2365,
+          true
+        ]
+      ],
+      "samples": {
+        "231": {
+          "v_m_s": 0.0004773152177222073,
+          "position_error_m": -9.08970832824707e-06,
+          "request_N": -0.0030976315028965473
+        },
+        "232": {
+          "v_m_s": 6.0081627452746034e-05,
+          "position_error_m": -9.08970832824707e-06,
+          "request_N": -0.006008163094520569
+        },
+        "252": {
+          "v_m_s": 5.990571848924913e-23,
+          "position_error_m": -9.08970832824707e-06,
+          "request_N": -5.990573666460439e-21
+        },
+        "2052": {
+          "v_m_s": 0.0,
+          "position_error_m": -9.08970832824707e-06,
+          "request_N": -0.0
+        },
+        "2364": {
+          "v_m_s": -0.0004525897675193846,
+          "position_error_m": 7.510185241699219e-06,
+          "request_N": 0.007492474280297756
+        },
+        "2365": {
+          "v_m_s": -0.00014065048890188336,
+          "position_error_m": 7.510185241699219e-06,
+          "request_N": 0.014065047726035118
+        },
+        "2376": {
+          "v_m_s": -3.6723363239232754e-10,
+          "position_error_m": 7.510185241699219e-06,
+          "request_N": 3.672336390536657e-08
+        },
+        "2412": {
+          "v_m_s": -1.9618032784963647e-28,
+          "position_error_m": 7.510185241699219e-06,
+          "request_N": 1.9618032399777658e-26
+        },
+        "3540": {
+          "v_m_s": 0.0,
+          "position_error_m": 7.510185241699219e-06,
+          "request_N": -0.0
+        },
+        "3552": {
+          "v_m_s": 0.0,
+          "position_error_m": 7.510185241699219e-06,
+          "request_N": -0.0
+        },
+        "3720": {
+          "v_m_s": 0.0,
+          "position_error_m": 7.510185241699219e-06,
+          "request_N": -0.0
+        }
+      }
+    },
+    "held_model": "At a held endpoint inside the band, K=0, D=100. In exact arithmetic v_next=a*v with a=m/(m+D*h). For any N, h*sum(abs(v_next)) <= h*abs(v0)*a/(1-a). Trapezoidal bound adds at most h*abs(v0)/2. This uses the actual recorded point velocity as a stress initial condition.",
+    "alpha": 0.1438356169626511,
+    "right_zero_disturbance_bound_m": 1.8260058791818612e-07,
+    "trapezoid_zero_disturbance_bound_m": 7.260547163133313e-07,
+    "conditional_absolute_external_impulse_budget_N_s": 0.02875668013972326,
+    "bias_model": "For a fixed quantized pose with post-request external force f, v_next=a*v+h*f/m. The stationary speed is f/(100*a). The tabulated persistent bounds subtract the full zero-input transient. No external bias is inferred from the evidence. Conditions are not valid if the body leaves the deadband, the target changes, a new contact occurs or the heel changes.",
+    "durations": {
+      "registered_component": {
+        "parked_s": 120.0,
+        "post_clearance_steps": 14400,
+        "constant_pose_mean_bias_limit_m_s": 1.6666666666666667e-05,
+        "continued_recorded_bias_absolute_drift_m": 0.01565147889778018,
+        "bound_persistent_external_force_N": 0.00023963900116436048,
+        "example_40uN_bias_asymptotic_drift_m": 0.00033371428449786443
+      },
+      "closed_joint_horizon_reference": {
+        "parked_s": 649.6,
+        "post_clearance_steps": 77952,
+        "constant_pose_mean_bias_limit_m_s": 3.0788177339901475e-06,
+        "continued_recorded_bias_absolute_drift_m": 0.0847266724333167,
+        "bound_persistent_external_force_N": 4.426828839243113e-05,
+        "example_40uN_bias_asymptotic_drift_m": 0.001806506660081773
+      },
+      "two_order_cap": {
+        "parked_s": 870.4,
+        "post_clearance_steps": 104448,
+        "constant_pose_mean_bias_limit_m_s": 2.297794117647059e-06,
+        "continued_recorded_bias_absolute_drift_m": 0.11352539360523224,
+        "bound_persistent_external_force_N": 3.303846523405706e-05,
+        "example_40uN_bias_asymptotic_drift_m": 0.002420540943557843
+      },
+      "extended_cap": {
+        "parked_s": 10770.4,
+        "post_clearance_steps": 1292448,
+        "constant_pose_mean_bias_limit_m_s": 1.8569412463789646e-07,
+        "continued_recorded_bias_absolute_drift_m": 1.4047724026720971,
+        "bound_persistent_external_force_N": 2.6699732730189466e-06,
+        "example_40uN_bias_asymptotic_drift_m": 0.029951969414631657
+      }
+    }
+  },
+  "passive_review": {
+    "feasible": "A separate endpoint-position diagnostic may report net travel using consecutive Y differences with no state writes. Under the assumption of nearest binary32 rounding of latent endpoint positions the net endpoint measurement uncertainty is at most one ULP. It cannot identify intersample motion and cannot certify the frozen independent velocity criterion. Keep every observed velocity, every signed prefix disagreement and the original failed result.",
+    "not_permitted": "Do not clamp small solver velocities, zero post-home rows, change the rail origin, rescale time or replace signed integration with a position-derived speed in the original acceptance test."
+  },
+  "test": {
+    "scope": "Only if the isolated matched baseline reproduces failure and the candidate passes. Repeat the band arm in the full TGS production scene using the unchanged production command schedule, 20 g heel and full measured feedback.",
+    "criterion": "At every post-clearance sample through the existing physical run horizon, require a held zero target, valid seat and force reconstruction, and both maximum prefix errors <=2 mm using unmodified sensor velocities. Recompute held mean bias and detect unobserved load or contact changes. If claiming the full 900 s bound, demonstrate a separate continuous fixed-target run of 104448 steps (870.4 s) after frame 3552 without resets. A 120 s pass only is inconclusive. Any prefix breach falsifies the long-horizon claim. Preserve failed and unobserved intervals."
+  },
+  "formal_rank": null,
+  "physical_gate_passed": false
+}

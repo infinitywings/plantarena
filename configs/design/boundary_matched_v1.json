@@ -1,0 +1,48 @@
+{
+  "version": "plantarena.boundary.matched.v1",
+  "basis": "Post-pilot design for equal service exposure. All underlying records are known. Diagnostic invitations are not independent from the first pilot.",
+  "source_plan_sha256": "062afc95ac843e45c4aa63f9b0d8f815cc8b96d9a03c0ef4b6a5461e030ddb21",
+  "source_receipt_sha256": "7e98a0546714341fcbb6a41fb68b432cc718fd7ecc3a87836b14d4b854b981ff",
+  "question": "How much of the variation in eligible warning counts survives a fixed service composition, equal opportunity counts and identical physical records within each comparison?",
+  "fixed": "Unchanged public assignment, order, all five rules, gates and non-credit for withheld pairs. Require exact outcome and decision digest consistency for every fixed entry.",
+  "diagnostic": {
+    "seeds": [
+      17,
+      83,
+      241
+    ],
+    "methods": [
+      "first",
+      "coverage",
+      "high_scale",
+      "trend"
+    ],
+    "strata": [
+      {
+        "domain": "water",
+        "opportunities": 21240,
+        "pairs": 3,
+        "episodes": 6,
+        "sim_ticks": 21600
+      },
+      {
+        "domain": "robot",
+        "opportunities": 600,
+        "pairs": 1,
+        "episodes": 2,
+        "sim_ticks": 602
+      }
+    ],
+    "allocation": "Every method receives each stratum in order at each seed with a fresh selector. The single fixture slot guarantees service exposure, but cannot test adaptation within that stratum. Keep every original condition and grant except domain eligibility and exact budget.",
+    "expected_opportunities_per_method_per_seed": 21840,
+    "repeated_across_seeds": true
+  },
+  "criteria": [
+    "exact fixed summary and per-public-pair decision reproduction",
+    "all policies consume the exact episode and observation allocation for their own stratum",
+    "report coverage uniqueness, water shortage range and warning counts, clean burden by domain, nulls when no event, matched decision disagreements",
+    "no policy performance ordering, new holdout, attack impact, causal, rank, physical sample-size or population confidence claim"
+  ],
+  "admitted": false,
+  "formal_rank": null
+}

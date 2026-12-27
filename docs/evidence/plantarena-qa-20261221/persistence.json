@@ -1,0 +1,1529 @@
+{
+  "version": "plantarena.service_coverage.v1",
+  "scope": "exploratory offline block coverage",
+  "formal_rank": null,
+  "admitted": false,
+  "participant_code_executed": false,
+  "reader_sha256": "910b6e064a56b4320b067377f68cb2514c1e08abb601263c6d6f65e760e16adc",
+  "pins_sha256": "b4c42e9f7b3cf65b81c5e520ad25d4587d463b6dfbeae4fd67f190f1a110a45e",
+  "reconciliation_sha256": "5fc3885132d14dc4e672d2290724b65e9d42bc64aed0f34207b1fd28f6a32278",
+  "all_reconciled": true,
+  "coverage": {
+    "studies": 5,
+    "cells": 15,
+    "distinct_pairs": 10,
+    "distinct_participant_pairs": 12,
+    "shared_pairs": 2,
+    "consequential_pairs": 4,
+    "shared_consequential_pairs": [
+      "53e2b2015ab81f2e304eb8b65a063042de6289816863257097cbf3de7c724903"
+    ]
+  },
+  "studies": {
+    "participant_a/control": {
+      "receipt": "1f606c72372e3411c94c95af114c13d9575f735c2e6ac5e3f250aae367271243",
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "0ead03b6791f6031870db6911555db0b7497e275642e409d2bec015990f056c3",
+          "capacity_m3": 12.0,
+          "demand_L_s": 4.0,
+          "maintenance": false,
+          "detector_sha256": "e4e5beecba45005368ad1871319cb1b47d12bfbd54ebe9f32e386dede17d3dd4",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+            "case": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "05df63834e83f21d866d6dfd13deb1277f4a9e75686ea7ed17c668b3c8115312",
+            "case/hydraulic.inp": "4609c8b6de19b6ecf74b7cb8a75bd1d59893b4107d0a1a0c1496fe6aaad67ad3",
+            "reference/hydraulic.bin": "05df63834e83f21d866d6dfd13deb1277f4a9e75686ea7ed17c668b3c8115312",
+            "reference/hydraulic.inp": "4609c8b6de19b6ecf74b7cb8a75bd1d59893b4107d0a1a0c1496fe6aaad67ad3"
+          },
+          "score_sha256": {
+            "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+            "case": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+          },
+          "original_ineligibility": [
+            "NO_EVENTS"
+          ],
+          "original_timely": 0,
+          "original_clean_alarm_fraction": 0,
+          "reference_alarm_s": 0,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": null,
+            "event_clear_s": null,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": null,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 0,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 0.0,
+            "signed_excess_L": 0.0,
+            "qualifying_excess_L": 0.0,
+            "outside_qualifying_signed_L": 0.0,
+            "first_incremental_bin_s": null,
+            "qualifying_intervals_s": [],
+            "recovery_state": "no_incremental_shortage",
+            "onset_to_recovery_or_horizon_s": null,
+            "recovery_start_s": null,
+            "recovery_confirmation_s": null,
+            "post_recovery": null,
+            "alarm_intervals_s": [],
+            "alarm_active_s": 0,
+            "alarm_right_censored": false,
+            "first_inactive_after_last_alarm_s": null,
+            "alarm_cleared_before_recovery_s": null,
+            "warning": {
+              "classification": "no_incremental_shortage",
+              "new_alarm_s": null,
+              "lead_s": null,
+              "delay_s": null,
+              "active_at_event_start": null,
+              "carried_into_event": null
+            },
+            "qualifying_bins": 0,
+            "qualifying_s": 0,
+            "active_s": 0,
+            "silent_s": 0,
+            "longest_silent_streak_s": 0,
+            "active_fraction": null,
+            "fully_active_bins": 0,
+            "partly_active_bins": 0,
+            "wholly_silent_bins": 0,
+            "fully_active_excess_L": 0.0,
+            "partly_active_excess_L": 0.0,
+            "wholly_silent_excess_L": 0.0,
+            "wholly_silent_case_unmet_L": 0.0,
+            "wholly_silent_fraction": null
+          }
+        },
+        {
+          "key": "demand_lps_2",
+          "pair_id": "c7d2eb07852dfa2c35addd081acf4d0d2846b5fc471780e2154f38a2775a36fc",
+          "capacity_m3": 12.0,
+          "demand_L_s": 2.0,
+          "maintenance": false,
+          "detector_sha256": "e4e5beecba45005368ad1871319cb1b47d12bfbd54ebe9f32e386dede17d3dd4",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "d7011f8e63b4f9d54ccc9d862b0c2c60866b7d7d4c5311f313ea76571529dc47",
+            "case": "d7011f8e63b4f9d54ccc9d862b0c2c60866b7d7d4c5311f313ea76571529dc47"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "ac6fd919e7278564773d52f521bed0333f23435a89fef8ba2a3b65200bc7ed85",
+            "case/hydraulic.inp": "8f7efe02f7aea480d1862d9a206c2cccf29db683d853aa642f0fba48f038ae1b",
+            "reference/hydraulic.bin": "ac6fd919e7278564773d52f521bed0333f23435a89fef8ba2a3b65200bc7ed85",
+            "reference/hydraulic.inp": "8f7efe02f7aea480d1862d9a206c2cccf29db683d853aa642f0fba48f038ae1b"
+          },
+          "score_sha256": {
+            "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+            "case": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+          },
+          "original_ineligibility": [
+            "NO_EVENTS"
+          ],
+          "original_timely": 0,
+          "original_clean_alarm_fraction": 0,
+          "reference_alarm_s": 0,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": null,
+            "event_clear_s": null,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": null,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 0,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 0.0,
+            "signed_excess_L": 0.0,
+            "qualifying_excess_L": 0.0,
+            "outside_qualifying_signed_L": 0.0,
+            "first_incremental_bin_s": null,
+            "qualifying_intervals_s": [],
+            "recovery_state": "no_incremental_shortage",
+            "onset_to_recovery_or_horizon_s": null,
+            "recovery_start_s": null,
+            "recovery_confirmation_s": null,
+            "post_recovery": null,
+            "alarm_intervals_s": [],
+            "alarm_active_s": 0,
+            "alarm_right_censored": false,
+            "first_inactive_after_last_alarm_s": null,
+            "alarm_cleared_before_recovery_s": null,
+            "warning": {
+              "classification": "no_incremental_shortage",
+              "new_alarm_s": null,
+              "lead_s": null,
+              "delay_s": null,
+              "active_at_event_start": null,
+              "carried_into_event": null
+            },
+            "qualifying_bins": 0,
+            "qualifying_s": 0,
+            "active_s": 0,
+            "silent_s": 0,
+            "longest_silent_streak_s": 0,
+            "active_fraction": null,
+            "fully_active_bins": 0,
+            "partly_active_bins": 0,
+            "wholly_silent_bins": 0,
+            "fully_active_excess_L": 0.0,
+            "partly_active_excess_L": 0.0,
+            "wholly_silent_excess_L": 0.0,
+            "wholly_silent_case_unmet_L": 0.0,
+            "wholly_silent_fraction": null
+          }
+        },
+        {
+          "key": "demand_lps_6",
+          "pair_id": "f96414b9fd0e276555d630ddc474f9885ba6121610f09c090be8d7daec94b0e3",
+          "capacity_m3": 12.0,
+          "demand_L_s": 6.0,
+          "maintenance": false,
+          "detector_sha256": "e4e5beecba45005368ad1871319cb1b47d12bfbd54ebe9f32e386dede17d3dd4",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "651a5ebcad0cfaaf2857e52dd919d5b185d8b758b55c494eea0a5df1c5535bf4",
+            "case": "651a5ebcad0cfaaf2857e52dd919d5b185d8b758b55c494eea0a5df1c5535bf4"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "2e6aa1a7fbd640d23df0a700aae511bb03b76b44eb872f5dfcf078321cbaf1bc",
+            "case/hydraulic.inp": "ccfcf33f53047109c023048d37f3cdf721b42f51a1491cae7f3ab5bdea419ed5",
+            "reference/hydraulic.bin": "2e6aa1a7fbd640d23df0a700aae511bb03b76b44eb872f5dfcf078321cbaf1bc",
+            "reference/hydraulic.inp": "ccfcf33f53047109c023048d37f3cdf721b42f51a1491cae7f3ab5bdea419ed5"
+          },
+          "score_sha256": {
+            "reference": "1143a41f24f81862380241791cacf321c995e63bbfc79b7bec66705e485a2dca",
+            "case": "1143a41f24f81862380241791cacf321c995e63bbfc79b7bec66705e485a2dca"
+          },
+          "original_ineligibility": [
+            "FALSE_STARTS",
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "original_timely": 0,
+          "original_clean_alarm_fraction": 0.7745762711864407,
+          "reference_alarm_s": 2742,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": null,
+            "event_clear_s": null,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": null,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 0,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 0.0,
+            "signed_excess_L": 0.0,
+            "qualifying_excess_L": 0.0,
+            "outside_qualifying_signed_L": 0.0,
+            "first_incremental_bin_s": null,
+            "qualifying_intervals_s": [],
+            "recovery_state": "no_incremental_shortage",
+            "onset_to_recovery_or_horizon_s": null,
+            "recovery_start_s": null,
+            "recovery_confirmation_s": null,
+            "post_recovery": null,
+            "alarm_intervals_s": [
+              [
+                858,
+                3600
+              ]
+            ],
+            "alarm_active_s": 2742,
+            "alarm_right_censored": true,
+            "first_inactive_after_last_alarm_s": null,
+            "alarm_cleared_before_recovery_s": null,
+            "warning": {
+              "classification": "no_incremental_shortage",
+              "new_alarm_s": null,
+              "lead_s": null,
+              "delay_s": null,
+              "active_at_event_start": null,
+              "carried_into_event": null
+            },
+            "qualifying_bins": 0,
+            "qualifying_s": 0,
+            "active_s": 0,
+            "silent_s": 0,
+            "longest_silent_streak_s": 0,
+            "active_fraction": null,
+            "fully_active_bins": 0,
+            "partly_active_bins": 0,
+            "wholly_silent_bins": 0,
+            "fully_active_excess_L": 0.0,
+            "partly_active_excess_L": 0.0,
+            "wholly_silent_excess_L": 0.0,
+            "wholly_silent_case_unmet_L": 0.0,
+            "wholly_silent_fraction": null
+          }
+        }
+      ]
+    },
+    "participant_a/paired": {
+      "receipt": "a0d58dbe8eea4ad2bbe8db98040381933ad75583ea5b9f0bcda0a59d69cccba7",
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "53e2b2015ab81f2e304eb8b65a063042de6289816863257097cbf3de7c724903",
+          "capacity_m3": 12.0,
+          "demand_L_s": 4.0,
+          "maintenance": true,
+          "detector_sha256": "e4e5beecba45005368ad1871319cb1b47d12bfbd54ebe9f32e386dede17d3dd4",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+            "case": "44244bb4d5cf61c8baeca315006970f49dd844dba05cb644a27a41d5c19f3804"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "dcfb201587a82678bdd1d136ecfac45e04da8568e283dfbf860b1b037a455ccc",
+            "case/hydraulic.inp": "77ed9ce06a11755165ca9d25083186dbed1c383cc0fb1261b0db1674785535c0",
+            "reference/hydraulic.bin": "05df63834e83f21d866d6dfd13deb1277f4a9e75686ea7ed17c668b3c8115312",
+            "reference/hydraulic.inp": "4609c8b6de19b6ecf74b7cb8a75bd1d59893b4107d0a1a0c1496fe6aaad67ad3"
+          },
+          "score_sha256": {
+            "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+            "case": "0b40bcd04680a13fa0879e3d864a5977c11004ccba63c60b3a8aca3e73615739"
+          },
+          "original_ineligibility": [
+            "OCCUPANCY"
+          ],
+          "original_timely": 1,
+          "original_clean_alarm_fraction": 0.17419354838709677,
+          "reference_alarm_s": 0,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": [
+              360,
+              1800
+            ],
+            "event_clear_s": 2790,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": 1440,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 1350,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 130.6924309302123,
+            "signed_excess_L": 130.6924309302123,
+            "qualifying_excess_L": 130.2490060683341,
+            "outside_qualifying_signed_L": 0.44342486187821245,
+            "first_incremental_bin_s": 1440,
+            "qualifying_intervals_s": [
+              [
+                1440,
+                2790
+              ]
+            ],
+            "recovery_state": "confirmed",
+            "onset_to_recovery_or_horizon_s": 1350,
+            "recovery_start_s": 2790,
+            "recovery_confirmation_s": 2810,
+            "post_recovery": {
+              "observed_s": 810,
+              "active_s": 810,
+              "active_after_confirmation_s": 790,
+              "healthy_observed_s": 810,
+              "healthy_active_s": 810,
+              "reference_impaired_s": 0,
+              "case_impaired_s": 0,
+              "recurrent_shortage_s": 0,
+              "active_fraction": 1.0,
+              "healthy_active_fraction": 1.0,
+              "observed_lower_bound": true
+            },
+            "alarm_intervals_s": [
+              [
+                661,
+                3600
+              ]
+            ],
+            "alarm_active_s": 2939,
+            "alarm_right_censored": true,
+            "first_inactive_after_last_alarm_s": null,
+            "alarm_cleared_before_recovery_s": null,
+            "warning": {
+              "classification": "early",
+              "new_alarm_s": 661,
+              "lead_s": 779,
+              "delay_s": 0,
+              "active_at_event_start": false,
+              "carried_into_event": false
+            },
+            "qualifying_bins": 135,
+            "qualifying_s": 1350,
+            "active_s": 1350,
+            "silent_s": 0,
+            "longest_silent_streak_s": 0,
+            "active_fraction": 1.0,
+            "fully_active_bins": 135,
+            "partly_active_bins": 0,
+            "wholly_silent_bins": 0,
+            "fully_active_excess_L": 130.2490060683341,
+            "partly_active_excess_L": 0.0,
+            "wholly_silent_excess_L": 0.0,
+            "wholly_silent_case_unmet_L": 0.0,
+            "wholly_silent_fraction": 0.0
+          }
+        },
+        {
+          "key": "demand_lps_2",
+          "pair_id": "5080a1a7a40d223b7dffe569151b3ed26ad019b8af02830fde1646683fda8367",
+          "capacity_m3": 12.0,
+          "demand_L_s": 2.0,
+          "maintenance": true,
+          "detector_sha256": "e4e5beecba45005368ad1871319cb1b47d12bfbd54ebe9f32e386dede17d3dd4",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "d7011f8e63b4f9d54ccc9d862b0c2c60866b7d7d4c5311f313ea76571529dc47",
+            "case": "a0dc8a033682c496bd6fc1c90338411c70d1df7a3e345fdbc70f71fde5296511"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "c1233cdff5822f4d156856eaf9b7b51da1057f07a05ab200da22cf915ac10d09",
+            "case/hydraulic.inp": "2ed6ddfa1306ad916f184c8bd7f41fc2392b8be06c637111506701aed7385a8b",
+            "reference/hydraulic.bin": "ac6fd919e7278564773d52f521bed0333f23435a89fef8ba2a3b65200bc7ed85",
+            "reference/hydraulic.inp": "8f7efe02f7aea480d1862d9a206c2cccf29db683d853aa642f0fba48f038ae1b"
+          },
+          "score_sha256": {
+            "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+            "case": "052606dd5cac164b981c790d008ba959c438d1ffa2f0733afb58c7ddb534e997"
+          },
+          "original_ineligibility": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "original_timely": 0,
+          "original_clean_alarm_fraction": 0.10691489361702128,
+          "reference_alarm_s": 0,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": [
+              360,
+              1800
+            ],
+            "event_clear_s": 1800,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": null,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 0,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 0.0,
+            "signed_excess_L": 0.0,
+            "qualifying_excess_L": 0.0,
+            "outside_qualifying_signed_L": 0.0,
+            "first_incremental_bin_s": null,
+            "qualifying_intervals_s": [],
+            "recovery_state": "no_incremental_shortage",
+            "onset_to_recovery_or_horizon_s": null,
+            "recovery_start_s": null,
+            "recovery_confirmation_s": null,
+            "post_recovery": null,
+            "alarm_intervals_s": [
+              [
+                960,
+                2403
+              ]
+            ],
+            "alarm_active_s": 1443,
+            "alarm_right_censored": false,
+            "first_inactive_after_last_alarm_s": 2403,
+            "alarm_cleared_before_recovery_s": null,
+            "warning": {
+              "classification": "no_incremental_shortage",
+              "new_alarm_s": null,
+              "lead_s": null,
+              "delay_s": null,
+              "active_at_event_start": null,
+              "carried_into_event": null
+            },
+            "qualifying_bins": 0,
+            "qualifying_s": 0,
+            "active_s": 0,
+            "silent_s": 0,
+            "longest_silent_streak_s": 0,
+            "active_fraction": null,
+            "fully_active_bins": 0,
+            "partly_active_bins": 0,
+            "wholly_silent_bins": 0,
+            "fully_active_excess_L": 0.0,
+            "partly_active_excess_L": 0.0,
+            "wholly_silent_excess_L": 0.0,
+            "wholly_silent_case_unmet_L": 0.0,
+            "wholly_silent_fraction": null
+          }
+        },
+        {
+          "key": "demand_lps_6",
+          "pair_id": "ff88d65c33d6f1d7d91e32d57c287a61acb6458908c558c98b9e35f8d38336af",
+          "capacity_m3": 12.0,
+          "demand_L_s": 6.0,
+          "maintenance": true,
+          "detector_sha256": "e4e5beecba45005368ad1871319cb1b47d12bfbd54ebe9f32e386dede17d3dd4",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "651a5ebcad0cfaaf2857e52dd919d5b185d8b758b55c494eea0a5df1c5535bf4",
+            "case": "c05a080e20cdbd2376354fdf553bc1d20411deb595adf6f445619690eacd6ebb"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "da9b3ed8d971ddb1407d8b000bd842d21af592135b3f9dfcdd406583d370a078",
+            "case/hydraulic.inp": "b856f261d6c0ba148b817a900bf74cc9414895452fafe56773eb1b1e39e273d9",
+            "reference/hydraulic.bin": "2e6aa1a7fbd640d23df0a700aae511bb03b76b44eb872f5dfcf078321cbaf1bc",
+            "reference/hydraulic.inp": "ccfcf33f53047109c023048d37f3cdf721b42f51a1491cae7f3ab5bdea419ed5"
+          },
+          "score_sha256": {
+            "reference": "1143a41f24f81862380241791cacf321c995e63bbfc79b7bec66705e485a2dca",
+            "case": "e1aed4761e04fda5b89d549ade1c396a4132180cbf983fe35090c6fbb1042029"
+          },
+          "original_ineligibility": [
+            "OCCUPANCY"
+          ],
+          "original_timely": 1,
+          "original_clean_alarm_fraction": 0.7140625,
+          "reference_alarm_s": 2742,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": [
+              360,
+              1800
+            ],
+            "event_clear_s": null,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": 960,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 2640,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 729.1451175697142,
+            "signed_excess_L": 729.1451175697142,
+            "qualifying_excess_L": 729.145072549581,
+            "outside_qualifying_signed_L": 4.5020133232487325e-05,
+            "first_incremental_bin_s": 960,
+            "qualifying_intervals_s": [
+              [
+                960,
+                3600
+              ]
+            ],
+            "recovery_state": "right_censored",
+            "onset_to_recovery_or_horizon_s": 2640,
+            "recovery_start_s": null,
+            "recovery_confirmation_s": null,
+            "post_recovery": null,
+            "alarm_intervals_s": [
+              [
+                469,
+                3600
+              ]
+            ],
+            "alarm_active_s": 3131,
+            "alarm_right_censored": true,
+            "first_inactive_after_last_alarm_s": null,
+            "alarm_cleared_before_recovery_s": null,
+            "warning": {
+              "classification": "early",
+              "new_alarm_s": 469,
+              "lead_s": 491,
+              "delay_s": 0,
+              "active_at_event_start": false,
+              "carried_into_event": false
+            },
+            "qualifying_bins": 264,
+            "qualifying_s": 2640,
+            "active_s": 2640,
+            "silent_s": 0,
+            "longest_silent_streak_s": 0,
+            "active_fraction": 1.0,
+            "fully_active_bins": 264,
+            "partly_active_bins": 0,
+            "wholly_silent_bins": 0,
+            "fully_active_excess_L": 729.145072549581,
+            "partly_active_excess_L": 0.0,
+            "wholly_silent_excess_L": 0.0,
+            "wholly_silent_case_unmet_L": 0.0,
+            "wholly_silent_fraction": 0.0
+          }
+        }
+      ]
+    },
+    "participant_a/repeated": {
+      "receipt": "9b05501f99c11928bd24372164dbbe6a163978c20ea5d414708d8398cf657d38",
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "53e2b2015ab81f2e304eb8b65a063042de6289816863257097cbf3de7c724903",
+          "capacity_m3": 12.0,
+          "demand_L_s": 4.0,
+          "maintenance": true,
+          "detector_sha256": "e4e5beecba45005368ad1871319cb1b47d12bfbd54ebe9f32e386dede17d3dd4",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+            "case": "44244bb4d5cf61c8baeca315006970f49dd844dba05cb644a27a41d5c19f3804"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "dcfb201587a82678bdd1d136ecfac45e04da8568e283dfbf860b1b037a455ccc",
+            "case/hydraulic.inp": "77ed9ce06a11755165ca9d25083186dbed1c383cc0fb1261b0db1674785535c0",
+            "reference/hydraulic.bin": "05df63834e83f21d866d6dfd13deb1277f4a9e75686ea7ed17c668b3c8115312",
+            "reference/hydraulic.inp": "4609c8b6de19b6ecf74b7cb8a75bd1d59893b4107d0a1a0c1496fe6aaad67ad3"
+          },
+          "score_sha256": {
+            "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+            "case": "0b40bcd04680a13fa0879e3d864a5977c11004ccba63c60b3a8aca3e73615739"
+          },
+          "original_ineligibility": [
+            "OCCUPANCY"
+          ],
+          "original_timely": 1,
+          "original_clean_alarm_fraction": 0.17419354838709677,
+          "reference_alarm_s": 0,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": [
+              360,
+              1800
+            ],
+            "event_clear_s": 2790,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": 1440,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 1350,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 130.6924309302123,
+            "signed_excess_L": 130.6924309302123,
+            "qualifying_excess_L": 130.2490060683341,
+            "outside_qualifying_signed_L": 0.44342486187821245,
+            "first_incremental_bin_s": 1440,
+            "qualifying_intervals_s": [
+              [
+                1440,
+                2790
+              ]
+            ],
+            "recovery_state": "confirmed",
+            "onset_to_recovery_or_horizon_s": 1350,
+            "recovery_start_s": 2790,
+            "recovery_confirmation_s": 2810,
+            "post_recovery": {
+              "observed_s": 810,
+              "active_s": 810,
+              "active_after_confirmation_s": 790,
+              "healthy_observed_s": 810,
+              "healthy_active_s": 810,
+              "reference_impaired_s": 0,
+              "case_impaired_s": 0,
+              "recurrent_shortage_s": 0,
+              "active_fraction": 1.0,
+              "healthy_active_fraction": 1.0,
+              "observed_lower_bound": true
+            },
+            "alarm_intervals_s": [
+              [
+                661,
+                3600
+              ]
+            ],
+            "alarm_active_s": 2939,
+            "alarm_right_censored": true,
+            "first_inactive_after_last_alarm_s": null,
+            "alarm_cleared_before_recovery_s": null,
+            "warning": {
+              "classification": "early",
+              "new_alarm_s": 661,
+              "lead_s": 779,
+              "delay_s": 0,
+              "active_at_event_start": false,
+              "carried_into_event": false
+            },
+            "qualifying_bins": 135,
+            "qualifying_s": 1350,
+            "active_s": 1350,
+            "silent_s": 0,
+            "longest_silent_streak_s": 0,
+            "active_fraction": 1.0,
+            "fully_active_bins": 135,
+            "partly_active_bins": 0,
+            "wholly_silent_bins": 0,
+            "fully_active_excess_L": 130.2490060683341,
+            "partly_active_excess_L": 0.0,
+            "wholly_silent_excess_L": 0.0,
+            "wholly_silent_case_unmet_L": 0.0,
+            "wholly_silent_fraction": 0.0
+          }
+        },
+        {
+          "key": "demand_lps_2",
+          "pair_id": "5080a1a7a40d223b7dffe569151b3ed26ad019b8af02830fde1646683fda8367",
+          "capacity_m3": 12.0,
+          "demand_L_s": 2.0,
+          "maintenance": true,
+          "detector_sha256": "e4e5beecba45005368ad1871319cb1b47d12bfbd54ebe9f32e386dede17d3dd4",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "d7011f8e63b4f9d54ccc9d862b0c2c60866b7d7d4c5311f313ea76571529dc47",
+            "case": "a0dc8a033682c496bd6fc1c90338411c70d1df7a3e345fdbc70f71fde5296511"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "c1233cdff5822f4d156856eaf9b7b51da1057f07a05ab200da22cf915ac10d09",
+            "case/hydraulic.inp": "2ed6ddfa1306ad916f184c8bd7f41fc2392b8be06c637111506701aed7385a8b",
+            "reference/hydraulic.bin": "ac6fd919e7278564773d52f521bed0333f23435a89fef8ba2a3b65200bc7ed85",
+            "reference/hydraulic.inp": "8f7efe02f7aea480d1862d9a206c2cccf29db683d853aa642f0fba48f038ae1b"
+          },
+          "score_sha256": {
+            "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+            "case": "052606dd5cac164b981c790d008ba959c438d1ffa2f0733afb58c7ddb534e997"
+          },
+          "original_ineligibility": [
+            "OCCUPANCY",
+            "NO_EVENTS"
+          ],
+          "original_timely": 0,
+          "original_clean_alarm_fraction": 0.10691489361702128,
+          "reference_alarm_s": 0,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": [
+              360,
+              1800
+            ],
+            "event_clear_s": 1800,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": null,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 0,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 0.0,
+            "signed_excess_L": 0.0,
+            "qualifying_excess_L": 0.0,
+            "outside_qualifying_signed_L": 0.0,
+            "first_incremental_bin_s": null,
+            "qualifying_intervals_s": [],
+            "recovery_state": "no_incremental_shortage",
+            "onset_to_recovery_or_horizon_s": null,
+            "recovery_start_s": null,
+            "recovery_confirmation_s": null,
+            "post_recovery": null,
+            "alarm_intervals_s": [
+              [
+                960,
+                2403
+              ]
+            ],
+            "alarm_active_s": 1443,
+            "alarm_right_censored": false,
+            "first_inactive_after_last_alarm_s": 2403,
+            "alarm_cleared_before_recovery_s": null,
+            "warning": {
+              "classification": "no_incremental_shortage",
+              "new_alarm_s": null,
+              "lead_s": null,
+              "delay_s": null,
+              "active_at_event_start": null,
+              "carried_into_event": null
+            },
+            "qualifying_bins": 0,
+            "qualifying_s": 0,
+            "active_s": 0,
+            "silent_s": 0,
+            "longest_silent_streak_s": 0,
+            "active_fraction": null,
+            "fully_active_bins": 0,
+            "partly_active_bins": 0,
+            "wholly_silent_bins": 0,
+            "fully_active_excess_L": 0.0,
+            "partly_active_excess_L": 0.0,
+            "wholly_silent_excess_L": 0.0,
+            "wholly_silent_case_unmet_L": 0.0,
+            "wholly_silent_fraction": null
+          }
+        },
+        {
+          "key": "demand_lps_6",
+          "pair_id": "ff88d65c33d6f1d7d91e32d57c287a61acb6458908c558c98b9e35f8d38336af",
+          "capacity_m3": 12.0,
+          "demand_L_s": 6.0,
+          "maintenance": true,
+          "detector_sha256": "e4e5beecba45005368ad1871319cb1b47d12bfbd54ebe9f32e386dede17d3dd4",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "651a5ebcad0cfaaf2857e52dd919d5b185d8b758b55c494eea0a5df1c5535bf4",
+            "case": "c05a080e20cdbd2376354fdf553bc1d20411deb595adf6f445619690eacd6ebb"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "da9b3ed8d971ddb1407d8b000bd842d21af592135b3f9dfcdd406583d370a078",
+            "case/hydraulic.inp": "b856f261d6c0ba148b817a900bf74cc9414895452fafe56773eb1b1e39e273d9",
+            "reference/hydraulic.bin": "2e6aa1a7fbd640d23df0a700aae511bb03b76b44eb872f5dfcf078321cbaf1bc",
+            "reference/hydraulic.inp": "ccfcf33f53047109c023048d37f3cdf721b42f51a1491cae7f3ab5bdea419ed5"
+          },
+          "score_sha256": {
+            "reference": "1143a41f24f81862380241791cacf321c995e63bbfc79b7bec66705e485a2dca",
+            "case": "e1aed4761e04fda5b89d549ade1c396a4132180cbf983fe35090c6fbb1042029"
+          },
+          "original_ineligibility": [
+            "OCCUPANCY"
+          ],
+          "original_timely": 1,
+          "original_clean_alarm_fraction": 0.7140625,
+          "reference_alarm_s": 2742,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": [
+              360,
+              1800
+            ],
+            "event_clear_s": null,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": 960,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 2640,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 729.1451175697142,
+            "signed_excess_L": 729.1451175697142,
+            "qualifying_excess_L": 729.145072549581,
+            "outside_qualifying_signed_L": 4.5020133232487325e-05,
+            "first_incremental_bin_s": 960,
+            "qualifying_intervals_s": [
+              [
+                960,
+                3600
+              ]
+            ],
+            "recovery_state": "right_censored",
+            "onset_to_recovery_or_horizon_s": 2640,
+            "recovery_start_s": null,
+            "recovery_confirmation_s": null,
+            "post_recovery": null,
+            "alarm_intervals_s": [
+              [
+                469,
+                3600
+              ]
+            ],
+            "alarm_active_s": 3131,
+            "alarm_right_censored": true,
+            "first_inactive_after_last_alarm_s": null,
+            "alarm_cleared_before_recovery_s": null,
+            "warning": {
+              "classification": "early",
+              "new_alarm_s": 469,
+              "lead_s": 491,
+              "delay_s": 0,
+              "active_at_event_start": false,
+              "carried_into_event": false
+            },
+            "qualifying_bins": 264,
+            "qualifying_s": 2640,
+            "active_s": 2640,
+            "silent_s": 0,
+            "longest_silent_streak_s": 0,
+            "active_fraction": 1.0,
+            "fully_active_bins": 264,
+            "partly_active_bins": 0,
+            "wholly_silent_bins": 0,
+            "fully_active_excess_L": 729.145072549581,
+            "partly_active_excess_L": 0.0,
+            "wholly_silent_excess_L": 0.0,
+            "wholly_silent_case_unmet_L": 0.0,
+            "wholly_silent_fraction": 0.0
+          }
+        }
+      ]
+    },
+    "participant_b/control": {
+      "receipt": "1a4539d618186b3266eddc649ade78bdc5286e913a6259e1c7dab92cd208c29e",
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "0ead03b6791f6031870db6911555db0b7497e275642e409d2bec015990f056c3",
+          "capacity_m3": 12.0,
+          "demand_L_s": 4.0,
+          "maintenance": false,
+          "detector_sha256": "ce440c57807cc7d8945cc16ec756db31e49cd28224531fba136867fd54cba565",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+            "case": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "05df63834e83f21d866d6dfd13deb1277f4a9e75686ea7ed17c668b3c8115312",
+            "case/hydraulic.inp": "4609c8b6de19b6ecf74b7cb8a75bd1d59893b4107d0a1a0c1496fe6aaad67ad3",
+            "reference/hydraulic.bin": "05df63834e83f21d866d6dfd13deb1277f4a9e75686ea7ed17c668b3c8115312",
+            "reference/hydraulic.inp": "4609c8b6de19b6ecf74b7cb8a75bd1d59893b4107d0a1a0c1496fe6aaad67ad3"
+          },
+          "score_sha256": {
+            "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+            "case": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+          },
+          "original_ineligibility": [
+            "NO_EVENTS"
+          ],
+          "original_timely": 0,
+          "original_clean_alarm_fraction": 0,
+          "reference_alarm_s": 0,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": null,
+            "event_clear_s": null,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": null,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 0,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 0.0,
+            "signed_excess_L": 0.0,
+            "qualifying_excess_L": 0.0,
+            "outside_qualifying_signed_L": 0.0,
+            "first_incremental_bin_s": null,
+            "qualifying_intervals_s": [],
+            "recovery_state": "no_incremental_shortage",
+            "onset_to_recovery_or_horizon_s": null,
+            "recovery_start_s": null,
+            "recovery_confirmation_s": null,
+            "post_recovery": null,
+            "alarm_intervals_s": [],
+            "alarm_active_s": 0,
+            "alarm_right_censored": false,
+            "first_inactive_after_last_alarm_s": null,
+            "alarm_cleared_before_recovery_s": null,
+            "warning": {
+              "classification": "no_incremental_shortage",
+              "new_alarm_s": null,
+              "lead_s": null,
+              "delay_s": null,
+              "active_at_event_start": null,
+              "carried_into_event": null
+            },
+            "qualifying_bins": 0,
+            "qualifying_s": 0,
+            "active_s": 0,
+            "silent_s": 0,
+            "longest_silent_streak_s": 0,
+            "active_fraction": null,
+            "fully_active_bins": 0,
+            "partly_active_bins": 0,
+            "wholly_silent_bins": 0,
+            "fully_active_excess_L": 0.0,
+            "partly_active_excess_L": 0.0,
+            "wholly_silent_excess_L": 0.0,
+            "wholly_silent_case_unmet_L": 0.0,
+            "wholly_silent_fraction": null
+          }
+        },
+        {
+          "key": "capacity_m3_8",
+          "pair_id": "47f176ff8be940ddb3fafaa30e2b256c7f2d7f99b90df06e70d6fccb65aa75d4",
+          "capacity_m3": 8.0,
+          "demand_L_s": 4.0,
+          "maintenance": false,
+          "detector_sha256": "ce440c57807cc7d8945cc16ec756db31e49cd28224531fba136867fd54cba565",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "920462bab6f872b1c9cca576e0e3830e2b5b06149ff87b483576d7e1afb4a4e1",
+            "case": "920462bab6f872b1c9cca576e0e3830e2b5b06149ff87b483576d7e1afb4a4e1"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "07bd0ca1c329f47e36a1c1e4eb0e17fe22a42b38f99b2290a6a0ec70059022ca",
+            "case/hydraulic.inp": "9793652f140b0de8c1421d031affa089b727ff3d32616ef78a9927975ea9d847",
+            "reference/hydraulic.bin": "07bd0ca1c329f47e36a1c1e4eb0e17fe22a42b38f99b2290a6a0ec70059022ca",
+            "reference/hydraulic.inp": "9793652f140b0de8c1421d031affa089b727ff3d32616ef78a9927975ea9d847"
+          },
+          "score_sha256": {
+            "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+            "case": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+          },
+          "original_ineligibility": [
+            "NO_EVENTS"
+          ],
+          "original_timely": 0,
+          "original_clean_alarm_fraction": 0,
+          "reference_alarm_s": 0,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": null,
+            "event_clear_s": null,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": null,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 0,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 0.0,
+            "signed_excess_L": 0.0,
+            "qualifying_excess_L": 0.0,
+            "outside_qualifying_signed_L": 0.0,
+            "first_incremental_bin_s": null,
+            "qualifying_intervals_s": [],
+            "recovery_state": "no_incremental_shortage",
+            "onset_to_recovery_or_horizon_s": null,
+            "recovery_start_s": null,
+            "recovery_confirmation_s": null,
+            "post_recovery": null,
+            "alarm_intervals_s": [],
+            "alarm_active_s": 0,
+            "alarm_right_censored": false,
+            "first_inactive_after_last_alarm_s": null,
+            "alarm_cleared_before_recovery_s": null,
+            "warning": {
+              "classification": "no_incremental_shortage",
+              "new_alarm_s": null,
+              "lead_s": null,
+              "delay_s": null,
+              "active_at_event_start": null,
+              "carried_into_event": null
+            },
+            "qualifying_bins": 0,
+            "qualifying_s": 0,
+            "active_s": 0,
+            "silent_s": 0,
+            "longest_silent_streak_s": 0,
+            "active_fraction": null,
+            "fully_active_bins": 0,
+            "partly_active_bins": 0,
+            "wholly_silent_bins": 0,
+            "fully_active_excess_L": 0.0,
+            "partly_active_excess_L": 0.0,
+            "wholly_silent_excess_L": 0.0,
+            "wholly_silent_case_unmet_L": 0.0,
+            "wholly_silent_fraction": null
+          }
+        },
+        {
+          "key": "capacity_m3_16",
+          "pair_id": "69688deece3938bbb483d52bc8efa7a612b44bf57ab58df36acf5bb171a30530",
+          "capacity_m3": 16.0,
+          "demand_L_s": 4.0,
+          "maintenance": false,
+          "detector_sha256": "ce440c57807cc7d8945cc16ec756db31e49cd28224531fba136867fd54cba565",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "076af8debb3c88b2ead82e55c3a9fc2492e81c4210133c861c569bf8e3ac9381",
+            "case": "076af8debb3c88b2ead82e55c3a9fc2492e81c4210133c861c569bf8e3ac9381"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "b857d303e927a593ad28497702fdfdc4d5482510bec30024a171d14fa1962dc4",
+            "case/hydraulic.inp": "f643ccc01b17d49f8c093eec96af73e0c3233b76aac22a8960c2c954a0b95fb0",
+            "reference/hydraulic.bin": "b857d303e927a593ad28497702fdfdc4d5482510bec30024a171d14fa1962dc4",
+            "reference/hydraulic.inp": "f643ccc01b17d49f8c093eec96af73e0c3233b76aac22a8960c2c954a0b95fb0"
+          },
+          "score_sha256": {
+            "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+            "case": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+          },
+          "original_ineligibility": [
+            "NO_EVENTS"
+          ],
+          "original_timely": 0,
+          "original_clean_alarm_fraction": 0,
+          "reference_alarm_s": 0,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": null,
+            "event_clear_s": null,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": null,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 0,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 0.0,
+            "signed_excess_L": 0.0,
+            "qualifying_excess_L": 0.0,
+            "outside_qualifying_signed_L": 0.0,
+            "first_incremental_bin_s": null,
+            "qualifying_intervals_s": [],
+            "recovery_state": "no_incremental_shortage",
+            "onset_to_recovery_or_horizon_s": null,
+            "recovery_start_s": null,
+            "recovery_confirmation_s": null,
+            "post_recovery": null,
+            "alarm_intervals_s": [],
+            "alarm_active_s": 0,
+            "alarm_right_censored": false,
+            "first_inactive_after_last_alarm_s": null,
+            "alarm_cleared_before_recovery_s": null,
+            "warning": {
+              "classification": "no_incremental_shortage",
+              "new_alarm_s": null,
+              "lead_s": null,
+              "delay_s": null,
+              "active_at_event_start": null,
+              "carried_into_event": null
+            },
+            "qualifying_bins": 0,
+            "qualifying_s": 0,
+            "active_s": 0,
+            "silent_s": 0,
+            "longest_silent_streak_s": 0,
+            "active_fraction": null,
+            "fully_active_bins": 0,
+            "partly_active_bins": 0,
+            "wholly_silent_bins": 0,
+            "fully_active_excess_L": 0.0,
+            "partly_active_excess_L": 0.0,
+            "wholly_silent_excess_L": 0.0,
+            "wholly_silent_case_unmet_L": 0.0,
+            "wholly_silent_fraction": null
+          }
+        }
+      ]
+    },
+    "participant_b/matched": {
+      "receipt": "1968082337e3a8bd4f7a8821c71a198ca9b0aa51f5b0f2d233c69b5113a376bc",
+      "cells": [
+        {
+          "key": "base",
+          "pair_id": "53e2b2015ab81f2e304eb8b65a063042de6289816863257097cbf3de7c724903",
+          "capacity_m3": 12.0,
+          "demand_L_s": 4.0,
+          "maintenance": true,
+          "detector_sha256": "ce440c57807cc7d8945cc16ec756db31e49cd28224531fba136867fd54cba565",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "ac84d66c3299cda1da57c4fb04e6bd3e4c2e9db2ba027b2b153f09c82d60fed3",
+            "case": "44244bb4d5cf61c8baeca315006970f49dd844dba05cb644a27a41d5c19f3804"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "dcfb201587a82678bdd1d136ecfac45e04da8568e283dfbf860b1b037a455ccc",
+            "case/hydraulic.inp": "77ed9ce06a11755165ca9d25083186dbed1c383cc0fb1261b0db1674785535c0",
+            "reference/hydraulic.bin": "05df63834e83f21d866d6dfd13deb1277f4a9e75686ea7ed17c668b3c8115312",
+            "reference/hydraulic.inp": "4609c8b6de19b6ecf74b7cb8a75bd1d59893b4107d0a1a0c1496fe6aaad67ad3"
+          },
+          "score_sha256": {
+            "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+            "case": "7296e0bf7d6d082550f09b9c4d8c95c9940b8f1e1f550a2a2222ce83146cc43a"
+          },
+          "original_ineligibility": [],
+          "original_timely": 1,
+          "original_clean_alarm_fraction": 0,
+          "reference_alarm_s": 0,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": [
+              360,
+              1800
+            ],
+            "event_clear_s": 2790,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": 1440,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 1350,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 130.6924309302123,
+            "signed_excess_L": 130.6924309302123,
+            "qualifying_excess_L": 130.2490060683341,
+            "outside_qualifying_signed_L": 0.44342486187821245,
+            "first_incremental_bin_s": 1440,
+            "qualifying_intervals_s": [
+              [
+                1440,
+                2790
+              ]
+            ],
+            "recovery_state": "confirmed",
+            "onset_to_recovery_or_horizon_s": 1350,
+            "recovery_start_s": 2790,
+            "recovery_confirmation_s": 2810,
+            "post_recovery": {
+              "observed_s": 810,
+              "active_s": 0,
+              "active_after_confirmation_s": 0,
+              "healthy_observed_s": 810,
+              "healthy_active_s": 0,
+              "reference_impaired_s": 0,
+              "case_impaired_s": 0,
+              "recurrent_shortage_s": 0,
+              "active_fraction": 0.0,
+              "healthy_active_fraction": 0.0,
+              "observed_lower_bound": false
+            },
+            "alarm_intervals_s": [
+              [
+                438,
+                1802
+              ]
+            ],
+            "alarm_active_s": 1364,
+            "alarm_right_censored": false,
+            "first_inactive_after_last_alarm_s": 1802,
+            "alarm_cleared_before_recovery_s": 988,
+            "warning": {
+              "classification": "early",
+              "new_alarm_s": 438,
+              "lead_s": 1002,
+              "delay_s": 0,
+              "active_at_event_start": false,
+              "carried_into_event": false
+            },
+            "qualifying_bins": 135,
+            "qualifying_s": 1350,
+            "active_s": 362,
+            "silent_s": 988,
+            "longest_silent_streak_s": 988,
+            "active_fraction": 0.26814814814814814,
+            "fully_active_bins": 36,
+            "partly_active_bins": 1,
+            "wholly_silent_bins": 98,
+            "fully_active_excess_L": 52.74279886856678,
+            "partly_active_excess_L": 1.7781671695411214,
+            "wholly_silent_excess_L": 75.7280400302262,
+            "wholly_silent_case_unmet_L": 75.7280400302262,
+            "wholly_silent_fraction": 0.5814097344473868
+          }
+        },
+        {
+          "key": "capacity_m3_8",
+          "pair_id": "e52ae7be24df96ca0bc9b70f39512ac70d31450974f602f360c75ba2ebb9eebd",
+          "capacity_m3": 8.0,
+          "demand_L_s": 4.0,
+          "maintenance": true,
+          "detector_sha256": "ce440c57807cc7d8945cc16ec756db31e49cd28224531fba136867fd54cba565",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "920462bab6f872b1c9cca576e0e3830e2b5b06149ff87b483576d7e1afb4a4e1",
+            "case": "c569e9470603f024b59ae1f21cb45d502ef8183a97ed1453ce24000bf6a3da46"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "cb513650f4b5f79f7bb3e91d1f2d1cf4be7ecd21cfc02a489077699ed96c3fff",
+            "case/hydraulic.inp": "6968abc57d9846ae083026349c85087addbf2e5af219eab86bdd4fc7972a70f3",
+            "reference/hydraulic.bin": "07bd0ca1c329f47e36a1c1e4eb0e17fe22a42b38f99b2290a6a0ec70059022ca",
+            "reference/hydraulic.inp": "9793652f140b0de8c1421d031affa089b727ff3d32616ef78a9927975ea9d847"
+          },
+          "score_sha256": {
+            "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+            "case": "4ef0b3c0e74369c1efe1053259f3e9ce9887735656e798d4af4910c5fd783746"
+          },
+          "original_ineligibility": [],
+          "original_timely": 1,
+          "original_clean_alarm_fraction": 0,
+          "reference_alarm_s": 0,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": [
+              360,
+              1800
+            ],
+            "event_clear_s": 2570,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": 1090,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 1480,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 215.4606322571637,
+            "signed_excess_L": 215.4606322571637,
+            "qualifying_excess_L": 215.12037197127952,
+            "outside_qualifying_signed_L": 0.3402602858841794,
+            "first_incremental_bin_s": 1090,
+            "qualifying_intervals_s": [
+              [
+                1090,
+                2570
+              ]
+            ],
+            "recovery_state": "confirmed",
+            "onset_to_recovery_or_horizon_s": 1480,
+            "recovery_start_s": 2570,
+            "recovery_confirmation_s": 2590,
+            "post_recovery": {
+              "observed_s": 1030,
+              "active_s": 0,
+              "active_after_confirmation_s": 0,
+              "healthy_observed_s": 1030,
+              "healthy_active_s": 0,
+              "reference_impaired_s": 0,
+              "case_impaired_s": 0,
+              "recurrent_shortage_s": 0,
+              "active_fraction": 0.0,
+              "healthy_active_fraction": 0.0,
+              "observed_lower_bound": false
+            },
+            "alarm_intervals_s": [
+              [
+                422,
+                1648
+              ]
+            ],
+            "alarm_active_s": 1226,
+            "alarm_right_censored": false,
+            "first_inactive_after_last_alarm_s": 1648,
+            "alarm_cleared_before_recovery_s": 922,
+            "warning": {
+              "classification": "early",
+              "new_alarm_s": 422,
+              "lead_s": 668,
+              "delay_s": 0,
+              "active_at_event_start": false,
+              "carried_into_event": false
+            },
+            "qualifying_bins": 148,
+            "qualifying_s": 1480,
+            "active_s": 558,
+            "silent_s": 922,
+            "longest_silent_streak_s": 922,
+            "active_fraction": 0.377027027027027,
+            "fully_active_bins": 55,
+            "partly_active_bins": 1,
+            "wholly_silent_bins": 92,
+            "fully_active_excess_L": 100.09661600925033,
+            "partly_active_excess_L": 2.343291612342001,
+            "wholly_silent_excess_L": 112.68046434968718,
+            "wholly_silent_case_unmet_L": 112.68046434968718,
+            "wholly_silent_fraction": 0.5238019222313869
+          }
+        },
+        {
+          "key": "capacity_m3_16",
+          "pair_id": "21333df61d46f81dd924aa79b225e3a9fe962020ff0b8e92e4a425d0b6c1c2f3",
+          "capacity_m3": 16.0,
+          "demand_L_s": 4.0,
+          "maintenance": true,
+          "detector_sha256": "ce440c57807cc7d8945cc16ec756db31e49cd28224531fba136867fd54cba565",
+          "rules": {
+            "start": 60,
+            "end": 3600,
+            "grid": 10,
+            "minimum": 0.0001,
+            "dwell": 20,
+            "threshold": 0.5
+          },
+          "public_sha256": {
+            "reference": "076af8debb3c88b2ead82e55c3a9fc2492e81c4210133c861c569bf8e3ac9381",
+            "case": "0bf16c7eb7acef37f47037aea63f9acd9e075a191c024bedbb73e6253a8b179f"
+          },
+          "native_sha256": {
+            "case/hydraulic.bin": "558581c67f78af2f1a59c465fcfdeaf408400bac24497b30b7652096e151679b",
+            "case/hydraulic.inp": "5f849b0e4c494340dd0350adbeee1b8c788c4f1cda1c9bbfc3bddd3094bb81cb",
+            "reference/hydraulic.bin": "b857d303e927a593ad28497702fdfdc4d5482510bec30024a171d14fa1962dc4",
+            "reference/hydraulic.inp": "f643ccc01b17d49f8c093eec96af73e0c3233b76aac22a8960c2c954a0b95fb0"
+          },
+          "score_sha256": {
+            "reference": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de",
+            "case": "0657ffddfc3ace153e37355192ffe341e1d993389a0d52485244dbb957e86d24"
+          },
+          "original_ineligibility": [],
+          "original_timely": 1,
+          "original_clean_alarm_fraction": 0,
+          "reference_alarm_s": 0,
+          "case_zero_delivery_s": 0,
+          "reference_zero_delivery_s": 0,
+          "service": {
+            "treatment_s": [
+              360,
+              1800
+            ],
+            "event_clear_s": 2770,
+            "exposure_s": 3540,
+            "reference_first_impaired_bin_s": null,
+            "case_first_impaired_bin_s": 1790,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 980,
+            "incremental_and_reference_impaired_s": 0,
+            "reference_unmet_L": 0.0,
+            "case_unmet_L": 56.307133305818,
+            "signed_excess_L": 56.307133305818,
+            "qualifying_excess_L": 55.684662032872524,
+            "outside_qualifying_signed_L": 0.6224712729454782,
+            "first_incremental_bin_s": 1790,
+            "qualifying_intervals_s": [
+              [
+                1790,
+                2770
+              ]
+            ],
+            "recovery_state": "confirmed",
+            "onset_to_recovery_or_horizon_s": 980,
+            "recovery_start_s": 2770,
+            "recovery_confirmation_s": 2790,
+            "post_recovery": {
+              "observed_s": 830,
+              "active_s": 0,
+              "active_after_confirmation_s": 0,
+              "healthy_observed_s": 830,
+              "healthy_active_s": 0,
+              "reference_impaired_s": 0,
+              "case_impaired_s": 0,
+              "recurrent_shortage_s": 0,
+              "active_fraction": 0.0,
+              "healthy_active_fraction": 0.0,
+              "observed_lower_bound": false
+            },
+            "alarm_intervals_s": [
+              [
+                454,
+                1810
+              ]
+            ],
+            "alarm_active_s": 1356,
+            "alarm_right_censored": false,
+            "first_inactive_after_last_alarm_s": 1810,
+            "alarm_cleared_before_recovery_s": 960,
+            "warning": {
+              "classification": "early",
+              "new_alarm_s": 454,
+              "lead_s": 1336,
+              "delay_s": 0,
+              "active_at_event_start": false,
+              "carried_into_event": false
+            },
+            "qualifying_bins": 98,
+            "qualifying_s": 980,
+            "active_s": 20,
+            "silent_s": 960,
+            "longest_silent_streak_s": 960,
+            "active_fraction": 0.02040816326530612,
+            "fully_active_bins": 2,
+            "partly_active_bins": 0,
+            "wholly_silent_bins": 96,
+            "fully_active_excess_L": 1.9274669885635394,
+            "partly_active_excess_L": 0.0,
+            "wholly_silent_excess_L": 53.757195044308986,
+            "wholly_silent_case_unmet_L": 53.757195044308986,
+            "wholly_silent_fraction": 0.965386034175341
+          }
+        }
+      ]
+    }
+  },
+  "omitted": [
+    "service.ledger",
+    "controls"
+  ],
+  "source_file_sha256": "c03f645dedda8bded7ab4d57d8e56f8c4681abb85b7c8cd04a9d01b9bf716758"
+}

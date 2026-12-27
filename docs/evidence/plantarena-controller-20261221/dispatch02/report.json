@@ -1,0 +1,212 @@
+{
+  "verified": true,
+  "scope": "Isolated generated functions on fixed observed and synthetic 100 ms inputs.",
+  "source": "6542ec0633a446bd9bf17c94192cd3744e8935ef0cb95aff40f75a0ab8f51513",
+  "controller": "358ac252dbe9050dbe1947088955505867974047f1434c450f4ced9c6fcd2077",
+  "candidate": {
+    "compiler_revision": "fcccfbdf53704fad1f5e71dd2a05d440b9028b47",
+    "source_sha256": "b6dc11d4f06ebe1e2a226bafd79c9653f9e5f31971918a87352e906021e3fc38",
+    "node": "v24.22.1",
+    "warnings": [],
+    "method": "unmodified official public API, including debugger pointer table"
+  },
+  "generated": {
+    "v3": {
+      "block": "fc658c0a97f6000353f92fa633b16d1391b8de3f86be1395f006a88d096d583b",
+      "driver": "290a96dd5337dd83e509f7b97b1b7935e17f0abb49f85282e9dcc7d79782f5a7",
+      "binary": "f321d4064121e3828d7d81b6bb0c004f1408e222e34333c9c4adbe9510d4a311",
+      "trace": "e239a5f3c8bf5d3291ffa978da759f6a82d05d379398fa00f738b11801e3d704"
+    },
+    "v4": {
+      "block": "370cc3ba54df92f7e8244a772cd83599c06c2286b1d885ea4f4ca2330f37ca89",
+      "driver": "6e53086c5b267968b665986ab5708f1d3bd69fbf70bac4188f4f359fe941edb7",
+      "binary": "afc96703a013c119308256eb3b48ee18928eaf0b53dfbf420a6a254a31174ca0",
+      "trace": "b2b40d42488ca49710ddefc49475171857ef7d546dd137bdcdc9fb8d51fde2da"
+    }
+  },
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "inputs": "df559bf03f1f81feed1bc24710fd0a4a1527e800953eae7469d679430a489063",
+  "cases": 104,
+  "total_scans_each": 89410,
+  "original_cases": 62,
+  "unchanged_scans": 12862,
+  "observed_v3_scans": 310,
+  "captured_suffixes": 17,
+  "held_cases": [
+    {
+      "held_scans": 0,
+      "v3_first_failure_after_release": null,
+      "v3_failure_code": 0,
+      "v3_captured_first_action": [
+        20,
+        "dose"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 1,
+      "v3_first_failure_after_release": 20,
+      "v3_failure_code": 7,
+      "v3_captured_first_action": [
+        19,
+        "dose"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 19,
+      "v3_first_failure_after_release": 20,
+      "v3_failure_code": 7,
+      "v3_captured_first_action": [
+        19,
+        "dose"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 20,
+      "v3_first_failure_after_release": 20,
+      "v3_failure_code": 7,
+      "v3_captured_first_action": [
+        19,
+        "dose"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 49,
+      "v3_first_failure_after_release": 20,
+      "v3_failure_code": 7,
+      "v3_captured_first_action": [
+        19,
+        "dose"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 50,
+      "v3_first_failure_after_release": 20,
+      "v3_failure_code": 7,
+      "v3_captured_first_action": [
+        19,
+        "dose"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 79,
+      "v3_first_failure_after_release": 20,
+      "v3_failure_code": 7,
+      "v3_captured_first_action": [
+        19,
+        "dose"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 80,
+      "v3_first_failure_after_release": 20,
+      "v3_failure_code": 7,
+      "v3_captured_first_action": [
+        19,
+        "dose"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 81,
+      "v3_first_failure_after_release": 20,
+      "v3_failure_code": 7,
+      "v3_captured_first_action": [
+        19,
+        "fault"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 82,
+      "v3_first_failure_after_release": 18,
+      "v3_failure_code": 5,
+      "v3_captured_first_action": [
+        18,
+        "fault"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 98,
+      "v3_first_failure_after_release": 2,
+      "v3_failure_code": 5,
+      "v3_captured_first_action": [
+        2,
+        "fault"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 99,
+      "v3_first_failure_after_release": 1,
+      "v3_failure_code": 5,
+      "v3_captured_first_action": [
+        1,
+        "fault"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 100,
+      "v3_first_failure_after_release": 0,
+      "v3_failure_code": 5,
+      "v3_captured_first_action": [
+        0,
+        "fault"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 101,
+      "v3_first_failure_after_release": 0,
+      "v3_failure_code": 5,
+      "v3_captured_first_action": [
+        0,
+        "fault"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 250,
+      "v3_first_failure_after_release": 0,
+      "v3_failure_code": 5,
+      "v3_captured_first_action": [
+        0,
+        "fault"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 1000,
+      "v3_first_failure_after_release": 0,
+      "v3_failure_code": 5,
+      "v3_captured_first_action": [
+        0,
+        "fault"
+      ],
+      "candidate_exact_reproduction": true
+    },
+    {
+      "held_scans": 30001,
+      "v3_first_failure_after_release": 0,
+      "v3_failure_code": 5,
+      "v3_captured_first_action": [
+        0,
+        "fault"
+      ],
+      "candidate_exact_reproduction": true
+    }
+  ],
+  "genuine_timeout_controls": 4,
+  "independent_fault_controls": 4,
+  "installed": false,
+  "plant_runtime_runs": 0,
+  "whole_testbed_qualified": false
+}

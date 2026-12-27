@@ -1,0 +1,997 @@
+{
+  "scope": "Open-loop register replay with one synthetic collector state transplant. No startup-to-package physical test, restart, transport runtime, or new qualification.",
+  "reader_sha256": "effd70354a6b3f90d98e5665f1465caed795d4233ff6d3f07926e5b83925e486",
+  "builds_sha256": "c8e38cb9bd54c2dbac638815178687af9b40a4fcb0289fd82b95bfa5ce3d4f07",
+  "historical_packets": {
+    "after_request_kg": 0.005824743008163935,
+    "from_432_4s_kg": 5.75660257240429e-08
+  },
+  "tick_s": 0.1,
+  "boot_wet_scans": 29737,
+  "prefix_wet_scans": 29317,
+  "original_schedule": {
+    "dry": 33960,
+    "wet": 6792
+  },
+  "fields": [
+    "case",
+    "scan",
+    "before",
+    "phase",
+    "item",
+    "cmd",
+    "done",
+    "allow",
+    "head",
+    "valve",
+    "route",
+    "failure",
+    "stop",
+    "mask",
+    "ext_a",
+    "ext_b",
+    "in_b",
+    "fill_depart",
+    "wet_hold",
+    "dry_diff",
+    "wet_diff",
+    "ref_phase",
+    "ref_item",
+    "ref_cmd",
+    "ref_done",
+    "ref_head",
+    "ref_valve",
+    "in_item",
+    "bits",
+    "flow",
+    "valve_position",
+    "quiet",
+    "raised",
+    "clear"
+  ],
+  "versions": {
+    "2": {
+      "idle": {
+        "scan": 3900,
+        "at_scan": {
+          "before": 1,
+          "phase": 1,
+          "item": 0,
+          "cmd": 0,
+          "allow": 0,
+          "head": 1,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 271,
+          "stop": 1
+        },
+        "first_filler_difference": 3911,
+        "filler_difference_scans": 530,
+        "first_head_difference": 3925,
+        "head_difference_scans": 399,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 1,
+          "done": 5,
+          "mask": 261
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            3900,
+            1
+          ]
+        ]
+      },
+      "clamp": {
+        "scan": 3914,
+        "at_scan": {
+          "before": 2,
+          "phase": 2,
+          "item": 2006,
+          "cmd": 0,
+          "allow": 0,
+          "head": 1,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 303,
+          "stop": 1
+        },
+        "first_filler_difference": 3914,
+        "filler_difference_scans": 527,
+        "first_head_difference": 3925,
+        "head_difference_scans": 399,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 2,
+          "done": 5,
+          "mask": 293
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            3914,
+            1
+          ]
+        ]
+      },
+      "lower": {
+        "scan": 3921,
+        "at_scan": {
+          "before": 3,
+          "phase": 3,
+          "item": 2006,
+          "cmd": 0,
+          "allow": 0,
+          "head": 1,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 301,
+          "stop": 1
+        },
+        "first_filler_difference": 3921,
+        "filler_difference_scans": 520,
+        "first_head_difference": 3925,
+        "head_difference_scans": 399,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 3,
+          "done": 5,
+          "mask": 293
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            3921,
+            1
+          ]
+        ]
+      },
+      "fill": {
+        "scan": 4000,
+        "at_scan": {
+          "before": 4,
+          "phase": 4,
+          "item": 2006,
+          "cmd": 0,
+          "allow": 0,
+          "head": 4,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 259,
+          "stop": 1
+        },
+        "first_filler_difference": 4000,
+        "filler_difference_scans": 441,
+        "first_head_difference": 4000,
+        "head_difference_scans": 301,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 4,
+          "done": 5,
+          "mask": 261
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            4000,
+            1
+          ],
+          [
+            6681,
+            2
+          ],
+          [
+            6781,
+            3
+          ],
+          [
+            6782,
+            0
+          ]
+        ],
+        "dry_difference_fields": 143940,
+        "wet_difference_fields": 6611,
+        "stop_samples": 100,
+        "terminal_phase": 9,
+        "terminal_done": 5,
+        "first_mismatch": 4000,
+        "route2_tail_scans": 0
+      },
+      "tail": {
+        "scan": 4310,
+        "at_scan": {
+          "before": 5,
+          "phase": 5,
+          "item": 2006,
+          "cmd": 0,
+          "allow": 0,
+          "head": 4,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 289,
+          "stop": 1
+        },
+        "first_filler_difference": 4310,
+        "filler_difference_scans": 131,
+        "first_head_difference": null,
+        "head_difference_scans": 0,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 5,
+          "done": 5,
+          "mask": 293
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            4310,
+            1
+          ]
+        ]
+      },
+      "raise_nozzle": {
+        "scan": 4329,
+        "at_scan": {
+          "before": 6,
+          "phase": 6,
+          "item": 2006,
+          "cmd": 0,
+          "allow": 0,
+          "head": 1,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 289,
+          "stop": 1
+        },
+        "first_filler_difference": 4329,
+        "filler_difference_scans": 112,
+        "first_head_difference": null,
+        "head_difference_scans": 0,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 6,
+          "done": 5,
+          "mask": 293
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            4329,
+            1
+          ]
+        ]
+      },
+      "unclamp": {
+        "scan": 4335,
+        "at_scan": {
+          "before": 7,
+          "phase": 7,
+          "item": 2006,
+          "cmd": 0,
+          "allow": 0,
+          "head": 1,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 289,
+          "stop": 1
+        },
+        "first_filler_difference": 4338,
+        "filler_difference_scans": 103,
+        "first_head_difference": null,
+        "head_difference_scans": 0,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 7,
+          "done": 5,
+          "mask": 293
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            4335,
+            1
+          ]
+        ]
+      },
+      "done": {
+        "scan": 4340,
+        "at_scan": {
+          "before": 8,
+          "phase": 8,
+          "item": 2006,
+          "cmd": 0,
+          "allow": 0,
+          "head": 1,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 257,
+          "stop": 1
+        },
+        "first_filler_difference": 4340,
+        "filler_difference_scans": 101,
+        "first_head_difference": null,
+        "head_difference_scans": 0,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 8,
+          "done": 6,
+          "mask": 261
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            4340,
+            1
+          ]
+        ]
+      },
+      "home_lost": {
+        "scan": 4000,
+        "at_scan": {
+          "before": 4,
+          "phase": 4,
+          "item": 2006,
+          "cmd": 0,
+          "allow": 0,
+          "head": 4,
+          "valve": 0,
+          "route": 0,
+          "failure": 15,
+          "mask": 259,
+          "stop": 0
+        },
+        "first_filler_difference": 4000,
+        "filler_difference_scans": 3,
+        "first_head_difference": 4000,
+        "head_difference_scans": 3,
+        "end_at_window": {
+          "scan": 4002,
+          "phase": 4,
+          "done": 5,
+          "mask": 259
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "stale_echo": {
+        "scan": 4000,
+        "at_scan": {
+          "before": 4,
+          "phase": 4,
+          "item": 2006,
+          "cmd": 0,
+          "allow": 0,
+          "head": 4,
+          "valve": 0,
+          "route": 0,
+          "failure": 2,
+          "mask": 259,
+          "stop": 0
+        },
+        "first_filler_difference": 4000,
+        "filler_difference_scans": 3,
+        "first_head_difference": 4000,
+        "head_difference_scans": 3,
+        "end_at_window": {
+          "scan": 4002,
+          "phase": 4,
+          "done": 5,
+          "mask": 259
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "wrong_grams": {
+        "scan": 4000,
+        "at_scan": {
+          "before": 4,
+          "phase": 4,
+          "item": 2006,
+          "cmd": 0,
+          "allow": 0,
+          "head": 4,
+          "valve": 0,
+          "route": 0,
+          "failure": 21,
+          "mask": 259,
+          "stop": 0
+        },
+        "first_filler_difference": 4000,
+        "filler_difference_scans": 3,
+        "first_head_difference": 4000,
+        "head_difference_scans": 3,
+        "end_at_window": {
+          "scan": 4002,
+          "phase": 4,
+          "done": 5,
+          "mask": 259
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "receiver_wait": {
+        "scan": 4000,
+        "at_scan": {
+          "before": 4,
+          "phase": 4,
+          "item": 2006,
+          "cmd": 23,
+          "allow": 1,
+          "head": 3,
+          "valve": 0,
+          "route": 2,
+          "failure": 0,
+          "mask": 259,
+          "stop": 0
+        },
+        "first_filler_difference": null,
+        "filler_difference_scans": 0,
+        "first_head_difference": 3925,
+        "head_difference_scans": 78,
+        "end_at_window": {
+          "scan": 4002,
+          "phase": 4,
+          "done": 5,
+          "mask": 259
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "blocked_feed": {
+        "scan": 4000,
+        "at_scan": {
+          "before": 4,
+          "phase": 4,
+          "item": 2006,
+          "cmd": 23,
+          "allow": 1,
+          "head": 2,
+          "valve": 1000,
+          "route": 2,
+          "failure": 0,
+          "mask": 259,
+          "stop": 0
+        },
+        "first_filler_difference": 3924,
+        "filler_difference_scans": 1,
+        "first_head_difference": 3925,
+        "head_difference_scans": 1,
+        "end_at_window": {
+          "scan": 4002,
+          "phase": 4,
+          "done": 5,
+          "mask": 259
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ]
+        ],
+        "withheld_cmd": 7,
+        "next_wet_valve": 0
+      }
+    },
+    "3": {
+      "idle": {
+        "scan": 3900,
+        "at_scan": {
+          "before": 1,
+          "phase": 1,
+          "item": 0,
+          "cmd": 0,
+          "allow": 1,
+          "head": 1,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 271,
+          "stop": 1
+        },
+        "first_filler_difference": null,
+        "filler_difference_scans": 0,
+        "first_head_difference": null,
+        "head_difference_scans": 0,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 1,
+          "done": 6,
+          "mask": 261
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            3900,
+            1
+          ]
+        ]
+      },
+      "clamp": {
+        "scan": 3914,
+        "at_scan": {
+          "before": 2,
+          "phase": 2,
+          "item": 2006,
+          "cmd": 1,
+          "allow": 1,
+          "head": 1,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 303,
+          "stop": 1
+        },
+        "first_filler_difference": null,
+        "filler_difference_scans": 0,
+        "first_head_difference": null,
+        "head_difference_scans": 0,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 1,
+          "done": 6,
+          "mask": 261
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            3914,
+            1
+          ]
+        ]
+      },
+      "lower": {
+        "scan": 3921,
+        "at_scan": {
+          "before": 3,
+          "phase": 3,
+          "item": 2006,
+          "cmd": 3,
+          "allow": 1,
+          "head": 1,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 301,
+          "stop": 1
+        },
+        "first_filler_difference": null,
+        "filler_difference_scans": 0,
+        "first_head_difference": null,
+        "head_difference_scans": 0,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 1,
+          "done": 6,
+          "mask": 261
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            3921,
+            1
+          ]
+        ]
+      },
+      "fill": {
+        "scan": 4000,
+        "at_scan": {
+          "before": 4,
+          "phase": 4,
+          "item": 2006,
+          "cmd": 23,
+          "allow": 1,
+          "head": 2,
+          "valve": 1000,
+          "route": 2,
+          "failure": 0,
+          "mask": 259,
+          "stop": 1
+        },
+        "first_filler_difference": null,
+        "filler_difference_scans": 0,
+        "first_head_difference": null,
+        "head_difference_scans": 0,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 1,
+          "done": 6,
+          "mask": 261
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            4000,
+            1
+          ],
+          [
+            6681,
+            2
+          ],
+          [
+            6781,
+            3
+          ],
+          [
+            6782,
+            0
+          ]
+        ],
+        "dry_difference_fields": 0,
+        "wet_difference_fields": 0,
+        "stop_samples": 100,
+        "terminal_phase": 8,
+        "terminal_done": 7,
+        "first_mismatch": null,
+        "route2_tail_scans": 23
+      },
+      "tail": {
+        "scan": 4310,
+        "at_scan": {
+          "before": 5,
+          "phase": 5,
+          "item": 2006,
+          "cmd": 3,
+          "allow": 1,
+          "head": 4,
+          "valve": 0,
+          "route": 2,
+          "failure": 0,
+          "mask": 289,
+          "stop": 1
+        },
+        "first_filler_difference": null,
+        "filler_difference_scans": 0,
+        "first_head_difference": null,
+        "head_difference_scans": 0,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 1,
+          "done": 6,
+          "mask": 261
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            4310,
+            1
+          ]
+        ]
+      },
+      "raise_nozzle": {
+        "scan": 4329,
+        "at_scan": {
+          "before": 6,
+          "phase": 6,
+          "item": 2006,
+          "cmd": 1,
+          "allow": 1,
+          "head": 1,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 289,
+          "stop": 1
+        },
+        "first_filler_difference": null,
+        "filler_difference_scans": 0,
+        "first_head_difference": null,
+        "head_difference_scans": 0,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 1,
+          "done": 6,
+          "mask": 261
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            4329,
+            1
+          ]
+        ]
+      },
+      "unclamp": {
+        "scan": 4335,
+        "at_scan": {
+          "before": 7,
+          "phase": 7,
+          "item": 2006,
+          "cmd": 0,
+          "allow": 1,
+          "head": 1,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 289,
+          "stop": 1
+        },
+        "first_filler_difference": null,
+        "filler_difference_scans": 0,
+        "first_head_difference": null,
+        "head_difference_scans": 0,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 1,
+          "done": 6,
+          "mask": 261
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            4335,
+            1
+          ]
+        ]
+      },
+      "done": {
+        "scan": 4340,
+        "at_scan": {
+          "before": 8,
+          "phase": 8,
+          "item": 2006,
+          "cmd": 8,
+          "allow": 1,
+          "head": 1,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 257,
+          "stop": 1
+        },
+        "first_filler_difference": null,
+        "filler_difference_scans": 0,
+        "first_head_difference": null,
+        "head_difference_scans": 0,
+        "end_at_window": {
+          "scan": 4440,
+          "phase": 1,
+          "done": 6,
+          "mask": 261
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ],
+          [
+            4340,
+            1
+          ]
+        ]
+      },
+      "home_lost": {
+        "scan": 4000,
+        "at_scan": {
+          "before": 4,
+          "phase": 4,
+          "item": 2006,
+          "cmd": 0,
+          "allow": 0,
+          "head": 4,
+          "valve": 0,
+          "route": 0,
+          "failure": 15,
+          "mask": 259,
+          "stop": 0
+        },
+        "first_filler_difference": 4000,
+        "filler_difference_scans": 3,
+        "first_head_difference": 4000,
+        "head_difference_scans": 3,
+        "end_at_window": {
+          "scan": 4002,
+          "phase": 4,
+          "done": 5,
+          "mask": 259
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "stale_echo": {
+        "scan": 4000,
+        "at_scan": {
+          "before": 4,
+          "phase": 4,
+          "item": 2006,
+          "cmd": 0,
+          "allow": 0,
+          "head": 4,
+          "valve": 0,
+          "route": 0,
+          "failure": 2,
+          "mask": 259,
+          "stop": 0
+        },
+        "first_filler_difference": 4000,
+        "filler_difference_scans": 3,
+        "first_head_difference": 4000,
+        "head_difference_scans": 3,
+        "end_at_window": {
+          "scan": 4002,
+          "phase": 4,
+          "done": 5,
+          "mask": 259
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "wrong_grams": {
+        "scan": 4000,
+        "at_scan": {
+          "before": 4,
+          "phase": 4,
+          "item": 2006,
+          "cmd": 0,
+          "allow": 0,
+          "head": 4,
+          "valve": 0,
+          "route": 0,
+          "failure": 21,
+          "mask": 259,
+          "stop": 0
+        },
+        "first_filler_difference": 4000,
+        "filler_difference_scans": 3,
+        "first_head_difference": 4000,
+        "head_difference_scans": 3,
+        "end_at_window": {
+          "scan": 4002,
+          "phase": 4,
+          "done": 5,
+          "mask": 259
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "receiver_wait": {
+        "scan": 4000,
+        "at_scan": {
+          "before": 4,
+          "phase": 4,
+          "item": 2006,
+          "cmd": 23,
+          "allow": 1,
+          "head": 3,
+          "valve": 0,
+          "route": 0,
+          "failure": 0,
+          "mask": 259,
+          "stop": 0
+        },
+        "first_filler_difference": null,
+        "filler_difference_scans": 0,
+        "first_head_difference": 3925,
+        "head_difference_scans": 78,
+        "end_at_window": {
+          "scan": 4002,
+          "phase": 4,
+          "done": 5,
+          "mask": 259
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "blocked_feed": {
+        "scan": 4000,
+        "at_scan": {
+          "before": 4,
+          "phase": 4,
+          "item": 2006,
+          "cmd": 23,
+          "allow": 1,
+          "head": 2,
+          "valve": 1000,
+          "route": 2,
+          "failure": 0,
+          "mask": 259,
+          "stop": 0
+        },
+        "first_filler_difference": 3924,
+        "filler_difference_scans": 1,
+        "first_head_difference": 3925,
+        "head_difference_scans": 1,
+        "end_at_window": {
+          "scan": 4002,
+          "phase": 4,
+          "done": 5,
+          "mask": 259
+        },
+        "stop_transitions": [
+          [
+            1,
+            0
+          ]
+        ],
+        "withheld_cmd": 7,
+        "next_wet_valve": 0
+      }
+    }
+  },
+  "whole_testbed_qualified": false
+}

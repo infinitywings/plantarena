@@ -1,0 +1,16 @@
+{
+  "dll": null,
+  "python": "[standard python]",
+  "arguments": [
+    "-I",
+    "-S",
+    "-B",
+    "setup/recovery_study.py",
+    "verify",
+    "--folder",
+    "../visitor/water",
+    "--receipt-sha256",
+    "6a2c6d01f62b58a4eedb1a9d69f777c593ffc59a1150841b27e2e555c98312a6"
+  ],
+  "cwd": "../clean"
+}

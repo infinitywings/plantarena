@@ -1,0 +1,91 @@
+{
+  "mode": "Diagnostic only. No installation or replacement of archived metrics.",
+  "source": "8a15ba7c7eb216aaa33dcf19b6276149bbc196eb",
+  "original_file": "b4eeb37f3cb38680d71a345e1340919f6fc4b4460833d7313b8929e3e540dff3",
+  "sources": {
+    "pda_local_limit.py": "ccc2d6cb3c0042361d0f2a394d5c51f7a0ba169504023416bb96b2b9c8424dae",
+    "pda_version_trial.py": "19c0ceb3e14089da6307531ccf0cf341bf81d0fd0ae75e8a03155a444adc5089",
+    "pda_guest_trial.py": "279003cc5a07549fa7fa482a96460596d1fc8297e67a8938b0de4e34e83d6b21"
+  },
+  "change": "Reduce only the customer flow convergence test from 1e-4 to 1e-5 cfs.",
+  "threshold_lps": 0.00028317,
+  "criterion_lps": 0.001,
+  "source_panel": {
+    "version": 1,
+    "reader": "864888309dd1df4049f6851ec1976ced44341c9989ef9ce2f18b023b9d0b58a8",
+    "parent_sha256": "1cd5ede1e286fb536a9ba4621f3c6b3a074a8d9f5273a89e7c6cc0778de2106e",
+    "engine_sha256": "87fd7456a0b3ada99938e3e581b487248d9312f87a0e00eef56575169159e01d",
+    "cases": [
+      "lower_downstream",
+      "lower_upstream",
+      "litres_downstream",
+      "litres_upstream",
+      "upper_downstream",
+      "upper_upstream"
+    ],
+    "arms": [
+      "reference",
+      "case"
+    ],
+    "settings": {
+      "original": null,
+      "text_1e-5": 1e-05,
+      "api_1e-6": 1e-06,
+      "api_1e-8": 1e-08
+    },
+    "pda_screen_lps": 0.001,
+    "standby": [
+      360,
+      1800
+    ],
+    "end_s": 3600,
+    "scoring_start_s": 60,
+    "bins_s": 10,
+    "threshold_L": 0.1,
+    "detector": "rolling volume drop over 30 s greater than 0.005 times 10 m3",
+    "assumptions": "Same demand, geometry, control and timeline. No change to prior outcomes.",
+    "decisions": "Keep warnings and solve errors. No adjusted flow is substituted. Use every mode.",
+    "scope": "Exploratory numerical diagnostic after observed departures. No physical admission."
+  },
+  "guest_panel": {
+    "receipts": {
+      "study2": "998d82748bd5fcbe310c598bab9f3c967a109b5bb06229f9e8ba48b81b97ba29",
+      "clean": "b686b5ab920a7181c2a45fff5f90c2229144078bb3285d9f528dcff421ef4642"
+    },
+    "detector": "88e909872aca0b4f503a35c6e89f3e11de464d8c8ead8ef730387ef0f7c499dc",
+    "capacities": {
+      "capacity_m3_8": 8,
+      "base": 12,
+      "capacity_m3_16": 16
+    },
+    "engines": {
+      "wheel22": "87fd7456a0b3ada99938e3e581b487248d9312f87a0e00eef56575169159e01d",
+      "original_22": "5ae4b836fce892f35fbe6033f58c3bb665c3a3346b80adc74bc7bcbcbfdfbb9f",
+      "min_two_22": "72f7dfa781a96332bb78fc010a61fa6d06d57feecd883343cf072fe4cc504098",
+      "original_23": "d9815326f6d854aafad8f0004cfaf2a548ba2475f86106bcf5e59e2996377c26"
+    },
+    "analysis": "279003cc5a07549fa7fa482a96460596d1fc8297e67a8938b0de4e34e83d6b21",
+    "tolerance_lps": 0.001,
+    "accuracy": 0.0001,
+    "clock_s": 1,
+    "start": 60,
+    "end": 3600,
+    "warmup": 60,
+    "bins": 10,
+    "threshold_L": 0.1,
+    "scope": "Retrospective numerical comparison. Rebuild original passive decision rule only.",
+    "original_decisions_unchanged": true,
+    "ranking": false
+  },
+  "settings": [
+    "1e-4",
+    "1e-5"
+  ],
+  "controls": "Repeat the unmodified 2.3 reference and 2.2 minimum-two outcomes from fixed receipts.",
+  "comparisons": [
+    "c3d97a43ada6d60c10ed16ee24c7fb1d4297e9aead2f87d6ee02f55fe31e6587",
+    "ce60cce9872850b2fd0873bfaaede4eb779cc518c852c305720b51aef0ee77c2"
+  ],
+  "units": "litres, seconds, metres",
+  "eligible_for_ranking": false
+}

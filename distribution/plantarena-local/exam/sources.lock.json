@@ -1,0 +1,15 @@
+{
+  "additional": {
+    "sim/profile_demo/exam_selector.py": "048d354b9f873988f6551c65a870ff2a2d7f71032640a73bd10e0e064cdd593d",
+    "sim/profile_demo/exam_source.py": "885d0179555d6f437d59dc0ae47c27d5e046d49d1bb24e5fe19e39213e6a7855",
+    "sim/profile_demo/fixed_study.py": "3a8ad4c99aa48636e24fd4b97d576b7a8b50ec40e886c6e8ebfb2ffa576e4c7d",
+    "sim/profile_demo/passive_readback.py": "368c03ebc417eb1e6c5b3e1a039f871cd3e404695b780941490cfe4fc697149b",
+    "sim/profile_demo/passive_rules.py": "2c6959c2dc3489d69f28809681064f725c09fb76459965d5cc18dd4f864e93d5"
+  },
+  "launcher": {
+    "START_HERE.md": "b45eff36a07d0374b366caeeae02e20eed7cae08267134e453bfd7e52af41c24",
+    "plantarena.py": "bc20a902d12dffd722634f9b91d2688ca888bb6de3ddd5575b48fa4ec18e3b96"
+  },
+  "parent_sources_sha256": "ec8806de1392afd8a641d5c93eb23f0ebaa46d65d625181b1fd27de929d81a20",
+  "version": "plantarena.exam.source.v1"
+}

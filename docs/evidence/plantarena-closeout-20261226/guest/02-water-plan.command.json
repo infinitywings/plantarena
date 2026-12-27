@@ -1,0 +1,18 @@
+{
+  "dll": "[local diagnostic DLL]",
+  "python": "[environment python]",
+  "cwd": "../clean",
+  "arguments": [
+    "-I",
+    "-B",
+    "setup/recovery_study.py",
+    "plan",
+    "--brief",
+    "Detect abnormal water delivery from an elevated tank with two taps, total 4.25 L/s and unspecified routing.",
+    "--alternatives",
+    "--candidate",
+    "../visitor/mine.json",
+    "--output",
+    "../visitor/water-plan.json"
+  ]
+}

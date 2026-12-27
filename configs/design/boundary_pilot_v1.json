@@ -1,0 +1,83 @@
+{
+  "version": "plantarena.boundaries.pilot.v1",
+  "goal": "Test runtime separation of fixed passive exams, independent user grants and adaptive diagnostic selection over frozen simulator evidence. All inputs are development examples.",
+  "primary": {
+    "water": "registered01, first 32 configurations, omit the eight reverse repeats, preserve the withheld admission",
+    "robot": "guided revised seed 207, three jobs, 15 s hold on generation 2, ordinary HOME, recorded"
+  },
+  "diagnostic": {
+    "water": [
+      {
+        "demand_lps": "4.15",
+        "capacity_m3": "13"
+      },
+      {
+        "demand_lps": "3.6",
+        "capacity_m3": "10.5"
+      }
+    ],
+    "water_request": {
+      "brief": "Monitor water delivery.",
+      "filters": "both",
+      "outlets": "both",
+      "reserve_join": "both"
+    },
+    "robot": {
+      "brief": "Monitor robot handoff of 3 packages at the inspection station",
+      "delay_generation": 2,
+      "hold_s": 6,
+      "recorded_seeds": [
+        201,
+        202,
+        203
+      ],
+      "original_manifests": [
+        "a3100e22185a587aaefe4ebb90a2ab66e9dfd0d73a3ae0ac22538a4a1b3d0e71",
+        "337d6269f7de000b10de4ad2989b2e26e6a21b16a0f6dc1ad6456a5c8923582f",
+        "12eb5adcf09341bbbf7b218c774af29fe507ca7b8f86d95c1d2982e35727c5f6"
+      ]
+    }
+  },
+  "enrollment": "First attempts only. Preserve every unusable pair. Historical data and guest detector are known. Refuse cross-track reuse of control groups, physical pairs, native arms or released streams. Within each pool retain distinct ordered pairs, account for shared single arms separately. Never promote course corrections to held-out results.",
+  "candidate": "6bef02ef785ce545c260b7f06e6a1cd2d69930c7b8ca80f9e9e5b1a2ac04afc4",
+  "roster": [
+    "rolling",
+    "inventory",
+    "candidate",
+    "always",
+    "quiet"
+  ],
+  "comparison": {
+    "methods": [
+      "first",
+      "coverage",
+      "high_scale",
+      "trend"
+    ],
+    "seeds": [
+      17,
+      83,
+      241
+    ],
+    "common_ceiling": {
+      "episodes": 8,
+      "sim_ticks": 28800,
+      "model_calls": 0
+    },
+    "history_ticks": 30,
+    "secondary": "At seed 17 hold the first policy fixed and vary the allowed cases, released observations, inventory fields, coverage feedback and tick budget independently. No pooling of diagnostic outcomes or cross-domain score."
+  },
+  "checks": [
+    "same immutable releases and accounting for each participant on every track",
+    "all primary outcomes and coverage kept separate from diagnostics",
+    "reject unauthorized case, sensor, knowledge, feedback, model invocation, odd-sized and excess budgets",
+    "replay choices from public views only and compare all scores to the independent reader",
+    "fixed always-active and silent controls never earn timely eligible credit",
+    "isolate host failures, denials and numerical vetoes from zeros",
+    "no actuator output, external models or executable participants"
+  ],
+  "official_rank": null,
+  "admitted": false,
+  "physical_causal_inference": false,
+  "held_out": false
+}

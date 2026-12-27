@@ -1,0 +1,137 @@
+{
+  "recording_sha256": {
+    "plant02": "11bcfa269ad9c08800236dcf200156395c9cf5f729995cd8185e4e8a99c4215a",
+    "plant03": "be4371dbf667b276d2b1bd57dcdf9ae5930079a07863c7c548862a153176473a"
+  },
+  "targets_match": true,
+  "reproduced": true,
+  "traces": {
+    "plant02": {
+      "initial": {
+        "increments": 12,
+        "displacement_m": 0.0,
+        "right_integral_m": 0.0,
+        "trapezoid_m": 0.0,
+        "worst_prefix_m": 0.0,
+        "worst_speed_gap_m_s": 0.0,
+        "first_breach": null,
+        "passed": true
+      },
+      "index": {
+        "increments": 240,
+        "displacement_m": 0.26999855041503906,
+        "right_integral_m": 0.2699915233866098,
+        "trapezoid_m": 0.2699913086345987,
+        "worst_prefix_m": 0.0011824214122498234,
+        "worst_speed_gap_m_s": 0.00022449088282883167,
+        "first_breach": null,
+        "passed": true
+      },
+      "filled_hold": {
+        "increments": 1800,
+        "displacement_m": 0.0,
+        "right_integral_m": 0.0007731072400929406,
+        "trapezoid_m": 0.0007731072400929406,
+        "worst_prefix_m": 0.0007731072400929406,
+        "worst_speed_gap_m_s": 5.154048267286271e-05,
+        "first_breach": null,
+        "passed": true
+      },
+      "retract": {
+        "increments": 360,
+        "displacement_m": -0.269994854927063,
+        "right_integral_m": -0.2700555316084471,
+        "trapezoid_m": -0.27005477340230755,
+        "worst_prefix_m": 0.0008150011809296606,
+        "worst_speed_gap_m_s": 0.00021915137767791748,
+        "first_breach": null,
+        "passed": true
+      },
+      "drain": {
+        "increments": 1140,
+        "displacement_m": 0.0,
+        "right_integral_m": -0.001239075412740931,
+        "trapezoid_m": -0.001239075412740931,
+        "worst_prefix_m": 0.001239075412740931,
+        "worst_speed_gap_m_s": 0.00013042899081483483,
+        "first_breach": null,
+        "passed": true
+      },
+      "cleared_hold": {
+        "increments": 77952,
+        "displacement_m": 0.0,
+        "right_integral_m": -0.0847266724333167,
+        "trapezoid_m": -0.0847266724333167,
+        "worst_prefix_m": 0.0847266724333167,
+        "worst_speed_gap_m_s": 0.00013042899081483483,
+        "first_breach": 5393,
+        "passed": false
+      }
+    },
+    "plant03": {
+      "initial": {
+        "increments": 12,
+        "displacement_m": 0.0,
+        "right_integral_m": 0.0,
+        "trapezoid_m": 0.0,
+        "worst_prefix_m": 0.0,
+        "worst_speed_gap_m_s": 0.0,
+        "first_breach": null,
+        "passed": true
+      },
+      "index": {
+        "increments": 240,
+        "displacement_m": 0.2699909210205078,
+        "right_integral_m": 0.26997710607508724,
+        "trapezoid_m": 0.26997710607508724,
+        "worst_prefix_m": 0.0011824214122498234,
+        "worst_speed_gap_m_s": 0.00022449088282883167,
+        "first_breach": null,
+        "passed": true
+      },
+      "filled_hold": {
+        "increments": 1800,
+        "displacement_m": 0.0,
+        "right_integral_m": -9.82049996380917e-19,
+        "trapezoid_m": -9.816317738632103e-19,
+        "worst_prefix_m": 9.946284356476434e-19,
+        "worst_speed_gap_m_s": 5.920760301307559e-19,
+        "first_breach": null,
+        "passed": true
+      },
+      "retract": {
+        "increments": 360,
+        "displacement_m": -0.2699834108352661,
+        "right_integral_m": -0.2699976110012761,
+        "trapezoid_m": -0.2699976110012761,
+        "worst_prefix_m": 0.000812630180234919,
+        "worst_speed_gap_m_s": 0.00021915137767791748,
+        "first_breach": null,
+        "passed": true
+      },
+      "drain": {
+        "increments": 1140,
+        "displacement_m": 0.0,
+        "right_integral_m": -2.292927417086511e-23,
+        "trapezoid_m": -2.2980972959560538e-23,
+        "worst_prefix_m": 2.3178397716772115e-23,
+        "worst_speed_gap_m_s": 2.358757215483243e-23,
+        "first_breach": null,
+        "passed": true
+      },
+      "cleared_hold": {
+        "increments": 77952,
+        "displacement_m": 0.0,
+        "right_integral_m": 9.9911016692768e-22,
+        "trapezoid_m": 9.9911016692768e-22,
+        "worst_prefix_m": 9.9911016692768e-22,
+        "worst_speed_gap_m_s": 1.538039050073399e-24,
+        "first_breach": null,
+        "passed": true
+      }
+    }
+  },
+  "whole_testbed_qualified": false,
+  "formal_rank": null,
+  "customer_release": false
+}

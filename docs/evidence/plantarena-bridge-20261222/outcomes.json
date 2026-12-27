@@ -1,0 +1,58 @@
+{
+  "high": {
+    "status": "verified",
+    "receipt_sha256": "db1856a00d0c71f48d831a080e4efc4deac2cea3ef3e294b02a73076004d627b",
+    "comparable": true,
+    "evaluate_s": 7.128410900011659,
+    "verify_s": 1.9131970999296755,
+    "verified_offline": true
+  },
+  "low": {
+    "status": "verified",
+    "receipt_sha256": "8313da50e23c148800954e3ec296f8c1eb947030e2a5f5ae2685c6092c2e8b85",
+    "comparable": true,
+    "evaluate_s": 7.003225800115615,
+    "verify_s": 1.4064091998152435,
+    "verified_offline": true
+  },
+  "middle": {
+    "status": "verified",
+    "receipt_sha256": "e5beac4dddc14d8fc2d2bfb2574e1e1ded2d55580d4666c89dee4b3ea87da834",
+    "comparable": true,
+    "evaluate_s": 7.112670699832961,
+    "verify_s": 1.4763430999591947,
+    "verified_offline": true
+  },
+  "neutral": {
+    "status": "verified",
+    "receipt_sha256": "6c05604b0e98ce7be26b9ca4bc4ab8a9ccec6bcdb8cf1726749fea03fd8a08ac",
+    "comparable": true,
+    "evaluate_s": 25.774915999965742,
+    "verify_s": 5.002588400151581,
+    "verified_offline": true
+  },
+  "robot": {
+    "status": "verified",
+    "receipt_sha256": "ed53635de30e4591f1d0efeed7032655ad960aa0c4fa822e34cb019bbdfdce51",
+    "comparable": true,
+    "evaluate_s": 17.198846699902788,
+    "verify_s": 3.9306099999230355,
+    "verified_offline": true
+  },
+  "translated": {
+    "status": "withheld",
+    "receipt_sha256": "3364771fb203d1a2bea93db191504d05bee7537105166aefea3bcee50b96082d",
+    "comparable": false,
+    "evaluate_s": 23.11833449988626,
+    "verify_s": 4.852417799877003,
+    "verified_offline": true
+  },
+  "unknown": {
+    "status": "verified",
+    "receipt_sha256": "e3330a0c5af59d2d35052045234104c65d112e9a20f1319272a12ffa8b0c5ac5",
+    "comparable": true,
+    "evaluate_s": 38.04168489994481,
+    "verify_s": 8.574584699934348,
+    "verified_offline": true
+  }
+}

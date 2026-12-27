@@ -57,7 +57,7 @@ def main():
             bad_tick += 1
             expected_tick = r['tick']
         expected_tick += 1
-        if prev_seq is not None and r['seq'] != prev_seq + 1:
+        if r['seq'] != (n-1) % 65535 + 1:
             bad_seq += 1
         first_seq = r['seq'] if first_seq is None else first_seq
         prev_seq = r['seq']

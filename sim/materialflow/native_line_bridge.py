@@ -21,12 +21,13 @@ class WetReplayDivergence(RuntimeError):
 
 
 class NativeLineBridge(ProcessBridge):
-    def __init__(self,plan,output,wet_plc_port=None,dose_grant=False,resume=None):
+    worker_module='sim.materialflow.native_line_worker'
+    def __init__(self,plan,output,wet_plc_port=None,dose_grant=False,resume=None,*,report_grants=False):
         root=Path(__file__).resolve().parents[2];output=Path(output);cfg=plan['native_line']
         self.step_timeout=cfg.get('step_wall_timeout_s',120)+30;self.sequence=0;self.snapshot={};self.responses=queue.Queue();self.closed=False
         self.log=(output/'wet_worker.stderr.log').open('w',encoding='utf-8')
         self.audit=(output/'wet_transactions.jsonl').open('w',encoding='utf-8',buffering=1)
-        self.process=subprocess.Popen(linux_command(root,['/opt/cps-modelica/opcua-client-2.1.0/bin/python','-m','sim.materialflow.native_line_worker']),cwd=root,
+        self.process=subprocess.Popen(linux_command(root,['/opt/cps-modelica/opcua-client-2.1.0/bin/python','-m',self.worker_module]),cwd=root,
             stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.log,text=True,encoding='utf-8',bufsize=1,
             creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
         def reader():
@@ -42,9 +43,15 @@ class NativeLineBridge(ProcessBridge):
         else:payload.update(program=cfg['program'],start_s=cfg['start_s'])
         if wet_plc_port:payload['wet_plc_port']=wet_plc_port  # phase C1: wet commands from the plant PLC
         if dose_grant:payload['dose_grant']=True  # phase C2: the plant PLC grants the dry fillers' requests
+        self.last_grant=None
+        if report_grants:
+            if resume or not (wet_plc_port and dose_grant):raise ValueError('Grant receipts need live PLC dosing')
+            payload['report_grants']=True
         # W3b: the per-batch join and release hold, passed only when the plan declares them (earlier payloads unchanged).
         for key in ('join_rule','release_hold'):
             if key in cfg:payload[key]=cfg[key]
+        if plan.get('planned_stop') is not None:
+            payload['planned_stop']=plan['planned_stop']
         self.replay=[];self.replayed=0;self.resume=resume
         try:
             if resume:
@@ -73,6 +80,10 @@ class NativeLineBridge(ProcessBridge):
         result['folder_windows']=str(Path(folder));result['source_output_windows']=str(Path(self.audit.name).parent/'native_line')
         return result
 
+    def plc_connection(self, connect):
+        """Suspend only the worker's PLC link at a committed macro boundary."""
+        return self.call('plc_reconnect' if connect else 'plc_disconnect',timeout=30)
+
     def step(self,commands,incoming=None):
         if incoming:raise ValueError('The native plant has no external inlet port')
         if self.replayed<len(self.replay):
@@ -81,7 +92,8 @@ class NativeLineBridge(ProcessBridge):
                 raise WetReplayDivergence(f"Replayed wet step {self.replayed} commands {commands} differ from the journal {entry['request']['payload']['commands']}")
             self.audit.write(json.dumps({**entry,'replayed':True})+'\n')
             self.snapshot=entry['response']['snapshot'];return self.snapshot
-        self.call('step',{'commands':commands},timeout=self.step_timeout);return self.snapshot
+        self.last_grant=self.call('step',{'commands':commands},timeout=self.step_timeout)
+        return self.snapshot
 
     def close(self):
         if self.closed:return

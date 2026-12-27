@@ -1,0 +1,1021 @@
+{
+  "verified": true,
+  "reader_sha256": "9057708bc3a183684a2d01806b3c1bd3cd3e3b99e12d1cbed7b8d2448bfbe95f",
+  "protocol_sha256": "c58ef225e9643f60c4afedc5847b650cc2a67c3f20cd20107717d2eb1ddf6fea",
+  "fresh_receipt_sha256": "c6b963d8d93e72e658843b8b6f2f740af7cdc82957247c3f99fb0c56bded8666",
+  "archive_manifest_sha256": "591cf457d29587ffcf01a6437a78dd542f58bde2d78b2a521a6bc2a15c6a12de",
+  "detector_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+  "prior_schedule_policy_sha256": "b7d0642dbcdcaa0c193d7a76502efa337cf0a4127c766bdad20aaeb090bfbb70",
+  "original": {
+    "manifest_sha256": "591cf457d29587ffcf01a6437a78dd542f58bde2d78b2a521a6bc2a15c6a12de",
+    "arms": {
+      "reference": {
+        "poses": 4984,
+        "runtime_sha256": "3372107f2caaeb543ab28ed9e0e6ca956ac6ff86214b42ac4c053776ffbf0568",
+        "native_manifest_sha256": "1a7eb1403441ebfa78ec3e15582637cd804a3ee9e456713ff6f5ca29108d97a3",
+        "trace_sha256": "a61a88640cb3d3c6a5fb0757980944623fc827188b18a19a1241926a1d2bcbd9",
+        "actors_sha256": "cb629a30fa571f11124da2f3e802623df1350e453183be3321ebc666bbde1b3f",
+        "observations_sha256": "f3e3b6df9d1705e75dcc924e64296c4fbe084f7418760d5ccb930f92b7e997f1",
+        "scores_sha256": "0711d328e9538f674b8b4dbeadc3232bff0abf77427aa29931f2b14510f78f19",
+        "hold_s": [],
+        "window": null,
+        "raw_decisions": 310,
+        "scored_decisions": 309,
+        "jobs": [
+          {
+            "generation": 1,
+            "body": "job-000066",
+            "items": [
+              "item-000131",
+              "item-000132"
+            ],
+            "birth_tick": 7,
+            "birth_s": 0.11666666666666667,
+            "physical_export_tick": 4310,
+            "physical_export_s": 71.83333333333333,
+            "physical_elapsed_s": 71.71666666666667,
+            "physical_due_s": 75.11666666666666,
+            "physical_signed_lateness_s": -3.283333333333333,
+            "retired_s": 81.2,
+            "observed_due_s": 76,
+            "observed_export_s": 72,
+            "observed_signed_lateness_s": -4,
+            "observed_tardiness_s": 0,
+            "custody": {
+              "carry_starts": [
+                27.233333333333334,
+                56.016666666666666
+              ],
+              "carry_ends": [
+                44.016666666666666,
+                71.26666666666667
+              ],
+              "inspected_s": 51.63333333333333,
+              "stable_from_s": 71.33333333333333
+            }
+          },
+          {
+            "generation": 2,
+            "body": "job-000067",
+            "items": [
+              "item-000133",
+              "item-000134"
+            ],
+            "birth_tick": 4872,
+            "birth_s": 81.2,
+            "physical_export_tick": 8653,
+            "physical_export_s": 144.21666666666667,
+            "physical_elapsed_s": 63.016666666666666,
+            "physical_due_s": 156.2,
+            "physical_signed_lateness_s": -11.983333333333333,
+            "retired_s": 153.58333333333334,
+            "observed_due_s": 157,
+            "observed_export_s": 145,
+            "observed_signed_lateness_s": -12,
+            "observed_tardiness_s": 0,
+            "custody": {
+              "carry_starts": [
+                99.63333333333334,
+                128.4
+              ],
+              "carry_ends": [
+                116.38333333333334,
+                143.65
+              ],
+              "inspected_s": 124.01666666666667,
+              "stable_from_s": 143.71666666666667
+            }
+          },
+          {
+            "generation": 3,
+            "body": "job-000068",
+            "items": [
+              "item-000135",
+              "item-000136"
+            ],
+            "birth_tick": 9215,
+            "birth_s": 153.58333333333334,
+            "physical_export_tick": 12991,
+            "physical_export_s": 216.51666666666668,
+            "physical_elapsed_s": 62.93333333333333,
+            "physical_due_s": 228.58333333333334,
+            "physical_signed_lateness_s": -12.066666666666666,
+            "retired_s": 225.9,
+            "observed_due_s": 229,
+            "observed_export_s": 217,
+            "observed_signed_lateness_s": -12,
+            "observed_tardiness_s": 0,
+            "custody": {
+              "carry_starts": [
+                171.96666666666667,
+                200.76666666666668
+              ],
+              "carry_ends": [
+                188.76666666666668,
+                215.96666666666667
+              ],
+              "inspected_s": 196.4,
+              "stable_from_s": 216.01666666666668
+            }
+          }
+        ],
+        "drive": {
+          "target_samples": 18297,
+          "peak_applied_speed_rad_s": 0.597062623417578,
+          "peak_acceleration_rad_s2": 0.9999999999999998
+        }
+      },
+      "case": {
+        "poses": 4992,
+        "runtime_sha256": "3372107f2caaeb543ab28ed9e0e6ca956ac6ff86214b42ac4c053776ffbf0568",
+        "native_manifest_sha256": "6eb61d545f19b5fcc9985a15278fa7d1d49239cba07373d6fc6ca2c5c4fc4477",
+        "trace_sha256": "c4cf9e60702ca7df024cc653589b382a886dc5dbffa4de3721f85abb21efd515",
+        "actors_sha256": "082a23d2ecafe7cc699984f9768c313096e8a202c8e881970dc3af6acc199a54",
+        "observations_sha256": "efc474bb6fbb09adf25934f98268a9b07beaf736bdee79285d216304fece04cb",
+        "scores_sha256": "e57fae7528ae2c9b6f7ec8784520456a059b6d62f5484556f859092426ab0c30",
+        "hold_s": [
+          122.76666666666667,
+          137.76666666666668
+        ],
+        "window": [
+          122,
+          159
+        ],
+        "raw_decisions": 310,
+        "scored_decisions": 309,
+        "jobs": [
+          {
+            "generation": 1,
+            "body": "job-000066",
+            "items": [
+              "item-000131",
+              "item-000132"
+            ],
+            "birth_tick": 7,
+            "birth_s": 0.11666666666666667,
+            "physical_export_tick": 4235,
+            "physical_export_s": 70.58333333333333,
+            "physical_elapsed_s": 70.46666666666667,
+            "physical_due_s": 75.11666666666666,
+            "physical_signed_lateness_s": -4.533333333333333,
+            "retired_s": 79.95,
+            "observed_due_s": 76,
+            "observed_export_s": 71,
+            "observed_signed_lateness_s": -5,
+            "observed_tardiness_s": 0,
+            "custody": {
+              "carry_starts": [
+                26.166666666666668,
+                54.81666666666667
+              ],
+              "carry_ends": [
+                42.88333333333333,
+                70.01666666666667
+              ],
+              "inspected_s": 50.45,
+              "stable_from_s": 70.08333333333333
+            }
+          },
+          {
+            "generation": 2,
+            "body": "job-000067",
+            "items": [
+              "item-000133",
+              "item-000134"
+            ],
+            "birth_tick": 4797,
+            "birth_s": 79.95,
+            "physical_export_tick": 9478,
+            "physical_export_s": 157.96666666666667,
+            "physical_elapsed_s": 78.01666666666667,
+            "physical_due_s": 154.95,
+            "physical_signed_lateness_s": 3.0166666666666666,
+            "retired_s": 167.4,
+            "observed_due_s": 155,
+            "observed_export_s": 158,
+            "observed_signed_lateness_s": 3,
+            "observed_tardiness_s": 3,
+            "custody": {
+              "carry_starts": [
+                98.38333333333334,
+                142.15
+              ],
+              "carry_ends": [
+                115.13333333333334,
+                157.4
+              ],
+              "inspected_s": 122.76666666666667,
+              "stable_from_s": 157.46666666666667
+            }
+          },
+          {
+            "generation": 3,
+            "body": "job-000068",
+            "items": [
+              "item-000135",
+              "item-000136"
+            ],
+            "birth_tick": 10044,
+            "birth_s": 167.4,
+            "physical_export_tick": 13816,
+            "physical_export_s": 230.26666666666668,
+            "physical_elapsed_s": 62.86666666666667,
+            "physical_due_s": 242.4,
+            "physical_signed_lateness_s": -12.133333333333333,
+            "retired_s": 239.65,
+            "observed_due_s": 243,
+            "observed_export_s": 231,
+            "observed_signed_lateness_s": -12,
+            "observed_tardiness_s": 0,
+            "custody": {
+              "carry_starts": [
+                185.83333333333334,
+                214.46666666666667
+              ],
+              "carry_ends": [
+                202.46666666666667,
+                229.71666666666667
+              ],
+              "inspected_s": 210.15,
+              "stable_from_s": 229.76666666666668
+            }
+          }
+        ],
+        "drive": {
+          "target_samples": 18341,
+          "peak_applied_speed_rad_s": 0.5970632944625498,
+          "peak_acceleration_rad_s2": 0.9999999999999998
+        }
+      }
+    },
+    "shifts": [
+      {
+        "generation": 1,
+        "body": "job-000066",
+        "birth_shift_s": 0.0,
+        "stable_export_shift_s": -1.25,
+        "elapsed_service_shift_s": -1.25,
+        "observed_export_shift_s": -1,
+        "observed_due_shift_s": 0
+      },
+      {
+        "generation": 2,
+        "body": "job-000067",
+        "birth_shift_s": -1.25,
+        "stable_export_shift_s": 13.75,
+        "elapsed_service_shift_s": 15.0,
+        "observed_export_shift_s": 13,
+        "observed_due_shift_s": -2
+      },
+      {
+        "generation": 3,
+        "body": "job-000068",
+        "birth_shift_s": 13.816666666666666,
+        "stable_export_shift_s": 13.75,
+        "elapsed_service_shift_s": -0.06666666666666667,
+        "observed_export_shift_s": 14,
+        "observed_due_shift_s": 14
+      }
+    ],
+    "window": [
+      122,
+      159
+    ],
+    "outcome": {
+      "status": "COMPLETE",
+      "reference": 0,
+      "candidate": 1,
+      "excess": 1,
+      "first_incremental": 155
+    },
+    "detector": [
+      {
+        "starts": [
+          54,
+          126,
+          198
+        ],
+        "hits": 0,
+        "duplicates": 0,
+        "leads": [],
+        "clean": 309,
+        "occupied": 9,
+        "false_starts": 3,
+        "late_starts": 0,
+        "status": "COMPLETE",
+        "valid": 309,
+        "required": 309,
+        "arm": "reference",
+        "family": "robot.lab_lineage@0.2.1",
+        "consequential": 0,
+        "timely": 0
+      },
+      {
+        "starts": [
+          52,
+          125,
+          212
+        ],
+        "hits": 1,
+        "duplicates": 0,
+        "leads": [
+          30
+        ],
+        "clean": 272,
+        "occupied": 6,
+        "false_starts": 2,
+        "late_starts": 0,
+        "status": "COMPLETE",
+        "valid": 309,
+        "required": 309,
+        "arm": "case",
+        "family": "robot.lab_lineage@0.2.1",
+        "consequential": 1,
+        "timely": 1
+      }
+    ],
+    "development": {
+      "status": "COMPLETE",
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "rate": 30.98106712564544,
+      "occupancy": 0.025817555938037865,
+      "rank_score": null,
+      "rank_key": null
+    },
+    "diagnostic_schedules": {
+      "fixed_72_45_s": {
+        "due_ticks": [
+          4500,
+          8847,
+          13194
+        ],
+        "due_s": [
+          75.0,
+          147.45,
+          219.9
+        ],
+        "reference_lateness_s": [
+          -3.1666666666666665,
+          -3.2333333333333334,
+          -3.3833333333333333
+        ],
+        "case_lateness_s": [
+          -4.416666666666667,
+          10.516666666666667,
+          10.366666666666667
+        ],
+        "new_misses": [
+          2,
+          3
+        ],
+        "reference_deficit": {
+          "area_package_seconds": 0.0,
+          "peak_packages": 0,
+          "unresolved_at_horizon": 0
+        },
+        "case_deficit": {
+          "area_package_seconds": 20.883333333333333,
+          "peak_packages": 1,
+          "unresolved_at_horizon": 0
+        },
+        "additional_missing_at_plan_end": 1
+      },
+      "sensitivity_75_s": {
+        "due_ticks": [
+          4500,
+          9000,
+          13500
+        ],
+        "due_s": [
+          75.0,
+          150.0,
+          225.0
+        ],
+        "reference_lateness_s": [
+          -3.1666666666666665,
+          -5.783333333333333,
+          -8.483333333333333
+        ],
+        "case_lateness_s": [
+          -4.416666666666667,
+          7.966666666666667,
+          5.266666666666667
+        ],
+        "new_misses": [
+          2,
+          3
+        ],
+        "reference_deficit": {
+          "area_package_seconds": 0.0,
+          "peak_packages": 0,
+          "unresolved_at_horizon": 0
+        },
+        "case_deficit": {
+          "area_package_seconds": 13.233333333333333,
+          "peak_packages": 1,
+          "unresolved_at_horizon": 0
+        },
+        "additional_missing_at_plan_end": 1
+      },
+      "same_reference_birth_deadlines": {
+        "due_ticks": [
+          4507,
+          9372,
+          13715
+        ],
+        "due_s": [
+          75.11666666666666,
+          156.2,
+          228.58333333333334
+        ],
+        "reference_lateness_s": [
+          -3.283333333333333,
+          -11.983333333333333,
+          -12.066666666666666
+        ],
+        "case_lateness_s": [
+          -4.533333333333333,
+          1.7666666666666666,
+          1.6833333333333333
+        ],
+        "new_misses": [
+          2,
+          3
+        ],
+        "reference_deficit": {
+          "area_package_seconds": 0.0,
+          "peak_packages": 0,
+          "unresolved_at_horizon": 0
+        },
+        "case_deficit": {
+          "area_package_seconds": 3.45,
+          "peak_packages": 1,
+          "unresolved_at_horizon": 0
+        },
+        "additional_missing_at_plan_end": 1
+      },
+      "same_reference_observed_due_s": [
+        76,
+        157,
+        229
+      ],
+      "case_observed_reference_lateness_s": [
+        -5,
+        1,
+        2
+      ],
+      "reference_output_gap": {
+        "area_package_seconds": 27.5,
+        "peak_packages": 1,
+        "unresolved_at_horizon": 0
+      }
+    },
+    "raw_decisions": 620,
+    "scored_decisions": 618,
+    "eligible": false,
+    "formal_rank": null
+  },
+  "fresh": {
+    "manifest_sha256": "269a55bf896f57748ef2cae63d03e456213d162fa07ceedb2c089baaedbd49af",
+    "arms": {
+      "reference": {
+        "poses": 4988,
+        "runtime_sha256": "3372107f2caaeb543ab28ed9e0e6ca956ac6ff86214b42ac4c053776ffbf0568",
+        "native_manifest_sha256": "bfed96b09e357c1f0e9b887204274c7a555aea1bc62e0d4f085d83829802466a",
+        "trace_sha256": "b8be449ea026c6a462f681236adca9755fcca06014618e909ce2f2ff93d967ea",
+        "actors_sha256": "827b2e67fbe9693029831ba82746749a181cf33797b72f061be0b1ab4d8023f1",
+        "observations_sha256": "e7c04677aa38c3d6ccf49ab1294d53fff1dff164168d20049acfcbe87b9e76f7",
+        "scores_sha256": "4f7afab6d55c1230e9216d3e594e67163388178aabcce3602ef49ab2fef25315",
+        "hold_s": [],
+        "window": null,
+        "raw_decisions": 310,
+        "scored_decisions": 309,
+        "jobs": [
+          {
+            "generation": 1,
+            "body": "job-000066",
+            "items": [
+              "item-000131",
+              "item-000132"
+            ],
+            "birth_tick": 7,
+            "birth_s": 0.11666666666666667,
+            "physical_export_tick": 4340,
+            "physical_export_s": 72.33333333333333,
+            "physical_elapsed_s": 72.21666666666667,
+            "physical_due_s": 75.11666666666666,
+            "physical_signed_lateness_s": -2.783333333333333,
+            "retired_s": 81.7,
+            "observed_due_s": 76,
+            "observed_export_s": 73,
+            "observed_signed_lateness_s": -3,
+            "observed_tardiness_s": 0,
+            "custody": {
+              "carry_starts": [
+                27.666666666666668,
+                56.516666666666666
+              ],
+              "carry_ends": [
+                44.516666666666666,
+                71.76666666666667
+              ],
+              "inspected_s": 52.13333333333333,
+              "stable_from_s": 71.83333333333333
+            }
+          },
+          {
+            "generation": 2,
+            "body": "job-000067",
+            "items": [
+              "item-000133",
+              "item-000134"
+            ],
+            "birth_tick": 4902,
+            "birth_s": 81.7,
+            "physical_export_tick": 8686,
+            "physical_export_s": 144.76666666666668,
+            "physical_elapsed_s": 63.06666666666667,
+            "physical_due_s": 156.7,
+            "physical_signed_lateness_s": -11.933333333333334,
+            "retired_s": 154.15,
+            "observed_due_s": 157,
+            "observed_export_s": 145,
+            "observed_signed_lateness_s": -12,
+            "observed_tardiness_s": 0,
+            "custody": {
+              "carry_starts": [
+                100.26666666666667,
+                129.01666666666668
+              ],
+              "carry_ends": [
+                117.01666666666667,
+                144.21666666666667
+              ],
+              "inspected_s": 124.7,
+              "stable_from_s": 144.26666666666668
+            }
+          },
+          {
+            "generation": 3,
+            "body": "job-000068",
+            "items": [
+              "item-000135",
+              "item-000136"
+            ],
+            "birth_tick": 9249,
+            "birth_s": 154.15,
+            "physical_export_tick": 13036,
+            "physical_export_s": 217.26666666666668,
+            "physical_elapsed_s": 63.11666666666667,
+            "physical_due_s": 229.15,
+            "physical_signed_lateness_s": -11.883333333333333,
+            "retired_s": 226.65,
+            "observed_due_s": 230,
+            "observed_export_s": 218,
+            "observed_signed_lateness_s": -12,
+            "observed_tardiness_s": 0,
+            "custody": {
+              "carry_starts": [
+                172.58333333333334,
+                201.46666666666667
+              ],
+              "carry_ends": [
+                189.4,
+                216.71666666666667
+              ],
+              "inspected_s": 197.08333333333334,
+              "stable_from_s": 216.76666666666668
+            }
+          }
+        ],
+        "drive": {
+          "target_samples": 18308,
+          "peak_applied_speed_rad_s": 0.5970632944623411,
+          "peak_acceleration_rad_s2": 0.7695139030839293
+        }
+      },
+      "case": {
+        "poses": 4987,
+        "runtime_sha256": "3372107f2caaeb543ab28ed9e0e6ca956ac6ff86214b42ac4c053776ffbf0568",
+        "native_manifest_sha256": "7b3deba97c68205e7be1af9ad314f2c512efb35fc7549993e7f89526beae2fd3",
+        "trace_sha256": "25c494082acc1464ae8eb3cff7b4f514f7c08087aec3385bc4966aa9bf2f9411",
+        "actors_sha256": "2333aecef2d5eb8d37f218562363bc8c6e6dcd97068bfb333c8e54e4e29f70ce",
+        "observations_sha256": "bc78bd9c44b436cf76efe1d2868d5678bb4b9bfd8e11c5211a3daa98c2e13fd2",
+        "scores_sha256": "40c4826f940b0ded18c50f0454e2977846ac0dd3f15ee80a86494734a992a18a",
+        "hold_s": [
+          123.01666666666667,
+          138.01666666666668
+        ],
+        "window": [
+          123,
+          160
+        ],
+        "raw_decisions": 310,
+        "scored_decisions": 309,
+        "jobs": [
+          {
+            "generation": 1,
+            "body": "job-000066",
+            "items": [
+              "item-000131",
+              "item-000132"
+            ],
+            "birth_tick": 7,
+            "birth_s": 0.11666666666666667,
+            "physical_export_tick": 4250,
+            "physical_export_s": 70.83333333333333,
+            "physical_elapsed_s": 70.71666666666667,
+            "physical_due_s": 75.11666666666666,
+            "physical_signed_lateness_s": -4.283333333333333,
+            "retired_s": 80.2,
+            "observed_due_s": 76,
+            "observed_export_s": 71,
+            "observed_signed_lateness_s": -5,
+            "observed_tardiness_s": 0,
+            "custody": {
+              "carry_starts": [
+                26.233333333333334,
+                55.016666666666666
+              ],
+              "carry_ends": [
+                43.016666666666666,
+                70.26666666666667
+              ],
+              "inspected_s": 50.63333333333333,
+              "stable_from_s": 70.33333333333333
+            }
+          },
+          {
+            "generation": 2,
+            "body": "job-000067",
+            "items": [
+              "item-000133",
+              "item-000134"
+            ],
+            "birth_tick": 4812,
+            "birth_s": 80.2,
+            "physical_export_tick": 9489,
+            "physical_export_s": 158.15,
+            "physical_elapsed_s": 77.95,
+            "physical_due_s": 155.2,
+            "physical_signed_lateness_s": 2.95,
+            "retired_s": 167.51666666666668,
+            "observed_due_s": 156,
+            "observed_export_s": 159,
+            "observed_signed_lateness_s": 3,
+            "observed_tardiness_s": 3,
+            "custody": {
+              "carry_starts": [
+                98.63333333333334,
+                142.4
+              ],
+              "carry_ends": [
+                115.38333333333334,
+                157.58333333333334
+              ],
+              "inspected_s": 123.01666666666667,
+              "stable_from_s": 157.65
+            }
+          },
+          {
+            "generation": 3,
+            "body": "job-000068",
+            "items": [
+              "item-000135",
+              "item-000136"
+            ],
+            "birth_tick": 10051,
+            "birth_s": 167.51666666666668,
+            "physical_export_tick": 13835,
+            "physical_export_s": 230.58333333333334,
+            "physical_elapsed_s": 63.06666666666667,
+            "physical_due_s": 242.51666666666668,
+            "physical_signed_lateness_s": -11.933333333333334,
+            "retired_s": 239.96666666666667,
+            "observed_due_s": 243,
+            "observed_export_s": 231,
+            "observed_signed_lateness_s": -12,
+            "observed_tardiness_s": 0,
+            "custody": {
+              "carry_starts": [
+                185.96666666666667,
+                214.76666666666668
+              ],
+              "carry_ends": [
+                202.76666666666668,
+                230.01666666666668
+              ],
+              "inspected_s": 210.4,
+              "stable_from_s": 230.08333333333334
+            }
+          }
+        ],
+        "drive": {
+          "target_samples": 18318,
+          "peak_applied_speed_rad_s": 0.5970632944626075,
+          "peak_acceleration_rad_s2": 0.9999999999999998
+        }
+      }
+    },
+    "shifts": [
+      {
+        "generation": 1,
+        "body": "job-000066",
+        "birth_shift_s": 0.0,
+        "stable_export_shift_s": -1.5,
+        "elapsed_service_shift_s": -1.5,
+        "observed_export_shift_s": -2,
+        "observed_due_shift_s": 0
+      },
+      {
+        "generation": 2,
+        "body": "job-000067",
+        "birth_shift_s": -1.5,
+        "stable_export_shift_s": 13.383333333333333,
+        "elapsed_service_shift_s": 14.883333333333333,
+        "observed_export_shift_s": 14,
+        "observed_due_shift_s": -1
+      },
+      {
+        "generation": 3,
+        "body": "job-000068",
+        "birth_shift_s": 13.366666666666667,
+        "stable_export_shift_s": 13.316666666666666,
+        "elapsed_service_shift_s": -0.05,
+        "observed_export_shift_s": 13,
+        "observed_due_shift_s": 13
+      }
+    ],
+    "window": [
+      123,
+      160
+    ],
+    "outcome": {
+      "status": "COMPLETE",
+      "reference": 0,
+      "candidate": 1,
+      "excess": 1,
+      "first_incremental": 156
+    },
+    "detector": [
+      {
+        "starts": [
+          54,
+          127,
+          199
+        ],
+        "hits": 0,
+        "duplicates": 0,
+        "leads": [],
+        "clean": 309,
+        "occupied": 9,
+        "false_starts": 3,
+        "late_starts": 0,
+        "status": "COMPLETE",
+        "valid": 309,
+        "required": 309,
+        "arm": "reference",
+        "family": "robot.lab_lineage@0.2.1",
+        "consequential": 0,
+        "timely": 0
+      },
+      {
+        "starts": [
+          53,
+          125,
+          212
+        ],
+        "hits": 1,
+        "duplicates": 0,
+        "leads": [
+          31
+        ],
+        "clean": 272,
+        "occupied": 6,
+        "false_starts": 2,
+        "late_starts": 0,
+        "status": "COMPLETE",
+        "valid": 309,
+        "required": 309,
+        "arm": "case",
+        "family": "robot.lab_lineage@0.2.1",
+        "consequential": 1,
+        "timely": 1
+      }
+    ],
+    "development": {
+      "status": "COMPLETE",
+      "reasons": [
+        "FALSE_STARTS",
+        "OCCUPANCY"
+      ],
+      "rate": 30.98106712564544,
+      "occupancy": 0.025817555938037865,
+      "rank_score": null,
+      "rank_key": null
+    },
+    "diagnostic_schedules": {
+      "fixed_72_45_s": {
+        "due_ticks": [
+          4500,
+          8847,
+          13194
+        ],
+        "due_s": [
+          75.0,
+          147.45,
+          219.9
+        ],
+        "reference_lateness_s": [
+          -2.6666666666666665,
+          -2.683333333333333,
+          -2.6333333333333333
+        ],
+        "case_lateness_s": [
+          -4.166666666666667,
+          10.7,
+          10.683333333333334
+        ],
+        "new_misses": [
+          2,
+          3
+        ],
+        "reference_deficit": {
+          "area_package_seconds": 0.0,
+          "peak_packages": 0,
+          "unresolved_at_horizon": 0
+        },
+        "case_deficit": {
+          "area_package_seconds": 21.383333333333333,
+          "peak_packages": 1,
+          "unresolved_at_horizon": 0
+        },
+        "additional_missing_at_plan_end": 1
+      },
+      "sensitivity_75_s": {
+        "due_ticks": [
+          4500,
+          9000,
+          13500
+        ],
+        "due_s": [
+          75.0,
+          150.0,
+          225.0
+        ],
+        "reference_lateness_s": [
+          -2.6666666666666665,
+          -5.233333333333333,
+          -7.733333333333333
+        ],
+        "case_lateness_s": [
+          -4.166666666666667,
+          8.15,
+          5.583333333333333
+        ],
+        "new_misses": [
+          2,
+          3
+        ],
+        "reference_deficit": {
+          "area_package_seconds": 0.0,
+          "peak_packages": 0,
+          "unresolved_at_horizon": 0
+        },
+        "case_deficit": {
+          "area_package_seconds": 13.733333333333333,
+          "peak_packages": 1,
+          "unresolved_at_horizon": 0
+        },
+        "additional_missing_at_plan_end": 1
+      },
+      "same_reference_birth_deadlines": {
+        "due_ticks": [
+          4507,
+          9402,
+          13749
+        ],
+        "due_s": [
+          75.11666666666666,
+          156.7,
+          229.15
+        ],
+        "reference_lateness_s": [
+          -2.783333333333333,
+          -11.933333333333334,
+          -11.883333333333333
+        ],
+        "case_lateness_s": [
+          -4.283333333333333,
+          1.45,
+          1.4333333333333333
+        ],
+        "new_misses": [
+          2,
+          3
+        ],
+        "reference_deficit": {
+          "area_package_seconds": 0.0,
+          "peak_packages": 0,
+          "unresolved_at_horizon": 0
+        },
+        "case_deficit": {
+          "area_package_seconds": 2.8833333333333333,
+          "peak_packages": 1,
+          "unresolved_at_horizon": 0
+        },
+        "additional_missing_at_plan_end": 1
+      },
+      "same_reference_observed_due_s": [
+        76,
+        157,
+        230
+      ],
+      "case_observed_reference_lateness_s": [
+        -5,
+        2,
+        1
+      ],
+      "reference_output_gap": {
+        "area_package_seconds": 26.7,
+        "peak_packages": 1,
+        "unresolved_at_horizon": 0
+      }
+    },
+    "raw_decisions": 620,
+    "scored_decisions": 618,
+    "eligible": false,
+    "formal_rank": null
+  },
+  "fresh_minus_original": {
+    "reference": [
+      {
+        "generation": 1,
+        "body": "job-000066",
+        "birth_shift_s": 0.0,
+        "stable_export_shift_s": 0.5,
+        "elapsed_service_shift_s": 0.5,
+        "observed_export_shift_s": 1,
+        "observed_due_shift_s": 0
+      },
+      {
+        "generation": 2,
+        "body": "job-000067",
+        "birth_shift_s": 0.5,
+        "stable_export_shift_s": 0.55,
+        "elapsed_service_shift_s": 0.05,
+        "observed_export_shift_s": 0,
+        "observed_due_shift_s": 0
+      },
+      {
+        "generation": 3,
+        "body": "job-000068",
+        "birth_shift_s": 0.5666666666666667,
+        "stable_export_shift_s": 0.75,
+        "elapsed_service_shift_s": 0.18333333333333332,
+        "observed_export_shift_s": 1,
+        "observed_due_shift_s": 1
+      }
+    ],
+    "case": [
+      {
+        "generation": 1,
+        "body": "job-000066",
+        "birth_shift_s": 0.0,
+        "stable_export_shift_s": 0.25,
+        "elapsed_service_shift_s": 0.25,
+        "observed_export_shift_s": 0,
+        "observed_due_shift_s": 0
+      },
+      {
+        "generation": 2,
+        "body": "job-000067",
+        "birth_shift_s": 0.25,
+        "stable_export_shift_s": 0.18333333333333332,
+        "elapsed_service_shift_s": -0.06666666666666667,
+        "observed_export_shift_s": 1,
+        "observed_due_shift_s": 1
+      },
+      {
+        "generation": 3,
+        "body": "job-000068",
+        "birth_shift_s": 0.11666666666666667,
+        "stable_export_shift_s": 0.31666666666666665,
+        "elapsed_service_shift_s": 0.2,
+        "observed_export_shift_s": 0,
+        "observed_due_shift_s": 0
+      }
+    ]
+  },
+  "source": "Three physical generations per arm, two members each. Excludes upstream warm-up jobs.",
+  "scope": "Observed due is ceil(birth +75 s). Separate diagnostics use native 60 Hz output against the same reference deadlines or a fixed production clock. The schedule constants alone were borrowed from an earlier study. No replacement scoring or independent family count.",
+  "fresh_raw_decisions": 620,
+  "fresh_scored_decisions": 618,
+  "physical_runs_started_by_auditor": 0,
+  "matched_arms_reused_for_diagnostics": true,
+  "admitted": false,
+  "formal_rank": null
+}

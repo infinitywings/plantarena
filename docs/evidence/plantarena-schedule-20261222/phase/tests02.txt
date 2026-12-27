@@ -1,0 +1,12 @@
+test_both_receipts (__main__.Prefix.test_both_receipts) ... ok
+test_future_and_stale (__main__.Prefix.test_future_and_stale) ... ok
+test_ns_quantization (__main__.Prefix.test_ns_quantization) ... ok
+test_raw_start_pose (__main__.Prefix.test_raw_start_pose) ... ok
+test_prior_runs_cannot_be_credited (__main__.Retrospective.test_prior_runs_cannot_be_credited) ... ok
+test_reproduction (__main__.Retrospective.test_reproduction) ... ok
+test_full_fixture (__main__.Synthetic.test_full_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 15.809s
+
+OK

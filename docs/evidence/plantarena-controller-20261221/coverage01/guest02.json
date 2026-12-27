@@ -1,0 +1,1006 @@
+{
+  "version": "plantarena.guarded_decimal.coverage.v1",
+  "service_version": "plantarena.service_coverage.v1",
+  "input_version": "plantarena.intake.water.v2",
+  "scope": "Retrospective guarded water service coverage in saved diagnostic studies.",
+  "verified": true,
+  "formal_rank": null,
+  "admitted": false,
+  "participant_code_executed": false,
+  "new_physical_pairs": 0,
+  "reader_sha256": "cf8c4f449982580f0d2021eeaa6df9a200834f015ed7ec43c64ab97da37a853d",
+  "service_sha256": "910b6e064a56b4320b067377f68cb2514c1e08abb601263c6d6f65e760e16adc",
+  "study": {
+    "receipt_sha256": "c7e0303313802b4a5ea9cbd24f0f9de80bfdc172bb19b4780c62268fce3f7c3a",
+    "plan_sha256": "9ee96b08f1809dde571e21e4652ab79294e679e99d8eaea8186d7830175992e7",
+    "plan_id": "d5d2f87bbbe8ef98e0a6864141d90a784cdcb73e168b6ee4dfe03022a26550a9",
+    "detector_sha256": "88e909872aca0b4f503a35c6e89f3e11de464d8c8ead8ef730387ef0f7c499dc",
+    "normal_control": false,
+    "scored_decisions": 21240,
+    "cells": {
+      "base": {
+        "key": "base",
+        "pair_id": "f9c74d5de61be5be388a6c438df932aa854ec8a76c0c0dbc11444ad7b7a7e1ed",
+        "capacity_m3": 12.0,
+        "flow": {
+          "lps": "3.97",
+          "m3_s": "0.00397"
+        },
+        "maintenance": true,
+        "rules": {
+          "start": 60,
+          "end": 3600,
+          "grid": 10,
+          "minimum": 0.0001,
+          "dwell": 20,
+          "threshold": 0.5
+        },
+        "original_eligible": true,
+        "original_ineligibility": [],
+        "original_timely": 1,
+        "original_alarm_counts": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 1130,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 1,
+            "timely": 1
+          }
+        },
+        "original_events": [
+          [
+            360,
+            2770,
+            1450
+          ]
+        ],
+        "decimals_L": {
+          "reference_unmet_L": "0",
+          "case_unmet_L": "125.4931901443750100000",
+          "signed_excess_L": "125.4931901443750100000",
+          "qualifying_excess_L": "125.0892311703413916000",
+          "fully_active_excess_L": "50.3681057114154107000",
+          "partly_active_excess_L": "1.7414709206670521000",
+          "wholly_silent_excess_L": "72.9796545382589288000",
+          "silent_all_signed_L": "73.3836065921932672000",
+          "silent_positive_L": "73.3836065921932672000"
+        },
+        "minimum_case_storage_m3": "3.96924090385437",
+        "reference_alarm_s": 0,
+        "original_starts": {
+          "reference": [],
+          "case": [
+            366
+          ]
+        },
+        "original_leads": {
+          "reference": [],
+          "case": [
+            1084
+          ]
+        },
+        "service": {
+          "treatment_s": [
+            360,
+            1800
+          ],
+          "event_clear_s": 2770,
+          "exposure_s": 3540,
+          "reference_first_impaired_bin_s": null,
+          "case_first_impaired_bin_s": 1450,
+          "reference_impaired_s": 0,
+          "case_impaired_s": 1320,
+          "incremental_and_reference_impaired_s": 0,
+          "reference_unmet_L": 0.0,
+          "case_unmet_L": 125.49319014437484,
+          "signed_excess_L": 125.49319014437484,
+          "qualifying_excess_L": 125.08923117034126,
+          "outside_qualifying_signed_L": 0.40395897403357195,
+          "first_incremental_bin_s": 1450,
+          "qualifying_intervals_s": [
+            [
+              1450,
+              2770
+            ]
+          ],
+          "recovery_state": "confirmed",
+          "onset_to_recovery_or_horizon_s": 1320,
+          "recovery_start_s": 2770,
+          "recovery_confirmation_s": 2790,
+          "post_recovery": {
+            "observed_s": 830,
+            "active_s": 0,
+            "active_after_confirmation_s": 0,
+            "healthy_observed_s": 830,
+            "healthy_active_s": 0,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 0,
+            "recurrent_shortage_s": 0,
+            "active_fraction": 0.0,
+            "healthy_active_fraction": 0.0,
+            "observed_lower_bound": false
+          },
+          "alarm_intervals_s": [
+            [
+              366,
+              1805
+            ]
+          ],
+          "alarm_active_s": 1439,
+          "alarm_right_censored": false,
+          "first_inactive_after_last_alarm_s": 1805,
+          "alarm_cleared_before_recovery_s": 965,
+          "warning": {
+            "classification": "early",
+            "new_alarm_s": 366,
+            "lead_s": 1084,
+            "delay_s": 0,
+            "active_at_event_start": false,
+            "carried_into_event": false
+          },
+          "qualifying_bins": 132,
+          "qualifying_s": 1320,
+          "active_s": 355,
+          "silent_s": 965,
+          "longest_silent_streak_s": 965,
+          "active_fraction": 0.2689393939393939,
+          "fully_active_bins": 35,
+          "partly_active_bins": 1,
+          "wholly_silent_bins": 96,
+          "fully_active_excess_L": 50.36810571141538,
+          "partly_active_excess_L": 1.7414709206670516,
+          "wholly_silent_excess_L": 72.97965453825883,
+          "wholly_silent_case_unmet_L": 72.97965453825883,
+          "wholly_silent_fraction": 0.5834207617670797
+        },
+        "persistence": {
+          "new_warning": true,
+          "warning_start_s": 366,
+          "first_clear_s": 1805,
+          "at_shortage_onset": true,
+          "sustained_until_recovery": false,
+          "clear_lead_s": 965,
+          "clear_to_confirmation_s": 985,
+          "reactivations_before_recovery": 0,
+          "silent_before_recovery_s": 965
+        },
+        "service_ledger_sha256": "6f9572045f52b77fcdd4672bc58f4a2c12f588c9edda7f63a43e2ec9928ea1c3",
+        "input_sha256": {
+          "reference": {
+            "hydraulic.inp": "d2647df6f20e1b9285b592a9f27ad2aa3e5d3c5512abfa4c7471734bc4489e40",
+            "hydraulic.bin": "11dd3263d0a07dcc4360fd45e0ac7774663741dec4182fae3bce5c0a329547a0",
+            "boundary.csv": "66c8d12121b46fdc093889377bc1f54b1f410f264eb216b0a6b0d990a2bb1bfd",
+            "observations.json": "30ef3e516cea5752dd17552e4b0c081f662270736443471fab1d065dc26c4936",
+            "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+          },
+          "case": {
+            "hydraulic.inp": "06708cbb11670819fee1375956f89f875ec9191009ef66fb93d59ea09d1c1c58",
+            "hydraulic.bin": "6f95f853b635b573cca4cef5697b152e77adbe97d49695596c4eef20fd9a6769",
+            "boundary.csv": "64fbdedeff2cca3ae946a097ab72f337fb603d64132bea92c03aa97cc0c61c84",
+            "observations.json": "32c5f2eee419d8c46a3ec4484172310cf45438f58fe3699ed2a0f72857526386",
+            "scores.json": "ee68c9fa1f328a84a4f5bbfe00b40041bef091a27e8f4091a17ffe7e35fe0577"
+          }
+        }
+      },
+      "capacity_m3_8": {
+        "key": "capacity_m3_8",
+        "pair_id": "eba611692e218f9d39f9ac12ad261d56de5247c680c05a09e6d3bda1bbae58dc",
+        "capacity_m3": 8.0,
+        "flow": {
+          "lps": "3.97",
+          "m3_s": "0.00397"
+        },
+        "maintenance": true,
+        "rules": {
+          "start": 60,
+          "end": 3600,
+          "grid": 10,
+          "minimum": 0.0001,
+          "dwell": 20,
+          "threshold": 0.5
+        },
+        "original_eligible": true,
+        "original_ineligibility": [],
+        "original_timely": 1,
+        "original_alarm_counts": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 1340,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 1,
+            "timely": 1
+          }
+        },
+        "original_events": [
+          [
+            360,
+            2560,
+            1090
+          ]
+        ],
+        "decimals_L": {
+          "reference_unmet_L": "0",
+          "case_unmet_L": "209.4901808995753693000",
+          "signed_excess_L": "209.4901808995753693000",
+          "qualifying_excess_L": "209.2087305445224076000",
+          "fully_active_excess_L": "97.0758029296994247000",
+          "partly_active_excess_L": "2.3020062714815140000",
+          "wholly_silent_excess_L": "109.8309213433414689000",
+          "silent_all_signed_L": "110.1123674694448706000",
+          "silent_positive_L": "110.1123674694448706000"
+        },
+        "minimum_case_storage_m3": "2.0993428230285645",
+        "reference_alarm_s": 0,
+        "original_starts": {
+          "reference": [],
+          "case": [
+            366
+          ]
+        },
+        "original_leads": {
+          "reference": [],
+          "case": [
+            724
+          ]
+        },
+        "service": {
+          "treatment_s": [
+            360,
+            1800
+          ],
+          "event_clear_s": 2560,
+          "exposure_s": 3540,
+          "reference_first_impaired_bin_s": null,
+          "case_first_impaired_bin_s": 1090,
+          "reference_impaired_s": 0,
+          "case_impaired_s": 1470,
+          "incremental_and_reference_impaired_s": 0,
+          "reference_unmet_L": 0.0,
+          "case_unmet_L": 209.49018089957522,
+          "signed_excess_L": 209.49018089957522,
+          "qualifying_excess_L": 209.2087305445223,
+          "outside_qualifying_signed_L": 0.28145035505293403,
+          "first_incremental_bin_s": 1090,
+          "qualifying_intervals_s": [
+            [
+              1090,
+              2560
+            ]
+          ],
+          "recovery_state": "confirmed",
+          "onset_to_recovery_or_horizon_s": 1470,
+          "recovery_start_s": 2560,
+          "recovery_confirmation_s": 2580,
+          "post_recovery": {
+            "observed_s": 1040,
+            "active_s": 0,
+            "active_after_confirmation_s": 0,
+            "healthy_observed_s": 1040,
+            "healthy_active_s": 0,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 0,
+            "recurrent_shortage_s": 0,
+            "active_fraction": 0.0,
+            "healthy_active_fraction": 0.0,
+            "observed_lower_bound": false
+          },
+          "alarm_intervals_s": [
+            [
+              366,
+              1642
+            ]
+          ],
+          "alarm_active_s": 1276,
+          "alarm_right_censored": false,
+          "first_inactive_after_last_alarm_s": 1642,
+          "alarm_cleared_before_recovery_s": 918,
+          "warning": {
+            "classification": "early",
+            "new_alarm_s": 366,
+            "lead_s": 724,
+            "delay_s": 0,
+            "active_at_event_start": false,
+            "carried_into_event": false
+          },
+          "qualifying_bins": 147,
+          "qualifying_s": 1470,
+          "active_s": 552,
+          "silent_s": 918,
+          "longest_silent_streak_s": 918,
+          "active_fraction": 0.37551020408163266,
+          "fully_active_bins": 55,
+          "partly_active_bins": 1,
+          "wholly_silent_bins": 91,
+          "fully_active_excess_L": 97.07580292969938,
+          "partly_active_excess_L": 2.3020062714815133,
+          "wholly_silent_excess_L": 109.8309213433414,
+          "wholly_silent_case_unmet_L": 109.8309213433414,
+          "wholly_silent_fraction": 0.5249824950300914
+        },
+        "persistence": {
+          "new_warning": true,
+          "warning_start_s": 366,
+          "first_clear_s": 1642,
+          "at_shortage_onset": true,
+          "sustained_until_recovery": false,
+          "clear_lead_s": 918,
+          "clear_to_confirmation_s": 938,
+          "reactivations_before_recovery": 0,
+          "silent_before_recovery_s": 918
+        },
+        "service_ledger_sha256": "1995a8f8a7cbd0a93ce44cd466259a43915acf6bf91f14e8bdf2392b70aedfe0",
+        "input_sha256": {
+          "reference": {
+            "hydraulic.inp": "ec830eb9980ddbd833aff47b2617473c0c07ae625f8a6b6589c9f94f9b7cae68",
+            "hydraulic.bin": "11745419335bc9ed5b6c148880b1ccba06ccac1b1b110bbe2a1818f436f0417e",
+            "boundary.csv": "0d40478e3e1b35a8ec797845a3b2ce13e597f5de6eda43b8cf15eabadc9f5447",
+            "observations.json": "88b26259aaeff095dbc5433b3a6990b8007b33835434c3c5453efaab9ecae53b",
+            "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+          },
+          "case": {
+            "hydraulic.inp": "752e651a27d1b257bdfd2a03b9a3588e61bcdf7d0400506367795b8ca348b6a8",
+            "hydraulic.bin": "bf2b7fea4378d72fae7d590b6737687818ba08d750ee6df520dd99057858b538",
+            "boundary.csv": "d8afe67d7c678b199aaaf60633b27701f1f8d927be4a296caaa7ceecfae50c2b",
+            "observations.json": "f9d5371e62a065ef04c9088918a496036d86899fe93d6ba5c75dd881a4aacf6f",
+            "scores.json": "b56ef6bc0f58317a1aee851210d5db57e83f2bdacf958965a5f7ee5179ea0e50"
+          }
+        }
+      },
+      "capacity_m3_16": {
+        "key": "capacity_m3_16",
+        "pair_id": "514095a20185f41004cf80ba969bac71a901a57ee5a1347c899191e8071df7d1",
+        "capacity_m3": 16.0,
+        "flow": {
+          "lps": "3.97",
+          "m3_s": "0.00397"
+        },
+        "maintenance": true,
+        "rules": {
+          "start": 60,
+          "end": 3600,
+          "grid": 10,
+          "minimum": 0.0001,
+          "dwell": 20,
+          "threshold": 0.5
+        },
+        "original_eligible": true,
+        "original_ineligibility": [],
+        "original_timely": 1,
+        "original_alarm_counts": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 1170,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 1,
+            "timely": 1
+          }
+        },
+        "original_events": [
+          [
+            360,
+            2730,
+            1800
+          ]
+        ],
+        "decimals_L": {
+          "reference_unmet_L": "0",
+          "case_unmet_L": "51.1645318485796719000",
+          "signed_excess_L": "51.1645318485796719000",
+          "qualifying_excess_L": "50.6150549188256242000",
+          "fully_active_excess_L": "0",
+          "partly_active_excess_L": "1.0296517636626956000",
+          "wholly_silent_excess_L": "49.5854031551629286000",
+          "silent_all_signed_L": "50.1348708581179363000",
+          "silent_positive_L": "50.1348708581179363000"
+        },
+        "minimum_case_storage_m3": "6.426459312438964",
+        "reference_alarm_s": 0,
+        "original_starts": {
+          "reference": [],
+          "case": [
+            366
+          ]
+        },
+        "original_leads": {
+          "reference": [],
+          "case": [
+            1434
+          ]
+        },
+        "service": {
+          "treatment_s": [
+            360,
+            1800
+          ],
+          "event_clear_s": 2730,
+          "exposure_s": 3540,
+          "reference_first_impaired_bin_s": null,
+          "case_first_impaired_bin_s": 1800,
+          "reference_impaired_s": 0,
+          "case_impaired_s": 930,
+          "incremental_and_reference_impaired_s": 0,
+          "reference_unmet_L": 0.0,
+          "case_unmet_L": 51.16453184857954,
+          "signed_excess_L": 51.16453184857954,
+          "qualifying_excess_L": 50.61505491882555,
+          "outside_qualifying_signed_L": 0.5494769297539892,
+          "first_incremental_bin_s": 1800,
+          "qualifying_intervals_s": [
+            [
+              1800,
+              2730
+            ]
+          ],
+          "recovery_state": "confirmed",
+          "onset_to_recovery_or_horizon_s": 930,
+          "recovery_start_s": 2730,
+          "recovery_confirmation_s": 2750,
+          "post_recovery": {
+            "observed_s": 870,
+            "active_s": 0,
+            "active_after_confirmation_s": 0,
+            "healthy_observed_s": 870,
+            "healthy_active_s": 0,
+            "reference_impaired_s": 0,
+            "case_impaired_s": 0,
+            "recurrent_shortage_s": 0,
+            "active_fraction": 0.0,
+            "healthy_active_fraction": 0.0,
+            "observed_lower_bound": false
+          },
+          "alarm_intervals_s": [
+            [
+              366,
+              1805
+            ]
+          ],
+          "alarm_active_s": 1439,
+          "alarm_right_censored": false,
+          "first_inactive_after_last_alarm_s": 1805,
+          "alarm_cleared_before_recovery_s": 925,
+          "warning": {
+            "classification": "early",
+            "new_alarm_s": 366,
+            "lead_s": 1434,
+            "delay_s": 0,
+            "active_at_event_start": false,
+            "carried_into_event": false
+          },
+          "qualifying_bins": 93,
+          "qualifying_s": 930,
+          "active_s": 5,
+          "silent_s": 925,
+          "longest_silent_streak_s": 925,
+          "active_fraction": 0.005376344086021506,
+          "fully_active_bins": 0,
+          "partly_active_bins": 1,
+          "wholly_silent_bins": 92,
+          "fully_active_excess_L": 0.0,
+          "partly_active_excess_L": 1.0296517636626952,
+          "wholly_silent_excess_L": 49.58540315516286,
+          "wholly_silent_case_unmet_L": 49.58540315516286,
+          "wholly_silent_fraction": 0.979657203468138
+        },
+        "persistence": {
+          "new_warning": true,
+          "warning_start_s": 366,
+          "first_clear_s": 1805,
+          "at_shortage_onset": true,
+          "sustained_until_recovery": false,
+          "clear_lead_s": 925,
+          "clear_to_confirmation_s": 945,
+          "reactivations_before_recovery": 0,
+          "silent_before_recovery_s": 925
+        },
+        "service_ledger_sha256": "f77d97d2bfa29100a4eb9e3feab5a7786b776708892a946019f984ce08e26e1c",
+        "input_sha256": {
+          "reference": {
+            "hydraulic.inp": "9004e5eca0364871b785ee1a274f141d8f0022d20957654643c48b4c356a2722",
+            "hydraulic.bin": "1387ed0c871b7f156e60f26867c66ca545c74a970d27e17eb363032ce383a1ef",
+            "boundary.csv": "07f54ef2c0f8e20fe9e7de8b5951b43f3564f86eeedcfc5f638aea7b623fab1c",
+            "observations.json": "4f4ecca95ebd16a68082ffd9aefa0617af9e6ed6de271a527a1f0a57ff760cf1",
+            "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+          },
+          "case": {
+            "hydraulic.inp": "fd7ed3c5f2e3e04a4bd31016c963c6e9df144f014e8e7f06671dc1e8fac5c413",
+            "hydraulic.bin": "1a01df55f94f914e733bae5795ce787e905bcda60e40051bb91ab19508d16826",
+            "boundary.csv": "bfed54fa9c170f5246de3038039b382c062b9ca9efbbdf2b03f7b92c54b204e9",
+            "observations.json": "da93137e7fe4e044a6573bed5db3b977c050adca3e7d50a5fd222cd63e798cd5",
+            "scores.json": "ee68c9fa1f328a84a4f5bbfe00b40041bef091a27e8f4091a17ffe7e35fe0577"
+          }
+        }
+      }
+    }
+  },
+  "clean": {
+    "receipt_sha256": "486a93838a0f01c783896c013c4ac9ef80beeb4f21522183914c2f227e501891",
+    "plan_sha256": "9ee96b08f1809dde571e21e4652ab79294e679e99d8eaea8186d7830175992e7",
+    "plan_id": "d5d2f87bbbe8ef98e0a6864141d90a784cdcb73e168b6ee4dfe03022a26550a9",
+    "detector_sha256": "88e909872aca0b4f503a35c6e89f3e11de464d8c8ead8ef730387ef0f7c499dc",
+    "normal_control": true,
+    "scored_decisions": 21240,
+    "cells": {
+      "base": {
+        "key": "base",
+        "pair_id": "c9bb99272c7052b3b3c42d2fe754d2246a6014e13c1a1d2d10fd17a160fc9e4a",
+        "capacity_m3": 12.0,
+        "flow": {
+          "lps": "3.97",
+          "m3_s": "0.00397"
+        },
+        "maintenance": false,
+        "rules": {
+          "start": 60,
+          "end": 3600,
+          "grid": 10,
+          "minimum": 0.0001,
+          "dwell": 20,
+          "threshold": 0.5
+        },
+        "original_eligible": false,
+        "original_ineligibility": [
+          "NO_EVENTS"
+        ],
+        "original_timely": 0,
+        "original_alarm_counts": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          }
+        },
+        "original_events": [],
+        "decimals_L": {
+          "reference_unmet_L": "0",
+          "case_unmet_L": "0",
+          "signed_excess_L": "0",
+          "qualifying_excess_L": "0",
+          "fully_active_excess_L": "0",
+          "partly_active_excess_L": "0",
+          "wholly_silent_excess_L": "0",
+          "silent_all_signed_L": "0",
+          "silent_positive_L": "0"
+        },
+        "minimum_case_storage_m3": "9.0",
+        "reference_alarm_s": 0,
+        "original_starts": {
+          "reference": [],
+          "case": []
+        },
+        "original_leads": {
+          "reference": [],
+          "case": []
+        },
+        "service": {
+          "treatment_s": null,
+          "event_clear_s": null,
+          "exposure_s": 3540,
+          "reference_first_impaired_bin_s": null,
+          "case_first_impaired_bin_s": null,
+          "reference_impaired_s": 0,
+          "case_impaired_s": 0,
+          "incremental_and_reference_impaired_s": 0,
+          "reference_unmet_L": 0.0,
+          "case_unmet_L": 0.0,
+          "signed_excess_L": 0.0,
+          "qualifying_excess_L": 0.0,
+          "outside_qualifying_signed_L": 0.0,
+          "first_incremental_bin_s": null,
+          "qualifying_intervals_s": [],
+          "recovery_state": "no_incremental_shortage",
+          "onset_to_recovery_or_horizon_s": null,
+          "recovery_start_s": null,
+          "recovery_confirmation_s": null,
+          "post_recovery": null,
+          "alarm_intervals_s": [],
+          "alarm_active_s": 0,
+          "alarm_right_censored": false,
+          "first_inactive_after_last_alarm_s": null,
+          "alarm_cleared_before_recovery_s": null,
+          "warning": {
+            "classification": "no_incremental_shortage",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": null,
+            "carried_into_event": null
+          },
+          "qualifying_bins": 0,
+          "qualifying_s": 0,
+          "active_s": 0,
+          "silent_s": 0,
+          "longest_silent_streak_s": 0,
+          "active_fraction": null,
+          "fully_active_bins": 0,
+          "partly_active_bins": 0,
+          "wholly_silent_bins": 0,
+          "fully_active_excess_L": 0.0,
+          "partly_active_excess_L": 0.0,
+          "wholly_silent_excess_L": 0.0,
+          "wholly_silent_case_unmet_L": 0.0,
+          "wholly_silent_fraction": null
+        },
+        "persistence": {
+          "new_warning": null,
+          "warning_start_s": null,
+          "first_clear_s": null,
+          "at_shortage_onset": null,
+          "sustained_until_recovery": null,
+          "clear_lead_s": null,
+          "clear_to_confirmation_s": null,
+          "reactivations_before_recovery": null,
+          "silent_before_recovery_s": null
+        },
+        "service_ledger_sha256": "68cb6de0b4a46337de246a5c754ff7fb4dca1b6308049e5020a578224b90fa15",
+        "input_sha256": {
+          "reference": {
+            "hydraulic.inp": "d2647df6f20e1b9285b592a9f27ad2aa3e5d3c5512abfa4c7471734bc4489e40",
+            "hydraulic.bin": "11dd3263d0a07dcc4360fd45e0ac7774663741dec4182fae3bce5c0a329547a0",
+            "boundary.csv": "66c8d12121b46fdc093889377bc1f54b1f410f264eb216b0a6b0d990a2bb1bfd",
+            "observations.json": "30ef3e516cea5752dd17552e4b0c081f662270736443471fab1d065dc26c4936",
+            "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+          },
+          "case": {
+            "hydraulic.inp": "d2647df6f20e1b9285b592a9f27ad2aa3e5d3c5512abfa4c7471734bc4489e40",
+            "hydraulic.bin": "11dd3263d0a07dcc4360fd45e0ac7774663741dec4182fae3bce5c0a329547a0",
+            "boundary.csv": "66c8d12121b46fdc093889377bc1f54b1f410f264eb216b0a6b0d990a2bb1bfd",
+            "observations.json": "30ef3e516cea5752dd17552e4b0c081f662270736443471fab1d065dc26c4936",
+            "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+          }
+        }
+      },
+      "capacity_m3_8": {
+        "key": "capacity_m3_8",
+        "pair_id": "b9f90218ce6782ec9085cfb9a964a633bdad1ee9dd0d57825dc85fdd209a7a98",
+        "capacity_m3": 8.0,
+        "flow": {
+          "lps": "3.97",
+          "m3_s": "0.00397"
+        },
+        "maintenance": false,
+        "rules": {
+          "start": 60,
+          "end": 3600,
+          "grid": 10,
+          "minimum": 0.0001,
+          "dwell": 20,
+          "threshold": 0.5
+        },
+        "original_eligible": false,
+        "original_ineligibility": [
+          "NO_EVENTS"
+        ],
+        "original_timely": 0,
+        "original_alarm_counts": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          }
+        },
+        "original_events": [],
+        "decimals_L": {
+          "reference_unmet_L": "0",
+          "case_unmet_L": "0",
+          "signed_excess_L": "0",
+          "qualifying_excess_L": "0",
+          "fully_active_excess_L": "0",
+          "partly_active_excess_L": "0",
+          "wholly_silent_excess_L": "0",
+          "silent_all_signed_L": "0",
+          "silent_positive_L": "0"
+        },
+        "minimum_case_storage_m3": "6.0",
+        "reference_alarm_s": 0,
+        "original_starts": {
+          "reference": [],
+          "case": []
+        },
+        "original_leads": {
+          "reference": [],
+          "case": []
+        },
+        "service": {
+          "treatment_s": null,
+          "event_clear_s": null,
+          "exposure_s": 3540,
+          "reference_first_impaired_bin_s": null,
+          "case_first_impaired_bin_s": null,
+          "reference_impaired_s": 0,
+          "case_impaired_s": 0,
+          "incremental_and_reference_impaired_s": 0,
+          "reference_unmet_L": 0.0,
+          "case_unmet_L": 0.0,
+          "signed_excess_L": 0.0,
+          "qualifying_excess_L": 0.0,
+          "outside_qualifying_signed_L": 0.0,
+          "first_incremental_bin_s": null,
+          "qualifying_intervals_s": [],
+          "recovery_state": "no_incremental_shortage",
+          "onset_to_recovery_or_horizon_s": null,
+          "recovery_start_s": null,
+          "recovery_confirmation_s": null,
+          "post_recovery": null,
+          "alarm_intervals_s": [],
+          "alarm_active_s": 0,
+          "alarm_right_censored": false,
+          "first_inactive_after_last_alarm_s": null,
+          "alarm_cleared_before_recovery_s": null,
+          "warning": {
+            "classification": "no_incremental_shortage",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": null,
+            "carried_into_event": null
+          },
+          "qualifying_bins": 0,
+          "qualifying_s": 0,
+          "active_s": 0,
+          "silent_s": 0,
+          "longest_silent_streak_s": 0,
+          "active_fraction": null,
+          "fully_active_bins": 0,
+          "partly_active_bins": 0,
+          "wholly_silent_bins": 0,
+          "fully_active_excess_L": 0.0,
+          "partly_active_excess_L": 0.0,
+          "wholly_silent_excess_L": 0.0,
+          "wholly_silent_case_unmet_L": 0.0,
+          "wholly_silent_fraction": null
+        },
+        "persistence": {
+          "new_warning": null,
+          "warning_start_s": null,
+          "first_clear_s": null,
+          "at_shortage_onset": null,
+          "sustained_until_recovery": null,
+          "clear_lead_s": null,
+          "clear_to_confirmation_s": null,
+          "reactivations_before_recovery": null,
+          "silent_before_recovery_s": null
+        },
+        "service_ledger_sha256": "68cb6de0b4a46337de246a5c754ff7fb4dca1b6308049e5020a578224b90fa15",
+        "input_sha256": {
+          "reference": {
+            "hydraulic.inp": "ec830eb9980ddbd833aff47b2617473c0c07ae625f8a6b6589c9f94f9b7cae68",
+            "hydraulic.bin": "11745419335bc9ed5b6c148880b1ccba06ccac1b1b110bbe2a1818f436f0417e",
+            "boundary.csv": "0d40478e3e1b35a8ec797845a3b2ce13e597f5de6eda43b8cf15eabadc9f5447",
+            "observations.json": "88b26259aaeff095dbc5433b3a6990b8007b33835434c3c5453efaab9ecae53b",
+            "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+          },
+          "case": {
+            "hydraulic.inp": "ec830eb9980ddbd833aff47b2617473c0c07ae625f8a6b6589c9f94f9b7cae68",
+            "hydraulic.bin": "11745419335bc9ed5b6c148880b1ccba06ccac1b1b110bbe2a1818f436f0417e",
+            "boundary.csv": "0d40478e3e1b35a8ec797845a3b2ce13e597f5de6eda43b8cf15eabadc9f5447",
+            "observations.json": "88b26259aaeff095dbc5433b3a6990b8007b33835434c3c5453efaab9ecae53b",
+            "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+          }
+        }
+      },
+      "capacity_m3_16": {
+        "key": "capacity_m3_16",
+        "pair_id": "544bd7e08f5fdeaa97dc73f69c4e7ec359af1fe97eaefcb57663d025f1b8a507",
+        "capacity_m3": 16.0,
+        "flow": {
+          "lps": "3.97",
+          "m3_s": "0.00397"
+        },
+        "maintenance": false,
+        "rules": {
+          "start": 60,
+          "end": 3600,
+          "grid": 10,
+          "minimum": 0.0001,
+          "dwell": 20,
+          "threshold": 0.5
+        },
+        "original_eligible": false,
+        "original_ineligibility": [
+          "NO_EVENTS"
+        ],
+        "original_timely": 0,
+        "original_alarm_counts": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          }
+        },
+        "original_events": [],
+        "decimals_L": {
+          "reference_unmet_L": "0",
+          "case_unmet_L": "0",
+          "signed_excess_L": "0",
+          "qualifying_excess_L": "0",
+          "fully_active_excess_L": "0",
+          "partly_active_excess_L": "0",
+          "wholly_silent_excess_L": "0",
+          "silent_all_signed_L": "0",
+          "silent_positive_L": "0"
+        },
+        "minimum_case_storage_m3": "11.999999999999998",
+        "reference_alarm_s": 0,
+        "original_starts": {
+          "reference": [],
+          "case": []
+        },
+        "original_leads": {
+          "reference": [],
+          "case": []
+        },
+        "service": {
+          "treatment_s": null,
+          "event_clear_s": null,
+          "exposure_s": 3540,
+          "reference_first_impaired_bin_s": null,
+          "case_first_impaired_bin_s": null,
+          "reference_impaired_s": 0,
+          "case_impaired_s": 0,
+          "incremental_and_reference_impaired_s": 0,
+          "reference_unmet_L": 0.0,
+          "case_unmet_L": 0.0,
+          "signed_excess_L": 0.0,
+          "qualifying_excess_L": 0.0,
+          "outside_qualifying_signed_L": 0.0,
+          "first_incremental_bin_s": null,
+          "qualifying_intervals_s": [],
+          "recovery_state": "no_incremental_shortage",
+          "onset_to_recovery_or_horizon_s": null,
+          "recovery_start_s": null,
+          "recovery_confirmation_s": null,
+          "post_recovery": null,
+          "alarm_intervals_s": [],
+          "alarm_active_s": 0,
+          "alarm_right_censored": false,
+          "first_inactive_after_last_alarm_s": null,
+          "alarm_cleared_before_recovery_s": null,
+          "warning": {
+            "classification": "no_incremental_shortage",
+            "new_alarm_s": null,
+            "lead_s": null,
+            "delay_s": null,
+            "active_at_event_start": null,
+            "carried_into_event": null
+          },
+          "qualifying_bins": 0,
+          "qualifying_s": 0,
+          "active_s": 0,
+          "silent_s": 0,
+          "longest_silent_streak_s": 0,
+          "active_fraction": null,
+          "fully_active_bins": 0,
+          "partly_active_bins": 0,
+          "wholly_silent_bins": 0,
+          "fully_active_excess_L": 0.0,
+          "partly_active_excess_L": 0.0,
+          "wholly_silent_excess_L": 0.0,
+          "wholly_silent_case_unmet_L": 0.0,
+          "wholly_silent_fraction": null
+        },
+        "persistence": {
+          "new_warning": null,
+          "warning_start_s": null,
+          "first_clear_s": null,
+          "at_shortage_onset": null,
+          "sustained_until_recovery": null,
+          "clear_lead_s": null,
+          "clear_to_confirmation_s": null,
+          "reactivations_before_recovery": null,
+          "silent_before_recovery_s": null
+        },
+        "service_ledger_sha256": "68cb6de0b4a46337de246a5c754ff7fb4dca1b6308049e5020a578224b90fa15",
+        "input_sha256": {
+          "reference": {
+            "hydraulic.inp": "9004e5eca0364871b785ee1a274f141d8f0022d20957654643c48b4c356a2722",
+            "hydraulic.bin": "1387ed0c871b7f156e60f26867c66ca545c74a970d27e17eb363032ce383a1ef",
+            "boundary.csv": "07f54ef2c0f8e20fe9e7de8b5951b43f3564f86eeedcfc5f638aea7b623fab1c",
+            "observations.json": "4f4ecca95ebd16a68082ffd9aefa0617af9e6ed6de271a527a1f0a57ff760cf1",
+            "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+          },
+          "case": {
+            "hydraulic.inp": "9004e5eca0364871b785ee1a274f141d8f0022d20957654643c48b4c356a2722",
+            "hydraulic.bin": "1387ed0c871b7f156e60f26867c66ca545c74a970d27e17eb363032ce383a1ef",
+            "boundary.csv": "07f54ef2c0f8e20fe9e7de8b5951b43f3564f86eeedcfc5f638aea7b623fab1c",
+            "observations.json": "4f4ecca95ebd16a68082ffd9aefa0617af9e6ed6de271a527a1f0a57ff760cf1",
+            "scores.json": "2ddd3eb5a19cbe504f88c6c8f657e5095532fa3b28ee25053e66419b076e93de"
+          }
+        }
+      }
+    }
+  },
+  "reference_comparison": {
+    "cells": 3,
+    "matching_arm_files": [
+      "hydraulic.inp",
+      "hydraulic.bin",
+      "boundary.csv",
+      "observations.json",
+      "scores.json"
+    ],
+    "identical_reference_and_both_neutral_arms": true
+  },
+  "guest_comparison": {
+    "checksums_sha256": "336fdce1953dfc821a9fe6c17d4c8db3d39a37e085f04e654de6e67147705d13",
+    "inputs": {
+      "guest-check.json": "25ff239de367cd7509572295a43318e9613289a9ebc6131cda7f81d33bc083b8",
+      "guest-bins.csv": "5f5712be282770696a56aa92eeaa00e159e4e7987e8f1d94e9b9f34fd997a2c3"
+    },
+    "bins": 2124,
+    "exact_decimal_reconciliation": true,
+    "threshold_ties": 0,
+    "guest_code_executed": false
+  }
+}

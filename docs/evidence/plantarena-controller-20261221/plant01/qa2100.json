@@ -1,0 +1,159 @@
+{
+  "scope": "Pre-stop diagnostic only. No complete custody or restart verdict.",
+  "passed": false,
+  "prefix_verified": true,
+  "samples": 2100,
+  "first": {
+    "A": "A000",
+    "B": "B000"
+  },
+  "package_grants": [
+    {
+      "event": "grant",
+      "tick": 22140,
+      "item_id": "A000",
+      "lane": "A",
+      "batch": 1,
+      "first": true,
+      "wet_tick": 29686,
+      "recipe": "R1"
+    },
+    {
+      "event": "grant",
+      "tick": 39840,
+      "item_id": "B000",
+      "lane": "B",
+      "batch": 1,
+      "first": true,
+      "wet_tick": 29981,
+      "recipe": "R2"
+    },
+    {
+      "event": "grant",
+      "tick": 63900,
+      "item_id": "A001",
+      "lane": "A",
+      "batch": 1,
+      "first": false,
+      "wet_tick": 30382,
+      "recipe": "R1"
+    },
+    {
+      "event": "grant",
+      "tick": 82080,
+      "item_id": "B001",
+      "lane": "B",
+      "batch": 1,
+      "first": false,
+      "wet_tick": 30685,
+      "recipe": "R2"
+    },
+    {
+      "event": "grant",
+      "tick": 105840,
+      "item_id": "A002",
+      "lane": "A",
+      "batch": 1,
+      "first": false,
+      "wet_tick": 31081,
+      "recipe": "R1"
+    },
+    {
+      "event": "grant",
+      "tick": 124560,
+      "item_id": "B002",
+      "lane": "B",
+      "batch": 1,
+      "first": false,
+      "wet_tick": 31393,
+      "recipe": "R2"
+    }
+  ],
+  "collector_rows": 150,
+  "priming_tick": 29338,
+  "movement": {
+    "velocity_consistent": false,
+    "windows": {
+      "index": {
+        "frames": [
+          12,
+          252
+        ],
+        "displacement_m": 0.26999807357788086,
+        "right_integral_m": 0.23184124372351864,
+        "trapezoid_integral_m": 0.23184096429151851,
+        "integral_error_m": 0.03815682985436222,
+        "trapezoid_error_m": 0.038157109286362345,
+        "max_speed_gap_m_s": 0.03973264992237091,
+        "peak_gap_frame": 123,
+        "pose_speed_per_reported_speed_fit": 1.1646259893220923,
+        "max_fit_residual_m_s": 0.0005516281877682161
+      },
+      "filling": {
+        "frames": [
+          252,
+          2052
+        ],
+        "displacement_m": 0.0,
+        "right_integral_m": 0.0010716878993965414,
+        "trapezoid_integral_m": 0.0010716633981549724,
+        "integral_error_m": 0.0010716878993965414,
+        "trapezoid_error_m": 0.0010716633981549724,
+        "max_speed_gap_m_s": 7.294397801160812e-05,
+        "peak_gap_frame": 1561,
+        "pose_speed_per_reported_speed_fit": 0.0,
+        "max_fit_residual_m_s": 0.0
+      },
+      "retract": {
+        "frames": [
+          2052,
+          2412
+        ],
+        "displacement_m": -0.26999568939208984,
+        "right_integral_m": -0.25122102362553655,
+        "trapezoid_integral_m": -0.251220339775773,
+        "integral_error_m": 0.01877466576655329,
+        "trapezoid_error_m": 0.018775349616316828,
+        "max_speed_gap_m_s": 0.013587534427642822,
+        "peak_gap_frame": 2215,
+        "pose_speed_per_reported_speed_fit": 1.0748593888527642,
+        "max_fit_residual_m_s": 0.000642365416743354
+      },
+      "draining": {
+        "frames": [
+          2412,
+          3552
+        ],
+        "displacement_m": 0.0,
+        "right_integral_m": -0.0008402929496393578,
+        "trapezoid_integral_m": -0.0008403198703793653,
+        "integral_error_m": 0.0008402929496393578,
+        "trapezoid_error_m": 0.0008403198703793653,
+        "max_speed_gap_m_s": 9.11413662834093e-05,
+        "peak_gap_frame": 2413,
+        "pose_speed_per_reported_speed_fit": 0.0,
+        "max_fit_residual_m_s": 0.0
+      }
+    },
+    "qualified": false,
+    "caveat": "A custody receipt cannot resolve a velocity versus displacement discrepancy."
+  },
+  "previous_commissioning": {
+    "receipt_sha256": "93e31138b0ac0d59fbd9d222c11d288fc6d540eb998cafa5a547020e742237de",
+    "B000": {
+      "kg": 1.0056797143251133,
+      "share": 0.5687464562087451,
+      "inside_candidate_limits": false
+    },
+    "disposition": "QA",
+    "customer_released": []
+  },
+  "whole_testbed_qualified": false,
+  "formal_rank": null,
+  "grade_certified": false,
+  "customer_released": [],
+  "manifest_sha256": "76fea51b6e27a55b4ef2fa03499a9f8bf33c5498b98fee135747e0a52f2087b6",
+  "reader_sha256": "6825ed3410b35d0034069738566b3580880d61fb51db7a835fcbef7276c11a16",
+  "prior_reader_sha256": "a92d067fe003c6ebffd90781a7a60c61e7757cd8e1ac5436ad51c80fef1ea5e6",
+  "velocity_reader_sha256": "65ec7eda50e8ed30f8e2b0dd874dd4012e245418a27b6d085d2614c3d79ce40c"
+}

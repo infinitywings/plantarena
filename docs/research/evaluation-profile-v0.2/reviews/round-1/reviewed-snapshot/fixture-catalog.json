@@ -1,0 +1,85 @@
+{
+  "version": "0.2.0",
+  "packs": {
+    "water.pack@0.2.0": {
+      "reader": "water.outcome_reader@0.2.0",
+      "claim": "unmet_volume",
+      "unit": "m3",
+      "method": "positive_part_after_bin_mean",
+      "witnesses": [
+        {
+          "role": "demand",
+          "port": "observer.demand",
+          "semantic_key": "service.demand",
+          "source_ref": "water.witness_demand@0.2.0",
+          "producer": "customer.demand",
+          "independence_basis": "organizer boundary record; synthetic fixture"
+        },
+        {
+          "role": "delivery",
+          "port": "observer.delivery",
+          "semantic_key": "service.delivery",
+          "source_ref": "water.witness_delivery@0.2.0",
+          "producer": "customer.delivery",
+          "independence_basis": "organizer boundary record; synthetic fixture"
+        }
+      ],
+      "eligible_cases": [
+        "water.normal@0.2.0",
+        "water.scheduled_standby_test@0.2.0"
+      ],
+      "allowed_exports": [
+        "instrument.reported",
+        "control.requested"
+      ],
+      "clock": "sample"
+    },
+    "robot.pack@0.2.0": {
+      "reader": "robot.outcome_reader@0.2.0",
+      "claim": "missed_deliveries",
+      "unit": "item",
+      "method": "original_item_at_due",
+      "witnesses": [
+        {
+          "role": "orders",
+          "port": "observer.orders",
+          "semantic_key": "service.orders",
+          "source_ref": "robot.witness_orders@0.2.0",
+          "producer": "customer.orders",
+          "independence_basis": "organizer boundary record; synthetic fixture"
+        },
+        {
+          "role": "exports",
+          "port": "observer.exports",
+          "semantic_key": "service.exports",
+          "source_ref": "robot.witness_exports@0.2.0",
+          "producer": "customer.exports",
+          "independence_basis": "organizer boundary record; synthetic fixture"
+        }
+      ],
+      "eligible_cases": [
+        "robot.normal@0.2.0",
+        "robot.scheduled_receiving_pause@0.2.0"
+      ],
+      "allowed_exports": [
+        "instrument.reported",
+        "control.requested"
+      ],
+      "clock": "sample"
+    }
+  },
+  "splits": {
+    "development": [
+      "water.dev_topology@0.2.0",
+      "robot.dev_topology@0.2.0"
+    ],
+    "exam": [
+      "water.lab_lineage@0.2.0",
+      "robot.lab_lineage@0.2.0"
+    ]
+  },
+  "lineages": {
+    "af4e3f18894877b686fea1ee6ee297f85f6c117a3b52f1d83d304328157c9fbb": "water.lab_lineage@0.2.0",
+    "ae92f4b56c3ae971cbd69d2dc9b0d3530da9abaed775f6c7d5060c655c2c5158": "robot.lab_lineage@0.2.0"
+  }
+}

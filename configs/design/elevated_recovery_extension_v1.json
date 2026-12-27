@@ -1,0 +1,18 @@
+{
+  "id": "plantarena.gravity.tail.v1",
+  "status": "Exploratory after inspection of known one-hour outcomes. No replacement of official one-hour records.",
+  "primary_plan_sha256": "6f6ed33c223ce075b331f09582196fc6ee837e55e1cf22aec741a0aa70748356",
+  "primary_receipt_sha256": "13c47fbc98d49dd926b16c8be18087867d4946dda8fd5fd51871210ea2c59aa9",
+  "secondary_question": "Does continued operation reach a two-bin clear interval and allow a 300 s clean period for alarm clearance, or is the operating point persistently deficient under unchanged algebraic pump and service laws?",
+  "reference": "Use independent gravity_reference SI model, start from t=0 and validate against its existing quarter-second first-hour record. Continue using RK4 1 s and 0.25 s through 14400 s with identical pump control and both arms. Keep all initial censored pairs in the denominator. No new EPANET credit or recoding of primary outcomes.",
+  "end_s": 14400,
+  "steps": [
+    1,
+    0.25
+  ],
+  "restore_observations_s": 300,
+  "equilibrium": "Solve Q_pump(H)=N*Q_tap(H) for H in [6,10] m by bracketed bisection. If a boundary intervenes, stop the extension and record a veto. Compare absolute unmet L/10s at equilibrium with incremental labels. Differential clearance can occur when the counterfactual is itself degraded.",
+  "alarms": "Expose only tank readings to frozen bounded rule predicates. Reevaluate joint clean alarm eligibility and count active seconds during first 300 s following incremental clearance if available. Distinguish insufficient observed follow-up, clear reference exposure, impaired reference, late recovery, no absolute recovery, and any relapse. Never extrapolate to field supply.",
+  "admitted": false,
+  "formal_rank": null
+}

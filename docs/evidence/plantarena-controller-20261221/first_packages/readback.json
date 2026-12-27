@@ -1,0 +1,136 @@
+{
+  "verified": true,
+  "evidence_index": "2e06e030156713d0e042a52a60c19cc22feab9c460da210d82d1d480c1acbc72",
+  "scope": "Recorded startup prefix through both first station exits.",
+  "intervals": 1156,
+  "physical_frames": 13872,
+  "body_observations": 69360,
+  "phase_changes": [
+    [
+      1,
+      1
+    ],
+    [
+      21,
+      2
+    ],
+    [
+      111,
+      3
+    ],
+    [
+      171,
+      4
+    ],
+    [
+      201,
+      5
+    ],
+    [
+      296,
+      6
+    ]
+  ],
+  "clearance_frame": 3552,
+  "first_ext_b_command_frame": 3552,
+  "b000_first_motion_frame": 3564,
+  "b000_max_precommand_shift_m": 0.0,
+  "b000_max_precommand_speed_m_s": 4.107495455763437e-06,
+  "b000_min_precommand_support_N": 1.0993120670318604,
+  "max_body_mass_error_kg": 8.881484525602446e-08,
+  "opening_cup_kg": 0.25574213488916236,
+  "retained_cup_kg": 0.01999999999999999,
+  "pipe_kg": 0.01,
+  "waste_kg": 0.22574213488916237,
+  "first_pump_frame": 2412,
+  "strokes": 95,
+  "unassigned_kg_kg_J": [
+    9.992007221556145e-15,
+    1.5056010637445189e-19,
+    8.49104253574471e-09
+  ],
+  "packages": {
+    "A000": {
+      "kg": 1.0065223793228923,
+      "marker_kg": 5.715769042806511e-07,
+      "enthalpy_J": 145012.2381420638,
+      "stock_fraction": 0.28393651051512747,
+      "candidate_pass": true,
+      "wet_grant_tick": 29686,
+      "grant_frame": 4428,
+      "fill_station_exit_frame": 10224,
+      "after_close_kg": 0.006278383179240121,
+      "after_idle_kg": 6.231257065891782e-08
+    },
+    "B000": {
+      "kg": 1.0056352616284576,
+      "marker_kg": 1.1852487827688705e-06,
+      "enthalpy_J": 145265.5889077673,
+      "stock_fraction": 0.5893035119162184,
+      "candidate_pass": true,
+      "wet_grant_tick": 29981,
+      "grant_frame": 7968,
+      "fill_station_exit_frame": 13860,
+      "after_close_kg": 0.006138026160232624,
+      "after_idle_kg": 6.08592307660416e-08
+    }
+  },
+  "in_progress_at_cut": [
+    "A001"
+  ],
+  "motion": {
+    "index": {
+      "frames": [
+        12,
+        252
+      ],
+      "travel_m": 0.26999807357788086,
+      "right_m": 0.23184124372351864,
+      "trapezoid_m": 0.23184096429151851,
+      "peak_gap_frame": 123,
+      "max_gap_m_s": 0.03973264992237091,
+      "passed": false
+    },
+    "filling": {
+      "frames": [
+        252,
+        2052
+      ],
+      "travel_m": 0.0,
+      "right_m": 0.0010716878993965414,
+      "trapezoid_m": 0.0010716633981549724,
+      "peak_gap_frame": 1561,
+      "max_gap_m_s": 7.294397801160812e-05,
+      "passed": true
+    },
+    "retract": {
+      "frames": [
+        2052,
+        2412
+      ],
+      "travel_m": -0.26999568939208984,
+      "right_m": -0.25122102362553655,
+      "trapezoid_m": -0.251220339775773,
+      "peak_gap_frame": 2215,
+      "max_gap_m_s": 0.013587534427642822,
+      "passed": false
+    },
+    "draining": {
+      "frames": [
+        2412,
+        3552
+      ],
+      "travel_m": 0.0,
+      "right_m": -0.0008402929496393578,
+      "trapezoid_m": -0.0008403198703793653,
+      "peak_gap_frame": 2413,
+      "max_gap_m_s": 9.11413662834093e-05,
+      "passed": true
+    }
+  },
+  "velocity_consistent": false,
+  "fresh_physical_pairs": 0,
+  "formal_rank": null,
+  "whole_testbed_qualified": false,
+  "customer_release": false
+}

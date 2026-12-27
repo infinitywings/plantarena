@@ -1,0 +1,19 @@
+{
+  "scope": "Isolated compiler-matched controller replay only",
+  "arm": "recovery",
+  "script": "e6a7b6cfc63d0b70c6b6728abe69677536a079e4f9f7590e3d7f319fc4848344",
+  "review": "771a4895528f61419c9b552614212a1a90240b2469ac05886616b814106a556e",
+  "source": "bc84239963a703d5f12e118dcbb4b7d66697dfe38948a8e5dfb0f432a0a2ca76",
+  "launcher": "412efa07fe953b0aebc0fe6ee0ae35f3d8e308ea639d16bf6040ef4697628191",
+  "build": "d6bbb9d63158fa3e33dff32f25e72cbb53f4249722d5143ef696fc3166fe7895",
+  "stop_before": 29613,
+  "completion": 29737,
+  "controller_only": true,
+  "physical_events_issued": 0,
+  "replay_ticks": [
+    1,
+    29612
+  ],
+  "actual_new_physical_pairs": 0,
+  "whole_testbed_qualified": false
+}

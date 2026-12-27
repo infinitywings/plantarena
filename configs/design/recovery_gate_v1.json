@@ -1,0 +1,85 @@
+{
+  "id": "G1-recovery-bench-v1",
+  "scope": "Two charged phase cycles on an isolated shared-utility test bench. No packaging, controller substitution, CIP, real-process calibration or plant admission.",
+  "basis": [
+    "configs/design/material_chain_v2.json",
+    "configs/design/wet_production_realization_v1.json",
+    "configs/scenarios/concentration_qualification_v1.json",
+    "docs/research/PHASE_REUSE_AUDIT_20261222_EN.md"
+  ],
+  "materials": {
+    "opening_rework_kg": 8,
+    "feed_ppm": 1,
+    "stock_capacity_kg": 100,
+    "stock_initial_kg": 100,
+    "stock_initial_ppm": 2,
+    "receiver_capacity_kg": 4,
+    "condensate_capacity_kg": 5,
+    "held_line_kg": 0.01,
+    "drum_opening_marker_kg": 0
+  },
+  "evaluation": {
+    "horizon_s": 7200,
+    "scan_s": 0.2,
+    "first_start_s": 200,
+    "ordinary_draw_kg": 6,
+    "stock_withdrawals_s": [
+      60,
+      3400,
+      6650
+    ],
+    "cycles": 2,
+    "origins": "At measured vacuum-pump discharge before delivery line. Each label follows all downstream liquid inventories, including retained heels. Chemical marker never converted into origin."
+  },
+  "gates": {
+    "absolute_mass_kg": 0.00005,
+    "marker_kg": 1e-11,
+    "energy_J": 100,
+    "origins_kg": 1e-7,
+    "utility_water_kg": 0.00001,
+    "volume_margin_m3": 0.00001,
+    "pressure_Pa": [
+      700,
+      50000
+    ],
+    "recovered_ppm": [
+      1.95,
+      2.1
+    ],
+    "maximum_return_K": 309.15,
+    "min_return_kg_per_lot": 0.5,
+    "min_condensate_kg": 2,
+    "both_origins_drawn_kg_min": 0.001,
+    "min_feed_kg_each": 1.5,
+    "maximum_refinement_return_delta_kg": 0.02,
+    "maximum_refinement_transition_s": 2,
+    "zero_flow_ceiling_kg": 1e-8
+  },
+  "runs": [
+    {
+      "name": "normal",
+      "max_step_s": 0.1,
+      "overrides": {}
+    },
+    {
+      "name": "refined",
+      "max_step_s": 0.05,
+      "overrides": {}
+    },
+    {
+      "name": "full",
+      "max_step_s": 0.1,
+      "overrides": {
+        "blocked": 1
+      }
+    },
+    {
+      "name": "unheated",
+      "max_step_s": 0.1,
+      "overrides": {
+        "noHeat": 1
+      }
+    }
+  ],
+  "rationale": "Keep historical phase pressure, volume and residual limits. Same grade is a synthetic design window centered near 2 ppm. Minimum recovered lots and subsequent draws exceed numerical tails. Full and unheated controls must inhibit delivery. A failed candidate stays archived. Bench storage uses well-mixed constant-pressure enthalpy accounting plus pump work. Prepared vacuum, no mixture or cavitation validation."
+}

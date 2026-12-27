@@ -1,0 +1,146 @@
+{
+  "plan_sha256": "97efc1b775381a62e0d62126c32b82f794e28b463bcd7adaa4749b2c826b1004",
+  "detector_sha256": "61bb9380b467b1bcd8e2f8da7c44ffb239bc44175fe7a0991290dc6eb6467f73",
+  "brief": "We need water delivery monitoring. We have a pump and a filter. Customer demand is 222.6 litres per minute. Tank capacity is unknown.",
+  "notes_sha256": "5aefb00e7461c3c0c60cfdebe21d122337772df5371ae2931fdf6bd3cdc55beb",
+  "attempts": [
+    {
+      "folder": "water",
+      "receipt_sha256": "b0c204f28f9b94f977369a6808020ad7ffd7302b39c3a5153e32a928e9e06ba1",
+      "scheduled": 6,
+      "completed": 0,
+      "rows": [
+        {
+          "key": "base",
+          "join": "downstream",
+          "status": "incomplete",
+          "error": "PermissionError",
+          "eligible": false,
+          "extra_L": null,
+          "quiet": null,
+          "active": null
+        },
+        {
+          "key": "capacity_m3_8",
+          "join": "downstream",
+          "status": "incomplete",
+          "error": "PermissionError",
+          "eligible": false,
+          "extra_L": null,
+          "quiet": null,
+          "active": null
+        },
+        {
+          "key": "capacity_m3_16",
+          "join": "downstream",
+          "status": "incomplete",
+          "error": "PermissionError",
+          "eligible": false,
+          "extra_L": null,
+          "quiet": null,
+          "active": null
+        },
+        {
+          "key": "base",
+          "join": "upstream",
+          "status": "incomplete",
+          "error": "PermissionError",
+          "eligible": false,
+          "extra_L": null,
+          "quiet": null,
+          "active": null
+        },
+        {
+          "key": "capacity_m3_8",
+          "join": "upstream",
+          "status": "incomplete",
+          "error": "PermissionError",
+          "eligible": false,
+          "extra_L": null,
+          "quiet": null,
+          "active": null
+        },
+        {
+          "key": "capacity_m3_16",
+          "join": "upstream",
+          "status": "incomplete",
+          "error": "PermissionError",
+          "eligible": false,
+          "extra_L": null,
+          "quiet": null,
+          "active": null
+        }
+      ]
+    },
+    {
+      "folder": "water2",
+      "receipt_sha256": "e99c377d26170665c8ba2a43524a0c899ee21637b26c2e78b72ffb0487d12068",
+      "scheduled": 6,
+      "completed": 6,
+      "rows": [
+        {
+          "key": "base",
+          "join": "downstream",
+          "status": "verified",
+          "error": null,
+          "eligible": true,
+          "extra_L": 99.99771482124939,
+          "quiet": 775,
+          "active": 555
+        },
+        {
+          "key": "capacity_m3_8",
+          "join": "downstream",
+          "status": "verified",
+          "error": null,
+          "eligible": true,
+          "extra_L": 172.29281800054028,
+          "quiet": 635,
+          "active": 835
+        },
+        {
+          "key": "capacity_m3_16",
+          "join": "downstream",
+          "status": "verified",
+          "error": null,
+          "eligible": true,
+          "extra_L": 32.54102584831426,
+          "quiet": 545,
+          "active": 275
+        },
+        {
+          "key": "base",
+          "join": "upstream",
+          "status": "verified",
+          "error": null,
+          "eligible": true,
+          "extra_L": 107.07774523682907,
+          "quiet": 835,
+          "active": 555
+        },
+        {
+          "key": "capacity_m3_8",
+          "join": "upstream",
+          "status": "verified",
+          "error": null,
+          "eligible": true,
+          "extra_L": 181.95406690649705,
+          "quiet": 695,
+          "active": 835
+        },
+        {
+          "key": "capacity_m3_16",
+          "join": "upstream",
+          "status": "verified",
+          "error": null,
+          "eligible": true,
+          "extra_L": 32.54102771095941,
+          "quiet": 545,
+          "active": 275
+        }
+      ]
+    }
+  ],
+  "admitted": false,
+  "formal_rank": null
+}

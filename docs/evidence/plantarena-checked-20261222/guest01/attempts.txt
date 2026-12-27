@@ -1,0 +1,6 @@
+01-doctor exit 0 doctor
+02-plan exit 0 plan --brief I'd like anomaly detection on water delivery. We have a pump and a tank. Customer demand is 3.77 L/s. I'm unsure of storage capacity. --output plan.json --alternatives
+03-template exit 0 example --output template.py
+04-eval exit 0 evaluate --plan plan.json --plan-sha256 D7ED8040408F6110DBE761D6BD56820FEDB3BF67BD7C979195DFB567FF7AB154 --detector drawdown.py --output water
+05-verify exit 0 verify water --receipt-sha256 337c3de3644eec571c843aaf68489eca9af60410b7b775d8aac817156393d065
+06-audit exit 0 -I -B audit.py

@@ -1,0 +1,8 @@
+{
+  "name": "normal",
+  "max_step_s": 0.1,
+  "overrides": {},
+  "build": "e1b9c534bbcc2a1ac52d24fe926c1b504aee589b74abf3c7352b435dc55aecae",
+  "admitted": false,
+  "formal_rank": null
+}

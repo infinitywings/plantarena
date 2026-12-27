@@ -1,0 +1,297 @@
+{
+  "protocol_sha256": "f544dc9f4a658cc76a8f6e3d1bdf22034185fcdbd868351502ac14346f086d7e",
+  "attempted": 48,
+  "solved": 0,
+  "entries": [
+    {
+      "cell": "lower_downstream",
+      "mode": "original",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "lower_downstream",
+      "mode": "text_1e-5",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "lower_downstream",
+      "mode": "api_1e-6",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "lower_downstream",
+      "mode": "api_1e-8",
+      "reference": {
+        "verified": false,
+        "error": "ValueError('Solver reported hydraulic warning at 1049')"
+      },
+      "case": {
+        "verified": false,
+        "error": "ValueError('Solver reported hydraulic warning at 371')"
+      }
+    },
+    {
+      "cell": "lower_upstream",
+      "mode": "original",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "lower_upstream",
+      "mode": "text_1e-5",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "lower_upstream",
+      "mode": "api_1e-6",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "lower_upstream",
+      "mode": "api_1e-8",
+      "reference": {
+        "verified": false,
+        "error": "ValueError('Solver reported hydraulic warning at 1049')"
+      },
+      "case": {
+        "verified": false,
+        "error": "ValueError('Solver reported hydraulic warning at 365')"
+      }
+    },
+    {
+      "cell": "litres_downstream",
+      "mode": "original",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "litres_downstream",
+      "mode": "text_1e-5",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "litres_downstream",
+      "mode": "api_1e-6",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "litres_downstream",
+      "mode": "api_1e-8",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "ValueError('Solver reported hydraulic warning at 360')"
+      }
+    },
+    {
+      "cell": "litres_upstream",
+      "mode": "original",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "litres_upstream",
+      "mode": "text_1e-5",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "litres_upstream",
+      "mode": "api_1e-6",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "litres_upstream",
+      "mode": "api_1e-8",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "ValueError('Solver reported hydraulic warning at 362')"
+      }
+    },
+    {
+      "cell": "upper_downstream",
+      "mode": "original",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "upper_downstream",
+      "mode": "text_1e-5",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "upper_downstream",
+      "mode": "api_1e-6",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "upper_downstream",
+      "mode": "api_1e-8",
+      "reference": {
+        "verified": false,
+        "error": "ValueError('Solver reported hydraulic warning at 73')"
+      },
+      "case": {
+        "verified": false,
+        "error": "ValueError('Solver reported hydraulic warning at 73')"
+      }
+    },
+    {
+      "cell": "upper_upstream",
+      "mode": "original",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "upper_upstream",
+      "mode": "text_1e-5",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "upper_upstream",
+      "mode": "api_1e-6",
+      "reference": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      "case": {
+        "verified": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      }
+    },
+    {
+      "cell": "upper_upstream",
+      "mode": "api_1e-8",
+      "reference": {
+        "verified": false,
+        "error": "ValueError('Solver reported hydraulic warning at 2640')"
+      },
+      "case": {
+        "verified": false,
+        "error": "ValueError('Solver reported hydraulic warning at 699')"
+      }
+    }
+  ],
+  "admitted": false,
+  "formal_rank": null
+}

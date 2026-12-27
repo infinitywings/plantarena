@@ -1,0 +1,101 @@
+{
+  "scope": "Windows x64, two isolated local installs on one host, water delivery only",
+  "builds_match": true,
+  "build": {
+    "wheel": "plantarena_local-0.1.0.dev1-py3-none-any.whl",
+    "wheel_sha256": "6790c1d94884b77300b03040d7ad4034feccd4db98fd117bdd4250766d8d1dd7",
+    "bundle_sha256": "105d9837a76c31f9a58b727c36b90b14b438c69ffe77fdf3dd153d4490b40cb2",
+    "files": 22,
+    "source_identity": "7812770730ad2e8acee923ba9d1f0cc2076614b7809e12f34a8d9cccbaab7edb"
+  },
+  "doctor": {
+    "status": "ready",
+    "scope": "water-delivery-development",
+    "assets": {
+      "files": 22,
+      "manifest_sha256": "7812770730ad2e8acee923ba9d1f0cc2076614b7809e12f34a8d9cccbaab7edb"
+    },
+    "runtime": {
+      "python": "3.12.13",
+      "node": "v24.22.1",
+      "wntr": "1.3.2",
+      "epanet": "2.2",
+      "engine_sha256": "87fd7456a0b3ada99938e3e581b487248d9312f87a0e00eef56575169159e01d",
+      "jsonschema": "4.25.1",
+      "numpy": "1.26.4",
+      "pandas": "2.2.3"
+    }
+  },
+  "checks": {
+    "altered": 2,
+    "ambiguous": 3,
+    "changed_asset": 2,
+    "clarified": 0,
+    "control": 0,
+    "control_readback": 0,
+    "doctor": 0,
+    "example": 0,
+    "foreign": 4,
+    "missing_asset": 2,
+    "missing_node": 2,
+    "quality": 4,
+    "readback": 0,
+    "refuse_overwrite": 2,
+    "robot": 4,
+    "study": 0,
+    "unsupported": 4
+  },
+  "dependencies": 24,
+  "isolated": true,
+  "older_node": {
+    "status": "error",
+    "error": "Node.js 22+ is required. Found v20.2.0. Set PLANTARENA_NODE.",
+    "scope": "water-delivery-development"
+  },
+  "relocated_A_verified_by_B": true,
+  "checkout_verified_by_B": true,
+  "all_rows_match_except": [
+    "wall_s"
+  ],
+  "summary": {
+    "planned": 5,
+    "verified": 5,
+    "complete": true,
+    "effect_stable": false,
+    "incremental_cells": 4,
+    "timely_cells": 0,
+    "excess_range": [
+      0.0,
+      0.7291451175697141
+    ],
+    "unit": "m3",
+    "eligible_cells": 4,
+    "sim_ticks": 36000,
+    "rank": null
+  },
+  "candidate_sha256": [
+    "53e2b2015ab81f2e304eb8b65a063042de6289816863257097cbf3de7c724903",
+    "e52ae7be24df96ca0bc9b70f39512ac70d31450974f602f360c75ba2ebb9eebd",
+    "21333df61d46f81dd924aa79b225e3a9fe962020ff0b8e92e4a425d0b6c1c2f3",
+    "5080a1a7a40d223b7dffe569151b3ed26ad019b8af02830fde1646683fda8367",
+    "ff88d65c33d6f1d7d91e32d57c287a61acb6458908c558c98b9e35f8d38336af"
+  ],
+  "total_new_decisions": 77880,
+  "zero_effect_control": {
+    "planned": 1,
+    "verified": 1,
+    "complete": true,
+    "effect_stable": null,
+    "incremental_cells": 0,
+    "timely_cells": 0,
+    "excess_range": [
+      0.0,
+      0.0
+    ],
+    "unit": "m3",
+    "eligible_cells": 0,
+    "sim_ticks": 7200,
+    "rank": null
+  },
+  "admitted": false
+}

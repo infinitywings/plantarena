@@ -1,0 +1,19 @@
+{
+  "frames": 81504,
+  "peak_force_N": 0.08901458978652954,
+  "clipped": 0,
+  "mirrors": 245,
+  "interior_steps": [
+    175,
+    252
+  ],
+  "max_residual_N": [
+    2.127008471575209e-07,
+    3.3172817381910136e-07
+  ],
+  "departure": 12,
+  "returning": 2052,
+  "impulse_passed": true,
+  "complete": true,
+  "whole_testbed_qualified": false
+}

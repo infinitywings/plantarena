@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:04,479
+Plant Arena. Two liquid production lines share hot and cold utilities.
+
+2
+00:00:05,000 --> 00:00:11,818
+The two lines fill separate packages. A small cup collected the first liquid from line B, before the conveyor started moving.
+
+3
+00:00:16,000 --> 00:00:20,174
+The robot lifts the first package from line A and lowers it onto the inspection table.
+
+4
+00:00:23,000 --> 00:00:27,679
+The lid separates under load. The robot sends the package to the reject conveyor.
+
+5
+00:00:32,000 --> 00:00:37,284
+The same robot now picks up the first package from line B. Its lid passes the pull test.
+
+6
+00:00:40,000 --> 00:00:44,789
+A planned stop blocks new orders. The robot finishes work already in the cell.
+
+7
+00:00:48,000 --> 00:00:53,824
+Line B reaches the receiving dock. This first package stays in quality hold, pending a separate assay.
+
+8
+00:00:56,000 --> 00:01:00,274
+The cup rail failed its velocity check. This run is for testing only.
+
+9
+00:01:02,000 --> 00:01:07,483
+Finally, both lines go quiet. The controller restarts, and production resumes.

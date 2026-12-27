@@ -1,0 +1,144 @@
+{
+  "version": "plantarena.dev5.guarded_demand.v1",
+  "reader_sha256": "bb49d41c45be1907c2acda923f0d4362ed06485c1281a99830105a410840cb7b",
+  "receipt_sha256": "1950c16ede1059b9a3184e7141ce7afb0dc1939baee064f0c9629457d17ed6fb",
+  "original_report_sha256": "2c8cd06bc32eaa4c30357fb529955a711f7e8cfb9ee609c6e2c928d9257d7599",
+  "original_detector_report": {
+    "version": "plantarena.intake.water.v3",
+    "status": "verified",
+    "plan_id": "32918589f404313277f4fb4a8ef74ce9a478aa0e57d393b3d473fadd412af7de",
+    "source": "fresh_epanet",
+    "detector_sha256": "ffc32f1698040c6478f4a9615908af004d3727a3755260ffd8f51fb13402a298",
+    "summary": {
+      "planned": 1,
+      "verified": 1,
+      "complete": true,
+      "effect_stable": null,
+      "incremental_cells": 1,
+      "timely_cells": 1,
+      "excess_range": [
+        0.16507622129209326,
+        0.16507622129209326
+      ],
+      "unit": "m3",
+      "eligible_cells": 1,
+      "sim_ticks": 7200,
+      "rank": null
+    },
+    "cells": [
+      {
+        "key": "base",
+        "pair_id": "d06ba903cf7dd5e63d9f1e2863f929fa18841dfac075f302761b59c5d2642ddd",
+        "flow": {
+          "lps": "3.97",
+          "m3_s": "0.00397",
+          "native_inputs": 2,
+          "boundary_rows": 7200,
+          "judge_rows": 3600
+        },
+        "physical": {
+          "status": "COMPLETE",
+          "reference": 0.0,
+          "candidate": 0.16507622129209326,
+          "excess": 0.16507622129209326,
+          "first_absolute": 1270,
+          "first_incremental": 1270
+        },
+        "decisions": 7080,
+        "eligible": true,
+        "alarms": {
+          "reference": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 3540,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 0,
+            "timely": 0
+          },
+          "case": {
+            "required": 3540,
+            "valid": 3540,
+            "clean": 1220,
+            "occupied": 0,
+            "false_starts": 0,
+            "hits": 1,
+            "timely": 1
+          }
+        }
+      }
+    ],
+    "formal_rank": null,
+    "admitted": false,
+    "brief_sha256": "ffef4a9869c128b2db8d7b5ce6999148c10669c4f54bc004d65313c6112ba2d4",
+    "explicit_unknowns": []
+  },
+  "criteria": {
+    "backend": "water.epanet_level_guard@0.3.0",
+    "intake": "plantarena.intake.water.v3",
+    "scored_half_open_s": [
+      60,
+      3600
+    ],
+    "minimum_pressure_m": 0.0,
+    "required_pressure_m": 8.0,
+    "pressure_exponent": 0.5,
+    "maximum_absolute_residual_m3_s": 1e-06
+  },
+  "numerical_status": "withheld",
+  "checked_ticks": 7080,
+  "violating_ticks": 262,
+  "cells": [
+    {
+      "key": "base",
+      "arms": {
+        "reference": {
+          "within_tolerance": true,
+          "scored_ticks": 3540,
+          "violations": 0,
+          "violating_half_open_s": [],
+          "peak": {
+            "tick": 1809,
+            "pressure_m": 9.190698623657227,
+            "measured_m3_s": 0.003970001220703125,
+            "formula_m3_s": 0.00397,
+            "absolute_residual_m3_s": 1.2207031253874678e-09
+          },
+          "binary_sha256": "28c02d051410c8a6a632fbb309a01b47e05506b947f82bb19884430fb18181dd",
+          "input_sha256": "04ea0748d94ead57dc910e474468002003030a33ebbc4f96a23b89c7f42ad20b"
+        },
+        "case": {
+          "within_tolerance": false,
+          "scored_ticks": 3540,
+          "violations": 262,
+          "violating_half_open_s": [
+            [
+              1014,
+              1276
+            ]
+          ],
+          "peak": {
+            "tick": 1275,
+            "pressure_m": 7.580776214599609,
+            "measured_m3_s": 0.003969999551773071,
+            "formula_m3_s": 0.0038645804403693515,
+            "absolute_residual_m3_s": 0.00010541911140371941
+          },
+          "binary_sha256": "2ad847bcd360d79f5ad9d033673b99d1001d2ea2b492d6436a204718e06ef89c",
+          "input_sha256": "565c7d23bcaadfda4fd763165114c8e71105c74dae065de409bc8fe8f341c248"
+        }
+      },
+      "capacity_m3": 10.0,
+      "demand_m3_s": 0.00397,
+      "numerical_status": "withheld",
+      "original_event": true,
+      "original_reasons": [],
+      "event_recall": null,
+      "comparison_status": "withheld_numerical"
+    }
+  ],
+  "verified_original": true,
+  "physical_comparison": null,
+  "admitted": false,
+  "formal_rank": null
+}

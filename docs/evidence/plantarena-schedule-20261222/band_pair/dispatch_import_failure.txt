@@ -1,0 +1,6 @@
+Initial launch of the supplemental command recheck on 1156 a a, with -I -S -B, failed before opening any data or output file.
+Traceback (most recent call last):
+  File "D:\CPS\outputs\plantarena_schedule_20261222\band_pair\dispatch.py", line 2, in <module>
+    from verify import *
+ModuleNotFoundError: No module named 'verify'
+The isolated interpreter disabled implicit imports from the script's own directory. Use explicit module resolution for subsequent launches.

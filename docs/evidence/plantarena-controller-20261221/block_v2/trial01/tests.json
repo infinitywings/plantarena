@@ -1,0 +1,34 @@
+{
+  "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "tests/test_collector_v2_block.py",
+    "--evidence",
+    "outputs/plantarena_plc_20261221/block_v2/trial01"
+  ],
+  "test_sha256": "b1acf6c6d147026f62def6aeae965ad1c434502d2bcdf1ba4dd50a97c9e81234",
+  "tests": [
+    ".............",
+    "----------------------------------------------------------------------",
+    "Ran 13 tests in 0.738s",
+    "",
+    "OK"
+  ],
+  "report_sha256": "cee549214572c42cbe457b83d424921c47377cf991694d51fadc2c65378a0e09",
+  "v1_prior_sha256": "9768e41b570ac15a1391d2c853aa8f5d035d2b0b8ad5d181853ac77ffcbf7260",
+  "prior_cases": 38,
+  "matched_scans": 7108,
+  "additional_cases": 24,
+  "additional_scans": 5754,
+  "identical_output_histories": 22,
+  "changed_output_histories": 16,
+  "changed_legacy_scans": 200,
+  "open_limits": [
+    "No pressure, custody, or elapsed worker time measurement in the function-block interface.",
+    "A parking permit does not authorize a production dose by itself. The plant, handling path, and accounting require independent verification.",
+    "Gram readings and strokes are scripted. The 0.51 g and 1.01 g checks do not demonstrate real instrument accuracy."
+  ],
+  "whole_testbed_qualified": false
+}

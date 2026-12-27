@@ -32,6 +32,7 @@ def main():
     parser.add_argument("--jobs",type=int,choices=range(1,9))
     parser.add_argument("--plc-build",type=Path,default=ROOT/'outputs/native_factory_plc_dev_v2')
     args = parser.parse_args()
+    study = args.task=='plantwide' and 'handoff_study' in json.loads(args.plant_config.read_text())
     native=args.task=='native_factory'
     if native:
         from sim.robotcell.process_lifecycle import assert_no_owned_controller
@@ -82,6 +83,8 @@ def main():
             raise TimeoutError(f"Timed out waiting for {path.name}")
     source = list((ROOT / "sim/robotcell").glob("*.py")) + list((ROOT / "configs/robot").rglob("*.*")) + [Path(__file__),ROOT/"setup/robot_runtime_inventory.py",ROOT/"setup/robot_runtime.ps1"]
     if args.task in ('plantwide','native_factory'):source += list((ROOT/'sim/plantwide').glob('*.py'))+list((ROOT/'sim/batchline').glob('*.py'))+[ROOT/'configs/scenarios'/n for n in ('batchline_v1.json','plantwide_runtime_v1.json','plantwide_cip_v1.json')]
+    if args.task=='plantwide' and not modelica_task:
+        source.append(ROOT/'sim/materialflow/wet_display.py')
     if modelica_task:
         source+=list((ROOT/'sim/processnet').glob('*.py'))+[ROOT/'models/processnet/CPSProcess.mo',ROOT/'configs/scenarios/processnet_runtime_v1.json']
     if native:
@@ -122,7 +125,7 @@ def main():
             if args.cell_config:sim_command += ["--cell-config",str(args.cell_config.resolve())]
             if args.task in ('plantwide','native_factory'):
                 sim_command += ['--plant-config',str(args.plant_config.resolve())]
-                if native:sim_command += ['--max-wall-seconds','3600']
+                if native or study:sim_command += ['--max-wall-seconds','3600']
                 if args.plant_seed is not None:sim_command += ['--plant-seed',str(args.plant_seed)]
                 if args.jobs is not None:sim_command += ['--jobs',str(args.jobs)]
             simulator = start("simulator",sim_command)
@@ -134,7 +137,7 @@ def main():
             control=None
             if args.controller=="external_topics":
                 control_command=prefix+["python",str(ROOT/"sim/robotcell/external_control.py"),"--urdf",str(out/"server/robot.urdf"),"--output",str(out/"control"),"--stop-file",str(out/"control_stop"),"--controllers",str(args.controllers.resolve())]
-                if native:control_command+=['--max-wall-seconds','3600']
+                if native or study:control_command+=['--max-wall-seconds','3600']
                 control=start("control",control_command)
                 wait_file(out/"control/ready.json",control,120)
             client_path=ROOT/'sim/native_factory/ros_supervisor.py' if native else ROOT/'sim/plantwide/ros_supervisor.py' if args.task=='plantwide' else ROOT/'sim/robotcell'/('tending_client.py' if args.task=='tending' else 'ros_client.py')
@@ -142,7 +145,7 @@ def main():
             if args.task in ('tending','plantwide','native_factory'):client_args += ["--plan",str(out/"server/planned_goals.json")]
             if args.task=="tending" and args.initial_anchor:client_args += ["--initial-anchor"]
             client = start("client", prefix + client_args)
-            deadline=time.monotonic()+(3600 if native else 600 if modelica_task else 300)
+            deadline=time.monotonic()+(3600 if native or study else 600 if modelica_task else 300)
             while client.poll() is None and time.monotonic()<deadline:
                 if simulator.poll() is not None:raise RuntimeError("Simulator exited while production client was active")
                 time.sleep(.25)

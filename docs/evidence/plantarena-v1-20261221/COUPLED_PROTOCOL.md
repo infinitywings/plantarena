@@ -1,0 +1,9 @@
+# Coupled commissioning with the S1 timing guard
+
+21 December 2026. This prospectively declared development check is limited to a two-order mixed rehearsal. No 56-order run, admission or scoring follows automatically.
+
+Use the optimized capper, 120 Hz CPU physics, 10 Hz native wet line, PLC job bridge, A000 weak closure, single 400 s stop request, 10 s hold, journal restart, dual recipe/coupled configuration and two-second recording cadence. Keep the original 900 s simulated and 14,400 s wall limits. Retain all attempts. Require byte identity of previously frozen physical and controller sources except explicitly versioned timing instrumentation, launcher and rehearsal path. Preserve the original hashes. No change to production controllers, actuator law, station geometry, demand or clock rate.
+
+Apply the same two-second observation deadline and 1e-6 rad target and interface bounds. A sample needs one controller update stamped at the pre-step time and the next physics clock stamp. Replay messages cannot replace a missing state. During camera captures only, permit a repeated publication of the last clock when no physics step has advanced and a captured PNG at that step proves the render interval. Record all repeats, including all observer bytes, and validate the simulated step/time before and after capture. Never tolerate a duplicate or stale JTC state. Stop the experiment on the first unverified physics update and retain the rejected sample. A failure remains negative. Rendering after the end of measurement cannot qualify another physics step.
+
+For success require complete guard records, original physical and timing readers including both shipments, independent control and interlock checks, v2 wet and property audits, and equality with prior optimized delivery and alarm evidence under the original exclusions. Report B000 as a separate product defect. Any inconclusive or divergent result remains a development finding.

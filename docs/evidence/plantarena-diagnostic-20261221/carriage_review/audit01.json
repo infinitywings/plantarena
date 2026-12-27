@@ -1,0 +1,171 @@
+{
+  "version": "s1.prime_carriage.review.v1",
+  "reader_sha256": "95a5464fffd4b41c4fe5078d26429d1d1e04942e98ac5bab04be641dfd7759fc",
+  "scope": "Isolated carriage with prerecorded wet increments",
+  "verified": true,
+  "motion_and_loading_passed": true,
+  "velocity_integral_consistent": false,
+  "closed_loop": false,
+  "live_wet": false,
+  "whole_testbed_qualified": false,
+  "customer_release": false,
+  "formal_rank": null,
+  "files": {
+    "protocol.json": "4476628d92c3f62bef93e32f87d6b22efcfe46e90d9bf0334b8ad6799d5ebf3c",
+    "frames.jsonl": "df3cff5062d8c477762097ec8d4dcd76513cb3455120df19c0192ccd2d7a86e3",
+    "scene.usda": "bacc5a4aacaa271e19233a50e1ec46967ac56cc3083e9704552130b1cb65e3a3",
+    "result.json": "b5dfbc5cccd7be9390046958a4b3242a6c09104fe171e379c44f58cb518d431d"
+  },
+  "runtime_log_sha256": "5316b33e7c8d4b964d2ab2690a80ebf64e2a6a3048353d2d90b077a90dd23b3f",
+  "result_sha256": "b5dfbc5cccd7be9390046958a4b3242a6c09104fe171e379c44f58cb518d431d",
+  "v4_sha256": "bc3cd88045d9b1c901be61a2fc1373e60063954b556b5a729bbd06c6cbb8bfa6",
+  "mechanism_sha256": "44cb2fd54f1a609a0ece1331dbf571230b6f4660f738b57f9d97dd09266a0ad0",
+  "station_manifest_sha256": "91a3b651a3c5a3f0398b6cc65e78015d9b94603c8a00e87c4b480103feb75dc0",
+  "scene": {
+    "rigid_body": "Catch_B",
+    "joint": "Rail_B",
+    "axis": "Y",
+    "drive": "force",
+    "physics_hz": 120,
+    "dry_com_m": [
+      0.0,
+      0.0,
+      -0.0077310195227765595
+    ],
+    "dry_diagonal_inertia_kg_m2": [
+      0.00022552580817895634,
+      0.00017235617694251395,
+      0.00033377631236442473
+    ],
+    "massless_plate": true,
+    "filtered_body": "Guide",
+    "fixed_colliders": 10,
+    "moving_colliders": 6
+  },
+  "wet": {
+    "audit_sha256": "ad80551cab5e2b444d60af2daf2041b884a4cf55eed0b7dc881d7cff472351ad",
+    "ledger_sha256": "053d614e998739806d6818f50d5b2f58a6e04f339a9486980c2ce27b74311946",
+    "csv_sha256": "8111ff24557b79b81d853f55c03a59a5e6b0bac88cc703b290f67e4f9a46ab8a",
+    "min_density_kg_m3": 994.624789676817,
+    "phase_counts": {
+      "absent": 20,
+      "high": 30,
+      "prime": 90,
+      "settle": 60,
+      "clearance": 30,
+      "ready": 10
+    },
+    "grant_ticks": [
+      29368,
+      29458
+    ],
+    "transfer_ticks": [
+      29368,
+      29518
+    ],
+    "transfer_frames": [
+      612,
+      2400
+    ],
+    "delivered_kg_marker_J": [
+      0.2557421358990462,
+      2.600718896763944e-07,
+      35555.77379207185
+    ],
+    "post_cutoff_kg_marker_J": [
+      0.0062019830037049195,
+      7.30964041798402e-09,
+      895.8821633547122
+    ],
+    "signed_negative_mass_rows": 6
+  },
+  "trajectory": {
+    "frames": 2881,
+    "steps": 2880,
+    "clock_peak_error_s": 3.552713678800501e-15,
+    "contents": [
+      0.2557421358990462,
+      2.600718896763944e-07,
+      35555.77379207185
+    ],
+    "max_speed_m_s": 0.24320320785045796,
+    "max_stopped_error_m": 1.3338938889022173e-06,
+    "peak_shift_m": 0.0,
+    "pose_peak_speed_m_s": 0.28098106384277344,
+    "max_stopped_speed_either_m_s": 5.0002734496965704e-05,
+    "max_moving_target_error_m": 0.00455832851836363,
+    "max_mass_error_kg": 4.1109463444488625e-08,
+    "final_measured_mass_kg": 0.3757421374320984,
+    "transfer_count": 150,
+    "peak_pose_acceleration_m_s2": 0.4840850830078125,
+    "peak_velocity_acceleration_m_s2": 0.41615456342697144,
+    "loaded_peak_either_acceleration_m_s2": 0.23345947265625,
+    "peak_inertial_demand_N": 0.0877205612596299,
+    "max_speed_disagreement_m_s": 0.03779175877571106,
+    "max_speed_disagreement_frame": 111,
+    "travel": {
+      "outbound": {
+        "frames": [
+          0,
+          240
+        ],
+        "displacement_m": 0.2699992060661316,
+        "trapezoidal_velocity_integral_m": 0.23369119328648746,
+        "absolute_error_m": 0.03630801277964413,
+        "consistent_within_2mm": false
+      },
+      "loaded_return": {
+        "frames": [
+          2400,
+          2760
+        ],
+        "displacement_m": -0.26999789476394653,
+        "trapezoidal_velocity_integral_m": -0.2518884960194574,
+        "absolute_error_m": 0.018109398744489136,
+        "consistent_within_2mm": false
+      }
+    },
+    "velocity_consistent": false,
+    "gaps_m": {
+      "cup/Beam": 0.5579999833102777,
+      "cup/Bracket": 0.03400001907348595,
+      "cup/Foot_A": 0.7890000166888788,
+      "cup/Foot_B": 0.7890000166888788,
+      "cup/Guide": 0.026999904632568406,
+      "cup/JawMinus_B": 0.05500001668887878,
+      "cup/JawPlus_B": 0.055000016689241156,
+      "cup/Nozzle_B": 0.01499998331041652,
+      "cup/Post_A": 0.588000774860382,
+      "cup/Post_B": 0.078000019073486,
+      "plate/Beam": 0.5669999833104734,
+      "plate/Bracket": 0.060000019073485976,
+      "plate/Foot_A": 0.7980000166890745,
+      "plate/Foot_B": 0.7980000166890745,
+      "plate/JawMinus_B": 0.06400001668907453,
+      "plate/JawPlus_B": 0.07500077486038204,
+      "plate/Nozzle_B": 0.0420000953674311,
+      "plate/Post_A": 0.6140007748603821,
+      "plate/Post_B": 0.10400001907348602
+    },
+    "freeboard": {
+      "min_density_kg_m3": 990,
+      "capacity_at_rim_kg": 0.45163007999999993,
+      "rated_limit_kg": 0.35,
+      "peak_load_kg": 0.2557421358991368,
+      "reserved_kg": 0.09425786410086318,
+      "level_margin_m": 0.020819298211583764,
+      "quasi_static_margin_m": 0.019534200196962205,
+      "hypothetical_rated_margin_same_acceleration_m": 0.00951631680699528
+    }
+  },
+  "limitations": [
+    "Passive replay. Switches and grants belong to the wet acquisition.",
+    "Only the raised nozzle, open rollers and listed supports are screened.",
+    "The slide filter applies to the rigid assembly. The shell is checked against the guide.",
+    "The drive plate has no independent mass. The trace measures total mass only.",
+    "Mirror shift is a driver reading. No independent post-update pose is recorded.",
+    "Velocity integration against travel is a retrospective 2 mm consistency diagnostic.",
+    "Inertial demand excludes reactions and drive losses. No actuator force was measured.",
+    "Quasi-static headroom is a screening calculation. Slosh, impact and splash are unmodeled."
+  ]
+}

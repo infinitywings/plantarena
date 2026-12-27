@@ -1,0 +1,1007 @@
+{
+  "scope": "Existing records only. Counts include previous development acquisitions and replay. No independent sample or scoring claim.",
+  "reader_sha256": "37e8f75c3b70ac7698d9fa4dc6acae8602aef3e49209cac15c1a3b9db4f33eee",
+  "settings": {
+    "first_due_tick": 4500,
+    "cadence_ticks": 4347,
+    "tolerance_ticks": 60
+  },
+  "records": [
+    {
+      "folder": "outputs/plantarena_bridge_20261222/fresh01/study/handoff/robot/study/base/pair",
+      "manifest_sha256": "269a55bf896f57748ef2cae63d03e456213d162fa07ceedb2c089baaedbd49af",
+      "ok": true,
+      "seed": 207,
+      "jobs": 3,
+      "delay": 2,
+      "new": [
+        2,
+        3
+      ],
+      "propagated": [
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 1602,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13835
+      },
+      "full": {
+        "end_tick": 18600,
+        "delay_generation": 2,
+        "reference": {
+          "jobs": [
+            {
+              "generation": 1,
+              "body": "job-000066",
+              "items": [
+                "item-000131",
+                "item-000132"
+              ],
+              "birth_tick": 7,
+              "export_tick": 4340,
+              "observed_due_s": 76,
+              "observed_export_s": 73,
+              "fixed_due_tick": 4500,
+              "lateness_ticks": -160
+            },
+            {
+              "generation": 2,
+              "body": "job-000067",
+              "items": [
+                "item-000133",
+                "item-000134"
+              ],
+              "birth_tick": 4902,
+              "export_tick": 8686,
+              "observed_due_s": 157,
+              "observed_export_s": 145,
+              "fixed_due_tick": 8847,
+              "lateness_ticks": -161
+            },
+            {
+              "generation": 3,
+              "body": "job-000068",
+              "items": [
+                "item-000135",
+                "item-000136"
+              ],
+              "birth_tick": 9249,
+              "export_tick": 13036,
+              "observed_due_s": 230,
+              "observed_export_s": 218,
+              "fixed_due_tick": 13194,
+              "lateness_ticks": -158
+            }
+          ],
+          "deficit": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          }
+        },
+        "case": {
+          "jobs": [
+            {
+              "generation": 1,
+              "body": "job-000066",
+              "items": [
+                "item-000131",
+                "item-000132"
+              ],
+              "birth_tick": 7,
+              "export_tick": 4250,
+              "observed_due_s": 76,
+              "observed_export_s": 71,
+              "fixed_due_tick": 4500,
+              "lateness_ticks": -250
+            },
+            {
+              "generation": 2,
+              "body": "job-000067",
+              "items": [
+                "item-000133",
+                "item-000134"
+              ],
+              "birth_tick": 4812,
+              "export_tick": 9489,
+              "observed_due_s": 156,
+              "observed_export_s": 159,
+              "fixed_due_tick": 8847,
+              "lateness_ticks": 642
+            },
+            {
+              "generation": 3,
+              "body": "job-000068",
+              "items": [
+                "item-000135",
+                "item-000136"
+              ],
+              "birth_tick": 10051,
+              "export_tick": 13835,
+              "observed_due_s": 243,
+              "observed_export_s": 231,
+              "fixed_due_tick": 13194,
+              "lateness_ticks": 641
+            }
+          ],
+          "deficit": {
+            "area_package_ticks": 1283,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 13835
+          }
+        },
+        "new_misses": [
+          2,
+          3
+        ],
+        "cleared_misses": [],
+        "propagated_generations": [
+          3
+        ],
+        "output_deficit": {
+          "area_package_ticks": 1602,
+          "peak_packages": 1,
+          "end_packages": 0,
+          "last_clear_tick": 13835
+        },
+        "missing_at_last_due_delta": 1
+      }
+    },
+    {
+      "folder": "outputs/plantarena_diag_20261221/robot01/base/pair",
+      "manifest_sha256": "591cf457d29587ffcf01a6437a78dd542f58bde2d78b2a521a6bc2a15c6a12de",
+      "ok": true,
+      "seed": 207,
+      "jobs": 3,
+      "delay": 2,
+      "new": [
+        2,
+        3
+      ],
+      "propagated": [
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 1650,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13816
+      },
+      "full": {
+        "end_tick": 18600,
+        "delay_generation": 2,
+        "reference": {
+          "jobs": [
+            {
+              "generation": 1,
+              "body": "job-000066",
+              "items": [
+                "item-000131",
+                "item-000132"
+              ],
+              "birth_tick": 7,
+              "export_tick": 4310,
+              "observed_due_s": 76,
+              "observed_export_s": 72,
+              "fixed_due_tick": 4500,
+              "lateness_ticks": -190
+            },
+            {
+              "generation": 2,
+              "body": "job-000067",
+              "items": [
+                "item-000133",
+                "item-000134"
+              ],
+              "birth_tick": 4872,
+              "export_tick": 8653,
+              "observed_due_s": 157,
+              "observed_export_s": 145,
+              "fixed_due_tick": 8847,
+              "lateness_ticks": -194
+            },
+            {
+              "generation": 3,
+              "body": "job-000068",
+              "items": [
+                "item-000135",
+                "item-000136"
+              ],
+              "birth_tick": 9215,
+              "export_tick": 12991,
+              "observed_due_s": 229,
+              "observed_export_s": 217,
+              "fixed_due_tick": 13194,
+              "lateness_ticks": -203
+            }
+          ],
+          "deficit": {
+            "area_package_ticks": 0,
+            "peak_packages": 0,
+            "end_packages": 0,
+            "last_clear_tick": null
+          }
+        },
+        "case": {
+          "jobs": [
+            {
+              "generation": 1,
+              "body": "job-000066",
+              "items": [
+                "item-000131",
+                "item-000132"
+              ],
+              "birth_tick": 7,
+              "export_tick": 4235,
+              "observed_due_s": 76,
+              "observed_export_s": 71,
+              "fixed_due_tick": 4500,
+              "lateness_ticks": -265
+            },
+            {
+              "generation": 2,
+              "body": "job-000067",
+              "items": [
+                "item-000133",
+                "item-000134"
+              ],
+              "birth_tick": 4797,
+              "export_tick": 9478,
+              "observed_due_s": 155,
+              "observed_export_s": 158,
+              "fixed_due_tick": 8847,
+              "lateness_ticks": 631
+            },
+            {
+              "generation": 3,
+              "body": "job-000068",
+              "items": [
+                "item-000135",
+                "item-000136"
+              ],
+              "birth_tick": 10044,
+              "export_tick": 13816,
+              "observed_due_s": 243,
+              "observed_export_s": 231,
+              "fixed_due_tick": 13194,
+              "lateness_ticks": 622
+            }
+          ],
+          "deficit": {
+            "area_package_ticks": 1253,
+            "peak_packages": 1,
+            "end_packages": 0,
+            "last_clear_tick": 13816
+          }
+        },
+        "new_misses": [
+          2,
+          3
+        ],
+        "cleared_misses": [],
+        "propagated_generations": [
+          3
+        ],
+        "output_deficit": {
+          "area_package_ticks": 1650,
+          "peak_packages": 1,
+          "end_packages": 0,
+          "last_clear_tick": 13816
+        },
+        "missing_at_last_due_delta": 1
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_lineage_20261212/s201_n12/analysis/pilot",
+      "manifest_sha256": "85cb040a8e717b809f66db3459c22766b88449d73b5e4dba50b31711603ee71c",
+      "ok": true,
+      "seed": 201,
+      "jobs": 12,
+      "delay": 1,
+      "new": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "propagated": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "output_deficit": {
+        "area_package_ticks": 9362,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 52891
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_lineage_20261212/s201_n8/analysis/pilot",
+      "manifest_sha256": "d5e51378aa644b6d6a749dfcc0c7d2d4e89a48bcd3bb932dcc166a219a73ab86",
+      "ok": true,
+      "seed": 201,
+      "jobs": 8,
+      "delay": 1,
+      "new": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "propagated": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "output_deficit": {
+        "area_package_ticks": 6349,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 35453
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_lineage_20261212/s202_n8/analysis/pilot",
+      "manifest_sha256": "f3cda60c8e31ffc23170580c5dc2e92c70b54db6c37be406e2926f5f518b3d69",
+      "ok": true,
+      "seed": 202,
+      "jobs": 8,
+      "delay": 1,
+      "new": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "propagated": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "output_deficit": {
+        "area_package_ticks": 6494,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 35487
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_lineage_20261212/s203_n8/analysis/pilot",
+      "manifest_sha256": "5c89ea363c40dd580b639dc9184135bf5183007004840e6578025330d7af920d",
+      "ok": true,
+      "seed": 203,
+      "jobs": 8,
+      "delay": 1,
+      "new": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "propagated": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "output_deficit": {
+        "area_package_ticks": 8195,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 35776
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_profile_sweep_20261211/s201_long/pair",
+      "manifest_sha256": "95569502a86d1fa4f8ff7db096ef28c992179d11b866c2fb976e0599f715f221",
+      "ok": true,
+      "seed": 201,
+      "jobs": 7,
+      "delay": 7,
+      "new": [
+        7
+      ],
+      "propagated": [],
+      "output_deficit": {
+        "area_package_ticks": 2029,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 32224
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_profile_sweep_20261211/s201_short/pair",
+      "manifest_sha256": "a3100e22185a587aaefe4ebb90a2ab66e9dfd0d73a3ae0ac22538a4a1b3d0e71",
+      "ok": true,
+      "seed": 201,
+      "jobs": 3,
+      "delay": 2,
+      "new": [
+        2,
+        3
+      ],
+      "propagated": [
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 716,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13396
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_profile_sweep_20261211/s202_long/pair",
+      "manifest_sha256": "6ad4dec5b15f8788849c59c2e6c375bb63496242058acb93c6183d7f7724fa31",
+      "ok": true,
+      "seed": 202,
+      "jobs": 7,
+      "delay": 7,
+      "new": [
+        7
+      ],
+      "propagated": [],
+      "output_deficit": {
+        "area_package_ticks": 2124,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 32224
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_profile_sweep_20261211/s202_short/pair",
+      "manifest_sha256": "337d6269f7de000b10de4ad2989b2e26e6a21b16a0f6dc1ad6456a5c8923582f",
+      "ok": true,
+      "seed": 202,
+      "jobs": 3,
+      "delay": 2,
+      "new": [
+        2,
+        3
+      ],
+      "propagated": [
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 739,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13385
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_profile_sweep_20261211/s203_long/pair",
+      "manifest_sha256": "db8ae24e07d0cf04f18f7f5ff86b685973cf71000053f4cc0c3a077277286225",
+      "ok": true,
+      "seed": 203,
+      "jobs": 7,
+      "delay": 7,
+      "new": [
+        7
+      ],
+      "propagated": [],
+      "output_deficit": {
+        "area_package_ticks": 1754,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 32131
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_profile_sweep_20261211/s203_short/pair",
+      "manifest_sha256": "12eb5adcf09341bbbf7b218c774af29fe507ca7b8f86d95c1d2982e35727c5f6",
+      "ok": true,
+      "seed": 203,
+      "jobs": 3,
+      "delay": 2,
+      "new": [
+        2,
+        3
+      ],
+      "propagated": [
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 649,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13325
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s201_n2_g2_h13/pair",
+      "manifest_sha256": "6a6018c4cf082d0cb30f946e0b9c660660c4140e3d7ab3bedb82e10d7dbac079",
+      "ok": true,
+      "seed": 201,
+      "jobs": 2,
+      "delay": 2,
+      "new": [
+        2
+      ],
+      "propagated": [],
+      "output_deficit": {
+        "area_package_ticks": 912,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 9493
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s201_n3_g1_h13/pair",
+      "manifest_sha256": "78a1461a0a8cd6fe79b030bf0ee135c2d72edd75ab26485da39eda5a70fc6c53",
+      "ok": true,
+      "seed": 201,
+      "jobs": 3,
+      "delay": 1,
+      "new": [
+        1,
+        2,
+        3
+      ],
+      "propagated": [
+        2,
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 2058,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13696
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s201_n3_g2_h12/pair",
+      "manifest_sha256": "d8a889ec82567b0e39fb370e4271d5fe0bc7e3f37d66ae01b95ca25ecc479285",
+      "ok": true,
+      "seed": 201,
+      "jobs": 3,
+      "delay": 2,
+      "new": [
+        2,
+        3
+      ],
+      "propagated": [
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 1462,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13730
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s201_n3_g2_h13/pair",
+      "manifest_sha256": "66304a16ab4a1dac3c4da43fa18e759ead03b0612504d5c5d89218d9f55d3552",
+      "ok": true,
+      "seed": 201,
+      "jobs": 3,
+      "delay": 2,
+      "new": [
+        2,
+        3
+      ],
+      "propagated": [
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 1564,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13816
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s201_n3_g2_h6/pair",
+      "manifest_sha256": "9586df4ff71a58f2e96d71dd2332ea19c7099761eef3442cdaaf7691851388e3",
+      "ok": true,
+      "seed": 201,
+      "jobs": 3,
+      "delay": 2,
+      "new": [
+        2,
+        3
+      ],
+      "propagated": [
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 855,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13366
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s201_n3_g3_h13/pair",
+      "manifest_sha256": "51aeff244f7caff7ab871a541f51a9475d2e81a52f6124df6cb7e580a01848e2",
+      "ok": true,
+      "seed": 201,
+      "jobs": 3,
+      "delay": 3,
+      "new": [
+        3
+      ],
+      "propagated": [],
+      "output_deficit": {
+        "area_package_ticks": 1197,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13820
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s201_n4_g2_h13/pair",
+      "manifest_sha256": "058a79d3b893bdc65cfccf63f7ed050d2092df6728045893538d6a432576876d",
+      "ok": true,
+      "seed": 201,
+      "jobs": 4,
+      "delay": 2,
+      "new": [
+        2,
+        3,
+        4
+      ],
+      "propagated": [
+        3,
+        4
+      ],
+      "output_deficit": {
+        "area_package_ticks": 2235,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 18085
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s202_n2_g2_h13/pair",
+      "manifest_sha256": "9b25f55e80c24a04ca57129f60546a92b03298818546c7e0bdf8b6251d96ec87",
+      "ok": true,
+      "seed": 202,
+      "jobs": 2,
+      "delay": 2,
+      "new": [
+        2
+      ],
+      "propagated": [],
+      "output_deficit": {
+        "area_package_ticks": 813,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 9459
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s202_n3_g1_h13/pair",
+      "manifest_sha256": "ef6ac9452e10a59158903c6f137a80b4f72755ec5e67157fa995e842d0e3711b",
+      "ok": true,
+      "seed": 202,
+      "jobs": 3,
+      "delay": 1,
+      "new": [
+        1,
+        2,
+        3
+      ],
+      "propagated": [
+        2,
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 2272,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13786
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s202_n3_g2_h12/pair",
+      "manifest_sha256": "3bc6e0c053e4b8db8f96d0c3a0ce6c31f6ad1587521903c359761081fb53bc4e",
+      "ok": true,
+      "seed": 202,
+      "jobs": 3,
+      "delay": 2,
+      "new": [
+        2,
+        3
+      ],
+      "propagated": [
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 1522,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13696
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s202_n3_g2_h13/pair",
+      "manifest_sha256": "d80c50d049d32d39cf3dc488de8814f913050635fba43a88db353ee2b1b455f5",
+      "ok": true,
+      "seed": 202,
+      "jobs": 3,
+      "delay": 2,
+      "new": [
+        2,
+        3
+      ],
+      "propagated": [
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 1473,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13775
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s202_n3_g2_h6/pair",
+      "manifest_sha256": "4f7d8fc8c5033ab73b59b3453d12578e5427e802058706b7669a1c1b3ca9a196",
+      "ok": true,
+      "seed": 202,
+      "jobs": 3,
+      "delay": 2,
+      "new": [
+        2,
+        3
+      ],
+      "propagated": [
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 716,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13351
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s202_n3_g3_h13/pair",
+      "manifest_sha256": "01fc808a1595d7a7e4448924e7a12d030aa0dc72e192fa809ac86b9967cfc2b3",
+      "ok": true,
+      "seed": 202,
+      "jobs": 3,
+      "delay": 3,
+      "new": [
+        3
+      ],
+      "propagated": [],
+      "output_deficit": {
+        "area_package_ticks": 765,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13771
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s202_n4_g2_h13/pair",
+      "manifest_sha256": "16c9a424f5ce12355ab650e189c2a59a6c42585ff7cd41bb30d28a4c9dddfa21",
+      "ok": true,
+      "seed": 202,
+      "jobs": 4,
+      "delay": 2,
+      "new": [
+        2,
+        3,
+        4
+      ],
+      "propagated": [
+        3,
+        4
+      ],
+      "output_deficit": {
+        "area_package_ticks": 2168,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 18089
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s203_n2_g2_h13/pair",
+      "manifest_sha256": "91e11eead6a2ba79b2219998b860028226b986a2940ab9f122809223319271f0",
+      "ok": true,
+      "seed": 203,
+      "jobs": 2,
+      "delay": 2,
+      "new": [
+        2
+      ],
+      "propagated": [],
+      "output_deficit": {
+        "area_package_ticks": 855,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 9489
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s203_n3_g1_h13/pair",
+      "manifest_sha256": "52bdb28186ff36089fff0ec099a944b0513ec4f7916b3b9280d93c30d25a9e98",
+      "ok": true,
+      "seed": 203,
+      "jobs": 3,
+      "delay": 1,
+      "new": [
+        1,
+        2,
+        3
+      ],
+      "propagated": [
+        2,
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 2179,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13745
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s203_n3_g2_h12/pair",
+      "manifest_sha256": "c4b7677561020a6dcf298306ea4e97ec9f3bf38559cf94590e28ba64a87f2d1c",
+      "ok": true,
+      "seed": 203,
+      "jobs": 3,
+      "delay": 2,
+      "new": [
+        2,
+        3
+      ],
+      "propagated": [
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 1447,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13726
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s203_n3_g2_h13/pair",
+      "manifest_sha256": "015729af5ba47c7a8c14877991f931854487d3a094a71d04e429167d45c59c54",
+      "ok": true,
+      "seed": 203,
+      "jobs": 3,
+      "delay": 2,
+      "new": [
+        2,
+        3
+      ],
+      "propagated": [
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 1399,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13771
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s203_n3_g2_h6/pair",
+      "manifest_sha256": "268dcb40c4f017321e7ec8177a8ab21f4b9d711af59afb7fea533516c0010111",
+      "ok": true,
+      "seed": 203,
+      "jobs": 3,
+      "delay": 2,
+      "new": [
+        2,
+        3
+      ],
+      "propagated": [
+        3
+      ],
+      "output_deficit": {
+        "area_package_ticks": 746,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13396
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s203_n3_g3_h13/pair",
+      "manifest_sha256": "2904bd16682c515454861818076ea7202b72b096fe0fbd3f498d436b4614da33",
+      "ok": true,
+      "seed": 203,
+      "jobs": 3,
+      "delay": 3,
+      "new": [
+        3
+      ],
+      "propagated": [],
+      "output_deficit": {
+        "area_package_ticks": 765,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 13771
+      }
+    },
+    {
+      "folder": "outputs/profile_demo/handoff_one_factor_20261211/s203_n4_g2_h13/pair",
+      "manifest_sha256": "31adb16dce794b2b046f69f99578637a101d25521433cf6f1abe3c52b64cb3c4",
+      "ok": true,
+      "seed": 203,
+      "jobs": 4,
+      "delay": 2,
+      "new": [
+        2,
+        3,
+        4
+      ],
+      "propagated": [
+        3,
+        4
+      ],
+      "output_deficit": {
+        "area_package_ticks": 2314,
+        "peak_packages": 1,
+        "end_packages": 0,
+        "last_clear_tick": 18134
+      }
+    }
+  ],
+  "checked": 33,
+  "passed": 33,
+  "seeds": [
+    201,
+    202,
+    203,
+    207
+  ],
+  "job_counts": [
+    2,
+    3,
+    4,
+    7,
+    8,
+    12
+  ]
+}

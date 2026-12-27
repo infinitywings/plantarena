@@ -1,0 +1,49 @@
+{
+  "verified": true,
+  "scope": "Local AI first-use proxy. No human or cross-host claim.",
+  "external_receipt": "c833dc7118ca292c16d9792f632154cce8114886ca4321c4e01a71214f704d5a",
+  "reader_sha256": "070ff7807dbb00cce80ddc8c26ffaf4ca813ffb32adeb5d663b9015e37fca4a5",
+  "cells": [
+    {
+      "demand_L_s": 4,
+      "reference_alarm_s": 0,
+      "case_alarm_s": 1256,
+      "recorded_ineligibility": [],
+      "signed_excess_L": 170.64218785613792,
+      "active_s": 607,
+      "qualifying_s": 1440,
+      "wholly_silent_bins": 83,
+      "wholly_silent_excess_L": 65.67246739752598
+    },
+    {
+      "demand_L_s": 2,
+      "reference_alarm_s": 0,
+      "case_alarm_s": 1036,
+      "recorded_ineligibility": [
+        "NO_EVENTS"
+      ],
+      "signed_excess_L": 0.0,
+      "active_s": 0,
+      "qualifying_s": 0,
+      "wholly_silent_bins": 0,
+      "wholly_silent_excess_L": 0.0
+    },
+    {
+      "demand_L_s": 6,
+      "reference_alarm_s": 2885,
+      "case_alarm_s": 1425,
+      "recorded_ineligibility": [
+        "OCCUPANCY"
+      ],
+      "signed_excess_L": 822.168034818023,
+      "active_s": 1012,
+      "qualifying_s": 2750,
+      "wholly_silent_bins": 173,
+      "wholly_silent_excess_L": 402.9905000329015
+    }
+  ],
+  "checked_samples": 21600,
+  "scored_samples": 21240,
+  "participant_code_executed": false,
+  "formal_rank": null
+}

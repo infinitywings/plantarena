@@ -1,0 +1,19 @@
+{
+  "reader_sha256": "aabd08f42a75e270649768225b95699f4e2bfcb8d42d9a5ca1f028509615cbe0",
+  "checkpoint_sha256": "f9d67d9168385f13e47e82adfde03a3709c2bf03985506a32ebb6155669fe4f0",
+  "stage": "stock_threshold_crossing",
+  "error": "Stock crossing disagrees with checkpoint",
+  "exit_code": 2,
+  "verified": false,
+  "admitted": false,
+  "lane_1": {
+    "reconstructed_tick": 60414,
+    "owner_s": 6041.399999996696
+  },
+  "lane_2": {
+    "reconstructed_tick": 61807,
+    "owner_s": 6180.7
+  },
+  "prior_limit_s": 1e-07,
+  "explanation": "The first reader compared native floating-point seconds with the exact decisecond grid using strict equality. Both independent crossings occupy the same integration ticks."
+}

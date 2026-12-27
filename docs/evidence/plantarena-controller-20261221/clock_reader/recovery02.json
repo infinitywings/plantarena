@@ -1,0 +1,202 @@
+{
+  "verified": true,
+  "strict_timing_passed": true,
+  "arm": "recovery",
+  "authority": "Local OpenPLC wet channel and physical owner",
+  "balances": {
+    "samples": 29739,
+    "global_limits_kg_kg_J_kg": [
+      1e-06,
+      1e-11,
+      2,
+      1e-05
+    ],
+    "max_absolute": {
+      "global": [
+        1.4897977962391451e-08,
+        1.0929481603604019e-13,
+        0.25833506882190704,
+        0.0
+      ],
+      "A": [
+        6.25897023098787e-09,
+        4.573977915173222e-20,
+        0.10066884322441183
+      ],
+      "B": [
+        3.1038434045171925e-09,
+        2.846030702774449e-19,
+        0.05000995096634142
+      ]
+    },
+    "peak_at_tick": {
+      "global": [
+        29314,
+        7084,
+        29314,
+        0
+      ],
+      "A": [
+        24452,
+        28034,
+        24452
+      ],
+      "B": [
+        25806,
+        29400,
+        25806
+      ]
+    },
+    "order": [
+      "material_kg",
+      "marker_kg",
+      "energy_J",
+      "global_utility_water_kg"
+    ],
+    "startup_physics_sha256": "f1eb73907f93e06956c11953e3d6f2a188e23429aeca2545248e54753d15c5c7",
+    "before_first_possible_prime_tick": 29368,
+    "transactions": 43
+  },
+  "solver": {
+    "samples": 29738,
+    "native_returns": 29746,
+    "intermediate_returns": [
+      [
+        39,
+        3.897507917983055,
+        39
+      ],
+      [
+        627,
+        62.56031332915089,
+        626
+      ],
+      [
+        6537,
+        653.4533900638379,
+        6535
+      ],
+      [
+        6932,
+        692.8006226502769,
+        6929
+      ],
+      [
+        26002,
+        2599.721383611526,
+        25998
+      ],
+      [
+        27000,
+        2699.448694319548,
+        26995
+      ],
+      [
+        27808,
+        2780.159072227869,
+        27802
+      ],
+      [
+        28805,
+        2879.7939045320027,
+        28798
+      ]
+    ],
+    "owner_sha256": "08ab877829be0e322a2136fa0d6af2f6e400ed0e336783e40aa57cac1811a47e"
+  },
+  "owner": {
+    "transaction_count": 43,
+    "delivered": 29738,
+    "returns": 29746,
+    "closed_at_wall_s": 573.3370425920002,
+    "windows": {
+      "calls": 422,
+      "positive_steps": 420,
+      "earliest_step_s": 0.0110695,
+      "slowest_step_s": 0.3812147,
+      "advance_total_s": 9.711912,
+      "initialization_s": 536.86335,
+      "total_span_s": 574.4278411,
+      "strict_pass": true,
+      "offset_lower_s": "1611252.2399694140015",
+      "offset_upper_s": "1611252.2420077460805",
+      "short_intervals": [],
+      "signed_offset_slack_s": 0.002038332079,
+      "lower_scan": 26,
+      "upper_scan": 389
+    }
+  },
+  "recipient_balance": {
+    "max_custody_residuals_kg_marker_J": [
+      1.1102230246251565e-16,
+      5.293955920339377e-23,
+      1.4551915228366852e-11
+    ],
+    "at_ticks": [
+      29402,
+      29554,
+      29430
+    ],
+    "cup": [
+      0.02,
+      2.0338603082525074e-08,
+      2780.595670484854
+    ],
+    "line": [
+      0.01,
+      1.0169301541262537e-08,
+      1390.297835242427
+    ],
+    "active_receiver": [
+      0.2057421358990462,
+      2.092253819700817e-07,
+      28604.284615859713
+    ],
+    "transferred_sealed": [
+      0.45,
+      2.0338603082525074e-08,
+      45780.59567048485
+    ],
+    "accounted_roundoff": [
+      2.2426505097351195e-14,
+      1.3294711502748278e-18,
+      4.698085831477433e-08
+    ],
+    "pending_package_grants": 0,
+    "opening_receiver": [
+      0.43,
+      0.0,
+      43000.0
+    ]
+  },
+  "first_permit_s": 38.8,
+  "relative_to_reference_request_s": 2.0,
+  "wall_s": 575.1134373000823,
+  "files": {
+    "clock.json": "ba633b26e2f4d632aa717b7d79b31b226d2c8001d59880d9d0e4ddf52af45003",
+    "native_line/line_res.csv": "bf1d556635c021602b07817736294b94521e59b99cf554b2039032d66136e09e",
+    "native_line/join.json": "057fd015e5eef80312a2c55b56bac996ad5ad247abb98ca3ef557c1ed29860d5",
+    "native_line/result.json": "f6a4b2850173e6e0071b5fbf93b057794841fce472793c0f570e528adda3ff72",
+    "native_line/wet_plc_trace.jsonl": "b2617eb6cf88d1329780acd6a9467b032ff70792a0ad7d95589b0d0f8bf02146",
+    "plc/runtime.log": "d3762ba36f7c7e18b8fa29aa0211191c01b681c4a155bd83f94ef421be7b70f0",
+    "plc/ready.json": "e9d2a75fd561f02ee16a9efb37208b626a7bfb87f41b33e60d27b9c892f101e9",
+    "plc/exit.json": "85226b00804b78a9efaa8db6d27d25e2cd44a1b2ab01d2335297429c99f6ebf3",
+    "wet_transactions.jsonl": "b78648df3bf084fcfe99061a9cfef0727d66d523555caa4dc7f354a77720d420",
+    "rpc_timing.jsonl": "db21d81e15aa4662a2c144d28f1c0149b794b2fb8924ca12f033e08fda07ce3e",
+    "receipts.jsonl": "ca66253d50a06c6cb14e405204550567116d7996d745724e4d932016b5f742bc",
+    "waste.jsonl": "61fcf98f90a4a872a8674b30f49248640ce2df33455b570688294882e1a22d25",
+    "waste_summary.json": "2feb2aa199b860bb22afe2ee88f802e31a3c8797696cee60b0ce7cc3ffbda767",
+    "frames.jsonl": "05ae44b0a7d79c61c0caf01e612b25b8dfdab9c50cb1f19a2f8132798ed11045",
+    "scene.usda": "ed00ed9e1a48582e5bd67425d4686d12d9cc355c5df87dcb4bf1afb71637fa7e",
+    "protocol.json": "2f13362c052b213b5f88b3fd736434ef307ef966e744b5f45f32f9e67d49a5c3",
+    "result.json": "ca7e2ebfcf2a54aeb1aaf8cd62a27172adc49d2ba108d49fc8d11bb12805cecd",
+    "native_line/owner/io_events.jsonl": "c8866af904e9daa39d5a5642a4392b9111cb0e00d341827a11a5f35d70cd707a",
+    "native_line/owner/native_frames.jsonl": "08ab877829be0e322a2136fa0d6af2f6e400ed0e336783e40aa57cac1811a47e",
+    "wet_worker.stderr.log": "f3d349c8e33b718df6072372249ad8f1db32c680174762f2d6c1eb0e3d22bd81"
+  },
+  "reader_sha256": "3319e2218d5b42234ad1ec2693ef8d6e914e1be8268724c0b77be31caa35e254",
+  "customer_release": false,
+  "whole_testbed_qualified": false,
+  "observed_package_delivery": null,
+  "formal_rank": null
+}

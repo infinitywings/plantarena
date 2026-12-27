@@ -1,0 +1,322 @@
+{
+  "complete": true,
+  "frames": 43440,
+  "seconds": 362.0,
+  "reader": "1588c66a29ef4b2b4c3adcdffc4d09422556029010a42110ab28ed91f91905b8",
+  "inspection_in_scope": false,
+  "customer_release": false,
+  "whole_testbed_qualified": false,
+  "scope": "Fixed prefix only",
+  "plant01": {
+    "verified": true,
+    "scope": "Fixed prefix through first support at Q502 plus recorded margin.",
+    "reader_sha256": "9ac76c06fa9d5baa8df26a04b28712ed0ab75c42bced9259518b701e55dcd849",
+    "manifest_sha256": "76fea51b6e27a55b4ef2fa03499a9f8bf33c5498b98fee135747e0a52f2087b6",
+    "first_fills_sha256": "6e2c3d5f311a60dae13d2ba955edd54eb66ee62aa228a4faa381e78118c611c1",
+    "stream_sha256": "7eab150262320508c5c134fb7d46cf4c3215178b4b65a96287bec28b0e0b885a",
+    "frames": 43440,
+    "observer_states": 43440,
+    "clock_steps": 43440,
+    "camera_steps_with_repeats": 181,
+    "repeated_clock_only": 1705,
+    "peak_wait_ms": 0.6047,
+    "peak_target_error_rad": 1.193636629537309e-07,
+    "pickup": {
+      "item": "B000",
+      "owner_changes": [
+        [
+          38694,
+          "PICK_B"
+        ],
+        [
+          40657,
+          "transit:physical_robot_pick_B000"
+        ],
+        [
+          41309,
+          "ROBOT"
+        ],
+        [
+          43326,
+          "Q502"
+        ]
+      ],
+      "last_supported_source": 40540,
+      "first_lift": 40541,
+      "first_table_force": 42931,
+      "first_no_jaw_contact": 43173,
+      "table_owner": 43326,
+      "both_jaws_supporting": 2390,
+      "table_supporting": 396,
+      "source_m": [
+        0.6499997973442078,
+        -0.7498758435249329,
+        0.8400002121925354
+      ],
+      "destination_m": [
+        0.6499975919723511,
+        0.2501170039176941,
+        0.8399999737739563
+      ],
+      "peak_height_m": 0.9852244853973389,
+      "shell_and_liquid_kg": 1.1176960616284577,
+      "peak_mass_error_kg": 1.4799234060447475e-08,
+      "min_vertical_support_per_jaw_N": 4.464797019958496,
+      "min_table_support_N": 10.370718002319336,
+      "peak_step_distance_m": 0.0026514058498940947
+    },
+    "whole_testbed_qualified": false,
+    "customer_release": false,
+    "formal_rank": null,
+    "fill": {
+      "kg": 1.0056352616284576,
+      "marker_kg": 1.1852487827688705e-06,
+      "enthalpy_J": 145265.5889077673,
+      "share": 0.5893035119162184,
+      "inside_candidate_limits": true,
+      "grant_frame": 7968,
+      "station_exit_frame": 13860,
+      "after_grant_kg": 0.006138026160232624
+    }
+  },
+  "plant02": {
+    "verified": true,
+    "scope": "Fixed prefix through first support at Q502 plus recorded margin.",
+    "reader_sha256": "9ac76c06fa9d5baa8df26a04b28712ed0ab75c42bced9259518b701e55dcd849",
+    "manifest_sha256": "10823eb5f8a8bc2c5db2234abdd6440f642722cbf782a56d75b633edac1359ef",
+    "first_fills_sha256": "e381dd212c0843211372c6ee12069a5c9e772d4731179eb18c03f894c5b79b7a",
+    "stream_sha256": "3c123a6365636a4c23c6cc60716b8948ffd0feef4602b55e5edba02e3335f934",
+    "frames": 43440,
+    "observer_states": 43440,
+    "clock_steps": 43440,
+    "camera_steps_with_repeats": 181,
+    "repeated_clock_only": 1802,
+    "peak_wait_ms": 12.655,
+    "peak_target_error_rad": 1.193636629537309e-07,
+    "pickup": {
+      "item": "B000",
+      "owner_changes": [
+        [
+          38694,
+          "PICK_B"
+        ],
+        [
+          40657,
+          "transit:physical_robot_pick_B000"
+        ],
+        [
+          41309,
+          "ROBOT"
+        ],
+        [
+          43326,
+          "Q502"
+        ]
+      ],
+      "last_supported_source": 40540,
+      "first_lift": 40541,
+      "first_table_force": 42931,
+      "first_no_jaw_contact": 43173,
+      "table_owner": 43326,
+      "both_jaws_supporting": 2390,
+      "table_supporting": 396,
+      "source_m": [
+        0.6499997973442078,
+        -0.7498758435249329,
+        0.8400002121925354
+      ],
+      "destination_m": [
+        0.6499975919723511,
+        0.2501170039176941,
+        0.8399999737739563
+      ],
+      "peak_height_m": 0.9852244853973389,
+      "shell_and_liquid_kg": 1.1176960616284577,
+      "peak_mass_error_kg": 1.4799234060447475e-08,
+      "min_vertical_support_per_jaw_N": 4.464797019958496,
+      "min_table_support_N": 10.370718002319336,
+      "peak_step_distance_m": 0.0026514058498940947
+    },
+    "whole_testbed_qualified": false,
+    "customer_release": false,
+    "formal_rank": null,
+    "fill": {
+      "kg": 1.0056352616284576,
+      "marker_kg": 1.1852487827688705e-06,
+      "enthalpy_J": 145265.5889077673,
+      "share": 0.5893035119162184,
+      "inside_candidate_limits": true,
+      "grant_frame": 7968,
+      "station_exit_frame": 13860,
+      "after_grant_kg": 0.006138026160232624
+    }
+  },
+  "joint_and_plc": {
+    "robot.token": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "robot.target": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "robot.reference": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "robot_hash": [
+      "06079a404ea2ea03eaf0d1709acaaf5a699d051df612b24025210ef5d6941ec4",
+      "06079a404ea2ea03eaf0d1709acaaf5a699d051df612b24025210ef5d6941ec4"
+    ],
+    "dry.written": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "dry.qw": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "dry.ql": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "dry.decoded": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "dry_hash": [
+      "38b0b1b9d61a90e9d5bf4d8d9ff87b0e859c54b4d28f96d38b02b2e7c2bffe59",
+      "38b0b1b9d61a90e9d5bf4d8d9ff87b0e859c54b4d28f96d38b02b2e7c2bffe59"
+    ],
+    "wet.written": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "wet.qw": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "wet.ql": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "wet.req": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "wet.dose": {
+      "count": 0,
+      "first": null,
+      "last": null
+    },
+    "wet_hash": [
+      "41bf35e0c6d68d57331ff966ee100e9ad9edc221dbe8a12a08e7c5dc263d9021",
+      "41bf35e0c6d68d57331ff966ee100e9ad9edc221dbe8a12a08e7c5dc263d9021"
+    ]
+  },
+  "first_grants": [
+    [
+      "A000",
+      22140,
+      1,
+      true,
+      "R1"
+    ],
+    [
+      "B000",
+      39840,
+      1,
+      true,
+      "R2"
+    ],
+    [
+      "A001",
+      63900,
+      1,
+      false,
+      "R1"
+    ],
+    [
+      "B001",
+      82080,
+      1,
+      false,
+      "R2"
+    ],
+    [
+      "A002",
+      105840,
+      1,
+      false,
+      "R1"
+    ],
+    [
+      "B002",
+      124560,
+      1,
+      false,
+      "R2"
+    ],
+    [
+      "A003",
+      148080,
+      1,
+      false,
+      "R1"
+    ],
+    [
+      "B003",
+      167340,
+      1,
+      false,
+      "R2"
+    ],
+    [
+      "A004",
+      190500,
+      1,
+      false,
+      "R1"
+    ],
+    [
+      "B004",
+      210300,
+      1,
+      false,
+      "R2"
+    ]
+  ],
+  "stop": [
+    [
+      [
+        6,
+        0
+      ]
+    ],
+    [
+      [
+        6,
+        0
+      ]
+    ]
+  ],
+  "shifts_frames": {
+    "first_lift": 0,
+    "first_table_force": 0,
+    "first_no_jaw_contact": 0,
+    "table_owner": 0
+  },
+  "same_mass": true,
+  "end_pose_change_m": 0.0
+}

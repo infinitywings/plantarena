@@ -1,0 +1,1533 @@
+{
+  "verified": true,
+  "scope": "offline geometric screen of a proposed dry-cell retrofit",
+  "original_compatible": false,
+  "candidate_screen_passed": true,
+  "issues": [],
+  "whole_testbed_qualified": false,
+  "native_cup_present": false,
+  "sample_count": 6792,
+  "archive": "outputs\\s1_release_20261221\\trial01\\short\\run01\\attempt_1",
+  "fingerprints": {
+    "manifest.json": "91a3b651a3c5a3f0398b6cc65e78015d9b94603c8a00e87c4b480103feb75dc0",
+    "mechanisms.json": "44cb2fd54f1a609a0ece1331dbf571230b6f4660f738b57f9d97dd09266a0ad0",
+    "packaging.usda": "b67944d79f929690c50f96b88a23c8b1e033df939395b3d9b4eb07293c50e71c",
+    "result.json": "c1a692a074c63d74f54cae918011e2358f80ea9a4cb7ebbb90a9d850429fc3b5",
+    "filler_events.json": "9bc0bdd601c265bf80bd03d6b20c7197764aaa92ef26e5b23a75fb01becaf3bf",
+    "wet_initial.json": "5f43450d7fae9d8541bf85f3459d9159e7e511425da9bedf6b9a8a9db1e34b0a",
+    "trace.delta.jsonl.gz": "e1b7ee372ca7e0c36edb43d82c7114bb5de849bc5ea9aed39ac1b6440e962e55",
+    "trace.delta.jsonl.sha256.json": "49045312e3babeb75a1e55da0d6184259fa12c88ebd1a258fbb7264a590b6efe"
+  },
+  "sources": {
+    "sim/materialflow/native_robot_cycle.py": "d62260aaa5c21df94def8f86c9ac449e0110acec9ac9baac0df7f3644d7fb886",
+    "sim/materialflow/native_capping.py": "cb1b3aceedaae185c8a050ec4343021ea4d51ff5393a9849ae64a6f8cec99eab",
+    "sim/materialflow/wet_display.py": "8596d053a27e295ec4b6beebe321fd61dd6f0a22e93048f523849d954909bf9e",
+    "sim/materialflow/frame_fastpath.py": "c5ad7290dc0ca390dc2fe5d2f36666cf02cf1cb83862db91f7dacd1b67cd8d41",
+    "sim/materialflow/native_body_gripper.py": "617ee688613dccd350949c1a82cbe80560b1844b6e66c88ff0ab1cbe8f2f380a",
+    "sim/materialflow/native_q502.py": "a4fabf887e37d555af9c8d581a4000349e6560311563c3939132b0972f2ea25c",
+    "sim/materialflow/s1_delta.py": "fc219484d4dfd0bb84474c51777ec744e95c6617ae41c5131acfaef2d58820da",
+    "sim/materialflow/boundary_supply.py": "83a7013cae301dc5acb0373b042c8307a91df7a5027118fa6b291695b2d24dda",
+    "configs/design/material_chain_v2.json": "a979323373395585b3dd815bc81a8cf31f7ec525a7416cc7f8b231c3a5d11556",
+    "configs/design/reference_package_v3.json": "0769d94f5bac8b71e3e9b3945fbf0f1fa5ae44c7e66a0d488756a9ba76a808a4",
+    "configs/design/capping_commissioning_v3.json": "1fab2d92e1e6df3fd3695c0353c92c38c8f46dba7a54a2523a1aa532420df06a",
+    "configs/design/body_gripper_v4.json": "197b11053e0eeb7fbcad0a2ca210a62b3f2e32d04d0e034739f0d466e356f930",
+    "configs/design/boundary_supply_s1_v1.json": "3e57a51972cf9d9a5b3e2ea29e5509025b9b75011e50c050659032f6e7455df2"
+  },
+  "reader_sha256": "16828f408783138f64fc05758e3629bdd96d1091f0628b0e628d7aa3a223942c",
+  "usd_version": [
+    0,
+    26,
+    8
+  ],
+  "stage": {
+    "original": {
+      "physical_collider": false,
+      "upright": "/World/WetLine/Pipework/part_763",
+      "parked_solid_overlaps": [
+        "floor"
+      ],
+      "parked_floor_intersection_xyz_mm": [
+        52.000001072883606,
+        52.000001072883606,
+        2.0000000000000018
+      ],
+      "first_contact_center_y_m_from_dose": -1.0399999994635583,
+      "cup_and_rendered_gantry_compatible": false
+    },
+    "static_minimum": {
+      "post": {
+        "obstacle": "/World/WetLine/Pipework/part_767",
+        "gap_mm": 113.9999952316284,
+        "stressed_mm": 111.9999952316284
+      },
+      "foot": {
+        "obstacle": "/World/WetLine/ConveyorFrames/part_795",
+        "gap_mm": 259.999998509884,
+        "stressed_mm": 257.999998509884
+      },
+      "beam_extension": {
+        "obstacle": "/World/WetLine/Pipework/part_758",
+        "gap_mm": 233.99999827146533,
+        "stressed_mm": 231.99999827146533
+      },
+      "bracket": {
+        "obstacle": "/World/Belts/FILL_B",
+        "gap_mm": 240.0000026822091,
+        "stressed_mm": 238.0000026822091
+      },
+      "rail": {
+        "obstacle": "/World/Belts/FILL_B",
+        "gap_mm": 109.99999962747098,
+        "stressed_mm": 107.99999962747097
+      },
+      "cup": {
+        "obstacle": "/World/Belts/FILL_B",
+        "gap_mm": 94.99999962747097,
+        "stressed_mm": 92.99999962747097
+      },
+      "plate": {
+        "obstacle": "/World/Belts/FILL_B",
+        "gap_mm": 103.99999962747097,
+        "stressed_mm": 101.99999962747097
+      }
+    },
+    "local_colliders": 751,
+    "wet_visual_shapes": 819,
+    "fixed_obstacles_and_proof_projections": 925,
+    "retained_beam_interfaces": [
+      "/World/WetLine/Pipework/Pipe_432",
+      "/World/WetLine/Pipework/part_439",
+      "/World/WetLine/Pipework/part_765"
+    ],
+    "beam_final_center_m": [
+      3.15,
+      -0.63,
+      1.535
+    ],
+    "beam_final_size_m": [
+      0.064,
+      1.16,
+      0.064
+    ],
+    "assembly_joins_and_gaps": {
+      "post/foot": {
+        "intended": true,
+        "nominal_mm": -95.99999999999986
+      },
+      "post/beam_extension": {
+        "intended": true,
+        "nominal_mm": -17.000000000000128
+      },
+      "post/bracket": {
+        "intended": true,
+        "nominal_mm": 0.0
+      },
+      "post/rail": {
+        "intended": false,
+        "nominal_mm": 46.99999999999971
+      },
+      "post/cup": {
+        "intended": false,
+        "nominal_mm": 77.99999999999984
+      },
+      "post/plate": {
+        "intended": false,
+        "nominal_mm": 103.99999999999987
+      },
+      "foot/beam_extension": {
+        "intended": false,
+        "nominal_mm": 1396.9999999999998
+      },
+      "foot/bracket": {
+        "intended": false,
+        "nominal_mm": 798.0
+      },
+      "foot/rail": {
+        "intended": false,
+        "nominal_mm": 804.0
+      },
+      "foot/cup": {
+        "intended": false,
+        "nominal_mm": 789.0
+      },
+      "foot/plate": {
+        "intended": false,
+        "nominal_mm": 798.0
+      },
+      "beam_extension/bracket": {
+        "intended": false,
+        "nominal_mm": 566.9999999999999
+      },
+      "beam_extension/rail": {
+        "intended": false,
+        "nominal_mm": 572.9999999999999
+      },
+      "beam_extension/cup": {
+        "intended": false,
+        "nominal_mm": 557.9999999999999
+      },
+      "beam_extension/plate": {
+        "intended": false,
+        "nominal_mm": 566.9999999999999
+      },
+      "bracket/rail": {
+        "intended": true,
+        "nominal_mm": 0.0
+      },
+      "bracket/cup": {
+        "intended": false,
+        "nominal_mm": 34.00000000000003
+      },
+      "bracket/plate": {
+        "intended": false,
+        "nominal_mm": 60.00000000000006
+      },
+      "rail/cup": {
+        "intended": false,
+        "nominal_mm": 26.99999999999969
+      },
+      "rail/plate": {
+        "intended": true,
+        "nominal_mm": 0.0
+      },
+      "cup/plate": {
+        "intended": true,
+        "nominal_mm": 0.0
+      }
+    }
+  },
+  "envelope_m": {
+    "swept": {
+      "post": [
+        [
+          3.124,
+          -1.206,
+          0.0
+        ],
+        [
+          3.176,
+          -1.154,
+          1.52
+        ]
+      ],
+      "foot": [
+        [
+          3.07,
+          -1.25,
+          0.0
+        ],
+        [
+          3.23,
+          -1.11,
+          0.106
+        ]
+      ],
+      "beam_extension": [
+        [
+          3.118,
+          -1.21,
+          1.503
+        ],
+        [
+          3.182,
+          -1.04,
+          1.567
+        ]
+      ],
+      "bracket": [
+        [
+          3.15,
+          -1.154,
+          0.904
+        ],
+        [
+          3.247,
+          -1.11,
+          0.936
+        ]
+      ],
+      "rail": [
+        [
+          3.223,
+          -1.11,
+          0.91
+        ],
+        [
+          3.247,
+          -0.66,
+          0.93
+        ]
+      ],
+      "cup": [
+        [
+          3.104,
+          -1.076,
+          0.895
+        ],
+        [
+          3.196,
+          -0.694,
+          0.945
+        ]
+      ],
+      "plate": [
+        [
+          3.196,
+          -1.05,
+          0.904
+        ],
+        [
+          3.223,
+          -0.72,
+          0.936
+        ]
+      ]
+    },
+    "parked": {
+      "post": [
+        [
+          3.124,
+          -1.206,
+          0.0
+        ],
+        [
+          3.176,
+          -1.154,
+          1.52
+        ]
+      ],
+      "foot": [
+        [
+          3.07,
+          -1.25,
+          0.0
+        ],
+        [
+          3.23,
+          -1.11,
+          0.106
+        ]
+      ],
+      "beam_extension": [
+        [
+          3.118,
+          -1.21,
+          1.503
+        ],
+        [
+          3.182,
+          -1.04,
+          1.567
+        ]
+      ],
+      "bracket": [
+        [
+          3.15,
+          -1.154,
+          0.904
+        ],
+        [
+          3.247,
+          -1.11,
+          0.936
+        ]
+      ],
+      "rail": [
+        [
+          3.223,
+          -1.11,
+          0.91
+        ],
+        [
+          3.247,
+          -0.66,
+          0.93
+        ]
+      ],
+      "cup": [
+        [
+          3.104,
+          -1.076,
+          0.895
+        ],
+        [
+          3.196,
+          -0.964,
+          0.945
+        ]
+      ],
+      "plate": [
+        [
+          3.196,
+          -1.05,
+          0.904
+        ],
+        [
+          3.223,
+          -0.99,
+          0.936
+        ]
+      ]
+    }
+  },
+  "cup_outer_m": [
+    0.092,
+    0.112,
+    0.05
+  ],
+  "wall_and_floor_m": 0.002,
+  "inner_volume_L": 0.45619199999999993,
+  "margin_mm": 2.0,
+  "clock": {
+    "rate_hz": 10,
+    "first_raw_s": 0.1,
+    "end_s": 679.2,
+    "wet_origin_s": 2931.8,
+    "sweep_inclusive_s": 23.0,
+    "parked_first_raw_s": 23.1
+  },
+  "design_t0_minimum_mm": 15.000000000000014,
+  "bodies_per_scan": 60,
+  "lids_per_scan": 60,
+  "dose_scans": {
+    "A000": {
+      "start": 368,
+      "stop": 717,
+      "done": 755
+    },
+    "A001": {
+      "start": 1064,
+      "stop": 1416,
+      "done": 1454
+    },
+    "A002": {
+      "start": 1763,
+      "stop": 2119,
+      "done": 2157
+    },
+    "A003": {
+      "start": 2467,
+      "stop": 2827,
+      "done": 2865
+    },
+    "A004": {
+      "start": 3174,
+      "stop": 3538,
+      "done": 3576
+    },
+    "A005": {
+      "start": 3885,
+      "stop": 4253,
+      "done": 4291
+    },
+    "A006": {
+      "start": 4600,
+      "stop": 4972,
+      "done": 5010
+    },
+    "B000": {
+      "start": 368,
+      "stop": 724,
+      "done": 762
+    },
+    "B001": {
+      "start": 1071,
+      "stop": 1431,
+      "done": 1469
+    },
+    "B002": {
+      "start": 1778,
+      "stop": 2142,
+      "done": 2180
+    },
+    "B003": {
+      "start": 2490,
+      "stop": 2858,
+      "done": 2896
+    },
+    "B004": {
+      "start": 3205,
+      "stop": 3577,
+      "done": 3615
+    },
+    "B005": {
+      "start": 3924,
+      "stop": 4300,
+      "done": 4338
+    },
+    "B006": {
+      "start": 4647,
+      "stop": 5028,
+      "done": 5066
+    }
+  },
+  "swept_alignment": {
+    "at_dose_position_minimum_mm": {
+      "x": 39.99990463256827,
+      "y": 50.0,
+      "z": 14.651093482971223
+    },
+    "stressed_minimum_mm": {
+      "x": 37.99990463256827,
+      "y": 48.0,
+      "z": 12.651093482971223
+    }
+  },
+  "delayed_retraction_control": {
+    "nominal_sweep": 32.3,
+    "sidewall_contact": 36.5,
+    "contact_center_y_m": -0.804
+  },
+  "sampled_minima": {
+    "parked": {
+      "beam_extension": {
+        "body_A": {
+          "obstacle": "A006",
+          "gap_mm": 628.951794275307,
+          "stressed_mm": 626.9517942753068,
+          "time_s": 453.1
+        },
+        "body_B": {
+          "obstacle": "B005",
+          "gap_mm": 622.9963542237887,
+          "stressed_mm": 620.9963542237887,
+          "time_s": 447.8
+        },
+        "capper": {
+          "obstacle": "Head_B",
+          "gap_mm": 457.53960895394675,
+          "stressed_mm": 455.53960895394675,
+          "time_s": 469.6
+        },
+        "lid_A": {
+          "obstacle": "LA001",
+          "gap_mm": 627.5606158129186,
+          "stressed_mm": 625.5606158129186,
+          "time_s": 183.2
+        },
+        "lid_B": {
+          "obstacle": "LB002",
+          "gap_mm": 613.9931992570766,
+          "stressed_mm": 611.9931992570766,
+          "time_s": 240.8
+        },
+        "nozzle_A": {
+          "obstacle": "Nozzle_A",
+          "gap_mm": 686.0000059604645,
+          "stressed_mm": 684.0000059604645,
+          "time_s": 23.1
+        },
+        "nozzle_B": {
+          "obstacle": "Nozzle_B",
+          "gap_mm": 503.3489065170287,
+          "stressed_mm": 501.3489065170287,
+          "time_s": 23.1
+        },
+        "roller_A": {
+          "obstacle": "JawMinus_A",
+          "gap_mm": 663.0000166893004,
+          "stressed_mm": 661.0000166893004,
+          "time_s": 23.1
+        },
+        "roller_minus_B": {
+          "obstacle": "JawMinus_B",
+          "gap_mm": 663.0000166893004,
+          "stressed_mm": 661.0000166893004,
+          "time_s": 23.1
+        },
+        "roller_plus_B": {
+          "obstacle": "JawPlus_B",
+          "gap_mm": 663.0000166893004,
+          "stressed_mm": 661.0000166893004,
+          "time_s": 23.1
+        },
+        "stem": {
+          "obstacle": "stem_B",
+          "gap_mm": 274.0,
+          "stressed_mm": 272.0,
+          "time_s": 23.1
+        },
+        "tool": {
+          "obstacle": "carrier",
+          "gap_mm": 2267.4542241096497,
+          "stressed_mm": 2265.45422410965,
+          "time_s": 347.2
+        }
+      },
+      "bracket": {
+        "body_A": {
+          "obstacle": "A006",
+          "gap_mm": 698.951794275307,
+          "stressed_mm": 696.951794275307,
+          "time_s": 453.1
+        },
+        "body_B": {
+          "obstacle": "B006",
+          "gap_mm": 299.1417009531356,
+          "stressed_mm": 297.1417009531356,
+          "time_s": 457.8
+        },
+        "capper": {
+          "obstacle": "FingerPlus_B",
+          "gap_mm": 347.50753402709967,
+          "stressed_mm": 345.50753402709967,
+          "time_s": 107.2
+        },
+        "lid_A": {
+          "obstacle": "LA001",
+          "gap_mm": 697.5606158129187,
+          "stressed_mm": 695.5606158129187,
+          "time_s": 183.2
+        },
+        "lid_B": {
+          "obstacle": "LB002",
+          "gap_mm": 466.23114596251105,
+          "stressed_mm": 464.23114596251105,
+          "time_s": 248.4
+        },
+        "nozzle_A": {
+          "obstacle": "Nozzle_A",
+          "gap_mm": 756.0000059604646,
+          "stressed_mm": 754.0000059604646,
+          "time_s": 23.1
+        },
+        "nozzle_B": {
+          "obstacle": "Nozzle_B",
+          "gap_mm": 356.0000000000001,
+          "stressed_mm": 354.0000000000001,
+          "time_s": 23.1
+        },
+        "roller_A": {
+          "obstacle": "JawMinus_A",
+          "gap_mm": 634.9999964237214,
+          "stressed_mm": 632.9999964237214,
+          "time_s": 23.1
+        },
+        "roller_minus_B": {
+          "obstacle": "JawMinus_B",
+          "gap_mm": 234.99999046325692,
+          "stressed_mm": 232.99999046325692,
+          "time_s": 23.1
+        },
+        "roller_plus_B": {
+          "obstacle": "JawPlus_B",
+          "gap_mm": 419.7646141052247,
+          "stressed_mm": 417.7646141052247,
+          "time_s": 392.5
+        },
+        "stem": {
+          "obstacle": "stem_B",
+          "gap_mm": 344.00000000000006,
+          "stressed_mm": 342.00000000000006,
+          "time_s": 23.1
+        },
+        "tool": {
+          "obstacle": "carrier",
+          "gap_mm": 2299.4542241096497,
+          "stressed_mm": 2297.45422410965,
+          "time_s": 347.2
+        }
+      },
+      "cup": {
+        "body_A": {
+          "obstacle": "A006",
+          "gap_mm": 552.9517942753068,
+          "stressed_mm": 550.9517942753068,
+          "time_s": 453.1
+        },
+        "body_B": {
+          "obstacle": "B006",
+          "gap_mm": 153.1417009531355,
+          "stressed_mm": 151.1417009531355,
+          "time_s": 457.8
+        },
+        "capper": {
+          "obstacle": "FingerPlus_B",
+          "gap_mm": 301.50753402709984,
+          "stressed_mm": 299.50753402709984,
+          "time_s": 107.2
+        },
+        "lid_A": {
+          "obstacle": "LA001",
+          "gap_mm": 551.5606158129186,
+          "stressed_mm": 549.5606158129186,
+          "time_s": 183.2
+        },
+        "lid_B": {
+          "obstacle": "LB002",
+          "gap_mm": 420.2311459625112,
+          "stressed_mm": 418.2311459625112,
+          "time_s": 248.4
+        },
+        "nozzle_A": {
+          "obstacle": "Nozzle_A",
+          "gap_mm": 610.0000059604645,
+          "stressed_mm": 608.0000059604645,
+          "time_s": 23.1
+        },
+        "nozzle_B": {
+          "obstacle": "Nozzle_B",
+          "gap_mm": 209.99999999999997,
+          "stressed_mm": 207.99999999999997,
+          "time_s": 23.1
+        },
+        "roller_A": {
+          "obstacle": "JawMinus_A",
+          "gap_mm": 488.99999642372126,
+          "stressed_mm": 486.99999642372126,
+          "time_s": 23.1
+        },
+        "roller_minus_B": {
+          "obstacle": "JawMinus_B",
+          "gap_mm": 88.9999904632568,
+          "stressed_mm": 86.9999904632568,
+          "time_s": 23.1
+        },
+        "roller_plus_B": {
+          "obstacle": "JawPlus_B",
+          "gap_mm": 273.76461410522455,
+          "stressed_mm": 271.76461410522455,
+          "time_s": 392.5
+        },
+        "stem": {
+          "obstacle": "stem_B",
+          "gap_mm": 197.99999999999994,
+          "stressed_mm": 195.99999999999994,
+          "time_s": 23.1
+        },
+        "tool": {
+          "obstacle": "carrier",
+          "gap_mm": 2253.4542241096497,
+          "stressed_mm": 2251.4542241096497,
+          "time_s": 347.2
+        }
+      },
+      "foot": {
+        "body_A": {
+          "obstacle": "A006",
+          "gap_mm": 698.951794275307,
+          "stressed_mm": 696.951794275307,
+          "time_s": 453.1
+        },
+        "body_B": {
+          "obstacle": "B005",
+          "gap_mm": 693.9970170274387,
+          "stressed_mm": 691.9970170274387,
+          "time_s": 447.8
+        },
+        "capper": {
+          "obstacle": "BodyStop_B",
+          "gap_mm": 584.0000606087832,
+          "stressed_mm": 582.0000606087832,
+          "time_s": 471.1
+        },
+        "lid_A": {
+          "obstacle": "LA004",
+          "gap_mm": 771.258261905374,
+          "stressed_mm": 769.258261905374,
+          "time_s": 387.9
+        },
+        "lid_B": {
+          "obstacle": "LB002",
+          "gap_mm": 771.5851949348279,
+          "stressed_mm": 769.5851949348279,
+          "time_s": 251.4
+        },
+        "nozzle_A": {
+          "obstacle": "Nozzle_A",
+          "gap_mm": 794.0001358985901,
+          "stressed_mm": 792.0001358985901,
+          "time_s": 36.9
+        },
+        "nozzle_B": {
+          "obstacle": "Nozzle_B",
+          "gap_mm": 794.0001358985901,
+          "stressed_mm": 792.0001358985901,
+          "time_s": 36.9
+        },
+        "roller_A": {
+          "obstacle": "JawMinus_A",
+          "gap_mm": 713.9999833106995,
+          "stressed_mm": 711.9999833106995,
+          "time_s": 23.1
+        },
+        "roller_minus_B": {
+          "obstacle": "JawMinus_B",
+          "gap_mm": 713.9999833106995,
+          "stressed_mm": 711.9999833106995,
+          "time_s": 23.1
+        },
+        "roller_plus_B": {
+          "obstacle": "JawPlus_B",
+          "gap_mm": 713.9999833106995,
+          "stressed_mm": 711.9999833106995,
+          "time_s": 23.1
+        },
+        "stem": {
+          "obstacle": "stem_B",
+          "gap_mm": 834.00013589859,
+          "stressed_mm": 832.00013589859,
+          "time_s": 36.9
+        },
+        "tool": {
+          "obstacle": "carrier",
+          "gap_mm": 2219.4542241096497,
+          "stressed_mm": 2217.45422410965,
+          "time_s": 347.2
+        }
+      },
+      "plate": {
+        "body_A": {
+          "obstacle": "A006",
+          "gap_mm": 578.9517942753068,
+          "stressed_mm": 576.9517942753068,
+          "time_s": 453.1
+        },
+        "body_B": {
+          "obstacle": "B006",
+          "gap_mm": 179.14170095313554,
+          "stressed_mm": 177.14170095313554,
+          "time_s": 457.8
+        },
+        "capper": {
+          "obstacle": "FingerPlus_B",
+          "gap_mm": 393.50753402709995,
+          "stressed_mm": 391.50753402709995,
+          "time_s": 107.2
+        },
+        "lid_A": {
+          "obstacle": "LA001",
+          "gap_mm": 577.5606158129186,
+          "stressed_mm": 575.5606158129186,
+          "time_s": 183.2
+        },
+        "lid_B": {
+          "obstacle": "LB002",
+          "gap_mm": 512.2311459625113,
+          "stressed_mm": 510.2311459625113,
+          "time_s": 248.4
+        },
+        "nozzle_A": {
+          "obstacle": "Nozzle_A",
+          "gap_mm": 636.0000059604645,
+          "stressed_mm": 634.0000059604645,
+          "time_s": 23.1
+        },
+        "nozzle_B": {
+          "obstacle": "Nozzle_B",
+          "gap_mm": 236.0,
+          "stressed_mm": 234.0,
+          "time_s": 23.1
+        },
+        "roller_A": {
+          "obstacle": "JawMinus_A",
+          "gap_mm": 514.9999964237213,
+          "stressed_mm": 512.9999964237213,
+          "time_s": 23.1
+        },
+        "roller_minus_B": {
+          "obstacle": "JawMinus_B",
+          "gap_mm": 114.99999046325682,
+          "stressed_mm": 112.99999046325682,
+          "time_s": 23.1
+        },
+        "roller_plus_B": {
+          "obstacle": "JawPlus_B",
+          "gap_mm": 299.7646141052246,
+          "stressed_mm": 297.7646141052246,
+          "time_s": 392.5
+        },
+        "stem": {
+          "obstacle": "stem_B",
+          "gap_mm": 223.99999999999997,
+          "stressed_mm": 221.99999999999997,
+          "time_s": 23.1
+        },
+        "tool": {
+          "obstacle": "carrier",
+          "gap_mm": 2345.45422410965,
+          "stressed_mm": 2343.45422410965,
+          "time_s": 347.2
+        }
+      },
+      "post": {
+        "body_A": {
+          "obstacle": "A006",
+          "gap_mm": 742.9517942753067,
+          "stressed_mm": 740.9517942753067,
+          "time_s": 453.1
+        },
+        "body_B": {
+          "obstacle": "B006",
+          "gap_mm": 343.14170095313546,
+          "stressed_mm": 341.14170095313546,
+          "time_s": 457.8
+        },
+        "capper": {
+          "obstacle": "FingerPlus_B",
+          "gap_mm": 321.50753402709984,
+          "stressed_mm": 319.50753402709984,
+          "time_s": 107.2
+        },
+        "lid_A": {
+          "obstacle": "LA001",
+          "gap_mm": 741.5606158129185,
+          "stressed_mm": 739.5606158129185,
+          "time_s": 183.2
+        },
+        "lid_B": {
+          "obstacle": "LB002",
+          "gap_mm": 440.2311459625112,
+          "stressed_mm": 438.2311459625112,
+          "time_s": 248.4
+        },
+        "nozzle_A": {
+          "obstacle": "Nozzle_A",
+          "gap_mm": 800.0000059604644,
+          "stressed_mm": 798.0000059604644,
+          "time_s": 23.1
+        },
+        "nozzle_B": {
+          "obstacle": "Nozzle_B",
+          "gap_mm": 399.9999999999999,
+          "stressed_mm": 397.9999999999999,
+          "time_s": 23.1
+        },
+        "roller_A": {
+          "obstacle": "JawMinus_A",
+          "gap_mm": 678.9999964237212,
+          "stressed_mm": 676.9999964237212,
+          "time_s": 23.1
+        },
+        "roller_minus_B": {
+          "obstacle": "JawMinus_B",
+          "gap_mm": 278.9999904632567,
+          "stressed_mm": 276.9999904632567,
+          "time_s": 23.1
+        },
+        "roller_plus_B": {
+          "obstacle": "JawPlus_B",
+          "gap_mm": 463.7646141052245,
+          "stressed_mm": 461.7646141052245,
+          "time_s": 392.5
+        },
+        "stem": {
+          "obstacle": "stem_B",
+          "gap_mm": 387.9999999999999,
+          "stressed_mm": 385.9999999999999,
+          "time_s": 23.1
+        },
+        "tool": {
+          "obstacle": "carrier",
+          "gap_mm": 2273.45422410965,
+          "stressed_mm": 2271.45422410965,
+          "time_s": 347.2
+        }
+      },
+      "rail": {
+        "body_A": {
+          "obstacle": "A006",
+          "gap_mm": 248.9517942753069,
+          "stressed_mm": 246.9517942753069,
+          "time_s": 453.1
+        },
+        "body_B": {
+          "obstacle": "B001",
+          "gap_mm": 29.99952061301936,
+          "stressed_mm": 27.999520613019357,
+          "time_s": 106.4
+        },
+        "capper": {
+          "obstacle": "FingerPlus_A",
+          "gap_mm": 420.5075340270996,
+          "stressed_mm": 418.5075340270996,
+          "time_s": 106.5
+        },
+        "lid_A": {
+          "obstacle": "LA004",
+          "gap_mm": 538.9304040079339,
+          "stressed_mm": 536.9304040079339,
+          "time_s": 387.9
+        },
+        "lid_B": {
+          "obstacle": "LB002",
+          "gap_mm": 539.2311459625109,
+          "stressed_mm": 537.2311459625109,
+          "time_s": 248.4
+        },
+        "nozzle_A": {
+          "obstacle": "Nozzle_A",
+          "gap_mm": 306.0000059604645,
+          "stressed_mm": 304.0000059604645,
+          "time_s": 23.1
+        },
+        "nozzle_B": {
+          "obstacle": "Nozzle_B",
+          "gap_mm": 68.99990463256822,
+          "stressed_mm": 66.99990463256822,
+          "time_s": 23.1
+        },
+        "roller_A": {
+          "obstacle": "JawMinus_A",
+          "gap_mm": 184.99999642372134,
+          "stressed_mm": 182.99999642372134,
+          "time_s": 23.1
+        },
+        "roller_minus_B": {
+          "obstacle": "JawMinus_B",
+          "gap_mm": 70.00001668930057,
+          "stressed_mm": 68.00001668930055,
+          "time_s": 23.1
+        },
+        "roller_plus_B": {
+          "obstacle": "JawPlus_B",
+          "gap_mm": 70.00001668930057,
+          "stressed_mm": 68.00001668930055,
+          "time_s": 23.1
+        },
+        "stem": {
+          "obstacle": "stem_B",
+          "gap_mm": 56.99990463256821,
+          "stressed_mm": 54.99990463256821,
+          "time_s": 36.5
+        },
+        "tool": {
+          "obstacle": "carrier",
+          "gap_mm": 2372.454224109649,
+          "stressed_mm": 2370.4542241096497,
+          "time_s": 347.2
+        }
+      }
+    },
+    "swept": {
+      "beam_extension": {
+        "body_A": {
+          "obstacle": "A000",
+          "gap_mm": 629.887036595894,
+          "stressed_mm": 627.887036595894,
+          "time_s": 16.9
+        },
+        "body_B": {
+          "obstacle": "B000",
+          "gap_mm": 623.000085764207,
+          "stressed_mm": 621.000085764207,
+          "time_s": 21.1
+        },
+        "capper": {
+          "obstacle": "Head_B",
+          "gap_mm": 457.5397281646727,
+          "stressed_mm": 455.5397281646727,
+          "time_s": 0.1
+        },
+        "lid_A": {
+          "obstacle": "LA000",
+          "gap_mm": 1176.499980083669,
+          "stressed_mm": 1174.499980083669,
+          "time_s": 6.8
+        },
+        "lid_B": {
+          "obstacle": "LB000",
+          "gap_mm": 613.9997892515458,
+          "stressed_mm": 611.9997892515458,
+          "time_s": 19.8
+        },
+        "nozzle_A": {
+          "obstacle": "Nozzle_A",
+          "gap_mm": 686.0000059604645,
+          "stressed_mm": 684.0000059604645,
+          "time_s": 0.1
+        },
+        "nozzle_B": {
+          "obstacle": "Nozzle_B",
+          "gap_mm": 503.3489065170287,
+          "stressed_mm": 501.3489065170287,
+          "time_s": 0.1
+        },
+        "roller_A": {
+          "obstacle": "JawMinus_A",
+          "gap_mm": 663.0000166893004,
+          "stressed_mm": 661.0000166893004,
+          "time_s": 0.1
+        },
+        "roller_minus_B": {
+          "obstacle": "JawMinus_B",
+          "gap_mm": 663.0000166893004,
+          "stressed_mm": 661.0000166893004,
+          "time_s": 0.1
+        },
+        "roller_plus_B": {
+          "obstacle": "JawPlus_B",
+          "gap_mm": 663.0000166893004,
+          "stressed_mm": 661.0000166893004,
+          "time_s": 0.1
+        },
+        "stem": {
+          "obstacle": "stem_B",
+          "gap_mm": 274.0,
+          "stressed_mm": 272.0,
+          "time_s": 0.1
+        },
+        "tool": {
+          "obstacle": "carrier",
+          "gap_mm": 2754.062833666801,
+          "stressed_mm": 2752.0628336668015,
+          "time_s": 22.8
+        }
+      },
+      "bracket": {
+        "body_A": {
+          "obstacle": "A000",
+          "gap_mm": 699.8770231967394,
+          "stressed_mm": 697.8770231967394,
+          "time_s": 13.3
+        },
+        "body_B": {
+          "obstacle": "B000",
+          "gap_mm": 319.54761430092435,
+          "stressed_mm": 317.54761430092435,
+          "time_s": 23.0
+        },
+        "capper": {
+          "obstacle": "FingerPlus_B",
+          "gap_mm": 377.500114440918,
+          "stressed_mm": 375.500114440918,
+          "time_s": 0.1
+        },
+        "lid_A": {
+          "obstacle": "LA000",
+          "gap_mm": 1246.499980083669,
+          "stressed_mm": 1244.499980083669,
+          "time_s": 6.8
+        },
+        "lid_B": {
+          "obstacle": "LB000",
+          "gap_mm": 466.50008279554146,
+          "stressed_mm": 464.50008279554146,
+          "time_s": 17.1
+        },
+        "nozzle_A": {
+          "obstacle": "Nozzle_A",
+          "gap_mm": 756.0000059604646,
+          "stressed_mm": 754.0000059604646,
+          "time_s": 0.1
+        },
+        "nozzle_B": {
+          "obstacle": "Nozzle_B",
+          "gap_mm": 356.0000000000001,
+          "stressed_mm": 354.0000000000001,
+          "time_s": 0.1
+        },
+        "roller_A": {
+          "obstacle": "JawMinus_A",
+          "gap_mm": 634.9999964237214,
+          "stressed_mm": 632.9999964237214,
+          "time_s": 0.1
+        },
+        "roller_minus_B": {
+          "obstacle": "JawMinus_B",
+          "gap_mm": 234.99999046325692,
+          "stressed_mm": 232.99999046325692,
+          "time_s": 0.1
+        },
+        "roller_plus_B": {
+          "obstacle": "JawPlus_B",
+          "gap_mm": 465.0000095367433,
+          "stressed_mm": 463.0000095367433,
+          "time_s": 0.1
+        },
+        "stem": {
+          "obstacle": "stem_B",
+          "gap_mm": 344.00000000000006,
+          "stressed_mm": 342.00000000000006,
+          "time_s": 0.1
+        },
+        "tool": {
+          "obstacle": "carrier",
+          "gap_mm": 2786.062833666801,
+          "stressed_mm": 2784.0628336668015,
+          "time_s": 22.8
+        }
+      },
+      "cup": {
+        "body_A": {
+          "obstacle": "A000",
+          "gap_mm": 370.5476257593694,
+          "stressed_mm": 368.5476257593694,
+          "time_s": 23.0
+        },
+        "body_B": {
+          "obstacle": "B000",
+          "gap_mm": 370.54761430092407,
+          "stressed_mm": 368.54761430092407,
+          "time_s": 23.0
+        },
+        "capper": {
+          "obstacle": "FingerPlus_A",
+          "gap_mm": 331.5001144409182,
+          "stressed_mm": 329.5001144409182,
+          "time_s": 0.1
+        },
+        "lid_A": {
+          "obstacle": "LA000",
+          "gap_mm": 830.4999800836689,
+          "stressed_mm": 828.4999800836689,
+          "time_s": 6.8
+        },
+        "lid_B": {
+          "obstacle": "LB000",
+          "gap_mm": 420.50008279554163,
+          "stressed_mm": 418.50008279554163,
+          "time_s": 17.1
+        },
+        "nozzle_A": {
+          "obstacle": "Nozzle_A",
+          "gap_mm": 340.0000059604644,
+          "stressed_mm": 338.0000059604644,
+          "time_s": 0.1
+        },
+        "nozzle_B": {
+          "obstacle": "Nozzle_B",
+          "gap_mm": 14.651093482971223,
+          "stressed_mm": 12.651093482971222,
+          "time_s": 0.1
+        },
+        "roller_A": {
+          "obstacle": "JawMinus_A",
+          "gap_mm": 218.99999642372126,
+          "stressed_mm": 216.99999642372126,
+          "time_s": 0.1
+        },
+        "roller_minus_B": {
+          "obstacle": "JawMinus_B",
+          "gap_mm": 55.000016689300544,
+          "stressed_mm": 53.000016689300544,
+          "time_s": 0.1
+        },
+        "roller_plus_B": {
+          "obstacle": "JawPlus_B",
+          "gap_mm": 55.000016689300544,
+          "stressed_mm": 53.000016689300544,
+          "time_s": 0.1
+        },
+        "stem": {
+          "obstacle": "stem_B",
+          "gap_mm": 54.65109348297115,
+          "stressed_mm": 52.65109348297115,
+          "time_s": 0.1
+        },
+        "tool": {
+          "obstacle": "carrier",
+          "gap_mm": 2740.0628336668015,
+          "stressed_mm": 2738.0628336668015,
+          "time_s": 22.8
+        }
+      },
+      "foot": {
+        "body_A": {
+          "obstacle": "A000",
+          "gap_mm": 699.878811331712,
+          "stressed_mm": 697.878811331712,
+          "time_s": 13.8
+        },
+        "body_B": {
+          "obstacle": "B000",
+          "gap_mm": 693.9999141028302,
+          "stressed_mm": 691.9999141028302,
+          "time_s": 21.1
+        },
+        "capper": {
+          "obstacle": "BodyStop_B",
+          "gap_mm": 663.9186325073242,
+          "stressed_mm": 661.9186325073242,
+          "time_s": 0.1
+        },
+        "lid_A": {
+          "obstacle": "LA000",
+          "gap_mm": 1246.499980083669,
+          "stressed_mm": 1244.499980083669,
+          "time_s": 6.8
+        },
+        "lid_B": {
+          "obstacle": "LB000",
+          "gap_mm": 779.9997819505955,
+          "stressed_mm": 777.9997819505955,
+          "time_s": 0.9
+        },
+        "nozzle_A": {
+          "obstacle": "Nozzle_A",
+          "gap_mm": 853.6510934829712,
+          "stressed_mm": 851.6510934829712,
+          "time_s": 0.1
+        },
+        "nozzle_B": {
+          "obstacle": "Nozzle_B",
+          "gap_mm": 853.6510934829712,
+          "stressed_mm": 851.6510934829712,
+          "time_s": 0.1
+        },
+        "roller_A": {
+          "obstacle": "JawMinus_A",
+          "gap_mm": 713.9999833106995,
+          "stressed_mm": 711.9999833106995,
+          "time_s": 0.1
+        },
+        "roller_minus_B": {
+          "obstacle": "JawMinus_B",
+          "gap_mm": 713.9999833106995,
+          "stressed_mm": 711.9999833106995,
+          "time_s": 0.1
+        },
+        "roller_plus_B": {
+          "obstacle": "JawPlus_B",
+          "gap_mm": 713.9999833106995,
+          "stressed_mm": 711.9999833106995,
+          "time_s": 0.1
+        },
+        "stem": {
+          "obstacle": "stem_B",
+          "gap_mm": 893.6510934829711,
+          "stressed_mm": 891.6510934829711,
+          "time_s": 0.1
+        },
+        "tool": {
+          "obstacle": "carrier",
+          "gap_mm": 2706.062833666801,
+          "stressed_mm": 2704.0628336668015,
+          "time_s": 22.8
+        }
+      },
+      "plate": {
+        "body_A": {
+          "obstacle": "A000",
+          "gap_mm": 343.5476257593697,
+          "stressed_mm": 341.5476257593697,
+          "time_s": 23.0
+        },
+        "body_B": {
+          "obstacle": "B000",
+          "gap_mm": 343.5476143009244,
+          "stressed_mm": 341.5476143009244,
+          "time_s": 23.0
+        },
+        "capper": {
+          "obstacle": "FingerPlus_A",
+          "gap_mm": 423.5001144409183,
+          "stressed_mm": 421.5001144409183,
+          "time_s": 0.1
+        },
+        "lid_A": {
+          "obstacle": "LA000",
+          "gap_mm": 856.4999800836689,
+          "stressed_mm": 854.4999800836689,
+          "time_s": 6.8
+        },
+        "lid_B": {
+          "obstacle": "LB000",
+          "gap_mm": 512.5000827955417,
+          "stressed_mm": 510.5000827955417,
+          "time_s": 17.1
+        },
+        "nozzle_A": {
+          "obstacle": "Nozzle_A",
+          "gap_mm": 366.0000059604644,
+          "stressed_mm": 364.0000059604644,
+          "time_s": 0.1
+        },
+        "nozzle_B": {
+          "obstacle": "Nozzle_B",
+          "gap_mm": 41.99990463256853,
+          "stressed_mm": 39.99990463256853,
+          "time_s": 0.1
+        },
+        "roller_A": {
+          "obstacle": "JawMinus_A",
+          "gap_mm": 244.99999642372129,
+          "stressed_mm": 242.99999642372129,
+          "time_s": 0.1
+        },
+        "roller_minus_B": {
+          "obstacle": "JawMinus_B",
+          "gap_mm": 64.00001668930055,
+          "stressed_mm": 62.00001668930055,
+          "time_s": 0.1
+        },
+        "roller_plus_B": {
+          "obstacle": "JawPlus_B",
+          "gap_mm": 75.00000953674314,
+          "stressed_mm": 73.00000953674312,
+          "time_s": 0.1
+        },
+        "stem": {
+          "obstacle": "stem_B",
+          "gap_mm": 63.65109348297104,
+          "stressed_mm": 61.65109348297104,
+          "time_s": 0.1
+        },
+        "tool": {
+          "obstacle": "carrier",
+          "gap_mm": 2832.0628336668015,
+          "stressed_mm": 2830.0628336668015,
+          "time_s": 22.8
+        }
+      },
+      "post": {
+        "body_A": {
+          "obstacle": "A000",
+          "gap_mm": 743.8795265900209,
+          "stressed_mm": 741.8795265900209,
+          "time_s": 14.0
+        },
+        "body_B": {
+          "obstacle": "B000",
+          "gap_mm": 390.5476143009241,
+          "stressed_mm": 388.5476143009241,
+          "time_s": 23.0
+        },
+        "capper": {
+          "obstacle": "FingerPlus_B",
+          "gap_mm": 351.5001144409182,
+          "stressed_mm": 349.5001144409182,
+          "time_s": 0.1
+        },
+        "lid_A": {
+          "obstacle": "LA000",
+          "gap_mm": 1290.499980083669,
+          "stressed_mm": 1288.499980083669,
+          "time_s": 6.8
+        },
+        "lid_B": {
+          "obstacle": "LB000",
+          "gap_mm": 440.50008279554163,
+          "stressed_mm": 438.50008279554163,
+          "time_s": 17.1
+        },
+        "nozzle_A": {
+          "obstacle": "Nozzle_A",
+          "gap_mm": 800.0000059604644,
+          "stressed_mm": 798.0000059604644,
+          "time_s": 0.1
+        },
+        "nozzle_B": {
+          "obstacle": "Nozzle_B",
+          "gap_mm": 399.9999999999999,
+          "stressed_mm": 397.9999999999999,
+          "time_s": 0.1
+        },
+        "roller_A": {
+          "obstacle": "JawMinus_A",
+          "gap_mm": 678.9999964237212,
+          "stressed_mm": 676.9999964237212,
+          "time_s": 0.1
+        },
+        "roller_minus_B": {
+          "obstacle": "JawMinus_B",
+          "gap_mm": 278.9999904632567,
+          "stressed_mm": 276.9999904632567,
+          "time_s": 0.1
+        },
+        "roller_plus_B": {
+          "obstacle": "JawPlus_B",
+          "gap_mm": 509.00000953674305,
+          "stressed_mm": 507.00000953674305,
+          "time_s": 0.1
+        },
+        "stem": {
+          "obstacle": "stem_B",
+          "gap_mm": 387.9999999999999,
+          "stressed_mm": 385.9999999999999,
+          "time_s": 0.1
+        },
+        "tool": {
+          "obstacle": "carrier",
+          "gap_mm": 2760.0628336668015,
+          "stressed_mm": 2758.0628336668015,
+          "time_s": 22.8
+        }
+      },
+      "rail": {
+        "body_A": {
+          "obstacle": "A000",
+          "gap_mm": 319.5476257593697,
+          "stressed_mm": 317.5476257593697,
+          "time_s": 23.0
+        },
+        "body_B": {
+          "obstacle": "B000",
+          "gap_mm": 319.54761430092435,
+          "stressed_mm": 317.54761430092435,
+          "time_s": 23.0
+        },
+        "capper": {
+          "obstacle": "FingerPlus_A",
+          "gap_mm": 450.50011444091797,
+          "stressed_mm": 448.50011444091797,
+          "time_s": 0.1
+        },
+        "lid_A": {
+          "obstacle": "LA000",
+          "gap_mm": 796.4999800836689,
+          "stressed_mm": 794.4999800836689,
+          "time_s": 6.8
+        },
+        "lid_B": {
+          "obstacle": "LB000",
+          "gap_mm": 539.5000827955414,
+          "stressed_mm": 537.5000827955414,
+          "time_s": 17.1
+        },
+        "nozzle_A": {
+          "obstacle": "Nozzle_A",
+          "gap_mm": 306.0000059604645,
+          "stressed_mm": 304.0000059604645,
+          "time_s": 0.1
+        },
+        "nozzle_B": {
+          "obstacle": "Nozzle_B",
+          "gap_mm": 68.99990463256822,
+          "stressed_mm": 66.99990463256822,
+          "time_s": 0.1
+        },
+        "roller_A": {
+          "obstacle": "JawMinus_A",
+          "gap_mm": 184.99999642372134,
+          "stressed_mm": 182.99999642372134,
+          "time_s": 0.1
+        },
+        "roller_minus_B": {
+          "obstacle": "JawMinus_B",
+          "gap_mm": 70.00001668930057,
+          "stressed_mm": 68.00001668930055,
+          "time_s": 0.1
+        },
+        "roller_plus_B": {
+          "obstacle": "JawPlus_B",
+          "gap_mm": 70.00001668930057,
+          "stressed_mm": 68.00001668930055,
+          "time_s": 0.1
+        },
+        "stem": {
+          "obstacle": "stem_B",
+          "gap_mm": 69.65109348297105,
+          "stressed_mm": 67.65109348297105,
+          "time_s": 0.1
+        },
+        "tool": {
+          "obstacle": "carrier",
+          "gap_mm": 2859.062833666801,
+          "stressed_mm": 2857.0628336668015,
+          "time_s": 22.8
+        }
+      }
+    }
+  },
+  "interpretation": [
+    "World coordinates in m. Each positive gap is the strongest separating axis, a conservative lower bound on Euclidean distance. Stress deducts 2 mm of relative displacement per axis.",
+    "Time zero uses design body, lid and filler datums before settling. No post-warmup raw pose exists there. All samples 0.1 to 23.0 use the entire Y travel. Later samples assume the carriage stays parked.",
+    "An outlet aligned over the inner opening needs positive X and Y edge margins and a raised tip above the rim. This condition is tested at the indexed endpoint only.",
+    "The current visual B post penetrates the parked solid floor. The candidate replaces its post and foot, and extends the existing beam at the B end. The old A beam interfaces are unchanged.",
+    "Intended fixed joints, carriage sliding face, floor mounts and a continuous beam are excluded from free-space margins. Roller centers follow ideal coaxial bearings on measured holders. Neither actual bearing drift nor mount stiffness was measured.",
+    "Bodies use independently rotated bounds checked against native AABBs. Lids, capper mechanisms and tool use enclosing boxes. The remote proof station uses projected X bounds. External UR10 link assets were not loaded. Liquid flow visuals are not solid obstacles.",
+    "No sub-scan collision guarantee, dynamic load test, liquid capture, jet tracking, slosh, spill, PLC interlock or production qualification follows. The actual cell trace has no carriage. Require a measured park permit before lowering the nozzle and block carriage travel while lowered."
+  ],
+  "clearance_csv_sha256": "a317201a66737336b596453d33cd2e77fe45748364e94990dbc0c20d524fce6b"
+}

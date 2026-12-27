@@ -1,0 +1,114 @@
+{
+  "verified": true,
+  "evidence": {
+    "hold": {
+      "reader": "b4ddfdb8dc4b3dda865e8d7dd9b46b4913bbb73f087e9ae62260b3336392a6db",
+      "result": "afe29775548bae9f21622a202159a7a41a7fa086a38f77e8bd1a84232c7603be"
+    },
+    "clock": {
+      "reader": "4cfe2cef3dd5c1ac8190a3fed336f41cd62ec0e479f6829f04b9395aaac0ee1d",
+      "result": "e0f4089db5b41d44482d671c9308f80bb7ac12c13c19e32f3bb264d128d1134a"
+    },
+    "physical": {
+      "reader": "9de4e302b94bfb94799bdba5fa6e5f4ef8842098905f96d3dd9c4581eadb64a3",
+      "result": "ae140fb1b68fd9e3741ac7b09494eaac74afd03d0903bfa6d53e70a9a3a5a88f"
+    },
+    "twin": {
+      "reader": "1d869ffee5bec4bf2be1dacef630762bcebb1befb1785a6601e2d7160380821b",
+      "result": "5d8ee4ce5df5ffde255f2a0b954f785b0ccfc7bd5ba79c6ba1f0ed190b173a89"
+    },
+    "product": {
+      "reader": "240e8ea05ee12085da9de9438d6b7417b1369786a9c29a1f9109fc3ef2ee7570",
+      "result": "b7167535572f6e7bde3fd0aaa0996bdb2344eaef554aaacbac06c47f01d7b179"
+    },
+    "qa": {
+      "reader": "6825ed3410b35d0034069738566b3580880d61fb51db7a835fcbef7276c11a16",
+      "result": "c8cac3ff22d7a022870d48b2dace234cdcc49813fa6e9f904e71c94eb3871230"
+    }
+  },
+  "failures": {},
+  "reader": "c08c75a4ec87c6fce0906d81b5b58c273e86eae9f6fad23c5643b8649a6d4f64",
+  "physical_qualification": false,
+  "formal_rank": null,
+  "customer_release": false,
+  "result": "3cfa8b27406afa566b712b892f78fbe7dd0de8f8b685133633a7872eb02da2a0",
+  "manifest": "76fea51b6e27a55b4ef2fa03499a9f8bf33c5498b98fee135747e0a52f2087b6",
+  "chain": {
+    "samples": 6792,
+    "horizon_s": 679.2,
+    "first_articles": {
+      "A000": {
+        "mass_kg": 1.0065223793228923,
+        "share": 0.28393651051512747,
+        "inspection": "REJECT",
+        "first_flow_s": 36.9,
+        "removal_s": 486.9,
+        "removal_shift_s": -0.1,
+        "receipt_s": 486.95,
+        "terminal": "REJECT"
+      },
+      "B000": {
+        "mass_kg": 1.0056352616284576,
+        "share": 0.5893035119162184,
+        "inspection": "PASS",
+        "first_flow_s": 66.4,
+        "removal_s": 644.95,
+        "removal_shift_s": 0.05,
+        "receipt_s": 645.0,
+        "terminal": "QA"
+      }
+    },
+    "controller_restart": {
+      "frame": 80232,
+      "tick": 401160,
+      "re_driven": {
+        "dry": 33430,
+        "wet": 36003
+      },
+      "last_sequence": {
+        "dry": 33430,
+        "wet": 36003
+      },
+      "image_digest": "dfc8f222eb8a3fef7d031b8f3c11ca0984f56fee38181307f411d083becc45c3",
+      "physical_events_issued": 0,
+      "observed_clocks_unchanged": true,
+      "runtimes": [
+        {
+          "pid": 13,
+          "exit_code": 0,
+          "diagnostic_lines": 6785
+        },
+        {
+          "pid": 50,
+          "exit_code": 0,
+          "diagnostic_lines": 827
+        }
+      ]
+    },
+    "stop": {
+      "issue": 240000,
+      "start": 400830,
+      "end": 406830,
+      "running": 406890,
+      "ready_at_stop": [],
+      "masks": {
+        "0": 200
+      },
+      "exports": {},
+      "shipments": [],
+      "strict_quiet": true,
+      "journal": {
+        "dry": 33430,
+        "wet": 36003
+      }
+    },
+    "robot_updates": 81504,
+    "candidate_motion_ok": false,
+    "closed_orders": 2,
+    "stock_in_process": 11,
+    "customer_released": [],
+    "package_count": 13,
+    "full_plant_admitted": false,
+    "formal_rank": null
+  }
+}

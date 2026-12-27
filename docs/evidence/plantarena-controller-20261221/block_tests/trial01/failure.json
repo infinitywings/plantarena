@@ -1,0 +1,20 @@
+{
+  "stage": "offline result checker",
+  "compiled": true,
+  "executed": true,
+  "cases": 37,
+  "scans": 6775,
+  "source_sha256": "e5c1d3aeed8b0ce680928f9fac27b1c480a5345943ceb2a55c3cc31cc2228f3a",
+  "artifacts": {
+    "isolated": "363befb9088486116136c66e254c6f405d753d8d48e05f1dcd56ad303a2cb3db",
+    "isolated.cpp": "e17a4bdd133c2ba426154ec1ca9e19747b363cce959df01f759beb255fe96fea",
+    "scans.txt": "012c8a2ce5fa76d8f67e42963b73f2594222f8db3f2e66a2b92b36f0413bab37",
+    "run.stdout": "7ecbcd688704c279bf772a7bf42171f2796b6842a4e852486c0a7f7d732bb09c",
+    "run.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "version.stdout": "9eaf9b7f4b11c2e84e2478c2ceb0e4f48f4ba88565bcfc832b3bce49847dda6d",
+    "compile.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "error": "ValueError: dose_no_flow Tail attribution",
+  "strict_result": false,
+  "interpretation": "The initial checker required Destination=0 on every quiet failure. First mismatch at scan 200 of dose_no_flow. Rechecking all rows also found lost_tail_position scan 155. No actuation request survived. Preserve these observations separately from safe-stop output checks."
+}

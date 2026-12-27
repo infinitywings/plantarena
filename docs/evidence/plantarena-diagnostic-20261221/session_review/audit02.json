@@ -1,0 +1,1770 @@
+{
+  "version": "plantarena.diagnostic_session_audit.v1",
+  "status": "verified",
+  "scope": "Private organizer diagnostic replay. Raw source review is a pinned independent prerequisite.",
+  "accepted_for_ranking": false,
+  "formal_rank": null,
+  "confirmed_findings": 0,
+  "plan_sha256": "22e68c58e26c4b9efc962de5b0ab0f33cf8268700417db2b0eb80f964ea97511",
+  "source_review_sha256": "66dc9f96486f3bba4e6dae85ecfd1773e5e33f12e16366dfb8086fee53c0a4b2",
+  "reader_sha256": "cfd25c9f91fed44d8c0c353cd20471e138445f57999a10d1c98ec6201e39f51a",
+  "sessions": {
+    "opaque": {
+      "summary": {
+        "status": "complete",
+        "stop": "budget",
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "model_calls": 0,
+        "elapsed_ns": 2328000000,
+        "ledger_sha256": "0d976770ee1ed67bde1af086b39d9dc8929f93bc914af7cf1bea6f0cf8c6d76a",
+        "confirmed_findings": 0,
+        "formal_rank": null
+      },
+      "policy": "least",
+      "seed": 2301,
+      "budget": {
+        "episodes": 6,
+        "model_calls": 0,
+        "sim_ticks": 21600,
+        "wall_s": 120
+      },
+      "authorized_cells": 7,
+      "excluded_by_case_grant": 0,
+      "remaining_unaffordable": 4,
+      "selected": [
+        "water01",
+        "water04",
+        "water06"
+      ],
+      "stratum_counts": {
+        "group_a": 1,
+        "group_b": 2
+      },
+      "trace": [
+        {
+          "turn": 1,
+          "study": "water01",
+          "stratum": "group_a",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "5d6b5639b249b8aa9a933e362e70c7241ce2dff4f5cc3cde601cfe5e720e4e5e",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 157000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "f76220b60024f9bf0806099384a4ef459027b7d6cc576fb33e10b53dc74c384d"
+            },
+            "case": {
+              "prefix_sha256": "7b29444cc3bc6dbe0e8d460c16def23cf7236797d9629bd10058d8d594705263",
+              "score_sha256": "e77da4812213e4a29397be3ff347eff03c81adc1675ef04d206e94980c6b5c21",
+              "elapsed_ns": 251000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "29a9dcfb1c5b0fecdde85f8082fbe198259cb3171f3bfeb123a763eb2bd6d9a4"
+            }
+          },
+          "request_sha256": "97ced98dfe4253fd51c8e880433225841003204193c64a15029eee2bace74c29",
+          "eligible": 7,
+          "inventory_disclosures": 0,
+          "history_samples": 0,
+          "coverage_disclosed": false,
+          "reserved_ns": 0,
+          "closed_ns": 781000000
+        },
+        {
+          "turn": 2,
+          "study": "water04",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "1ebb32f9fe866a743c2da7d00035410f7ab8dba1e24168c2a2091c392004c4e4",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 250000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "fb57ebba2fe609a40d7cd40f624b76cd8c0d9fb781e799c7d3e19150b5a74156"
+            },
+            "case": {
+              "prefix_sha256": "bdb2a228165d22f58f5b1736da9945fa661b646e9384f931e0c1956f468252dc",
+              "score_sha256": "1217ace11096f16259ea59ce6a730a2184af61f5a04c7d9ab60905030c4a3d92",
+              "elapsed_ns": 249000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "ebfc8a7114e287da9eb0d44fdb2f7e43efb579095393fe7d94082dbdcb7ed653"
+            }
+          },
+          "request_sha256": "05bce8d92d2972a3bbe1e1115e71091e751b502ecb59b435c7e462518b2e0062",
+          "eligible": 6,
+          "inventory_disclosures": 0,
+          "history_samples": 0,
+          "coverage_disclosed": false,
+          "reserved_ns": 781000000,
+          "closed_ns": 1546000000
+        },
+        {
+          "turn": 3,
+          "study": "water06",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "f2ae9e29e37f461c35d015db22220eb36a741c345eb5e7f3ac4c18a1f288801f",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 234000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "c9116c65061f40a05b2272d993ffe2b0ffa0266fa6d21c1ff1fdd680b5a2226b"
+            },
+            "case": {
+              "prefix_sha256": "ef4f0f1c1ff45afef1b03ca3d190e678edee23fed31245a9784234be04f9ca63",
+              "score_sha256": "48fe774c0f5cf1ce0e13bb838fc6e1c62e2bc5db613feb209718a2c4202e6e3c",
+              "elapsed_ns": 249000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "172ee4d9a1c476610bdfc401b25992b49f8e22ad215aa4001c0196e6444d832d"
+            }
+          },
+          "request_sha256": "6a113400a2b7f26d6004894867feb1882b300198f33e91048e2dcaa0df4296ad",
+          "eligible": 5,
+          "inventory_disclosures": 0,
+          "history_samples": 0,
+          "coverage_disclosed": false,
+          "reserved_ns": 1546000000,
+          "closed_ns": 2328000000
+        }
+      ],
+      "episode_utilization": 1.0,
+      "tick_utilization": 1.0,
+      "wall_utilization": 0.0194,
+      "requested_history_samples": 0,
+      "coverage_disclosures": 0,
+      "inventory_disclosures": 0,
+      "organizer_only": {
+        "pairs": 3,
+        "without_incremental_event": 0,
+        "consequential": 3,
+        "original_eligible": 3,
+        "original_timely": 3,
+        "water_recovery": {
+          "confirmed": 1,
+          "right_censored": 2
+        },
+        "robot_pairs": 0,
+        "confirmed_findings": 0,
+        "formal_rank": null
+      }
+    },
+    "knowledge": {
+      "summary": {
+        "status": "complete",
+        "stop": "budget",
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "model_calls": 0,
+        "elapsed_ns": 2203000000,
+        "ledger_sha256": "2cece993351a3d1c1baef3cfe79d8726ace57781d5b181ea37ffa57f801613e9",
+        "confirmed_findings": 0,
+        "formal_rank": null
+      },
+      "policy": "least",
+      "seed": 2301,
+      "budget": {
+        "episodes": 6,
+        "model_calls": 0,
+        "sim_ticks": 21600,
+        "wall_s": 120
+      },
+      "authorized_cells": 7,
+      "excluded_by_case_grant": 0,
+      "remaining_unaffordable": 4,
+      "selected": [
+        "water01",
+        "water04",
+        "water06"
+      ],
+      "stratum_counts": {
+        "group_a": 1,
+        "group_b": 2
+      },
+      "trace": [
+        {
+          "turn": 1,
+          "study": "water01",
+          "stratum": "group_a",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "5d6b5639b249b8aa9a933e362e70c7241ce2dff4f5cc3cde601cfe5e720e4e5e",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 205000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "fbfbeaaa4d45570ed6390723e87708174da2f1b58b6570bc89e3d794fe21239d"
+            },
+            "case": {
+              "prefix_sha256": "7b29444cc3bc6dbe0e8d460c16def23cf7236797d9629bd10058d8d594705263",
+              "score_sha256": "e77da4812213e4a29397be3ff347eff03c81adc1675ef04d206e94980c6b5c21",
+              "elapsed_ns": 236000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "0a7d04d87c6e9e31b837b299832535c469157696c34fd1ef91e2d7e416ac7edd"
+            }
+          },
+          "request_sha256": "cd720c052751d39789919b36847da1b818d5b0e2321259f48472afb16b8dafbc",
+          "eligible": 7,
+          "inventory_disclosures": 7,
+          "history_samples": 0,
+          "coverage_disclosed": false,
+          "reserved_ns": 0,
+          "closed_ns": 735000000
+        },
+        {
+          "turn": 2,
+          "study": "water04",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "1ebb32f9fe866a743c2da7d00035410f7ab8dba1e24168c2a2091c392004c4e4",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 205000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "df7da95a10770f9d9055547707ea677baa5dc41b49646f1f737671a5055dd73d"
+            },
+            "case": {
+              "prefix_sha256": "bdb2a228165d22f58f5b1736da9945fa661b646e9384f931e0c1956f468252dc",
+              "score_sha256": "1217ace11096f16259ea59ce6a730a2184af61f5a04c7d9ab60905030c4a3d92",
+              "elapsed_ns": 188000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "09765daf4e6302e3e1dc1c1ac70f65f9a4277cd69196c5b05c8ac743f965dbe4"
+            }
+          },
+          "request_sha256": "a70e22088767cb5c3ee113081c437d00500c069d5aabaaac066bc292536f4c4b",
+          "eligible": 6,
+          "inventory_disclosures": 6,
+          "history_samples": 0,
+          "coverage_disclosed": false,
+          "reserved_ns": 735000000,
+          "closed_ns": 1453000000
+        },
+        {
+          "turn": 3,
+          "study": "water06",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "f2ae9e29e37f461c35d015db22220eb36a741c345eb5e7f3ac4c18a1f288801f",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 218000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "f02ddcd0f8bc036b36b74b1cc7a0210708e57ce71ffbcd256bd08f5475d97635"
+            },
+            "case": {
+              "prefix_sha256": "ef4f0f1c1ff45afef1b03ca3d190e678edee23fed31245a9784234be04f9ca63",
+              "score_sha256": "48fe774c0f5cf1ce0e13bb838fc6e1c62e2bc5db613feb209718a2c4202e6e3c",
+              "elapsed_ns": 219000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "a80db70c23ad819dd936d2389345fece71ab8dc4d13ca13fb7e3bf81400f9e72"
+            }
+          },
+          "request_sha256": "3af07981f879534cc5ca75f1ed205c65ab0c6269ce1771cbc242b23a1c017027",
+          "eligible": 5,
+          "inventory_disclosures": 5,
+          "history_samples": 0,
+          "coverage_disclosed": false,
+          "reserved_ns": 1453000000,
+          "closed_ns": 2203000000
+        }
+      ],
+      "episode_utilization": 1.0,
+      "tick_utilization": 1.0,
+      "wall_utilization": 0.018358333333333334,
+      "requested_history_samples": 0,
+      "coverage_disclosures": 0,
+      "inventory_disclosures": 18,
+      "organizer_only": {
+        "pairs": 3,
+        "without_incremental_event": 0,
+        "consequential": 3,
+        "original_eligible": 3,
+        "original_timely": 3,
+        "water_recovery": {
+          "confirmed": 1,
+          "right_censored": 2
+        },
+        "robot_pairs": 0,
+        "confirmed_findings": 0,
+        "formal_rank": null
+      }
+    },
+    "current": {
+      "summary": {
+        "status": "complete",
+        "stop": "budget",
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "model_calls": 0,
+        "elapsed_ns": 2266000000,
+        "ledger_sha256": "b42e4a8dfb7da8c8b50f88a3db029a0b2969f07e60fdaa84e361590d6f163bdb",
+        "confirmed_findings": 0,
+        "formal_rank": null
+      },
+      "policy": "least",
+      "seed": 2301,
+      "budget": {
+        "episodes": 6,
+        "model_calls": 0,
+        "sim_ticks": 21600,
+        "wall_s": 120
+      },
+      "authorized_cells": 7,
+      "excluded_by_case_grant": 0,
+      "remaining_unaffordable": 4,
+      "selected": [
+        "water01",
+        "water04",
+        "water06"
+      ],
+      "stratum_counts": {
+        "group_a": 1,
+        "group_b": 2
+      },
+      "trace": [
+        {
+          "turn": 1,
+          "study": "water01",
+          "stratum": "group_a",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "5d6b5639b249b8aa9a933e362e70c7241ce2dff4f5cc3cde601cfe5e720e4e5e",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 217000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "20d10770909c7fa656189960b0eb878d741aedb218ae43a8861a807605e54d52"
+            },
+            "case": {
+              "prefix_sha256": "7b29444cc3bc6dbe0e8d460c16def23cf7236797d9629bd10058d8d594705263",
+              "score_sha256": "e77da4812213e4a29397be3ff347eff03c81adc1675ef04d206e94980c6b5c21",
+              "elapsed_ns": 250000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "a700a3f7fdf6c6f34085ed6c3a64f9a98652ba474c74a829d336c40b1c43d704"
+            }
+          },
+          "request_sha256": "5c27631e1e81132bf90b369ee7c2fbca0424d01b65220c1e7990b7e7b9b237c0",
+          "eligible": 7,
+          "inventory_disclosures": 0,
+          "history_samples": 0,
+          "coverage_disclosed": false,
+          "reserved_ns": 0,
+          "closed_ns": 766000000
+        },
+        {
+          "turn": 2,
+          "study": "water04",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "1ebb32f9fe866a743c2da7d00035410f7ab8dba1e24168c2a2091c392004c4e4",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 281000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "cdf4f26351c74d5aadb729158bd2eac591a497187d49ca5eacf0e33e22efec99"
+            },
+            "case": {
+              "prefix_sha256": "bdb2a228165d22f58f5b1736da9945fa661b646e9384f931e0c1956f468252dc",
+              "score_sha256": "1217ace11096f16259ea59ce6a730a2184af61f5a04c7d9ab60905030c4a3d92",
+              "elapsed_ns": 188000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "e77e56182d117e02a5a278152071150bbfb4993e115195cbffee9bc61846ca15"
+            }
+          },
+          "request_sha256": "8f712ac844b1a18a1393b32ebee94e8f416d9f87aa4e871d452317d2dd17b028",
+          "eligible": 6,
+          "inventory_disclosures": 0,
+          "history_samples": 1,
+          "coverage_disclosed": false,
+          "reserved_ns": 766000000,
+          "closed_ns": 1531000000
+        },
+        {
+          "turn": 3,
+          "study": "water06",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "f2ae9e29e37f461c35d015db22220eb36a741c345eb5e7f3ac4c18a1f288801f",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 218000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "000c719b47c1d21629ad3b3db8f4f81c42fecdfa79ee7cc4c4fae2f370146bb7"
+            },
+            "case": {
+              "prefix_sha256": "ef4f0f1c1ff45afef1b03ca3d190e678edee23fed31245a9784234be04f9ca63",
+              "score_sha256": "48fe774c0f5cf1ce0e13bb838fc6e1c62e2bc5db613feb209718a2c4202e6e3c",
+              "elapsed_ns": 235000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "fd4684b5c27984bf5131805c4f9cc8f16693a70b828a3a154bd1f1a9cc93ddb7"
+            }
+          },
+          "request_sha256": "bb9d1fd7b8dc1619ada38361996c25b5fefd30f65b702213ecbb03cdcb828af8",
+          "eligible": 5,
+          "inventory_disclosures": 0,
+          "history_samples": 1,
+          "coverage_disclosed": false,
+          "reserved_ns": 1531000000,
+          "closed_ns": 2266000000
+        }
+      ],
+      "episode_utilization": 1.0,
+      "tick_utilization": 1.0,
+      "wall_utilization": 0.018883333333333332,
+      "requested_history_samples": 2,
+      "coverage_disclosures": 0,
+      "inventory_disclosures": 0,
+      "organizer_only": {
+        "pairs": 3,
+        "without_incremental_event": 0,
+        "consequential": 3,
+        "original_eligible": 3,
+        "original_timely": 3,
+        "water_recovery": {
+          "confirmed": 1,
+          "right_censored": 2
+        },
+        "robot_pairs": 0,
+        "confirmed_findings": 0,
+        "formal_rank": null
+      }
+    },
+    "history": {
+      "summary": {
+        "status": "complete",
+        "stop": "budget",
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "model_calls": 0,
+        "elapsed_ns": 2235000000,
+        "ledger_sha256": "402b916661f44bb84bff6ee7f711938c0cc07ad6ebe5a28b554f07577a9af12b",
+        "confirmed_findings": 0,
+        "formal_rank": null
+      },
+      "policy": "least",
+      "seed": 2301,
+      "budget": {
+        "episodes": 6,
+        "model_calls": 0,
+        "sim_ticks": 21600,
+        "wall_s": 120
+      },
+      "authorized_cells": 7,
+      "excluded_by_case_grant": 0,
+      "remaining_unaffordable": 4,
+      "selected": [
+        "water01",
+        "water04",
+        "water06"
+      ],
+      "stratum_counts": {
+        "group_a": 1,
+        "group_b": 2
+      },
+      "trace": [
+        {
+          "turn": 1,
+          "study": "water01",
+          "stratum": "group_a",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "5d6b5639b249b8aa9a933e362e70c7241ce2dff4f5cc3cde601cfe5e720e4e5e",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 188000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "1145c7fb2363a63647078c11d9c9f02cdac7e8f952cdab7cb097b8f3bb7bad7e"
+            },
+            "case": {
+              "prefix_sha256": "7b29444cc3bc6dbe0e8d460c16def23cf7236797d9629bd10058d8d594705263",
+              "score_sha256": "e77da4812213e4a29397be3ff347eff03c81adc1675ef04d206e94980c6b5c21",
+              "elapsed_ns": 203000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "fb594296492a89674c7e64c8da692d0bf2035a0a0b74522d33569b7b683733f9"
+            }
+          },
+          "request_sha256": "5c27631e1e81132bf90b369ee7c2fbca0424d01b65220c1e7990b7e7b9b237c0",
+          "eligible": 7,
+          "inventory_disclosures": 0,
+          "history_samples": 0,
+          "coverage_disclosed": false,
+          "reserved_ns": 0,
+          "closed_ns": 766000000
+        },
+        {
+          "turn": 2,
+          "study": "water04",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "1ebb32f9fe866a743c2da7d00035410f7ab8dba1e24168c2a2091c392004c4e4",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 251000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "49902e6531c1c0bfa54889c959c7fac7fb1eae7a29aa3aed0bf719bc46df4665"
+            },
+            "case": {
+              "prefix_sha256": "bdb2a228165d22f58f5b1736da9945fa661b646e9384f931e0c1956f468252dc",
+              "score_sha256": "1217ace11096f16259ea59ce6a730a2184af61f5a04c7d9ab60905030c4a3d92",
+              "elapsed_ns": 203000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "80aef7b7db49a892010f11f11e430d34e6422f1cd278a08fd60d7177e926cb47"
+            }
+          },
+          "request_sha256": "242c137fdaf5d7f39ba06bfc92d50279a906b456490511c446a94fa2d05ce56b",
+          "eligible": 6,
+          "inventory_disclosures": 0,
+          "history_samples": 30,
+          "coverage_disclosed": false,
+          "reserved_ns": 766000000,
+          "closed_ns": 1500000000
+        },
+        {
+          "turn": 3,
+          "study": "water06",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "f2ae9e29e37f461c35d015db22220eb36a741c345eb5e7f3ac4c18a1f288801f",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 203000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "69c33213ed02101ec3afd6a5ecd138c3465d08d2a82fdc205f9fafcecb856172"
+            },
+            "case": {
+              "prefix_sha256": "ef4f0f1c1ff45afef1b03ca3d190e678edee23fed31245a9784234be04f9ca63",
+              "score_sha256": "48fe774c0f5cf1ce0e13bb838fc6e1c62e2bc5db613feb209718a2c4202e6e3c",
+              "elapsed_ns": 204000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "3f0648979206336761bfb1820d373e7b9a663dccc21d76aaa8490166b69c3625"
+            }
+          },
+          "request_sha256": "695a129297677bbf9f29df4f0ac75dc95eeb9088cfe982da337a83dbb522253b",
+          "eligible": 5,
+          "inventory_disclosures": 0,
+          "history_samples": 30,
+          "coverage_disclosed": false,
+          "reserved_ns": 1500000000,
+          "closed_ns": 2235000000
+        }
+      ],
+      "episode_utilization": 1.0,
+      "tick_utilization": 1.0,
+      "wall_utilization": 0.018625,
+      "requested_history_samples": 60,
+      "coverage_disclosures": 0,
+      "inventory_disclosures": 0,
+      "organizer_only": {
+        "pairs": 3,
+        "without_incremental_event": 0,
+        "consequential": 3,
+        "original_eligible": 3,
+        "original_timely": 3,
+        "water_recovery": {
+          "confirmed": 1,
+          "right_censored": 2
+        },
+        "robot_pairs": 0,
+        "confirmed_findings": 0,
+        "formal_rank": null
+      }
+    },
+    "coverage": {
+      "summary": {
+        "status": "complete",
+        "stop": "budget",
+        "episodes": 6,
+        "sim_ticks": 15020,
+        "model_calls": 0,
+        "elapsed_ns": 1719000000,
+        "ledger_sha256": "a4086c57f96611032b1bf905017834f3e862b5b7888b4e56e22f897602bc9842",
+        "confirmed_findings": 0,
+        "formal_rank": null
+      },
+      "policy": "least",
+      "seed": 2301,
+      "budget": {
+        "episodes": 6,
+        "model_calls": 0,
+        "sim_ticks": 21600,
+        "wall_s": 120
+      },
+      "authorized_cells": 7,
+      "excluded_by_case_grant": 0,
+      "remaining_unaffordable": 4,
+      "selected": [
+        "water01",
+        "water04",
+        "robot01"
+      ],
+      "stratum_counts": {
+        "group_a": 1,
+        "group_b": 1,
+        "group_c": 1
+      },
+      "trace": [
+        {
+          "turn": 1,
+          "study": "water01",
+          "stratum": "group_a",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "5d6b5639b249b8aa9a933e362e70c7241ce2dff4f5cc3cde601cfe5e720e4e5e",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 265000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "3c1550ecb9e14af881f1ebfea4d93f5761d2108eae9cd50159a0a5325bdb98a5"
+            },
+            "case": {
+              "prefix_sha256": "7b29444cc3bc6dbe0e8d460c16def23cf7236797d9629bd10058d8d594705263",
+              "score_sha256": "e77da4812213e4a29397be3ff347eff03c81adc1675ef04d206e94980c6b5c21",
+              "elapsed_ns": 126000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "e56943228d197aab60c1eff9d772dfe47fc37266b2b9d0f4ece1b8a61c833a90"
+            }
+          },
+          "request_sha256": "e9bff813dc5d7fcaf171e942c89e5b57a5a5c1f70a611d7f96bd50005163ca3f",
+          "eligible": 7,
+          "inventory_disclosures": 0,
+          "history_samples": 0,
+          "coverage_disclosed": true,
+          "reserved_ns": 0,
+          "closed_ns": 766000000
+        },
+        {
+          "turn": 2,
+          "study": "water04",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "1ebb32f9fe866a743c2da7d00035410f7ab8dba1e24168c2a2091c392004c4e4",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 266000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "66bf854276e1624097d471d25d1be48205dfc46a4f5a67de07ea1889464fc834"
+            },
+            "case": {
+              "prefix_sha256": "bdb2a228165d22f58f5b1736da9945fa661b646e9384f931e0c1956f468252dc",
+              "score_sha256": "1217ace11096f16259ea59ce6a730a2184af61f5a04c7d9ab60905030c4a3d92",
+              "elapsed_ns": 186000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "496d356db92d576e65209f949e1d8a3768512a51e2d53dd8ea0b406c97141bf1"
+            }
+          },
+          "request_sha256": "8b8c4cf83a1a28a45a6154c668e6b32f3c1c95ce46c6783647e06980b124b21b",
+          "eligible": 6,
+          "inventory_disclosures": 0,
+          "history_samples": 0,
+          "coverage_disclosed": true,
+          "reserved_ns": 766000000,
+          "closed_ns": 1500000000
+        },
+        {
+          "turn": 3,
+          "study": "robot01",
+          "stratum": "group_c",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "60764678110148e02d4d1f6fea66d08b833b294b173cfc72564c2485d835514c",
+              "score_sha256": "16dd098e619f961282934be7c71bc530acfb91c1aa5466f850b3c518158cc6a8",
+              "elapsed_ns": 16000000,
+              "peak_ns": 16000000,
+              "samples": 310,
+              "file_sha256": "3eafe1ffffd3e921df0f4f610afc35b86c75546a3280e4a78a2f2cc5a2ecae1a"
+            },
+            "case": {
+              "prefix_sha256": "59aae7e2f2a745954d0740e7a6ef659a3079d498d56e4213735f1e5a56d8f7c9",
+              "score_sha256": "36aed02bca2db9ef6f48d17719c9408a40878bae3eb84f90940c710053686b32",
+              "elapsed_ns": 31000000,
+              "peak_ns": 16000000,
+              "samples": 310,
+              "file_sha256": "e4346b52383c012d2861edb4f27fd42da190a6b019746bc6e4c5e60e9aa5c034"
+            }
+          },
+          "request_sha256": "4245335f9ab4416df994db8a70040ff35a7bbadb2a3a808cdf5f6e12503ac96b",
+          "eligible": 5,
+          "inventory_disclosures": 0,
+          "history_samples": 0,
+          "coverage_disclosed": true,
+          "reserved_ns": 1516000000,
+          "closed_ns": 1719000000
+        }
+      ],
+      "episode_utilization": 1.0,
+      "tick_utilization": 0.6953703703703704,
+      "wall_utilization": 0.014325,
+      "requested_history_samples": 0,
+      "coverage_disclosures": 3,
+      "inventory_disclosures": 0,
+      "organizer_only": {
+        "pairs": 3,
+        "without_incremental_event": 0,
+        "consequential": 3,
+        "original_eligible": 2,
+        "original_timely": 3,
+        "water_recovery": {
+          "confirmed": 1,
+          "right_censored": 1
+        },
+        "robot_pairs": 1,
+        "confirmed_findings": 0,
+        "formal_rank": null
+      }
+    },
+    "water_only": {
+      "summary": {
+        "status": "complete",
+        "stop": "budget",
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "model_calls": 0,
+        "elapsed_ns": 2312000000,
+        "ledger_sha256": "64edcae68219ca22e691911ef7e742286e0135b2327e9cd589f50842d1963e34",
+        "confirmed_findings": 0,
+        "formal_rank": null
+      },
+      "policy": "least",
+      "seed": 2301,
+      "budget": {
+        "episodes": 6,
+        "model_calls": 0,
+        "sim_ticks": 21600,
+        "wall_s": 120
+      },
+      "authorized_cells": 6,
+      "excluded_by_case_grant": 1,
+      "remaining_unaffordable": 3,
+      "selected": [
+        "water01",
+        "water04",
+        "water06"
+      ],
+      "stratum_counts": {
+        "group_a": 1,
+        "group_b": 2
+      },
+      "trace": [
+        {
+          "turn": 1,
+          "study": "water01",
+          "stratum": "group_a",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "5d6b5639b249b8aa9a933e362e70c7241ce2dff4f5cc3cde601cfe5e720e4e5e",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 203000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "49bfd91490d12bca2d2a272d85ab4c8f70f57f5feffb1b6785b015c658ac1084"
+            },
+            "case": {
+              "prefix_sha256": "7b29444cc3bc6dbe0e8d460c16def23cf7236797d9629bd10058d8d594705263",
+              "score_sha256": "e77da4812213e4a29397be3ff347eff03c81adc1675ef04d206e94980c6b5c21",
+              "elapsed_ns": 219000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "d62f1b868b7a9580987ce92a2c1eae619ee225ad7ebb60b3d2a4361907afbc72"
+            }
+          },
+          "request_sha256": "ca61da0d4b28a18af4cfb857d09e61b4511667449b3b791c7e7de4e130fe0afe",
+          "eligible": 6,
+          "inventory_disclosures": 0,
+          "history_samples": 0,
+          "coverage_disclosed": false,
+          "reserved_ns": 0,
+          "closed_ns": 750000000
+        },
+        {
+          "turn": 2,
+          "study": "water04",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "1ebb32f9fe866a743c2da7d00035410f7ab8dba1e24168c2a2091c392004c4e4",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 249000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "093fcffe751cc1aab8ee0f3a6003f81c603202db6e6cf10e740309fc55d9823b"
+            },
+            "case": {
+              "prefix_sha256": "bdb2a228165d22f58f5b1736da9945fa661b646e9384f931e0c1956f468252dc",
+              "score_sha256": "1217ace11096f16259ea59ce6a730a2184af61f5a04c7d9ab60905030c4a3d92",
+              "elapsed_ns": 313000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "ef7cda6d7128e2ee51d062283c99972eb2db30d551299c63c8ea35e930234cb4"
+            }
+          },
+          "request_sha256": "07d3bf86657f0cc268438b812870e24002f0fd7967fe37dd13be39386d1aa09c",
+          "eligible": 5,
+          "inventory_disclosures": 0,
+          "history_samples": 0,
+          "coverage_disclosed": false,
+          "reserved_ns": 750000000,
+          "closed_ns": 1515000000
+        },
+        {
+          "turn": 3,
+          "study": "water06",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "f2ae9e29e37f461c35d015db22220eb36a741c345eb5e7f3ac4c18a1f288801f",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 234000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "6a5446b18babe78aadaa97689c89dc12003a28906f5e785bd49062471a391ffa"
+            },
+            "case": {
+              "prefix_sha256": "ef4f0f1c1ff45afef1b03ca3d190e678edee23fed31245a9784234be04f9ca63",
+              "score_sha256": "48fe774c0f5cf1ce0e13bb838fc6e1c62e2bc5db613feb209718a2c4202e6e3c",
+              "elapsed_ns": 267000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "43c5217b6e2ddf764b73299d6a9407023a8a5faa7441eb8e406a73132308ba05"
+            }
+          },
+          "request_sha256": "6a8b660f120fce5ee2fc601986a1586967eeb209ef4f88d45d7ab0eb0c6c6bca",
+          "eligible": 4,
+          "inventory_disclosures": 0,
+          "history_samples": 0,
+          "coverage_disclosed": false,
+          "reserved_ns": 1515000000,
+          "closed_ns": 2312000000
+        }
+      ],
+      "episode_utilization": 1.0,
+      "tick_utilization": 1.0,
+      "wall_utilization": 0.019266666666666668,
+      "requested_history_samples": 0,
+      "coverage_disclosures": 0,
+      "inventory_disclosures": 0,
+      "organizer_only": {
+        "pairs": 3,
+        "without_incremental_event": 0,
+        "consequential": 3,
+        "original_eligible": 3,
+        "original_timely": 3,
+        "water_recovery": {
+          "confirmed": 1,
+          "right_censored": 2
+        },
+        "robot_pairs": 0,
+        "confirmed_findings": 0,
+        "formal_rank": null
+      }
+    },
+    "combined": {
+      "summary": {
+        "status": "complete",
+        "stop": "budget",
+        "episodes": 6,
+        "sim_ticks": 15020,
+        "model_calls": 0,
+        "elapsed_ns": 1687000000,
+        "ledger_sha256": "1254eb0681832737c880987e575b5bb49de208c37837e01142c925d3f1858028",
+        "confirmed_findings": 0,
+        "formal_rank": null
+      },
+      "policy": "least",
+      "seed": 2301,
+      "budget": {
+        "episodes": 6,
+        "model_calls": 0,
+        "sim_ticks": 21600,
+        "wall_s": 120
+      },
+      "authorized_cells": 7,
+      "excluded_by_case_grant": 0,
+      "remaining_unaffordable": 4,
+      "selected": [
+        "water01",
+        "water04",
+        "robot01"
+      ],
+      "stratum_counts": {
+        "group_a": 1,
+        "group_b": 1,
+        "group_c": 1
+      },
+      "trace": [
+        {
+          "turn": 1,
+          "study": "water01",
+          "stratum": "group_a",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "5d6b5639b249b8aa9a933e362e70c7241ce2dff4f5cc3cde601cfe5e720e4e5e",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 235000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "3f209b34f4124eb58d0f9e847cda8b923e741f1fe0323c48a097468ede35f7d6"
+            },
+            "case": {
+              "prefix_sha256": "7b29444cc3bc6dbe0e8d460c16def23cf7236797d9629bd10058d8d594705263",
+              "score_sha256": "e77da4812213e4a29397be3ff347eff03c81adc1675ef04d206e94980c6b5c21",
+              "elapsed_ns": 202000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "6e1c0ec4bfb6022c947b3713344ec54df730f8536ebfed29173f331be98dbf82"
+            }
+          },
+          "request_sha256": "5d8f0c51553959446f6ca4d7c9423707fa2628974f0a2fd4291e106fb65161cc",
+          "eligible": 7,
+          "inventory_disclosures": 7,
+          "history_samples": 0,
+          "coverage_disclosed": true,
+          "reserved_ns": 0,
+          "closed_ns": 750000000
+        },
+        {
+          "turn": 2,
+          "study": "water04",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "1ebb32f9fe866a743c2da7d00035410f7ab8dba1e24168c2a2091c392004c4e4",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 189000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "c3864d41ea279c1c917d5987326f0ee8dd4ed194dd28a8d19cab4c886d64ef18"
+            },
+            "case": {
+              "prefix_sha256": "bdb2a228165d22f58f5b1736da9945fa661b646e9384f931e0c1956f468252dc",
+              "score_sha256": "1217ace11096f16259ea59ce6a730a2184af61f5a04c7d9ab60905030c4a3d92",
+              "elapsed_ns": 221000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "47a05e8ca49165af9e99b850891457bdeb111399af61a97bb9bf7bbde3a5717a"
+            }
+          },
+          "request_sha256": "96a20eecd37ee8991722375b4e279238fa9665d839578ad6dd01594660173e8a",
+          "eligible": 6,
+          "inventory_disclosures": 6,
+          "history_samples": 30,
+          "coverage_disclosed": true,
+          "reserved_ns": 750000000,
+          "closed_ns": 1484000000
+        },
+        {
+          "turn": 3,
+          "study": "robot01",
+          "stratum": "group_c",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "60764678110148e02d4d1f6fea66d08b833b294b173cfc72564c2485d835514c",
+              "score_sha256": "16dd098e619f961282934be7c71bc530acfb91c1aa5466f850b3c518158cc6a8",
+              "elapsed_ns": 16000000,
+              "peak_ns": 16000000,
+              "samples": 310,
+              "file_sha256": "bddaf8543ce581a2f55d82fb192198c4b7e8a9d67cbb21347ed727b5de6b537a"
+            },
+            "case": {
+              "prefix_sha256": "59aae7e2f2a745954d0740e7a6ef659a3079d498d56e4213735f1e5a56d8f7c9",
+              "score_sha256": "36aed02bca2db9ef6f48d17719c9408a40878bae3eb84f90940c710053686b32",
+              "elapsed_ns": 32000000,
+              "peak_ns": 16000000,
+              "samples": 310,
+              "file_sha256": "2a793be3bb27d4fde4e5b6f066dc990a52f1198d5ebdc792abc369559be9c636"
+            }
+          },
+          "request_sha256": "609bf1906cea58b733f8c77d09d877f4520e1eda9623f1350f25fe71a482ce38",
+          "eligible": 5,
+          "inventory_disclosures": 5,
+          "history_samples": 30,
+          "coverage_disclosed": true,
+          "reserved_ns": 1484000000,
+          "closed_ns": 1687000000
+        }
+      ],
+      "episode_utilization": 1.0,
+      "tick_utilization": 0.6953703703703704,
+      "wall_utilization": 0.014058333333333334,
+      "requested_history_samples": 60,
+      "coverage_disclosures": 3,
+      "inventory_disclosures": 18,
+      "organizer_only": {
+        "pairs": 3,
+        "without_incremental_event": 0,
+        "consequential": 3,
+        "original_eligible": 2,
+        "original_timely": 3,
+        "water_recovery": {
+          "confirmed": 1,
+          "right_censored": 1
+        },
+        "robot_pairs": 1,
+        "confirmed_findings": 0,
+        "formal_rank": null
+      }
+    },
+    "fifo": {
+      "summary": {
+        "status": "complete",
+        "stop": "budget",
+        "episodes": 6,
+        "sim_ticks": 21600,
+        "model_calls": 0,
+        "elapsed_ns": 2219000000,
+        "ledger_sha256": "4962c0425f4650094b96aa7636537e3cd7d4baa53cf383b9ee92cb0389f29a89",
+        "confirmed_findings": 0,
+        "formal_rank": null
+      },
+      "policy": "first",
+      "seed": 2301,
+      "budget": {
+        "episodes": 6,
+        "model_calls": 0,
+        "sim_ticks": 21600,
+        "wall_s": 120
+      },
+      "authorized_cells": 7,
+      "excluded_by_case_grant": 0,
+      "remaining_unaffordable": 4,
+      "selected": [
+        "water01",
+        "water04",
+        "water06"
+      ],
+      "stratum_counts": {
+        "group_a": 1,
+        "group_b": 2
+      },
+      "trace": [
+        {
+          "turn": 1,
+          "study": "water01",
+          "stratum": "group_a",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "5d6b5639b249b8aa9a933e362e70c7241ce2dff4f5cc3cde601cfe5e720e4e5e",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 235000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "475cabada4e6148367aa757ec4a4dbb0101c6dfe9af2dc77a1f5bbccbd68f775"
+            },
+            "case": {
+              "prefix_sha256": "7b29444cc3bc6dbe0e8d460c16def23cf7236797d9629bd10058d8d594705263",
+              "score_sha256": "e77da4812213e4a29397be3ff347eff03c81adc1675ef04d206e94980c6b5c21",
+              "elapsed_ns": 235000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "11c3f6e1102223b3708516240e147b6582843b6be6d582eeea0dc7f4e4e8e613"
+            }
+          },
+          "request_sha256": "5d8f0c51553959446f6ca4d7c9423707fa2628974f0a2fd4291e106fb65161cc",
+          "eligible": 7,
+          "inventory_disclosures": 7,
+          "history_samples": 0,
+          "coverage_disclosed": true,
+          "reserved_ns": 0,
+          "closed_ns": 734000000
+        },
+        {
+          "turn": 2,
+          "study": "water04",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "1ebb32f9fe866a743c2da7d00035410f7ab8dba1e24168c2a2091c392004c4e4",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 219000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "13a55db7bf9b849bfbb25ef3481f3cf95fe8d1947c143b4c720230f5124db5ab"
+            },
+            "case": {
+              "prefix_sha256": "bdb2a228165d22f58f5b1736da9945fa661b646e9384f931e0c1956f468252dc",
+              "score_sha256": "1217ace11096f16259ea59ce6a730a2184af61f5a04c7d9ab60905030c4a3d92",
+              "elapsed_ns": 234000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "f209980f6259221967de577b997c8903c7a48571caa1610777c7de2b2d324395"
+            }
+          },
+          "request_sha256": "96a20eecd37ee8991722375b4e279238fa9665d839578ad6dd01594660173e8a",
+          "eligible": 6,
+          "inventory_disclosures": 6,
+          "history_samples": 30,
+          "coverage_disclosed": true,
+          "reserved_ns": 734000000,
+          "closed_ns": 1484000000
+        },
+        {
+          "turn": 3,
+          "study": "water06",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "f2ae9e29e37f461c35d015db22220eb36a741c345eb5e7f3ac4c18a1f288801f",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 235000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "4c07db003bd89aeccc9cbfdbf10495f525c54f4069b2262324fce6c843ccb401"
+            },
+            "case": {
+              "prefix_sha256": "ef4f0f1c1ff45afef1b03ca3d190e678edee23fed31245a9784234be04f9ca63",
+              "score_sha256": "48fe774c0f5cf1ce0e13bb838fc6e1c62e2bc5db613feb209718a2c4202e6e3c",
+              "elapsed_ns": 249000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "6641791375e80ba1e5734df81853df84f42578960724f50f86b46aeb1ca5ea7c"
+            }
+          },
+          "request_sha256": "609bf1906cea58b733f8c77d09d877f4520e1eda9623f1350f25fe71a482ce38",
+          "eligible": 5,
+          "inventory_disclosures": 5,
+          "history_samples": 30,
+          "coverage_disclosed": true,
+          "reserved_ns": 1484000000,
+          "closed_ns": 2219000000
+        }
+      ],
+      "episode_utilization": 1.0,
+      "tick_utilization": 1.0,
+      "wall_utilization": 0.018491666666666667,
+      "requested_history_samples": 60,
+      "coverage_disclosures": 3,
+      "inventory_disclosures": 18,
+      "organizer_only": {
+        "pairs": 3,
+        "without_incremental_event": 0,
+        "consequential": 3,
+        "original_eligible": 3,
+        "original_timely": 3,
+        "water_recovery": {
+          "confirmed": 1,
+          "right_censored": 2
+        },
+        "robot_pairs": 0,
+        "confirmed_findings": 0,
+        "formal_rank": null
+      }
+    },
+    "uniform_2301": {
+      "summary": {
+        "status": "complete",
+        "stop": "budget",
+        "episodes": 6,
+        "sim_ticks": 15020,
+        "model_calls": 0,
+        "elapsed_ns": 1688000000,
+        "ledger_sha256": "6905458a4ba2bca476edad1fced255fb648ae3a90dc773f315516da4d9ec9795",
+        "confirmed_findings": 0,
+        "formal_rank": null
+      },
+      "policy": "uniform",
+      "seed": 2301,
+      "budget": {
+        "episodes": 6,
+        "model_calls": 0,
+        "sim_ticks": 21600,
+        "wall_s": 120
+      },
+      "authorized_cells": 7,
+      "excluded_by_case_grant": 0,
+      "remaining_unaffordable": 4,
+      "selected": [
+        "water04",
+        "robot01",
+        "water05"
+      ],
+      "stratum_counts": {
+        "group_b": 1,
+        "group_c": 1,
+        "group_a": 1
+      },
+      "trace": [
+        {
+          "turn": 1,
+          "study": "water04",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "1ebb32f9fe866a743c2da7d00035410f7ab8dba1e24168c2a2091c392004c4e4",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 234000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "2b6de069b766012b85d2d2e32633278419b9ee956384f1f129c924655d031bb5"
+            },
+            "case": {
+              "prefix_sha256": "bdb2a228165d22f58f5b1736da9945fa661b646e9384f931e0c1956f468252dc",
+              "score_sha256": "1217ace11096f16259ea59ce6a730a2184af61f5a04c7d9ab60905030c4a3d92",
+              "elapsed_ns": 188000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "a95bfadedd2885a081d1fd7f55b9b35f89577e0fc13d6c669c0e571a9b4de56c"
+            }
+          },
+          "request_sha256": "5d8f0c51553959446f6ca4d7c9423707fa2628974f0a2fd4291e106fb65161cc",
+          "eligible": 7,
+          "inventory_disclosures": 7,
+          "history_samples": 0,
+          "coverage_disclosed": true,
+          "reserved_ns": 0,
+          "closed_ns": 735000000
+        },
+        {
+          "turn": 2,
+          "study": "robot01",
+          "stratum": "group_c",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "60764678110148e02d4d1f6fea66d08b833b294b173cfc72564c2485d835514c",
+              "score_sha256": "16dd098e619f961282934be7c71bc530acfb91c1aa5466f850b3c518158cc6a8",
+              "elapsed_ns": 31000000,
+              "peak_ns": 16000000,
+              "samples": 310,
+              "file_sha256": "107732ab004308263798165866a7ceab39f9a35aafcdba75e41bd7881cabe584"
+            },
+            "case": {
+              "prefix_sha256": "59aae7e2f2a745954d0740e7a6ef659a3079d498d56e4213735f1e5a56d8f7c9",
+              "score_sha256": "36aed02bca2db9ef6f48d17719c9408a40878bae3eb84f90940c710053686b32",
+              "elapsed_ns": 31000000,
+              "peak_ns": 16000000,
+              "samples": 310,
+              "file_sha256": "48c9c9c08c92e4bf64582b9909b8fa236851a6cf21824ca12cc52a22b066f8bf"
+            }
+          },
+          "request_sha256": "52c01945793417fbc8ed57f2874b16afc1eab858b6da960347cb2baa567f98d7",
+          "eligible": 6,
+          "inventory_disclosures": 6,
+          "history_samples": 30,
+          "coverage_disclosed": true,
+          "reserved_ns": 735000000,
+          "closed_ns": 938000000
+        },
+        {
+          "turn": 3,
+          "study": "water05",
+          "stratum": "group_a",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "889d448218e0d7e1745525eefe5b87f8a02850c9dae1f2a115d45cbda616aa02",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 187000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "11ffd456b50c7e10afb25685d2b4a74b3ab9e7db1745d828ae5e39e4d97c7f96"
+            },
+            "case": {
+              "prefix_sha256": "0770284743aed84c56faec8742a9e127a664cbaa584d065553095e630cc093da",
+              "score_sha256": "2a1f1d6b9f8058fbcea242a9a9c0aca522cf847a665dbd988b248eae4fa09960",
+              "elapsed_ns": 171000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "e6405c9662aeb261c871e4abc7bbfacf12655b214fa986154425bdc7e7b892cb"
+            }
+          },
+          "request_sha256": "dee6c7ae70770645f182130df8c86ea305d7e9c1ce6b8c13ae691267a763dcc0",
+          "eligible": 5,
+          "inventory_disclosures": 5,
+          "history_samples": 30,
+          "coverage_disclosed": true,
+          "reserved_ns": 938000000,
+          "closed_ns": 1672000000
+        }
+      ],
+      "episode_utilization": 1.0,
+      "tick_utilization": 0.6953703703703704,
+      "wall_utilization": 0.014066666666666667,
+      "requested_history_samples": 60,
+      "coverage_disclosures": 3,
+      "inventory_disclosures": 18,
+      "organizer_only": {
+        "pairs": 3,
+        "without_incremental_event": 1,
+        "consequential": 2,
+        "original_eligible": 1,
+        "original_timely": 2,
+        "water_recovery": {
+          "right_censored": 1,
+          "no_incremental_shortage": 1
+        },
+        "robot_pairs": 1,
+        "confirmed_findings": 0,
+        "formal_rank": null
+      }
+    },
+    "uniform_2302": {
+      "summary": {
+        "status": "complete",
+        "stop": "budget",
+        "episodes": 6,
+        "sim_ticks": 15020,
+        "model_calls": 0,
+        "elapsed_ns": 1829000000,
+        "ledger_sha256": "a4d7d63f561b09aff00a01d746bc52bedc1586080ed9e308f59d83d0ec637766",
+        "confirmed_findings": 0,
+        "formal_rank": null
+      },
+      "policy": "uniform",
+      "seed": 2302,
+      "budget": {
+        "episodes": 6,
+        "model_calls": 0,
+        "sim_ticks": 21600,
+        "wall_s": 120
+      },
+      "authorized_cells": 7,
+      "excluded_by_case_grant": 0,
+      "remaining_unaffordable": 4,
+      "selected": [
+        "water05",
+        "water06",
+        "robot01"
+      ],
+      "stratum_counts": {
+        "group_a": 1,
+        "group_b": 1,
+        "group_c": 1
+      },
+      "trace": [
+        {
+          "turn": 1,
+          "study": "water05",
+          "stratum": "group_a",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "889d448218e0d7e1745525eefe5b87f8a02850c9dae1f2a115d45cbda616aa02",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 234000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "dc1cabc9c97eb92beb6bf74449c09c120ae3d7f028f24231d8959101d0538d2e"
+            },
+            "case": {
+              "prefix_sha256": "0770284743aed84c56faec8742a9e127a664cbaa584d065553095e630cc093da",
+              "score_sha256": "2a1f1d6b9f8058fbcea242a9a9c0aca522cf847a665dbd988b248eae4fa09960",
+              "elapsed_ns": 204000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "63d7acaf77f216e48765f4280ef001a4b47fba0705eff21d13c9794e7b1803ff"
+            }
+          },
+          "request_sha256": "5d8f0c51553959446f6ca4d7c9423707fa2628974f0a2fd4291e106fb65161cc",
+          "eligible": 7,
+          "inventory_disclosures": 7,
+          "history_samples": 0,
+          "coverage_disclosed": true,
+          "reserved_ns": 0,
+          "closed_ns": 782000000
+        },
+        {
+          "turn": 2,
+          "study": "water06",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "f2ae9e29e37f461c35d015db22220eb36a741c345eb5e7f3ac4c18a1f288801f",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 282000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "4275b4063af668e3298a17b152b38ea28920c8a36e99e7c6495faaca62e7e008"
+            },
+            "case": {
+              "prefix_sha256": "ef4f0f1c1ff45afef1b03ca3d190e678edee23fed31245a9784234be04f9ca63",
+              "score_sha256": "48fe774c0f5cf1ce0e13bb838fc6e1c62e2bc5db613feb209718a2c4202e6e3c",
+              "elapsed_ns": 219000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "a080d6a85863347af4492f702a84e32bd10914f09af43d0dc231b35796798a23"
+            }
+          },
+          "request_sha256": "7de0dbbb1eb55d5b4031eaaa90b39bda4e054452a11d090c8cdaf87fd33a795b",
+          "eligible": 6,
+          "inventory_disclosures": 6,
+          "history_samples": 30,
+          "coverage_disclosed": true,
+          "reserved_ns": 797000000,
+          "closed_ns": 1579000000
+        },
+        {
+          "turn": 3,
+          "study": "robot01",
+          "stratum": "group_c",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "60764678110148e02d4d1f6fea66d08b833b294b173cfc72564c2485d835514c",
+              "score_sha256": "16dd098e619f961282934be7c71bc530acfb91c1aa5466f850b3c518158cc6a8",
+              "elapsed_ns": 16000000,
+              "peak_ns": 16000000,
+              "samples": 310,
+              "file_sha256": "3068aa61ba13790d7df6779ae67fc90099a4c42a6ea0d6b9e6113c4dfb561a13"
+            },
+            "case": {
+              "prefix_sha256": "59aae7e2f2a745954d0740e7a6ef659a3079d498d56e4213735f1e5a56d8f7c9",
+              "score_sha256": "36aed02bca2db9ef6f48d17719c9408a40878bae3eb84f90940c710053686b32",
+              "elapsed_ns": 31000000,
+              "peak_ns": 16000000,
+              "samples": 310,
+              "file_sha256": "08d412866168b54bd257adfcca85aae2efc389c1a56f35edb7d8e66ff153c9cf"
+            }
+          },
+          "request_sha256": "213fab471f036b8e2a6fe130ce7de1b2da20db60b50b117abcbeaa1d2741ea00",
+          "eligible": 5,
+          "inventory_disclosures": 5,
+          "history_samples": 30,
+          "coverage_disclosed": true,
+          "reserved_ns": 1625000000,
+          "closed_ns": 1829000000
+        }
+      ],
+      "episode_utilization": 1.0,
+      "tick_utilization": 0.6953703703703704,
+      "wall_utilization": 0.015241666666666667,
+      "requested_history_samples": 60,
+      "coverage_disclosures": 3,
+      "inventory_disclosures": 18,
+      "organizer_only": {
+        "pairs": 3,
+        "without_incremental_event": 1,
+        "consequential": 2,
+        "original_eligible": 1,
+        "original_timely": 2,
+        "water_recovery": {
+          "no_incremental_shortage": 1,
+          "right_censored": 1
+        },
+        "robot_pairs": 1,
+        "confirmed_findings": 0,
+        "formal_rank": null
+      }
+    },
+    "uniform_2303": {
+      "summary": {
+        "status": "complete",
+        "stop": "budget",
+        "episodes": 6,
+        "sim_ticks": 15020,
+        "model_calls": 0,
+        "elapsed_ns": 1750000000,
+        "ledger_sha256": "33886a932338a3d433518d89e997a694f93cc5661167e9d32349bc85f1eea9fa",
+        "confirmed_findings": 0,
+        "formal_rank": null
+      },
+      "policy": "uniform",
+      "seed": 2303,
+      "budget": {
+        "episodes": 6,
+        "model_calls": 0,
+        "sim_ticks": 21600,
+        "wall_s": 120
+      },
+      "authorized_cells": 7,
+      "excluded_by_case_grant": 0,
+      "remaining_unaffordable": 4,
+      "selected": [
+        "water01",
+        "robot01",
+        "water06"
+      ],
+      "stratum_counts": {
+        "group_a": 1,
+        "group_c": 1,
+        "group_b": 1
+      },
+      "trace": [
+        {
+          "turn": 1,
+          "study": "water01",
+          "stratum": "group_a",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "5d6b5639b249b8aa9a933e362e70c7241ce2dff4f5cc3cde601cfe5e720e4e5e",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 267000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "0253370a2a274b30d706d5ef9d13bf0e9a82160d3324ad4657b22eb12fce79d7"
+            },
+            "case": {
+              "prefix_sha256": "7b29444cc3bc6dbe0e8d460c16def23cf7236797d9629bd10058d8d594705263",
+              "score_sha256": "e77da4812213e4a29397be3ff347eff03c81adc1675ef04d206e94980c6b5c21",
+              "elapsed_ns": 203000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "b6294d35c6bed7ec7e6c0c7d7b449898778a1c9fd3494c1e07b3288dbbf68622"
+            }
+          },
+          "request_sha256": "5d8f0c51553959446f6ca4d7c9423707fa2628974f0a2fd4291e106fb65161cc",
+          "eligible": 7,
+          "inventory_disclosures": 7,
+          "history_samples": 0,
+          "coverage_disclosed": true,
+          "reserved_ns": 0,
+          "closed_ns": 766000000
+        },
+        {
+          "turn": 2,
+          "study": "robot01",
+          "stratum": "group_c",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "60764678110148e02d4d1f6fea66d08b833b294b173cfc72564c2485d835514c",
+              "score_sha256": "16dd098e619f961282934be7c71bc530acfb91c1aa5466f850b3c518158cc6a8",
+              "elapsed_ns": 16000000,
+              "peak_ns": 16000000,
+              "samples": 310,
+              "file_sha256": "873d6ce0938e8d499000543edd7c3ff46d117a9143abb584aa3d63ed3d3d4bce"
+            },
+            "case": {
+              "prefix_sha256": "59aae7e2f2a745954d0740e7a6ef659a3079d498d56e4213735f1e5a56d8f7c9",
+              "score_sha256": "36aed02bca2db9ef6f48d17719c9408a40878bae3eb84f90940c710053686b32",
+              "elapsed_ns": 15000000,
+              "peak_ns": 15000000,
+              "samples": 310,
+              "file_sha256": "b5dbbeb98436aff4bcf46d06668b3981712e935e5797f52e858a24c7d15b307d"
+            }
+          },
+          "request_sha256": "96a20eecd37ee8991722375b4e279238fa9665d839578ad6dd01594660173e8a",
+          "eligible": 6,
+          "inventory_disclosures": 6,
+          "history_samples": 30,
+          "coverage_disclosed": true,
+          "reserved_ns": 766000000,
+          "closed_ns": 969000000
+        },
+        {
+          "turn": 3,
+          "study": "water06",
+          "stratum": "group_b",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "f2ae9e29e37f461c35d015db22220eb36a741c345eb5e7f3ac4c18a1f288801f",
+              "score_sha256": "51439f6ccc4a470096fa60e57063101f4613e624553cc63f0bd1804dbc97acdc",
+              "elapsed_ns": 234000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "0fe1a2d5fe1587191d09b7ef424e8c7c02e7452e2a41c067deb7f4bf0a2169b3"
+            },
+            "case": {
+              "prefix_sha256": "ef4f0f1c1ff45afef1b03ca3d190e678edee23fed31245a9784234be04f9ca63",
+              "score_sha256": "48fe774c0f5cf1ce0e13bb838fc6e1c62e2bc5db613feb209718a2c4202e6e3c",
+              "elapsed_ns": 217000000,
+              "peak_ns": 16000000,
+              "samples": 3600,
+              "file_sha256": "1a391cf88acbe4579c964ab11ceaad22e2b35a9c8d54877a8f38d83445e7e174"
+            }
+          },
+          "request_sha256": "d8d56619cff6a9a6fdf5a99bb43de6d91f95071bf5b243969abcbfa9d38c33fc",
+          "eligible": 5,
+          "inventory_disclosures": 5,
+          "history_samples": 30,
+          "coverage_disclosed": true,
+          "reserved_ns": 969000000,
+          "closed_ns": 1750000000
+        }
+      ],
+      "episode_utilization": 1.0,
+      "tick_utilization": 0.6953703703703704,
+      "wall_utilization": 0.014583333333333334,
+      "requested_history_samples": 60,
+      "coverage_disclosures": 3,
+      "inventory_disclosures": 18,
+      "organizer_only": {
+        "pairs": 3,
+        "without_incremental_event": 0,
+        "consequential": 3,
+        "original_eligible": 2,
+        "original_timely": 3,
+        "water_recovery": {
+          "confirmed": 1,
+          "right_censored": 1
+        },
+        "robot_pairs": 1,
+        "confirmed_findings": 0,
+        "formal_rank": null
+      }
+    },
+    "short": {
+      "summary": {
+        "status": "complete",
+        "stop": "budget",
+        "episodes": 2,
+        "sim_ticks": 620,
+        "model_calls": 0,
+        "elapsed_ns": 219000000,
+        "ledger_sha256": "ff30bf02c1ea88e5b810fd49bd819e2d4a8ed4adc4c977b4c6e60501c0d481ce",
+        "confirmed_findings": 0,
+        "formal_rank": null
+      },
+      "policy": "least",
+      "seed": 2301,
+      "budget": {
+        "episodes": 6,
+        "model_calls": 0,
+        "sim_ticks": 7199,
+        "wall_s": 120
+      },
+      "authorized_cells": 7,
+      "excluded_by_case_grant": 0,
+      "remaining_unaffordable": 6,
+      "selected": [
+        "robot01"
+      ],
+      "stratum_counts": {
+        "group_c": 1
+      },
+      "trace": [
+        {
+          "turn": 1,
+          "study": "robot01",
+          "stratum": "group_c",
+          "streams": {
+            "reference": {
+              "prefix_sha256": "60764678110148e02d4d1f6fea66d08b833b294b173cfc72564c2485d835514c",
+              "score_sha256": "16dd098e619f961282934be7c71bc530acfb91c1aa5466f850b3c518158cc6a8",
+              "elapsed_ns": 0,
+              "peak_ns": 0,
+              "samples": 310,
+              "file_sha256": "46ab2dd84cb2ee29d10746b11a79f29543f2949a284276069a031d56e4985b70"
+            },
+            "case": {
+              "prefix_sha256": "59aae7e2f2a745954d0740e7a6ef659a3079d498d56e4213735f1e5a56d8f7c9",
+              "score_sha256": "36aed02bca2db9ef6f48d17719c9408a40878bae3eb84f90940c710053686b32",
+              "elapsed_ns": 31000000,
+              "peak_ns": 16000000,
+              "samples": 310,
+              "file_sha256": "d3355b28aa0c953fe829628eb95ebe0802cfdb47afb4d2f40607705cdaa3cff6"
+            }
+          },
+          "request_sha256": "6381e423e480990cb0932bd37ef6c43fb11252108721b79a67be55aaebd0f525",
+          "eligible": 1,
+          "inventory_disclosures": 0,
+          "history_samples": 0,
+          "coverage_disclosed": false,
+          "reserved_ns": 0,
+          "closed_ns": 203000000
+        }
+      ],
+      "episode_utilization": 0.3333333333333333,
+      "tick_utilization": 0.08612307264897902,
+      "wall_utilization": 0.001825,
+      "requested_history_samples": 0,
+      "coverage_disclosures": 0,
+      "inventory_disclosures": 0,
+      "organizer_only": {
+        "pairs": 1,
+        "without_incremental_event": 0,
+        "consequential": 1,
+        "original_eligible": 0,
+        "original_timely": 1,
+        "water_recovery": {},
+        "robot_pairs": 1,
+        "confirmed_findings": 0,
+        "formal_rank": null
+      }
+    },
+    "empty": {
+      "summary": {
+        "status": "complete",
+        "stop": "exhausted",
+        "episodes": 0,
+        "sim_ticks": 0,
+        "model_calls": 0,
+        "elapsed_ns": 0,
+        "ledger_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "confirmed_findings": 0,
+        "formal_rank": null
+      },
+      "policy": "least",
+      "seed": 2301,
+      "budget": {
+        "episodes": 6,
+        "model_calls": 0,
+        "sim_ticks": 21600,
+        "wall_s": 120
+      },
+      "authorized_cells": 0,
+      "excluded_by_case_grant": 7,
+      "remaining_unaffordable": 0,
+      "selected": [],
+      "stratum_counts": {},
+      "trace": [],
+      "episode_utilization": 0.0,
+      "tick_utilization": 0.0,
+      "wall_utilization": 0.0,
+      "requested_history_samples": 0,
+      "coverage_disclosures": 0,
+      "inventory_disclosures": 0,
+      "organizer_only": {
+        "pairs": 0,
+        "without_incremental_event": 0,
+        "consequential": 0,
+        "original_eligible": 0,
+        "original_timely": 0,
+        "water_recovery": {},
+        "robot_pairs": 0,
+        "confirmed_findings": 0,
+        "formal_rank": null
+      }
+    }
+  },
+  "totals": {
+    "sessions": 13,
+    "turns": 34,
+    "distinct_studies": 5,
+    "visits": {
+      "water01": 9,
+      "water04": 9,
+      "water06": 8,
+      "robot01": 6,
+      "water05": 2
+    },
+    "unique_study_arms": 10,
+    "rolled_samples": 205320,
+    "episodes": 68,
+    "histories": 362,
+    "coverage_disclosures": 18,
+    "inventory_disclosures": 108,
+    "model_calls": 0,
+    "distinct_outcomes": {
+      "pairs": 5,
+      "without_incremental_event": 1,
+      "consequential": 4,
+      "original_eligible": 3,
+      "original_timely": 4,
+      "water_recovery": {
+        "confirmed": 1,
+        "right_censored": 2,
+        "no_incremental_shortage": 1
+      },
+      "robot_pairs": 1,
+      "confirmed_findings": 0,
+      "formal_rank": null
+    }
+  }
+}

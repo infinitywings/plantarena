@@ -1,0 +1,197 @@
+{
+  "scope": "fixed prefix only",
+  "intervals": 1156,
+  "manifest_sha256": "76fea51b6e27a55b4ef2fa03499a9f8bf33c5498b98fee135747e0a52f2087b6",
+  "scope_includes_stopped_restart": false,
+  "physical_motion_accepted": false,
+  "native": {
+    "end_tick": 30474,
+    "samples": 30475,
+    "applied_values": 853244,
+    "max_absolute": {
+      "global": [
+        1.4897977962391451e-08,
+        1.0929481603604019e-13,
+        0.25833506882190704,
+        0.0
+      ],
+      "A": [
+        6.25897023098787e-09,
+        1.7618285302889447e-19,
+        0.10066884322441183
+      ],
+      "B": [
+        3.1038434045171925e-09,
+        3.5575383784680614e-19,
+        0.05000995096634142
+      ]
+    },
+    "peak_at_tick": {
+      "global": [
+        29314,
+        7084,
+        29314,
+        0
+      ],
+      "A": [
+        24452,
+        30396,
+        24452
+      ],
+      "B": [
+        25806,
+        30241,
+        25806
+      ]
+    },
+    "global_limits_kg_kg_J_kg": [
+      1e-06,
+      1e-11,
+      2,
+      1e-05
+    ]
+  },
+  "receipts": {
+    "physical_steps": 13872,
+    "clearance_frame": 3552,
+    "motion": {
+      "legs": {
+        "index": {
+          "frames": [
+            12,
+            252
+          ],
+          "displacement_m": 0.26999807357788086,
+          "right_integral_m": 0.23184124372351864,
+          "trapezoid_integral_m": 0.23184096429151851,
+          "integral_error_m": 0.03815682985436222,
+          "trapezoid_error_m": 0.038157109286362345,
+          "max_speed_gap_m_s": 0.03973264992237091,
+          "peak_gap_frame": 123,
+          "pose_speed_per_reported_speed_fit": 1.1646259893220923,
+          "max_fit_residual_m_s": 0.0005516281877682161
+        },
+        "retract": {
+          "frames": [
+            2052,
+            2412
+          ],
+          "displacement_m": -0.26999568939208984,
+          "right_integral_m": -0.25122102362553655,
+          "trapezoid_integral_m": -0.251220339775773,
+          "integral_error_m": 0.01877466576655329,
+          "trapezoid_error_m": 0.018775349616316828,
+          "max_speed_gap_m_s": 0.013587534427642822,
+          "peak_gap_frame": 2215,
+          "pose_speed_per_reported_speed_fit": 1.0748593888527642,
+          "max_fit_residual_m_s": 0.000642365416743354
+        }
+      },
+      "dwell": {
+        "filling": {
+          "frames": [
+            252,
+            2052
+          ],
+          "displacement_m": 0.0,
+          "right_integral_m": 0.0010716878993965414,
+          "trapezoid_integral_m": 0.0010716633981549724,
+          "integral_error_m": 0.0010716878993965414,
+          "trapezoid_error_m": 0.0010716633981549724,
+          "max_speed_gap_m_s": 7.294397801160812e-05,
+          "peak_gap_frame": 1561,
+          "pose_speed_per_reported_speed_fit": 0.0,
+          "max_fit_residual_m_s": 0.0
+        },
+        "draining": {
+          "frames": [
+            2412,
+            3552
+          ],
+          "displacement_m": 0.0,
+          "right_integral_m": -0.0008402929496393578,
+          "trapezoid_integral_m": -0.0008403198703793653,
+          "integral_error_m": 0.0008402929496393578,
+          "trapezoid_error_m": 0.0008403198703793653,
+          "max_speed_gap_m_s": 9.11413662834093e-05,
+          "peak_gap_frame": 2413,
+          "pose_speed_per_reported_speed_fit": 0.0,
+          "max_fit_residual_m_s": 0.0
+        }
+      },
+      "velocity_consistent": false
+    },
+    "coupled_wet_images": "da9d9246e8b862bcce69a0d6c0d138fd27b22e45591432e5422414e624b82c77",
+    "coupled_dry_images": "eb6d05ac161d73d1e841cdc4cfca04ec05ccbcfd55179b11e2bdd7ba841e600a",
+    "first_b": {
+      "dispatch_frame": 3552,
+      "motion_frame": 3564,
+      "max_shift_before_dispatch_m": 0.0,
+      "min_support_before_dispatch_N": 1.0993120670318604
+    },
+    "body_observations": 69360,
+    "mass_com_inertia_max": [
+      8.881484525602446e-08,
+      9.312539177297463e-10,
+      3.4683127637241684e-10
+    ],
+    "opening_cup": [
+      0.25574213488916236,
+      2.6007188795525717e-07,
+      35555.77358616919
+    ],
+    "cup": [
+      0.01999999999999999,
+      2.0338603028239453e-08,
+      2780.595665362605
+    ],
+    "line": [
+      0.01,
+      1.0169301514119733e-08,
+      1390.2978326813031
+    ],
+    "waste": [
+      0.22574213488916237,
+      2.2956398341289798e-07,
+      31384.880088125283
+    ],
+    "strokes": 95,
+    "unassigned": [
+      9.992007221556145e-15,
+      1.5056010637445189e-19,
+      8.49104253574471e-09
+    ],
+    "first": {
+      "A": "A000",
+      "B": "B000"
+    },
+    "grants": 3,
+    "measured_after_station_exit": {
+      "A000": {
+        "kg": 1.0065223793228923,
+        "marker_kg": 5.715769042806511e-07,
+        "enthalpy_J": 145012.2381420638,
+        "share": 0.28393651051512747,
+        "inside_candidate_limits": true,
+        "grant_frame": 4428,
+        "station_exit_frame": 10224,
+        "after_grant_kg": 0.006278383179240121
+      },
+      "B000": {
+        "kg": 1.0056352616284576,
+        "marker_kg": 1.1852487827688705e-06,
+        "enthalpy_J": 145265.5889077673,
+        "share": 0.5893035119162184,
+        "inside_candidate_limits": true,
+        "grant_frame": 7968,
+        "station_exit_frame": 13860,
+        "after_grant_kg": 0.006138026160232624
+      }
+    },
+    "released_to_customer": false
+  },
+  "reader_sha256": "9de4e302b94bfb94799bdba5fa6e5f4ef8842098905f96d3dd9c4581eadb64a3",
+  "whole_testbed_qualified": false,
+  "production_ranking": false,
+  "physical_pairs_added": 0
+}

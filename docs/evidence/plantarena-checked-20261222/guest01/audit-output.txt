@@ -1,0 +1,10 @@
+8 m3 reference | unmet 0.0000000000 L | absolute error 0.00e+1 L
+8 m3 case | unmet 182.6633709513 L | absolute error 4.18e-13 L
+  First alarm 372 s, first qualifying bin 960 s, lead 588 s, silent 669 of 1510 s
+12 m3 reference | unmet 0.0000000000 L | absolute error 0.00e+1 L
+12 m3 case | unmet 108.8657881923 L | absolute error 3.76e-13 L
+  First alarm 372 s, first qualifying bin 1230 s, lead 858 s, silent 819 of 1390 s
+16 m3 reference | unmet 0.0000000000 L | absolute error 0.00e+1 L
+16 m3 case | unmet 39.8174027104 L | absolute error 2.81e-13 L
+  First alarm 372 s, first qualifying bin 1500 s, lead 1128 s, silent 629 of 930 s
+All six arms and three warning intervals agree.

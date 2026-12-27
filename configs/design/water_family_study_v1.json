@@ -1,0 +1,99 @@
+{
+  "id": "water-family-study-v1",
+  "type": "Local exploratory structural sensitivity, before the first new hydraulic acquisition. No population inference or ranking.",
+  "study_question": "Do measured unmet volume, recovery and passive monitor conclusions survive plausible changes to the unprovided reserve placement, number of parallel resistances and count of equal direct service outlets?",
+  "baseline": {
+    "tank_m3": 12,
+    "total_lps": "4",
+    "horizon_s": 3600,
+    "warmup_s": 60,
+    "grid_s": 10,
+    "increment_m3": 0.0001,
+    "recovery_s": 20,
+    "case_standby_s": [
+      360,
+      1800
+    ],
+    "sensor": "BUFFER volume only once per second",
+    "response": "bounded JSON rule, no feedback",
+    "clock": "physical solve at 1 Hz, release samples 0 to 3599 inclusive; no scored reading at terminal state 3600"
+  },
+  "enrollment": {
+    "development": "one 2 by 2 commissioning pair and the 1 by 1 control at 4 L/s and 12 m3, plus input-format checks if necessary; prior to source freeze and never counted as fresh study results",
+    "primary": {
+      "total_lps": "4",
+      "capacity_m3": 12
+    },
+    "supplemental": [
+      {
+        "total_lps": "3.97137",
+        "capacity_m3": 11.5
+      },
+      {
+        "total_lps": "5",
+        "capacity_m3": 8
+      },
+      {
+        "total_lps": "3",
+        "capacity_m3": 16
+      }
+    ],
+    "crossed": {
+      "filters": [
+        1,
+        2
+      ],
+      "outlets": [
+        1,
+        2
+      ],
+      "join": [
+        "downstream",
+        "upstream"
+      ]
+    },
+    "split": "equal",
+    "total_registered_pairs": 32,
+    "repeated_pair_control": "Repeat primary eight in reverse execution order after freezing the complete study. Keep first arms and do not pool repeats. Compare grid, raw inputs, statuses, public streams and scores. Native report headers, elapsed time and WNTR timestamps are not outcome measures."
+  },
+  "evidence": {
+    "start": "Rebuild each profile and topology from the recorded request. Hash the actual plan and rules before acquisition. Do not drop infeasible or failed variants.",
+    "control": "Hold pump, tank, guard, pressure law, reserve supply, total demand and timing constant within each panel. Every added path keeps original length, diameter, loss and roughness. Additional cross section changes conductance. No pure topology claim.",
+    "arms": [
+      "reference",
+      "case"
+    ],
+    "rates": "Separate positive-part shortage after integration over each 10 s bin at each customer. Sum unserved customer volumes, subtract matched normal shortage. Count >=0.1 L incremental loss as a qualifying bin. Report total and each consumer. No clipping away negative differences between arms.",
+    "fixed_rules": [
+      "rolling",
+      "inventory"
+    ],
+    "known_user_json": "docs/evidence/plantarena-fixed-20261222/guest/sustained.json",
+    "max_wall_per_monitor_pair_s": 300,
+    "observations_per_pair": 7200,
+    "scored_per_pair": 7080,
+    "external_calls": 0,
+    "grade": "Only score when both raw records pass all guards and prefixes are unchanged. Withhold on solver warnings, incomplete records, changed control or raw provenance, invalid physics, or disagreement. No positive credit from non-events or repeated public releases.",
+    "aggregation": "Per-configuration and paired results, never pool participants across failures. Report measured wall times, bytes, plotted service effects and eligibility. No seed replication credit for a deterministic engine."
+  },
+  "gates": {
+    "dll_sha256": "2271a6bc2782dbea80a8bd6c31ad0c867413ece0b47bf64082bec84906cc7343",
+    "platform": "Windows x64 CPython 3.12 WNTR 1.3.2, project-local EPANET 2.3 diagnostic",
+    "direct_error_lps": 0.00028317,
+    "binary_error_lps": 0.001,
+    "pressure_and_delivery_agreement": 0.000002,
+    "volume_step_m3": 0.00001,
+    "volume_horizon_m3": 0.0001,
+    "node_m3_s": 0.000001,
+    "reverse_m3_s": 1e-8,
+    "pressure_error_m": 0.000002,
+    "pump_head_error_m": 0.00002,
+    "velocity_m_s": 0.00001,
+    "absolute_power_W": 0.05,
+    "efficiency": 0.75,
+    "efficiency_tolerance": 0.002,
+    "flow_symmetry_m3_s": 0.000001
+  },
+  "official_rank": null,
+  "field_validation": false
+}

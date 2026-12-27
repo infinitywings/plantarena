@@ -1,0 +1,68 @@
+{
+  "verified": true,
+  "reader": "068f61ae5c0c40ad8c371dbb89765332d4db6ac527d34a50a8a239e2f8bdee0b",
+  "result": "ee5f5d518fb9029630c14d50c5596a6ee4c57e183e213f948eabbd6a8e2ba1ea",
+  "prefix": {
+    "images": 29612,
+    "output_sha256": "94aed690991b97002985f0958db31e8cf0fd422b5fbd57324abb6e9e3785a621",
+    "words": 4234516
+  },
+  "redrive": {
+    "images": 29612,
+    "output_sha256": "94aed690991b97002985f0958db31e8cf0fd422b5fbd57324abb6e9e3785a621",
+    "words": 4234516
+  },
+  "suffix": {
+    "images": 125,
+    "output_sha256": "24368bfea230fb918907a4aa3c3a2084500cccea12a5ece1976db9214d45364f",
+    "words": 17875
+  },
+  "checkpoint": {
+    "seq": 29612,
+    "tick": 29612,
+    "phase": 7,
+    "drain": 0,
+    "permission": 0
+  },
+  "resumed": {
+    "seq": 29613,
+    "tick": 29613,
+    "phase": 5,
+    "drain": 1,
+    "permission": 0
+  },
+  "final": {
+    "seq": 29737,
+    "tick": 29737,
+    "phase": 6,
+    "drain": 0,
+    "permission": 1
+  },
+  "runtime_before": {
+    "pid": 13,
+    "log_sha256": "9aa4572a4083e58a38a06be4a74be3485a3aa8cffeaa87eea5680c2723b00b34",
+    "diagnostics": {
+      "Log socket connection failed: No such file or directory": 297,
+      "dlsym error: ./build/libplc_plant.so: undefined symbol: python_loader_set_loggers": 1,
+      "dlsym error: ./build/libplc_plant.so: undefined symbol: python_blocks_cleanup": 1
+    }
+  },
+  "runtime_after": {
+    "pid": 22,
+    "log_sha256": "0213b137bc1b5234440a4887e17e25d52138356c538bc25161db0aadafbe42b6",
+    "diagnostics": {
+      "Log socket connection failed: No such file or directory": 299,
+      "dlsym error: ./build/libplc_plant.so: undefined symbol: python_loader_set_loggers": 1,
+      "dlsym error: ./build/libplc_plant.so: undefined symbol: python_blocks_cleanup": 1
+    }
+  },
+  "acknowledgement_reused": true,
+  "application_writes": 59349,
+  "logical_images": 29737,
+  "physical_events_issued": 0,
+  "actual_new_physical_pairs": 0,
+  "scope": "Isolated V2 wet PLC restart and acknowledgement recovery on recorded inputs.",
+  "whole_testbed_qualified": false,
+  "customer_release": false,
+  "formal_rank": null
+}

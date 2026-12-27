@@ -1,0 +1,16 @@
+{
+  "dll": "[local diagnostic DLL]",
+  "cwd": "../clean",
+  "python": "[environment python]",
+  "arguments": [
+    "-I",
+    "-B",
+    "setup/recovery_study.py",
+    "verify",
+    "--folder",
+    "../visitor/water-retry",
+    "--receipt-sha256",
+    "5659adbcb9c17903a21b691408915f118ed7d317f0b5034e5293924c86127703",
+    "--rebuild-plan"
+  ]
+}
